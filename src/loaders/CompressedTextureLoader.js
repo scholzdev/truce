@@ -57,11 +57,35 @@ class CompressedTextureLoader extends Loader {
 
 		let loaded = 0;
 
+		function load( url, onParse ) {
+
+			loader.load( url, function ( buffer ) {
+
+				let texDatas;
+
+				try {
+
+					texDatas = scope.parse( buffer, true );
+
+				} catch ( e ) {
+
+					if ( ! onError ) throw e; // the FileLoader handles it
+
+					onError( e );
+
+					return;
+
+				}
+
+				onParse( texDatas );
+
+			}, onProgress, onError );
+
+		}
+
 		function loadTexture( i ) {
 
-			loader.load( url[ i ], function ( buffer ) {
-
-				const texDatas = scope.parse( buffer, true );
+			load( url[ i ], function ( texDatas ) {
 
 				images[ i ] = {
 					width: texDatas.width,
@@ -84,7 +108,7 @@ class CompressedTextureLoader extends Loader {
 
 				}
 
-			}, onProgress, onError );
+			} );
 
 		}
 
@@ -100,9 +124,7 @@ class CompressedTextureLoader extends Loader {
 
 			// compressed cubemap texture stored in a single DDS file
 
-			loader.load( url, function ( buffer ) {
-
-				const texDatas = scope.parse( buffer, true );
+			load( url, function ( texDatas ) {
 
 				if ( texDatas.isCubemap ) {
 
@@ -144,7 +166,7 @@ class CompressedTextureLoader extends Loader {
 
 				if ( onLoad ) onLoad( texture );
 
-			}, onProgress, onError );
+			} );
 
 		}
 

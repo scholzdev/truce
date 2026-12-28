@@ -1,6 +1,6 @@
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
-import { createElementNS } from '../utils.js';
+import { createElementNS, throwAsync } from '../utils.js';
 
 const _loading = new WeakMap();
 
@@ -134,6 +134,10 @@ class ImageLoader extends Loader {
 
 			scope.manager.itemError( url );
 			scope.manager.itemEnd( url );
+
+			// nobody else notices it
+
+			if ( ! onError || callbacks.some( ( { onError } ) => ! onError ) ) throwAsync( new Error( `THREE.ImageLoader: The image "${ url }" can't be loaded.` ) );
 
 		}
 

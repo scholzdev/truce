@@ -1,7 +1,6 @@
 import { AnimationClip } from '../animation/AnimationClip.js';
 import { FileLoader } from './FileLoader.js';
 import { Loader } from './Loader.js';
-import { error } from '../utils.js';
 
 /**
  * Class for loading animation clips in the JSON format. The files are internally
@@ -54,15 +53,9 @@ class AnimationLoader extends Loader {
 
 			} catch ( e ) {
 
-				if ( onError ) {
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-					onError( e );
-
-				} else {
-
-					error( e );
-
-				}
+				onError( e );
 
 				scope.manager.itemError( url );
 

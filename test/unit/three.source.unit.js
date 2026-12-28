@@ -6,6 +6,7 @@ import './tsl/TSL.tests.js';
 
 //src
 import './src/constants.tests.js';
+import './src/Errors.tests.js';
 import './src/utils.tests.js';
 
 

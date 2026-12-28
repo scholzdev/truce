@@ -59,12 +59,31 @@ import { BufferGeometryLoader } from './BufferGeometryLoader.js';
 import { Loader } from './Loader.js';
 import { FileLoader } from './FileLoader.js';
 import * as Geometries from '../geometries/Geometries.js';
-import { getTypedArray, error, warn } from '../utils.js';
+import { getTypedArray, throwAsync, warn } from '../utils.js';
 import { Box3 } from '../math/Box3.js';
 import { Sphere } from '../math/Sphere.js';
 import { SphericalHarmonics3 } from '../math/SphericalHarmonics3.js';
 
 const _customGeometries = {};
+
+/**
+ * Returns something that the JSON refers to.
+ *
+ * @private
+ * @param {Object<string,any>} dictionary - Everything of this type, keyed by its UUID.
+ * @param {string} uuid - The UUID.
+ * @param {string} type - The type, for the error message.
+ * @param {string} user - What needs it, for the error message.
+ * @return {any} The value.
+ * @throws {Error} If it does not exist.
+ */
+function get( dictionary, uuid, type, user ) {
+
+	if ( dictionary[ uuid ] === undefined ) throw new Error( `THREE.ObjectLoader: ${ user[ 0 ].toUpperCase() + user.slice( 1 ) } needs the ${ type } ${ uuid }, but it does not exist.` );
+
+	return dictionary[ uuid ];
+
+}
 
 /**
  * A loader for loading a JSON resource in the [JSON Object/Scene format](https://github.com/mrdoob/three.js/wiki/JSON-Object-Scene-format-4).
@@ -93,6 +112,15 @@ class ObjectLoader extends Loader {
 
 		super( manager );
 
+		/**
+		 * The callback for the errors of the current `load()` call.
+		 *
+		 * @private
+		 * @type {onErrorCallback|undefined}
+		 * @default undefined
+		 */
+		this._onError = undefined;
+
 	}
 
 	/**
@@ -118,34 +146,24 @@ class ObjectLoader extends Loader {
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, function ( text ) {
 
-			let json = null;
-
 			try {
 
-				json = JSON.parse( text );
+				const json = scope._parseText( text, url );
+
+				scope._onError = onError;
+				scope.parse( json, onLoad );
 
 			} catch ( e ) {
 
-				if ( onError !== undefined ) onError( e );
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-				error( 'ObjectLoader: Can\'t parse ' + url + '.', e.message );
+				onError( e );
 
-				return;
+			} finally {
 
-			}
-
-			const metadata = json.metadata;
-
-			if ( metadata === undefined || metadata.type === undefined || metadata.type.toLowerCase() === 'geometry' ) {
-
-				if ( onError !== undefined ) onError( new Error( 'THREE.ObjectLoader: Can\'t load ' + url ) );
-
-				error( 'ObjectLoader: Can\'t load ' + url );
-				return;
+				scope._onError = undefined;
 
 			}
-
-			scope.parse( json, onLoad );
 
 		}, onProgress, onError );
 
@@ -175,6 +193,21 @@ class ObjectLoader extends Loader {
 
 		const text = await loader.loadAsync( url, onProgress );
 
+		return await scope.parseAsync( scope._parseText( text, url ) );
+
+	}
+
+	/**
+	 * Parses the text of a file.
+	 *
+	 * @private
+	 * @param {string} text - The text.
+	 * @param {string} url - The path/URL of the file.
+	 * @return {Object} The serialized 3D object.
+	 * @throws {Error} If the file does not contain one.
+	 */
+	_parseText( text, url ) {
+
 		let json;
 
 		try {
@@ -183,19 +216,19 @@ class ObjectLoader extends Loader {
 
 		} catch ( e ) {
 
-			throw new Error( 'THREE.ObjectLoader: Can\'t parse ' + url + '. ' + e.message );
+			throw new Error( `THREE.ObjectLoader: Can't parse ${ url }. ${ e.message }` );
 
 		}
 
-		const metadata = json.metadata;
+		const { metadata } = json;
 
 		if ( metadata === undefined || metadata.type === undefined || metadata.type.toLowerCase() === 'geometry' ) {
 
-			throw new Error( 'THREE.ObjectLoader: Can\'t load ' + url );
+			throw new Error( `THREE.ObjectLoader: Can't load ${ url }, because it does not contain an object.` );
 
 		}
 
-		return await scope.parseAsync( json );
+		return json;
 
 	}
 
@@ -206,6 +239,7 @@ class ObjectLoader extends Loader {
 	 * @param {Object} json - The serialized 3D object.
 	 * @param {function(Object3D)} [onLoad] - Executed when all resources (e.g. textures) have been fully loaded.
 	 * @return {Object3D} The parsed 3D object.
+	 * @throws {Error} If the JSON contains an unknown type, or if something that it refers to is missing.
 	 */
 	parse( json, onLoad ) {
 
@@ -380,7 +414,7 @@ class ObjectLoader extends Loader {
 
 						} else {
 
-							warn( `ObjectLoader: Unknown geometry type "${ data.type }". Use .registerGeometry() before starting the deserialization process.` );
+							throw new Error( `THREE.ObjectLoader: Unknown geometry type "${ data.type }". Call ObjectLoader.registerGeometry() before.` );
 
 						}
 
@@ -457,6 +491,7 @@ class ObjectLoader extends Loader {
 
 		const scope = this;
 		const images = {};
+		const onError = this._onError;
 
 		let loader;
 
@@ -474,6 +509,11 @@ class ObjectLoader extends Loader {
 
 				scope.manager.itemError( url );
 				scope.manager.itemEnd( url );
+
+				const error = new Error( `THREE.ObjectLoader: The image "${ url }" can't be loaded.` );
+
+				if ( onError ) onError( error );
+				else throwAsync( error );
 
 			} );
 
@@ -677,6 +717,8 @@ class ObjectLoader extends Loader {
 
 			if ( typeof value === 'number' ) return value;
 
+			if ( type[ value ] === undefined ) throw new Error( `THREE.ObjectLoader: Unknown constant "${ value }" of a texture.` );
+
 			warn( 'ObjectLoader.parseTexture: Constant should be in numeric form.', value );
 
 			return type[ value ];
@@ -691,19 +733,7 @@ class ObjectLoader extends Loader {
 
 				const data = json[ i ];
 
-				if ( data.image === undefined ) {
-
-					warn( 'ObjectLoader: No "image" specified for', data.uuid );
-
-				}
-
-				if ( images[ data.image ] === undefined ) {
-
-					warn( 'ObjectLoader: Undefined image', data.image );
-
-				}
-
-				const source = images[ data.image ];
+				const source = get( images, data.image, 'image', `the texture ${ data.uuid }` );
 				const image = source.data;
 
 				let texture;
@@ -785,63 +815,27 @@ class ObjectLoader extends Loader {
 
 		let object;
 
-		function getGeometry( name ) {
+		const name = `the ${ data.type }${ data.name ? ` "${ data.name }"` : '' }`;
 
-			if ( geometries[ name ] === undefined ) {
+		function getGeometry( uuid ) {
 
-				warn( 'ObjectLoader: Undefined geometry', name );
-
-			}
-
-			return geometries[ name ];
+			return get( geometries, uuid, 'geometry', name );
 
 		}
 
-		function getMaterial( name ) {
+		function getMaterial( uuid ) {
 
-			if ( name === undefined ) return undefined;
+			if ( uuid === undefined ) return undefined;
 
-			if ( Array.isArray( name ) ) {
+			if ( Array.isArray( uuid ) ) return uuid.map( getMaterial );
 
-				const array = [];
-
-				for ( let i = 0, l = name.length; i < l; i ++ ) {
-
-					const uuid = name[ i ];
-
-					if ( materials[ uuid ] === undefined ) {
-
-						warn( 'ObjectLoader: Undefined material', uuid );
-
-					}
-
-					array.push( materials[ uuid ] );
-
-				}
-
-				return array;
-
-			}
-
-			if ( materials[ name ] === undefined ) {
-
-				warn( 'ObjectLoader: Undefined material', name );
-
-			}
-
-			return materials[ name ];
+			return get( materials, uuid, 'material', name );
 
 		}
 
 		function getTexture( uuid ) {
 
-			if ( textures[ uuid ] === undefined ) {
-
-				warn( 'ObjectLoader: Undefined texture', uuid );
-
-			}
-
-			return textures[ uuid ];
+			return get( textures, uuid, 'texture', name );
 
 		}
 
@@ -882,6 +876,10 @@ class ObjectLoader extends Loader {
 					} else if ( data.fog.type === 'FogExp2' ) {
 
 						object.fog = new FogExp2( data.fog.color, data.fog.density );
+
+					} else {
+
+						throw new Error( `THREE.ObjectLoader: Unknown fog type "${ data.fog.type }".` );
 
 					}
 
@@ -1138,9 +1136,15 @@ class ObjectLoader extends Loader {
 
 				break;
 
-			default:
+			case 'Object3D':
 
 				object = new Object3D();
+
+				break;
+
+			default:
+
+				throw new Error( `THREE.ObjectLoader: Unknown object type "${ data.type }".` );
 
 		}
 
@@ -1228,7 +1232,7 @@ class ObjectLoader extends Loader {
 
 				const uuid = objectAnimations[ i ];
 
-				object.animations.push( animations[ uuid ] );
+				object.animations.push( get( animations, uuid, 'animation', name ) );
 
 			}
 
@@ -1246,11 +1250,9 @@ class ObjectLoader extends Loader {
 				const level = levels[ l ];
 				const child = object.getObjectByProperty( 'uuid', level.object );
 
-				if ( child !== undefined ) {
+				if ( child === undefined ) throw new Error( `THREE.ObjectLoader: A level of ${ name } is the object ${ level.object }, but it does not exist.` );
 
-					object.addLevel( child, level.distance, level.hysteresis );
-
-				}
+				object.addLevel( child, level.distance, level.hysteresis );
 
 			}
 
@@ -1268,17 +1270,9 @@ class ObjectLoader extends Loader {
 
 			if ( child.isSkinnedMesh === true && child.skeleton !== undefined ) {
 
-				const skeleton = skeletons[ child.skeleton ];
+				const skeleton = get( skeletons, child.skeleton, 'skeleton', `the SkinnedMesh${ child.name ? ` "${ child.name }"` : '' }` );
 
-				if ( skeleton === undefined ) {
-
-					warn( 'ObjectLoader: No skeleton found with UUID:', child.skeleton );
-
-				} else {
-
-					child.bind( skeleton, child.bindMatrix );
-
-				}
+				child.bind( skeleton, child.bindMatrix );
 
 			}
 

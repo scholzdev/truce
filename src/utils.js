@@ -410,6 +410,23 @@ function warnOnce( ...params ) {
 }
 
 /**
+ * Throws an error that no callback handles, so that it ends up as an uncaught error of the page.
+ * Used in event listeners and promises, which have to finish their work first.
+ *
+ * @private
+ * @param {Error} error - The error.
+ */
+function throwAsync( error ) {
+
+	setTimeout( () => {
+
+		throw error;
+
+	} );
+
+}
+
+/**
  * Yields execution to the main thread to allow rendering and other tasks.
  * Uses scheduler.yield() when available (Chrome 115+), falls back to requestAnimationFrame.
  *
@@ -552,4 +569,4 @@ const ReversedDepthFuncs = {
 	[ GreaterEqualDepth ]: LessEqualDepth,
 };
 
-export { arrayMin, arrayMax, arrayNeedsUint32, minHeapPush, minHeapPop, getTypedArray, createElementNS, createCanvasElement, setConsoleFunction, getConsoleFunction, log, warn, error, warnOnce, probeAsync, yieldToMain, toNormalizedProjectionMatrix, toReversedProjectionMatrix, isTypedArray, ReversedDepthFuncs };
+export { arrayMin, arrayMax, arrayNeedsUint32, minHeapPush, minHeapPop, getTypedArray, createElementNS, createCanvasElement, setConsoleFunction, getConsoleFunction, log, warn, error, warnOnce, throwAsync, probeAsync, yieldToMain, toNormalizedProjectionMatrix, toReversedProjectionMatrix, isTypedArray, ReversedDepthFuncs };

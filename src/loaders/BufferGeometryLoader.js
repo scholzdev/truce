@@ -8,7 +8,7 @@ import { InstancedBufferAttribute } from '../core/InstancedBufferAttribute.js';
 import { InterleavedBufferAttribute } from '../core/InterleavedBufferAttribute.js';
 import { InterleavedBuffer } from '../core/InterleavedBuffer.js';
 import { InstancedInterleavedBuffer } from '../core/InstancedInterleavedBuffer.js';
-import { getTypedArray, error } from '../utils.js';
+import { getTypedArray } from '../utils.js';
 
 /**
  * Class for loading geometries. The files are internally
@@ -64,15 +64,9 @@ class BufferGeometryLoader extends Loader {
 
 			} catch ( e ) {
 
-				if ( onError ) {
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-					onError( e );
-
-				} else {
-
-					error( e );
-
-				}
+				onError( e );
 
 				scope.manager.itemError( url );
 
