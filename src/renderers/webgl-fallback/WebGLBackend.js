@@ -959,8 +959,9 @@ class WebGLBackend extends Backend {
 
 			dualAttributeData.switchBuffers();
 
-
 		}
+
+		this.vertexArrayUtils.version ++;
 
 	}
 

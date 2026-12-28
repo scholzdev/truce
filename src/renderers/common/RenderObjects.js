@@ -6,7 +6,6 @@ const _chainKeys = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
 
 const isInstanced = ( buffer ) => buffer.isInstancedBufferAttribute === true || buffer.isInstancedInterleavedBuffer === true;
-const isShareable = ( renderObject ) => renderObject.getNodeBuilderState().readsObject === false && renderObject.getVertexBuffers().some( isInstanced ) === false;
 
 /**
  * This module manages the render objects of the renderer.
@@ -248,12 +247,12 @@ class RenderObjects {
 			renderObject._sourceMaterial === this.renderer._currentSourceMaterial ) {
 
 			// nothing can change until the next render call or the next epoch
-			if ( renderObject.renderId === renderId && renderObject.epoch === epoch && renderObject.copy === 0 ) return isShareable( renderObject ) === true ? renderObject : null;
+			if ( renderObject.renderId === renderId && renderObject.epoch === epoch && renderObject.copy === 0 ) return renderObject.isShareable === true ? renderObject : null;
 
 			// it can be drawn without an update
 
 			if ( epoch === 0 && ( objectTable.changed === false || renderObject.getNodeBuilderState().isObserved === true ) &&
-				renderObject.getMonitor().isUnchanged( renderObject, renderId ) === true && isShareable( renderObject ) === true ) {
+				renderObject.getMonitor().isUnchanged( renderObject, renderId ) === true && renderObject.isShareable === true ) {
 
 				renderObject.object = object;
 				renderObject.camera = camera;
@@ -276,7 +275,9 @@ class RenderObjects {
 		renderObject.passId = passId;
 		renderItem.renderObject = renderObject;
 
-		if ( isShareable( renderObject ) === false ) {
+		renderObject.isShareable = renderObject.getNodeBuilderState().readsObject === false && renderObject.getVertexBuffers().some( isInstanced ) === false;
+
+		if ( renderObject.isShareable === false ) {
 
 			renderObject.renderId = renderId;
 			renderObject.epoch = epoch;

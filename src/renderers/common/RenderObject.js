@@ -399,6 +399,14 @@ class RenderObject {
 		this.copy = 0;
 
 		/**
+		 * Whether the objects of one draw call can share this render object or not.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.isShareable = false;
+
+		/**
 		 * An event listener which is defined by `RenderObjects`. It performs
 		 * clean up tasks when `dispose()` on this render object.
 		 *

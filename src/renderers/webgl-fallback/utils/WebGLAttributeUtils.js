@@ -201,6 +201,8 @@ class WebGLAttributeUtils {
 
 		if ( backend.get( bufferAttribute ).bufferGPU !== undefined ) return;
 
+		backend.vertexArrayUtils.version ++;
+
 		const array = attribute.array;
 		const usage = attribute.usage || gl.STATIC_DRAW;
 

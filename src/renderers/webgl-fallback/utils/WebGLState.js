@@ -1321,12 +1321,12 @@ class WebGLState {
 
 		const { gl } = this;
 
-		const key = `${target}-${index}`;
+		const buffers = this.currentBoundBufferBases[ target ] || ( this.currentBoundBufferBases[ target ] = [] );
 
-		if ( this.currentBoundBufferBases[ key ] !== buffer ) {
+		if ( buffers[ index ] !== buffer ) {
 
 			gl.bindBufferBase( target, index, buffer );
-			this.currentBoundBufferBases[ key ] = buffer;
+			buffers[ index ] = buffer;
 
 			return true;
 
