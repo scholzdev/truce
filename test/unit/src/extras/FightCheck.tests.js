@@ -6,8 +6,12 @@ import { PlaneGeometry } from '../../../../src/geometries/PlaneGeometry.js';
 import { PlaneHelper } from '../../../../src/helpers/PlaneHelper.js';
 import { MeshBasicMaterial } from '../../../../src/materials/MeshBasicMaterial.js';
 import { Plane } from '../../../../src/math/Plane.js';
+import { Color } from '../../../../src/math/Color.js';
+import { Matrix4 } from '../../../../src/math/Matrix4.js';
 import { Vector3 } from '../../../../src/math/Vector3.js';
+import { BatchedMesh } from '../../../../src/objects/BatchedMesh.js';
 import { Group } from '../../../../src/objects/Group.js';
+import { InstancedMesh } from '../../../../src/objects/InstancedMesh.js';
 import { Mesh } from '../../../../src/objects/Mesh.js';
 import { Scene } from '../../../../src/scenes/Scene.js';
 
@@ -264,6 +268,95 @@ export default QUnit.module( 'Extras', () => {
 			coarse.rotation.y = fine.rotation.y = Math.PI / 2; // all of x equal
 
 			assert.throws( () => assertNoFights( scene( coarse, fine ) ) );
+
+		} );
+
+		QUnit.test( 'without depth', ( assert ) => {
+
+			const a = plane( 'a', 1, { depthWrite: false } );
+			const b = plane( 'b', 1, { depthWrite: false } );
+			assert.strictEqual( getMessage( scene( a, b ) ), '', 'neither writes depth' );
+
+			a.material.depthWrite = true;
+			assert.throws( () => assertNoFights( scene( a, b ) ), 'one of them does' );
+
+		} );
+
+		QUnit.test( 'within one mesh', ( assert ) => {
+
+			// the first two triangles once more
+
+			const geometry = new PlaneGeometry();
+			geometry.setIndex( [ ...geometry.index.array, ...geometry.index.array ] );
+			geometry.addGroup( 0, 6, 0 );
+			geometry.addGroup( 6, 6, 1 );
+
+			const sign = new Mesh( geometry, new MeshBasicMaterial() );
+			sign.name = 'sign';
+			assert.strictEqual( getMessage( scene( sign ) ), '', 'nobody can see it with one plain material' );
+
+			sign.material.vertexColors = true;
+			assert.ok( getMessage( scene( sign ) ).includes( '"sign", two surfaces of the same mesh: gap 0 at point (' ), 'vertex colors' );
+
+			sign.material = [ new MeshBasicMaterial(), new MeshBasicMaterial() ];
+			assert.ok( getMessage( scene( sign ) ).includes( 'A layer cannot fix this' ), 'two materials' );
+
+			geometry.index.array.set( [ 6, 7, 8 ].map( ( i ) => geometry.index.array[ i ] ).reverse(), 6 );
+			geometry.index.array.set( [ 9, 10, 11 ].map( ( i ) => geometry.index.array[ i ] ).reverse(), 9 );
+			geometry.index.needsUpdate = true;
+			assert.strictEqual( getMessage( scene( sign ) ), '', 'back to back' );
+
+			const smooth = plane( 'smooth', 1, { vertexColors: true }, 20 );
+			assert.strictEqual( getMessage( scene( smooth ) ), '', 'neighbouring triangles' );
+
+		} );
+
+		QUnit.test( 'instances', ( assert ) => {
+
+			const wall = plane( 'wall', 1 );
+			wall.position.x = 5;
+
+			const tiles = new InstancedMesh( new PlaneGeometry(), new MeshBasicMaterial(), 3 );
+			tiles.name = 'tiles';
+			for ( let i = 0; i < 3; i ++ ) tiles.setMatrixAt( i, new Matrix4().makeTranslation( i * 2.5, 0, 0 ) );
+
+			assert.ok( getMessage( scene( wall, tiles ) ).includes( '"wall" and "tiles" (instance 2)' ), 'with another mesh' );
+
+			wall.zLayer = 0;
+			tiles.zLayer = 1;
+			assert.strictEqual( getMessage( scene( wall, tiles ) ), '', 'layers' );
+
+			tiles.setMatrixAt( 1, new Matrix4().makeTranslation( 0.5, 0, 0 ) );
+			assert.strictEqual( getMessage( scene( wall, tiles ) ), '', 'they look the same' );
+
+			tiles.setColorAt( 0, new Color( 1, 0, 0 ) );
+			assert.ok( getMessage( scene( wall, tiles ) ).includes( '"tiles", its instances 0 and 1' ), 'with each other' );
+
+			tiles.setMatrixAt( 1, new Matrix4().makeScale( 0, 0, 0 ) );
+			assert.strictEqual( getMessage( scene( wall, tiles ) ), '', 'hidden instance' );
+
+		} );
+
+		QUnit.test( 'batched meshes', ( assert ) => {
+
+			const batch = new BatchedMesh( 3, 100, 100, new MeshBasicMaterial( { vertexColors: true } ) );
+			batch.name = 'batch';
+			const crate = batch.addGeometry( new BoxGeometry() );
+			const poster = batch.addGeometry( new PlaneGeometry( 0.5, 0.5 ) );
+
+			batch.addInstance( crate );
+			const second = batch.addInstance( poster );
+			assert.strictEqual( getMessage( scene( batch ) ), '', 'the poster is in the crate' );
+
+			batch.setMatrixAt( second, new Matrix4().makeTranslation( 0, 0, 0.5 ) );
+			assert.ok( getMessage( scene( batch ) ).includes( '"batch", its instances 0 and 1' ), 'on the crate' );
+
+			batch.setVisibleAt( second, false );
+			assert.strictEqual( getMessage( scene( batch ) ), '', 'hidden instance' );
+
+			const other = plane( 'other', 0.5 );
+			other.position.z = 0.5;
+			assert.ok( getMessage( scene( batch, other ) ).includes( '"batch" (instance 0) and "other"' ), 'with another mesh' );
 
 		} );
 
