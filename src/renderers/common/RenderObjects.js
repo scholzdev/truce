@@ -102,13 +102,13 @@ class RenderObjects {
 		this._renderObjects = new Set();
 
 		/**
-		 * The disposed render objects that were shared, by the frame in which they were disposed: the last one
-		 * with an update and the current one.
+		 * The shared render objects that were disposed, or whose geometry was disposed, during a render call.
+		 * A draw call of an unfinished pass can still use their bindings.
 		 *
 		 * @private
-		 * @type {Array<Array<RenderObject>>}
+		 * @type {Set<RenderObject>}
 		 */
-		this._disposedObjects = [[], []];
+		this._unfinishedObjects = new Set();
 
 		/**
 		 * The materials whose objects are drawn one by one, because their shader reads more of an object than the object
@@ -121,33 +121,19 @@ class RenderObjects {
 		 */
 		this._rejectedMaterials = [];
 
-		/**
-		 * The current frame ID.
-		 *
-		 * @private
-		 * @type {number}
-		 * @default -1
-		 */
-		this._frameId = - 1;
-
 	}
 
 	/**
-	 * Must be called when a new frame begins. Frees the shared render objects that were disposed before the
-	 * last frame. Until then a draw call of an unfinished pass can use their bindings, and the render object
-	 * that replaces them can use their shader and pipeline.
-	 *
-	 * @param {number} frameId - The current frame ID.
+	 * Must be called when the outermost render call is finished. Frees the shared render objects that were
+	 * disposed in the meantime.
 	 */
-	update( frameId ) {
+	finishRender() {
 
-		if ( frameId === this._frameId ) return;
+		if ( this._unfinishedObjects.size === 0 ) return;
 
-		this._frameId = frameId;
+		for ( const renderObject of this._unfinishedObjects ) this._free( renderObject );
 
-		for ( const renderObject of this._disposedObjects.shift() ) this._free( renderObject );
-
-		this._disposedObjects.push( [] );
+		this._unfinishedObjects.clear();
 
 	}
 
@@ -475,9 +461,7 @@ class RenderObjects {
 
 		}
 
-		for ( const renderObject of this._disposedObjects.flat() ) this._free( renderObject );
-
-		this._disposedObjects = [[], []];
+		this.finishRender();
 
 		this._renderObjects.clear();
 
@@ -487,7 +471,9 @@ class RenderObjects {
 	}
 
 	/**
-	 * Frees the resources of a disposed render object.
+	 * Frees the resources of a disposed render object. If only the geometry was disposed and nothing else uses the
+	 * shader or the pipeline, it keeps them until the material is disposed, because the next geometry with the
+	 * material needs them again.
 	 *
 	 * @private
 	 * @param {RenderObject} renderObject - The render object.
@@ -495,8 +481,22 @@ class RenderObjects {
 	_free( renderObject ) {
 
 		this.geometries.deleteVertexState( renderObject );
-		this.pipelines.delete( renderObject );
 		this.bindings.deleteForRender( renderObject );
+
+		if ( this._renderObjects.has( renderObject ) === true ) {
+
+			renderObject.release();
+
+			const { nodeBuilderState } = this.nodes.get( renderObject );
+			const { pipeline } = this.pipelines.get( renderObject );
+
+			if ( ( nodeBuilderState === undefined || nodeBuilderState.usedTimes > 1 ) && ( pipeline === undefined || pipeline.usedTimes > 1 ) ) renderObject.dispose();
+
+			return;
+
+		}
+
+		this.pipelines.delete( renderObject );
 		this.nodes.delete( renderObject );
 
 	}
@@ -524,14 +524,20 @@ class RenderObjects {
 
 		const renderObject = new RenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, kind );
 
-		renderObject.onDispose = () => {
+		renderObject.onRelease = () => {
 
 			chainMap.delete( renderObject.getChainArray() );
 
+			if ( kind !== null && this.renderer._openRenderCalls > 0 ) this._unfinishedObjects.add( renderObject );
+			else this._free( renderObject );
+
+		};
+
+		renderObject.onDispose = () => {
+
 			this._renderObjects.delete( renderObject );
 
-			if ( kind !== null ) this._disposedObjects[ 1 ].push( renderObject );
-			else this._free( renderObject );
+			renderObject.onRelease();
 
 		};
 

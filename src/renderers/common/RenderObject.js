@@ -431,6 +431,14 @@ class RenderObject {
 		this.onDispose = null;
 
 		/**
+		 * An event listener which is defined by `RenderObjects`. It is executed when the
+		 * geometry of a shared render object is disposed.
+		 *
+		 * @method
+		 */
+		this.onRelease = null;
+
+		/**
 		 * This flag can be used for type testing.
 		 *
 		 * @type {boolean}
@@ -461,7 +469,8 @@ class RenderObject {
 
 			if ( this.kind !== null ) {
 
-				this.dispose();
+				this.onRelease();
+				this.kind = null; // render items don't use it anymore
 				return;
 
 			}
@@ -1169,13 +1178,38 @@ class RenderObject {
 	}
 
 	/**
+	 * Drops everything that only a draw call needs, so that a removed model does not stay in memory. What is
+	 * left are the shader and the pipeline, see `RenderObjects`.
+	 */
+	release() {
+
+		this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+
+		this.object = null;
+		this.geometry = null;
+		this.scene = null;
+		this.camera = null;
+		this.drawRange = null;
+		this.group = null;
+		this.attributes = null;
+		this.vertexBuffers = null;
+		this.monitorData = null;
+
+	}
+
+	/**
 	 * Frees internal resources.
 	 */
 	dispose() {
 
-		this.object.removeEventListener( 'dispose', this.onObjectDispose );
+		if ( this.geometry !== null ) {
+
+			this.object.removeEventListener( 'dispose', this.onObjectDispose );
+			this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+
+		}
+
 		this.material.removeEventListener( 'dispose', this.onMaterialDispose );
-		this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
 
 		this.lightsNode.removeEventListener( 'dispose', this.onLightsNodeDispose );
 

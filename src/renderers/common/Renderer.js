@@ -808,8 +808,8 @@ class Renderer {
 		this._objectTableNode = new ObjectTableNode();
 
 		/**
-		 * The number of `render()` calls in progress. Unlike `_callDepth`, it still counts the
-		 * outer call while `Scene.onAfterRender()` runs.
+		 * The number of `render()` calls in progress, and of objects that `compileAsync()` prepares. Unlike
+		 * `_callDepth`, it still counts the outer call while `Scene.onAfterRender()` runs.
 		 *
 		 * @private
 		 * @type {number}
@@ -1424,6 +1424,7 @@ class Renderer {
 		}
 
 		this._callDepth ++;
+		this._openRenderCalls ++;
 
 		// node builds take their shared bind groups from the current render context
 
@@ -1459,6 +1460,8 @@ class Renderer {
 		this._restoreObjectTable();
 
 		this._precompilationState = precompilationState.previousPrecompilationState;
+
+		this._closeRenderCall();
 
 	}
 
@@ -1992,13 +1995,26 @@ class Renderer {
 
 		} finally {
 
-			this._openRenderCalls --;
+			this._closeRenderCall();
 
 		}
 
 		// a render call in Scene.onAfterRender() leaves the error to the outer one
 
 		if ( this._callDepth === - 1 && this._openRenderCalls === 0 ) this._throwNestedZLayerError();
+
+	}
+
+	/**
+	 * Must be called when a render call or the preparation of an object is finished.
+	 *
+	 * @private
+	 */
+	_closeRenderCall() {
+
+		this._openRenderCalls --;
+
+		if ( this._openRenderCalls === 0 ) this._objects.finishRender();
 
 	}
 
@@ -2329,7 +2345,6 @@ class Renderer {
 		this.drawingPipeline.begin( camera, renderContext );
 
 		this._renderLists.update( nodeFrame.frameId );
-		this._objects.update( nodeFrame.frameId );
 
 		const renderList = this._renderLists.get( scene, camera, this.lighting );
 		this.drawingPipeline.beginRenderList( renderList );
@@ -3447,6 +3462,8 @@ class Renderer {
 			this._destroyCanvasTarget( this._canvasTarget );
 
 			for ( const objectTable of this._objectTables ) objectTable.dispose();
+
+			this._objectTables = [];
 
 			this._textures.dispose();
 			this.info.dispose();

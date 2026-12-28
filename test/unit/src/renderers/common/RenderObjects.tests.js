@@ -8,19 +8,55 @@ import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
 import RenderObjects from '../../../../../src/renderers/common/RenderObjects.js';
 import { Node, NodeUpdateType } from 'three/webgpu';
 import { color, float, fog } from 'three/tsl';
-import { getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
+import { countBuiltPrograms, getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 const scene = new Scene();
 const camera = new PerspectiveCamera();
 const lightsNode = new EventDispatcher();
 const context = {};
 
-const createRenderObjects = ( freed ) => new RenderObjects(
-	{ _currentSourceMaterial: null, contextNode: { id: 0, version: 0 } },
-	{ getCacheKey: () => 0, getCustomProgramCacheKey: () => 0, delete: ( renderObject ) => freed.push( renderObject ) },
-	{ deleteVertexState: () => {}, deleteNodeAttributes: () => {} },
-	{ delete: () => {} }, { deleteForRender: () => {} }, {}
-);
+// Render objects without a GPU. All objects with the same material use the same shader.
+function createRenderObjects() {
+
+	const renderer = { _currentSourceMaterial: null, contextNode: { id: 0, version: 0 }, _openRenderCalls: 0 };
+	const shaders = new Map();
+	const freedBindings = new Set();
+
+	const getShader = ( material ) => {
+
+		if ( shaders.has( material ) === false ) shaders.set( material, { usedTimes: 0 } );
+		return shaders.get( material );
+
+	};
+
+	const nodes = {
+		getCacheKey: () => 0,
+		getCustomProgramCacheKey: () => 0,
+		get: ( { material } ) => ( { nodeBuilderState: getShader( material ) } ),
+		delete: ( { material } ) => getShader( material ).usedTimes --
+	};
+
+	const renderObjects = new RenderObjects(
+		renderer, nodes, { deleteVertexState: () => {}, deleteNodeAttributes: () => {} },
+		{ get: () => ( {} ), delete: () => {} }, { deleteForRender: ( renderObject ) => freedBindings.add( renderObject ) }, {}
+	);
+
+	const { createRenderObject } = renderObjects;
+
+	renderObjects.createRenderObject = ( ...args ) => {
+
+		const renderObject = createRenderObject.apply( renderObjects, args );
+		getShader( renderObject.material ).usedTimes ++;
+		return renderObject;
+
+	};
+
+	const get = ( mesh, kind ) => renderObjects.get( mesh, mesh.material, scene, camera, lightsNode, context, null, 'default', kind );
+	const isUsed = ( material ) => getShader( material ).usedTimes > 0;
+
+	return { renderer, renderObjects, freedBindings, get, getShader, isUsed };
+
+}
 
 // Draws meshes like the renderer with the object table, but with a fake node builder. The shaders for which
 // `readsObject( nodeBuilder )` is true read the matrix of the object in the fragment shader, which the table can't replace.
@@ -76,8 +112,7 @@ function createDrawTest( readsObject ) {
 		// Draws a frame and returns how many of the meshes can share their render object with others.
 		draw( meshes, renderContext = context, shadowMaterial = null ) {
 
-			renderObjects.update( ++ frame );
-			nodes.nodeFrame.renderId = frame;
+			nodes.nodeFrame.renderId = ++ frame;
 
 			return meshes.filter( ( mesh ) => {
 
@@ -107,59 +142,87 @@ export default QUnit.module( 'Renderers', () => {
 
 	QUnit.module( 'RenderObjects', () => {
 
-		const get = ( renderObjects, mesh, kind ) => renderObjects.get( mesh, mesh.material, scene, camera, lightsNode, context, null, 'default', kind );
+		QUnit.test( 'dispose of shared render objects', ( assert ) => {
 
-		QUnit.test( 'dispose of a shared render object', ( assert ) => {
+			const { renderObjects, freedBindings, get, getShader, isUsed } = createRenderObjects();
+			const material = new MeshBasicMaterial();
+			const mesh = new Mesh( new BoxGeometry(), material );
+			const { geometry } = mesh;
 
-			const freed = [];
-			const renderObjects = createRenderObjects( freed );
-			const mesh = new Mesh( new BoxGeometry(), new MeshBasicMaterial() );
+			const first = get( mesh, 0 );
+			assert.strictEqual( get( mesh, 0 ), first, 'reused' );
 
-			renderObjects.update( 1 );
-			const first = get( renderObjects, mesh, 0 );
-			assert.strictEqual( get( renderObjects, mesh, 0 ), first, 'reused' );
+			// the shader stays, because the next geometry with the material needs it
 
-			// replace the geometry between two frames
+			geometry.dispose();
+			assert.deepEqual( [ ...freedBindings ], [ first ], 'the bindings are freed at once' );
+			assert.true( isUsed( material ), 'the material keeps its shader' );
+			assert.deepEqual( [ first.geometry, first.object, first.scene ], [ null, null, null ], 'but no model' );
 
-			mesh.geometry.dispose();
+			const second = get( mesh, 0 );
+			assert.notStrictEqual( second, first, 'a disposed geometry is used again' );
+
 			mesh.geometry = new BoxGeometry();
+			get( mesh, 0 );
+			geometry.dispose();
+			mesh.geometry.dispose();
+			assert.strictEqual( getShader( material ).usedTimes, 1, 'one render object is enough to keep it' );
 
-			renderObjects.update( 2 );
-			const second = get( renderObjects, mesh, 0 );
-			assert.notStrictEqual( second, first, 'replaced' );
-			assert.deepEqual( freed, [], 'the shader and the pipeline can be reused' );
+			material.dispose();
+			assert.false( isUsed( material ), 'freed with the material' );
+			assert.strictEqual( renderObjects._renderObjects.size, 0, 'nothing is left' );
 
-			// the material changes while a pass is recorded
+			// the material is disposed first
 
-			mesh.material.dispose();
-			const third = get( renderObjects, mesh, 0 );
-			assert.notStrictEqual( third, second, 'replaced again' );
-			assert.deepEqual( freed, [], 'the bindings can still be in use' );
+			get( mesh, 0 );
+			material.dispose();
+			mesh.geometry.dispose();
+			assert.false( isUsed( material ), 'the other way round' );
 
-			renderObjects.update( 3 );
-			renderObjects.update( 4 );
-			assert.strictEqual( freed.length, 2, 'both are freed' );
-			assert.strictEqual( get( renderObjects, mesh, 0 ), third, 'the last one stays' );
+			// a renderer that is disposed
 
-			mesh.material.dispose();
+			get( mesh, 0 );
+			mesh.geometry.dispose();
 			renderObjects.dispose();
-			assert.strictEqual( freed.length, 3, 'freed with the renderer' );
+			assert.false( isUsed( material ), 'freed with the renderer' );
 
-			renderObjects.update( 5 );
-			renderObjects.update( 6 );
-			assert.strictEqual( new Set( freed ).size, freed.length, 'freed once' );
+		} );
+
+		QUnit.test( 'dispose of shared render objects during a render call', ( assert ) => {
+
+			const { renderer, renderObjects, freedBindings, get, isUsed } = createRenderObjects();
+			const [ a, b, c ] = [ 0, 1, 2 ].map( () => new Mesh( new BoxGeometry(), new MeshBasicMaterial() ) );
+
+			for ( const mesh of [ a, b, c ] ) get( mesh, 0 );
+
+			renderer._openRenderCalls = 1;
+			a.geometry.dispose();
+			b.material.dispose();
+			c.geometry.dispose();
+			c.material.dispose();
+			const renderObject = get( a, 0 );
+			assert.strictEqual( freedBindings.size, 0, 'a draw call can still use the bindings' );
+
+			renderer._openRenderCalls = 0;
+			renderObjects.finishRender();
+			assert.strictEqual( freedBindings.size, 3, 'freed after the render call' );
+			assert.deepEqual( [ a, b, c ].map( ( { material } ) => isUsed( material ) ), [ true, false, false ], 'shaders' );
+			assert.strictEqual( get( a, 0 ), renderObject, 'the new render object stays' );
 
 		} );
 
 		QUnit.test( 'dispose of the render object of a single object', ( assert ) => {
 
-			const freed = [];
-			const renderObjects = createRenderObjects( freed );
+			const { freedBindings, get, isUsed } = createRenderObjects();
 			const mesh = new Mesh( new BoxGeometry(), new MeshBasicMaterial() );
-			const renderObject = get( renderObjects, mesh, null );
+			const renderObject = get( mesh, null );
+
+			mesh.geometry.dispose();
+			assert.strictEqual( get( mesh, null ), renderObject, 'it does not belong to the geometry' );
 
 			mesh.material.dispose();
-			assert.deepEqual( freed, [ renderObject ], 'freed at once' );
+			assert.deepEqual( [ ...freedBindings ], [ renderObject ], 'freed with the material' );
+			assert.false( isUsed( mesh.material ), 'and its shader' );
 
 		} );
 
@@ -706,6 +769,71 @@ export default QUnit.module( 'Renderers', () => {
 					light.dispose();
 
 				}
+
+			} );
+
+			pixelTest( 'objects that come and go', async ( assert, scene, draw, renderer ) => {
+
+				const material = new MeshLambertMaterial();
+				const { memory } = renderer.info;
+
+				const spawn = () => {
+
+					const mesh = new Mesh( new PlaneGeometry( 2, 2 ), material );
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				};
+
+				const remove = ( mesh ) => {
+
+					scene.remove( mesh );
+					mesh.geometry.dispose();
+
+				};
+
+				remove( spawn() );
+				const { uniformBuffers, programs } = memory;
+
+				const built = await countBuiltPrograms( renderer, async () => {
+
+					for ( let i = 0; i < 3; i ++ ) {
+
+						const mesh = spawn();
+						await draw();
+						remove( mesh );
+
+						for ( let k = 0; k < 4; k ++ ) {
+
+							renderer.updateFrame();
+							await draw();
+
+						}
+
+					}
+
+				} );
+
+				assert.strictEqual( built, 2, 'the shaders are only built for the first one' );
+
+				// without a new frame, like pictures for an export
+
+				const pictures = [];
+
+				for ( let i = 0; i < 20; i ++ ) {
+
+					const mesh = spawn();
+					pictures.push( draw() );
+					remove( mesh );
+
+				}
+
+				await Promise.all( pictures );
+				assert.ok( memory.uniformBuffers <= uniformBuffers + 2, `the buffers are freed: ${ uniformBuffers }, ${ memory.uniformBuffers }` );
+
+				material.dispose();
+				assert.strictEqual( memory.programs, programs, 'the shaders are freed with the material' );
 
 			} );
 
