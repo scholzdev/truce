@@ -1863,7 +1863,7 @@ class Renderer {
 	 */
 	_onDeviceLost( info ) {
 
-		let errorMessage = `THREE.WebGPURenderer: ${info.api} Device Lost:\n\nMessage: ${info.message}`;
+		let errorMessage = `WebGPURenderer: ${info.api} Device Lost:\n\nMessage: ${info.message}`;
 
 		if ( info.reason ) {
 
