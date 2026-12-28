@@ -96,4 +96,4 @@ export const objectTableNormalMatrix = /*@__PURE__*/ mat3( normalColumn.xyz, obj
  * @private
  * @type {Node<float>}
  */
-export const objectTableShift = /*@__PURE__*/ normalColumn.w;
+export const objectTableShift = /*@__PURE__*/ ( Fn( () => normalColumn.w ).once() )();
