@@ -1,11 +1,11 @@
+import {
+	BoxGeometry, DataTexture, DirectionalLight, EventDispatcher, LinearSRGBColorSpace, Mesh, MeshBasicMaterial, MeshLambertMaterial, ObjectSpaceNormalMap,
+	OrthographicCamera, PerspectiveCamera, PlaneGeometry, RenderTarget, Scene, TangentSpaceNormalMap
+} from '../../../../../src/Three.Core.js';
+import NodeManager from '../../../../../src/renderers/common/nodes/NodeManager.js';
+import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
 import RenderObjects from '../../../../../src/renderers/common/RenderObjects.js';
-
-import { BoxGeometry } from '../../../../../src/geometries/BoxGeometry.js';
-import { EventDispatcher } from '../../../../../src/core/EventDispatcher.js';
-import { MeshBasicMaterial } from '../../../../../src/materials/MeshBasicMaterial.js';
-import { Mesh } from '../../../../../src/objects/Mesh.js';
-import { PerspectiveCamera } from '../../../../../src/cameras/PerspectiveCamera.js';
-import { Scene } from '../../../../../src/scenes/Scene.js';
+import { getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 const scene = new Scene();
 const camera = new PerspectiveCamera();
@@ -18,6 +18,87 @@ const createRenderObjects = ( freed ) => new RenderObjects(
 	{ deleteVertexState: () => {}, deleteNodeAttributes: () => {} },
 	{ delete: () => {} }, { deleteForRender: () => {} }, {}
 );
+
+// Draws meshes like the renderer with the object table, but with a fake node builder. The shaders for which
+// `readsObject( nodeBuilder )` is true read the matrix of the object in the fragment shader, which the table can't replace.
+function createDrawTest( readsObject ) {
+
+	const tableNode = { isTextureNode: true, getBase: () => tableNode };
+
+	const createNodeBuilder = ( object ) => ( {
+		object, context: {}, uniforms: { fragment: [] }, observer: { isUnchanged: () => false }, objectSpecific: false,
+		updateNodes: [], updateBeforeNodes: [], updateAfterNodes: [], getAttributesArray: () => [ { name: 'position' } ], getBindings: () => [],
+		build() {
+
+			test.builds ++;
+			if ( readsObject( this ) ) this.uniforms.fragment.push( { node: tableNode } );
+
+		}
+	} );
+
+	const onNodeBuilderCreated = ( nodeBuilder, renderObject ) => {
+
+		nodeBuilder.renderContext = renderObject.context;
+
+	};
+
+	const renderer = {
+		_currentSourceMaterial: null, _objectTableNode: tableNode, contextNode: { id: 0, version: 0 },
+		lighting: { enabled: false }, debug: { onNodeBuilderCreated }, getOutputRenderTarget: () => null
+	};
+
+	const nodes = new NodeManager( renderer, { createNodeBuilder } );
+	const geometries = { deleteVertexState: () => {}, getIndex: ( { geometry } ) => geometry.index };
+	const renderObjects = new RenderObjects( renderer, nodes, geometries, { delete: () => {} }, { deleteForRender: () => {} }, {} );
+	const renderItems = new Map();
+	const scene = new Scene();
+	let frame = 0;
+
+	const { createRenderObject } = renderObjects;
+
+	renderObjects.createRenderObject = ( ...args ) => {
+
+		test.created ++;
+		return createRenderObject.apply( renderObjects, args );
+
+	};
+
+	const test = {
+
+		scene,
+		builds: 0, // node builders
+		created: 0, // render objects, also the ones that were disposed
+		getCount: () => renderObjects._renderObjects.size,
+
+		// Draws a frame and returns how many of the meshes can share their render object with others.
+		draw( meshes, renderContext = context, shadowMaterial = null ) {
+
+			renderObjects.update( ++ frame );
+			nodes.nodeFrame.renderId = frame;
+
+			return meshes.filter( ( mesh ) => {
+
+				renderer._currentSourceMaterial = shadowMaterial !== null ? mesh.material : null;
+
+				if ( renderItems.has( mesh ) === false ) renderItems.set( mesh, { renderObject: null } );
+
+				const args = [ mesh, shadowMaterial || mesh.material, scene, camera, lightsNode, renderContext, null, 'default' ];
+				const run = { kind: PLAIN | ( mesh.receiveShadow ? 1 : 0 ), start: 0, list: [ renderItems.get( mesh ) ] };
+
+				if ( renderObjects.getShared( { run, epoch: frame, version: 0 }, frame, ...args ) !== null ) return true;
+
+				renderObjects.get( ...args ).getNodeBuilderState();
+				return false;
+
+			} ).length;
+
+		}
+
+	};
+
+	return test;
+
+}
 
 export default QUnit.module( 'Renderers', () => {
 
@@ -78,6 +159,174 @@ export default QUnit.module( 'Renderers', () => {
 			assert.deepEqual( freed, [ renderObject ], 'freed at once' );
 
 		} );
+
+		QUnit.test( 'shaders that read more of an object than the object table holds', ( assert ) => {
+
+			const test = createDrawTest( ( { object, material, fogNode, renderContext } ) =>
+				object.receiveShadow || material.normalMapType === ObjectSpaceNormalMap || fogNode !== null || renderContext.mrt === true
+			);
+			const { scene, draw } = test;
+
+			const material = new MeshLambertMaterial( { normalMapType: ObjectSpaceNormalMap } );
+			const meshes = [ 0, 1, 2 ].map( () => new Mesh( new BoxGeometry(), material ) );
+
+			assert.strictEqual( draw( meshes ), 0, 'three geometries with a material that reads the object' );
+			assert.strictEqual( test.getCount(), 3, 'one render object per mesh' );
+			assert.strictEqual( test.builds, 2, 'one shader with the object table and one without it' );
+
+			for ( let i = 0; i < 3; i ++ ) draw( meshes );
+			assert.strictEqual( test.created, 4, 'only the first mesh needed another render object to find out' );
+
+			meshes.push( new Mesh( new BoxGeometry(), material.clone() ) );
+			assert.strictEqual( draw( meshes ), 0, 'another material with the same shader' );
+			material.needsUpdate = true;
+			assert.strictEqual( draw( meshes ), 0, 'another version of the material' );
+			assert.deepEqual( [ test.getCount(), test.builds ], [ 4, 2 ], 'the shaders are known' );
+			assert.strictEqual( draw( meshes, context, new MeshBasicMaterial() ), 4, 'the shadow pass does not read the object' );
+
+			for ( const { material } of meshes ) {
+
+				material.normalMapType = TangentSpaceNormalMap;
+				material.needsUpdate = true;
+
+			}
+
+			assert.strictEqual( draw( meshes ), 4, 'the materials do not read the object anymore' );
+
+			scene.fogNode = { getCacheKey: () => 1 };
+			assert.strictEqual( draw( meshes ), 0, 'the fog reads the object' );
+			scene.fogNode = null;
+			assert.strictEqual( draw( meshes ), 4, 'without fog' );
+
+			assert.strictEqual( draw( meshes, { mrt: true, buildKey: 'mrt' } ), 0, 'the MRT reads the object' );
+			assert.strictEqual( draw( meshes ), 4, 'without MRT' );
+
+			meshes[ 0 ].receiveShadow = true;
+			assert.strictEqual( draw( meshes ), 3, 'the received shadow reads the object' );
+			meshes.push( new Mesh( new BoxGeometry(), material ) );
+			assert.strictEqual( draw( meshes ), 4, 'another mesh without a shadow' );
+
+			for ( const { material } of meshes ) material.dispose();
+			assert.strictEqual( test.getCount(), 0, 'nothing is left' );
+
+		} );
+
+		for ( const backend of [ 'webgpu', 'webgl' ] ) {
+
+			// `draw()` returns the red values of a row of 16 pixels, which a surface of 2 x 2 units at the origin fills.
+
+			const pixelTest = ( name, run ) => QUnit.test( `${ name } (${ backend })`, async ( assert ) => {
+
+				const renderer = await getSharedRenderer( backend );
+
+				if ( renderer === null ) {
+
+					assert.ok( true, `SKIPPED: "${ backend }" backend is not available in this environment.` );
+					return;
+
+				}
+
+				const scene = new Scene();
+				const camera = new OrthographicCamera( - 1, 1, 1, - 1, 0.1, 10 );
+				camera.position.z = 5;
+				const target = new RenderTarget( 16, 16 );
+				target.texture.colorSpace = LinearSRGBColorSpace;
+
+				const draw = async () => {
+
+					const previousTarget = renderer.getRenderTarget();
+					renderer.setRenderTarget( target );
+					renderer.render( scene, camera );
+					renderer.setRenderTarget( previousTarget );
+
+					const pixels = await renderer.readRenderTargetPixelsAsync( target, 0, 8, 16, 1 );
+					return Array.from( { length: 16 }, ( _, i ) => pixels[ i * 4 ] );
+
+				};
+
+				try {
+
+					await run( assert, scene, draw, renderer );
+
+				} finally {
+
+					target.dispose();
+
+					scene.traverse( ( { geometry, material } ) => {
+
+						if ( geometry ) geometry.dispose();
+						if ( material ) material.dispose();
+
+					} );
+
+				}
+
+			} );
+
+			pixelTest( 'object-space normal maps', async ( assert, scene, draw, renderer ) => {
+
+				const light = new DirectionalLight( 0xffffff, Math.PI );
+				light.position.z = 5;
+				scene.add( light );
+
+				// All normals point out of the plane, so both types of normal maps look the same.
+				const normalMap = new DataTexture( new Uint8Array( [ 128, 128, 255, 255 ] ), 1, 1 );
+				normalMap.needsUpdate = true;
+				const material = new MeshLambertMaterial( { normalMap, normalMapType: ObjectSpaceNormalMap } );
+
+				const add = ( x ) => {
+
+					const mesh = new Mesh( new PlaneGeometry( 1, 2 ), material );
+					mesh.position.x = x;
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				};
+
+				const left = add( - 0.5 );
+				const right = add( 0.5 );
+				let full = null;
+
+				// Turns the planes away from the light and compares their brightness with the one of a plane that faces it.
+
+				const check = async ( angles, message ) => {
+
+					[ left.rotation.y, right.rotation.y ] = angles.map( ( angle ) => angle * Math.PI / 180 );
+
+					const pixels = await draw();
+					const colors = [ pixels[ 4 ], pixels[ 12 ] ];
+					if ( full === null ) full = colors[ 0 ];
+					assert.ok( full > 200 && angles.every( ( angle, i ) => Math.abs( Math.cos( angle * Math.PI / 180 ) * full - colors[ i ] ) < 4 ), `${ message }: ${ colors }` );
+
+				};
+
+				const setType = ( type ) => {
+
+					material.normalMapType = type;
+					material.needsUpdate = true;
+
+				};
+
+				await check( [ 0, 60 ], 'object space' );
+				await check( [ 60, 30 ], 'moved' );
+
+				const count = renderer._objects._renderObjects.size;
+				add( 5 ).frustumCulled = false;
+				await check( [ 60, 30 ], 'another geometry' );
+				assert.strictEqual( renderer._objects._renderObjects.size, count + 1, 'one render object per mesh' );
+
+				setType( TangentSpaceNormalMap );
+				await check( [ 30, 60 ], 'tangent space' );
+
+				setType( ObjectSpaceNormalMap );
+				await check( [ 60, 0 ], 'object space again' );
+
+				normalMap.dispose();
+
+			} );
+
+		}
 
 	} );
 

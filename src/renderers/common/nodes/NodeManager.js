@@ -241,6 +241,23 @@ class NodeManager extends DataMap {
 	}
 
 	/**
+	 * Whether the shader of a render object that is shared with the object table reads values of the drawn object
+	 * that are not in the table. It is not built if the shader for a single object already knows it.
+	 *
+	 * @param {RenderObject} renderObject - The shared render object.
+	 * @return {boolean} Whether the shader reads other values of the object or not.
+	 */
+	readsObject( renderObject ) {
+
+		const nodeBuilderState = this.nodeBuilderCache.get( - this.getForRenderCacheKey( renderObject ) );
+
+		if ( nodeBuilderState !== undefined && nodeBuilderState.readsObject === true ) return true;
+
+		return renderObject.getNodeBuilderState().readsObject;
+
+	}
+
+	/**
 	 * Deletes the given object from the internal data map
 	 *
 	 * @param {any} object - The object to delete.

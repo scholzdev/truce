@@ -1035,8 +1035,6 @@ class RenderObject {
 
 		cacheKey += object.receiveShadow + ',';
 
-		if ( this.kind !== null ) cacheKey += 'table,';
-
 		return hashString( cacheKey );
 
 	}
@@ -1157,13 +1155,16 @@ class RenderObject {
 	}
 
 	/**
-	 * Returns the render object's cache key.
+	 * Returns the render object's cache key. The shader that reads the object table has the negative key of the
+	 * shader for a single object.
 	 *
 	 * @return {number} The cache key.
 	 */
 	getCacheKey() {
 
-		return this.getMaterialCacheKey() + this.getDynamicCacheKey();
+		const cacheKey = this.getMaterialCacheKey() + this.getDynamicCacheKey();
+
+		return this.kind !== null ? - cacheKey : cacheKey;
 
 	}
 

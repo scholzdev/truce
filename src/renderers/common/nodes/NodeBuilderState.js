@@ -117,7 +117,7 @@ class NodeBuilderState {
 
 		/**
 		 * Whether the shader reads values of the drawn object that are not in the object table.
-		 * Only set if the shader reads the table.
+		 * Only set if the shader reads the table, or if it is used instead of such a shader.
 		 *
 		 * @type {boolean}
 		 * @default false

@@ -4,6 +4,7 @@ import RenderObject from './RenderObject.js';
 
 const _chainKeys = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
+const _rejectedKeys = [ null, null, null, null ];
 
 const isInstanced = ( buffer ) => buffer.isInstancedBufferAttribute === true || buffer.isInstancedInterleavedBuffer === true;
 
@@ -93,6 +94,17 @@ class RenderObjects {
 		 * @type {Array<Array<RenderObject>>}
 		 */
 		this._disposedObjects = [[], []];
+
+		/**
+		 * The materials whose objects are drawn one by one, because their shader reads more of an object than the object
+		 * table holds. There is a chain map for each kind of objects. Its keys (the render context, the lights node, the
+		 * material of the pass and the one of the object) and its values (the state of the lights, the environment, the
+		 * fog and the material) are everything this depends on. Only a custom node could make it depend on the geometry.
+		 *
+		 * @private
+		 * @type {Array<ChainMap>}
+		 */
+		this._rejectedMaterials = [];
 
 		/**
 		 * The current frame ID.
@@ -306,16 +318,42 @@ class RenderObjects {
 
 			renderObject = this._update( renderObject, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId + kind, kind );
 
+		} else if ( this._isRejected( material, scene, lightsNode, renderContext, kind ) === true ) {
+
+			renderObject = null;
+
 		} else {
 
 			renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId + kind, kind );
 
 		}
 
-		renderObject.passId = passId;
+		// the shader of a new render object can read more of the object than the table holds
+
+		if ( renderObject !== null && renderObject.epoch === - 1 && this.nodes.readsObject( renderObject ) === true ) {
+
+			// remember it for the other geometries with this material
+
+			const objectMaterial = this.renderer._currentSourceMaterial || material;
+			const chainMap = this._rejectedMaterials[ kind ] || ( this._rejectedMaterials[ kind ] = new ChainMap() );
+
+			chainMap.set( [ renderContext, lightsNode, material, objectMaterial ], this.nodes.getCacheKey( scene, lightsNode ) + objectMaterial.version );
+
+			// and for the other materials with this shader
+
+			this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ).getNodeBuilderState().readsObject = true;
+
+			renderObject.dispose();
+			renderObject = null;
+
+		}
+
 		renderItem.renderObject = renderObject;
 
-		renderObject.isShareable = renderObject.getNodeBuilderState().readsObject === false && renderObject.getVertexBuffers().some( isInstanced ) === false;
+		if ( renderObject === null ) return null;
+
+		renderObject.passId = passId;
+		renderObject.isShareable = renderObject.getVertexBuffers().some( isInstanced ) === false;
 
 		if ( renderObject.isShareable === false ) {
 
@@ -344,6 +382,38 @@ class RenderObjects {
 		// a callback can change the side without a new version of the material, but the shader depends on it
 
 		return this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ renderObject.copy }-${ material.side }`, kind );
+
+	}
+
+	/**
+	 * Whether the objects with the given material have to be drawn one by one, see `_rejectedMaterials`.
+	 *
+	 * @private
+	 * @param {Material} material - The material.
+	 * @param {Scene} scene - The scene.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @param {number} kind - The kind of the objects.
+	 * @return {boolean} Whether the material was rejected or not.
+	 */
+	_isRejected( material, scene, lightsNode, renderContext, kind ) {
+
+		const chainMap = this._rejectedMaterials[ kind ];
+
+		if ( chainMap === undefined ) return false;
+
+		const objectMaterial = this.renderer._currentSourceMaterial || material;
+
+		_rejectedKeys[ 0 ] = renderContext;
+		_rejectedKeys[ 1 ] = lightsNode;
+		_rejectedKeys[ 2 ] = material;
+		_rejectedKeys[ 3 ] = objectMaterial;
+
+		const rejectedState = chainMap.get( _rejectedKeys );
+
+		_rejectedKeys.fill( null );
+
+		return rejectedState !== undefined && rejectedState === this.nodes.getCacheKey( scene, lightsNode ) + objectMaterial.version;
 
 	}
 
@@ -377,6 +447,7 @@ class RenderObjects {
 		this._renderObjects.clear();
 
 		this._chainMaps = {};
+		this._rejectedMaterials = [];
 
 	}
 
