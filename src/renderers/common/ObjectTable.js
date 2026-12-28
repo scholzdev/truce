@@ -38,7 +38,7 @@ function isPlainMesh( { object, geometry, clippingContext } ) {
 
 	return object.isMesh === true && object.count === 1 && object.geometry === geometry &&
 		object.isSkinnedMesh !== true && object.isInstancedMesh !== true && object.isBatchedMesh !== true &&
-		object.static !== true && object.occlusionTest !== true && hasCallback( object ) === false &&
+		object.occlusionTest !== true && hasCallback( object ) === false &&
 		( object.children.length === 0 || nthDecal( object, 0 ) === null ) &&
 		geometry.isInstancedBufferGeometry !== true && geometry.indirect === null &&
 		morphAttributes.position === undefined && morphAttributes.normal === undefined && morphAttributes.color === undefined &&

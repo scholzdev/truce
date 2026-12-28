@@ -595,6 +595,43 @@ export default QUnit.module( 'Renderers', () => {
 
 			} );
 
+			pixelTest( 'static objects share a draw call', async ( assert, scene, draw, renderer ) => {
+
+				const meshes = createRow( scene );
+				const [ a, b, c, d ] = meshes;
+				const { material } = a;
+				a.static = b.static = d.static = true; // the first one speaks for all
+
+				const check = async ( colors, message ) => {
+
+					renderer.updateFrame(); // the counters begin at 0
+					const pixels = draw();
+					const { drawCalls } = renderer.info.render;
+					assert.deepEqual( await pixels, toPixels( colors ), message );
+					assert.strictEqual( drawCalls, 1, `${ message }: draw calls` );
+
+				};
+
+				await check( [ 255, 255, 255, 255 ], 'static objects and another one' );
+				await check( [ 255, 255, 255, 255 ], 'nothing changed' );
+
+				material.color.setRGB( 0.2, 0, 0 );
+				await check( [ 51, 51, 51, 51 ], 'another color' );
+
+				material.color.setRGB( 0.4, 0, 0 );
+				material.needsUpdate = true;
+				await check( [ 102, 102, 102, 102 ], 'another version of the material' );
+
+				c.position.y = 5;
+				await check( [ 102, 102, 0, 102 ], 'the other one moves' );
+
+				// not promised, but better than a hole in the picture
+
+				a.position.x = 0.25;
+				await check( [ 0, 102, 102, 102 ], 'a static object moves' );
+
+			} );
+
 			pixelTest( 'a callback replaces an attribute', async ( assert, scene, draw ) => {
 
 				const [ a, b, c, d ] = createRow( scene );

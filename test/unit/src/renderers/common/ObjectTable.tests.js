@@ -150,6 +150,7 @@ export default QUnit.module( 'Renderers', () => {
 			};
 
 			assert.true( isPlain( createItem( 0 ) ), 'mesh' );
+			assert.true( isPlain( createItem( 0, { static: true } ) ), 'static mesh' );
 			assert.false( isPlain( createItem( 0, { onBeforeRender() {} } ) ), 'callback' );
 			assert.false( isPlain( createItem( 0, { isSkinnedMesh: true } ) ), 'skinning' );
 			assert.false( isPlain( createItem( 0, { occlusionTest: true } ) ), 'occlusion test' );

@@ -1387,7 +1387,9 @@ class NodeMaterialObserver {
 
 		}
 
-		const isStatic = renderObject.object.static === true;
+		// a shared render object also draws objects that are not static, and only has to be compared once for all of them
+
+		const isStatic = renderObject.kind === null && renderObject.object.static === true;
 		const isBundle = renderObject.bundle !== null && renderObject.bundle.static === true && renderObjectData.version === renderObject.bundle.version;
 
 		if ( isStatic || isBundle )
