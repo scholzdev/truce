@@ -6167,11 +6167,20 @@ class RenderObject {
 		this.context = renderContext;
 
 		/**
-		 * The 3D object's geometry.
+		 * The 3D object's geometry. `null` if the render object is not used at the moment, see {@link RenderObject#forgetGeometry}.
 		 *
-		 * @type {BufferGeometry}
+		 * @type {?BufferGeometry}
 		 */
 		this.geometry = object.geometry;
+
+		/**
+		 * The geometry of a shared render object that is not used at the moment.
+		 *
+		 * @private
+		 * @type {?WeakRef<BufferGeometry>}
+		 * @default null
+		 */
+		this._geometryReference = null;
 
 		/**
 		 * The geometry's version. Incremented whenever the geometry is updated.
@@ -6293,6 +6302,15 @@ class RenderObject {
 		this.passId = null;
 
 		/**
+		 * Identifies the shared render objects with the same material, pass and attributes. Only the last one whose geometry
+		 * was disposed is kept, see `RenderObjects`.
+		 *
+		 * @type {?string}
+		 * @default null
+		 */
+		this.slot = null;
+
+		/**
 		 * The initial node cache key.
 		 *
 		 * @type {number}
@@ -6406,6 +6424,14 @@ class RenderObject {
 		this.epoch = -1;
 
 		/**
+		 * The value of `renderId` when `RenderObjects` checked the last time whether it is still used.
+		 *
+		 * @type {?number}
+		 * @default null
+		 */
+		this.checkedRenderId = null;
+
+		/**
 		 * The index of the copy that is used in the epoch.
 		 *
 		 * @type {number}
@@ -6468,11 +6494,17 @@ class RenderObject {
 
 			if ( this.kind !== null ) {
 
+				if ( this.geometry !== null ) this._geometries.deleteNodeAttributes( this );
+
 				this.onRelease();
 				this.kind = null; // render items don't use it anymore
 				return;
 
 			}
+
+			// another listener has disposed the geometry a second time
+
+			if ( this.geometry === null ) return;
 
 			this._geometries.deleteNodeAttributes( this );
 			this._geometries.deleteVertexState( this );
@@ -6655,7 +6687,7 @@ class RenderObject {
 	 */
 	getChainArray() {
 
-		const key = this.kind !== null ? this.geometry : this.object;
+		const key = this.kind !== null ? this._getGeometry() : this.object;
 
 		if ( this._sourceMaterial !== null ) {
 
@@ -6677,9 +6709,10 @@ class RenderObject {
 
 		// exchanging the geometry means we must move the dipose handler to the new geometry
 
-		this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+		if ( this.geometry !== null ) this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
 
 		this.geometry = geometry;
+		this._geometryReference = null;
 
 		this.geometry.addEventListener( 'dispose', this.onGeometryDispose );
 
@@ -7055,7 +7088,7 @@ class RenderObject {
 	 */
 	get needsGeometryUpdate() {
 
-		if ( this.geometry.id !== this.object.geometry.id ) return true;
+		if ( this.geometry === null || this.geometry.id !== this.object.geometry.id ) return true;
 
 		if ( this.attributes !== null ) {
 
@@ -7177,12 +7210,26 @@ class RenderObject {
 	}
 
 	/**
-	 * Drops everything that only a draw call needs, so that a removed model does not stay in memory. What is
-	 * left are the shader and the pipeline, see `RenderObjects`.
+	 * Returns the geometry, also if the render object is not used at the moment.
+	 *
+	 * @private
+	 * @return {BufferGeometry|undefined} The geometry. `undefined` if it does not exist anymore.
 	 */
-	release() {
+	_getGeometry() {
 
-		this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+		if ( this.geometry !== null ) return this.geometry;
+
+		return this._geometryReference !== null ? this._geometryReference.deref() : undefined;
+
+	}
+
+	/**
+	 * Drops the references to the geometry and to everything else that leads to a model, so that it does not stay in memory
+	 * if an app forgets it without a `dispose()`. `setGeometry()` has to be called before the render object is used again.
+	 */
+	forgetGeometry() {
+
+		this._geometryReference = new WeakRef( this.geometry );
 
 		this.object = null;
 		this.geometry = null;
@@ -7192,6 +7239,22 @@ class RenderObject {
 		this.group = null;
 		this.attributes = null;
 		this.vertexBuffers = null;
+
+	}
+
+	/**
+	 * Drops everything that only a draw call needs, after the geometry was disposed. What is left are the shader and
+	 * the pipeline, see `RenderObjects`.
+	 */
+	release() {
+
+		if ( this.geometry !== null ) this.forgetGeometry();
+
+		const geometry = this._getGeometry();
+
+		if ( geometry !== undefined ) geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+
+		this._geometryReference = null;
 		this.monitorData = null;
 
 	}
@@ -7201,12 +7264,10 @@ class RenderObject {
 	 */
 	dispose() {
 
-		if ( this.geometry !== null ) {
+		const geometry = this._getGeometry();
 
-			this.object.removeEventListener( 'dispose', this.onObjectDispose );
-			this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
-
-		}
+		if ( geometry !== undefined ) geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+		if ( this.object !== null ) this.object.removeEventListener( 'dispose', this.onObjectDispose );
 
 		this.material.removeEventListener( 'dispose', this.onMaterialDispose );
 
@@ -7230,6 +7291,10 @@ class RenderObject {
 const _chainKeys$3 = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
 const _rejectedKeys = [ null, null, null, null ];
+
+// when to look for geometries that are not used anymore, see `_checkGeometries()`
+const NEW_OBJECTS_PER_CHECK = 32;
+const RENDER_CALLS_PER_CHECK = 60;
 
 /**
  * Whether objects with the given attribute need their own render objects. An instanced attribute would be read with
@@ -7326,13 +7391,57 @@ class RenderObjects {
 		this._renderObjects = new Set();
 
 		/**
-		 * The shared render objects that were disposed, or whose geometry was disposed, during a render call.
-		 * A draw call of an unfinished pass can still use their bindings.
+		 * The render objects that were disposed, or whose geometry was disposed, during a render call. A draw call of an
+		 * unfinished pass can still use their bindings.
 		 *
 		 * @private
 		 * @type {Set<RenderObject>}
 		 */
 		this._unfinishedObjects = new Set();
+
+		/**
+		 * The render objects without a geometry that only keep a shader and a pipeline for the next geometry with
+		 * their material, see `_free()`.
+		 *
+		 * @private
+		 * @type {Map<string,RenderObject>}
+		 */
+		this._keptObjects = new Map();
+
+		/**
+		 * The number of shared render objects that were created since the last check of the geometries.
+		 *
+		 * @private
+		 * @type {number}
+		 * @default 0
+		 */
+		this._newObjects = 0;
+
+		/**
+		 * The number of render calls since the last check of the geometries.
+		 *
+		 * @private
+		 * @type {number}
+		 * @default 0
+		 */
+		this._renderCalls = 0;
+
+		/**
+		 * Whether there were new shared render objects before the last check of the geometries.
+		 *
+		 * @private
+		 * @type {boolean}
+		 * @default false
+		 */
+		this._needsAnotherCheck = false;
+
+		/**
+		 * Frees the shared render objects that are not used at the moment when the browser has collected their geometry.
+		 *
+		 * @private
+		 * @type {FinalizationRegistry}
+		 */
+		this._registry = new FinalizationRegistry( ( renderObject ) => renderObject.onGeometryDispose() );
 
 		/**
 		 * The materials whose objects are drawn one by one, because their shader reads more of an object than the object
@@ -7348,16 +7457,62 @@ class RenderObjects {
 	}
 
 	/**
-	 * Must be called when the outermost render call is finished. Frees the shared render objects that were
-	 * disposed in the meantime.
+	 * Must be called when the outermost render call is finished. Frees the render objects that were disposed in
+	 * the meantime.
 	 */
 	finishRender() {
 
-		if ( this._unfinishedObjects.size === 0 ) return;
+		if ( this._unfinishedObjects.size > 0 ) {
 
-		for ( const renderObject of this._unfinishedObjects ) this._free( renderObject );
+			for ( const renderObject of this._unfinishedObjects ) this._free( renderObject );
 
-		this._unfinishedObjects.clear();
+			this._unfinishedObjects.clear();
+
+		}
+
+		this._renderCalls ++;
+
+		if ( this._newObjects >= NEW_OBJECTS_PER_CHECK || ( this._renderCalls >= RENDER_CALLS_PER_CHECK && ( this._newObjects > 0 || this._needsAnotherCheck === true ) ) ) {
+
+			this._checkGeometries();
+
+		}
+
+	}
+
+	/**
+	 * A shared render object belongs to a geometry, so an object that gets one new geometry after the other leaves many of
+	 * them behind. If the app forgets the geometries without a `dispose()`, they must not stay in memory. That's why the
+	 * render objects that were not used since the last check let go of their geometry. If it is used again, only a few
+	 * references have to be restored.
+	 *
+	 * Without new render objects, there is nothing that could pile up, so there are no checks either.
+	 *
+	 * @private
+	 */
+	_checkGeometries() {
+
+		this._needsAnotherCheck = this._newObjects > 0;
+		this._newObjects = 0;
+		this._renderCalls = 0;
+
+		for ( const renderObject of this._renderObjects ) {
+
+			const { kind, geometry, renderId } = renderObject;
+
+			if ( kind === null || geometry === null ) continue;
+
+			if ( renderObject.checkedRenderId === renderId ) {
+
+				this.geometries.deleteVertexState( renderObject );
+				renderObject.forgetGeometry();
+				this._registry.register( geometry, renderObject, renderObject );
+
+			}
+
+			renderObject.checkedRenderId = renderId;
+
+		}
 
 	}
 
@@ -7449,6 +7604,7 @@ class RenderObjects {
 		// update references
 
 		renderObject.object = object;
+		renderObject.scene = scene;
 		renderObject.camera = camera;
 
 		// clipping and geometry updates
@@ -7456,6 +7612,8 @@ class RenderObjects {
 		renderObject.updateClipping( clippingContext );
 
 		if ( renderObject.needsGeometryUpdate ) {
+
+			if ( renderObject.geometry === null ) this._registry.unregister( renderObject );
 
 			renderObject.setGeometry( object.geometry );
 
@@ -7695,9 +7853,10 @@ class RenderObjects {
 	}
 
 	/**
-	 * Frees the resources of a disposed render object. If only the geometry was disposed and nothing else uses the
-	 * shader or the pipeline, it keeps them until the material is disposed, because the next geometry with the
-	 * material needs them again.
+	 * Frees the resources of a disposed render object. If only the geometry was disposed, it keeps the shader and the
+	 * pipeline until the material is disposed, because the next geometry with the material needs them again. The next
+	 * one that is kept for the same purpose replaces it. They would pile up otherwise, because each new light leads to
+	 * another shader, which also keeps the light and its scene in memory.
 	 *
 	 * @private
 	 * @param {RenderObject} renderObject - The render object.
@@ -7711,14 +7870,19 @@ class RenderObjects {
 
 			renderObject.release();
 
-			const { nodeBuilderState } = this.nodes.get( renderObject );
-			const { pipeline } = this.pipelines.get( renderObject );
+			const { slot } = renderObject;
+			const keptObject = this._keptObjects.get( slot );
 
-			if ( ( nodeBuilderState === undefined || nodeBuilderState.usedTimes > 1 ) && ( pipeline === undefined || pipeline.usedTimes > 1 ) ) renderObject.dispose();
+			this._keptObjects.set( slot, renderObject );
+
+			if ( keptObject !== undefined ) keptObject.dispose();
 
 			return;
 
 		}
+
+		if ( this._keptObjects.get( renderObject.slot ) === renderObject ) this._keptObjects.delete( renderObject.slot );
+
 
 		this.pipelines.delete( renderObject );
 		this.nodes.delete( renderObject );
@@ -7752,7 +7916,9 @@ class RenderObjects {
 
 			chainMap.delete( renderObject.getChainArray() );
 
-			if ( kind !== null && this.renderer._openRenderCalls > 0 ) this._unfinishedObjects.add( renderObject );
+			this._registry.unregister( renderObject );
+
+			if ( this.renderer._openRenderCalls > 0 ) this._unfinishedObjects.add( renderObject );
 			else this._free( renderObject );
 
 		};
@@ -7766,6 +7932,16 @@ class RenderObjects {
 		};
 
 		this._renderObjects.add( renderObject );
+
+		if ( kind !== null ) {
+
+			const { _sourceMaterial, initialGeometryCacheKey } = renderObject;
+
+			renderObject.slot = `${ passId }-${ material.id }-${ _sourceMaterial !== null ? _sourceMaterial.id : '' }-${ renderContext.id }-${ initialGeometryCacheKey }`;
+
+			this._newObjects ++;
+
+		}
 
 		return renderObject;
 
@@ -10066,13 +10242,46 @@ class Bindings extends DataMap {
 	deleteForRender( renderObject ) {
 
 		// a render object that was never drawn doesn't use its bindings
-		if ( this.has( renderObject ) === false ) return;
+
+		if ( this.has( renderObject ) === false ) {
+
+			const { nodeBuilderState } = this.nodes.get( renderObject );
+
+			if ( nodeBuilderState !== undefined && nodeBuilderState.usedTimes === 1 ) this._deleteUnusedBindGroups( nodeBuilderState.bindings );
+
+			return;
+
+		}
 
 		const bindings = renderObject.getBindings();
 
 		this._destroyBindings( bindings );
 
 		this.delete( renderObject );
+
+	}
+
+	/**
+	 * Building a shader already adds its shared bind groups to the cache. This method removes them again if no draw
+	 * call has used them.
+	 *
+	 * @private
+	 * @param {Array<BindGroup>} bindings - The bind groups of the shader.
+	 */
+	_deleteUnusedBindGroups( bindings ) {
+
+		for ( const bindGroup of bindings ) {
+
+			if ( this.has( bindGroup ) === false ) continue;
+
+			const { bindGroup: usedBindGroup, renderContext, cacheKey } = this.get( bindGroup );
+
+			if ( usedBindGroup !== undefined || cacheKey === undefined ) continue;
+
+			this._sharedBindGroups.get( renderContext ).delete( cacheKey );
+			this.delete( bindGroup );
+
+		}
 
 	}
 
@@ -21232,6 +21441,8 @@ class ClippingContext {
 
 			}
 
+			update = true;
+
 		}
 
 		const srcClippingPlanes = clippingGroup.clippingPlanes;
@@ -27638,6 +27849,8 @@ class Renderer {
 
 		this._animation.start();
 
+		const callDepth = this._callDepth;
+
 		this._openRenderCalls ++;
 
 		try {
@@ -27645,6 +27858,8 @@ class Renderer {
 			this._renderScene( scene, camera );
 
 		} finally {
+
+			this._callDepth = callDepth; // a callback can throw an error
 
 			this._closeRenderCall();
 
@@ -30299,9 +30514,10 @@ class Renderer {
 	 * @param {?{start: number, count: number}} group - Only relevant for objects using multiple materials.
 	 * @param {ClippingContext} clippingContext - The clipping context.
 	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {boolean} [isRepeated=false] - Whether the method is called again after a nested render call.
 	 * @return {boolean} Whether the objects were drawn. If not, they have to be drawn one by one.
 	 */
-	_renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId ) {
+	_renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId, isRepeated = false ) {
 
 		if ( objectTable.stale === true && objectTable.run.epoch !== objectTable.epoch && this._updateRun( objectTable ) === false ) return false;
 
@@ -30331,11 +30547,19 @@ class Renderer {
 
 			if ( objectTable.epoch !== epoch ) {
 
-				const isDrawn = this._renderRun( ...arguments );
+				if ( isRepeated === false ) {
 
-				if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
+					const isDrawn = this._renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId, true );
 
-				return isDrawn;
+					if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
+
+					return isDrawn;
+
+				}
+
+				// the nodes do that at each refresh, so another one would never come to an end
+
+				if ( this._updateRun( objectTable ) === false ) return false;
 
 			}
 
@@ -35373,6 +35597,8 @@ class WebGLVertexArrayUtils {
 
 		ownerData.vaoKey = undefined;
 		ownerData.vaoVersion = undefined;
+		ownerData.vaoAttributes = undefined;
+		ownerData.vaoIndex = undefined;
 		ownerData.vaoGPU = undefined;
 		ownerData.vertexBuffers = undefined;
 		ownerData.indexBuffer = undefined;
@@ -55304,6 +55530,23 @@ class WebGPUBackend extends Backend {
 			colorFormat: utils.getCurrentColorFormats( renderContext ).join(),
 			depthStencilFormat: utils.getCurrentDepthStencilFormat( renderContext )
 		};
+
+	}
+
+	/**
+	 * Drops the vertex buffers of the last draw call of the given render object, otherwise they would stay in memory
+	 * as long as the render object.
+	 *
+	 * @param {RenderObject} renderObject - The render object.
+	 */
+	deleteVertexState( renderObject ) {
+
+		const data = this.get( renderObject );
+
+		data.vertexBuffers = undefined;
+		data.vertexBuffersData = undefined;
+		data.index = undefined;
+		data.indexData = undefined;
 
 	}
 
