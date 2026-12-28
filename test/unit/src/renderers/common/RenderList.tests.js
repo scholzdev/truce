@@ -223,6 +223,76 @@ export default QUnit.module( 'Renderers', () => {
 
 		} );
 
+		QUnit.test( 'objects enter and leave the view', ( assert ) => {
+
+			let seed = 1;
+			const random = ( n ) => Math.floor( ( seed = seed * 16807 % 2147483647 ) / 2147483647 * n );
+
+			const meshes = Array.from( { length: 1000 }, ( _, i ) => createMesh( `${ i }`, i % 2, materials[ random( 2 ) ] ) );
+			for ( let i = 0; i < 1000; i += 10 ) meshes[ i ] = createMesh( `${ i }`, 0, materials ); // several items
+
+			const { groups } = geometries[ 0 ];
+			geometries[ 0 ].groups = [ { materialIndex: 0 }, { materialIndex: 1 } ];
+
+			const { sort: arraySort } = Array.prototype;
+			let comparisons = 0;
+
+			// returns the number of comparisons per item, and the order
+
+			const sortFrame = ( renderList, depths, inView ) => {
+
+				comparisons = 0;
+				Array.prototype.sort = function ( compare ) {
+
+					return arraySort.call( this, ( a, b ) => {
+
+						comparisons ++;
+						return compare( a, b );
+
+					} );
+
+				};
+
+				const entries = meshes.map( ( mesh, i ) => [ mesh, depths[ i ] ] ).filter( ( _, i ) => inView( i ) );
+				const order = sort( entries, 'opaque', renderList );
+				Array.prototype.sort = arraySort;
+
+				return { order, comparisons: comparisons / renderList.opaque.length };
+
+			};
+
+			try {
+
+				const renderList = createList();
+				const depths = meshes.map( () => random( 500 ) );
+
+				assert.ok( sortFrame( renderList, depths, ( i ) => i < 900 ).comparisons > 5, 'the first frame' );
+				assert.ok( sortFrame( renderList, depths, ( i ) => i < 900 ).comparisons < 2, 'the same view' );
+
+				for ( let frame = 0; frame < 20; frame ++ ) {
+
+					// some leave the view, others enter it or move, and one gets another material
+
+					const start = frame * 5;
+					const inView = ( i ) => i >= start && i < start + 900 + frame % 3 && i % 97 !== frame;
+					depths[ random( 1000 ) ] = random( 500 );
+					if ( frame % 5 === 4 ) meshes[ start + 1 ].material = materials[ random( 2 ) ];
+
+					const { order, comparisons } = sortFrame( renderList, depths, inView );
+					assert.ok( comparisons < 3, `frame ${ frame }: ${ comparisons.toFixed( 1 ) } comparisons per item` );
+					assert.strictEqual( order, sortFrame( createList(), depths, inView ).order, `frame ${ frame }: the order of a new list` );
+
+				}
+
+			} finally {
+
+				Array.prototype.sort = arraySort;
+				geometries[ 0 ].groups = groups;
+
+			}
+
+		} );
+
 		QUnit.test( 'object tables', ( assert ) => {
 
 			const lists = new RenderLists();

@@ -9,6 +9,11 @@ const DEPTH_STEPS_PER_OCTAVE = 2;
 
 const CUBE_FACES = 6;
 
+const _places = /*@__PURE__*/ new Map();
+
+const getObject = ( { object } ) => object;
+const isItem = ( item ) => item !== null;
+
 /**
  * Default sorting function for opaque render items. It makes neighbors of the items that the object table can
  * draw with one draw call, a batch. `RenderList._sortBatches()` then sorts the batches.
@@ -406,6 +411,15 @@ class RenderList {
 		this._sortedItems = [];
 
 		/**
+		 * The objects of the sorted opaque items of the last frame, `null` as long as the same objects are pushed again.
+		 *
+		 * @private
+		 * @type {?Array<Object3D>}
+		 * @default null
+		 */
+		this._sortedObjects = null;
+
+		/**
 		 * The parts of the sorted opaque items that can be drawn with one draw call. They are reused.
 		 *
 		 * @private
@@ -458,6 +472,8 @@ class RenderList {
 		this.lightsArray.length = 0;
 
 		this.occlusionQueryCount = 0;
+
+		this._sortedObjects = null; // a list that is sorted in another way does not use it
 
 		return this;
 
@@ -515,6 +531,10 @@ class RenderList {
 			this.renderItems[ this.renderItemsIndex ] = renderItem;
 
 		} else {
+
+			// the items get other objects from here on, so this is the last chance to remember the order
+
+			if ( renderItem.object !== object && this._sortedObjects === null ) this._sortedObjects = this._sortedItems.map( getObject );
 
 			// a render object of another geometry or material can't be used again, it would only keep removed objects in memory
 
@@ -722,7 +742,7 @@ class RenderList {
 
 	/**
 	 * Sorts the opaque render items into batches and the batches front to back. Both sorts start with the order
-	 * of the last frame if it holds the same entries, because an almost sorted array sorts in linear time.
+	 * of the last frame, because an almost sorted array sorts in linear time.
 	 *
 	 * @private
 	 */
@@ -732,10 +752,10 @@ class RenderList {
 
 		this._setSections();
 
-		if ( opaque.length !== pushed.length || opaque.some( ( item, i ) => item !== pushed[ i ] ) ) {
+		if ( this._sortedObjects !== null || opaque.length !== pushed.length || opaque.some( ( item, i ) => item !== pushed[ i ] ) ) {
 
 			this._pushedItems = opaque.slice();
-			this._sortedItems = opaque.slice();
+			this._sortedItems = this._getLastOrder();
 
 		}
 
@@ -773,6 +793,42 @@ class RenderList {
 			for ( let i = start; i < end; i ++ ) opaque[ index ++ ] = items[ i ];
 
 		}
+
+	}
+
+	/**
+	 * Returns the opaque render items in the order in which their objects were drawn in the last frame, followed by
+	 * the ones that were not in view.
+	 *
+	 * @private
+	 * @return {Array<Object>} The render items.
+	 */
+	_getLastOrder() {
+
+		const { opaque } = this;
+		const objects = this._sortedObjects || this._sortedItems.map( getObject );
+
+		for ( let i = 0, l = objects.length; i < l; i ++ ) _places.set( objects[ i ], i );
+
+		const known = new Array( objects.length ).fill( null );
+		const others = [];
+
+		for ( let i = 0, l = opaque.length; i < l; i ++ ) {
+
+			const item = opaque[ i ];
+			const place = _places.get( item.object );
+
+			// an object with several materials has several items
+
+			if ( place !== undefined && known[ place ] === null ) known[ place ] = item;
+			else others.push( item );
+
+		}
+
+		_places.clear();
+		this._sortedObjects = null;
+
+		return known.filter( isItem ).concat( others );
 
 	}
 
@@ -853,6 +909,8 @@ class RenderList {
 		this.transparentDoublePass.length = 0;
 		this.transparent.length = 0;
 		this.bundles.length = 0;
+
+		this._sortedObjects = null;
 
 		for ( const objectTable of this._objectTables.values() ) objectTable.dispose();
 
