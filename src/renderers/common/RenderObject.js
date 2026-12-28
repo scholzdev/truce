@@ -1,6 +1,7 @@
 import { hashArray, hashString } from '../../nodes/core/NodeUtils.js';
 import { hasZLayerShift } from '../../nodes/accessors/ZLayer.js';
 import { nthDecal } from '../../objects/Decal.js';
+import BindingsUse from './BindingsUse.js';
 
 let _id = 0;
 const _protoKeysCache = new WeakMap();
@@ -433,12 +434,29 @@ class RenderObject {
 		this.checkedRenderId = null;
 
 		/**
-		 * The index of the copy that is used in the epoch.
+		 * How the bindings of the material are used. Only relevant if the render object is shared, see {@link RenderObject#getUse}.
+		 *
+		 * @type {?BindingsUse}
+		 * @default null
+		 */
+		this.materialUse = null;
+
+		/**
+		 * How the bindings of this render object are used.
+		 *
+		 * @private
+		 * @type {?BindingsUse}
+		 * @default null
+		 */
+		this._use = null;
+
+		/**
+		 * The version of the bindings at the last refresh of the shared render object.
 		 *
 		 * @type {number}
-		 * @default 0
+		 * @default -1
 		 */
-		this.copy = 0;
+		this.bindingsVersion = - 1;
 
 		/**
 		 * Whether the objects of one draw call can share this render object or not.
@@ -624,7 +642,43 @@ class RenderObject {
 	 */
 	getBindings() {
 
-		return this._bindings || ( this._bindings = this.getNodeBuilderState().createBindings( this.renderer._bindings, this.context ) );
+		if ( this._bindings !== null ) return this._bindings;
+
+		const { renderer, context } = this;
+		const nodeBuilderState = this.getNodeBuilderState();
+
+		if ( this.kind !== null && this.getUse() === this.materialUse ) {
+
+			// the ones that another geometry already uses. they are destroyed with their last render object
+
+			const { bindings } = this.materialUse;
+			const materialBindings = bindings.get( nodeBuilderState );
+
+			if ( materialBindings !== undefined && renderer._bindings.isCreated( materialBindings ) === true ) return this._bindings = materialBindings;
+
+			bindings.set( nodeBuilderState, this._bindings = nodeBuilderState.createBindings( renderer._bindings, context ) );
+
+		} else {
+
+			this._bindings = nodeBuilderState.createBindings( renderer._bindings, context );
+
+		}
+
+		return this._bindings;
+
+	}
+
+	/**
+	 * Returns how the bindings of this shared render object are used. If the observer sees all changes of their values, they
+	 * only depend on the material, so all geometries with the same material use the same bindings.
+	 *
+	 * @return {BindingsUse} The state.
+	 */
+	getUse() {
+
+		if ( this._use === null ) this._use = this.getNodeBuilderState().isObserved === true ? this.materialUse : new BindingsUse();
+
+		return this._use;
 
 	}
 

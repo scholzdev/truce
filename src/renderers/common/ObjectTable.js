@@ -161,6 +161,14 @@ class ObjectTable {
 		 */
 		this.run = null;
 
+		/**
+		 * How the bindings of the current run are used.
+		 *
+		 * @type {?BindingsUse}
+		 * @default null
+		 */
+		this.bindingsUse = null;
+
 	}
 
 	/**

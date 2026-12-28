@@ -236,7 +236,31 @@ class Bindings extends DataMap {
 	 */
 	updateForRender( renderObject ) {
 
-		this._updateBindings( this.getForRender( renderObject ) );
+		const isChanged = this._updateBindings( this.getForRender( renderObject ) );
+
+		if ( renderObject.kind !== null ) {
+
+			// other render objects can use the same bindings
+
+			const use = renderObject.getUse();
+
+			if ( isChanged === true ) use.version ++;
+
+			renderObject.bindingsVersion = use.version;
+
+		}
+
+	}
+
+	/**
+	 * Whether the given bindings are used by a render object.
+	 *
+	 * @param {Array<BindGroup>} bindings - The bind groups.
+	 * @return {boolean} Whether the bindings exist or not.
+	 */
+	isCreated( bindings ) {
+
+		return bindings.every( ( bindGroup ) => this.has( bindGroup ) );
 
 	}
 
@@ -470,6 +494,7 @@ class Bindings extends DataMap {
 	 *
 	 * @private
 	 * @param {UniformBuffer} binding - The uniform buffer binding.
+	 * @return {boolean} Whether a value has changed.
 	 */
 	_updateUniformBuffer( binding ) {
 
@@ -483,20 +508,27 @@ class Bindings extends DataMap {
 
 		if ( binding.updateRanges.length > 0 ) binding.clearUpdateRanges();
 
+		return updated;
+
 	}
 
 	/**
 	 * Updates the given array of bindings.
 	 *
 	 * @param {Array<BindGroup>} bindings - The bind groups.
+	 * @return {boolean} Whether a value of a bind group that is not shared by all objects has changed.
 	 */
 	_updateBindings( bindings ) {
 
+		let isChanged = false;
+
 		for ( const bindGroup of bindings ) {
 
-			this._update( bindGroup, bindings );
+			if ( this._update( bindGroup, bindings ) === true && bindGroup.bindings[ 0 ].groupNode.shared !== true ) isChanged = true;
 
 		}
+
+		return isChanged;
 
 	}
 
@@ -505,11 +537,13 @@ class Bindings extends DataMap {
 	 *
 	 * @param {BindGroup} bindGroup - The bind group to update.
 	 * @param {Array<BindGroup>} bindings - The bind groups.
+	 * @return {boolean} Whether a value, a texture or a sampler has changed.
 	 */
 	_update( bindGroup, bindings ) {
 
 		const { backend } = this;
 
+		let isChanged = false;
 		let needsBindingsUpdate = false;
 		let cacheBindings = true;
 		let cacheKeyLength = 0;
@@ -557,7 +591,7 @@ class Bindings extends DataMap {
 
 			if ( binding.isUniformBuffer ) {
 
-				this._updateUniformBuffer( binding );
+				if ( this._updateUniformBuffer( binding ) === true ) isChanged = true;
 
 			} else if ( binding.isSampledTexture ) {
 
@@ -569,6 +603,8 @@ class Bindings extends DataMap {
 				const textureData = this.textures.get( texture );
 
 				if ( updated ) {
+
+					isChanged = true;
 
 					// version: update the texture data or create a new one
 
@@ -652,7 +688,11 @@ class Bindings extends DataMap {
 
 			this.backend.updateBindings( bindGroup, bindings, cacheKey, version );
 
+			isChanged = true;
+
 		}
+
+		return isChanged;
 
 	}
 

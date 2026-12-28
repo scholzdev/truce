@@ -904,6 +904,77 @@ export default QUnit.module( 'Renderers', () => {
 
 			} );
 
+			pixelTest( 'geometries that share the values of a material', async ( assert, scene, draw, renderer ) => {
+
+				// Four planes with different geometries, each one a quarter of the picture.
+
+				const material = new MeshBasicMaterial();
+				const { color } = material;
+
+				const meshes = [ 0, 1, 2, 3 ].map( ( i ) => {
+
+					const mesh = new Mesh( new PlaneGeometry( 0.5, 2 ), material );
+					mesh.position.x = ( i - 1.5 ) / 2;
+					mesh.renderOrder = i;
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				} );
+
+				const { uniformBuffers } = renderer.info.memory;
+
+				const check = async ( colors, message ) => assert.deepEqual( await draw(), colors.flatMap( ( red ) => new Array( 4 ).fill( red ) ), message );
+
+				await check( [ 255, 255, 255, 255 ], 'white' );
+				const count = renderer.info.memory.uniformBuffers - uniformBuffers;
+				assert.ok( count <= 4, `${ count } new uniform buffers` );
+
+				color.setRGB( 0.2, 0, 0 );
+				await check( [ 51, 51, 51, 51 ], 'the color changes' );
+
+				// the last two are not drawn while the color changes, and it changes back
+
+				meshes[ 2 ].visible = meshes[ 3 ].visible = false;
+				color.setRGB( 0.4, 0, 0 );
+				await check( [ 102, 102, 0, 0 ], 'only the first two' );
+				meshes[ 0 ].visible = meshes[ 1 ].visible = false;
+				meshes[ 2 ].visible = meshes[ 3 ].visible = true;
+				color.setRGB( 0.2, 0, 0 );
+				await check( [ 0, 0, 51, 51 ], 'only the last two' );
+
+				// a callback between them
+
+				meshes[ 0 ].visible = meshes[ 1 ].visible = true;
+				const other = new Mesh( new PlaneGeometry( 0.01, 0.01 ), new MeshBasicMaterial() );
+				other.position.y = 5;
+				other.frustumCulled = false;
+				other.renderOrder = 1.5;
+				other.zLayer = 0;
+				other.onBeforeRender = () => color.setRGB( 0.6, 0, 0 );
+				scene.add( other );
+
+				for ( let i = 0; i < 3; i ++ ) {
+
+					color.setRGB( 0.2, 0, 0 );
+					meshes.forEach( ( mesh ) => mesh.position.z -= 0.01 );
+					await check( [ 51, 51, 153, 153 ], `with a callback, picture ${ i }` );
+
+				}
+
+				other.onBeforeRender = () => {};
+
+				await check( [ 153, 153, 153, 153 ], 'the callback changes nothing anymore' );
+
+				// one of them is removed
+
+				scene.remove( meshes[ 1 ] );
+				meshes[ 1 ].geometry.dispose();
+				color.setRGB( 0.2, 0, 0 );
+				await check( [ 51, 0, 51, 51 ], 'the others keep the values' );
+
+			} );
+
 			pixelTest( 'values that change together and back again', async ( assert, scene, draw ) => {
 
 				// drawn without the object table
@@ -1035,6 +1106,56 @@ export default QUnit.module( 'Renderers', () => {
 					b.castShadow = true;
 					a.onBeforeShadow = () => c.castShadow = false;
 					assert.strictEqual( await getCasters(), 3, 'without a later one' );
+
+				} finally {
+
+					renderer.shadowMap.enabled = isEnabled;
+					light.dispose();
+
+				}
+
+			} );
+
+			pixelTest( 'the shadow map changes a material that is already bound', async ( assert, scene, draw, renderer ) => {
+
+				const material = new MeshLambertMaterial( { color: 0 } );
+				const light = new DirectionalLight();
+				light.position.z = 5;
+				light.castShadow = true;
+				scene.add( light );
+
+				const meshes = createRow( scene );
+
+				for ( const mesh of meshes ) {
+
+					mesh.material = material;
+					mesh.castShadow = mesh.receiveShadow = true;
+
+				}
+
+				meshes[ 3 ].renderOrder = 1;
+
+				const isEnabled = renderer.shadowMap.enabled;
+				renderer.shadowMap.enabled = true;
+
+				try {
+
+					for ( let i = 0; i < 2; i ++ ) {
+
+						renderer.updateFrame();
+						assert.deepEqual( await draw(), new Array( 16 ).fill( 0 ), 'black' );
+
+					}
+
+					// it is drawn last, but the shadow map is drawn before the first one
+
+					for ( const red of [ 51, 102 ] ) {
+
+						meshes[ 3 ].onBeforeRender = () => material.emissive.setRGB( red / 255, 0, 0 );
+						renderer.updateFrame();
+						assert.deepEqual( await draw(), new Array( 16 ).fill( red ), `red ${ red }` );
+
+					}
 
 				} finally {
 

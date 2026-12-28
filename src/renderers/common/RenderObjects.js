@@ -1,11 +1,12 @@
 import { DynamicDrawUsage } from '../../constants.js';
+import BindingsUse from './BindingsUse.js';
 import ChainMap from './ChainMap.js';
 import { CAST_SHADOW } from './ObjectTable.js';
 import RenderObject from './RenderObject.js';
 
 const _chainKeys = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
-const _rejectedKeys = [ null, null, null, null ];
+const _materialKeys = [ null, null, null, null ];
 
 // when to look for geometries that are not used anymore, see `_checkGeometries()`
 const NEW_OBJECTS_PER_CHECK = 32;
@@ -24,6 +25,28 @@ function isUnshareable( attribute ) {
 	const buffer = attribute.isInterleavedBufferAttribute === true ? attribute.data : attribute;
 
 	return buffer.isInstancedBufferAttribute === true || buffer.isInstancedInterleavedBuffer === true || buffer.usage === DynamicDrawUsage;
+
+}
+
+/**
+ * Lets the renderer compare the values of a shared render object at its first use in an epoch, also if it was already
+ * refreshed in this render call. The refresh itself can lead to a new epoch, for example because of a shadow map.
+ *
+ * @private
+ * @param {RenderObject} renderObject - The render object.
+ * @param {number} epoch - The current epoch.
+ * @return {RenderObject} The render object.
+ */
+function startEpoch( renderObject, epoch ) {
+
+	if ( renderObject.epoch !== epoch ) {
+
+		renderObject.epoch = epoch;
+		renderObject.renderId = - 1;
+
+	}
+
+	return renderObject;
 
 }
 
@@ -168,6 +191,14 @@ class RenderObjects {
 		 * @type {Array<ChainMap>}
 		 */
 		this._rejectedMaterials = [];
+
+		/**
+		 * How the bindings of the materials are used, by the pass ID of the shared render objects.
+		 *
+		 * @private
+		 * @type {Object<string,ChainMap>}
+		 */
+		this._materialUses = {};
 
 	}
 
@@ -393,8 +424,10 @@ class RenderObjects {
 			renderObject.context === renderContext && renderObject.lightsNode === lightsNode && renderObject.passId === passId &&
 			renderObject._sourceMaterial === this.renderer._currentSourceMaterial ) {
 
+			const use = objectTable.bindingsUse = renderObject.getUse();
+
 			// nothing can change until the next epoch
-			if ( renderObject.epoch === epoch && renderObject.copy === 0 ) return renderObject.isShareable === true ? renderObject : null;
+			if ( renderObject.epoch === epoch && use.copy === 0 ) return renderObject.isShareable === true ? renderObject : null;
 
 			renderObject.object = object;
 			renderObject.camera = camera;
@@ -402,10 +435,9 @@ class RenderObjects {
 			// it can be drawn without an update, even if another epoch already uses its bindings
 
 			if ( ( ( epoch === renderId && renderObject.tableVersion === objectTable.version ) || renderObject.getNodeBuilderState().isObserved === true ) &&
-				renderObject.getMonitor().isUnchanged( renderObject, renderId, epoch ) === true && renderObject.isShareable === true ) {
+				renderObject.bindingsVersion === use.version && renderObject.getMonitor().isUnchanged( renderObject, renderId, epoch ) === true && renderObject.isShareable === true ) {
 
-				// the number of copies this render call already uses must not get lost
-				if ( renderObject.renderId !== renderId ) renderObject.copy = 0;
+				if ( use.renderId !== renderId || use.isDrawn === false ) use.begin( renderId, epoch );
 
 				renderObject.renderId = renderId;
 				renderObject.epoch = epoch;
@@ -467,39 +499,20 @@ class RenderObjects {
 
 		}
 
-		if ( renderObject.renderId !== renderId ) {
+		const use = objectTable.bindingsUse = renderObject.getUse();
 
-			renderObject.epoch = epoch;
-			renderObject.copy = 0;
+		use.begin( renderId, epoch );
 
-		} else if ( renderObject.epoch !== epoch ) {
+		if ( use.copy === 0 ) return startEpoch( renderObject, epoch );
 
-			renderObject.epoch = epoch;
-			renderObject.copy ++;
+		renderObject.epoch = epoch;
 
-		}
+		// a draw call already uses the bindings with other values, so they can't be updated anymore. a callback can change
+		// the side without a new version of the material, but the shader depends on it
 
-		if ( renderObject.copy === 0 ) return renderObject;
+		const copy = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ use.copy }-${ material.side }`, kind );
 
-		// the bindings of the first render object are already used by a draw call, so they can't be updated anymore.
-		// a callback can change the side without a new version of the material, but the shader depends on it
-
-		const getCopy = () => this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ renderObject.copy }-${ material.side }`, kind );
-
-		let copy = getCopy();
-
-		// a new first render object does not know which copies the other epochs of this render call already use
-
-		while ( copy.renderId === renderId && copy.epoch !== epoch ) {
-
-			renderObject.copy ++;
-			copy = getCopy();
-
-		}
-
-		copy.epoch = epoch;
-
-		return copy;
+		return startEpoch( copy, epoch );
 
 	}
 
@@ -522,16 +535,45 @@ class RenderObjects {
 
 		const objectMaterial = this.renderer._currentSourceMaterial || material;
 
-		_rejectedKeys[ 0 ] = renderContext;
-		_rejectedKeys[ 1 ] = lightsNode;
-		_rejectedKeys[ 2 ] = material;
-		_rejectedKeys[ 3 ] = objectMaterial;
+		_materialKeys[ 0 ] = renderContext;
+		_materialKeys[ 1 ] = lightsNode;
+		_materialKeys[ 2 ] = material;
+		_materialKeys[ 3 ] = objectMaterial;
 
-		const rejectedState = chainMap.get( _rejectedKeys );
+		const rejectedState = chainMap.get( _materialKeys );
 
-		_rejectedKeys.fill( null );
+		_materialKeys.fill( null );
 
 		return rejectedState !== undefined && rejectedState === this.nodes.getCacheKey( scene, lightsNode ) + objectMaterial.version;
+
+	}
+
+	/**
+	 * Returns how the bindings of a material are used in a pass.
+	 *
+	 * @private
+	 * @param {string} passId - The ID of the pass, with the kind of the objects and the copy.
+	 * @param {Material} material - The material.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @return {BindingsUse} The state.
+	 */
+	_getMaterialUse( passId, material, lightsNode, renderContext ) {
+
+		const chainMap = this._materialUses[ passId ] || ( this._materialUses[ passId ] = new ChainMap() );
+
+		_materialKeys[ 0 ] = renderContext;
+		_materialKeys[ 1 ] = lightsNode;
+		_materialKeys[ 2 ] = material;
+		_materialKeys[ 3 ] = this.renderer._currentSourceMaterial || material; // a shadow pass takes some values from it
+
+		let use = chainMap.get( _materialKeys );
+
+		if ( use === undefined ) chainMap.set( _materialKeys, use = new BindingsUse() );
+
+		_materialKeys.fill( null );
+
+		return use;
 
 	}
 
@@ -564,6 +606,7 @@ class RenderObjects {
 
 		this._chainMaps = {};
 		this._rejectedMaterials = [];
+		this._materialUses = {};
 
 	}
 
@@ -653,6 +696,8 @@ class RenderObjects {
 			const { _sourceMaterial, initialGeometryCacheKey } = renderObject;
 
 			renderObject.slot = `${ passId }-${ material.id }-${ _sourceMaterial !== null ? _sourceMaterial.id : '' }-${ renderContext.id }-${ initialGeometryCacheKey }`;
+
+			renderObject.materialUse = this._getMaterialUse( passId, material, lightsNode, renderContext );
 
 			this._newObjects ++;
 

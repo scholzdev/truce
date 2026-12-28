@@ -4676,6 +4676,9 @@ class Renderer {
 
 			if ( renderObject.tableVersion !== objectTable.version && renderObject.getNodeBuilderState().isObserved === false ) refreshType = RenderObjectRefreshType.FULL;
 
+			// another geometry with the same material has changed the bindings since the last refresh
+			if ( renderObject.bindingsVersion !== renderObject.getUse().version ) refreshType = RenderObjectRefreshType.FULL;
+
 			this._refreshRenderObject( renderObject, refreshType );
 
 			renderObject.renderId = renderId;
@@ -4707,6 +4710,8 @@ class Renderer {
 
 			renderObject.firstInstance = run.row;
 			renderObject.instanceCount = run.count;
+
+			objectTable.bindingsUse.isDrawn = true;
 
 			this.backend.draw( renderObject, this.info );
 
