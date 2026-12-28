@@ -549,7 +549,7 @@ class WebGLTextureUtils {
 	updateTexture( texture, options ) {
 
 		const { gl } = this;
-		const { width, height } = options;
+		const { width, height, y = 0 } = options;
 		const textureData = this.backend.get( texture );
 		const { textureGPU, glTextureType, glFormat, glType, glInternalFormat } = textureData;
 
@@ -787,7 +787,7 @@ class WebGLTextureUtils {
 			} else {
 
 				const image = getImage( options.image );
-				gl.texSubImage2D( glTextureType, 0, 0, 0, width, height, glFormat, glType, image );
+				gl.texSubImage2D( glTextureType, 0, 0, y, width, height, glFormat, glType, image );
 
 			}
 

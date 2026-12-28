@@ -669,7 +669,7 @@ class WebGPUTextureUtils {
 
 			} else {
 
-				this._copyBufferToTexture( options.image, textureData.texture, textureDescriptorGPU, 0, texture.flipY );
+				this._copyBufferToTexture( options.image, textureData.texture, textureDescriptorGPU, 0, texture.flipY, 0, 0, options.y );
 
 			}
 
@@ -1093,8 +1093,9 @@ class WebGPUTextureUtils {
 	 * @param {boolean} flipY - Whether to flip texture data along their vertical axis or not.
 	 * @param {number} [depth=0] - The depth offset when copying array or 3D texture data.
 	 * @param {number} [mipLevel=0] - The mip level where the data should be copied to.
+	 * @param {number} [originY=0] - The first line of the texture where the data should be copied to.
 	 */
-	_copyBufferToTexture( image, textureGPU, textureDescriptorGPU, originDepth, flipY, depth = 0, mipLevel = 0 ) {
+	_copyBufferToTexture( image, textureGPU, textureDescriptorGPU, originDepth, flipY, depth = 0, mipLevel = 0, originY = 0 ) {
 
 		// @TODO: Consider to use GPUCommandEncoder.copyBufferToTexture()
 		// @TODO: Consider to support valid buffer layouts with other formats like RGB
@@ -1108,6 +1109,7 @@ class WebGPUTextureUtils {
 
 		_texelCopyTextureInfo.texture = textureGPU;
 		_texelCopyTextureInfo.mipLevel = mipLevel;
+		_texelCopyTextureInfo.origin.y = originY;
 		_texelCopyTextureInfo.origin.z = originDepth;
 
 		_texelCopyBufferLayout.offset = image.width * image.height * bytesPerTexel * depth;

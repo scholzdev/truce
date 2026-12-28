@@ -37,7 +37,7 @@ import { DoubleSide, BackSide, FrontSide, SRGBColorSpace, NoToneMapping, LinearF
 import { float, vec3, vec4, Fn } from '../../nodes/tsl/TSLCore.js';
 import { reference } from '../../nodes/accessors/ReferenceNode.js';
 import { highpModelNormalViewMatrix, highpModelViewMatrix } from '../../nodes/accessors/ModelNode.js';
-import { ObjectTableNode, TEXELS_PER_OBJECT } from '../../nodes/accessors/ObjectTable.js';
+import { ObjectTableNode } from '../../nodes/accessors/ObjectTable.js';
 import { context } from '../../nodes/core/ContextNode.js';
 import { error, warn, warnOnce, yieldToMain } from '../../utils.js';
 
@@ -2564,7 +2564,7 @@ class Renderer {
 	}
 
 	/**
-	 * Uploads the used rows of an object table.
+	 * Uploads the changed rows of an object table.
 	 *
 	 * @private
 	 * @param {ObjectTable} objectTable - The object table.
@@ -2572,14 +2572,11 @@ class Renderer {
 	_uploadObjectTable( objectTable ) {
 
 		const { texture } = objectTable;
-		const { data, width } = texture.image;
 
 		// creates the texture
 		this._textures.updateTexture( texture );
 
-		const height = Math.ceil( objectTable.count * TEXELS_PER_OBJECT / width );
-
-		this.backend.updateTexture( texture, { image: { data, width, height }, width, height } );
+		this.backend.updateTexture( texture, objectTable.getUpdate() );
 
 	}
 

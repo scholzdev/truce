@@ -208,6 +208,22 @@ class ObjectTable {
 		this.version = 0;
 
 		/**
+		 * The first row that changed with the last write.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.firstChangedRow = 0;
+
+		/**
+		 * The last row that changed with the last write.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.lastChangedRow = 0;
+
+		/**
 		 * Whether custom code could change the objects after the rows were written or not.
 		 *
 		 * @type {boolean}
@@ -269,7 +285,13 @@ class ObjectTable {
 
 			for ( let i = 0, l = list.length; i < l; i ++, row ++ ) {
 
-				if ( this._writeRow( row, list[ i ] ) === true ) changed = true;
+				if ( this._writeRow( row, list[ i ] ) === true ) {
+
+					if ( changed === false ) this.firstChangedRow = row;
+					this.lastChangedRow = row;
+					changed = true;
+
+				}
 
 			}
 
@@ -278,6 +300,23 @@ class ObjectTable {
 		if ( changed === true ) this.version ++;
 
 		return changed;
+
+	}
+
+	/**
+	 * Returns the part of the texture that has to be uploaded after a write: the lines with changed rows,
+	 * without the unused texels of a single line.
+	 *
+	 * @return {{image: Object, width: number, height: number, y: number}} The options for the texture update.
+	 */
+	getUpdate() {
+
+		const { image } = this.texture;
+		const y = Math.floor( this.firstChangedRow / OBJECTS_PER_LINE );
+		const width = Math.min( image.width, this.count * TEXELS_PER_OBJECT );
+		const height = Math.floor( this.lastChangedRow / OBJECTS_PER_LINE ) - y + 1;
+
+		return { image: { data: image.data.subarray( y * image.width * 4 ), width, height }, width, height, y };
 
 	}
 
@@ -339,7 +378,14 @@ class ObjectTable {
 
 		for ( let i = 0; i < count; i ++ ) {
 
-			if ( this._writeRow( row + i, list[ start + i ] ) === true ) changed = true;
+			if ( this._writeRow( row + i, list[ start + i ] ) === true ) {
+
+				if ( changed === false ) this.firstChangedRow = row + i;
+				this.lastChangedRow = row + i;
+				changed = true;
+
+			}
+
 			if ( this.kinds[ row + i ] !== kind ) valid = false;
 
 		}

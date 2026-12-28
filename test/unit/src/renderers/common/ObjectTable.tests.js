@@ -73,6 +73,39 @@ export default QUnit.module( 'Renderers', () => {
 
 		} );
 
+		QUnit.test( 'update of the texture', ( assert ) => {
+
+			const table = createTable();
+			const items = Array.from( { length: 400 }, ( _, i ) => createItem( i ) );
+			const list = createList( ...items );
+
+			table.begin( list );
+			let { width, height, y } = table.getUpdate();
+			assert.deepEqual( [ width, height, y ], [ 896, 4, 0 ], 'new rows' );
+
+			items[ 130 ].object.matrixWorld.elements[ 12 ] = - 1;
+			items[ 300 ].object.matrixWorld.elements[ 12 ] = - 2;
+			table.begin( list );
+			let update = table.getUpdate();
+			( { width, height, y } = update );
+			assert.deepEqual( [ width, height, y ], [ 896, 2, 1 ], 'only the lines with changed rows' );
+			assert.strictEqual( update.image.data[ 2 * 28 + 12 ], - 1, 'data of the first line' );
+
+			items[ 300 ].object.matrixWorld.elements[ 12 ] = - 3;
+			table.run = { list: list.opaque, start: 299, count: 2, row: 299, kind: table.kinds[ 299 ] };
+			table.updateRun();
+			update = table.getUpdate();
+			( { width, height, y } = update );
+			assert.deepEqual( [ width, height, y ], [ 896, 1, 2 ], 'custom code' );
+			assert.strictEqual( update.image.data[ 44 * 28 + 12 ], - 3, 'data of custom code' );
+
+			const small = createTable();
+			small.begin( createList( createItem( 1 ), createItem( 2 ) ) );
+			( { width, height, y } = small.getUpdate() );
+			assert.deepEqual( [ width, height, y ], [ 14, 1, 0 ], 'a part of a line' );
+
+		} );
+
 		QUnit.test( 'neighbors of one draw call', ( assert ) => {
 
 			const getLength = ( ...items ) => {
