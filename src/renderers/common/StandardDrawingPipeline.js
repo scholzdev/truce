@@ -8,7 +8,7 @@ import { error } from '../../utils.js';
 const _vector4 = /*@__PURE__*/ new Vector4();
 
 /**
- * Describes an object without a layer, or the root of several, in a way that lets its author find it.
+ * Describes an object, for example one without a layer or the root of several, in a way that lets its author find it.
  *
  * @private
  * @param {Object3D} object - The 3D object.
@@ -32,7 +32,7 @@ function describe( object ) {
 
 	}
 
-	if ( zLayer !== null ) text += `: its zLayer ${ typeof zLayer === 'string' ? `"${ zLayer }"` : String( zLayer ) } is not a finite number`;
+	if ( zLayer !== null && Number.isFinite( zLayer ) === false ) text += `: its zLayer ${ typeof zLayer === 'string' ? `"${ zLayer }"` : String( zLayer ) } is not a finite number`;
 
 	return text;
 
@@ -518,4 +518,5 @@ class StandardDrawingPipeline {
 
 }
 
+export { describe };
 export default StandardDrawingPipeline;

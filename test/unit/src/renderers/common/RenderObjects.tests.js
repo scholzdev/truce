@@ -631,10 +631,11 @@ export default QUnit.module( 'Renderers', () => {
 
 			pixelTest( 'two materials with the same shader', async ( assert, scene, draw, renderer ) => {
 
-				const meshes = [ 0, 1 ].map( () => {
+				const meshes = [ 0, 1 ].map( ( i ) => {
 
 					const mesh = new Mesh( new PlaneGeometry( 2, 2 ), new MeshLambertMaterial( { emissive: 0xffffff } ) );
 					mesh.zLayer = 0;
+					mesh.position.z = - i;
 					scene.add( mesh );
 					return mesh;
 

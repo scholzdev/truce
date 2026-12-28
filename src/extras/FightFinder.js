@@ -355,6 +355,7 @@ class FightEntry {
 		this.index = null;
 		this.material = null;
 		this.version = - 1;
+		this.instanceVersion = - 1;
 		this.drawStart = 0;
 		this.drawCount = 0;
 		this.matrix = new Matrix4();
@@ -367,6 +368,8 @@ class FightEntry {
 		this.selfFight = null;
 
 		this.read();
+
+		this.moved = false; // whether the object or one of its instances has moved since then
 
 	}
 
@@ -390,17 +393,24 @@ class FightEntry {
 		let version = Array.isArray( material ) ? material.length : material.version;
 		if ( position !== undefined ) version += position.isInterleavedBufferAttribute ? position.data.version : position.version;
 		if ( index !== null ) version += index.version;
-		if ( object.isInstancedMesh ) version += object.instanceMatrix.version + object.count;
-		if ( object.isBatchedMesh ) version += object._matricesTexture.version + object.instanceCount;
+
+		let instanceVersion = 0;
+		if ( object.isInstancedMesh ) instanceVersion = object.instanceMatrix.version + object.count;
+		if ( object.isBatchedMesh ) instanceVersion = object._matricesTexture.version + object.instanceCount;
 
 		let changed = this.version !== version || this.geometry !== geometry || this.position !== position || this.index !== index ||
 			this.material !== material || this.zLayer !== zLayer || this.drawStart !== start || this.drawCount !== count;
 
-		for ( let i = 0; i < 16 && changed === false; i ++ ) changed = matrix.elements[ i ] !== elements[ i ];
+		let moved = this.instanceVersion !== instanceVersion;
+
+		for ( let i = 0; i < 16 && moved === false; i ++ ) moved = matrix.elements[ i ] !== elements[ i ];
+
+		if ( moved ) this.moved = changed = true;
 
 		if ( changed ) {
 
 			this.version = version;
+			this.instanceVersion = instanceVersion;
 			this.geometry = geometry;
 			this.position = position;
 			this.index = index;

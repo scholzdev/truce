@@ -22,6 +22,7 @@ import CanvasTarget from './CanvasTarget.js';
 import ObjectTable, { PLAIN } from './ObjectTable.js';
 import { AttributeType } from './Constants.js';
 import StandardDrawingPipeline from './StandardDrawingPipeline.js';
+import FightGuard from './FightGuard.js';
 import BackgroundBlurGenerator from './extras/BackgroundBlurGenerator.js';
 import PMREMGenerator from './extras/PMREMGenerator.js';
 
@@ -318,6 +319,24 @@ class Renderer {
 		this.sortObjects = true;
 
 		/**
+		 * Whether the renderer should look for meshes of the same layer that are on the same plane. They would
+		 * flicker, so `render()` throws an error that names them, and draws nothing until one of them has a
+		 * higher {@link Object3D#zLayer} or another place. Meshes that get there by moving are only written to the
+		 * console, because an app must not stop when two crates bump into each other.
+		 *
+		 * The search runs on the CPU, for new meshes and for moved ones when they are at rest. It is spread over
+		 * the frames, about 1 ms each, so the error can come later in a large scene. Turn it off in the published
+		 * version of an app to save this time.
+		 *
+		 * Not checked: skinned meshes, sprites, lines and points, surfaces that a shader moves, materials with
+		 * `polygonOffset` or without `depthTest`, and surfaces that face opposite directions, like a box on a floor.
+		 *
+		 * @type {boolean}
+		 * @default true
+		 */
+		this.checkFights = true;
+
+		/**
 		 * Whether the renderer should automatically update the frame in its internal
 		 * animation loop or not. If set to `false`, the app must call {@link Renderer#updateFrame}
 		 * once per frame, e.g. when rendering offline or rendering multiple subframes per animation frame.
@@ -568,6 +587,14 @@ class Renderer {
 		 * @default null
 		 */
 		this._background = null;
+
+		/**
+		 * Finds meshes that would flicker, see {@link Renderer#checkFights}.
+		 *
+		 * @private
+		 * @type {FightGuard}
+		 */
+		this._fightGuard = new FightGuard();
 
 		/**
 		 * Cache for the fullscreen quad.
@@ -1199,6 +1226,8 @@ class Renderer {
 			if ( scene.matrixWorldAutoUpdate === true ) scene.updateMatrixWorld();
 
 			camera = this._updateCamera( camera, useXRCamera );
+
+			if ( this.checkFights === true && scene.isScene === true ) this._fightGuard.check( scene, camera, nodeFrame.frameId );
 
 			//
 
@@ -2317,6 +2346,8 @@ class Renderer {
 		if ( scene.matrixWorldAutoUpdate === true ) scene.updateMatrixWorld();
 
 		camera = this._updateCamera( camera, useXRCamera );
+
+		if ( this.checkFights === true && scene.isScene === true ) this._fightGuard.check( scene, camera, nodeFrame.frameId );
 
 		//
 
