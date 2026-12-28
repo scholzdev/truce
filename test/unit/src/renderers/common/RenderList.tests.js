@@ -1,8 +1,11 @@
-import { AdditiveBlending, BoxGeometry, GreaterDepth, Mesh, MeshBasicMaterial, Scene } from '../../../../../src/Three.Core.js';
+import { AdditiveBlending, BoxGeometry, GreaterDepth, Matrix4, Mesh, MeshBasicMaterial, Scene } from '../../../../../src/Three.Core.js';
 import RenderList from '../../../../../src/renderers/common/RenderList.js';
 
 const geometries = [ new BoxGeometry(), new BoxGeometry() ];
 const materials = [ new MeshBasicMaterial(), new MeshBasicMaterial() ];
+
+// The projected z of this camera is the distance.
+const camera = { reversedDepth: false, projectionMatrix: new Matrix4().makeScale( 1, 1, - 1 ) };
 
 function createMesh( name, geometry = 0, material = materials[ 0 ], properties = {} ) {
 
@@ -12,7 +15,7 @@ function createMesh( name, geometry = 0, material = materials[ 0 ], properties =
 
 function createList() {
 
-	return new RenderList( { getNode: () => ( { setLights() {} } ) }, new Scene(), {} );
+	return new RenderList( { getNode: () => ( { setLights() {} } ) }, new Scene(), camera );
 
 }
 
@@ -70,6 +73,20 @@ export default QUnit.module( 'Renderers', () => {
 			assert.strictEqual( sort( [
 				[ createMesh( 'b2', 0, second ), 1 ], [ createMesh( 'a2', 0, first ), 9 ], [ createMesh( 'b1', 0, second ), 1 ], [ createMesh( 'a1', 0, first ), 1 ], [ createMesh( 'c', 1, first ), 1 ]
 			] ), 'a1 a2 c b2 b1', 'the same depth: material, geometry, id' );
+
+		} );
+
+		QUnit.test( 'draw calls at a similar distance are sorted by material', ( assert ) => {
+
+			const [ first, second ] = materials;
+			const entries = ( distance ) => [
+				[ createMesh( 'd', 1, second ), 4.3 * distance ], [ createMesh( 'c', 0, second ), 4.1 * distance ],
+				[ createMesh( 'b', 1, first ), 4.2 * distance ], [ createMesh( 'a', 0, first ), 4 * distance ]
+			];
+
+			assert.strictEqual( sort( entries( 1 ) ), 'a b c d', 'near' );
+			assert.strictEqual( sort( entries( 256 ) ), 'a b c d', 'the steps grow with the distance' );
+			assert.strictEqual( sort( [[ createMesh( 'far', 0, first ), 6 ], [ createMesh( 'near', 1, second ), 4 ]] ), 'near far', 'another step' );
 
 		} );
 
