@@ -310,6 +310,7 @@ class Audio extends Object3D {
 	 *
 	 * @param {number} [delay=0] - The delay, in seconds, at which the audio should start playing.
 	 * @return {Audio|undefined} A reference to this instance.
+	 * @throws {Error} If there is no buffer.
 	 */
 	play( delay = 0 ) {
 
@@ -321,6 +322,8 @@ class Audio extends Object3D {
 		}
 
 		this._checkPlaybackControl();
+
+		if ( this.buffer === null ) throw new Error( 'THREE.Audio: There is nothing to play. Call setBuffer() before.' );
 
 		this._startedAt = this.context.currentTime + delay;
 

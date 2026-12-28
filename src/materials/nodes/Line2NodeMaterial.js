@@ -459,7 +459,7 @@ class Line2NodeMaterial extends NodeMaterial {
 		 * @type {boolean}
 		 * @default false
 		 */
-		this.vertexColors = parameters.vertexColors;
+		this.vertexColors = parameters.vertexColors || false;
 
 		/**
 		 * The dash offset.
@@ -511,7 +511,7 @@ class Line2NodeMaterial extends NodeMaterial {
 		 */
 		this.blending = NoBlending;
 
-		this._useDash = parameters.dashed;
+		this._useDash = parameters.dashed || false;
 		this._useAlphaToCoverage = true;
 		this._useWorldUnits = false;
 

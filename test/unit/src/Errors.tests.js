@@ -120,6 +120,7 @@ export default QUnit.module( 'Mistakes throw', () => {
 		}
 
 		assert.throws( () => new Audio( listener ).copy( audio ), /Only an Audio with a buffer can be copied/ );
+		assert.throws( () => new Audio( listener ).play(), /There is nothing to play/ );
 
 	} );
 
