@@ -171,6 +171,32 @@ export default QUnit.module( 'Renderers', () => {
 
 		} );
 
+		QUnit.test( 'a removed object does not stay in memory', ( assert ) => {
+
+			const renderList = createList();
+			const renderObject = {}; // the renderer stores the last one of an item
+			const mesh = createMesh( 'mesh' );
+
+			sort( [[ mesh, 1 ]], 'opaque', renderList );
+			const [ renderItem ] = renderList.opaque;
+			renderItem.renderObject = renderObject;
+
+			sort( [[ createMesh( 'same geometry and material' ), 1 ]], 'opaque', renderList );
+			assert.strictEqual( renderItem.renderObject, renderObject, 'the render object is shared' );
+
+			sort( [[ createMesh( 'other geometry', 1 ), 1 ]], 'opaque', renderList );
+			assert.strictEqual( renderItem.renderObject, null, 'other geometry' );
+
+			renderItem.renderObject = renderObject;
+			sort( [[ createMesh( 'other material', 1, materials[ 1 ] ), 1 ]], 'opaque', renderList );
+			assert.strictEqual( renderItem.renderObject, null, 'other material' );
+
+			renderItem.renderObject = renderObject;
+			sort( [], 'opaque', renderList );
+			assert.strictEqual( renderItem.renderObject, null, 'unused item' );
+
+		} );
+
 		QUnit.test( 'an occlusion query needs the objects in front first', ( assert ) => {
 
 			const [ first, second ] = materials;

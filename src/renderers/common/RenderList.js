@@ -469,6 +469,10 @@ class RenderList {
 
 		} else {
 
+			// a render object of another geometry or material can't be used again, it would only keep removed objects in memory
+
+			if ( renderItem.geometry !== geometry || renderItem.material !== material ) renderItem.renderObject = null;
+
 			renderItem.id = object.id;
 			renderItem.object = object;
 			renderItem.geometry = geometry;
