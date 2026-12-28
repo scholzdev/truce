@@ -342,6 +342,14 @@ class RenderObject {
 		this._monitor = null;
 
 		/**
+		 * The values the node material observer has seen at the last refresh.
+		 *
+		 * @type {?Object}
+		 * @default null
+		 */
+		this.monitorData = null;
+
+		/**
 		 * The object's original material when this render object is drawn with an
 		 * override material.
 		 *

@@ -264,10 +264,9 @@ class Pipelines extends DataMap {
 	 */
 	isReady( renderObject ) {
 
-		const data = this.get( renderObject );
-		const pipeline = data.pipeline;
+		const { pipeline } = renderObject;
 
-		if ( pipeline === undefined ) return false;
+		if ( pipeline === null ) return false;
 
 		const pipelineData = this.backend.get( pipeline );
 

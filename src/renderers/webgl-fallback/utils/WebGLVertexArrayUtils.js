@@ -64,6 +64,8 @@ class WebGLVertexArrayUtils {
 		const indexData = ( index !== null ) ? backend.get( index ) : null;
 		const indexGPU = ( indexData !== null ) ? indexData.bufferGPU : null;
 
+		ownerData.indexType = ( indexData !== null ) ? indexData.type : null;
+
 		if ( this._needsUpdate( ownerData, attributes, indexGPU ) === false ) return ownerData.vaoGPU;
 
 		// determine key, variant and attribute buffers

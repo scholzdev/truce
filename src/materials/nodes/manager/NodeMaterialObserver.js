@@ -144,14 +144,6 @@ class NodeMaterialObserver {
 	constructor( builder ) {
 
 		/**
-		 * A node material can be used by more than one render object so the
-		 * monitor must maintain a list of render objects.
-		 *
-		 * @type {WeakMap<RenderObject,Object>}
-		 */
-		this.renderObjects = new WeakMap();
-
-		/**
 		 * The state of the scenes per render context, see {@link NodeMaterialObserver#getSceneVersion}.
 		 *
 		 * @type {WeakMap<RenderContext,{key: string, version: number, outputTarget: Object}>}
@@ -205,9 +197,7 @@ class NodeMaterialObserver {
 	 */
 	firstInitialization( renderObject ) {
 
-		const hasInitialized = this.renderObjects.has( renderObject );
-
-		if ( hasInitialized === false ) {
+		if ( renderObject.monitorData === null ) {
 
 			this.getRenderObjectData( renderObject );
 
@@ -255,9 +245,9 @@ class NodeMaterialObserver {
 	 */
 	getRenderObjectData( renderObject ) {
 
-		let data = this.renderObjects.get( renderObject );
+		let data = renderObject.monitorData;
 
-		if ( data === undefined ) {
+		if ( data === null ) {
 
 			const { geometry, object } = renderObject;
 
@@ -326,7 +316,7 @@ class NodeMaterialObserver {
 
 			data.lights = this.getLightsData( renderObject.lightsNode.getBuiltinLights(), [] );
 
-			this.renderObjects.set( renderObject, data );
+			renderObject.monitorData = data;
 
 		}
 
@@ -1231,9 +1221,9 @@ class NodeMaterialObserver {
 		if ( this.renderId !== renderId || this.hasUnknownNode( renderObject ) ) return false;
 
 		const { material, geometry, _sourceMaterial } = renderObject;
-		const renderObjectData = this.renderObjects.get( renderObject );
+		const renderObjectData = renderObject.monitorData;
 
-		if ( renderObjectData === undefined || renderObjectData.sceneVersion !== this.sceneVersion ||
+		if ( renderObjectData === null || renderObjectData.sceneVersion !== this.sceneVersion ||
 			renderObjectData.side !== material.side || renderObjectData.transparent !== material.transparent || renderObject.version !== material.version ||
 			( _sourceMaterial !== null && renderObject.sourceMaterialVersion !== _sourceMaterial.version ) ) return false;
 
