@@ -5998,7 +5998,7 @@ class ShadowMotionTable {
 		for ( const [ motion, { index } ] of this.blocks ) {
 
 			const { data } = this.texture.image;
-			const { elements } = object !== null ? getMotionMatrix( motion._getRecord( object ), object, _matrix ) : _identity;
+			const { elements } = object !== null ? getMotionMatrix( motion.getRecord( object ), object, _matrix ) : _identity;
 			const i = index * this.count + row;
 			const offset = i * FLOATS_PER_MATRIX;
 
