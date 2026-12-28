@@ -561,6 +561,23 @@ export default QUnit.module( 'Renderers', () => {
 
 			} );
 
+			pixelTest( 'a callback disposes a geometry that others still use', async ( assert, scene, draw ) => {
+
+				const [ a, b, c, d ] = createRow( scene );
+
+				b.geometry = b.geometry.clone();
+				b.renderOrder = 1;
+				c.renderOrder = d.renderOrder = 2;
+
+				b.onBeforeRender = () => a.geometry.dispose();
+				await draw(); // WebGPU loses this frame, because the first object uses a destroyed buffer
+
+				delete b.onBeforeRender;
+
+				for ( let i = 0; i < 2; i ++ ) assert.deepEqual( await draw(), new Array( 16 ).fill( 255 ), `frame ${ i } after it` );
+
+			} );
+
 			pixelTest( 'a callback that removes itself', async ( assert, scene, draw ) => {
 
 				const [ a, b, c, d ] = createRow( scene );
