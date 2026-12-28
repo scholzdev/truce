@@ -1,6 +1,6 @@
 import Node from './Node.js';
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
-import { error } from '../../utils.js';
+import NodeError from './NodeError.js';
 
 /**
  * Class for representing shader variables as nodes. Variables are created from
@@ -235,7 +235,7 @@ class VarNode extends Node {
 
 			if ( this.isAssignable( builder ) !== true ) {
 
-				error( 'TSL: ".toVar()" can not be used with void type.', this.stackTrace );
+				throw new NodeError( 'THREE.TSL: "toVar()" needs a value, but this node has none (type "void").', this.stackTrace );
 
 			}
 

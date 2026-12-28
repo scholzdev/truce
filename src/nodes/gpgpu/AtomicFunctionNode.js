@@ -1,6 +1,6 @@
 import Node from '../core/Node.js';
 import { nodeProxy } from '../tsl/TSLCore.js';
-import { error } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * `AtomicFunctionNode` represents any function that can operate on atomic variable types
@@ -141,7 +141,7 @@ class AtomicFunctionNode extends Node {
 
 		if ( builder.shaderStage === 'vertex' ) {
 
-			error( `TSL: "${this.method}" is not supported in the vertex stage.` );
+			throw new NodeError( `THREE.TSL: "${ this.method }()" can't be used in the vertex stage.`, this.stackTrace );
 
 		}
 

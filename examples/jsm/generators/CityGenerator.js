@@ -170,6 +170,7 @@ class CityGenerator {
 						const cz = cornerZ === - 1 ? lotNear + fd / 2 : ( cornerZ === 1 ? lotNear + L.innerLotZ - fd / 2 : lotNear + L.innerLotZ / 2 );
 						building.position.set( cx, curb, cz );
 						building.castShadow = building.receiveShadow = true;
+						building.zLayer = ( lx + lz ) % 2; // the piers of neighbors overlap on the building line
 
 						group.add( building );
 						this.generators.push( generator );

@@ -427,7 +427,10 @@ class ShaderMaterial extends Material {
 				switch ( uniform.type ) {
 
 					case 't':
-						this.uniforms[ name ].value = textures[ uniform.value ] || null;
+
+						if ( uniform.value !== null && textures[ uniform.value ] === undefined ) throw new Error( `THREE.ShaderMaterial: The uniform "${ name }" uses the texture ${ uniform.value }, but it does not exist.` );
+
+						this.uniforms[ name ].value = uniform.value !== null ? textures[ uniform.value ] : null;
 						break;
 
 					case 'c':

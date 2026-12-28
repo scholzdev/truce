@@ -120,6 +120,24 @@ class Backend {
 	finishRender( /*renderContext*/ ) {}
 
 	/**
+	 * This method is executed instead of `finishRender()` if an error has interrupted
+	 * the render call. Nothing of it must be visible.
+	 *
+	 * @abstract
+	 * @param {RenderContext} renderContext - The render context.
+	 */
+	cancelRender( /*renderContext*/ ) {}
+
+	/**
+	 * Resolves when everything that was sent to the graphics card until now is checked,
+	 * and its errors are reported.
+	 *
+	 * @async
+	 * @return {Promise} A Promise that resolves when the check is finished.
+	 */
+	async waitForValidation() {}
+
+	/**
 	 * Sets the XR rendering destination.
 	 *
 	 * Backends that render directly into XR framebuffers can override this hook.
@@ -147,6 +165,15 @@ class Backend {
 	 * @param {Node|Array<Node>} computeGroup - The compute node(s).
 	 */
 	finishCompute( /*computeGroup*/ ) {}
+
+	/**
+	 * This method is executed instead of `finishCompute()` if an error has interrupted
+	 * the compute call.
+	 *
+	 * @abstract
+	 * @param {Node|Array<Node>} computeGroup - The compute node(s).
+	 */
+	cancelCompute( /*computeGroup*/ ) {}
 
 	// render object
 
@@ -248,8 +275,9 @@ class Backend {
 	 * @param {ComputePipeline} computePipeline - The compute pipeline.
 	 * @param {Array<BindGroup>} bindings - The bindings.
 	 * @param {?Array<Promise>} [promises=null] - Optional compilation promises.
+	 * @param {ComputeNode} computeNode - The compute node.
 	 */
-	createComputePipeline( /*computePipeline, bindings, promises*/ ) { }
+	createComputePipeline( /*computePipeline, bindings, promises, computeNode*/ ) { }
 
 	/**
 	 * Destroys the given pipeline.

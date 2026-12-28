@@ -6,13 +6,55 @@ import {
 	OneMinusSrcColorFactor, OneMinusSrcAlphaFactor, OneMinusDstColorFactor, OneMinusDstAlphaFactor,
 	ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor,
 	NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth,
+	KeepStencilOp, ZeroStencilOp, ReplaceStencilOp, InvertStencilOp, IncrementStencilOp, DecrementStencilOp, IncrementWrapStencilOp, DecrementWrapStencilOp,
+	NeverStencilFunc, AlwaysStencilFunc, LessStencilFunc, LessEqualStencilFunc, EqualStencilFunc, GreaterEqualStencilFunc, GreaterStencilFunc, NotEqualStencilFunc,
 	MaterialBlending
 } from '../../../constants.js';
 import { Color } from '../../../math/Color.js';
 import { Vector4 } from '../../../math/Vector4.js';
-import { error, ReversedDepthFuncs, warnOnce } from '../../../utils.js';
+import { ReversedDepthFuncs } from '../../../utils.js';
 
 let equationToGL, factorToGL;
+
+const stencilFuncs = [ NeverStencilFunc, AlwaysStencilFunc, LessStencilFunc, LessEqualStencilFunc, EqualStencilFunc, GreaterEqualStencilFunc, GreaterStencilFunc, NotEqualStencilFunc ];
+const stencilOps = [ KeepStencilOp, ZeroStencilOp, ReplaceStencilOp, InvertStencilOp, IncrementStencilOp, DecrementStencilOp, IncrementWrapStencilOp, DecrementWrapStencilOp ];
+
+/**
+ * Checks the constants of a material before they are used.
+ *
+ * @private
+ * @param {string} property - The property of the material.
+ * @param {Array<number>} values - The values.
+ * @param {Array<number>|Object<number,number>} known - The known values, or a dictionary with them.
+ * @param {string} example - The name of one of the known constants.
+ * @throws {Error} If one of the values is unknown.
+ */
+function check( property, values, known, example ) {
+
+	for ( const value of values ) {
+
+		if ( Array.isArray( known ) ? known.includes( value ) : value in known ) continue;
+
+		throw createError( property, value, example );
+
+	}
+
+}
+
+/**
+ * Returns the error for an unknown constant.
+ *
+ * @private
+ * @param {string} property - The property of the material.
+ * @param {any} value - The value.
+ * @param {string} example - The name of one of the known constants.
+ * @return {Error} The error.
+ */
+function createError( property, value, example ) {
+
+	return new Error( `THREE.WebGPURenderer: Unsupported ${ property }: ${ value }. Use one of the constants like ${ example }.` );
+
+}
 
 /**
  * A WebGL 2 backend utility module for managing the WebGL state.
@@ -301,7 +343,19 @@ class WebGLState {
 
 		if ( ! drawBuffersIndexedExt ) {
 
-			warnOnce( 'WebGPURenderer: Multiple Render Targets (MRT) blending configuration is not fully supported in compatibility mode. The material blending will be used for all render targets.' );
+			// all textures need the same blending
+
+			for ( const { name } of textures ) {
+
+				const { blending } = mrt.getBlendMode( name );
+
+				if ( blending !== MaterialBlending && ( blending !== NoBlending || this.currentBlendingEnabled === true ) ) {
+
+					throw new Error( `THREE.WebGPURenderer: This device can't blend the textures of a render target (MRT) in different ways, but "${ name }" does not use the blending of the material. Set material.transparent = false, or a BlendMode( MaterialBlending ) for "${ name }".` );
+
+				}
+
+			}
 
 			return;
 
@@ -413,8 +467,7 @@ class WebGLState {
 						break;
 
 					default:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA );
-						break;
+						throw createError( 'blending', blendingType, 'NormalBlending' );
 
 				}
 
@@ -431,16 +484,13 @@ class WebGLState {
 						break;
 
 					case SubtractiveBlending:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.ZERO, gl.ONE_MINUS_SRC_COLOR, gl.ZERO, gl.ONE );
-						break;
+						throw new Error( 'THREE.WebGPURenderer: SubtractiveBlending needs premultiplyAlpha = true in the BlendMode, or material.premultipliedAlpha = true.' );
 
 					case MultiplyBlending:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.DST_COLOR, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE );
-						break;
+						throw new Error( 'THREE.WebGPURenderer: MultiplyBlending needs premultiplyAlpha = true in the BlendMode, or material.premultipliedAlpha = true.' );
 
 					default:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA );
-						break;
+						throw createError( 'blending', blendingType, 'NormalBlending' );
 
 				}
 
@@ -525,8 +575,7 @@ class WebGLState {
 							break;
 
 						default:
-							error( 'WebGLState: Invalid blending: ', blending );
-							break;
+							throw createError( 'blending', blending, 'NormalBlending' );
 
 					}
 
@@ -543,16 +592,13 @@ class WebGLState {
 							break;
 
 						case SubtractiveBlending:
-							error( 'WebGLState: SubtractiveBlending requires material.premultipliedAlpha = true' );
-							break;
+							throw new Error( 'THREE.WebGPURenderer: SubtractiveBlending needs material.premultipliedAlpha = true.' );
 
 						case MultiplyBlending:
-							error( 'WebGLState: MultiplyBlending requires material.premultipliedAlpha = true' );
-							break;
+							throw new Error( 'THREE.WebGPURenderer: MultiplyBlending needs material.premultipliedAlpha = true.' );
 
 						default:
-							error( 'WebGLState: Invalid blending: ', blending );
-							break;
+							throw createError( 'blending', blending, 'NormalBlending' );
 
 					}
 
@@ -580,6 +626,8 @@ class WebGLState {
 
 		if ( blendEquation !== this.currentBlendEquation || blendEquationAlpha !== this.currentBlendEquationAlpha ) {
 
+			check( 'blendEquation', [ blendEquation, blendEquationAlpha ], equationToGL, 'AddEquation' );
+
 			gl.blendEquationSeparate( equationToGL[ blendEquation ], equationToGL[ blendEquationAlpha ] );
 
 			this.currentBlendEquation = blendEquation;
@@ -588,6 +636,8 @@ class WebGLState {
 		}
 
 		if ( blendSrc !== this.currentBlendSrc || blendDst !== this.currentBlendDst || blendSrcAlpha !== this.currentBlendSrcAlpha || blendDstAlpha !== this.currentBlendDstAlpha ) {
+
+			check( 'blendSrc or blendDst', [ blendSrc, blendDst, blendSrcAlpha, blendDstAlpha ], factorToGL, 'SrcAlphaFactor' );
 
 			gl.blendFuncSeparate( factorToGL[ blendSrc ], factorToGL[ blendDst ], factorToGL[ blendSrcAlpha ], factorToGL[ blendDstAlpha ] );
 
@@ -711,6 +761,8 @@ class WebGLState {
 	 */
 	setDepthFunc( depthFunc ) {
 
+		const materialDepthFunc = depthFunc;
+
 		if ( this.currentDepthReversed ) depthFunc = ReversedDepthFuncs[ depthFunc ];
 
 		if ( this.currentDepthFunc !== depthFunc ) {
@@ -761,7 +813,7 @@ class WebGLState {
 
 				default:
 
-					gl.depthFunc( gl.LEQUAL );
+					throw createError( 'depthFunc', materialDepthFunc, 'LessEqualDepth' );
 
 			}
 
@@ -897,6 +949,8 @@ class WebGLState {
 			 this.currentStencilRef !== stencilRef ||
 			 this.currentStencilFuncMask !== stencilMask ) {
 
+			check( 'stencilFunc', [ stencilFunc ], stencilFuncs, 'EqualStencilFunc' );
+
 			this.gl.stencilFunc( stencilFunc, stencilRef, stencilMask );
 
 			this.currentStencilFunc = stencilFunc;
@@ -923,6 +977,8 @@ class WebGLState {
 		if ( this.currentStencilFail !== stencilFail ||
 			 this.currentStencilZFail !== stencilZFail ||
 			 this.currentStencilZPass !== stencilZPass ) {
+
+			check( 'stencilFail, stencilZFail or stencilZPass', [ stencilFail, stencilZFail, stencilZPass ], stencilOps, 'ReplaceStencilOp' );
 
 			this.gl.stencilOp( stencilFail, stencilZFail, stencilZPass );
 

@@ -1,7 +1,7 @@
 import Node from '../core/Node.js';
 import { expression } from '../code/ExpressionNode.js';
-import { nodeArray, Fn, bool } from '../tsl/TSLBase.js';
-import { error } from '../../utils.js';
+import { nodeArray, Fn, bool, getStatementStack } from '../tsl/TSLBase.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * This module offers a variety of ways to implement loops in TSL. In it's basic form it's:
@@ -289,17 +289,9 @@ class LoopNode extends Node {
 
 						default:
 
-							if ( update.isNode ) {
+							if ( update.isNode !== true ) throw new NodeError( 'THREE.TSL: "update" of a Loop() must be a number, a node, a string or a function.', this.stackTrace );
 
-								updateSnippet = name + ' ' + deltaOperator() + ' ' + update.build( builder );
-
-							} else {
-
-								error( 'TSL: \'Loop( { update: ... } )\' is not a function, string or number.', this.stackTrace );
-
-								updateSnippet = 'break /* invalid update */';
-
-							}
+							updateSnippet = name + ' ' + deltaOperator() + ' ' + update.build( builder );
 
 					}
 
@@ -364,7 +356,13 @@ export default LoopNode;
  * @param {...(LoopNode~Params|loopBodyCallback)} params - Any number of loop parameters followed by the loop body.
  * @returns {LoopNode}
  */
-export const Loop = ( ...params ) => new LoopNode( nodeArray( params, 'int' ) ).toStack();
+export const Loop = ( ...params ) => {
+
+	getStatementStack( 'Loop' );
+
+	return new LoopNode( nodeArray( params, 'int' ) ).toStack();
+
+};
 
 /**
  * TSL function for inserting a `continue` expression into the shader.
@@ -373,7 +371,13 @@ export const Loop = ( ...params ) => new LoopNode( nodeArray( params, 'int' ) ).
  * @function
  * @returns {ExpressionNode}
  */
-export const Continue = () => expression( 'continue' ).toStack();
+export const Continue = () => {
+
+	getStatementStack( 'Continue' );
+
+	return expression( 'continue' ).toStack();
+
+};
 
 /**
  * TSL function for inserting a `break` expression into the shader.
@@ -382,7 +386,13 @@ export const Continue = () => expression( 'continue' ).toStack();
  * @function
  * @returns {ExpressionNode}
  */
-export const Break = () => expression( 'break' ).toStack();
+export const Break = () => {
+
+	getStatementStack( 'Break' );
+
+	return expression( 'break' ).toStack();
+
+};
 
 /**
  * The parameters of a loop. A number or int/uint node defines the loop's end value,

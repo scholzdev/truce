@@ -58,7 +58,7 @@ function _getPMREMFromTexture( texture, renderer ) {
 
 		}
 
-		renderTarget.texture.pmremVersion = texture.pmremVersion;
+		renderTarget.texture.pmremVersion = renderer._hasErrors() === false ? texture.pmremVersion : - 1;
 
 		// add dispose event listener for new PMREMs
 

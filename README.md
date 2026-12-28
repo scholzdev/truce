@@ -17,7 +17,7 @@ wall.zLayer = 0;
 poster.zLayer = 1; // lies on the wall
 ```
 
-**Surfaces at the same place throw, too.** If two meshes of the same layer are on the same plane, for example the frame of a door on the plane of the wall, they would flicker. The renderer finds them before the first picture, throws an error that names both and the place, and draws nothing until one of them has a higher `zLayer`. If they only get there in the running app, because two crates bump into each other, it writes the error to the console and goes on. `renderer.checkFights = false` turns the search off, for example in a published game: it takes about 1 ms per frame while there is something new to check.
+**Surfaces at the same place throw, too.** If two meshes of the same layer are on the same plane, for example the frame of a door on the plane of the wall, they would flicker. The renderer finds them before the first picture, throws an error that names both and the place, and draws nothing until one of them has a higher `zLayer`. If they only get there in the running app, because two crates bump into each other, or if a model flickers with itself, it writes the error to the console and goes on. `renderer.checkFights = false` turns the search off, for example in a published game: it takes about 1 ms per frame while there is something new to check.
 
 **Decals are painted, not placed.** The shader of the wall draws the image, so there is no second surface that could fight.
 
@@ -43,6 +43,18 @@ A poster that lies exactly on a wall, share of wrong pixels:
 | Poster as a `Decal` | has no decals of this kind | 0.00 % (up to 0.64 % at the edge if it ends exactly with the wall) |
 
 `node test/truce/measure.js <folder of an unmodified three.js build>` measures this again.
+
+## Mistakes throw
+
+If something is wrong, `render()` throws an error and draws nothing, instead of drawing something else. Examples are a mistake in TSL, a missing vertex attribute or a texture without an image. Unknown material properties and colors, animation tracks without a target and broken files are errors too, and not only logged.
+
+```
+THREE.AttributeNode: The shader needs the vertex attribute "uv", but the geometry has no attribute "uv". Add it with geometry.setAttribute().
+Object: Mesh "wall" in Scene
+Material: MeshStandardMaterial "brick"
+```
+
+WebGPU only finds mistakes in WGSL code after the draw call. The next `render()` throws them, until the material is changed or disposed. The renderer still works after an error. A loader gives the error to `onError`, or throws it if there is none.
 
 ## Speed
 

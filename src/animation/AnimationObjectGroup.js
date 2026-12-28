@@ -1,6 +1,5 @@
 import { PropertyBinding } from './PropertyBinding.js';
 import { generateUUID } from '../math/MathUtils.js';
-import { error } from '../utils.js';
 
 /**
  * A group of objects that receives a shared animation state.
@@ -57,6 +56,8 @@ class AnimationObjectGroup {
 		const indices = {};
 		this._indicesByUUID = indices; // for bookkeeping
 
+		this._checkUUIDs( arguments );
+
 		for ( let i = 0, n = arguments.length; i !== n; ++ i ) {
 
 			indices[ arguments[ i ].uuid ] = i;
@@ -95,11 +96,43 @@ class AnimationObjectGroup {
 	}
 
 	/**
+	 * Objects are identified by their UUID, so it must be unique.
+	 *
+	 * @private
+	 * @param {ArrayLike<Object3D>} objects - The 3D objects to add.
+	 * @throws {Error} If there already is another object with the same UUID.
+	 */
+	_checkUUIDs( objects ) {
+
+		const added = new Map();
+
+		for ( const object of objects ) {
+
+			const { uuid } = object;
+			const index = this._indicesByUUID[ uuid ];
+			const known = index !== undefined ? this._objects[ index ] : added.get( uuid );
+
+			if ( known !== undefined && known !== object ) {
+
+				throw new Error( `THREE.AnimationObjectGroup: There already is another object with the UUID ${ uuid }. Create a new group when a scene is loaded again.` );
+
+			}
+
+			added.set( uuid, object );
+
+		}
+
+	}
+
+	/**
 	 * Adds an arbitrary number of objects to this animation group.
 	 *
 	 * @param {...Object3D} arguments - The 3D objects to add.
+	 * @throws {Error} If the group already contains another object with the same UUID.
 	 */
 	add() {
+
+		this._checkUUIDs( arguments );
 
 		const objects = this._objects,
 			indicesByUUID = this._indicesByUUID,
@@ -108,8 +141,7 @@ class AnimationObjectGroup {
 			bindings = this._bindings,
 			nBindings = bindings.length;
 
-		let knownObject = undefined,
-			nObjects = objects.length,
+		let nObjects = objects.length,
 			nCachedObjects = this.nCachedObjects_;
 
 		for ( let i = 0, n = arguments.length; i !== n; ++ i ) {
@@ -135,8 +167,6 @@ class AnimationObjectGroup {
 				}
 
 			} else if ( index < nCachedObjects ) {
-
-				knownObject = objects[ index ];
 
 				// move existing object to the ACTIVE region
 
@@ -173,11 +203,6 @@ class AnimationObjectGroup {
 					bindingsForPath[ firstActiveIndex ] = binding;
 
 				}
-
-			} else if ( objects[ index ] !== knownObject ) {
-
-				error( 'AnimationObjectGroup: Different objects with the same UUID ' +
-					'detected. Clean the caches or recreate your infrastructure when reloading scenes.' );
 
 			} // else the object is already where we want it to be
 

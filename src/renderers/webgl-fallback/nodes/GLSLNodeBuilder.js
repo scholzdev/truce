@@ -6,7 +6,7 @@ import NodeUniformsGroup from '../../common/nodes/NodeUniformsGroup.js';
 import { NodeSampledTexture, NodeSampledCubeTexture, NodeSampledTexture3D } from '../../common/nodes/NodeSampledTexture.js';
 
 import { NoColorSpace, UnsignedIntType, IntType } from '../../../constants.js';
-import { error } from '../../../utils.js';
+import NodeError from '../../../nodes/core/NodeError.js';
 
 const glslPolyfills = {
 	textureGather: new CodeNode( /* glsl */`
@@ -825,7 +825,7 @@ ${ flowData.code }
 
 		} else {
 
-			error( `WebGPURenderer: THREE.DepthTexture.compareFunction() does not support ${ shaderStage } shader.` );
+			throw new NodeError( `THREE.TSL: "compare()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -1366,7 +1366,7 @@ ${ flowData.code }
 	 */
 	getSubgroupSize() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support the subgroupSize node' );
+		throw new NodeError( 'THREE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -1375,7 +1375,7 @@ ${ flowData.code }
 	 */
 	getInvocationSubgroupIndex() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support the invocationSubgroupIndex node' );
+		throw new NodeError( 'THREE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -1384,7 +1384,7 @@ ${ flowData.code }
 	 */
 	getSubgroupIndex() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support the subgroupIndex node' );
+		throw new NodeError( 'THREE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -1393,7 +1393,7 @@ ${ flowData.code }
 	 */
 	enableSubGroups() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support subgroup operations' );
+		throw new NodeError( 'THREE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -1402,7 +1402,7 @@ ${ flowData.code }
 	 */
 	enableShaderF16() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support 16 bit floats' );
+		throw new NodeError( 'THREE.TSL: 16 bit floats only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -1414,7 +1414,7 @@ ${ flowData.code }
 	 */
 	enableDualSourceBlending() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support dual source blending' );
+		throw new NodeError( 'THREE.TSL: Dual source blending only works with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 

@@ -435,6 +435,10 @@ class RecurrentDenoiseNode extends Node {
 
 	setup( builder ) {
 
+		// The pass is updated before the material of this node is built, so its own materials must be ready.
+
+		if ( this.textureNode.isPassTextureNode === true ) this.textureNode.build( builder );
+
 		const sampleAnalyticNoise = bindAnalyticNoise( this._resolution, NOISE_ROTATION_SEED );
 
 		const noiseRotationMatrix = Fn( ( [ r ] ) => {

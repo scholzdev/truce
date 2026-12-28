@@ -310,6 +310,7 @@ class Audio extends Object3D {
 	 *
 	 * @param {number} [delay=0] - The delay, in seconds, at which the audio should start playing.
 	 * @return {Audio|undefined} A reference to this instance.
+	 * @throws {Error} If there is no buffer.
 	 */
 	play( delay = 0 ) {
 
@@ -320,12 +321,9 @@ class Audio extends Object3D {
 
 		}
 
-		if ( this.hasPlaybackControl === false ) {
+		this._checkPlaybackControl();
 
-			warn( 'Audio: this Audio has no playback control.' );
-			return;
-
-		}
+		if ( this.buffer === null ) throw new Error( 'THREE.Audio: There is nothing to play. Call setBuffer() before.' );
 
 		this._startedAt = this.context.currentTime + delay;
 
@@ -357,12 +355,7 @@ class Audio extends Object3D {
 	 */
 	pause() {
 
-		if ( this.hasPlaybackControl === false ) {
-
-			warn( 'Audio: this Audio has no playback control.' );
-			return;
-
-		}
+		this._checkPlaybackControl();
 
 		if ( this.isPlaying === true ) {
 
@@ -399,12 +392,7 @@ class Audio extends Object3D {
 	 */
 	stop( delay = 0 ) {
 
-		if ( this.hasPlaybackControl === false ) {
-
-			warn( 'Audio: this Audio has no playback control.' );
-			return;
-
-		}
+		this._checkPlaybackControl();
 
 		this._progress = 0;
 
@@ -592,12 +580,7 @@ class Audio extends Object3D {
 	 */
 	setPlaybackRate( value ) {
 
-		if ( this.hasPlaybackControl === false ) {
-
-			warn( 'Audio: this Audio has no playback control.' );
-			return;
-
-		}
+		this._checkPlaybackControl();
 
 		this.playbackRate = value;
 
@@ -641,12 +624,7 @@ class Audio extends Object3D {
 	 */
 	getLoop() {
 
-		if ( this.hasPlaybackControl === false ) {
-
-			warn( 'Audio: this Audio has no playback control.' );
-			return false;
-
-		}
+		this._checkPlaybackControl();
 
 		return this.loop;
 
@@ -662,12 +640,7 @@ class Audio extends Object3D {
 	 */
 	setLoop( value ) {
 
-		if ( this.hasPlaybackControl === false ) {
-
-			warn( 'Audio: this Audio has no playback control.' );
-			return;
-
-		}
+		this._checkPlaybackControl();
 
 		this.loop = value;
 
@@ -739,15 +712,29 @@ class Audio extends Object3D {
 
 	}
 
+	/**
+	 * Must be called before the playback is changed.
+	 *
+	 * @private
+	 * @throws {Error} If the source has its own playback control.
+	 */
+	_checkPlaybackControl() {
+
+		if ( this.hasPlaybackControl === false ) {
+
+			throw new Error( `THREE.Audio: The playback can't be controlled, because the source is a "${ this.sourceType }". Control this source instead.` );
+
+		}
+
+	}
+
 	copy( source, recursive ) {
 
 		super.copy( source, recursive );
 
 		if ( source.sourceType !== 'buffer' ) {
 
-			warn( 'Audio: Audio source type cannot be copied.' );
-
-			return this;
+			throw new Error( `THREE.Audio: Only an Audio with a buffer can be copied, but the source of this one is "${ source.sourceType }".` );
 
 		}
 

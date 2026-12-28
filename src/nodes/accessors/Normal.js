@@ -1,10 +1,9 @@
 import { attribute } from '../core/AttributeNode.js';
 import { cameraViewMatrix } from './Camera.js';
 import { modelNormalMatrix, modelWorldMatrix } from './ModelNode.js';
-import { mat3, vec3, Fn, addMethodChaining } from '../tsl/TSLBase.js';
+import { mat3, Fn, addMethodChaining } from '../tsl/TSLBase.js';
 import { positionView } from './Position.js';
 import { negateOnBackSide } from '../display/FrontFacingNode.js';
-import { warn } from '../../utils.js';
 
 /**
  * TSL object that represents the normal attribute of the current rendered object in local space.
@@ -20,19 +19,7 @@ export const normalGeometry = /*@__PURE__*/ attribute( 'normal', 'vec3' );
  * @tsl
  * @type {Node<vec3>}
  */
-export const normalLocal = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	if ( builder.geometry.hasAttribute( 'normal' ) === false ) {
-
-		warn( 'TSL: Vertex attribute "normal" not found on geometry.' );
-
-		return vec3( 0, 1, 0 );
-
-	}
-
-	return normalGeometry;
-
-}, 'vec3' ).once() )().toVar( 'normalLocal' );
+export const normalLocal = /*@__PURE__*/ normalGeometry.toVar( 'normalLocal' );
 
 /**
  * TSL object that represents the flat vertex normal of the current rendered object in view space.

@@ -15,7 +15,6 @@ import { Vector2 } from '../math/Vector2.js';
 import { Vector3 } from '../math/Vector3.js';
 import { Matrix3 } from '../math/Matrix3.js';
 import { TextureSource } from './TextureSource.js';
-import { warn } from '../utils.js';
 
 let _textureId = 0;
 
@@ -557,6 +556,7 @@ class Texture extends EventDispatcher {
 	/**
 	 * Sets this texture's properties based on `values`.
 	 * @param {Object} values - A container with texture parameters.
+	 * @throws {Error} If a value is undefined, or if the texture has no such property.
 	 */
 	setValues( values ) {
 
@@ -566,8 +566,7 @@ class Texture extends EventDispatcher {
 
 			if ( newValue === undefined ) {
 
-				warn( `Texture.setValues(): parameter '${ key }' has value of undefined.` );
-				continue;
+				throw new Error( `THREE.Texture: The value of "${ key }" is undefined. Leave it out.` );
 
 			}
 
@@ -575,8 +574,7 @@ class Texture extends EventDispatcher {
 
 			if ( currentValue === undefined ) {
 
-				warn( `Texture.setValues(): property '${ key }' does not exist.` );
-				continue;
+				throw new Error( `THREE.Texture: A texture has no property "${ key }".` );
 
 			}
 

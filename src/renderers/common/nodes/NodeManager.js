@@ -1,17 +1,17 @@
 import DataMap from '../DataMap.js';
 import ChainMap from '../ChainMap.js';
+import RenderError from '../RenderError.js';
 import NodeBuilderState from './NodeBuilderState.js';
-import NodeMaterial from '../../../materials/nodes/NodeMaterial.js';
 import { hasNodeProperty } from '../../../materials/nodes/manager/NodeMaterialObserver.js';
 import { cubeMapNode } from '../../../nodes/utils/CubeMapNode.js';
 import { backgroundBlur } from '../../../nodes/utils/BackgroundBlurNode.js';
-import { NodeFrame, NodeUpdateType, StackTrace } from '../../../nodes/Nodes.js';
+import { NodeFrame, NodeUpdateType } from '../../../nodes/Nodes.js';
 import { renderGroup, cubeTexture, texture, textureMatrix, fog, rangeFogFactor, densityFogFactor, reference, pmremTexture, screenUV, uniform, vec3 } from '../../../nodes/TSL.js';
 import { builtin } from '../../../nodes/accessors/BuiltinNode.js';
+import { getCurrentStack, setCurrentStack } from '../../../nodes/tsl/TSLCore.js';
 
 import { EquirectangularReflectionMapping, EquirectangularRefractionMapping } from '../../../constants.js';
 import { hashArray } from '../../../nodes/core/NodeUtils.js';
-import { error } from '../../../utils.js';
 
 const _chainKeys = [];
 const _cacheKeyValues = [];
@@ -100,6 +100,25 @@ function analyzeObjectAccess( builder, state, frame ) {
 		return binding.textureNode !== undefined && observedNodes.has( binding.textureNode.getBase() );
 
 	} ) );
+
+}
+
+/**
+ * Returns a node of the given scene.
+ *
+ * @private
+ * @param {Scene} scene - The scene.
+ * @param {string} property - The property of the scene.
+ * @return {Node} The node.
+ * @throws {Error} If the value is not a node.
+ */
+function checkNode( scene, property ) {
+
+	const node = scene[ property ];
+
+	if ( node.isNode === true ) return node;
+
+	throw new Error( `THREE.Renderer: scene.${ property } must be a node.` );
 
 }
 
@@ -224,14 +243,15 @@ class NodeManager extends DataMap {
 	}
 
 	/**
-	 * Creates a node builder configured for the given render object and material.
+	 * Creates a node builder configured for the given render object.
 	 *
 	 * @private
 	 * @param {RenderObject} renderObject - The render object.
-	 * @param {Material} material - The material to use.
 	 * @return {NodeBuilder} The configured node builder.
 	 */
-	_createNodeBuilder( renderObject, material ) {
+	_createNodeBuilder( renderObject ) {
+
+		const { material } = renderObject;
 
 		const nodeBuilder = this.backend.createNodeBuilder( renderObject.object, this.renderer );
 		const onNodeBuilderCreated = this.renderer.debug.onNodeBuilderCreated;
@@ -259,10 +279,36 @@ class NodeManager extends DataMap {
 	}
 
 	/**
+	 * Builds the shaders of the given node builder.
+	 *
+	 * @private
+	 * @param {NodeBuilder} nodeBuilder - The node builder.
+	 * @throws {Error} If the nodes contain a mistake.
+	 */
+	_build( nodeBuilder ) {
+
+		const stack = getCurrentStack();
+
+		try {
+
+			nodeBuilder.build();
+
+			this._throwNestedError();
+
+		} finally {
+
+			setCurrentStack( stack ); // an error interrupts the functions that restore it
+
+		}
+
+	}
+
+	/**
 	 * Returns a node builder state for the given render object.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 * @return {NodeBuilderState} The node builder state.
+	 * @throws {Error} If the material contains a mistake, so there is no shader for it.
 	 */
 	getForRender( renderObject ) {
 
@@ -280,28 +326,15 @@ class NodeManager extends DataMap {
 
 			if ( nodeBuilderState === undefined ) {
 
-				let nodeBuilder = this._createNodeBuilder( renderObject, renderObject.material );
+				const nodeBuilder = this._createNodeBuilder( renderObject );
 
 				try {
 
-					nodeBuilder.build();
+					this._build( nodeBuilder );
 
-				} catch ( e ) {
+				} catch ( error ) {
 
-					nodeBuilder = this._createNodeBuilder( renderObject, new NodeMaterial() );
-					nodeBuilder.build();
-
-					let stackTrace = e.stackTrace;
-
-					if ( ! stackTrace && e.stack ) {
-
-						// Capture stack trace for JavaScript errors
-
-						stackTrace = new StackTrace( e.stack );
-
-					}
-
-					error( 'TSL: ' + e, stackTrace );
+					throw RenderError.fromRenderObject( error, renderObject );
 
 				}
 
@@ -375,6 +408,7 @@ class NodeManager extends DataMap {
 	 *
 	 * @param {Node} computeNode - The compute node.
 	 * @return {NodeBuilderState} The node builder state.
+	 * @throws {Error} If the compute node contains a mistake, so there is no shader for it.
 	 */
 	getForCompute( computeNode ) {
 
@@ -391,7 +425,15 @@ class NodeManager extends DataMap {
 
 			if ( onNodeBuilderCreated !== null ) onNodeBuilderCreated( nodeBuilder, computeNode );
 
-			nodeBuilder.build();
+			try {
+
+				this._build( nodeBuilder );
+
+			} catch ( error ) {
+
+				throw RenderError.fromComputeNode( error, computeNode );
+
+			}
 
 			nodeBuilderState = this._createNodeBuilderState( nodeBuilder );
 
@@ -444,9 +486,9 @@ class NodeManager extends DataMap {
 
 		let environmentNode = null;
 
-		if ( scene.environmentNode && scene.environmentNode.isNode ) {
+		if ( scene.environmentNode ) {
 
-			environmentNode = scene.environmentNode;
+			environmentNode = checkNode( scene, 'environmentNode' );
 
 		} else {
 
@@ -477,9 +519,9 @@ class NodeManager extends DataMap {
 
 		let backgroundNode = null;
 
-		if ( scene.backgroundNode && scene.backgroundNode.isNode ) {
+		if ( scene.backgroundNode ) {
 
-			backgroundNode = scene.backgroundNode;
+			backgroundNode = checkNode( scene, 'backgroundNode' );
 
 		} else {
 
@@ -507,7 +549,7 @@ class NodeManager extends DataMap {
 
 		this.updateFog( scene );
 
-		return scene.fogNode || this.get( scene ).fogNode || null;
+		return scene.fogNode ? checkNode( scene, 'fogNode' ) : this.get( scene ).fogNode || null;
 
 	}
 
@@ -686,7 +728,7 @@ class NodeManager extends DataMap {
 
 						} else if ( background.isColor !== true ) {
 
-							error( 'WebGPUNodes: Unsupported background configuration.', background );
+							throw new Error( 'THREE.Renderer: Unsupported scene.background. It must be a Color, a Texture or a CubeTexture. A node belongs to scene.backgroundNode.' );
 
 						}
 
@@ -790,7 +832,7 @@ class NodeManager extends DataMap {
 
 					} else {
 
-						error( 'Renderer: Unsupported fog configuration.', sceneFog );
+						throw new Error( 'THREE.Renderer: Unsupported scene.fog. It must be a Fog or a FogExp2. A node belongs to scene.fogNode.' );
 
 					}
 
@@ -837,7 +879,7 @@ class NodeManager extends DataMap {
 
 					} else {
 
-						error( 'Nodes: Unsupported environment configuration.', environment );
+						throw new Error( 'THREE.Renderer: Unsupported scene.environment. It must be a Texture or a CubeTexture. A node belongs to scene.environmentNode.' );
 
 					}
 
@@ -967,6 +1009,20 @@ class NodeManager extends DataMap {
 	}
 
 	/**
+	 * Throws if a node has started a render or compute call that was interrupted by an error, because its result is missing.
+	 *
+	 * @private
+	 * @throws {Error} The error of the nested call.
+	 */
+	_throwNestedError() {
+
+		const [ error ] = this.renderer._errors;
+
+		if ( error !== undefined ) throw error;
+
+	}
+
+	/**
 	 * Triggers the call of `updateBefore()` methods
 	 * for all nodes of the given render object.
 	 *
@@ -981,6 +1037,8 @@ class NodeManager extends DataMap {
 			// update frame state for each node
 
 			this.getNodeFrameForRender( renderObject ).updateBeforeNode( node );
+
+			this._throwNestedError();
 
 		}
 
@@ -1021,6 +1079,8 @@ class NodeManager extends DataMap {
 			// update frame state for each node
 
 			this.getNodeFrameForCompute( computeNode ).updateBeforeNode( node );
+
+			this._throwNestedError();
 
 		}
 

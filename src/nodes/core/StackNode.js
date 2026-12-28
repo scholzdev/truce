@@ -2,7 +2,7 @@ import Node from './Node.js';
 import StackTrace from '../core/StackTrace.js';
 import { select } from '../math/ConditionalNode.js';
 import { ShaderNode, nodeProxy, getCurrentStack, setCurrentStack, nodeObject } from '../tsl/TSLBase.js';
-import { error } from '../../utils.js';
+import NodeError from './NodeError.js';
 
 /**
  * Whether the given node is assignable but has not been assigned. It is just
@@ -219,13 +219,7 @@ class StackNode extends Node {
 	 */
 	addToStack( node, index = - 1 ) {
 
-		if ( node.isNode !== true ) {
-
-			error( 'TSL: Invalid node added to stack.', new StackTrace() );
-			return this;
-
-		}
-
+		if ( node.isNode !== true ) throw new NodeError( 'THREE.TSL: A Fn() contains a statement that is not a node.', new StackTrace() );
 
 		if ( index === - 1 ) {
 
@@ -405,17 +399,11 @@ class StackNode extends Node {
 
 		// extract case nodes from the parameter list
 
-		if ( params.length >= 2 ) {
+		if ( params.length < 2 ) throw new NodeError( 'THREE.TSL: "Case()" needs at least one value and a function.', new StackTrace() );
 
-			for ( let i = 0; i < params.length - 1; i ++ ) {
+		for ( let i = 0; i < params.length - 1; i ++ ) {
 
-				caseNodes.push( this._expressionNode.equal( nodeObject( params[ i ] ) ) );
-
-			}
-
-		} else {
-
-			error( 'TSL: Invalid parameter length. Case() requires at least two parameters.', new StackTrace() );
+			caseNodes.push( this._expressionNode.equal( nodeObject( params[ i ] ) ) );
 
 		}
 

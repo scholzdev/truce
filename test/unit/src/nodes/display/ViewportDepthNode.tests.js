@@ -1,6 +1,6 @@
 import {
 	ArrayCamera, DepthTexture, FloatType, Group, Mesh, MeshBasicMaterial, NearestFilter, OrthographicCamera, PerspectiveCamera, PlaneGeometry,
-	RenderTarget, Scene, Vector2, Vector3, Vector4, getConsoleFunction, setConsoleFunction
+	RenderTarget, Scene, Vector2, Vector3, Vector4
 } from '../../../../../src/Three.Core.js';
 import { MeshBasicNodeMaterial, RenderPipeline } from 'truce/webgpu';
 import {
@@ -380,23 +380,10 @@ export default QUnit.module( 'Nodes', () => {
 				}
 
 				const camera = new PerspectiveCamera( 50, 1, 0.1, 1000 );
-				const messages = [];
-				const previousConsole = getConsoleFunction();
-				setConsoleFunction( ( type, message ) => messages.push( message ) );
 
-				try {
+				await getNumbersOfPass( renderer, camera, getNodesOfPass, [ createSurface( 20 ) ] );
 
-					await getNumbersOfPass( renderer, camera, getNodesOfPass, [ createSurface( 20 ) ] );
-					assert.deepEqual( messages, [], 'The camera of a pass is known' );
-
-					await getNumbersOfPass( renderer, camera, ( scenePass ) => [ viewDepth( texture( scenePass.getTexture( 'depth' ) ) ), scenePass.r ], [ createSurface( 20 ) ] );
-					assert.ok( messages.length === 1 && messages[ 0 ].includes( 'getViewDepthNode()' ), messages.join() );
-
-				} finally {
-
-					setConsoleFunction( previousConsole );
-
-				}
+				await assert.rejects( getNumbersOfPass( renderer, camera, ( scenePass ) => [ viewDepth( texture( scenePass.getTexture( 'depth' ) ) ), scenePass.r ], [ createSurface( 20 ) ] ), /getViewDepthNode\(\)/ );
 
 			} );
 

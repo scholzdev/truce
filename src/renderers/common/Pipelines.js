@@ -99,6 +99,7 @@ class Pipelines extends DataMap {
 	 * @param {Array<BindGroup>} bindings - The bindings.
 	 * @param {?Array<Promise>} [promises=null] - An array of compilation promises which is only relevant in context of `Renderer.compileComputeAsync()`.
 	 * @return {ComputePipeline} The compute pipeline.
+	 * @throws {Error} If the pipeline can't be created. The next call tries it again.
 	 */
 	getForCompute( computeNode, bindings, promises = null ) {
 
@@ -109,13 +110,6 @@ class Pipelines extends DataMap {
 		if ( this._needsComputeUpdate( computeNode ) ) {
 
 			const previousPipeline = data.pipeline;
-
-			if ( previousPipeline ) {
-
-				previousPipeline.usedTimes --;
-				previousPipeline.computeProgram.usedTimes --;
-
-			}
 
 			// get shader
 
@@ -152,14 +146,7 @@ class Pipelines extends DataMap {
 			pipeline.usedTimes ++;
 			stageCompute.usedTimes ++;
 
-			// release previous pipeline and program if they are not used anymore
-
-			if ( previousPipeline ) {
-
-				if ( previousPipeline.usedTimes === 0 ) this._releasePipeline( previousPipeline );
-				if ( previousPipeline.computeProgram.usedTimes === 0 ) this._releaseProgram( previousPipeline.computeProgram );
-
-			}
+			if ( previousPipeline ) this._leave( previousPipeline );
 
 			//
 
@@ -178,6 +165,7 @@ class Pipelines extends DataMap {
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {?Array<Promise>} [promises=null] - An array of compilation promises which is only relevant in context of `Renderer.compileAsync()`.
 	 * @return {RenderObjectPipeline} The render pipeline.
+	 * @throws {Error} If the pipeline can't be created. The next call tries it again.
 	 */
 	getForRender( renderObject, promises = null ) {
 
@@ -189,13 +177,7 @@ class Pipelines extends DataMap {
 
 			const previousPipeline = data.pipeline;
 
-			if ( previousPipeline ) {
-
-				previousPipeline.usedTimes --;
-				previousPipeline.vertexProgram.usedTimes --;
-				previousPipeline.fragmentProgram.usedTimes --;
-
-			}
+			data.pipeline = undefined; // needs another update if there is an error
 
 			// get shader
 
@@ -237,7 +219,17 @@ class Pipelines extends DataMap {
 
 			if ( pipeline === undefined ) {
 
-				pipeline = this._getRenderPipeline( renderObject, stageVertex, stageFragment, cacheKey, promises );
+				try {
+
+					pipeline = this._getRenderPipeline( renderObject, stageVertex, stageFragment, cacheKey, promises );
+
+				} catch ( error ) {
+
+					if ( previousPipeline ) this._leave( previousPipeline );
+
+					throw error;
+
+				}
 
 			} else {
 
@@ -251,15 +243,7 @@ class Pipelines extends DataMap {
 			stageVertex.usedTimes ++;
 			stageFragment.usedTimes ++;
 
-			// release previous pipeline and programs if they are not used anymore
-
-			if ( previousPipeline ) {
-
-				if ( previousPipeline.usedTimes === 0 ) this._releasePipeline( previousPipeline );
-				if ( previousPipeline.vertexProgram.usedTimes === 0 ) this._releaseProgram( previousPipeline.vertexProgram );
-				if ( previousPipeline.fragmentProgram.usedTimes === 0 ) this._releaseProgram( previousPipeline.fragmentProgram );
-
-			}
+			if ( previousPipeline ) this._leave( previousPipeline );
 
 			//
 
@@ -304,35 +288,37 @@ class Pipelines extends DataMap {
 
 		const pipeline = this.get( object ).pipeline;
 
-		if ( pipeline ) {
-
-			// pipeline
-
-			pipeline.usedTimes --;
-
-			if ( pipeline.usedTimes === 0 ) this._releasePipeline( pipeline );
-
-			// programs
-
-			if ( pipeline.isComputePipeline ) {
-
-				pipeline.computeProgram.usedTimes --;
-
-				if ( pipeline.computeProgram.usedTimes === 0 ) this._releaseProgram( pipeline.computeProgram );
-
-			} else {
-
-				pipeline.fragmentProgram.usedTimes --;
-				pipeline.vertexProgram.usedTimes --;
-
-				if ( pipeline.vertexProgram.usedTimes === 0 ) this._releaseProgram( pipeline.vertexProgram );
-				if ( pipeline.fragmentProgram.usedTimes === 0 ) this._releaseProgram( pipeline.fragmentProgram );
-
-			}
-
-		}
+		if ( pipeline ) this._leave( pipeline );
 
 		return super.delete( object );
+
+	}
+
+	/**
+	 * Forgets a pipeline that can't be used, so everything that needs it asks for a new one.
+	 *
+	 * @param {Pipeline} pipeline - The pipeline.
+	 * @param {Array<Material|ComputeNode>} sources - What the pipeline was created for.
+	 */
+	forget( pipeline, sources ) {
+
+		const { _renderObjects, _keptObjects } = this.backend.renderer._objects;
+
+		for ( const object of [ ..._renderObjects, ..._keptObjects.values(), ...sources ] ) {
+
+			if ( this.has( object ) === false ) continue;
+
+			const data = this.get( object );
+
+			if ( data.pipeline !== pipeline ) continue;
+
+			data.pipeline = undefined;
+
+			this._leave( pipeline );
+
+			if ( object.bundle ) object.bundle.needsUpdate = true; // the bundle contains the pipeline
+
+		}
 
 	}
 
@@ -390,7 +376,17 @@ class Pipelines extends DataMap {
 
 			this.caches.set( cacheKey, pipeline );
 
-			this.backend.createComputePipeline( pipeline, bindings, promises );
+			try {
+
+				this.backend.createComputePipeline( pipeline, bindings, promises, computeNode );
+
+			} catch ( error ) {
+
+				this._releaseUnused( pipeline );
+
+				throw error;
+
+			}
 
 		}
 
@@ -429,7 +425,19 @@ class Pipelines extends DataMap {
 			// `Renderer.compileAsync()` is used. The next call actually fills the array with
 			// pending promises that resolve when the render pipelines are ready for rendering.
 
-			this.backend.createRenderPipeline( renderObject, promises );
+			try {
+
+				this.backend.createRenderPipeline( renderObject, promises );
+
+			} catch ( error ) {
+
+				renderObject.pipeline = null;
+
+				this._releaseUnused( pipeline );
+
+				throw error;
+
+			}
 
 		}
 
@@ -467,12 +475,61 @@ class Pipelines extends DataMap {
 	}
 
 	/**
+	 * Must be called when a render object or a compute node does not use its pipeline anymore.
+	 *
+	 * @private
+	 * @param {Pipeline} pipeline - The pipeline.
+	 */
+	_leave( pipeline ) {
+
+		pipeline.usedTimes --;
+
+		for ( const program of this._getPrograms( pipeline ) ) program.usedTimes --;
+
+		this._releaseUnused( pipeline );
+
+	}
+
+	/**
+	 * Releases the given pipeline and its programs if they are not used anymore.
+	 *
+	 * @private
+	 * @param {Pipeline} pipeline - The pipeline.
+	 */
+	_releaseUnused( pipeline ) {
+
+		if ( pipeline.usedTimes === 0 ) this._releasePipeline( pipeline );
+
+		for ( const program of this._getPrograms( pipeline ) ) {
+
+			if ( program.usedTimes === 0 ) this._releaseProgram( program );
+
+		}
+
+	}
+
+	/**
+	 * Returns the programs of the given pipeline.
+	 *
+	 * @private
+	 * @param {Pipeline} pipeline - The pipeline.
+	 * @return {Array<ProgrammableStage>} The programs.
+	 */
+	_getPrograms( pipeline ) {
+
+		return pipeline.isComputePipeline ? [ pipeline.computeProgram ] : [ pipeline.vertexProgram, pipeline.fragmentProgram ];
+
+	}
+
+	/**
 	 * Releases the given pipeline.
 	 *
 	 * @private
 	 * @param {Pipeline} pipeline - The pipeline to release.
 	 */
 	_releasePipeline( pipeline ) {
+
+		this.backend.renderer._deviceErrors.deletePipeline( pipeline );
 
 		this.backend.destroyPipeline( pipeline );
 

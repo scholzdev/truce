@@ -7,8 +7,7 @@ import NodeCache from './NodeCache.js';
 import ParameterNode from './ParameterNode.js';
 import StructType from './StructType.js';
 import FunctionNode from '../code/FunctionNode.js';
-import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
-import { getTypeFromLength, getTextureType, isArrayAsParameter, mergeContext } from './NodeUtils.js';
+import { getTypeFromLength, getTextureType, getValueType, isArrayAsParameter, mergeContext } from './NodeUtils.js';
 import { NodeUpdateType, defaultBuildStages, shaderStages } from './constants.js';
 
 import {
@@ -23,13 +22,14 @@ import CubeRenderTarget from '../../renderers/common/CubeRenderTarget.js';
 
 import BindGroup from '../../renderers/common/BindGroup.js';
 
-import { REVISION, IntType, UnsignedIntType, LinearFilter, LinearMipmapNearestFilter, NearestMipmapLinearFilter, LinearMipmapLinearFilter, NormalBlending } from '../../constants.js';
+import { REVISION, IntType, UnsignedIntType, LinearFilter, LinearMipmapNearestFilter, NearestMipmapLinearFilter, LinearMipmapLinearFilter, NormalBlending, FrontSide, BackSide, DoubleSide } from '../../constants.js';
 import { RenderTarget } from '../../core/RenderTarget.js';
 import { Color } from '../../math/Color.js';
 import { Vector2 } from '../../math/Vector2.js';
 import { Vector3 } from '../../math/Vector3.js';
 import { Vector4 } from '../../math/Vector4.js';
-import { warn, error } from '../../utils.js';
+import { warn } from '../../utils.js';
+import NodeError from './NodeError.js';
 import { Texture } from '../../textures/Texture.js';
 import { CubeTexture } from '../../textures/CubeTexture.js';
 import { Data3DTexture } from '../../textures/Data3DTexture.js';
@@ -40,6 +40,56 @@ import { uv } from '../accessors/UV.js';
 import { vec3 } from '../tsl/TSLCore.js';
 
 let _id = 0;
+
+/**
+ * Checks the properties of a material that lead to a wrong shader without an error.
+ *
+ * @private
+ * @param {Material} material - The material.
+ * @throws {Error} If one of the properties has an invalid value.
+ */
+function checkMaterial( material ) {
+
+	const { side } = material;
+
+	if ( side !== FrontSide && side !== BackSide && side !== DoubleSide ) {
+
+		throw new Error( `THREE.NodeBuilder: Unsupported side: ${ side }. Use FrontSide, BackSide or DoubleSide.` );
+
+	}
+
+	for ( const property in material ) {
+
+		if ( property.endsWith( 'Node' ) === false ) continue;
+
+		const value = material[ property ];
+
+		if ( value === null ) continue;
+
+		if ( value === undefined ) throw new Error( `THREE.NodeBuilder: material.${ property } is undefined. Set it to a node, or to null.` );
+
+		// Numbers, colors, vectors and matrices are converted. Some properties are functions, like VolumeNodeMaterial#scatteringNode.
+
+		const type = getValueType( value );
+
+		if ( type === null || type === 'string' || type === 'ArrayBuffer' ) {
+
+			throw new Error( `THREE.NodeBuilder: material.${ property } must be a node, for example color( 'red' ), texture( map ) or Fn( () => { ... } )().` );
+
+		}
+
+	}
+
+}
+
+/**
+ * Returns the error for a method that the node builder of a backend has to implement.
+ *
+ * @private
+ * @param {string} method - The name of the method.
+ * @return {Error} The error.
+ */
+const getAbstractError = ( method ) => new Error( `THREE.NodeBuilder: This backend does not implement ${ method }().` );
 
 const _functionNodeCache = new WeakMap();
 const _functionShaderNodes = new WeakMap();
@@ -1096,7 +1146,7 @@ class NodeBuilder {
 		/*
 		if ( this.chaining.indexOf( node ) !== - 1 ) {
 
-			warn( 'Recursive node: ', node );
+			throw new Error( 'THREE.NodeBuilder: Recursive node.' );
 
 		}
 		*/
@@ -1320,7 +1370,7 @@ class NodeBuilder {
 	 */
 	getVertexIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getVertexIndex' );
 
 	}
 
@@ -1333,7 +1383,7 @@ class NodeBuilder {
 	 */
 	getInstanceIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getInstanceIndex' );
 
 	}
 
@@ -1345,7 +1395,7 @@ class NodeBuilder {
 	 */
 	getObjectIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getObjectIndex' );
 
 	}
 
@@ -1358,7 +1408,7 @@ class NodeBuilder {
 	 */
 	getDrawIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getDrawIndex' );
 
 	}
 
@@ -1370,7 +1420,7 @@ class NodeBuilder {
 	 */
 	getFrontFacing() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getFrontFacing' );
 
 	}
 
@@ -1382,7 +1432,7 @@ class NodeBuilder {
 	 */
 	getFragCoord() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getFragCoord' );
 
 	}
 
@@ -1394,7 +1444,7 @@ class NodeBuilder {
 	 */
 	getSubgroupSize() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getSubgroupSize' );
 
 	}
 
@@ -1406,7 +1456,7 @@ class NodeBuilder {
 	 */
 	getInvocationSubgroupIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getInvocationSubgroupIndex' );
 
 	}
 
@@ -1418,7 +1468,7 @@ class NodeBuilder {
 	 */
 	getSubgroupIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getSubgroupIndex' );
 
 	}
 
@@ -1429,7 +1479,7 @@ class NodeBuilder {
 	 */
 	enableSubGroups() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'enableSubGroups' );
 
 	}
 
@@ -1440,7 +1490,7 @@ class NodeBuilder {
 	 */
 	enableShaderF16() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'enableShaderF16' );
 
 	}
 
@@ -1451,7 +1501,7 @@ class NodeBuilder {
 	 */
 	enableDualSourceBlending() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'enableDualSourceBlending' );
 
 	}
 
@@ -1573,7 +1623,7 @@ class NodeBuilder {
 	 */
 	generateTexture( /* texture, textureProperty, uvSnippet */ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'generateTexture' );
 
 	}
 
@@ -1590,7 +1640,7 @@ class NodeBuilder {
 	 */
 	generateTextureLod( /* texture, textureProperty, uvSnippet, depthSnippet, levelSnippet */ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'generateTextureLod' );
 
 	}
 
@@ -1605,7 +1655,7 @@ class NodeBuilder {
 	 */
 	generateTextureSize( /* texture, textureProperty, levelSnippet */ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'generateTextureSize' );
 
 	}
 
@@ -1771,7 +1821,7 @@ class NodeBuilder {
 	 */
 	hasGeometryAttribute( name ) {
 
-		return this.geometry && this.geometry.getAttribute( name ) !== undefined;
+		return this.geometry !== null && this.geometry.getAttribute( name ) !== undefined;
 
 	}
 
@@ -3182,7 +3232,7 @@ class NodeBuilder {
 	 */
 	addSamplerNode( /* textureNode */ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'addSamplerNode' );
 
 	}
 
@@ -3228,9 +3278,7 @@ class NodeBuilder {
 
 			} else {
 
-				error( `TSL: Input '${ input.name }' of '${ layout.name }()' expects a ${ input.type } node.` );
-
-				parameters.push( node );
+				throw new NodeError( `THREE.TSL: The input "${ input.name }" of "${ layout.name }()" must be a node of the type "${ input.type }".` );
 
 			}
 
@@ -3557,7 +3605,7 @@ class NodeBuilder {
 	 */
 	buildFunctionCode( /* shaderNode */ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'buildFunctionCode' );
 
 	}
 
@@ -3669,7 +3717,7 @@ class NodeBuilder {
 	 */
 	getAttributes( /*shaderStage*/ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getAttributes' );
 
 	}
 
@@ -3682,7 +3730,7 @@ class NodeBuilder {
 	 */
 	getVaryings( /*shaderStage*/ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getVaryings' );
 
 	}
 
@@ -3779,7 +3827,7 @@ class NodeBuilder {
 	 */
 	getUniforms( /*shaderStage*/ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getUniforms' );
 
 	}
 
@@ -3871,7 +3919,7 @@ class NodeBuilder {
 	 */
 	buildCode() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'buildCode' );
 
 	}
 
@@ -4023,29 +4071,21 @@ class NodeBuilder {
 
 		// < renderer.contextNode >
 
-		if ( renderer.contextNode.isContextNode === true ) {
+		if ( ! renderer.contextNode || renderer.contextNode.isContextNode !== true ) {
 
-			this.addContext( renderer.contextNode.getFlowContextData() );
-
-		} else {
-
-			error( 'NodeBuilder: "renderer.contextNode" must be an instance of `context()`.' );
+			throw new Error( 'THREE.NodeBuilder: "renderer.contextNode" must be created with context().' );
 
 		}
+
+		this.addContext( renderer.contextNode.getFlowContextData() );
 
 		// < material.contextNode >
 
 		if ( material && material.contextNode ) {
 
-			if ( material.contextNode.isContextNode === true ) {
+			if ( material.contextNode.isContextNode !== true ) throw new Error( 'THREE.NodeBuilder: "material.contextNode" must be created with context().' );
 
-				this.addContext( material.contextNode.getFlowContextData() );
-
-			} else {
-
-				error( 'NodeBuilder: "material.contextNode" must be an instance of `context()`.' );
-
-			}
+			this.addContext( material.contextNode.getFlowContextData() );
 
 		}
 
@@ -4053,13 +4093,13 @@ class NodeBuilder {
 
 		if ( material !== null ) {
 
-			let nodeMaterial = renderer.library.fromMaterial( material );
+			checkMaterial( material );
+
+			const nodeMaterial = renderer.library.fromMaterial( material );
 
 			if ( nodeMaterial === null ) {
 
-				error( `NodeBuilder: Material "${ material.type }" is not compatible.` );
-
-				nodeMaterial = new NodeMaterial();
+				throw new Error( `THREE.NodeBuilder: ${ material.isShaderMaterial === true ? `A ${ material.type } only works with WebGLRenderer. Use a node material and TSL instead.` : `The renderer does not know the material type "${ material.type }". Use a node material, or add it with renderer.library.addMaterial().` }` );
 
 			}
 

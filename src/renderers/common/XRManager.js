@@ -14,7 +14,7 @@ import { CylinderGeometry } from '../../geometries/CylinderGeometry.js';
 import { PlaneGeometry } from '../../geometries/PlaneGeometry.js';
 import { MeshBasicMaterial } from '../../materials/MeshBasicMaterial.js';
 import { Mesh } from '../../objects/Mesh.js';
-import { toNormalizedProjectionMatrix, toReversedProjectionMatrix, warn, warnOnce } from '../../utils.js';
+import { toNormalizedProjectionMatrix, toReversedProjectionMatrix, warnOnce } from '../../utils.js';
 import { renderOutput } from '../../nodes/display/RenderOutputNode.js';
 import { RenderTarget } from '../../core/RenderTarget.js';
 import { context } from '../../nodes/core/ContextNode.js';
@@ -522,16 +522,13 @@ class XRManager extends EventDispatcher {
 	 * This method can not be used during a XR session.
 	 *
 	 * @param {number} factor - The framebuffer scale factor.
+	 * @throws {Error} If there is a XR session.
 	 */
 	setFramebufferScaleFactor( factor ) {
 
+		if ( this.isPresenting === true ) throw new Error( 'THREE.XRManager: The framebuffer scale can\'t be changed during a session.' );
+
 		this._framebufferScaleFactor = factor;
-
-		if ( this.isPresenting === true ) {
-
-			warn( 'XRManager: Cannot change framebuffer scale while presenting.' );
-
-		}
 
 	}
 
@@ -552,16 +549,13 @@ class XRManager extends EventDispatcher {
 	 * This method can not be used during a XR session.
 	 *
 	 * @param {XRReferenceSpaceType} type - The reference space type.
+	 * @throws {Error} If there is a XR session.
 	 */
 	setReferenceSpaceType( type ) {
 
+		if ( this.isPresenting === true ) throw new Error( 'THREE.XRManager: The reference space type can\'t be changed during a session. See setReferenceSpace().' );
+
 		this._referenceSpaceType = type;
-
-		if ( this.isPresenting === true ) {
-
-			warn( 'XRManager: Cannot change reference space type while presenting.' );
-
-		}
 
 	}
 

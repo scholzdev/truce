@@ -9,7 +9,7 @@ import QuadMesh from '../../renderers/common/QuadMesh.js';
 import { RenderTarget } from '../../core/RenderTarget.js';
 import { Vector2 } from '../../math/Vector2.js';
 import { HalfFloatType } from '../../constants.js';
-import { error } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 import { resetRendererState, restoreRendererState } from '../../renderers/common/RendererUtils.js';
 
 const _size = /*@__PURE__*/ new Vector2();
@@ -234,7 +234,7 @@ class RTTNode extends TextureNode {
 
 		if ( renderTarget && value !== renderTarget.texture ) {
 
-			error( 'TSL: "rtt()" does not allow overwriting the value.' );
+			throw new NodeError( 'THREE.TSL: The value of "rtt()" can\'t be replaced, it always is the texture of its render target.', this.stackTrace );
 
 		}
 
@@ -312,6 +312,8 @@ class RTTNode extends TextureNode {
 		this._quadMesh.render( renderer );
 
 		restoreRendererState( renderer, this._rendererState );
+
+		if ( renderer._hasErrors() === true ) this.textureNeedsUpdate = true;
 
 	}
 

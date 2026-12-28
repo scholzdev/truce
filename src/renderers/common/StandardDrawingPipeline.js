@@ -3,12 +3,12 @@ import { FrustumArray } from '../../math/FrustumArray.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Vector4 } from '../../math/Vector4.js';
 import { getZLayer } from '../../core/Object3D.js';
-import { error } from '../../utils.js';
+import RenderError, { describeObject } from './RenderError.js';
 
 const _vector4 = /*@__PURE__*/ new Vector4();
 
 /**
- * Describes an object, for example one without a layer or the root of several, in a way that lets its author find it.
+ * Describes an object without a layer, or the root of several.
  *
  * @private
  * @param {Object3D} object - The 3D object.
@@ -16,23 +16,11 @@ const _vector4 = /*@__PURE__*/ new Vector4();
  */
 function describe( object ) {
 
-	const { name, type, geometry, parent } = object;
 	const zLayer = getZLayer( object );
 
-	let text = type;
+	let text = describeObject( object );
 
-	if ( name ) text += ` "${ name }"`;
-	else if ( geometry !== undefined ) text += ` with a ${ geometry.type }`;
-
-	if ( parent !== null ) {
-
-		if ( ! name ) text += `, children[ ${ parent.children.indexOf( object ) } ]`;
-
-		text += ` in ${ parent.type }${ parent.name ? ` "${ parent.name }"` : '' }`;
-
-	}
-
-	if ( zLayer !== null && Number.isFinite( zLayer ) === false ) text += `: its zLayer ${ typeof zLayer === 'string' ? `"${ zLayer }"` : String( zLayer ) } is not a finite number`;
+	if ( zLayer !== null ) text += `: its zLayer ${ typeof zLayer === 'string' ? `"${ zLayer }"` : String( zLayer ) } is not a finite number`;
 
 	return text;
 
@@ -273,6 +261,29 @@ class StandardDrawingPipeline {
 	}
 
 	/**
+	 * Collects everything that is visible in a scene or 3D object, see `project()`.
+	 *
+	 * @param {Object3D} scene - The scene or 3D object.
+	 * @param {Camera} camera - The camera the scene is rendered with.
+	 * @param {RenderList} renderList - The render list.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @throws {RenderError} If an object can't be drawn, for example because its positions are not numbers.
+	 */
+	projectScene( scene, camera, renderList, clippingContext ) {
+
+		try {
+
+			this.project( scene, camera, 0, renderList, clippingContext );
+
+		} catch ( error ) {
+
+			throw RenderError.fromScene( error, scene );
+
+		}
+
+	}
+
+	/**
 	 * This method is used to traverse the scene graph and collect all renderable objects
 	 * and lights into the given render list. Call {@link StandardDrawingPipeline#begin} before.
 	 *
@@ -339,7 +350,7 @@ class StandardDrawingPipeline {
 
 			} else if ( object.isLineLoop ) {
 
-				error( 'Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments.' );
+				throw new Error( `THREE.WebGPURenderer: A LineLoop can't be drawn: ${ describeObject( object ) }. Use a Line whose last point is the first one again, or LineSegments.` );
 
 			} else if ( object.isMesh || object.isLine || object.isPoints ) {
 
@@ -369,11 +380,21 @@ class StandardDrawingPipeline {
 							const group = groups[ i ];
 							const groupMaterial = material[ group.materialIndex ];
 
-							if ( groupMaterial && groupMaterial.visible ) {
+							if ( groupMaterial ) {
 
-								this.pushRenderItem( renderList, object, geometry, groupMaterial, groupOrder, _vector4.z, group, clippingContext );
+								if ( groupMaterial.visible ) this.pushRenderItem( renderList, object, geometry, groupMaterial, groupOrder, _vector4.z, group, clippingContext );
+
+							} else if ( groupMaterial === undefined ) {
+
+								throw new RenderError( `THREE.WebGPURenderer: A group of the geometry needs the material ${ group.materialIndex }, but the object only has ${ material.length }. Use null if it must not be drawn.`, `\nObject: ${ describeObject( object ) }` );
 
 							}
+
+						}
+
+						if ( groups.length === 0 ) {
+
+							throw new RenderError( 'THREE.WebGPURenderer: An object with several materials needs a geometry with groups, see geometry.addGroup().', `\nObject: ${ describeObject( object ) }` );
 
 						}
 
@@ -518,5 +539,4 @@ class StandardDrawingPipeline {
 
 }
 
-export { describe };
 export default StandardDrawingPipeline;

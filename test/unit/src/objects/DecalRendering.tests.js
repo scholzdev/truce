@@ -1,7 +1,6 @@
 import {
 	AmbientLight, DataTexture, Decal, DirectionalLight, FrontSide, Group, InstancedMesh, LinearSRGBColorSpace, Matrix4, Mesh,
-	MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PlaneGeometry, RenderTarget, Scene,
-	getConsoleFunction, setConsoleFunction
+	MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PlaneGeometry, RenderTarget, Scene
 } from '../../../../src/Three.Core.js';
 import { MeshBasicNodeMaterial } from 'truce/webgpu';
 import { vec4 } from 'truce/tsl';
@@ -288,25 +287,16 @@ export default QUnit.module( 'Objects', () => {
 
 				const material = new MeshBasicNodeMaterial();
 				material.fragmentNode = vec4( 1, 0, 0, 1 );
-				addWall( - 1, material ).add( createDecal( 0 ) );
+				const wall = addWall( - 1, material );
+				const decal = createDecal( 0 );
+				wall.add( decal );
 
-				// the renderer reports build errors instead of throwing them
-				const previousConsole = getConsoleFunction();
-				const errors = [];
-				setConsoleFunction( ( type, message ) => errors.push( message ) );
+				await assert.rejects( check( renderer, assert, [] ), /fragmentNode.*Use "colorNode" instead/ );
 
-				try {
+				wall.remove( decal );
+				await check( renderer, assert, [[ - 1, RED, 'Without the decal' ]] );
 
-					await check( renderer, assert, [] );
-
-				} finally {
-
-					setConsoleFunction( previousConsole );
-					material.dispose();
-
-				}
-
-				assert.true( errors.some( ( message ) => /fragmentNode.*Use "colorNode" instead/.test( message ) ), errors.join() );
+				material.dispose();
 
 			} );
 

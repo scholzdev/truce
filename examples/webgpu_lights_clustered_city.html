@@ -299,7 +299,7 @@
 				createInstances( 'Buildings and pavement', buildings, masonry );
 				createInstances( 'Pavement', pavements, paving );
 				createInstances( 'Metalwork', details, metal );
-				createInstances( 'Neon strips', accents, neon );
+				createInstances( 'Neon strips', accents, neon, 1 ); // some of them are on the plane of the metal behind them
 				const windowMaterial = new THREE.MeshBasicNodeMaterial();
 				const windowEdge = uv().sub( 0.5 ).abs();
 				const windowFrame = windowEdge.x.max( windowEdge.y ).smoothstep( 0.42, 0.49 ).oneMinus();
@@ -455,7 +455,7 @@
 
 			}
 
-			function createInstances( name, boxes, material ) {
+			function createInstances( name, boxes, material, zLayer = 0 ) {
 
 				const mesh = new THREE.InstancedMesh( boxGeometry, material, boxes.length );
 				mesh.name = name;
@@ -468,7 +468,7 @@
 
 				}
 
-				mesh.zLayer = 0;
+				mesh.zLayer = zLayer;
 				scene.add( mesh );
 
 			}

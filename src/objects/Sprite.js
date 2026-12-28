@@ -7,7 +7,6 @@ import { BufferGeometry } from '../core/BufferGeometry.js';
 import { InterleavedBuffer } from '../core/InterleavedBuffer.js';
 import { InterleavedBufferAttribute } from '../core/InterleavedBufferAttribute.js';
 import { SpriteMaterial } from '../materials/SpriteMaterial.js';
-import { error } from '../utils.js';
 
 let _geometry;
 
@@ -142,7 +141,7 @@ class Sprite extends Object3D {
 
 		if ( raycaster.camera === null ) {
 
-			error( 'Sprite: "Raycaster.camera" needs to be set in order to raycast against sprites.' );
+			throw new Error( 'THREE.Sprite: Sprites face the camera, so raycaster.camera is needed to find them. Set it, or call raycaster.setFromCamera().' );
 
 		}
 

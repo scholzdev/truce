@@ -5,7 +5,7 @@ import {
 
 import { FloatType, IntType, UnsignedIntType, Compatibility, UnsignedShortType, ShortType } from '../../../constants.js';
 import { NodeAccess } from '../../../nodes/core/constants.js';
-import { isTypedArray, error } from '../../../utils.js';
+import { isTypedArray } from '../../../utils.js';
 import { hashString } from '../../../nodes/core/NodeUtils.js';
 
 import GPUBindGroupDescriptor from '../descriptors/GPUBindGroupDescriptor.js';
@@ -601,7 +601,7 @@ class WebGPUBindingUtils {
 
 			} else {
 
-				error( `WebGPUBindingUtils: Unsupported binding "${ binding }".` );
+				throw new Error( `THREE.WebGPURenderer: Unsupported binding "${ binding.name }".` );
 
 			}
 

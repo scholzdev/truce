@@ -1,6 +1,6 @@
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
-import { warn } from '../utils.js';
+import { throwAsync, warn } from '../utils.js';
 
 const loading = {};
 
@@ -311,6 +311,10 @@ class FileLoader extends Loader {
 				}
 
 				this.manager.itemError( url );
+
+				// nobody else notices it, unless the app has aborted the request
+
+				if ( err.name !== 'AbortError' && callbacks.some( ( { onError } ) => ! onError ) ) throwAsync( err );
 
 			} )
 			.finally( () => {

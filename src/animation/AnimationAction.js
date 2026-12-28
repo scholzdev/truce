@@ -1,5 +1,27 @@
 import { WrapAroundEnding, ZeroCurvatureEnding, ZeroSlopeEnding, LoopPingPong, LoopOnce, LoopRepeat, NormalAnimationBlendMode, AdditiveAnimationBlendMode } from '../constants.js';
 
+// the tracks that were already checked, because many objects can play the same clip
+const _checkedTracks = new WeakSet();
+
+/**
+ * Checks the keys of a track before it is played.
+ *
+ * @private
+ * @param {KeyframeTrack} track - The track.
+ * @throws {Error} If the keys are invalid.
+ */
+function checkTrack( track ) {
+
+	if ( _checkedTracks.has( track ) ) return;
+
+	const mistake = track._findMistake();
+
+	if ( mistake !== null ) throw new Error( `THREE.KeyframeTrack: ${ mistake }` );
+
+	_checkedTracks.add( track );
+
+}
+
 /**
  * An instance of `AnimationAction` schedules the playback of an animation which is
  * stored in {@link AnimationClip}.
@@ -38,6 +60,8 @@ class AnimationAction {
 		};
 
 		for ( let i = 0; i !== nTracks; ++ i ) {
+
+			checkTrack( tracks[ i ] );
 
 			const interpolant = tracks[ i ].createInterpolant( null );
 			interpolants[ i ] = interpolant;
@@ -172,6 +196,7 @@ class AnimationAction {
 	 * Starts the playback of the animation.
 	 *
 	 * @return {AnimationAction} A reference to this animation action.
+	 * @throws {Error} If a track of the clip has no target.
 	 */
 	play() {
 

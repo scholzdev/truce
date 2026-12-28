@@ -1,6 +1,6 @@
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
-import { warn } from '../utils.js';
+import { throwAsync, warn } from '../utils.js';
 
 const _errorMap = new WeakMap();
 
@@ -135,10 +135,7 @@ class ImageBitmapLoader extends Loader {
 
 					if ( _errorMap.has( cached ) === true ) {
 
-						if ( onError ) onError( _errorMap.get( cached ) );
-
-						scope.manager.itemError( url );
-						scope.manager.itemEnd( url );
+						handleError( _errorMap.get( cached ) );
 
 					} else {
 
@@ -194,19 +191,28 @@ class ImageBitmapLoader extends Loader {
 
 		} ).catch( function ( e ) {
 
-			if ( onError ) onError( e );
-
 			_errorMap.set( promise, e );
 
 			Cache.remove( `image-bitmap:${url}` );
 
-			scope.manager.itemError( url );
-			scope.manager.itemEnd( url );
+			handleError( e );
 
 		} );
 
 		Cache.add( `image-bitmap:${url}`, promise );
 		scope.manager.itemStart( url );
+
+		function handleError( e ) {
+
+			// nobody else notices it, unless the app has aborted the request
+
+			if ( onError ) onError( e );
+			else if ( e.name !== 'AbortError' ) throwAsync( e );
+
+			scope.manager.itemError( url );
+			scope.manager.itemEnd( url );
+
+		}
 
 	}
 

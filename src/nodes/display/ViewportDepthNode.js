@@ -5,7 +5,7 @@ import { EPSILON, float, Fn, log, log2, nodeImmutable, nodeProxy } from '../tsl/
 import { cameraNear, cameraFar, cameraProjectionMatrix } from '../accessors/Camera.js';
 import { positionView } from '../accessors/Position.js';
 import { viewportDepthTexture } from './ViewportDepthTextureNode.js';
-import { warnOnce } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * This node offers a collection of features in context of the depth logic in the fragment shader.
@@ -490,7 +490,7 @@ export const viewDepth = /*@__PURE__*/ Fn( ( [ value = null, camera = null ], bu
 
 	if ( isCurrentCamera && ( builder.camera === null || builder.object.isQuadMesh === true ) ) {
 
-		warnOnce( 'TSL: "viewDepth()" has no camera in a full-screen pass or a compute shader. Use "getViewDepthNode()" of the scene pass or "viewDepth( depth, camera )".' );
+		throw new NodeError( 'THREE.TSL: "viewDepth()" has no camera in a full-screen pass or a compute shader. Use "getViewDepthNode()" of the scene pass or "viewDepth( depth, camera )".' );
 
 	}
 

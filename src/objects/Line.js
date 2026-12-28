@@ -6,7 +6,6 @@ import { Vector3 } from '../math/Vector3.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
-import { warn } from '../utils.js';
 
 const _vStart = /*@__PURE__*/ new Vector3();
 const _vEnd = /*@__PURE__*/ new Vector3();
@@ -137,35 +136,28 @@ class Line extends Object3D {
 	 * current point to the very beginning of the line. Only supported for non-indexed geometries.
 	 *
 	 * @return {Line} A reference to this line.
+	 * @throws {Error} If the geometry has an index.
 	 */
 	computeLineDistances() {
 
 		const geometry = this.geometry;
 
-		// we assume non-indexed geometry
+		if ( geometry.index !== null ) throw new Error( 'THREE.Line: computeLineDistances() needs a geometry without an index. Use geometry.toNonIndexed().' );
 
-		if ( geometry.index === null ) {
+		const positionAttribute = geometry.attributes.position;
+		const lineDistances = [ 0 ];
 
-			const positionAttribute = geometry.attributes.position;
-			const lineDistances = [ 0 ];
+		for ( let i = 1, l = positionAttribute.count; i < l; i ++ ) {
 
-			for ( let i = 1, l = positionAttribute.count; i < l; i ++ ) {
+			_vStart.fromBufferAttribute( positionAttribute, i - 1 );
+			_vEnd.fromBufferAttribute( positionAttribute, i );
 
-				_vStart.fromBufferAttribute( positionAttribute, i - 1 );
-				_vEnd.fromBufferAttribute( positionAttribute, i );
-
-				lineDistances[ i ] = lineDistances[ i - 1 ];
-				lineDistances[ i ] += _vStart.distanceTo( _vEnd );
-
-			}
-
-			geometry.setAttribute( 'lineDistance', new Float32BufferAttribute( lineDistances, 1 ) );
-
-		} else {
-
-			warn( 'Line.computeLineDistances(): Computation only possible with non-indexed BufferGeometry.' );
+			lineDistances[ i ] = lineDistances[ i - 1 ];
+			lineDistances[ i ] += _vStart.distanceTo( _vEnd );
 
 		}
+
+		geometry.setAttribute( 'lineDistance', new Float32BufferAttribute( lineDistances, 1 ) );
 
 		return this;
 

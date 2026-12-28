@@ -1,9 +1,8 @@
 import { LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, FloatType, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NeverCompare, AlwaysCompare, LessCompare, LessEqualCompare, EqualCompare, GreaterEqualCompare, GreaterCompare, NotEqualCompare, NoColorSpace, LinearTransfer, SRGBTransfer, DepthFormat, DepthStencilFormat } from '../../../constants.js';
 import { ColorManagement } from '../../../math/ColorManagement.js';
 import { getByteLength } from '../../../extras/TextureUtils.js';
-import { warn, warnOnce } from '../../../utils.js';
 
-let initialized = false, wrappingToGL, filterToGL, compareToGL;
+let initialized = false, wrappingToGL, filterToGL, compareToGL, unsizedFormats;
 
 /**
  * A WebGL 2 backend utility module for managing textures.
@@ -104,6 +103,8 @@ class WebGLTextureUtils {
 			[ LinearMipmapLinearFilter ]: gl.LINEAR_MIPMAP_LINEAR
 		};
 
+		unsizedFormats = [ gl.RED, gl.RED_INTEGER, gl.RG, gl.RG_INTEGER, gl.RGB, gl.RGB_INTEGER, gl.RGBA, gl.RGBA_INTEGER, gl.ALPHA, gl.DEPTH_COMPONENT, gl.DEPTH_STENCIL ];
+
 		compareToGL = {
 			[ NeverCompare ]: gl.NEVER,
 			[ AlwaysCompare ]: gl.ALWAYS,
@@ -171,7 +172,7 @@ class WebGLTextureUtils {
 
 			if ( gl[ internalFormatName ] !== undefined ) return gl[ internalFormatName ];
 
-			warn( 'WebGLBackend: Attempt to use non-existing WebGL internal format \'' + internalFormatName + '\'' );
+			throw new Error( `THREE.WebGLBackend: WebGL 2 has no internal format "${ internalFormatName }".` );
 
 		}
 
@@ -181,9 +182,9 @@ class WebGLTextureUtils {
 
 			extTextureNorm16 = extensions.get( 'EXT_texture_norm16' );
 
-			if ( ! extTextureNorm16 ) {
+			if ( ! extTextureNorm16 && ( glType === gl.SHORT || glType === gl.UNSIGNED_SHORT ) ) {
 
-				warn( 'WebGLRenderer: Unable to use normalized textures without EXT_texture_norm16 extension' );
+				throw new Error( 'THREE.WebGLBackend: This device can\'t use textures with 16 bit integers and normalized = true, because it has no EXT_texture_norm16. Use HalfFloatType.' );
 
 			}
 
@@ -305,6 +306,14 @@ class WebGLTextureUtils {
 
 		}
 
+		// there is no storage without a size, so the texture would stay black
+
+		if ( internalFormat === glFormat && ( glFormat === null || unsizedFormats.includes( glFormat ) ) ) {
+
+			throw new Error( 'THREE.WebGLBackend: This device has no textures with this format and type. If it is a compressed format, load another file, or use KTX2Loader.' );
+
+		}
+
 		if ( internalFormat === gl.R16F || internalFormat === gl.R32F ||
 			internalFormat === gl.RG16F || internalFormat === gl.RG32F ||
 			internalFormat === gl.RGBA16F || internalFormat === gl.RGBA32F ) {
@@ -362,7 +371,7 @@ class WebGLTextureUtils {
 
 			if ( magFilter !== NearestFilter || ( minFilter !== NearestFilter && minFilter !== NearestMipmapNearestFilter ) ) {
 
-				warnOnce( 'WebGLBackend: Unable to use linear filtering with floating point textures. OES_texture_float_linear not supported on this device. Falling back to nearest filtering.' );
+				throw new Error( `THREE.WebGLBackend: This device can't filter the texture${ texture.name ? ` "${ texture.name }"` : '' } with 32 bit floats, because it has no OES_texture_float_linear. Use HalfFloatType, or NearestFilter.` );
 
 			}
 
@@ -580,7 +589,7 @@ class WebGLTextureUtils {
 
 					} else {
 
-						warn( 'WebGLBackend: Unsupported compressed texture format' );
+						throw new Error( `THREE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
 
 					}
 
@@ -628,7 +637,7 @@ class WebGLTextureUtils {
 
 					} else {
 
-						warn( 'WebGLBackend: Unsupported compressed texture format.' );
+						throw new Error( `THREE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
 
 					}
 
@@ -644,7 +653,7 @@ class WebGLTextureUtils {
 
 					} else {
 
-						warn( 'WebGLBackend: Unsupported compressed texture format.' );
+						throw new Error( `THREE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
 
 					}
 
@@ -766,6 +775,10 @@ class WebGLTextureUtils {
 
 				// The destination size makes the copy fill the texture regardless of the canvas size.
 				gl.texElementSubImage2D( gl.TEXTURE_2D, 0, 0, 0, element, { width: elementWidth, height: elementHeight } );
+
+			} else {
+
+				throw new Error( 'THREE.WebGLBackend: This browser can\'t draw HTML elements into a texture, so there is no HTMLTexture.' );
 
 			}
 

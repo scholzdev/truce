@@ -13,7 +13,8 @@ import WebGLCapabilities from './utils/WebGLCapabilities.js';
 import { GLFeatureName } from './utils/WebGLConstants.js';
 import { WebGLBufferRenderer } from './WebGLBufferRenderer.js';
 
-import { isTypedArray, warnOnce, warn, error } from '../../utils.js';
+import { isTypedArray, warnOnce, warn } from '../../utils.js';
+import { getCodeExcerpt, getComputeCause, getRenderCause } from '../common/RenderError.js';
 import { WebGLCoordinateSystem, Compatibility } from '../../constants.js';
 import WebGLTimestampQueryPool from './utils/WebGLTimestampQueryPool.js';
 
@@ -538,6 +539,62 @@ class WebGLBackend extends Backend {
 
 		this._resolveRenderTarget( renderContext );
 
+		this._restoreContext( previousContext );
+
+	}
+
+	/**
+	 * Ends a render call that was interrupted by an error. The objects that were already drawn are cleared, unless
+	 * the render call was meant to draw over an existing picture.
+	 *
+	 * @param {RenderContext} renderContext - The render context.
+	 */
+	cancelRender( renderContext ) {
+
+		const { gl, state } = this;
+		const { previousContext } = this.get( renderContext );
+
+		state.resetVertexState();
+
+		if ( renderContext.occlusionQueryCount > 0 ) {
+
+			// the results of the previous render call are still valid
+
+			const occlusionData = this.getOcclusionData( renderContext );
+			const { lastOcclusionObject } = occlusionData;
+
+			if ( lastOcclusionObject && lastOcclusionObject.occlusionTest === true ) gl.endQuery( gl.ANY_SAMPLES_PASSED );
+
+			for ( const query of occlusionData.occlusionQueries ) if ( query ) gl.deleteQuery( query );
+
+			occlusionData.occlusionQueries = occlusionData.currentOcclusionQueries;
+			occlusionData.occlusionQueryObjects = occlusionData.currentOcclusionQueryObjects;
+			occlusionData.currentOcclusionQueries = null;
+			occlusionData.currentOcclusionQueryObjects = null;
+			occlusionData.lastOcclusionObject = null;
+
+		}
+
+		this._setFramebuffer( renderContext );
+		state.setScissorTest( renderContext.scissor );
+		this.clear( renderContext.clearColor, renderContext.clearDepth, renderContext.clearStencil, renderContext, false, false );
+
+		this._currentContext = previousContext;
+
+		this._restoreContext( previousContext );
+
+	}
+
+	/**
+	 * Restores the state of the outer render call after a nested one.
+	 *
+	 * @private
+	 * @param {?RenderContext} previousContext - The render context of the outer render call.
+	 */
+	_restoreContext( previousContext ) {
+
+		const { state } = this;
+
 		if ( previousContext !== null ) {
 
 			this._setFramebuffer( previousContext );
@@ -870,7 +927,7 @@ class WebGLBackend extends Backend {
 	 * @param {Array<BindGroup>} bindings - The bindings.
 	 * @param {ComputePipeline} pipeline - The compute pipeline.
 	 * @param {?(number|Array<number>|IndirectStorageBufferAttribute)} [count=null] - The count of compute invocations. If `null`, the count is determined by the compute node.
-	 * Workgroup grids and indirect dispatches are not supported: only the first element of an array is used as the count of invocations.
+	 * @throws {Error} If the count is not a number, because workgroup grids and indirect dispatches are not supported.
 	 */
 	compute( computeGroup, computeNode, bindings, pipeline, count = null ) {
 
@@ -885,6 +942,14 @@ class WebGLBackend extends Backend {
 		}
 
 		const { programGPU, transformAttributes, attributes } = this.get( pipeline );
+
+		count = ( count !== null ) ? count : ( computeNode.dispatchSize || computeNode.count );
+
+		if ( typeof count !== 'number' ) {
+
+			throw new Error( 'THREE.WebGLBackend: The WebGL 2 backend needs a number as the count of a compute node. Arrays and an IndirectStorageBufferAttribute only work with WebGPU.' );
+
+		}
 
 		// the buffers are managed by the renderer's attributes so they are re-created after disposal
 
@@ -909,22 +974,6 @@ class WebGLBackend extends Backend {
 		}
 
 		gl.beginTransformFeedback( gl.POINTS );
-
-		count = ( count !== null ) ? count : computeNode.count;
-
-		if ( Array.isArray( count ) ) {
-
-			warnOnce( 'WebGLBackend.compute(): The count parameter must be a single number, not an array.' );
-
-			count = count[ 0 ];
-
-		} else if ( count && typeof count === 'object' && count.isIndirectStorageBufferAttribute ) {
-
-			warnOnce( 'WebGLBackend.compute(): The count parameter must be a single number, not IndirectStorageBufferAttribute' );
-
-			count = computeNode.count;
-
-		}
 
 		if ( attributes[ 0 ].isStorageInstancedBufferAttribute ) {
 
@@ -1000,6 +1049,17 @@ class WebGLBackend extends Backend {
 			this._setFramebuffer( this._currentContext );
 
 		}
+
+	}
+
+	/**
+	 * Ends a compute call that was interrupted by an error.
+	 *
+	 * @param {Node|Array<Node>} computeGroup - The compute node(s).
+	 */
+	cancelCompute( computeGroup ) {
+
+		this.finishCompute( computeGroup );
 
 	}
 
@@ -1547,6 +1607,8 @@ class WebGLBackend extends Backend {
 
 		if ( promises !== null && this.parallel ) {
 
+			const cause = getRenderCause( renderObject );
+
 			const p = new Promise( ( resolve /*, reject*/ ) => {
 
 				const parallel = this.parallel;
@@ -1554,7 +1616,7 @@ class WebGLBackend extends Backend {
 
 					if ( gl.getProgramParameter( programGPU, parallel.COMPLETION_STATUS_KHR ) ) {
 
-						this._completeCompile( renderObject, pipeline );
+						this._completeAsync( pipeline, cause, () => this._completeCompile( renderObject, pipeline ) );
 						resolve();
 
 					} else {
@@ -1604,29 +1666,28 @@ class WebGLBackend extends Backend {
 	}
 
 	/**
-	 * Formats the source code of error messages.
+	 * Completes a pipeline that was compiled asynchronously. An error is remembered, so that the next calls throw it.
 	 *
 	 * @private
-	 * @param {string} string - The code.
-	 * @param {number} errorLine - The error line.
-	 * @return {string} The formatted code.
+	 * @param {Pipeline} pipeline - The pipeline.
+	 * @param {Object} cause - What the pipeline was created for, see {@link RenderError}.
+	 * @param {Function} complete - Completes the pipeline.
 	 */
-	_handleSource( string, errorLine ) {
+	_completeAsync( pipeline, cause, complete ) {
 
-		const lines = string.split( '\n' );
-		const lines2 = [];
+		// it was not needed anymore
 
-		const from = Math.max( errorLine - 6, 0 );
-		const to = Math.min( errorLine + 6, lines.length );
+		if ( this.has( pipeline ) === false ) return;
 
-		for ( let i = from; i < to; i ++ ) {
+		try {
 
-			const line = i + 1;
-			lines2.push( `${line === errorLine ? '>' : ' '} ${line}: ${lines[ i ]}` );
+			complete();
+
+		} catch ( error ) {
+
+			this.renderer._deviceErrors.addPipeline( pipeline, cause, error.message );
 
 		}
-
-		return lines2.join( '\n' );
 
 	}
 
@@ -1634,81 +1695,45 @@ class WebGLBackend extends Backend {
 	 * Gets the shader compilation errors from the info log.
 	 *
 	 * @private
-	 * @param {WebGL2RenderingContext} gl - The rendering context.
 	 * @param {WebGLShader} shader - The WebGL shader object.
 	 * @param {string} type - The shader type.
-	 * @return {string} The shader errors.
+	 * @return {string} The shader errors. Empty if the shader was compiled.
 	 */
-	_getShaderErrors( gl, shader, type ) {
+	_getShaderErrors( shader, type ) {
 
-		const status = gl.getShaderParameter( shader, gl.COMPILE_STATUS );
+		const { gl } = this;
 
-		const shaderInfoLog = gl.getShaderInfoLog( shader ) || '';
-		const errors = shaderInfoLog.trim();
+		if ( gl.getShaderParameter( shader, gl.COMPILE_STATUS ) === true ) return '';
 
-		if ( status && errors === '' ) return '';
-
+		const errors = ( gl.getShaderInfoLog( shader ) || '' ).replace( /\0/g, '' ).trim();
 		const errorMatches = /ERROR: 0:(\d+)/.exec( errors );
-		if ( errorMatches ) {
+		const excerpt = errorMatches !== null ? '\n' + getCodeExcerpt( gl.getShaderSource( shader ), parseInt( errorMatches[ 1 ] ) ) : '';
 
-			const errorLine = parseInt( errorMatches[ 1 ] );
-			return type.toUpperCase() + '\n\n' + errors + '\n\n' + this._handleSource( gl.getShaderSource( shader ), errorLine );
-
-		} else {
-
-			return errors;
-
-		}
+		return `The ${ type } shader does not compile: ${ errors }${ excerpt }`;
 
 	}
 
 	/**
-	 * Logs shader compilation errors.
+	 * Checks whether a program was linked.
 	 *
 	 * @private
-	 * @param {WebGLProgram} programGPU - The WebGL program.
-	 * @param {WebGLShader} glFragmentShader - The fragment shader as a native WebGL shader object.
-	 * @param {WebGLShader} glVertexShader - The vertex shader as a native WebGL shader object.
+	 * @param {Object} pipelineData - The data of the pipeline.
+	 * @throws {Error} If the program can't be used. The message contains the errors of the compiler.
 	 */
-	_logProgramError( programGPU, glFragmentShader, glVertexShader ) {
+	_checkProgram( { programGPU, vertexShader, fragmentShader } ) {
 
-		if ( this.renderer.debug.checkShaderErrors ) {
+		const { gl } = this;
+		const { onShaderError } = this.renderer.debug;
 
-			const gl = this.gl;
+		if ( gl.getProgramParameter( programGPU, gl.LINK_STATUS ) !== false || gl.isContextLost() === true ) return;
 
-			const programInfoLog = gl.getProgramInfoLog( programGPU ) || '';
-			const programLog = programInfoLog.trim();
+		if ( typeof onShaderError === 'function' ) onShaderError( gl, programGPU, vertexShader, fragmentShader );
 
-			if ( gl.getProgramParameter( programGPU, gl.LINK_STATUS ) === false ) {
+		const errors = [ this._getShaderErrors( vertexShader, 'vertex' ), this._getShaderErrors( fragmentShader, 'fragment' ) ].filter( ( error ) => error !== '' );
 
-				if ( typeof this.renderer.debug.onShaderError === 'function' ) {
+		if ( errors.length === 0 ) errors.push( `The shaders can't be linked: ${ ( gl.getProgramInfoLog( programGPU ) || '' ).replace( /\0/g, '' ).trim() }` );
 
-					this.renderer.debug.onShaderError( gl, programGPU, glVertexShader, glFragmentShader );
-
-				} else {
-
-					// default error reporting
-
-					const vertexErrors = this._getShaderErrors( gl, glVertexShader, 'vertex' );
-					const fragmentErrors = this._getShaderErrors( gl, glFragmentShader, 'fragment' );
-
-					error(
-						'WebGLProgram: Shader Error ' + gl.getError() + ' - ' +
-						'VALIDATE_STATUS ' + gl.getProgramParameter( programGPU, gl.VALIDATE_STATUS ) + '\n\n' +
-						'Program Info Log: ' + programLog + '\n' +
-						vertexErrors + '\n' +
-						fragmentErrors
-					);
-
-				}
-
-			} else if ( programLog !== '' ) {
-
-				warn( 'WebGLProgram: Program Info Log:', programLog );
-
-			}
-
-		}
+		throw new Error( `THREE.WebGPURenderer: ${ errors.join( '\n' ) }` );
 
 	}
 
@@ -1721,15 +1746,11 @@ class WebGLBackend extends Backend {
 	 */
 	_completeCompile( renderObject, pipeline ) {
 
-		const { state, gl } = this;
+		const { state } = this;
 		const pipelineData = this.get( pipeline );
-		const { programGPU, fragmentShader, vertexShader } = pipelineData;
+		const { programGPU } = pipelineData;
 
-		if ( gl.getProgramParameter( programGPU, gl.LINK_STATUS ) === false ) {
-
-			this._logProgramError( programGPU, fragmentShader, vertexShader );
-
-		}
+		this._checkProgram( pipelineData );
 
 		state.useProgram( programGPU );
 
@@ -1753,9 +1774,10 @@ class WebGLBackend extends Backend {
 	 *
 	 * @param {ComputePipeline} computePipeline - The compute pipeline.
 	 * @param {Array<BindGroup>} bindings - The bindings.
-	 * @param {?Array<Promise>} [promises=null] - Optional compilation promises.
+	 * @param {?Array<Promise>} promises - Optional compilation promises.
+	 * @param {ComputeNode} computeNode - The compute node.
 	 */
-	createComputePipeline( computePipeline, bindings, promises = null ) {
+	createComputePipeline( computePipeline, bindings, promises, computeNode ) {
 
 		const { gl } = this;
 
@@ -1831,6 +1853,7 @@ class WebGLBackend extends Backend {
 		if ( promises !== null && this.parallel ) {
 
 			const parallel = this.parallel;
+			const cause = getComputeCause( computeNode );
 
 			const p = new Promise( ( resolve ) => {
 
@@ -1838,7 +1861,7 @@ class WebGLBackend extends Backend {
 
 					if ( gl.getProgramParameter( programGPU, parallel.COMPLETION_STATUS_KHR ) ) {
 
-						this._completeComputeCompile( computePipeline, bindings );
+						this._completeAsync( computePipeline, cause, () => this._completeComputeCompile( computePipeline, bindings ) );
 						resolve();
 
 					} else {
@@ -1871,14 +1894,11 @@ class WebGLBackend extends Backend {
 	 */
 	_completeComputeCompile( computePipeline, bindings ) {
 
-		const { state, gl } = this;
-		const { programGPU, fragmentShader, vertexShader } = this.get( computePipeline );
+		const { state } = this;
+		const pipelineData = this.get( computePipeline );
+		const { programGPU } = pipelineData;
 
-		if ( gl.getProgramParameter( programGPU, gl.LINK_STATUS ) === false ) {
-
-			this._logProgramError( programGPU, fragmentShader, vertexShader );
-
-		}
+		this._checkProgram( pipelineData );
 
 		state.useProgram( programGPU );
 

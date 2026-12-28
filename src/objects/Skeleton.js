@@ -2,11 +2,9 @@ import {
 	RGBAFormat,
 	FloatType
 } from '../constants.js';
-import { Bone } from './Bone.js';
 import { Matrix4 } from '../math/Matrix4.js';
 import { DataTexture } from '../textures/DataTexture.js';
 import { generateUUID } from '../math/MathUtils.js';
-import { warn } from '../utils.js';
 
 const _offsetMatrix = /*@__PURE__*/ new Matrix4();
 const _identityMatrix = /*@__PURE__*/ new Matrix4();
@@ -125,15 +123,7 @@ class Skeleton {
 
 			if ( bones.length !== boneInverses.length ) {
 
-				warn( 'Skeleton: Number of inverse bone matrices does not match amount of bones.' );
-
-				this.boneInverses = [];
-
-				for ( let i = 0, il = this.bones.length; i < il; i ++ ) {
-
-					this.boneInverses.push( new Matrix4() );
-
-				}
+				throw new Error( `THREE.Skeleton: There are ${ bones.length } bones, but ${ boneInverses.length } inverse matrices.` );
 
 			}
 
@@ -352,14 +342,9 @@ class Skeleton {
 		for ( let i = 0, l = json.bones.length; i < l; i ++ ) {
 
 			const uuid = json.bones[ i ];
-			let bone = bones[ uuid ];
+			const bone = bones[ uuid ];
 
-			if ( bone === undefined ) {
-
-				warn( 'Skeleton: No bone found with UUID:', uuid );
-				bone = new Bone();
-
-			}
+			if ( bone === undefined ) throw new Error( `THREE.Skeleton: The bone ${ uuid } does not exist.` );
 
 			this.bones.push( bone );
 			this.boneInverses.push( new Matrix4().fromArray( json.boneInverses[ i ] ) );

@@ -9,6 +9,46 @@ import { NormalAnimationBlendMode } from '../constants.js';
 const _controlInterpolantsResultBuffer = new Float32Array( 1 );
 
 /**
+ * Binds the properties of an action.
+ *
+ * @private
+ * @param {Array<PropertyMixer>} bindings - The bindings of the action.
+ * @param {AnimationClip} clip - The clip of the action.
+ * @throws {Error} If one of the tracks has no target.
+ */
+function bindAll( bindings, clip ) {
+
+	const messages = [];
+
+	for ( const { useCount, binding } of bindings ) {
+
+		if ( useCount > 0 || binding.isBound === true ) continue;
+
+		try {
+
+			binding.bind();
+
+		} catch ( error ) {
+
+			messages.push( error.message );
+
+		}
+
+	}
+
+	if ( messages.length === 0 ) return;
+
+	const rest = messages.splice( 5 );
+
+	if ( rest.length > 0 ) messages.push( `The same is true for ${ rest.length } more tracks.` );
+
+	messages.push( `Add what is missing before the clip "${ clip.name }" is played, or remove the tracks from its list "tracks".` );
+
+	throw new Error( messages.join( '\n' ) );
+
+}
+
+/**
  * `AnimationMixer` is a player for animations on a particular object in
  * the scene. When multiple objects in the scene are animated independently,
  * one `AnimationMixer` may be used for each object.
@@ -147,6 +187,9 @@ class AnimationMixer extends EventDispatcher {
 			}
 
 			const bindings = action._propertyBindings;
+
+			// a track without a target must not leave an action behind that is active in part
+			bindAll( bindings, action._clip );
 
 			// increment reference counts / sort out state
 			for ( let i = 0, n = bindings.length; i !== n; ++ i ) {
@@ -553,6 +596,7 @@ class AnimationMixer extends EventDispatcher {
 	 * @param {Object3D} [optionalRoot] - An alternative root object.
 	 * @param {(NormalAnimationBlendMode|AdditiveAnimationBlendMode)} [blendMode] - The blend mode.
 	 * @return {?AnimationAction} The animation action.
+	 * @throws {Error} If the keys of a track are invalid. `AnimationAction.play()` throws an error if a track has no target.
 	 */
 	clipAction( clip, optionalRoot, blendMode ) {
 

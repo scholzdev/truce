@@ -6,6 +6,7 @@ import './tsl/TSL.tests.js';
 
 //src
 import './src/constants.tests.js';
+import './src/Errors.tests.js';
 import './src/utils.tests.js';
 
 
@@ -240,6 +241,7 @@ import './src/renderers/WebGLRenderTarget.tests.js';
 
 //src/renderers/common
 import './src/renderers/common/ClippingContext.tests.js';
+import './src/renderers/common/Errors.tests.js';
 import './src/renderers/common/FightGuard.tests.js';
 import './src/renderers/common/ObjectTable.tests.js';
 import './src/renderers/common/RenderList.tests.js'; import './src/renderers/common/RenderObjects.tests.js';

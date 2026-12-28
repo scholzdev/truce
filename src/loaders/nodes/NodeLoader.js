@@ -1,8 +1,5 @@
-import { float } from '../../nodes/tsl/TSLBase.js';
-
 import { Loader } from '../Loader.js';
 import { FileLoader } from '../../loaders/FileLoader.js';
-import { error } from '../../utils.js';
 
 /**
  * A loader for loading node objects in the three.js JSON Object/Scene format.
@@ -60,15 +57,9 @@ class NodeLoader extends Loader {
 
 			} catch ( e ) {
 
-				if ( onError ) {
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-					onError( e );
-
-				} else {
-
-					error( e );
-
-				}
+				onError( e );
 
 				this.manager.itemError( url );
 
@@ -177,15 +168,11 @@ class NodeLoader extends Loader {
 	 *
 	 * @param {string} type - The node type.
 	 * @return {Node} The created node instance.
+	 * @throws {Error} If the type is unknown.
 	 */
 	createNodeFromType( type ) {
 
-		if ( this.nodes[ type ] === undefined ) {
-
-			error( 'NodeLoader: Node type not found:', type );
-			return float();
-
-		}
+		if ( this.nodes[ type ] === undefined ) throw new Error( `THREE.NodeLoader: Unknown node type "${ type }". Add it with setNodes().` );
 
 		return new this.nodes[ type ]();
 

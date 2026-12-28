@@ -2,7 +2,7 @@ import Node from '../core/Node.js';
 import { sub, mul, div, mod } from './OperatorNode.js';
 import { addMethodChaining, nodeObject, nodeProxyAssignable, float, vec2, vec3, vec4, Fn } from '../tsl/TSLCore.js';
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../../constants.js';
-import { error } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * This node represents a variety of mathematical methods available in shaders.
@@ -299,9 +299,7 @@ class MathNode extends Node {
 
 				if ( builder.shaderStage !== 'fragment' && ( method === MathNode.DFDX || method === MathNode.DFDY ) ) {
 
-					error( `TSL: '${ method }' is not supported in the ${ builder.shaderStage } stage.`, this.stackTrace );
-
-					method = '/*' + method + '*/';
+					throw new NodeError( `THREE.TSL: "${ method }()" can't be used in the ${ builder.shaderStage } stage, only in the fragment stage.`, this.stackTrace );
 
 				}
 

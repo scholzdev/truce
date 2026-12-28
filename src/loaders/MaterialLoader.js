@@ -20,7 +20,6 @@ import {
 	LineBasicMaterial,
 	Material,
 } from '../materials/Materials.js';
-import { error, warnOnce } from '../utils.js';
 
 const _customMaterials = {};
 
@@ -82,15 +81,9 @@ class MaterialLoader extends Loader {
 
 			} catch ( e ) {
 
-				if ( onError ) {
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-					onError( e );
-
-				} else {
-
-					error( e );
-
-				}
+				onError( e );
 
 				scope.manager.itemError( url );
 
@@ -148,6 +141,7 @@ class MaterialLoader extends Loader {
 	 * @static
 	 * @param {string} type - The material type.
 	 * @return {Material} The new material.
+	 * @throws {Error} If the type is unknown.
 	 */
 	static createMaterialFromType( type ) {
 
@@ -175,20 +169,13 @@ class MaterialLoader extends Loader {
 
 		const MaterialType = materialLib[ type ];
 
-		let materialInstance;
-
 		if ( MaterialType === undefined ) {
 
-			warnOnce( `MaterialLoader: Unknown material type "${ type }". Use .registerMaterial() before starting the deserialization process.` );
-			materialInstance = new Material();
-
-		} else {
-
-			materialInstance = new MaterialType();
+			throw new Error( `THREE.MaterialLoader: Unknown material type "${ type }". Call MaterialLoader.registerMaterial() before.` );
 
 		}
 
-		return materialInstance;
+		return new MaterialType();
 
 	}
 

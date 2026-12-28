@@ -94,7 +94,7 @@ class Loader {
 	 * @param {string} url - The path/URL of the file to be loaded.
 	 * @param {Function} onLoad - Executed when the loading process has been finished.
 	 * @param {onProgressCallback} [onProgress] - Executed while the loading is in progress.
-	 * @param {onErrorCallback} [onError] - Executed when errors occur.
+	 * @param {onErrorCallback} [onError] - Executed when errors occur. Without it, they are uncaught errors of the page.
 	 */
 	load( /* url, onLoad, onProgress, onError */ ) {}
 
@@ -103,7 +103,7 @@ class Loader {
 	 *
 	 * @param {string} url - The path/URL of the file to be loaded.
 	 * @param {onProgressCallback} [onProgress] - Executed while the loading is in progress.
-	 * @return {Promise} A Promise that resolves when the asset has been loaded.
+	 * @return {Promise} A Promise that resolves when the asset has been loaded, and rejects when errors occur.
 	 */
 	loadAsync( url, onProgress ) {
 

@@ -4,7 +4,6 @@ import { Vector3 } from '../../math/Vector3.js';
 import { DepthTexture } from '../../textures/DepthTexture.js';
 import { DepthStencilFormat, DepthFormat, UnsignedByteType, FloatType, SRGBTransfer } from '../../constants.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
-import { warn } from '../../utils.js';
 
 const _size = /*@__PURE__*/ new Vector3();
 
@@ -291,6 +290,7 @@ class Textures extends DataMap {
 	 * @param {Texture} texture - The texture to update.
 	 * @param {Object} [options={}] - The options.
 	 * @return {number} The current texture generation.
+	 * @throws {Error} If the texture has no image, or if the graphics card can't use it.
 	 */
 	updateTexture( texture, options = {} ) {
 
@@ -417,62 +417,27 @@ class Textures extends DataMap {
 
 			if ( texture.version > 0 ) {
 
-				const image = texture.image;
+				this._checkImage( texture );
 
-				if ( image === undefined ) {
+				const isNew = textureData.isDefaultTexture !== false;
 
-					warn( 'Renderer: Texture marked for update but image is undefined.' );
+				try {
 
-				} else if ( image.complete === false ) {
+					this._uploadImage( texture, options );
 
-					warn( 'Renderer: Texture marked for update but image is incomplete.' );
+				} catch ( error ) {
 
-				} else {
+					if ( isNew === true && textureData.isDefaultTexture === false ) {
 
-					if ( texture.images ) {
+						// the next image can have another size
 
-						const images = [];
+						backend.destroyTexture( texture );
 
-						for ( const image of texture.images ) {
-
-							images.push( image );
-
-						}
-
-						options.images = images;
-
-					} else {
-
-						options.image = image;
+						textureData.isDefaultTexture = undefined;
 
 					}
 
-					if ( textureData.isDefaultTexture === undefined || textureData.isDefaultTexture === true ) {
-
-						backend.createTexture( texture, options );
-
-						if ( textureData.isDefaultTexture === true ) this.info.updateTexture( texture, options );
-
-						textureData.isDefaultTexture = false;
-						textureData.generation = texture.version;
-
-					}
-
-					if ( texture.source.dataReady === true ) {
-
-						backend.updateTexture( texture, options );
-
-						texture.clearUpdateRanges();
-
-					}
-
-					if ( options.needsMipmaps && getMipmaps( texture ).length === 0 && texture.mipmapsAutoUpdate === true ) {
-
-						backend.generateMipmaps( texture );
-
-					}
-
-					if ( texture.onUpdate ) texture.onUpdate( texture );
+					throw error;
 
 				}
 
@@ -505,7 +470,7 @@ class Textures extends DataMap {
 
 			if ( texture.isVideoTexture && ColorManagement.enabled === true && ColorManagement.getTransfer( texture.colorSpace ) !== SRGBTransfer ) {
 
-				warn( 'WebGPURenderer: Video textures must use a color space with a sRGB transfer function, e.g. SRGBColorSpace.' );
+				throw new Error( `THREE.Renderer: The video texture${ texture.name ? ` "${ texture.name }"` : '' } needs colorSpace = SRGBColorSpace, because the colors of videos are encoded like that.` );
 
 			}
 
@@ -536,6 +501,99 @@ class Textures extends DataMap {
 		textureData.version = texture.version;
 
 		return textureData.generation;
+
+	}
+
+	/**
+	 * Creates a texture if it does not exist yet, and uploads its image.
+	 *
+	 * @private
+	 * @param {Texture} texture - The texture.
+	 * @param {Object} options - The options.
+	 */
+	_uploadImage( texture, options ) {
+
+		const { backend } = this;
+		const textureData = this.get( texture );
+
+		if ( texture.images ) {
+
+			options.images = [ ...texture.images ];
+
+		} else {
+
+			options.image = texture.image;
+
+		}
+
+		if ( textureData.isDefaultTexture === undefined || textureData.isDefaultTexture === true ) {
+
+			backend.createTexture( texture, options );
+
+			if ( textureData.isDefaultTexture === true ) this.info.updateTexture( texture, options );
+
+			textureData.isDefaultTexture = false;
+			textureData.generation = texture.version;
+
+		}
+
+		if ( texture.source.dataReady === true ) {
+
+			backend.updateTexture( texture, options );
+
+			texture.clearUpdateRanges();
+
+		}
+
+		if ( options.needsMipmaps && getMipmaps( texture ).length === 0 && texture.mipmapsAutoUpdate === true ) {
+
+			backend.generateMipmaps( texture );
+
+		}
+
+		if ( texture.onUpdate ) texture.onUpdate( texture );
+
+	}
+
+	/**
+	 * Checks whether the image of a texture can be uploaded.
+	 *
+	 * @private
+	 * @param {Texture} texture - The texture.
+	 * @throws {Error} If the image is missing or not loaded.
+	 */
+	_checkImage( texture ) {
+
+		const { image } = texture;
+		const name = `The texture${ texture.name ? ` "${ texture.name }"` : '' }`;
+
+		if ( image === undefined || image === null ) {
+
+			throw new Error( `THREE.Renderer: ${ name } has needsUpdate = true, but no image.` );
+
+		}
+
+		for ( const part of texture.isCubeTexture === true && texture.isCompressedCubeTexture !== true ? texture.images : [ image ] ) {
+
+			if ( part.complete === false ) {
+
+				throw new Error( `THREE.Renderer: ${ name } has needsUpdate = true, but its image is not loaded yet. Set it when the image is loaded, or use a TextureLoader.` );
+
+			}
+
+			if ( part.complete === true && part.naturalWidth === 0 ) {
+
+				throw new Error( `THREE.Renderer: ${ name } has an image that could not be loaded: ${ part.src }` );
+
+			}
+
+		}
+
+		if ( texture.isCubeTexture === true && texture.images.length !== 6 ) {
+
+			throw new Error( `THREE.Renderer: ${ name } is a cube texture, so it needs 6 images, but it has ${ texture.images.length }.` );
+
+		}
 
 	}
 

@@ -237,27 +237,31 @@
 				materials.push( material );
 
 				const loopCount = 10;
-				material.colorNode = Loop( loopCount, ( { i } ) => {
+				material.colorNode = Fn( () => {
 
 					const output = vec4().toVar();
 					const scale = oscSine().mul( .09 ); // just a value to test
 
-					const scaleI = scale.mul( i );
-					const scaleINeg = scaleI.negate();
+					Loop( loopCount, ( { i } ) => {
 
-					const leftUV = uv().add( vec2( scaleI, 0 ) );
-					const rightUV = uv().add( vec2( scaleINeg, 0 ) );
-					const topUV = uv().add( vec2( 0, scaleI ) );
-					const bottomUV = uv().add( vec2( 0, scaleINeg ) );
+						const scaleI = scale.mul( i );
+						const scaleINeg = scaleI.negate();
 
-					output.assign( output.add( texture( uvTexture, leftUV ) ) );
-					output.assign( output.add( texture( uvTexture, rightUV ) ) );
-					output.assign( output.add( texture( uvTexture, topUV ) ) );
-					output.assign( output.add( texture( uvTexture, bottomUV ) ) );
+						const leftUV = uv().add( vec2( scaleI, 0 ) );
+						const rightUV = uv().add( vec2( scaleINeg, 0 ) );
+						const topUV = uv().add( vec2( 0, scaleI ) );
+						const bottomUV = uv().add( vec2( 0, scaleINeg ) );
+
+						output.addAssign( texture( uvTexture, leftUV ) );
+						output.addAssign( texture( uvTexture, rightUV ) );
+						output.addAssign( texture( uvTexture, topUV ) );
+						output.addAssign( texture( uvTexture, bottomUV ) );
+
+					} );
 
 					return output.div( loopCount * 4 );
 
-				} );
+				} )();
 
 				//
 				// Geometry

@@ -6,7 +6,7 @@ import { Euler } from '../math/Euler.js';
 import { Layers } from './Layers.js';
 import { Matrix3 } from '../math/Matrix3.js';
 import { generateUUID } from '../math/MathUtils.js';
-import { error, warnOnce } from '../utils.js';
+import { warnOnce } from '../utils.js';
 
 let _object3DId = 0;
 
@@ -818,8 +818,11 @@ class Object3D extends EventDispatcher {
 	 * @fires Object3D#childadded
 	 * @param {Object3D} object - The 3D object to add.
 	 * @return {Object3D} A reference to this instance.
+	 * @throws {Error} If one of the parameters is not a 3D object, or this object itself.
 	 */
 	add( object ) {
+
+		if ( arguments.length === 0 ) return this; // for example if an empty array is spread
 
 		if ( arguments.length > 1 ) {
 
@@ -833,30 +836,25 @@ class Object3D extends EventDispatcher {
 
 		}
 
-		if ( object === this ) {
+		if ( ! object || object.isObject3D !== true || object === this ) {
 
-			error( 'Object3D.add: object can\'t be added as a child of itself.', object );
-			return this;
+			const name = `${ this.type }${ this.name ? ` "${ this.name }"` : '' }`;
 
-		}
+			if ( object === this ) throw new Error( `THREE.Object3D: ${ name } can't be its own child.` );
 
-		if ( object && object.isObject3D ) {
-
-			object.removeFromParent();
-			object.parent = this;
-			this.children.push( object );
-
-			object.dispatchEvent( _addedEvent );
-
-			_childaddedEvent.child = object;
-			this.dispatchEvent( _childaddedEvent );
-			_childaddedEvent.child = null;
-
-		} else {
-
-			error( 'Object3D.add: object not an instance of THREE.Object3D.', object );
+			throw new Error( `THREE.Object3D: Only an Object3D can be added to ${ name }, but this is ${ object && object.type ? `a ${ object.type }` : String( object ) }.` );
 
 		}
+
+		object.removeFromParent();
+		object.parent = this;
+		this.children.push( object );
+
+		object.dispatchEvent( _addedEvent );
+
+		_childaddedEvent.child = object;
+		this.dispatchEvent( _childaddedEvent );
+		_childaddedEvent.child = null;
 
 		return this;
 

@@ -36,7 +36,7 @@ function assertNoFights( scene, minGap = 0.001 ) {
 	// shortcut: skinned meshes are not checked, add them when a scene builds its surfaces that way.
 	scene.traverseVisible( ( object ) => {
 
-		if ( ! object.isMesh || object.isSkinnedMesh ) return;
+		if ( ! object.isMesh || object.isSkinnedMesh || ! object.geometry || ! object.material ) return;
 
 		const entry = new FightEntry( object );
 		entries.push( entry );

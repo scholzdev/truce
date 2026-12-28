@@ -133,7 +133,7 @@ class Color {
 		 */
 		this.b = 1;
 
-		return this.set( r, g, b );
+		return r !== undefined ? this.set( r, g, b ) : this;
 
 	}
 
@@ -145,6 +145,7 @@ class Color {
 	 * @param {number} [g] - The green component.
 	 * @param {number} [b] - The blue component.
 	 * @return {Color} A reference to this color.
+	 * @throws {Error} If the value is not a color.
 	 */
 	set( r, g, b ) {
 
@@ -165,6 +166,10 @@ class Color {
 			} else if ( typeof value === 'string' ) {
 
 				this.setStyle( value );
+
+			} else {
+
+				throw new Error( `THREE.Color: ${ String( value ) } is not a color. Use a number like 0xff0000, a string like "red" or "#ff0000", or a Color.` );
 
 			}
 
@@ -282,6 +287,7 @@ class Color {
 	 * @param {string} style - Color as a CSS-style string.
 	 * @param {string} [colorSpace=SRGBColorSpace] - The color space.
 	 * @return {Color} A reference to this color.
+	 * @throws {Error} If the string is not a color.
 	 */
 	setStyle( style, colorSpace = SRGBColorSpace ) {
 
@@ -365,11 +371,9 @@ class Color {
 
 					break;
 
-				default:
-
-					warn( 'Color: Unknown color model ' + style );
-
 			}
+
+			throw new Error( `THREE.Color: The color "${ style }" can't be read. Write it like rgb( 255, 0, 0 ), rgb( 100%, 0%, 0% ) or hsl( 0, 100%, 50% ).` );
 
 		} else if ( m = /^\#([A-Fa-f\d]+)$/.exec( style ) ) {
 
@@ -395,17 +399,13 @@ class Color {
 
 			} else {
 
-				warn( 'Color: Invalid hex color ' + style );
+				throw new Error( `THREE.Color: The color "${ style }" needs 3 or 6 digits, like #f00 or #ff0000.` );
 
 			}
 
-		} else if ( style && style.length > 0 ) {
-
-			return this.setColorName( style, colorSpace );
-
 		}
 
-		return this;
+		return this.setColorName( style, colorSpace );
 
 	}
 
@@ -421,25 +421,17 @@ class Color {
 	 * @param {string} style - The color name.
 	 * @param {string} [colorSpace=SRGBColorSpace] - The color space.
 	 * @return {Color} A reference to this color.
+	 * @throws {Error} If there is no color with this name.
 	 */
 	setColorName( style, colorSpace = SRGBColorSpace ) {
 
 		// color keywords
 		const hex = _colorKeywords[ style.toLowerCase() ];
 
-		if ( hex !== undefined ) {
+		if ( hex === undefined ) throw new Error( `THREE.Color: There is no color with the name "${ style }".` );
 
-			// red
-			this.setHex( hex, colorSpace );
-
-		} else {
-
-			// unknown color
-			warn( 'Color: Unknown color ' + style );
-
-		}
-
-		return this;
+		// red
+		return this.setHex( hex, colorSpace );
 
 	}
 

@@ -392,7 +392,7 @@ class ShadowBaseNode extends Node {
 
 			this.updateShadow( frame );
 
-			shadow.needsUpdate = false;
+			if ( frame.renderer._hasErrors() === false ) shadow.needsUpdate = false;
 
 		}
 

@@ -5,7 +5,6 @@ import { Vector2 } from '../math/Vector2.js';
 import { Vector3 } from '../math/Vector3.js';
 import { Shape } from '../extras/core/Shape.js';
 import { ShapeUtils } from '../extras/ShapeUtils.js';
-import { error } from '../utils.js';
 
 /**
  * Creates extruded geometry from a path shape.
@@ -221,7 +220,7 @@ class ExtrudeGeometry extends BufferGeometry {
 
 			function scalePt2( pt, vec, size ) {
 
-				if ( ! vec ) error( 'ExtrudeGeometry: vec does not exist' );
+				if ( ! vec ) throw new Error( 'THREE.ExtrudeGeometry: A shape can\'t be extruded, because the direction of one of its points is unknown.' );
 
 				return pt.clone().addScaledVector( vec, size );
 

@@ -3,8 +3,8 @@ import { hash, hashArray, hashString } from './NodeUtils.js';
 
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { generateUUID } from '../../math/MathUtils.js';
-import { warn, error } from '../../utils.js';
 
+import NodeError from './NodeError.js';
 import StackTrace from './StackTrace.js';
 
 const _parentBuildStage = {
@@ -1076,7 +1076,7 @@ class Node extends EventDispatcher {
 	 */
 	updateBefore( /*frame*/ ) {
 
-		warn( 'Abstract function.' );
+		throw new Error( `THREE.Node: "${ this.type }" wants an update, but it does not implement updateBefore().` );
 
 	}
 
@@ -1090,7 +1090,7 @@ class Node extends EventDispatcher {
 	 */
 	updateAfter( /*frame*/ ) {
 
-		warn( 'Abstract function.' );
+		throw new Error( `THREE.Node: "${ this.type }" wants an update, but it does not implement updateAfter().` );
 
 	}
 
@@ -1104,7 +1104,7 @@ class Node extends EventDispatcher {
 	 */
 	update( /*frame*/ ) {
 
-		warn( 'Abstract function.' );
+		throw new Error( `THREE.Node: "${ this.type }" wants an update, but it does not implement update().` );
 
 	}
 
@@ -1264,6 +1264,7 @@ class Node extends EventDispatcher {
 				// for all requested output types.
 
 				const isGenerateOnce = this.generate.length < 2;
+				const needsValue = generateOutput !== null && generateOutput !== 'void' && generateOutput !== 'OutputType';
 
 				if ( isGenerateOnce ) {
 
@@ -1273,25 +1274,17 @@ class Node extends EventDispatcher {
 
 					if ( result === undefined ) {
 
-						if ( nodeData.generated === undefined ) {
+						if ( nodeData.generated === true ) throw new NodeError( `THREE.TSL: A node of the type "${ this.type }" depends on itself.`, this.stackTrace );
 
-							nodeData.generated = true;
+						nodeData.generated = true;
 
-							result = this.generate( builder ) || '';
+						result = this.generate( builder ) || '';
 
-							nodeData.snippet = result;
-
-						} else {
-
-							warn( 'Node: Recursion detected.', this );
-
-							result = '/* Recursion detected. */';
-
-						}
+						nodeData.snippet = result;
 
 					}
 
-					result = builder.format( result, type, generateOutput );
+					if ( result !== '' || needsValue === false ) result = builder.format( result, type, generateOutput );
 
 				} else {
 
@@ -1299,13 +1292,9 @@ class Node extends EventDispatcher {
 
 				}
 
-				if ( result === '' && generateOutput !== null && generateOutput !== 'void' && generateOutput !== 'OutputType' ) {
+				if ( result === '' && needsValue === true ) {
 
-					// if no snippet is generated, return a default value
-
-					error( `TSL: Invalid generated code, expected a "${ generateOutput }".` );
-
-					result = builder.generateConst( generateOutput );
+					throw new NodeError( `THREE.TSL: A value of the type "${ generateOutput }" is needed, but this node of the type "${ this.type }" has none. Does a Fn() return nothing?`, this.stackTrace );
 
 				}
 
@@ -1392,7 +1381,15 @@ class Node extends EventDispatcher {
 
 		if ( json.inputNodes !== undefined ) {
 
-			const nodes = json.meta.nodes;
+			const { nodes } = json.meta;
+
+			const getNode = ( uuid ) => {
+
+				if ( nodes[ uuid ] === undefined ) throw new Error( `THREE.Node: A ${ this.type } uses the node ${ uuid }, but it does not exist.` );
+
+				return nodes[ uuid ];
+
+			};
 
 			for ( const property in json.inputNodes ) {
 
@@ -1402,7 +1399,7 @@ class Node extends EventDispatcher {
 
 					for ( const uuid of json.inputNodes[ property ] ) {
 
-						inputArray.push( nodes[ uuid ] );
+						inputArray.push( getNode( uuid ) );
 
 					}
 
@@ -1416,7 +1413,7 @@ class Node extends EventDispatcher {
 
 						const uuid = json.inputNodes[ property ][ subProperty ];
 
-						inputObject[ subProperty ] = nodes[ uuid ];
+						inputObject[ subProperty ] = getNode( uuid );
 
 					}
 
@@ -1426,7 +1423,7 @@ class Node extends EventDispatcher {
 
 					const uuid = json.inputNodes[ property ];
 
-					this[ property ] = nodes[ uuid ];
+					this[ property ] = getNode( uuid );
 
 				}
 

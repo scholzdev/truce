@@ -2,7 +2,7 @@ import { getZLayer } from '../../core/Object3D.js';
 import { Vector3 } from '../../math/Vector3.js';
 import { FightEntry, FightFinder, describeFight, isPlainMaterial } from '../../extras/FightFinder.js';
 import { error } from '../../utils.js';
-import { describe } from './StandardDrawingPipeline.js';
+import { describeObject } from './RenderError.js';
 
 // Milliseconds per frame. A scene that is drawn for the first time compiles its shaders in that frame anyway,
 // so there is time to find a mistake before the first picture.
@@ -21,6 +21,8 @@ const MAX_FIGHTS = 6;
 
 // Things can bump into each other all the time, so the console is only written to this many times per scene.
 const MAX_REPORTS = 20;
+
+const PAIR_HELP = 'Give the mesh that should be visible a higher zLayer than the other one (poster.zLayer = 1 on wall.zLayer = 0), or move one of them along the listed normal.';
 
 const _vector = /*@__PURE__*/ new Vector3();
 
@@ -192,11 +194,13 @@ class FightGuard {
 	 */
 	_visitMesh( state, object ) {
 
+		// the renderer complains about these
+
+		if ( ! object.geometry || ! object.material ) return;
+
 		let entry = state.entries.get( object );
 
 		if ( entry === undefined ) {
-
-			// the renderer complains about these
 
 			if ( Number.isFinite( getZLayer( object ) ) === false ) return;
 
@@ -234,8 +238,9 @@ class FightGuard {
 	}
 
 	/**
-	 * Throws an error if one of the fights still exists and if the camera can see it. Meshes that have moved there
-	 * are only written to the console, because an app must not stop when two crates bump into each other.
+	 * Throws an error if one of the fights still exists and if the camera can see it. It only writes to the console if
+	 * meshes have moved there, because an app must not stop when two crates bump into each other, and if a mesh fights
+	 * with itself, because many models from the internet do that and no layer can fix it.
 	 *
 	 * @private
 	 * @param {SceneState} state - The state of the scene.
@@ -246,7 +251,7 @@ class FightGuard {
 	_report( state, scene, camera ) {
 
 		const { fights } = state;
-		const placed = { pairs: [], inside: [] }, moved = { pairs: [], inside: [] };
+		const placed = [], moved = [], inside = [];
 
 		for ( const fight of fights ) {
 
@@ -255,6 +260,8 @@ class FightGuard {
 			// an object that has changed since the last visit is tested again when it is at rest
 
 			for ( const entry of [ a, b ] ) {
+
+				if ( ! entry.object.geometry || ! entry.object.material ) entry.gone = true;
 
 				if ( entry.gone === false && entry.read() === true ) {
 
@@ -276,27 +283,34 @@ class FightGuard {
 
 			if ( isVisible( a.object, scene, camera ) === false || isVisible( b.object, scene, camera ) === false || facesCamera( fight, camera ) === false ) continue;
 
-			const { pairs, inside } = a.moved || b.moved ? moved : placed;
+			const lines = a === b ? inside : a.moved || b.moved ? moved : placed;
+			const other = a !== b ? ` and ${ describeObject( b.object ) }` : instanceA !== instanceB ? `, its instances ${ instanceB } and ${ instanceA }` : ', two of its surfaces';
 
-			if ( a !== b ) pairs.push( `- ${ describe( a.object ) } and ${ describe( b.object ) }: ${ describeFight( fight ) }` );
-			else if ( instanceA !== instanceB ) inside.push( `- ${ describe( a.object ) }, its instances ${ instanceB } and ${ instanceA }: ${ describeFight( fight ) }` );
-			else inside.push( `- ${ describe( a.object ) }, two of its surfaces: ${ describeFight( fight ) }` );
+			lines.push( `- ${ describeObject( a.object ) }${ other }: ${ describeFight( fight ) }` );
 
 			// told once
 
-			if ( a.moved || b.moved ) fights.delete( fight );
+			if ( lines !== placed ) fights.delete( fight );
 
 		}
 
-		if ( moved.pairs.length + moved.inside.length > 0 && state.reports ++ < MAX_REPORTS ) {
+		if ( placed.length > 0 ) {
 
-			error( `WebGPURenderer: ${ getMessage( moved, '. They have moved there, so the renderer does not stop' ) }` );
+			throw new Error( `THREE.WebGPURenderer: ${ count( placed, 'pair of meshes flickers', 'pairs of meshes flicker' ) }, because both are on the same plane and in the same zLayer, so nothing was drawn:\n${ list( placed ) }\n${ PAIR_HELP }\nrenderer.checkFights = false turns this check off.` );
 
 		}
 
-		if ( placed.pairs.length + placed.inside.length > 0 ) {
+		if ( moved.length + inside.length === 0 || state.reports ++ >= MAX_REPORTS ) return;
 
-			throw new Error( `THREE.WebGPURenderer: ${ getMessage( placed, ', so nothing was drawn' ) }\nrenderer.checkFights = false turns this check off everywhere.` );
+		if ( moved.length > 0 ) {
+
+			error( `WebGPURenderer: ${ count( moved, 'pair of meshes flickers', 'pairs of meshes flicker' ) }, because they have moved to the same plane and are in the same zLayer:\n${ list( moved ) }\n${ PAIR_HELP }` );
+
+		}
+
+		if ( inside.length > 0 ) {
+
+			error( `WebGPURenderer: ${ count( inside, 'mesh flickers', 'meshes flicker' ) }, because two of its own surfaces are on the same plane:\n${ list( inside ) }\nA zLayer belongs to a whole mesh, so it can not fix this. Remove one of the surfaces, move it along the listed normal, or make it a mesh of its own with a higher zLayer. If you can not change the model, material.polygonOffset = true turns the check off for its material.` );
 
 		}
 
@@ -304,31 +318,9 @@ class FightGuard {
 
 }
 
-/**
- * Returns the message for the given fights.
- *
- * @private
- * @param {{pairs: Array<string>, inside: Array<string>}} lines - One line per fight between two meshes, and one per mesh that fights with itself.
- * @param {string} consequence - What the renderer does.
- * @return {string} The message.
- */
-function getMessage( { pairs, inside }, consequence ) {
+function count( lines, singular, plural ) {
 
-	const messages = [];
-
-	if ( pairs.length > 0 ) {
-
-		messages.push( `${ pairs.length === 1 ? '1 pair of meshes flickers' : pairs.length + ' pairs of meshes flicker' }, because both are on the same plane and in the same zLayer${ consequence }:\n${ list( pairs ) }\nGive the mesh that should be visible a higher zLayer than the other one (poster.zLayer = 1 on wall.zLayer = 0), or move one of them along the listed normal.` );
-
-	}
-
-	if ( inside.length > 0 ) {
-
-		messages.push( `${ inside.length === 1 ? '1 mesh flickers' : inside.length + ' meshes flicker' }, because two of its own surfaces are on the same plane${ consequence }:\n${ list( inside ) }\nA zLayer belongs to a whole mesh, so it can not fix this. Remove one of the surfaces, move it along the listed normal, or make it a mesh of its own with a higher zLayer. If you can not change the model, material.polygonOffset = true turns the check off for its material.` );
-
-	}
-
-	return messages.join( '\n' );
+	return lines.length === 1 ? `1 ${ singular }` : `${ lines.length } ${ plural }`;
 
 }
 

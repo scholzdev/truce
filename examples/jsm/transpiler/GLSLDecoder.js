@@ -257,7 +257,7 @@ class GLSLDecoder {
 		this.keywords = [];
 		this.structTypes = new Map();
 
-		this.addPolyfill( 'gl_FragCoord', 'vec3 gl_FragCoord = vec3( screenCoordinate.x, screenCoordinate.y.oneMinus(), screenCoordinate.z );' );
+		this.addPolyfill( 'gl_FragCoord', 'vec3 gl_FragCoord = vec3( screenCoordinate.x, screenSize.y - screenCoordinate.y, depth );' );
 
 	}
 

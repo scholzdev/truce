@@ -138,7 +138,7 @@ export default QUnit.module( 'Renderers', () => {
 				crate.position.z = 0;
 				assert.strictEqual( run( 30 ), '', 'The app does not stop' );
 				assert.strictEqual( messages.length, 1, 'One message' );
-				assert.ok( messages[ 0 ].startsWith( 'error' ) && messages[ 0 ].includes( 'Mesh "crate" in Scene' ) && messages[ 0 ].includes( 'They have moved there' ), 'Says why' );
+				assert.ok( messages[ 0 ].startsWith( 'error' ) && messages[ 0 ].includes( 'Mesh "crate" in Scene' ) && messages[ 0 ].includes( 'they have moved to the same plane' ), 'Says why' );
 
 				for ( let i = 0; i < 60; i ++ ) {
 
@@ -291,14 +291,27 @@ export default QUnit.module( 'Renderers', () => {
 			tiles.setMatrixAt( 0, new Matrix4().makeTranslation( 0.5, 0, 0 ) );
 			tiles.material.transparent = true;
 
-			const run = createRun( new Scene().add( tiles ) );
-			const message = run();
-			assert.ok( message.includes( 'its instances 0 and 1' ), 'Two instances' );
-			assert.ok( message.includes( 'polygonOffset = true' ), 'Says how to accept it' );
+			const messages = [];
+			const previous = getConsoleFunction();
+			setConsoleFunction( ( type, message ) => messages.push( message ) );
 
-			tiles.material.polygonOffset = true;
-			tiles.material.needsUpdate = true;
-			assert.strictEqual( run(), '', 'Accepted' );
+			try {
+
+				const run = createRun( new Scene().add( tiles ) );
+				assert.strictEqual( run(), '', 'Two instances do not stop the app, because no layer can fix it' );
+				assert.strictEqual( messages.length, 1, 'One message' );
+				assert.ok( messages[ 0 ].includes( 'its instances 0 and 1' ), 'Names them' );
+				assert.ok( messages[ 0 ].includes( 'polygonOffset = true' ), 'Says how to accept it' );
+
+				tiles.material.polygonOffset = true;
+				createRun( new Scene().add( tiles ) )();
+				assert.strictEqual( messages.length, 1, 'Accepted' );
+
+			} finally {
+
+				setConsoleFunction( previous );
+
+			}
 
 		} );
 

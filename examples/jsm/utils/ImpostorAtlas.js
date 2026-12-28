@@ -1,5 +1,6 @@
 import {
 	Box3,
+	Color,
 	DataTexture,
 	DoubleSide,
 	HalfFloatType,
@@ -20,8 +21,7 @@ import {
 	SRGBColorSpace,
 	UnsignedByteType,
 	Vector2,
-	Vector3,
-	Vector4
+	Vector3
 } from 'truce/webgpu';
 
 import {
@@ -40,7 +40,7 @@ const FILL_RADII = [ 1, 2, 4, 8 ];
 const _box = /*@__PURE__*/ new Box3();
 const _inverse = /*@__PURE__*/ new Matrix4();
 const _vector = /*@__PURE__*/ new Vector3();
-const _clearColor = /*@__PURE__*/ new Vector4();
+const _clearColor = /*@__PURE__*/ new Color();
 
 // the vertices of the card, two triangles: x from -1 to 1, y from 0 to 1
 

@@ -273,6 +273,30 @@ export async function getSharedRenderer( backend ) {
 
 }
 
+// The graphics card reports many errors later, so a test that causes one would not fail, but another one that uses the
+// renderer afterwards. That's why each test waits for its own errors.
+QUnit.hooks.afterEach( async ( assert ) => {
+
+	for ( const renderer of Object.values( sharedRenderers ) ) {
+
+		if ( ! renderer ) continue;
+
+		try {
+
+			await renderer._checkDevice();
+
+		} catch ( error ) {
+
+			assert.ok( false, `The test leaves an error behind: ${ error.message }` );
+
+			for ( const { sources } of [ ...renderer._deviceErrors.pipelines.values() ] ) sources.forEach( ( source ) => source.dispose() );
+
+		}
+
+	}
+
+} );
+
 // Runs `run` and returns how many shader programs the renderer built meanwhile.
 // `renderer.info.memory.programs` does not tell: the programs of disposed objects
 // are freed some frames later, so an earlier test can make the number go down.

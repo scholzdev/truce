@@ -287,6 +287,8 @@ class RenderPipeline {
 
 		this.render();
 
+		await this.renderer._checkDevice();
+
 	}
 
 }

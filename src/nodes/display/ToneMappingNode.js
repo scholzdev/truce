@@ -4,7 +4,6 @@ import { rendererReference } from '../accessors/RendererReferenceNode.js';
 
 import { NoToneMapping } from '../../constants.js';
 import { hash } from '../core/NodeUtils.js';
-import { error } from '../../utils.js';
 
 /**
  * This node represents a tone mapping operation.
@@ -100,23 +99,15 @@ class ToneMappingNode extends Node {
 
 		if ( toneMapping === NoToneMapping ) return colorNode;
 
-		let outputNode = null;
-
 		const toneMappingFn = builder.renderer.library.getToneMappingFunction( toneMapping );
 
-		if ( toneMappingFn !== null ) {
+		if ( toneMappingFn === null ) {
 
-			outputNode = vec4( toneMappingFn( colorNode.rgb, this.exposureNode ), colorNode.a );
-
-		} else {
-
-			error( 'ToneMappingNode: Unsupported Tone Mapping configuration.', toneMapping );
-
-			outputNode = colorNode;
+			throw new Error( `THREE.ToneMappingNode: Unsupported toneMapping: ${ toneMapping }. Use one of the constants like NeutralToneMapping, or add the function with renderer.library.addToneMapping().` );
 
 		}
 
-		return outputNode;
+		return vec4( toneMappingFn( colorNode.rgb, this.exposureNode ), colorNode.a );
 
 	}
 

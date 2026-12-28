@@ -2,8 +2,10 @@
 const IGNORED_FILES = [
 	/^StackTrace\.js$/,
 	/^TSLCore\.js$/,
+	/^TSLBase\.js$/,
+	/^Discard\.js$/,
 	/^.*Node\.js$/,
-	/^three\.webgpu.*\.js$/
+	/^(three|truce)\.(webgpu|nodes|core|tsl)(\.min)?\.js$/
 ];
 
 /**

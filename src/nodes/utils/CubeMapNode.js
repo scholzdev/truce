@@ -120,7 +120,7 @@ class CubeMapNode extends Node {
 							mapTextureMapping( renderTarget.texture, texture.mapping );
 							this._cubeTexture = renderTarget.texture;
 
-							cache.set( texture, renderTarget );
+							if ( renderer._hasErrors() === false ) cache.set( texture, renderTarget );
 
 							const onDispose = () => {
 

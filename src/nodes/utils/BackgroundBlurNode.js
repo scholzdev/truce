@@ -92,7 +92,7 @@ class BackgroundBlurNode extends Node {
 
 			}
 
-			this._version = texture.pmremVersion;
+			this._version = renderer._hasErrors() === false ? texture.pmremVersion : - 1;
 			this._blurriness = blurriness;
 
 			this._cubeTextureNode.value = this._renderTarget.texture;

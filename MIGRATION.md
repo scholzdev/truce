@@ -156,9 +156,12 @@ THREE.WebGPURenderer: 1 pair of meshes flickers, because both are on the same pl
 - Mesh "door frame" in Group "house 0" in Scene and Mesh "wall" in ...: gap 0 at point (-1.5, 1.3, 2.5), normal (0, 0, 1)
 ```
 
-For each pair, give the one that should be visible a higher `zLayer`. If two different meshes really should not be at the same place, that is a mistake in the scene, so remove or move one. If a mesh flickers with itself, a layer can not help: the message says what to do.
+For each pair, give the one that should be visible a higher `zLayer`. If two different meshes really should not be at the same place, that is a mistake in the scene, so remove or move one.
 
-If objects get there by moving, the renderer only writes the error to the console and goes on, because a game must not stop when two crates bump into each other. Read the console, and decide whether that can happen often. Then give one kind of object a higher layer.
+In two cases, the renderer only writes the error to the console and goes on:
+
+- Objects get there by moving, because a game must not stop when two crates bump into each other. If that can happen often, give one kind of object a higher layer.
+- A mesh flickers with itself, or two instances of it. Many models from the internet do that, and no layer can fix it. Remove the double surface in the model, or make it a mesh of its own with a higher layer. If you can not change the model, tell the user.
 
 **In a published game, turn the search off.** It takes about 1 ms per frame while there is something new to check, and players can not fix what it finds. With Vite:
 
@@ -170,7 +173,7 @@ The renderer does not check skinned meshes, lines, points and sprites, surfaces 
 
 `THREE.assertNoFights( scene )` does the same without a renderer, for example in a test with Node. Call it when everything is at its place. It also finds gaps below 1 mm, and boxes with a double sided material that stand on a floor. You can ignore those.
 
-**Check:** visit every level, menu and effect again. There is no error about a plane in the console.
+**Check:** visit every level, menu and effect again. The console has no error about surfaces on the same plane, or you know why each one is there.
 
 ## 5. Code that behaves differently
 

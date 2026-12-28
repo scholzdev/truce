@@ -6,7 +6,6 @@ import { reference } from '../accessors/ReferenceNode.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Vector3 } from '../../math/Vector3.js';
-import { Color } from '../../math/Color.js';
 import { BasicShadowMap, GreaterEqualCompare, LessEqualCompare, WebGPUCoordinateSystem } from '../../constants.js';
 import { CubeDepthTexture } from '../../textures/CubeDepthTexture.js';
 import { screenCoordinate } from '../display/ScreenNode.js';
@@ -14,7 +13,6 @@ import { interleavedGradientNoise, vogelDiskSample } from '../utils/PostProcessi
 import { abs, normalize, cross, max } from '../math/MathNode.js';
 import { viewZToLogarithmicDepth } from '../display/ViewportDepthNode.js';
 
-const _clearColor = /*@__PURE__*/ new Color();
 const _projScreenMatrix = /*@__PURE__*/ new Matrix4();
 const _lightPositionWorld = /*@__PURE__*/ new Vector3();
 const _lookTarget = /*@__PURE__*/ new Vector3();
@@ -300,11 +298,7 @@ class PointShadowNode extends ShadowNode {
 
 		const previousAutoClear = renderer.autoClear;
 
-		const previousClearColor = renderer.getClearColor( _clearColor );
-		const previousClearAlpha = renderer.getClearAlpha();
-
 		renderer.autoClear = false;
-		renderer.setClearColor( shadow.clearColor, shadow.clearAlpha );
 
 		// Render each cube face
 		for ( let face = 0; face < 6; face ++ ) {
@@ -353,7 +347,6 @@ class PointShadowNode extends ShadowNode {
 		//
 
 		renderer.autoClear = previousAutoClear;
-		renderer.setClearColor( previousClearColor, previousClearAlpha );
 
 	}
 

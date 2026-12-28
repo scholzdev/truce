@@ -1,8 +1,8 @@
 import { attribute } from '../core/AttributeNode.js';
-import { Fn, vec3, vec4 } from '../tsl/TSLCore.js';
+import { Fn, vec3 } from '../tsl/TSLCore.js';
 import { modelWorldMatrix } from './ModelNode.js';
 import { cameraProjectionMatrixInverse } from './Camera.js';
-import { warnOnce } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * TSL object that represents the clip space position of the current rendered object.
@@ -14,9 +14,7 @@ export const clipSpace = /*@__PURE__*/ ( Fn( ( builder ) => {
 
 	if ( builder.shaderStage !== 'fragment' ) {
 
-		warnOnce( 'TSL: `clipSpace` is only available in fragment stage.' );
-
-		return vec4();
+		throw new NodeError( 'THREE.TSL: "clipSpace" can only be used in the fragment stage.' );
 
 	}
 
