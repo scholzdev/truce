@@ -11,6 +11,22 @@ import { positionView, positionViewDirection } from '../accessors/Position.js';
 import { Fn, If } from '../tsl/TSLBase.js';
 
 /**
+ * Returns `true` if the shader does not show the shadow of a light that lights nothing in view. That's not the case for a
+ * material that only consists of shadows, or if the shader lights other places than the ones the camera sees, for
+ * example to bake a light map.
+ *
+ * @private
+ * @param {NodeBuilder} builder - The current node builder.
+ * @return {boolean} Whether the shadow is hidden or not.
+ */
+function hidesUnlitShadow( { context, material, object, renderer } ) {
+
+	return context.lightingModel.isProportional === true && context.positionView === undefined && object.isQuadMesh !== true &&
+		! material.contextNode && Object.keys( renderer.contextNode.value ).length === 0;
+
+}
+
+/**
  * Base class for analytic light nodes.
  *
  * @augments LightingNode
@@ -219,6 +235,7 @@ class AnalyticLightNode extends LightingNode {
 			} else {
 
 				shadowNode = this.setupShadowNode();
+				shadowNode.needsLight = true;
 
 			}
 
@@ -229,6 +246,8 @@ class AnalyticLightNode extends LightingNode {
 			this.baseColorNode = this.colorNode;
 
 		}
+
+		if ( hidesUnlitShadow( builder ) === false ) this.shadowNode.needsLight = false;
 
 		//
 

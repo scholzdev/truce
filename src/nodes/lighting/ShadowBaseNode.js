@@ -9,10 +9,15 @@ import { positionWorld } from '../accessors/Position.js';
 import { isShadowLate } from './ShadowLag.js';
 import ShadowMotion, { shadowNormalWorld, shadowPositionOffset } from './ShadowMotion.js';
 import { NoBlending, VSMShadowMap } from '../../constants.js';
+import { Frustum } from '../../math/Frustum.js';
+import { Sphere } from '../../math/Sphere.js';
 
 const _shadowMaterialLib = /*@__PURE__*/ new WeakMap();
 const _shadowRenderObjectLibrary = /*@__PURE__*/ new ChainMap();
 const _shadowRenderObjectKeys = [];
+
+const _frustum = /*@__PURE__*/ new Frustum();
+const _sphere = /*@__PURE__*/ new Sphere();
 
 /**
  * Retrieves or creates a shadow material for the given light source.
@@ -115,6 +120,35 @@ const _getShadowRenderObjectFunction = ( renderer, shadow, shadowType ) => {
 };
 
 /**
+ * Returns `true` if the shadow of the given light could be visible: if the light is on, and if it can reach something
+ * that the camera sees.
+ *
+ * @private
+ * @param {Light} light - The light.
+ * @param {LightShadow} shadow - The light shadow.
+ * @param {Camera} camera - The camera.
+ * @return {boolean} Whether the shadow could be visible or not.
+ */
+function isShadowVisible( light, shadow, camera ) {
+
+	// a color node replaces the intensity
+
+	if ( ( light.intensity === 0 && ! light.colorNode ) || shadow.intensity === 0 ) return false;
+
+	// the other lights reach everything, also point and spot lights with a distance of 0
+
+	if ( ( light.isPointLight !== true && light.isSpotLight !== true ) || light.distance <= 0 || camera.isArrayCamera === true ) return true;
+
+	// in view space, like in the shader
+
+	_sphere.center.setFromMatrixPosition( light.matrixWorld ).applyMatrix4( camera.matrixWorldInverse );
+	_sphere.radius = light.distance;
+
+	return _frustum.setFromProjectionMatrix( camera.projectionMatrix, camera.coordinateSystem, camera.reversedDepth ).intersectsSphere( _sphere );
+
+}
+
+/**
  * Base class for all shadow nodes.
  *
  * Shadow nodes encapsulate shadow related logic and are always coupled to lighting nodes.
@@ -173,6 +207,33 @@ class ShadowBaseNode extends Node {
 		 * @private
 		 */
 		this._lastUpdate = { frameId: - 1, callDepth: 0, sceneId: - 1, layersMask: 0 };
+
+		/**
+		 * Whether the shadow only darkens its light, on surfaces that the camera sees. Then the shadow map is not
+		 * drawn if the light lights nothing in view. The light node sets it, because other shaders can show the
+		 * shadow anywhere.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.needsLight = false;
+
+		/**
+		 * The last render call that did not need the shadow map.
+		 *
+		 * @type {number}
+		 * @private
+		 */
+		this._skippedRenderId = - 1;
+
+		/**
+		 * Whether the shadow map was not drawn although {@link LightShadow#autoUpdate} is `true`. If that changes
+		 * to `false`, the shadow map has to be drawn once more.
+		 *
+		 * @type {boolean}
+		 * @private
+		 */
+		this._isOutdated = false;
 
 		/**
 		 * Remembers where the objects were when the shadow map was drawn. Only exists if the
@@ -357,13 +418,30 @@ class ShadowBaseNode extends Node {
 
 		if ( frame.renderer._precompilationState !== null ) return false;
 
-		const { shadow, motion } = this;
+		const { shadow, motion, light } = this;
 
 		// the materials were built for a shadow map that is drawn every frame
 
 		if ( shadow.autoUpdate === false && motion === null ) this.needsUpdate = true;
 
-		let needsUpdate = shadow.needsUpdate || shadow.autoUpdate || ( motion !== null && isShadowLate( motion, shadow, this.light, frame ) );
+		// nobody sees the shadow of a light that lights nothing in view
+
+		const isHidden = this.needsLight === true && shadow._isMapUsed === false && shadow.needsUpdate !== true &&
+			( this._skippedRenderId === frame.renderId || isShadowVisible( light, shadow, frame.camera ) === false );
+
+		if ( isHidden === true ) {
+
+			this._skippedRenderId = frame.renderId;
+
+			if ( shadow.autoUpdate === true ) this._isOutdated = this._lastUpdate.frameId !== frame.frameId;
+
+			// ask again for the next object, a new shader can need the shadow in any case
+
+			return false;
+
+		}
+
+		let needsUpdate = shadow.needsUpdate || shadow.autoUpdate || this._isOutdated || ( motion !== null && isShadowLate( motion, shadow, light, frame ) );
 
 		if ( needsUpdate ) {
 
@@ -387,13 +465,18 @@ class ShadowBaseNode extends Node {
 			if ( motion !== null ) {
 
 				if ( shadow.autoUpdate === true ) motion.invalidate();
-				else motion.capture( frame, shadow, this.light );
+				else motion.capture( frame, shadow, light );
 
 			}
 
 			this.updateShadow( frame );
 
-			if ( hasRenderErrors( frame.renderer ) === false ) shadow.needsUpdate = false;
+			if ( hasRenderErrors( frame.renderer ) === false ) {
+
+				shadow.needsUpdate = false;
+				this._isOutdated = false;
+
+			}
 
 		}
 
