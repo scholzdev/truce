@@ -1402,7 +1402,7 @@ class Renderer {
 		}
 
 		await Promise.all( compilingPipelines );
-		await this._checkDevice();
+		await this._checkDevice( false );
 
 	}
 
@@ -1680,7 +1680,7 @@ class Renderer {
 		}
 
 		await Promise.all( compilingPipelines );
-		await this._checkDevice();
+		await this._checkDevice( false );
 
 	}
 
@@ -1689,11 +1689,14 @@ class Renderer {
 	 *
 	 * @private
 	 * @async
+	 * @param {boolean} [waitForDraws=true] - Whether to wait for draw and compute calls too. The errors of pipelines are already known when
+	 * their creation is finished, so compiling does not have to wait until the graphics card has done everything else.
 	 * @return {Promise} A Promise that resolves if there are no errors.
 	 */
-	async _checkDevice() {
+	async _checkDevice( waitForDraws = true ) {
 
-		await this.backend.waitForValidation();
+		if ( waitForDraws === true ) await this.backend.waitForValidation();
+
 		await this._deviceErrors.promise;
 
 		if ( this._deviceErrors.isEmpty === false ) this._deviceErrors.throw();
