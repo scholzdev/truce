@@ -16,8 +16,17 @@ function createPlane( name, size, z = 0, zLayer = 0 ) {
 
 }
 
+function createCamera( z = 5 ) {
+
+	const camera = new PerspectiveCamera();
+	camera.position.z = z;
+	camera.updateMatrixWorld();
+	return camera;
+
+}
+
 // Returns a function that runs as many frames as it takes to see that everything is at rest, and returns the last error message.
-function createRun( scene, camera = new PerspectiveCamera() ) {
+function createRun( scene, camera = createCamera() ) {
 
 	const guard = new FightGuard();
 	let frame = 0;
@@ -83,8 +92,8 @@ export default QUnit.module( 'Renderers', () => {
 			const guard = new FightGuard();
 			scene.updateMatrixWorld();
 
-			assert.throws( () => guard.check( scene, new PerspectiveCamera(), 1 ), 'The first one' );
-			assert.throws( () => guard.check( scene, new PerspectiveCamera(), 1 ), 'The second one' );
+			assert.throws( () => guard.check( scene, createCamera(), 1 ), 'The first one' );
+			assert.throws( () => guard.check( scene, createCamera(), 1 ), 'The second one' );
 
 		} );
 
@@ -180,6 +189,32 @@ export default QUnit.module( 'Renderers', () => {
 			const plate = createPlane( 'plate', 2, 1 );
 			assert.ok( createRun( new Scene().add( floor, crate, plate ) )().includes( 'plate' ), 'A plate on the plane of its top' );
 
+			// two of them also overlap at their bottoms, which face away from the camera
+
+			const crates = [ 1, 2 ].map( ( height ) => {
+
+				const mesh = new Mesh( new BoxGeometry( 1, 1, height ), new MeshBasicMaterial() );
+				mesh.name = `crate ${ height }`;
+				mesh.zLayer = 0;
+				mesh.position.set( height * 0.4, height * 0.3, height / 2 );
+				return mesh;
+
+			} );
+
+			const camera = createCamera();
+			const run = createRun( new Scene().add( ...crates ), camera );
+			assert.strictEqual( run(), '', 'Two crates stand on the floor' );
+
+			camera.position.z = - 5;
+			camera.updateMatrixWorld();
+			assert.notStrictEqual( run(), '', 'Seen from below' );
+
+			camera.position.z = 5;
+			camera.updateMatrixWorld();
+			crates[ 1 ].scale.z = 0.5;
+			crates[ 1 ].position.z = 0.5;
+			assert.ok( createRun( new Scene().add( ...crates ), camera )().includes( 'normal (0, 0, 1)' ), 'Their tops are on the same plane, too' );
+
 			const material = new MeshBasicMaterial();
 			const a = createPlane( 'a', 2 ), b = createPlane( 'b', 1 );
 			a.material = b.material = material;
@@ -207,7 +242,6 @@ export default QUnit.module( 'Renderers', () => {
 			const scene = new Scene().add( floor, mirrored );
 			assert.strictEqual( createRun( scene )(), '', 'The camera does not see one of them' );
 
-			const camera = new PerspectiveCamera();
 			camera.layers.enable( 1 );
 			assert.notStrictEqual( createRun( scene, camera )(), '', 'The camera sees both' );
 

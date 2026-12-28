@@ -1,4 +1,5 @@
 import { getZLayer } from '../../core/Object3D.js';
+import { Vector3 } from '../../math/Vector3.js';
 import { FightEntry, FightFinder, describeFight, isPlainMaterial } from '../../extras/FightFinder.js';
 import { error } from '../../utils.js';
 import { describe } from './StandardDrawingPipeline.js';
@@ -15,8 +16,13 @@ const GAP = 0.001;
 const MAX_CONTACTS = 64;
 const MAX_LINES = 20;
 
+// The sides of a box. The first fight of two boxes can be at the bottom, where nobody sees it.
+const MAX_FIGHTS = 6;
+
 // Things can bump into each other all the time, so the console is only written to this many times per scene.
 const MAX_REPORTS = 20;
+
+const _vector = /*@__PURE__*/ new Vector3();
 
 /**
  * What is known about a scene.
@@ -30,7 +36,7 @@ class SceneState {
 		// only surfaces on exactly the same plane, because the depth buffer keeps the smallest gaps apart. and only if they face
 		// the same direction, because nobody can see the bottom of a double sided box that stands on the floor
 
-		this.finder = new FightFinder( { gap: GAP, strict: true, maxContacts: MAX_CONTACTS, accept: ( a, b ) => a.zLayer === b.zLayer } );
+		this.finder = new FightFinder( { gap: GAP, strict: true, maxFights: MAX_FIGHTS, maxContacts: MAX_CONTACTS, accept: ( a, b ) => a.zLayer === b.zLayer } );
 
 		this.frameId = - 1;
 		this.first = true;
@@ -44,7 +50,7 @@ class SceneState {
 		this.selfQueue = [];
 		this.job = null;
 
-		this.fights = new Map(); // each one with the entries of its meshes
+		this.fights = new Set();
 		this.reports = 0;
 
 	}
@@ -242,7 +248,9 @@ class FightGuard {
 		const { fights } = state;
 		const placed = { pairs: [], inside: [] }, moved = { pairs: [], inside: [] };
 
-		for ( const [ fight, [ a, b ]] of fights ) {
+		for ( const fight of fights ) {
+
+			const [ { entry: a, instance: instanceA }, { entry: b, instance: instanceB } ] = fight.items;
 
 			// an object that has changed since the last visit is tested again when it is at rest
 
@@ -264,11 +272,10 @@ class FightGuard {
 
 			}
 
-			// for example two levels of a LOD, or something that only the camera of a mirror sees
+			// for example two levels of a LOD, something that only the camera of a mirror sees, or the bottoms of two crates
 
-			if ( isVisible( a.object, scene, camera ) === false || isVisible( b.object, scene, camera ) === false ) continue;
+			if ( isVisible( a.object, scene, camera ) === false || isVisible( b.object, scene, camera ) === false || facesCamera( fight, camera ) === false ) continue;
 
-			const { instanceA, instanceB } = fight;
 			const { pairs, inside } = a.moved || b.moved ? moved : placed;
 
 			if ( a !== b ) pairs.push( `- ${ describe( a.object ) } and ${ describe( b.object ) }: ${ describeFight( fight ) }` );
@@ -350,6 +357,28 @@ function isVisible( object, scene, camera ) {
 
 }
 
+/**
+ * Returns whether the camera is on the side from which one can see the surfaces of a fight.
+ *
+ * @private
+ * @param {Object} fight - The fight.
+ * @param {Camera} camera - The camera.
+ * @return {boolean} Whether the surfaces face the camera or not.
+ */
+function facesCamera( fight, camera ) {
+
+	if ( fight.doubleSided === true ) return true;
+	if ( camera.isArrayCamera === true ) return camera.cameras.some( ( subCamera ) => facesCamera( fight, subCamera ) );
+
+	// the direction to the viewer
+
+	if ( camera.isOrthographicCamera === true ) _vector.setFromMatrixColumn( camera.matrixWorld, 2 );
+	else _vector.setFromMatrixPosition( camera.matrixWorld ).sub( fight.point );
+
+	return fight.normal.dot( _vector ) > 0;
+
+}
+
 function list( lines ) {
 
 	return lines.slice( 0, MAX_LINES ).join( '\n' ) + ( lines.length > MAX_LINES ? `\n- and ${ lines.length - MAX_LINES } more` : '' );
@@ -383,14 +412,15 @@ function* work( state ) {
 
 			yield* finder.update( entry );
 
-			for ( const [ other, { fight } ] of entry.contacts ) {
+			for ( const [ other, found ] of entry.contacts ) {
 
-				if ( isSameMaterial( entry, other ) === false ) fights.set( fight, [ entry, other ] );
+				if ( isSameMaterial( entry, other ) === false ) found.forEach( ( fight ) => fights.add( fight ) );
 
 			}
 
-			if ( entry.selfFight !== null ) fights.set( entry.selfFight, [ entry, entry ] );
-			else selfQueue.push( entry );
+			entry.selfFights.forEach( ( fight ) => fights.add( fight ) );
+
+			if ( entry.selfFights.length === 0 ) selfQueue.push( entry );
 
 		}
 
@@ -417,7 +447,7 @@ function* work( state ) {
 
 		yield* finder.testSelf( entry );
 
-		if ( entry.selfFight !== null ) fights.set( entry.selfFight, [ entry, entry ] );
+		entry.selfFights.forEach( ( fight ) => fights.add( fight ) );
 
 		yield;
 

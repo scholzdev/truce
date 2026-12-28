@@ -407,6 +407,7 @@ class ReflectorBaseNode extends Node {
 		if ( virtualCamera === undefined ) {
 
 			virtualCamera = camera.clone();
+			virtualCamera._isReflection = true;
 
 			this.virtualCameras.set( camera, virtualCamera );
 

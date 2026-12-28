@@ -329,7 +329,7 @@ class Renderer {
 		 * version of an app to save this time.
 		 *
 		 * Not checked: skinned meshes, sprites, lines and points, surfaces that a shader moves, materials with
-		 * `polygonOffset` or without `depthTest`, and surfaces that face opposite directions, like a box on a floor.
+		 * `polygonOffset` or without `depthTest`, and what nobody can see, like the bottoms of two crates on a floor.
 		 *
 		 * @type {boolean}
 		 * @default true
@@ -1227,7 +1227,7 @@ class Renderer {
 
 			camera = this._updateCamera( camera, useXRCamera );
 
-			if ( this.checkFights === true && scene.isScene === true ) this._fightGuard.check( scene, camera, nodeFrame.frameId );
+			this._checkFights( scene, camera );
 
 			//
 
@@ -2347,7 +2347,7 @@ class Renderer {
 
 		camera = this._updateCamera( camera, useXRCamera );
 
-		if ( this.checkFights === true && scene.isScene === true ) this._fightGuard.check( scene, camera, nodeFrame.frameId );
+		this._checkFights( scene, camera );
 
 		//
 
@@ -2566,6 +2566,23 @@ class Renderer {
 		this._callDepth --;
 
 		this._restoreObjectTable();
+
+	}
+
+	/**
+	 * Throws an error if the camera can see meshes that flicker through each other, see {@link Renderer#checkFights}.
+	 *
+	 * @private
+	 * @param {Object3D} scene - The scene or 3D object.
+	 * @param {Camera} camera - The camera.
+	 */
+	_checkFights( scene, camera ) {
+
+		// nobody sees the surfaces in a shadow pass, and the camera of a mirror is behind it, where it sees the bottoms of everything
+
+		if ( this.checkFights === false || scene.isScene !== true || this._renderObjectFunction !== null || camera._isReflection === true ) return;
+
+		this._fightGuard.check( scene, camera, this._nodes.nodeFrame.frameId );
 
 	}
 

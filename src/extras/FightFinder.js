@@ -364,8 +364,8 @@ class FightEntry {
 		this.active = false; // whether the items are where the object is
 		this.plain = false; // whether all of its surfaces look the same
 		this.size = 0;
-		this.contacts = new Map();
-		this.selfFight = null;
+		this.contacts = new Map(); // the fights with each other mesh
+		this.selfFights = [];
 
 		this.read();
 
@@ -442,13 +442,15 @@ class FightFinder {
 	 * @param {Object} options - The options.
 	 * @param {number} options.gap - Surfaces closer than this distance fight.
 	 * @param {boolean} [options.strict=false] - Whether two meshes only fight if the surfaces are on the same plane, apart from rounding errors, and face the same direction.
+	 * @param {number} [options.maxFights=1] - The number of fights per pair of meshes. The surfaces of each further one face another direction.
 	 * @param {number} [options.maxContacts=Infinity] - Two objects that both have this number of contacts are not tested against each other any more.
 	 * @param {function(FightEntry, FightEntry):boolean} options.accept - Whether a pair has to be tested.
 	 */
-	constructor( { gap, strict = false, maxContacts = Infinity, accept } ) {
+	constructor( { gap, strict = false, maxFights = 1, maxContacts = Infinity, accept } ) {
 
 		this.gap = gap;
 		this.strict = strict;
+		this.maxFights = maxFights;
 		this.maxContacts = maxContacts;
 		this.accept = accept;
 
@@ -495,7 +497,7 @@ class FightFinder {
 		contacts.clear();
 
 		entry.plain = isPlain( entry.object );
-		entry.selfFight = null;
+		entry.selfFights = [];
 		entry.size = 0;
 
 		yield* this._createItems( entry );
@@ -519,7 +521,7 @@ class FightFinder {
 
 					// tells every pair of instances once, instances that look the same have nothing to flicker
 
-					if ( other.instance >= item.instance || entry.plain || entry.selfFight !== null ) continue;
+					if ( other.instance >= item.instance || entry.plain || entry.selfFights.length >= this.maxFights ) continue;
 
 				} else {
 
@@ -527,7 +529,7 @@ class FightFinder {
 
 					if ( other.entry.active === false || contacts.size >= this.maxContacts && other.entry.contacts.size >= this.maxContacts ) continue;
 
-					if ( contacts.has( other.entry ) ) continue;
+					if ( contacts.has( other.entry ) && contacts.get( other.entry ).length >= this.maxFights ) continue;
 					if ( this.accept( entry, other.entry ) === false ) continue;
 
 				}
@@ -543,13 +545,13 @@ class FightFinder {
 	}
 
 	/**
-	 * Looks for a fight between the surfaces of one mesh, and stores it as `entry.selfFight`.
+	 * Looks for fights between the surfaces of one mesh, and stores them in `entry.selfFights`.
 	 *
 	 * @param {FightEntry} entry - The mesh.
 	 */
 	* testSelf( entry ) {
 
-		if ( entry.plain || entry.selfFight !== null ) return;
+		if ( entry.plain || entry.selfFights.length > 0 ) return;
 
 		const tested = new Set();
 
@@ -578,16 +580,16 @@ class FightFinder {
 					yield* this._testParts( a, matrix, b, matrix, item.box, ( fight ) => {
 
 						if ( fight.opposite || fight.samePlane === false ) return false;
-						entry.selfFight = { ...fight, instanceA: item.instance, instanceB: item.instance };
-						return true;
+
+						return this._add( entry.selfFights, fight, item, item );
 
 					} );
-
-					if ( entry.selfFight !== null ) return;
 
 				}
 
 			}
+
+			if ( entry.selfFights.length > 0 ) return;
 
 			item.parts.testedScale = scale;
 
@@ -663,18 +665,21 @@ class FightFinder {
 
 			if ( a === b ) {
 
-				if ( fight.opposite || fight.samePlane === false ) return false;
-				a.selfFight = { ...fight, instanceA: itemA.instance, instanceB: itemB.instance };
-				return true;
+				return fight.opposite || fight.samePlane === false ? false : this._add( a.selfFights, fight, itemA, itemB );
 
 			}
 
 			if ( this.strict === true && ( fight.opposite || fight.samePlane === false ) ) return false;
 
-			const contact = { fight, instances: new Map( [[ a, itemA.instance ], [ b, itemB.instance ]] ) };
-			a.contacts.set( b, contact );
-			b.contacts.set( a, contact );
-			return true;
+			if ( a.contacts.has( b ) === false ) {
+
+				const fights = [];
+				a.contacts.set( b, fights );
+				b.contacts.set( a, fights );
+
+			}
+
+			return this._add( a.contacts.get( b ), fight, itemA, itemB );
 
 		};
 
@@ -688,11 +693,26 @@ class FightFinder {
 
 				yield* this._testParts( partA, matrixA, partB, matrixB, region, onFight );
 
-				if ( a === b ? a.selfFight !== null : a.contacts.has( b ) ) return;
+				const fights = a === b ? a.selfFights : a.contacts.get( b );
+				if ( fights !== undefined && fights.length >= this.maxFights ) return;
 
 			}
 
 		}
+
+	}
+
+	// Adds a fight if it faces another direction than the known ones, and returns whether there are enough of them.
+
+	_add( fights, fight, itemA, itemB ) {
+
+		if ( fights.every( ( { normal } ) => normal.dot( fight.normal ) < PARALLEL ) ) {
+
+			fights.push( { ...fight, items: [ itemA, itemB ] } );
+
+		}
+
+		return fights.length >= this.maxFights;
 
 	}
 
@@ -791,6 +811,8 @@ class FightFinder {
 				const fight = a.doubleSided && b.doubleSided === false ? testTriangles( b.getTriangle( tb ), a.getTriangle( ta ), reach ) : testTriangles( a.getTriangle( ta ), b.getTriangle( tb ), reach );
 
 				if ( fight === null ) continue;
+
+				fight.doubleSided = a.doubleSided && b.doubleSided;
 
 				if ( onFight( fight ) === true ) return true;
 

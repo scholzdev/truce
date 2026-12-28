@@ -145,7 +145,7 @@ declare module 'three/src/nodes/display/ViewportDepthNode.js' {
 ## Known limits
 
 - The protection only works with `WebGPURenderer`. `WebGLRenderer` ignores `zLayer` and decals.
-- The search for surfaces at the same place does not check skinned meshes, sprites, lines and points, surfaces that a shader moves, materials with `polygonOffset` or without `depthTest`, and surfaces that face opposite directions, like a box on a floor. In a very large scene, the error can come some seconds after the first picture.
+- The search for surfaces at the same place does not check skinned meshes, sprites, lines and points, surfaces that a shader moves, materials with `polygonOffset` or without `depthTest`, and what nobody can see, like the bottoms of two crates on a floor. In a very large scene, the error can come some seconds after the first picture.
 - The raw depth in a shader is 1 at the near plane and 0 at the far plane, or logarithmic. Use `viewDepth()` from `truce/tsl`, which always returns metres, and `scenePass.getViewDepthNode()` in post-processing:
   ```js
   const water = viewDepth( viewportDepthTexture() ).sub( viewDepth() ); // metres between the surface and the ground

@@ -51,20 +51,22 @@ function assertNoFights( scene, minGap = 0.001 ) {
 
 		listed.add( entry );
 
-		if ( entry.selfFight !== null ) {
+		if ( entry.selfFights.length > 0 ) {
 
-			const { instanceA, instanceB } = entry.selfFight;
-			const where = instanceA === instanceB ? 'two surfaces of the same mesh' : `its instances ${ instanceB } and ${ instanceA }`;
+			const [ fight ] = entry.selfFights;
+			const [ a, b ] = fight.items;
+			const where = a === b ? 'two surfaces of the same mesh' : `its instances ${ b.instance } and ${ a.instance }`;
 
-			inside.push( `- "${ getName( entry.object ) }", ${ where }: ${ describeFight( entry.selfFight ) }` );
+			inside.push( `- "${ getName( entry.object ) }", ${ where }: ${ describeFight( fight ) }` );
 
 		}
 
-		for ( const [ other, { fight, instances } ] of entry.contacts ) {
+		for ( const [ other, [ fight ]] of entry.contacts ) {
 
 			if ( listed.has( other ) ) continue;
 
-			const [ a, b ] = [ entry, other ].map( ( e ) => `"${ getName( e.object ) }"${ instances.get( e ) !== - 1 ? ` (instance ${ instances.get( e ) })` : '' }` );
+			const items = fight.items[ 0 ].entry === entry ? fight.items : [ fight.items[ 1 ], fight.items[ 0 ] ];
+			const [ a, b ] = items.map( ( { entry: { object }, instance } ) => `"${ getName( object ) }"${ instance !== - 1 ? ` (instance ${ instance })` : '' }` );
 
 			pairs.push( `- ${ a } and ${ b }: ${ describeFight( fight ) }` );
 
