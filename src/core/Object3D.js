@@ -337,6 +337,9 @@ class Object3D extends EventDispatcher {
 		 * The layer of the surface: where surfaces touch, the one with the higher number is
 		 * visible. `0` is the base. Use whole numbers.
 		 *
+		 * Surfaces at exactly the same depth need different layers, also in a 2D scene. Within a layer,
+		 * the order in which they were created does not decide which one is visible.
+		 *
 		 * {@link WebGPURenderer} throws if a mesh, line, point cloud or sprite has no layer. An
 		 * object with `null` takes over the layer of its nearest ancestor which has one, but
 		 * never the one of a {@link Scene}. {@link WebGLRenderer} ignores this property.
