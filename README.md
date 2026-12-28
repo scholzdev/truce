@@ -1,85 +1,79 @@
-# three.js
+# Truce
 
-[![NPM Package][npm]][npm-url]
-[![Build Size][build-size]][build-size-url]
-[![NPM Downloads][npm-downloads]][npmtrends-url]
-[![jsDelivr Downloads][jsdelivr-downloads]][jsdelivr-url]
-[![Discord][discord]][discord-url]
+A fork of [three.js](https://github.com/mrdoob/three.js) in which surfaces do not flicker through each other. Truce is based on three.js 0.188 (development version, commit [9f75186](https://github.com/mrdoob/three.js/commit/9f7518675)) and is not affiliated with the three.js project.
 
-#### JavaScript 3D library
+**Status:** experimental. It has only been tested on one Mac (Apple M2 Pro, Chrome). The API can still change.
 
-The aim of the project is to create an easy-to-use, lightweight, cross-browser, general-purpose 3D library. The current builds only include WebGL and WebGPU renderers but SVG and CSS3D renderers are also available as addons.
+## What is different
 
-[Examples](https://threejs.org/examples/) &mdash;
-[Docs](https://threejs.org/docs/) &mdash;
-[Manual](https://threejs.org/manual/) &mdash;
-[Wiki](https://github.com/mrdoob/three.js/wiki) &mdash;
-[Migrating](https://github.com/mrdoob/three.js/wiki/Migration-Guide) &mdash;
-[Questions](https://stackoverflow.com/questions/tagged/three.js) &mdash;
-[Forum](https://discourse.threejs.org/) &mdash;
-[Discord](https://discord.gg/56GBJwAnUS)
+All of this applies to `WebGPURenderer`, with its WebGPU backend and with its WebGL 2 backend. `WebGLRenderer` works as in three.js.
 
-### Usage
+**Far surfaces do not fight.** The depth buffer is always a reversed 32 bit float buffer. With `near = 0.1` and `far = 1e6`, two surfaces that are 1000 m away need a gap of 1 mm. three.js needs 10 m there. Browsers without `EXT_clip_control` get a logarithmic depth buffer instead.
 
-This code creates a scene, a camera, and a geometric cube, and it adds the cube to the scene. It then creates a `WebGL` renderer for the scene and camera, and it adds that viewport to the `document.body` element. Finally, it animates the cube within the scene for the camera.
+**Every object needs a layer.** An object that is drawn without a `zLayer` throws an error that names it, before anything is drawn. Surfaces that touch each other get different layers, and the higher one is in front. Children take the layer of their parent.
 
-```javascript
-import * as THREE from 'three';
-
-const width = window.innerWidth, height = window.innerHeight;
-
-// init
-
-const camera = new THREE.PerspectiveCamera( 70, width / height, 0.01, 10 );
-camera.position.z = 1;
-
-const scene = new THREE.Scene();
-
-const geometry = new THREE.BoxGeometry( 0.2, 0.2, 0.2 );
-const material = new THREE.MeshNormalMaterial();
-
-const mesh = new THREE.Mesh( geometry, material );
-scene.add( mesh );
-
-const renderer = new THREE.WebGLRenderer( { antialias: true } );
-renderer.setSize( width, height );
-renderer.setAnimationLoop( animate );
-document.body.appendChild( renderer.domElement );
-
-// animation
-
-function animate( time ) {
-
-	mesh.rotation.x = time / 2000;
-	mesh.rotation.y = time / 1000;
-
-	renderer.render( scene, camera );
-
-}
+```js
+wall.zLayer = 0;
+poster.zLayer = 1; // lies on the wall
 ```
 
-If everything goes well, you should see [this](https://jsfiddle.net/w43x5Lgh/).
+**Decals are painted, not placed.** The shader of the wall draws the image, so there is no second surface that could fight.
 
-### Cloning this repository
+```js
+const poster = new THREE.Decal( { map } );
+poster.position.set( 0, 1, 0.5 );
+poster.scale.set( 2, 1, 0.2 );
+wall.add( poster );
+```
 
-Cloning the repo with all its history results in a ~2 GB download. If you don't need the whole history you can use the `depth` parameter to significantly reduce download size.
+**A check for tests.** `assertNoFights( scene )` throws and lists every pair of meshes that would still flicker, with the place and a way to fix it.
+
+A poster that lies exactly on a wall, share of wrong pixels:
+
+| | three.js | Truce |
+|---|---|---|
+| Both without a layer | 31 to 35 % | 48 % |
+| Poster with `zLayer = 1` | has no layers | 0.00 to 0.01 % |
+| Poster as a `Decal` | has no decals of this kind | 0.00 % (up to 0.64 % at the edge if it ends exactly with the wall) |
+
+`node test/truce/measure.js <folder of an unmodified three.js build>` measures this again.
+
+## Speed
+
+The `speed` branch makes `WebGPURenderer` faster than `WebGLRenderer`. It is **work in progress** with known bugs and is not part of `main` yet. Milliseconds per frame in `render()`, the best of three rounds on an M2 Pro:
+
+| Scene | three.js WebGLRenderer | three.js WebGPURenderer | Truce, WebGPU | Truce, WebGL 2 |
+|---|---|---|---|---|
+| 10,000 equal, moving | 8.2 | 32.1 | 5.3 | 4.9 |
+| 10,000 of 100 shapes and 20 materials, moving | 9.6 | 34.9 | 4.6 | 4.5 |
+| 3,000 all different, moving | 5.8 | 12.7 | 3.5 | 8.6 |
+| 10,000 mixed, only the camera moves | 10.3 | 19.2 | 4.4 | 4.1 |
+| 3,000 equal, moving, with shadows | 4.0 | 15.5 | 2.8 | 2.6 |
+
+This is the time of the main thread, not the frame rate. A scene that is limited by the graphics card does not get faster.
+
+## Use it
+
+The package is still called `three`, so existing imports and addons keep working.
 
 ```sh
-git clone --depth=1 https://github.com/mrdoob/three.js.git
+git clone --depth 1 https://github.com/scholzdev/truce.git
+npm install three@file:./truce
 ```
 
-### Change log
+```js
+import * as THREE from 'three/webgpu';
+```
 
-[Releases](https://github.com/mrdoob/three.js/releases)
+To convert existing code, give every object that is added to a scene a `zLayer`. `test/truce/add-z-layers.mjs` did this for the examples in this repository.
 
+## Known limits
 
-[npm]: https://img.shields.io/npm/v/three
-[npm-url]: https://www.npmjs.com/package/three
-[build-size]: https://badgen.net/bundlephobia/minzip/three
-[build-size-url]: https://bundlephobia.com/result?p=three
-[npm-downloads]: https://img.shields.io/npm/dw/three
-[npmtrends-url]: https://www.npmtrends.com/three
-[jsdelivr-downloads]: https://data.jsdelivr.com/v1/package/npm/three/badge?style=rounded
-[jsdelivr-url]: https://www.jsdelivr.com/package/npm/three
-[discord]: https://img.shields.io/discord/685241246557667386
-[discord-url]: https://discord.gg/56GBJwAnUS
+- The protection only works with `WebGPURenderer`. `WebGLRenderer` ignores `zLayer` and decals.
+- Shaders that read the raw depth have to expect 1 at the near plane and 0 at the far plane.
+- Decals are lost in `toJSON()`.
+- WebXR was only tested with a simulated headset.
+
+## License
+
+[MIT](LICENSE), like three.js. Almost all of the code is the work of the [three.js authors](https://github.com/mrdoob/three.js/graphs/contributors). Their [documentation](https://threejs.org/docs/) and [manual](https://threejs.org/manual/) also apply to Truce, except for the differences above.
