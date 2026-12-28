@@ -1,6 +1,6 @@
 # Truce
 
-A fork of [three.js](https://github.com/mrdoob/three.js) in which surfaces do not flicker through each other. Truce is based on three.js 0.188 (development version, commit [9f75186](https://github.com/mrdoob/three.js/commit/9f7518675)) and is not affiliated with the three.js project.
+A fork of [three.js](https://github.com/mrdoob/three.js) in which surfaces do not flicker through each other. Truce is based on the development version after three.js 0.188 (commit [9f75186](https://github.com/mrdoob/three.js/commit/9f7518675)) and is not affiliated with the three.js project.
 
 **Status:** experimental. It has only been tested on one Mac (Apple M2 Pro, Chrome). The API can still change.
 
