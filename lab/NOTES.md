@@ -1,32 +1,47 @@
 # Working notes
 
-State on 28 December 2026. `main` holds the tested layers, decals and depth buffer. `speed` holds everything of `main` plus the fast path. This branch only holds check tools, results and reports.
+State on 28 December 2026. Steps 1 to 6 are done and everything is in `main`. `speed` is the same as `main`. This branch only holds check tools, results and reports.
 
 ## Goal
 
-`WebGPURenderer` has to be faster than the old `WebGLRenderer` in every scene, with both backends and with the same picture. Every step is one commit, and only stays if it is measurably faster and draws the same.
+`WebGPURenderer` has to be faster than the old `WebGLRenderer` in every scene, with both backends and with the same picture, and it is meant for games. Every step is one commit, and only stays if it is measurably faster and draws the same.
 
-## Where `speed` stands
+## Where it stands
 
-Measured on an M2 Pro, share of the time of the old renderer in `render()`, one round of the merged branch (`results/speed-merged.txt`): see the table there. All scenes win on WebGPU. On WebGL 2 only "3,000 all different" loses, with 1.47.
+Measured on an M2 Pro before the last bug fixes, share of the time of the old renderer in `render()`, one round (`results/speed-merged.txt`): all scenes win on WebGPU. On WebGL 2 only "3,000 all different" loses, with 1.47. **Nothing after that has been measured on a graphics card.** That is the first thing to do: `node test/truce/speed.js <folder of an unmodified three.js build>`.
 
-Unit tests: 2,258 pass, 3 fail, all "Switching environments reuses the existing shaders" in `EnvironmentNode`. They passed before the fast path. Suspects: `NodeManager.js` (cache key, `hasNodes`), "Renderer: Give each render call an ID that is unique for all renderers", shared lookup textures.
+Checked on Linux without a graphics card: all unit tests except 6 that fail in software graphics (textureBarrier, sinc twice, orthonormalBasis twice, mod), all 220 examples with screenshots on WebGPU, a part of them on WebGL 2.
 
-## Next steps, in this order
+## Decisions of the owner
 
-1. Fix the 3 failing unit tests.
-2. Run the screenshot tests of all examples in `names-webgpu.txt` on `speed`, on both backends, and compare with `results/b-gpu.clean` and `results/b-gl.clean` (made on a Mac with Chrome 159, before the layers). In another environment run commit 446432ea8 (the last one before "Object3D: Add zLayer") first, because the reference depends on the machine. Look first at lines_fat_raycasting, gaussian_splat, sculpt, particles_volumetric and postprocessing_afterimage, because the draw order changed. `main` plus the first version of the fast path had 0 worse examples of 220.
-3. Open findings of the two reviews (`reports/review-core.json`, `reports/review-use.json`). All high and medium ones have a commit on `speed`. Still open: materials that the shader analysis rejects keep a second render object (low), attributes with `DynamicDrawUsage` but without `needsUpdate` (low, can be accepted), moving `analyzeObjectAccess()` (code quality).
-4. Review the commits after "RenderList: Sort opaque objects by layer, material and geometry" once more. Nobody but their author has read them, except for the sort (random test in `sort/fuzz.mjs`, 20,000 frames without a fault).
-5. Merge `speed` into `main`, run `npm run build` and commit `build/`, because people install the repository directly. Update the table in the README.
-6. Depth in metres: the TSL node `depth` still returns the old direction. Give people one node that returns the distance in metres.
-7. Optional and large: material values in a table (a float texture costs nothing extra per draw, a uniform buffer per draw costs 0.7 microseconds), and geometries in shared buffers (saves 1.1 microseconds per draw on WebGL 2, and allows `WEBGL_multi_draw`). Only the shared buffers can win the last scene on WebGL 2. Numbers: `results/glbench-2.txt`, rows b, c and f are not valid there. Animated figures (skinning) still take the slow path.
+- The package, the code and the files are called Truce. `test/truce/rename.mjs` does that again after a merge from three.js. The copyright of the three.js authors has to stay.
+- A mistake throws an error with its cause and the object, and nothing is drawn. Only hints like deprecated names are warnings.
+- Two meshes of the same layer on the same plane are such a mistake (`renderer.checkFights`). Exceptions: meshes that moved there are only written to the console, because a game must not stop when two crates touch. A model that flickers with itself is a warning, because no layer can fix it. `settleFights( model )` gives the parts of a loaded model different layers.
+- A shadow map with `autoUpdate = false` is drawn again before one can see that it is late (`shadow.maxLag`, pull request 2).
+
+## Counted, not measured
+
+- Level with 798 meshes (`dungeon_warkarma.glb`), WebGL 2 calls per frame: 2,741 instead of 6,722, the old renderer needs 2,948.
+- 10,000 meshes with 100 shapes, 20 materials and a shadow: 801 draw calls instead of 1,401, 25 uniform buffers instead of 1,405.
+- 2,000 moving meshes with a shadow map that is not drawn every frame: 2 draw calls.
+- 2,002 meshes with a sun, a spot light and a point light, the camera moves: 10 render passes instead of 16. With 40 more lamps in a hall: 22 instead of 56.
+- A lamp that is switched on and off: 0 new shaders from the second time on.
+
+## Next steps
+
+1. Measure on the Mac, see above. Add scenes to `test/truce/speed.html` that hide less: a textured level, a circling camera, sun + spot + point light, 100 characters, ambient occlusion with TRAA.
+2. The fast path for modern looks: node materials, contexts of ambient occlusion and shadows, velocity, clipping, two eyes. The rule in `analyzeObjectAccess()` that every node material reads the object is too strict.
+3. No stutter: `compileAsync()` with the shadow passes and the output pass, and a method that prepares everything a frame needs.
+4. Animated characters in a bone table, so that equal ones are drawn together.
+5. Shader work that one can not see, passes that move data nobody reads, shared buffers for small geometries on WebGL 2.
+
+The numbers and designs behind this list are in `reports/next-level.json`. It names files of prototypes that are not in this branch.
 
 ## Tools
 
-- `test/truce/speed.js` and `test/truce/measure.js` in the repository: speed and wrong pixels. Times are only meaningful on a real graphics card and a quiet machine.
-- `sweep.sh`, `sweepgl.sh`, `compare.py`: screenshot tests on WebGPU and WebGL 2, and the comparison of two runs.
-- `mock/`: draws scenes with a fake graphics card in Node and compares every draw with an older version. `run3.sh` is the start. The paths expect worktrees in `/tmp/truce` (`wt-zlayer` = `main`, `wt-peak` = `speed`).
+- `test/truce/speed.js`, `measure.js` and `shadows.js` in the repository: speed, wrong pixels and held shadow maps. Times are only meaningful on a real graphics card and a quiet machine.
+- `sweep.sh`, `sweepgl.sh`, `compare.py`: screenshot tests on WebGPU and WebGL 2, and the comparison of two runs. Do not run several at once on a small machine: the software graphics lose the device then, and the pictures are black.
+- `mock/`: draws scenes with a fake graphics card in Node and compares every draw with an older version. `run3.sh` is the start. The paths expect worktrees in `/tmp/truce`. `hook.mjs` has to map the package name `truce` to `src/Truce.WebGPU.js`.
 - `glbench/`: what each way of giving a draw its material costs in raw WebGL 2.
 
 ## Rules
