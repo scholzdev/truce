@@ -57,9 +57,12 @@ This is the time of the main thread, not the frame rate. A scene that is limited
 The package is still called `three`, so existing imports and addons keep working.
 
 ```sh
-git clone --depth 1 https://github.com/scholzdev/truce.git
+git clone --depth 1 --filter=blob:none --sparse https://github.com/scholzdev/truce.git
+git -C truce sparse-checkout set build src examples/jsm
 npm install three@file:./truce
 ```
+
+The full repository has almost 1 GB, mostly examples. These commands only load the library and its addons.
 
 ```js
 import * as THREE from 'three/webgpu';
