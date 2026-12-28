@@ -598,6 +598,56 @@ export default QUnit.module( 'Renderers', () => {
 
 			} );
 
+			pixelTest( 'a shadow callback changes other objects', async ( assert, scene, draw, renderer ) => {
+
+				const meshes = createRow( scene );
+				const material = new MeshLambertMaterial();
+				const light = new DirectionalLight();
+				light.position.z = 5;
+				light.castShadow = true;
+				scene.add( light );
+
+				for ( const mesh of meshes ) {
+
+					mesh.material = material;
+					mesh.castShadow = mesh.receiveShadow = true;
+
+				}
+
+				const [ a, b, c ] = meshes;
+				a.renderOrder = - 1;
+
+				const isEnabled = renderer.shadowMap.enabled;
+				renderer.shadowMap.enabled = true;
+
+				const getCasters = async () => {
+
+					renderer.updateFrame(); // a new shadow map, and the counters begin at 0
+					const pixels = draw();
+					const { triangles } = renderer.info.render;
+					await pixels;
+					return triangles / 2 - meshes.length;
+
+				};
+
+				try {
+
+					assert.strictEqual( await getCasters(), 4, 'all cast a shadow' );
+					a.onBeforeShadow = () => b.castShadow = false;
+					assert.strictEqual( await getCasters(), 3, 'without the next one' );
+					b.castShadow = true;
+					a.onBeforeShadow = () => c.castShadow = false;
+					assert.strictEqual( await getCasters(), 3, 'without a later one' );
+
+				} finally {
+
+					renderer.shadowMap.enabled = isEnabled;
+					light.dispose();
+
+				}
+
+			} );
+
 			pixelTest( 'dynamic attributes of a moving mesh', async ( assert, scene, draw ) => {
 
 				const mesh = new Mesh( new PlaneGeometry( 1, 2 ), new MeshBasicMaterial() );

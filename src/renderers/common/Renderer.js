@@ -4099,7 +4099,16 @@ class Renderer {
 
 				if ( isDoublePass === false ) count = objectTable.getRunLength( renderList, i, row );
 
-				objectTable.run = { list: renderList, start: i, count, row, kind: objectTable.kinds[ row ] };
+				objectTable.run = { list: renderList, start: i, count, row, kind: objectTable.kinds[ row ], epoch: - 1 };
+
+				// if custom code changed one of the objects, for example whether it casts a shadow, each one is asked on its own
+
+				if ( objectTable.stale === true && this._updateRun( objectTable ) === false ) {
+
+					objectTable.run = null;
+					count = 1;
+
+				}
 
 			} else if ( objectTable !== undefined ) {
 
@@ -4626,7 +4635,7 @@ class Renderer {
 	 */
 	_renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId ) {
 
-		if ( objectTable.stale === true && this._updateRun( objectTable ) === false ) return false;
+		if ( objectTable.stale === true && objectTable.run.epoch !== objectTable.epoch && this._updateRun( objectTable ) === false ) return false;
 
 		const { run, epoch } = objectTable;
 		const { renderId } = this._nodes.nodeFrame;
@@ -4652,7 +4661,6 @@ class Renderer {
 
 			// the nodes can start a nested render call, whose custom code can change everything that was checked
 			if ( objectTable.epoch !== epoch ) return this._renderRun( ...arguments );
-
 		}
 
 		if ( this._pipelines.isReady( renderObject ) ) {
@@ -4680,6 +4688,8 @@ class Renderer {
 	_updateRun( objectTable ) {
 
 		const { changed, valid } = objectTable.updateRun();
+
+		objectTable.run.epoch = objectTable.epoch;
 
 		// the rows of other draw calls keep their values
 		if ( changed === true ) this._uploadObjectTable( objectTable );

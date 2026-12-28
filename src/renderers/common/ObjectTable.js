@@ -156,7 +156,7 @@ class ObjectTable {
 		/**
 		 * The part of a render list that is drawn next, `null` for objects without the table.
 		 *
-		 * @type {?{list: Array<Object>, start: number, count: number, row: number, kind: number}}
+		 * @type {?{list: Array<Object>, start: number, count: number, row: number, kind: number, epoch: number}}
 		 * @default null
 		 */
 		this.run = null;
