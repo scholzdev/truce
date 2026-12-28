@@ -5,6 +5,7 @@ import { NodeUpdateType } from '../core/constants.js';
 import { property, vec3, vec4 } from '../tsl/TSLBase.js';
 import { normalWorld } from '../accessors/Normal.js';
 import { positionWorld } from '../accessors/Position.js';
+import { isShadowLate } from './ShadowLag.js';
 import ShadowMotion, { shadowNormalWorld, shadowPositionOffset } from './ShadowMotion.js';
 import { NoBlending, VSMShadowMap } from '../../constants.js';
 
@@ -361,7 +362,7 @@ class ShadowBaseNode extends Node {
 
 		if ( shadow.autoUpdate === false && motion === null ) this.needsUpdate = true;
 
-		let needsUpdate = shadow.needsUpdate || shadow.autoUpdate;
+		let needsUpdate = shadow.needsUpdate || shadow.autoUpdate || ( motion !== null && isShadowLate( motion, shadow, this.light, frame ) );
 
 		if ( needsUpdate ) {
 
@@ -385,7 +386,7 @@ class ShadowBaseNode extends Node {
 			if ( motion !== null ) {
 
 				if ( shadow.autoUpdate === true ) motion.invalidate();
-				else motion.capture( frame, shadow );
+				else motion.capture( frame, shadow, this.light );
 
 			}
 

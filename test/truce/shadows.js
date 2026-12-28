@@ -102,6 +102,26 @@ try {
 		[ 'boat stands, camera turns', { scene: 'boat', params: { still: true }, frames: 30, tolerance: 0 } ]
 	], ( { worst, mean } ) => `${ percent( mean ) }, worst ${ percent( worst ) }` );
 
+	await table( 'A shadow on the ground, a map requested every 5th frame: most wrong pixels in a picture', 'measureLate', [
+		[ 'aircraft at 200 km/h', { scene: 'flight' } ],
+		[ 'aircraft, spot light', { scene: 'flight', params: { light: 'spot' } } ],
+		[ 'aircraft, point light', { scene: 'flight', params: { light: 'point' } } ],
+		[ 'aircraft, TileShadowNode', { scene: 'flight', params: { light: 'tiles' } } ],
+		[ 'aircraft, CSMShadowNode', { scene: 'flight', params: { light: 'cascades' } } ],
+		[ 'aircraft, SunLight', { scene: 'flight', params: { light: 'sun' } } ],
+		[ 'instances', { scene: 'flight', params: { what: 'instanced', height: 40, altitude: 5, speed: 0.4 } } ],
+		[ 'batch', { scene: 'flight', params: { what: 'batched', height: 40, altitude: 5, speed: 0.4 } } ],
+		[ 'skinned mesh', { scene: 'flight', params: { what: 'skinned', height: 40, altitude: 2, speed: 0.4 } } ],
+		[ 'aircraft appears and vanishes', { scene: 'flight', params: { speed: 0, appears: 7, vanishes: 13 } } ],
+		[ 'the sun moves', { scene: 'flight', params: { speed: 0, sunSpeed: 1 } } ],
+		[ 'a spot light turns', { scene: 'flight', params: { light: 'spot', speed: 0, lightTurn: 4 } } ],
+		[ 'aircraft flies through a shadow', { scene: 'flight', params: { roof: true } } ],
+		[ 'aircraft at 20 km/h', { scene: 'flight', params: { speed: 0.093 } } ],
+		[ 'aircraft at 1 km/h', { scene: 'flight', params: { speed: 0.005 } } ],
+		[ 'aircraft out of view', { scene: 'flight', params: { away: 300 } } ],
+		[ 'everything stands, camera turns', { scene: 'flight', params: { speed: 0, turn: 0.1 } } ]
+	], ( { worst, maps, frames } ) => `${ worst }, ${ maps } maps in ${ frames } frames` );
+
 } finally {
 
 	await browser.close();

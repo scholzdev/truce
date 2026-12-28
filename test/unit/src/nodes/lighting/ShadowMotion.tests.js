@@ -74,7 +74,7 @@ export default QUnit.module( 'Nodes', () => {
 				mesh.rotation.set( 0.1, 0.2, 0.3 );
 				scene.updateMatrixWorld();
 
-				const { shadow } = new DirectionalLight();
+				const light = new DirectionalLight();
 				const frame = { scene, camera: new OrthographicCamera(), renderer: { shadowMap: { type: PCFShadowMap } }, frameId: 1 };
 				const motion = new ShadowMotion();
 				const getMatrix = ( object ) => {
@@ -86,7 +86,7 @@ export default QUnit.module( 'Nodes', () => {
 
 				assert.ok( getMatrix( mesh ).equals( new Matrix4() ), 'Identity before the map was drawn' );
 
-				motion.capture( frame, shadow );
+				motion.capture( frame, light.shadow, light );
 
 				assert.ok( getMatrix( mesh ).equals( new Matrix4() ), 'Exactly the identity if the object stands still' );
 				assert.notOk( hasShadowMotion( mesh ), 'No motion' );
@@ -105,7 +105,7 @@ export default QUnit.module( 'Nodes', () => {
 				assert.ok( now.applyMatrix4( getMatrix( mesh ) ).distanceTo( then ) < 1e-9, 'A point goes back to its old place' );
 				assert.notOk( hasShadowMotion( receiver ), 'Something that casts no shadow has no old shadow' );
 
-				motion.capture( frame, shadow );
+				motion.capture( frame, light.shadow, light );
 
 				assert.notOk( hasShadowMotion( mesh ), 'No motion after the map was drawn again' );
 
@@ -208,6 +208,7 @@ export default QUnit.module( 'Nodes', () => {
 							light.shadow.normalBias = 0.01;
 							light.shadow.camera.far = 20;
 							light.shadow.autoUpdate = false;
+							light.shadow.maxLag = Infinity;
 							light.shadow.needsUpdate = true;
 
 						} );

@@ -67,6 +67,7 @@ export default QUnit.module( 'Lights', () => {
 
 			shadow.bias = 10;
 			shadow.radius = 5;
+			shadow.maxLag = 3;
 			shadow.mapSize.set( 1024, 1024 );
 			light.shadow = shadow;
 
@@ -76,6 +77,14 @@ export default QUnit.module( 'Lights', () => {
 			assert.smartEqual(
 				newLight.shadow, light.shadow,
 				'Reloaded shadow is identical to the original one'
+			);
+
+			light.shadow.maxLag = Infinity;
+
+			assert.strictEqual( light.shadow.clone().maxLag, Infinity, 'maxLag is copied' );
+			assert.strictEqual(
+				new ObjectLoader().parse( JSON.parse( JSON.stringify( light.toJSON() ) ) ).shadow.maxLag, Infinity,
+				'JSON keeps an infinite maxLag'
 			);
 
 		} );

@@ -180,6 +180,20 @@ class LightShadow {
 		 */
 		this.needsUpdate = false;
 
+		/**
+		 * How many pixels a shadow may be late on the screen if {@link LightShadow#autoUpdate} is `false`.
+		 * If something that casts a shadow has moved, appeared or vanished since the shadow map was drawn,
+		 * and one could see that its shadow is farther than this from its place, the shadow map is drawn
+		 * again without {@link LightShadow#needsUpdate}. Set it to `Infinity` to only draw the shadow map
+		 * on demand.
+		 *
+		 * Only supported with `WebGPURenderer`.
+		 *
+		 * @type {number}
+		 * @default 1
+		 */
+		this.maxLag = 1;
+
 		this._frustum = new Frustum();
 		this._frameExtents = new Vector2( 1, 1 );
 
@@ -350,6 +364,7 @@ class LightShadow {
 
 		this.autoUpdate = source.autoUpdate;
 		this.needsUpdate = source.needsUpdate;
+		this.maxLag = source.maxLag;
 		this.normalBias = source.normalBias;
 		this.blurSamples = source.blurSamples;
 
@@ -389,6 +404,7 @@ class LightShadow {
 		object.normalBias = this.normalBias;
 		object.radius = this.radius;
 		object.autoUpdate = this.autoUpdate;
+		object.maxLag = this.maxLag === Infinity ? null : this.maxLag; // JSON has no infinity
 		object.blurSamples = this.blurSamples;
 		object.mapSize = this.mapSize.toArray();
 		object.mapType = this.mapType;

@@ -69,7 +69,9 @@ window.measureHeld = async ( { scene: name, params = {}, frames = 15, hold = 5, 
 		const { renderer, read } = await setup( options );
 		const { scene, camera, shadows, move } = await SCENES[ name ]( params );
 
-		for ( const shadow of shadows() ) shadow.autoUpdate = ! held;
+		// the page decides when the map is drawn, so that it stays old for long enough
+
+		for ( const shadow of shadows() ) Object.assign( shadow, { autoUpdate: ! held, maxLag: Infinity } );
 
 		const list = [];
 
@@ -93,7 +95,128 @@ window.measureHeld = async ( { scene: name, params = {}, frames = 15, hold = 5, 
 
 };
 
+// Something flies or walks over the ground, and the page asks for a new map every `hold` frames. Counts the pixels
+// that are not the ones of a map that is drawn for this picture, and the frames in which the map was drawn.
+window.measureLate = async ( { scene: name, params = {}, frames = 20, hold = 5, maxLag, ...options } ) => {
+
+	const pictures = [];
+	let maps = 0;
+
+	for ( const held of [ false, true ] ) {
+
+		const { renderer, read } = await setup( options );
+		const { scene, camera, shadows, move, ground } = await SCENES[ name ]( params );
+
+		for ( const shadow of shadows() ) Object.assign( shadow, { autoUpdate: ! held }, maxLag !== undefined && { maxLag } );
+
+		let drawn = false;
+		ground.onBeforeShadow = () => drawn = true;
+
+		const list = [];
+
+		for ( let f = 0; f < frames; f ++ ) {
+
+			await new Promise( requestAnimationFrame );
+			move( f );
+			if ( held && f % hold === 0 ) for ( const shadow of shadows() ) shadow.needsUpdate = true;
+			drawn = false;
+			list.push( read( scene, camera ) );
+			if ( held && drawn ) maps ++;
+
+		}
+
+		pictures.push( list );
+		renderer.dispose();
+
+	}
+
+	const wrong = pictures[ 0 ].map( ( picture, f ) => Math.round( difference( pictures[ 1 ][ f ], picture, 24 ) * SIZE * SIZE ) );
+
+	return { worst: Math.max( ...wrong ), maps, frames };
+
+};
+
 const SCENES = {
+
+	// An aircraft over the ground, or other things, with the camera above. `speed` is in metres per frame.
+	async flight( { what = 'aircraft', light: type = 'directional', speed = 0.93, height = 120, altitude = 20, turn = 0, away = 0, sunSpeed = 0, lightTurn = 0, roof = false, appears = 0, vanishes = Infinity } ) {
+
+		const scene = new THREE.Scene();
+		const camera = new THREE.PerspectiveCamera( 40, 1, 1, 2000 );
+		const { light, shadows } = await LIGHTS[ type ]( scene, camera, new THREE.Vector3(), 200 );
+		scene.add( new THREE.AmbientLight( 0xffffff, 0.4 ) );
+
+		const { shadow } = light;
+		shadow.mapSize.set( 2048, 2048 );
+		shadow.bias = - 0.0005;
+		Object.assign( shadow.camera, { near: 1, far: 300 } );
+		if ( shadow.camera.isOrthographicCamera ) Object.assign( shadow.camera, { left: - 60, right: 60, top: 60, bottom: - 60 } );
+
+		light.position.set( 30, 70, 40 );
+		if ( light.isPointLight || light.isSpotLight ) light.intensity = 30000;
+		if ( lightTurn > 0 ) light.angle = 0.2;
+
+		const material = new THREE.MeshLambertMaterial( { color: 0xffffff } );
+		const ground = new THREE.Mesh( new THREE.BoxGeometry( 1000, 1, 1000 ), material );
+		ground.position.y = - 0.5;
+		ground.receiveShadow = ground.castShadow = true;
+		ground.zLayer = 0;
+		scene.add( ground );
+
+		let object, animate;
+
+		if ( what === 'aircraft' ) {
+
+			object = new THREE.Group();
+
+			for ( const size of [[ 12, 1.5, 1.5 ], [ 2, 0.2, 12 ]] ) {
+
+				const part = new THREE.Mesh( new THREE.BoxGeometry( ...size ), material );
+				part.castShadow = part.receiveShadow = true;
+				object.add( part );
+
+			}
+
+			animate = ( position ) => object.position.copy( position );
+
+		} else {
+
+			( { object, animate } = OBJECTS[ what ]( material ) );
+			object.castShadow = object.receiveShadow = true;
+			object.frustumCulled = false;
+			if ( object.isSkinnedMesh ) scene.add( object.skeleton.bones[ 0 ] );
+
+		}
+
+		object.zLayer = 0;
+		scene.add( object );
+
+		// something that stands still and throws its shadow only on the object, since the ground takes none
+
+		if ( roof ) {
+
+			const mesh = new THREE.Mesh( new THREE.BoxGeometry( 4, 0.5, 30 ), material );
+			mesh.position.set( 5, altitude + 10, 5 );
+			mesh.castShadow = true;
+			mesh.zLayer = 0;
+			scene.add( mesh );
+			ground.receiveShadow = false;
+
+		}
+
+		return { scene, camera, shadows, ground, move( f ) {
+
+			animate( new THREE.Vector3( f * speed - 9, altitude, 0 ), new THREE.Euler( 0, 0, Math.sin( f * speed ) * 0.5 ) );
+			object.visible = f >= appears && f < vanishes;
+			light.position.x = 30 + f * sunSpeed;
+			if ( lightTurn > 0 ) light.target.position.x = f * lightTurn - 50;
+			camera.position.set( away, height, 0.1 );
+			camera.lookAt( away, 0, 0 );
+			camera.rotateZ( f * turn );
+
+		} };
+
+	},
 
 	// Something without holes or overhangs that rolls and drives in the sun, so its lit sides must stay lit.
 	async moving( { what = 'mesh', light: type = 'directional', roof = false, still = false, stop = Infinity, normalBias = 0, far = 0 } ) {
@@ -315,14 +438,14 @@ const LIGHTS = {
 
 	},
 
-	async cascades( scene, camera, origin ) {
+	async cascades( scene, camera, origin, maxFar = 20 ) {
 
 		const { CSMShadowNode } = await addon( 'csm/CSMShadowNode.js' );
 		const light = sun( scene, origin );
 		light.shadow.mapSize.set( 2048, 2048 );
 		light.shadow.bias = - 0.0005;
 		light.shadow.camera.far = 60;
-		const csm = new CSMShadowNode( light, { cascades: 2, maxFar: 20, lightMargin: 10 } );
+		const csm = new CSMShadowNode( light, { cascades: 2, maxFar, lightMargin: maxFar / 2 } );
 		light.shadow.shadowNode = csm;
 		return { light, shadows: () => [ light.shadow, ...csm.lights.map( ( { shadow } ) => shadow ) ] };
 

@@ -2,6 +2,7 @@ import { DataTexture } from '../../textures/DataTexture.js';
 import { FloatType, RGBAFormat, VSMShadowMap } from '../../constants.js';
 import { Layers } from '../../core/Layers.js';
 import { Matrix4 } from '../../math/Matrix4.js';
+import { Vector3 } from '../../math/Vector3.js';
 import { attribute } from '../core/AttributeNode.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
 import { instanceIndex } from '../core/IndexNode.js';
@@ -104,6 +105,35 @@ function getSource( object ) {
 }
 
 /**
+ * Returns the number of instances of the given instanced or batched mesh.
+ *
+ * @private
+ * @param {InstancedMesh|BatchedMesh} object - The mesh.
+ * @return {number} The number of instances.
+ */
+export function getInstanceCount( object ) {
+
+	return object.isBatchedMesh === true ? object._instanceInfo.length : object.count;
+
+}
+
+/**
+ * Returns what the given instance of a batched mesh shows.
+ *
+ * @private
+ * @param {BatchedMesh} object - The mesh.
+ * @param {number} index - The index of the instance.
+ * @return {number} The ID of the geometry, `- 1` if the instance is hidden or deleted.
+ */
+export function getInstance( object, index ) {
+
+	const { active, visible, geometryIndex } = object._instanceInfo[ index ];
+
+	return active && visible ? geometryIndex : - 1;
+
+}
+
+/**
  * Creates the node that reads a matrix from the given texture.
  *
  * @param {TextureNode} matrices - The texture node.
@@ -123,6 +153,29 @@ function getMatrixNode( matrices, index ) {
 		textureLoad( matrices, ivec2( x.add( 2 ), y ) ),
 		textureLoad( matrices, ivec2( x.add( 3 ), y ) )
 	);
+
+}
+
+/**
+ * Computes from where, or in which direction, the given light shines.
+ *
+ * @private
+ * @param {Light} light - The light.
+ * @param {LightShadow} shadow - The light shadow.
+ * @param {{isPerspective: boolean, position: Vector3, direction: Vector3, angle: number}} target - The result.
+ */
+export function getLightRays( light, shadow, target ) {
+
+	target.isPerspective = shadow.camera.isPerspectiveCamera === true;
+	target.position.setFromMatrixPosition( light.matrixWorld );
+	target.angle = light.isSpotLight === true ? light.angle : 0;
+
+	// lights without a target shine to the origin
+
+	if ( light.target !== undefined ) target.direction.setFromMatrixPosition( light.target.matrixWorld );
+	else target.direction.set( 0, 0, 0 );
+
+	target.direction.sub( target.position ).normalize();
 
 }
 
@@ -165,6 +218,14 @@ class ShadowMotion {
 		this.disposed = false;
 
 		/**
+		 * The records of all objects in the shadow map, in the order of the scene graph. Only used
+		 * to find out how late the shadows are.
+		 *
+		 * @type {Array<Object>}
+		 */
+		this.records = [];
+
+		/**
 		 * The layers of the objects in the shadow map.
 		 *
 		 * @type {Layers}
@@ -177,6 +238,20 @@ class ShadowMotion {
 		 * @type {boolean}
 		 */
 		this.isVSM = false;
+
+		/**
+		 * From where, or in which direction, the light was shining.
+		 *
+		 * @type {{isPerspective: boolean, position: Vector3, direction: Vector3, angle: number}}
+		 */
+		this.light = { isPerspective: false, position: new Vector3(), direction: new Vector3(), angle: 0 };
+
+		/**
+		 * The number of times the casters were compared with the shadow map.
+		 *
+		 * @type {number}
+		 */
+		this.checkId = 0;
 
 		/**
 		 * The textures with the remembered matrices of instances and bones.
@@ -193,7 +268,7 @@ class ShadowMotion {
 		 */
 		this.matrixNode = uniform( new Matrix4() ).onObjectUpdate( ( { object }, self ) => {
 
-			getMotionMatrix( this._getRecord( object ), object, self.value );
+			getMotionMatrix( this.getRecord( object ), object, self.value );
 
 		} );
 
@@ -217,8 +292,9 @@ class ShadowMotion {
 	 *
 	 * @param {NodeFrame} frame - The current node frame.
 	 * @param {LightShadow} shadow - The light shadow.
+	 * @param {Light} light - The light.
 	 */
-	capture( frame, shadow ) {
+	capture( frame, shadow, light ) {
 
 		const { mask } = shadow.camera.layers;
 
@@ -227,7 +303,9 @@ class ShadowMotion {
 		this.layers.mask = ( mask & 0xFFFFFFFE ) === 0 ? frame.camera.layers.mask : mask;
 		this.isVSM = frame.renderer.shadowMap.type === VSMShadowMap;
 
-		this._captureObject( frame.scene, frame.frameId );
+		getLightRays( light, shadow, this.light );
+
+		this._captureObject( frame.scene, frame.frameId, shadow.maxLag !== Infinity );
 
 	}
 
@@ -237,6 +315,8 @@ class ShadowMotion {
 	invalidate() {
 
 		this.version ++;
+		this.frameId = - 1;
+		this.records.length = 0;
 		_version ++;
 
 	}
@@ -250,7 +330,7 @@ class ShadowMotion {
 	 */
 	getMatrixWorld( object ) {
 
-		const record = this._getRecord( object );
+		const record = this.getRecord( object );
 
 		return record !== null && record.isFlat === false ? record.matrixWorld : object.matrixWorld;
 
@@ -278,6 +358,50 @@ class ShadowMotion {
 	isCaster( object ) {
 
 		return ( object.castShadow === true || ( this.isVSM && object.receiveShadow === true ) ) && object.geometry !== undefined && object.layers.test( this.layers );
+
+	}
+
+	/**
+	 * Returns `true` if the given object, its instances or its bones are not where they were.
+	 *
+	 * @param {Object3D} object - The 3D object.
+	 * @param {Object} record - The record of the object.
+	 * @return {boolean} Whether something has moved or not.
+	 */
+	hasMoved( object, record ) {
+
+		if ( record.matrixWorld.equals( object.matrixWorld ) === false ) return true;
+
+		if ( object.isSkinnedMesh === true ) {
+
+			const { bones } = object.skeleton;
+
+			for ( let i = 0; i < bones.length; i ++ ) {
+
+				const e = bones[ i ].matrixWorld.elements;
+
+				if ( record.bones[ i * 3 ] !== e[ 12 ] || record.bones[ i * 3 + 1 ] !== e[ 13 ] || record.bones[ i * 3 + 2 ] !== e[ 14 ] ) return true;
+
+			}
+
+			return false;
+
+		}
+
+		if ( record.source === null ) return false;
+		if ( record.source !== getSource( object ) || record.sourceVersion !== record.source.version ) return true;
+
+		const count = getInstanceCount( object );
+
+		if ( record.count !== count ) return true;
+
+		if ( record.instances !== null ) {
+
+			for ( let i = 0; i < count; i ++ ) if ( record.instances[ i ] !== getInstance( object, i ) ) return true;
+
+		}
+
+		return false;
 
 	}
 
@@ -329,7 +453,7 @@ class ShadowMotion {
 
 			const bindMatrixInverse = uniform( new Matrix4() ).onObjectUpdate( ( { object }, self ) => {
 
-				const record = this._getRecord( object );
+				const record = this.getRecord( object );
 
 				self.value.copy( record !== null ? record.bindMatrixInverse : object.bindMatrixInverse );
 
@@ -412,12 +536,13 @@ class ShadowMotion {
 	 * @private
 	 * @param {Object3D} object - The 3D object.
 	 * @param {number} frameId - The ID of the current frame.
+	 * @param {boolean} hasLag - Whether the records are needed to find out how late the shadows are.
 	 */
-	_captureObject( object, frameId ) {
+	_captureObject( object, frameId, hasLag ) {
 
 		if ( object.visible === false ) return;
 
-		if ( object.receiveShadow === true && this.isCaster( object ) ) {
+		if ( ( hasLag || object.receiveShadow === true ) && this.isCaster( object ) ) {
 
 			if ( object._shadowRecords === null ) object._shadowRecords = [];
 
@@ -435,6 +560,12 @@ class ShadowMotion {
 
 				record = {
 					motion: this,
+					object,
+					index: 0,
+					checkId: 0,
+					movedId: 0,
+					bones: null,
+					instances: null,
 					version: 0,
 					matrixWorld: new Matrix4(),
 					isFlat: false,
@@ -463,15 +594,48 @@ class ShadowMotion {
 			record.matrixWorld.copy( object.matrixWorld );
 			record.isFlat = object.matrixWorld.determinant() === 0;
 
+			if ( hasLag ) {
+
+				record.index = this.records.length;
+				this.records.push( record );
+
+			}
+
 			if ( object.isSkinnedMesh === true ) {
 
-				// a skinned mesh that casts no shadow was not updated yet
+				// the skeleton is updated when the mesh is drawn, which is after this
 
 				if ( object.skeleton.boneTexture === null ) object.skeleton.computeBoneTexture();
 
 				updateSkeleton( object.skeleton, frameId );
 
 				record.bindMatrixInverse.copy( object.bindMatrixInverse );
+
+				// the joints, in world space
+
+				const { bones } = object.skeleton;
+
+				if ( record.bones === null || record.bones.length !== bones.length * 3 ) record.bones = new Float64Array( bones.length * 3 );
+
+				for ( let i = 0; i < bones.length; i ++ ) {
+
+					const e = bones[ i ].matrixWorld.elements;
+
+					record.bones[ i * 3 ] = e[ 12 ];
+					record.bones[ i * 3 + 1 ] = e[ 13 ];
+					record.bones[ i * 3 + 2 ] = e[ 14 ];
+
+				}
+
+			}
+
+			if ( object.isBatchedMesh === true ) {
+
+				const count = getInstanceCount( object );
+
+				if ( record.instances === null || record.instances.length !== count ) record.instances = new Int32Array( count );
+
+				for ( let i = 0; i < count; i ++ ) record.instances[ i ] = getInstance( object, i );
 
 			}
 
@@ -485,7 +649,7 @@ class ShadowMotion {
 
 		for ( let i = 0, l = children.length; i < l; i ++ ) {
 
-			this._captureObject( children[ i ], frameId );
+			this._captureObject( children[ i ], frameId, hasLag );
 
 		}
 
@@ -494,11 +658,10 @@ class ShadowMotion {
 	/**
 	 * Returns the record of the given object.
 	 *
-	 * @private
 	 * @param {Object3D} object - The 3D object.
 	 * @return {?Object} The record, `null` if the object is not in the shadow map.
 	 */
-	_getRecord( object ) {
+	getRecord( object ) {
 
 		const records = object._shadowRecords;
 
@@ -528,7 +691,7 @@ class ShadowMotion {
 	 */
 	_getMovedRecord( object, frameId ) {
 
-		const record = this._getRecord( object );
+		const record = this.getRecord( object );
 
 		if ( record === null || record.source === null || record.source !== getSource( object ) ) return null;
 
@@ -596,9 +759,7 @@ class ShadowMotion {
  */
 function captureMatrices( record, object, source ) {
 
-	if ( object.isInstancedMesh === true ) record.count = object.count;
-	else if ( object.isBatchedMesh === true ) record.count = object._instanceInfo.length;
-	else record.count = object.skeleton.bones.length;
+	record.count = object.isSkinnedMesh === true ? object.skeleton.bones.length : getInstanceCount( object );
 
 	if ( record.source === source && record.sourceVersion === source.version ) return;
 
