@@ -1,6 +1,6 @@
 import { getZLayer } from '../../core/Object3D.js';
 import { Vector3 } from '../../math/Vector3.js';
-import { FightEntry, FightFinder, describeFight, isPlainMaterial } from '../../extras/FightFinder.js';
+import { FightEntry, FightFinder, describeFight, isSameMaterial } from '../../extras/FightFinder.js';
 import { error, warn } from '../../utils.js';
 import { describeObject } from './RenderError.js';
 
@@ -22,7 +22,7 @@ const MAX_FIGHTS = 6;
 // Things can bump into each other all the time, so the console is only written to this many times per scene.
 const MAX_REPORTS = 20;
 
-const PAIR_HELP = 'Give the mesh that should be visible a higher zLayer than the other one (poster.zLayer = 1 on wall.zLayer = 0), or move one of them along the listed normal.';
+const PAIR_HELP = 'Give the mesh that should be visible a higher zLayer than the other one (poster.zLayer = 1 on wall.zLayer = 0), or move one of them along the listed normal. settleFights( model ) gives the parts of a loaded model different layers.';
 
 const _vector = /*@__PURE__*/ new Vector3();
 
@@ -252,6 +252,7 @@ class FightGuard {
 
 		const { fights } = state;
 		const placed = [], moved = [], inside = [];
+		const listed = new Set();
 
 		for ( const fight of fights ) {
 
@@ -286,7 +287,13 @@ class FightGuard {
 			const lines = a === b ? inside : a.moved || b.moved ? moved : placed;
 			const other = a !== b ? ` and ${ describeObject( b.object ) }` : instanceA !== instanceB ? `, its instances ${ instanceB } and ${ instanceA }` : ', two of its surfaces';
 
-			lines.push( `- ${ describeObject( a.object ) }${ other }: ${ describeFight( fight ) }` );
+			// one place per pair is enough
+
+			const key = [ a.object.id, b.object.id ].sort().join();
+
+			if ( listed.has( key ) === false ) lines.push( `- ${ describeObject( a.object ) }${ other }: ${ describeFight( fight ) }` );
+
+			listed.add( key );
 
 			// told once
 
@@ -444,20 +451,6 @@ function* work( state ) {
 		yield;
 
 	}
-
-}
-
-/**
- * Returns whether nobody could tell the surfaces of two meshes apart.
- *
- * @private
- * @param {FightEntry} a - The first mesh.
- * @param {FightEntry} b - The second mesh.
- * @return {boolean} Whether both have the same plain material or not.
- */
-function isSameMaterial( a, b ) {
-
-	return a.material === b.material && Array.isArray( a.material ) === false && isPlainMaterial( a.material );
 
 }
 

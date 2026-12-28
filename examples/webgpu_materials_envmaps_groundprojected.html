@@ -122,12 +122,7 @@
 					carModel.add( mesh );
 
 					carModel.zLayer = 0;
-
-					carModel.traverse( ( object ) => {
-
-						if ( object.name.startsWith( 'nuts' ) ) object.zLayer = 1; // on the plane of the wheel
-
-					} );
+					TRUCE.settleFights( carModel ); // some of its parts are on the same plane
 					scene.add( carModel );
 
 				} );

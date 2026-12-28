@@ -120,6 +120,7 @@
 							// wait until the model can be added to the scene without blocking due to shader compilation
 
 							model.zLayer = 0;
+							TRUCE.settleFights( model ); // some of its parts are on the same plane
 							await renderer.compileAsync( model, camera, scene );
 
 							scene.add( model );

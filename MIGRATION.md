@@ -160,6 +160,16 @@ TRUCE.WebGPURenderer: 1 pair of meshes flickers, because both are on the same pl
 
 For each pair, give the one that should be visible a higher `zLayer`. If two different meshes really should not be at the same place, that is a mistake in the scene, so remove or move one.
 
+**Loaded models** (glTF, FBX and so on) often consist of many parts that touch each other. For these, one line is enough, after the model got its layer and before it is drawn:
+
+```js
+gltf.scene.zLayer = 0;
+THREE.settleFights( gltf.scene ); // the smaller part gets in front. returns the parts that got another layer
+scene.add( gltf.scene );
+```
+
+Do not use it for the whole scene to get rid of the errors. For your own objects, you know better which one belongs in front.
+
 In two cases, the renderer only writes to the console and goes on:
 
 - An error, if objects get there by moving, because a game must not stop when two crates bump into each other. If that can happen often, give one kind of object a higher layer.

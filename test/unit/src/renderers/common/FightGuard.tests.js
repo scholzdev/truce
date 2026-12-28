@@ -86,6 +86,27 @@ export default QUnit.module( 'Renderers', () => {
 
 		} );
 
+		QUnit.test( 'Lists a pair once', ( assert ) => {
+
+			const crates = [ 0, 0.5 ].map( ( x ) => {
+
+				const crate = new Mesh( new BoxGeometry(), new MeshBasicMaterial() );
+				crate.zLayer = 0;
+				crate.position.x = x;
+				return crate;
+
+			} );
+
+			const camera = createCamera();
+			camera.position.set( 5, 5, 5 );
+			camera.updateMatrixWorld();
+
+			const message = createRun( new Scene().add( ...crates ), camera )();
+			assert.ok( message.includes( '1 pair of meshes flickers' ), 'although both their tops and their fronts fight' );
+			assert.ok( message.includes( 'settleFights( model )' ), 'Says what to do with a loaded model' );
+
+		} );
+
 		QUnit.test( 'Two render calls in one frame', ( assert ) => {
 
 			const scene = new Scene().add( createPlane( 'a', 1 ), createPlane( 'b', 2 ) );

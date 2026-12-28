@@ -91,6 +91,7 @@
 				object.position.z += ( object.position.z - center.z );
 
 				object.zLayer = 0;
+				TRUCE.settleFights( object ); // some of its parts are on the same plane
 				scene.add( object );
 			
 				//

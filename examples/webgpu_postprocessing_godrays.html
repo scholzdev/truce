@@ -67,6 +67,7 @@
 				const loader = new GLTFLoader();
 				const gltf = await loader.loadAsync( 'models/gltf/godrays_demo.glb' );
 				gltf.scene.zLayer = 0;
+				gltf.scene.getObjectByName( 'pointlight' ).zLayer = 1; // the foot of the lamp ends on the plane of the backdrop
 				scene.add( gltf.scene );
 
 				const pillars = gltf.scene.getObjectByName( 'concrete' );

@@ -66,6 +66,7 @@ import './src/core/UniformsGroup.tests.js';
 //src/extras
 import './src/extras/DataUtils.tests.js';
 import './src/extras/FightCheck.tests.js';
+import './src/extras/FightSettler.tests.js';
 
 //src/extras/core
 import './src/extras/core/Curve.tests.js';

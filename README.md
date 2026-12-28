@@ -17,7 +17,7 @@ wall.zLayer = 0;
 poster.zLayer = 1; // lies on the wall
 ```
 
-**Surfaces at the same place throw, too.** If two meshes of the same layer are on the same plane, for example the frame of a door on the plane of the wall, they would flicker. The renderer finds them before the first picture, throws an error that names both and the place, and draws nothing until one of them has a higher `zLayer`. If they only get there in the running app, because two crates bump into each other, it writes the error to the console and goes on. A model that flickers with itself only gets a warning, because no layer can fix that. `renderer.checkFights = false` turns the search off, for example in a published game: it takes about 1 ms per frame while there is something new to check.
+**Surfaces at the same place throw, too.** If two meshes of the same layer are on the same plane, for example the frame of a door on the plane of the wall, they would flicker. The renderer finds them before the first picture, throws an error that names both and the place, and draws nothing until one of them has a higher `zLayer`. If they only get there in the running app, because two crates bump into each other, it writes the error to the console and goes on. A model that flickers with itself only gets a warning, because no layer can fix that. Loaded models often have such parts: `settleFights( model )` gives them different layers in one call. `renderer.checkFights = false` turns the search off, for example in a published game: it takes about 1 ms per frame while there is something new to check.
 
 **Decals are painted, not placed.** The shader of the wall draws the image, so there is no second surface that could fight.
 
@@ -131,7 +131,7 @@ If you use an import map instead of a bundler, let `three` and `truce` point to 
 What Truce adds goes into a file like `truce.d.ts`:
 
 ```ts
-import type { Camera, Color, ColorRepresentation, Node, Object3D, Texture } from 'three/webgpu';
+import type { Camera, Color, ColorRepresentation, Mesh, Node, Object3D, Texture } from 'three/webgpu';
 
 declare module 'three/src/Three.Core.js' {
 	interface Object3D {
@@ -147,6 +147,7 @@ declare module 'three/src/Three.Core.js' {
 	}
 
 	function assertNoFights( scene: Object3D, minGap?: number ): void;
+	function settleFights( object: Object3D ): Mesh[];
 }
 
 declare module 'three/src/nodes/display/ViewportDepthNode.js' {

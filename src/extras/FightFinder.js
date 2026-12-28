@@ -445,14 +445,16 @@ class FightFinder {
 	 * @param {number} [options.maxFights=1] - The number of fights per pair of meshes. The surfaces of each further one face another direction.
 	 * @param {number} [options.maxContacts=Infinity] - Two objects that both have this number of contacts are not tested against each other any more.
 	 * @param {function(FightEntry, FightEntry):boolean} options.accept - Whether a pair has to be tested.
+	 * @param {?function(FightEntry, FightEntry, number)} [options.onNear=null] - Called with two meshes and their distance if a surface of the first one is close in front of the second one. Only used if `strict` is `true`.
 	 */
-	constructor( { gap, strict = false, maxFights = 1, maxContacts = Infinity, accept } ) {
+	constructor( { gap, strict = false, maxFights = 1, maxContacts = Infinity, accept, onNear = null } ) {
 
 		this.gap = gap;
 		this.strict = strict;
 		this.maxFights = maxFights;
 		this.maxContacts = maxContacts;
 		this.accept = accept;
+		this.onNear = onNear;
 
 		this._grid = new Grid();
 		this._blockA = new Block();
@@ -669,7 +671,18 @@ class FightFinder {
 
 			}
 
-			if ( this.strict === true && ( fight.opposite || fight.samePlane === false ) ) return false;
+			if ( this.strict === true && ( fight.opposite || fight.samePlane === false ) ) {
+
+				if ( this.onNear !== null && fight.opposite === false ) {
+
+					if ( fight.isBehind || fight.doubleSided ) this.onNear( a, b, fight.gap );
+					if ( fight.isBehind === false || fight.doubleSided ) this.onNear( b, a, fight.gap );
+
+				}
+
+				return false;
+
+			}
 
 			if ( a.contacts.has( b ) === false ) {
 
@@ -808,11 +821,13 @@ class FightFinder {
 
 				// the normal belongs to a one sided surface if there is one
 
-				const fight = a.doubleSided && b.doubleSided === false ? testTriangles( b.getTriangle( tb ), a.getTriangle( ta ), reach ) : testTriangles( a.getTriangle( ta ), b.getTriangle( tb ), reach );
+				const swap = a.doubleSided && b.doubleSided === false;
+				const fight = swap ? testTriangles( b.getTriangle( tb ), a.getTriangle( ta ), reach ) : testTriangles( a.getTriangle( ta ), b.getTriangle( tb ), reach );
 
 				if ( fight === null ) continue;
 
 				fight.doubleSided = a.doubleSided && b.doubleSided;
+				if ( swap ) fight.isBehind = ! fight.isBehind;
 
 				if ( onFight( fight ) === true ) return true;
 
@@ -969,6 +984,14 @@ function isPlainMaterial( material ) {
 	}
 
 	return true;
+
+}
+
+// Whether nobody could tell the surfaces of two meshes apart.
+
+function isSameMaterial( { material }, other ) {
+
+	return material === other.material && Array.isArray( material ) === false && isPlainMaterial( material );
 
 }
 
@@ -1152,7 +1175,7 @@ function testTriangles( a, b, reach ) {
 	// the precision of 32 bit vertices, and what a layer could not keep apart either from as close as a small object is seen
 	const samePlane = maxGap < Math.min( 1e-5, Math.sqrt( Math.max( areaA, areaB ) ) * 1e-4 ) + extent * 1e-7;
 
-	return { gap, point, normal: n, opposite, samePlane };
+	return { gap, point, normal: n, opposite, samePlane, isBehind: height < 0 }; // whether b is behind a
 
 }
 
@@ -1245,4 +1268,4 @@ function describeFight( { gap, point, normal } ) {
 
 }
 
-export { FightEntry, FightFinder, describeFight, drain, isPlainMaterial };
+export { FightEntry, FightFinder, describeFight, drain, isSameMaterial };

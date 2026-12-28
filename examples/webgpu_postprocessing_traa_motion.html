@@ -120,6 +120,7 @@
 				car.getObjectByName( 'body' ).material = new TRUCE.MeshPhysicalMaterial( { color: 0xc80903, metalness: 0.6, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.03 } );
 				car.getObjectByName( 'glass' ).material = new TRUCE.MeshStandardMaterial( { color: 0x101418, metalness: 1, roughness: 0.05 } );
 				car.zLayer = 0;
+				TRUCE.settleFights( car ); // some of its parts are on the same plane
 				scene.add( car );
 
 				const shadow = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 2.62, 5.2 ), new TRUCE.MeshBasicMaterial( {

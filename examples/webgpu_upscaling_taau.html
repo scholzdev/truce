@@ -79,6 +79,7 @@
 					const model = gltf.scene;
 					model.scale.set( 0.01, 0.01, 0.01 );
 					model.zLayer = 0;
+					TRUCE.settleFights( model ); // some of its parts are on the same plane
 					scene.add( model );
 
 					mixer = new TRUCE.AnimationMixer( model );
