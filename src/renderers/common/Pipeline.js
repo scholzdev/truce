@@ -1,3 +1,5 @@
+let _id = 0;
+
 /**
  * Abstract class for representing pipelines.
  *
@@ -12,6 +14,8 @@ class Pipeline {
 	 * @param {string} cacheKey - The pipeline's cache key.
 	 */
 	constructor( cacheKey ) {
+
+		this.id = ++ _id;
 
 		/**
 		 * The pipeline's cache key.

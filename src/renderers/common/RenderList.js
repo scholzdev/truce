@@ -1,6 +1,10 @@
 import { DoubleSide, LessDepth, LessEqualDepth, NormalBlending } from '../../constants.js';
+import { getPipelineOrder } from './Pipelines.js';
 
 const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
+
+// the distance of a depth step is 41 % larger than the one before
+const DEPTH_STEPS_PER_OCTAVE = 2;
 
 /**
  * Default sorting function for opaque render items. It makes neighbors of the items that the object table can
@@ -50,7 +54,8 @@ function batchSortStable( a, b ) {
 
 /**
  * Default sorting function for the batches of opaque render items. The nearest ones come first, so that the
- * GPU can reject the hidden pixels of the others early.
+ * GPU can reject the hidden pixels of the others early. Among batches with a similar distance, the ones with the
+ * same shader and the same material come one after the other, because it takes time to change them.
  *
  * @private
  * @function
@@ -58,7 +63,7 @@ function batchSortStable( a, b ) {
  * @param {Object} b - The second batch.
  * @return {number} A numeric value which defines the sort order.
  */
-function nearestSortStable( { nearest: a, start: startA }, { nearest: b, start: startB } ) {
+function nearestSortStable( { nearest: a, start: startA, step: stepA, pipeline: pipelineA }, { nearest: b, start: startB, step: stepB, pipeline: pipelineB } ) {
 
 	if ( a.groupOrder !== b.groupOrder ) {
 
@@ -75,6 +80,18 @@ function nearestSortStable( { nearest: a, start: startA }, { nearest: b, start: 
 	} else if ( a.zLayer !== b.zLayer ) {
 
 		return a.zLayer - b.zLayer;
+
+	} else if ( stepA !== stepB ) {
+
+		return stepA - stepB;
+
+	} else if ( pipelineA !== pipelineB ) {
+
+		return pipelineA - pipelineB;
+
+	} else if ( a.materialId !== b.materialId ) {
+
+		return a.materialId - b.materialId;
 
 	} else if ( a.z !== b.z ) {
 
@@ -199,6 +216,25 @@ function getVariant( object, geometry, group ) {
 	const isMirrored = object.matrixWorld.determinantAffine() < 0;
 
 	return part * 8 + ( object.receiveShadow ? 1 : 0 ) + ( object.castShadow === true ? 2 : 0 ) + ( isMirrored ? 4 : 0 );
+
+}
+
+/**
+ * Returns the depth step of a batch. The steps get larger with the distance.
+ *
+ * @private
+ * @function
+ * @param {Object} item - The nearest render item of the batch.
+ * @param {Camera} camera - The camera.
+ * @return {number} The depth step.
+ */
+function getDepthStep( { z }, { reversedDepth, projectionMatrix: { elements } } ) {
+
+	if ( elements[ 10 ] === 0 ) return 0; // the projected z does not depend on the distance
+
+	const depth = ( elements[ 14 ] - ( reversedDepth === true ? - z : z ) ) / elements[ 10 ];
+
+	return Math.floor( Math.log2( Math.max( depth, 1e-3 ) ) * DEPTH_STEPS_PER_OCTAVE );
 
 }
 
@@ -703,11 +739,13 @@ class RenderList {
 
 			if ( batch === null || item.materialId === Infinity || isSameBatch( batch.nearest, item ) === false ) {
 
-				if ( count === batches.length ) batches.push( { nearest: null, start: 0, end: 0 } );
+				if ( count === batches.length ) batches.push( { nearest: null, start: 0, end: 0, step: 0, pipeline: 0 } );
 
 				batch = batches[ count ++ ];
 				batch.nearest = item;
 				batch.start = i;
+				batch.step = getDepthStep( item, this.camera );
+				batch.pipeline = getPipelineOrder( item.material );
 
 			}
 

@@ -3,6 +3,22 @@ import RenderObjectPipeline from './RenderObjectPipeline.js';
 import ComputePipeline from './ComputePipeline.js';
 import ProgrammableStage from './ProgrammableStage.js';
 
+const _pipelineOrder = /*@__PURE__*/ new WeakMap();
+
+/**
+ * Returns a number that is the same for materials whose objects were drawn with the same pipeline. The render lists
+ * use it to change the pipeline less often. A material can have several pipelines, then it is one of them.
+ *
+ * @private
+ * @param {Material} material - The material.
+ * @return {number} The number. `0` if the material was not drawn yet.
+ */
+export function getPipelineOrder( material ) {
+
+	return _pipelineOrder.get( material ) || 0;
+
+}
+
 /**
  * This renderer module manages the pipelines of the renderer.
  *
@@ -248,6 +264,10 @@ class Pipelines extends DataMap {
 			//
 
 			data.pipeline = pipeline;
+
+			// the render lists know nothing of the override material of a shadow pass
+
+			if ( renderObject._sourceMaterial === null ) _pipelineOrder.set( renderObject.material, pipeline.id );
 
 		}
 
