@@ -61,6 +61,20 @@ export default QUnit.module( 'Renderers', () => {
 
 			} );
 
+			QUnit.test( 'group without planes', ( assert ) => {
+
+				const root = new ClippingContext();
+				const group = new ClippingGroup();
+				group.clippingPlanes = [ new Plane() ];
+
+				root.updateGlobal( new Scene(), new PerspectiveCamera() );
+				assert.notStrictEqual( root.getGroupContext( group ).cacheKey, root.cacheKey, 'a plane needs its own shader' );
+
+				group.clippingPlanes = [];
+				assert.strictEqual( root.getGroupContext( group ).cacheKey, root.cacheKey, 'the same key as outside of the group' );
+
+			} );
+
 		} );
 
 	} );
