@@ -1,8 +1,8 @@
 import DataMap from '../DataMap.js';
 import ChainMap from '../ChainMap.js';
-import { analyzeObjectAccess } from '../ObjectTable.js';
 import NodeBuilderState from './NodeBuilderState.js';
 import NodeMaterial from '../../../materials/nodes/NodeMaterial.js';
+import { hasNodeProperty } from '../../../materials/nodes/manager/NodeMaterialObserver.js';
 import { cubeMapNode } from '../../../nodes/utils/CubeMapNode.js';
 import { backgroundBlur } from '../../../nodes/utils/BackgroundBlurNode.js';
 import { NodeFrame, NodeUpdateType, StackTrace } from '../../../nodes/Nodes.js';
@@ -19,6 +19,82 @@ const _cacheKeyValues = [];
 // Dedicated uniform for output pass array layer selection
 // This is separate from cameraIndex to avoid the sharedUniformGroup complexity
 const _outputLayerIndex = /*@__PURE__*/ uniform( 0, 'int' ).setGroup( renderGroup );
+
+// Every object of a shadow pass gives its values to the material of the pass, see `Renderer.renderObject()`.
+
+const OVERRIDDEN_PROPERTIES = [ 'alphaMap', 'alphaTest', 'displacementMap', 'displacementScale', 'displacementBias' ];
+
+/**
+ * Adds to the state of a node builder that reads the object table how the state depends on the drawn object.
+ *
+ * @private
+ * @param {NodeBuilder} builder - The node builder.
+ * @param {NodeBuilderState} state - The state of the node builder.
+ * @param {NodeFrame} frame - The node frame of the object the shader was built for.
+ */
+function analyzeObjectAccess( builder, state, frame ) {
+
+	const { material, renderer } = frame;
+	const { observer } = state;
+	const isObserved = ( property ) => observer.refreshUniforms.includes( property ) && ( material.isShadowPassMaterial !== true || OVERRIDDEN_PROPERTIES.includes( property ) === false );
+	const observedNodes = new Set();
+	const textureUniforms = new Set();
+
+	// nodes that are updated per object are only the same for all objects if they read the material or a fixed target
+
+	const readsObject = ( node, updateType ) => {
+
+		const reference = node.updateReference( frame );
+
+		if ( reference === material ) return false;
+
+		if ( updateType !== NodeUpdateType.OBJECT ) return reference !== node && reference.isTexture !== true;
+
+		return node.isUniformGroup !== true && textureUniforms.has( node ) === false && ( node.object === undefined || node.object === null );
+
+	};
+
+	for ( const node of state.updateNodes ) {
+
+		const valueNode = node.node || node;
+		const uniforms = [ valueNode ];
+
+		if ( valueNode.isTextureNode === true && readsObject( node, NodeUpdateType.OBJECT ) === false ) {
+
+			uniforms.push( textureMatrix( valueNode ), valueNode._flipYUniform );
+			uniforms.forEach( ( uniform ) => textureUniforms.add( uniform ) );
+
+		}
+
+		if ( node.updateReference( frame ) === material && ( node.property === undefined || isObserved( node.property ) ) ) {
+
+			uniforms.forEach( ( uniform ) => observedNodes.add( uniform ) );
+
+		}
+
+	}
+
+	state.readsObject = builder.objectSpecific === true ||
+		// the node materials of the shadow passes have no nodes of their own
+		( observer.hasNode === true && material.isShadowPassMaterial !== true ) ||
+		state.nodeAttributes.some( ( { node } ) => node && node.attribute ) ||
+		// the texture units of the fragment stage belong to the material
+		builder.uniforms.fragment.some( ( { node } ) => node.isTextureNode === true && node.getBase() === renderer._objectTableNode ) ||
+		state.updateNodes.some( ( node ) => readsObject( node, node.getUpdateType( frame ) ) ) ||
+		state.updateBeforeNodes.some( ( node ) => readsObject( node, node.getUpdateBeforeType( frame ) ) ) ||
+		state.updateAfterNodes.some( ( node ) => readsObject( node, node.getUpdateAfterType( frame ) ) );
+
+	// the observer sees the changes of the material, but not the changes of other values
+
+	state.isObserved = state.bindings.every( ( { bindings } ) => bindings[ 0 ].groupNode.shared === true || bindings.every( ( binding ) => {
+
+		if ( binding.isNodeUniformsGroup === true ) return binding.uniforms.every( ( { nodeUniform } ) => observedNodes.has( nodeUniform.node ) );
+
+		return binding.textureNode !== undefined && observedNodes.has( binding.textureNode.getBase() );
+
+	} ) );
+
+}
 
 /**
  * This renderer module manages node-related objects and is the
@@ -441,13 +517,7 @@ class NodeManager extends DataMap {
 		if ( materialData.nodesVersion !== material.version ) {
 
 			materialData.nodesVersion = material.version;
-			materialData.hasNodes = false;
-
-			for ( const property in material ) {
-
-				if ( material[ property ] && material[ property ].isNode === true ) materialData.hasNodes = true;
-
-			}
+			materialData.hasNodes = hasNodeProperty( material );
 
 		}
 

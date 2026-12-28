@@ -1,9 +1,7 @@
 import { FloatType, RGBAFormat } from '../../constants.js';
 import { Matrix3 } from '../../math/Matrix3.js';
 import { OBJECTS_PER_LINE, TEXELS_PER_OBJECT } from '../../nodes/accessors/ObjectTable.js';
-import { textureMatrix } from '../../nodes/accessors/TextureNode.js';
 import { getZLayerShift } from '../../nodes/accessors/ZLayer.js';
-import { NodeUpdateType } from '../../nodes/core/constants.js';
 import { Object3D } from '../../core/Object3D.js';
 import { nthDecal } from '../../objects/Decal.js';
 import { DataTexture } from '../../textures/DataTexture.js';
@@ -20,10 +18,6 @@ const SHIFTED = 2;
 const MIRRORED = 4;
 export const CAST_SHADOW = 8;
 export const PLAIN = 16;
-
-// Every object of a shadow pass gives its values to the material of the pass, see `Renderer.renderObject()`.
-
-const OVERRIDDEN_PROPERTIES = [ 'alphaMap', 'alphaTest', 'displacementMap', 'displacementScale', 'displacementBias' ];
 
 const { onBeforeRender, onAfterRender, onBeforeShadow, onAfterShadow } = Object3D.prototype;
 
@@ -62,78 +56,6 @@ function isPlainMesh( { object, geometry, clippingContext } ) {
 		geometry.isInstancedBufferGeometry !== true && geometry.indirect === null &&
 		morphAttributes.position === undefined && morphAttributes.normal === undefined && morphAttributes.color === undefined &&
 		clippingContext !== null && clippingContext.unionPlanes.length === 0 && clippingContext.intersectionPlanes.length === 0;
-
-}
-
-/**
- * Adds to the state of a node builder that reads the object table how the state depends on the drawn object.
- *
- * @private
- * @param {NodeBuilder} builder - The node builder.
- * @param {NodeBuilderState} state - The state of the node builder.
- * @param {NodeFrame} frame - The node frame of the object the shader was built for.
- */
-export function analyzeObjectAccess( builder, state, frame ) {
-
-	const { material, renderer } = frame;
-	const { observer } = state;
-	const isObserved = ( property ) => observer.refreshUniforms.includes( property ) && ( material.isShadowPassMaterial !== true || OVERRIDDEN_PROPERTIES.includes( property ) === false );
-	const observedNodes = new Set();
-	const textureUniforms = new Set();
-
-	// nodes that are updated per object are only the same for all objects if they read the material or a fixed target
-
-	const readsObject = ( node, updateType ) => {
-
-		const reference = node.updateReference( frame );
-
-		if ( reference === material ) return false;
-
-		if ( updateType !== NodeUpdateType.OBJECT ) return reference !== node && reference.isTexture !== true;
-
-		return node.isUniformGroup !== true && textureUniforms.has( node ) === false && ( node.object === undefined || node.object === null );
-
-	};
-
-	for ( const node of state.updateNodes ) {
-
-		const valueNode = node.node || node;
-		const uniforms = [ valueNode ];
-
-		if ( valueNode.isTextureNode === true && readsObject( node, NodeUpdateType.OBJECT ) === false ) {
-
-			uniforms.push( textureMatrix( valueNode ), valueNode._flipYUniform );
-			uniforms.forEach( ( uniform ) => textureUniforms.add( uniform ) );
-
-		}
-
-		if ( node.updateReference( frame ) === material && ( node.property === undefined || isObserved( node.property ) ) ) {
-
-			uniforms.forEach( ( uniform ) => observedNodes.add( uniform ) );
-
-		}
-
-	}
-
-	state.readsObject = builder.objectSpecific === true ||
-		// the node materials of the shadow passes have no nodes of their own
-		( observer.hasNode === true && material.isShadowPassMaterial !== true ) ||
-		state.nodeAttributes.some( ( { node } ) => node && node.attribute ) ||
-		// the texture units of the fragment stage belong to the material
-		builder.uniforms.fragment.some( ( { node } ) => node.isTextureNode === true && node.getBase() === renderer._objectTableNode ) ||
-		state.updateNodes.some( ( node ) => readsObject( node, node.getUpdateType( frame ) ) ) ||
-		state.updateBeforeNodes.some( ( node ) => readsObject( node, node.getUpdateBeforeType( frame ) ) ) ||
-		state.updateAfterNodes.some( ( node ) => readsObject( node, node.getUpdateAfterType( frame ) ) );
-
-	// the observer sees the changes of the material, but not the changes of other values
-
-	state.isObserved = state.bindings.every( ( { bindings } ) => bindings[ 0 ].groupNode.shared === true || bindings.every( ( binding ) => {
-
-		if ( binding.isNodeUniformsGroup === true ) return binding.uniforms.every( ( { nodeUniform } ) => observedNodes.has( nodeUniform.node ) );
-
-		return binding.textureNode !== undefined && observedNodes.has( binding.textureNode.getBase() );
-
-	} ) );
 
 }
 

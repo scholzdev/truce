@@ -130,6 +130,25 @@ const _outputTargetCache = new WeakMap();
 let _sceneVersion = 0;
 
 /**
+ * Whether a property of the given material is a node.
+ *
+ * @private
+ * @param {Material} material - The material.
+ * @return {boolean} Whether the material has nodes or not.
+ */
+export function hasNodeProperty( material ) {
+
+	for ( const property in material ) {
+
+		if ( material[ property ] && material[ property ].isNode === true ) return true;
+
+	}
+
+	return false;
+
+}
+
+/**
  * This class is used by {@link WebGPURenderer} as management component.
  * It's primary purpose is to determine whether render objects require a
  * refresh right before they are going to be rendered or not.
@@ -416,14 +435,8 @@ class NodeMaterialObserver {
 
 		// material
 
-		const material = builder.material;
-
-		for ( const property in material ) {
-
-			if ( material[ property ] && material[ property ].isNode )
-				return true;
-
-		}
+		if ( hasNodeProperty( builder.material ) )
+			return true;
 
 		// context
 
