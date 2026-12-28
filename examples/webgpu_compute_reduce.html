@@ -604,7 +604,7 @@
 					const localThreadOffset = uint( 0 ).toVar( 'localThreadOffset' );
 					Loop( localThreadOffset.lessThan( workPerThread ), () => {
 
-						const inputElement = inputBuffer.element( rowOffset.add( startThread ).addLocal );
+						const inputElement = inputBuffer.element( rowOffset.add( startThread ).add( localThreadOffset ) );
 
 						if ( vectorized ) {
 
@@ -613,7 +613,6 @@
 
 						} else {
 
-							const inputElement = inputBuffer.element( rowOffset.add( startThread ).add( localThreadOffset ) );
 							total.addAssign( inputElement );
 
 						}
