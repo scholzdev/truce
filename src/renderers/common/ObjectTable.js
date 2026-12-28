@@ -5,6 +5,7 @@ import { getZLayerShift } from '../../nodes/accessors/ZLayer.js';
 import { hasCallback } from '../../core/Object3D.js';
 import { nthDecal } from '../../objects/Decal.js';
 import { DataTexture } from '../../textures/DataTexture.js';
+import ShadowMotionTable from './ShadowMotionTable.js';
 
 const FLOATS_PER_OBJECT = TEXELS_PER_OBJECT * 4;
 
@@ -73,6 +74,13 @@ class ObjectTable {
 		 * @default null
 		 */
 		this.texture = null;
+
+		/**
+		 * How the objects have moved since the shadow maps were drawn.
+		 *
+		 * @type {ShadowMotionTable}
+		 */
+		this.motions = new ShadowMotionTable();
 
 		/**
 		 * The world matrices of the rows in the precision of the objects.
@@ -168,9 +176,10 @@ class ObjectTable {
 	 *
 	 * @param {RenderList} renderList - The sorted render list.
 	 * @param {number} [epoch=0] - The ID of the first epoch.
+	 * @param {boolean} [isShadowPass=false] - Whether the objects are drawn into a shadow map.
 	 * @return {boolean} Whether the texture has to be uploaded or not.
 	 */
-	begin( renderList, epoch = 0 ) {
+	begin( renderList, epoch = 0, isShadowPass = false ) {
 
 		const lists = this.lists = [ renderList.opaque, renderList.transparentDoublePass, renderList.transparent ];
 
@@ -182,7 +191,9 @@ class ObjectTable {
 
 		if ( this.enabled === false ) return false;
 
-		this._ensureSize( this.count );
+		const { motions, kinds } = this._ensureSize( this.count );
+
+		motions.begin( this.count, isShadowPass );
 
 		let row = 0;
 		let changed = false;
@@ -191,13 +202,17 @@ class ObjectTable {
 
 			for ( let i = 0, l = list.length; i < l; i ++, row ++ ) {
 
-				if ( this._writeRow( row, list[ i ] ) === true ) {
+				const hasRowChanged = this._writeRow( row, list[ i ] );
+
+				if ( hasRowChanged === true ) {
 
 					if ( changed === false ) this.firstChangedRow = row;
 					this.lastChangedRow = row;
 					changed = true;
 
 				}
+
+				if ( motions.enabled === true ) motions.check( row, list[ i ].object, ( kinds[ row ] & ( PLAIN | RECEIVE_SHADOW ) ) === ( PLAIN | RECEIVE_SHADOW ), hasRowChanged );
 
 			}
 
@@ -309,6 +324,8 @@ class ObjectTable {
 
 		if ( this.texture !== null ) this.texture.dispose();
 
+		this.motions.dispose();
+
 	}
 
 	/**
@@ -316,17 +333,18 @@ class ObjectTable {
 	 *
 	 * @private
 	 * @param {number} count - The number of rows.
+	 * @return {ObjectTable} A reference to this object table.
 	 */
 	_ensureSize( count ) {
 
-		if ( count <= this.kinds.length ) return;
+		if ( count <= this.kinds.length ) return this;
 
 		let lines = 1;
 		while ( lines * OBJECTS_PER_LINE < count ) lines *= 2;
 
 		const rows = lines * OBJECTS_PER_LINE;
 
-		this.dispose();
+		if ( this.texture !== null ) this.texture.dispose();
 
 		this.texture = new DataTexture( new Float32Array( rows * FLOATS_PER_OBJECT ), OBJECTS_PER_LINE * TEXELS_PER_OBJECT, lines, RGBAFormat, FloatType );
 		this.texture.name = 'ObjectTable';
@@ -334,6 +352,8 @@ class ObjectTable {
 
 		this.matrices = new Float64Array( rows * 16 );
 		this.kinds = new Uint8Array( rows );
+
+		return this;
 
 	}
 

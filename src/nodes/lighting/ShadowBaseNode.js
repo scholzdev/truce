@@ -265,10 +265,11 @@ class ShadowBaseNode extends Node {
 
 			if ( material.receivedShadowPositionNode || ! context.shadowPositionWorld ) {
 
+				const matrix = motion.getMatrixNode( builder ).toVar();
 				const offset = motion.getOffsetNode( builder );
 
-				position = motion.matrixNode.mul( vec4( position, 1 ) ).xyz;
-				normal = motion.matrixNode.mul( vec4( normal, 0 ) ).xyz.normalize();
+				position = matrix.mul( vec4( position, 1 ) ).xyz;
+				normal = matrix.mul( vec4( normal, 0 ) ).xyz.normalize();
 
 				if ( offset !== null ) position = position.add( offset );
 

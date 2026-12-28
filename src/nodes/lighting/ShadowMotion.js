@@ -3,10 +3,12 @@ import { FloatType, RGBAFormat, VSMShadowMap } from '../../constants.js';
 import { Layers } from '../../core/Layers.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { attribute } from '../core/AttributeNode.js';
+import { renderGroup } from '../core/UniformGroupNode.js';
 import { instanceIndex } from '../core/IndexNode.js';
 import { updateSkeleton } from '../core/NodeUtils.js';
 import { uniform } from '../core/UniformNode.js';
 import { batchIndirectIndex } from '../accessors/Batch.js';
+import { objectTableMotionMatrix } from '../accessors/ObjectTable.js';
 import { modelWorldMatrix } from '../accessors/ModelNode.js';
 import { positionGeometry } from '../accessors/Position.js';
 import { reference } from '../accessors/ReferenceNode.js';
@@ -14,12 +16,7 @@ import { textureLoad } from '../accessors/TextureNode.js';
 import { textureSize } from '../accessors/TextureSizeNode.js';
 import { Fn, If, int, ivec2, mat4, property, vec3, vec4 } from '../tsl/TSLBase.js';
 
-const _identity = /*@__PURE__*/ new Matrix4();
 const _inverse = /*@__PURE__*/ new Matrix4();
-
-// the records of an object, one for each shadow that remembers it
-
-const _records = /*@__PURE__*/ new WeakMap();
 
 let _version = 0;
 let _noMatrices = null;
@@ -46,9 +43,9 @@ export function getShadowMotionVersion() {
  */
 export function hasShadowMotion( object ) {
 
-	const records = _records.get( object );
+	const records = object._shadowRecords;
 
-	if ( records !== undefined ) {
+	if ( records !== null ) {
 
 		for ( let i = 0; i < records.length; i ++ ) {
 
@@ -63,6 +60,27 @@ export function hasShadowMotion( object ) {
 	}
 
 	return false;
+
+}
+
+/**
+ * Computes the matrix that moves a point in world space from where the given object is to where it was. It is
+ * exactly the identity matrix if the object has not moved, or if it is or was scaled to nothing, because then
+ * it has no place to go back to.
+ *
+ * @private
+ * @param {?Object} record - A record of the object.
+ * @param {Object3D} object - The 3D object.
+ * @param {Matrix4} target - The matrix the result is written to.
+ * @return {Matrix4} The matrix.
+ */
+export function getMotionMatrix( record, object, target ) {
+
+	if ( record === null || record.isFlat === true || record.matrixWorld.equals( object.matrixWorld ) ) return target.identity();
+
+	_inverse.copy( object.matrixWorld ).invert();
+
+	return _inverse.elements[ 15 ] !== 0 ? target.multiplyMatrices( record.matrixWorld, _inverse ) : target.identity();
 
 }
 
@@ -175,17 +193,20 @@ class ShadowMotion {
 		 */
 		this.matrixNode = uniform( new Matrix4() ).onObjectUpdate( ( { object }, self ) => {
 
-			const matrixWorld = this.getMatrixWorld( object );
+			getMotionMatrix( this._getRecord( object ), object, self.value );
 
-			if ( matrixWorld.equals( object.matrixWorld ) || object.matrixWorld.determinant() === 0 ) {
+		} );
 
-				self.value.copy( _identity );
+		/**
+		 * The index of the first matrix of this shadow in the {@link ShadowMotionTable}.
+		 *
+		 * @type {UniformNode<int>}
+		 */
+		this.firstMatrixNode = uniform( - 1, 'int' ).setGroup( renderGroup ).onRenderUpdate( ( { renderer } ) => {
 
-			} else {
+			const objectTable = renderer._objectTables[ renderer._callDepth ];
 
-				self.value.multiplyMatrices( matrixWorld, _inverse.copy( object.matrixWorld ).invert() );
-
-			}
+			return objectTable !== undefined && objectTable.enabled === true ? objectTable.motions.getFirstMatrix( this ) : - 1;
 
 		} );
 
@@ -231,7 +252,20 @@ class ShadowMotion {
 
 		const record = this._getRecord( object );
 
-		return record !== null && record.matrixWorld.determinant() !== 0 ? record.matrixWorld : object.matrixWorld;
+		return record !== null && record.isFlat === false ? record.matrixWorld : object.matrixWorld;
+
+	}
+
+	/**
+	 * Returns the node that moves a point in world space from where the object is to where it was. Objects that
+	 * share a draw call have their matrices in a texture.
+	 *
+	 * @param {NodeBuilder} builder - The current node builder.
+	 * @return {Node<mat4>} The node.
+	 */
+	getMatrixNode( builder ) {
+
+		return builder.useObjectTable === true ? objectTableMotionMatrix( this.firstMatrixNode ) : this.matrixNode;
 
 	}
 
@@ -385,9 +419,9 @@ class ShadowMotion {
 
 		if ( object.receiveShadow === true && this.isCaster( object ) ) {
 
-			let records = _records.get( object );
+			if ( object._shadowRecords === null ) object._shadowRecords = [];
 
-			if ( records === undefined ) _records.set( object, records = [] );
+			const records = object._shadowRecords;
 
 			let record = null;
 
@@ -403,6 +437,7 @@ class ShadowMotion {
 					motion: this,
 					version: 0,
 					matrixWorld: new Matrix4(),
+					isFlat: false,
 					bindMatrixInverse: object.isSkinnedMesh === true ? new Matrix4() : null,
 					source: null,
 					sourceVersion: - 1,
@@ -426,6 +461,7 @@ class ShadowMotion {
 
 			record.version = this.version;
 			record.matrixWorld.copy( object.matrixWorld );
+			record.isFlat = object.matrixWorld.determinant() === 0;
 
 			if ( object.isSkinnedMesh === true ) {
 
@@ -464,9 +500,9 @@ class ShadowMotion {
 	 */
 	_getRecord( object ) {
 
-		const records = _records.get( object );
+		const records = object._shadowRecords;
 
-		if ( records !== undefined ) {
+		if ( records !== null ) {
 
 			for ( let i = 0; i < records.length; i ++ ) {
 

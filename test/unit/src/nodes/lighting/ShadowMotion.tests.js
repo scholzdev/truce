@@ -184,6 +184,176 @@ export default QUnit.module( 'Nodes', () => {
 
 				} );
 
+				test( 'meshes that share a draw call have their own motion', async ( assert, renderer ) => {
+
+					const size = 64;
+					const geometry = new BoxGeometry( 0.8, 0.8, 0.4 );
+					const material = new MeshLambertMaterial();
+					const target = new RenderTarget( size, size );
+					const camera = new OrthographicCamera( - 2, 2, 2, - 2, 0.1, 20 );
+					camera.position.z = 10;
+
+					// a callback makes the renderer draw each mesh on its own, that is the reference
+
+					const create = ( isShared ) => {
+
+						const scene = new Scene();
+						const lights = [ new DirectionalLight( 0xffffff, 2 ), new DirectionalLight( 0xffffff, 1 ) ];
+
+						lights.forEach( ( light, i ) => {
+
+							light.position.set( i === 0 ? 1 : - 2, 1, 5 );
+							light.castShadow = true;
+							light.shadow.bias = - 0.002;
+							light.shadow.normalBias = 0.01;
+							light.shadow.camera.far = 20;
+							light.shadow.autoUpdate = false;
+							light.shadow.needsUpdate = true;
+
+						} );
+
+						const meshes = Array.from( { length: 12 }, ( _, i ) => {
+
+							const mesh = new Mesh( geometry, material );
+							mesh.position.set( i % 4 - 1.5, Math.floor( i / 4 ) - 1, 0 );
+							mesh.castShadow = mesh.receiveShadow = true;
+							mesh.zLayer = 0;
+							if ( isShared === false ) mesh.onBeforeRender = () => {};
+
+							return mesh;
+
+						} );
+
+						// it is drawn first, and its callback can change the others in the middle of a render call
+
+						const first = new Mesh( geometry, material );
+						first.position.set( 0, 0, - 5 );
+						first.zLayer = 0;
+						first.renderOrder = - 1;
+						first.onBeforeRender = () => {};
+
+						scene.add( ...lights, ...meshes, first );
+
+						return { scene, lights, meshes, first };
+
+					};
+
+					const { backend: { draw: backendDraw }, backend } = renderer;
+					const { enabled } = renderer.shadowMap;
+					const previousTarget = renderer.getRenderTarget();
+
+					let drawCalls = 0;
+
+					const render = async ( scene ) => {
+
+						await new Promise( requestAnimationFrame );
+						drawCalls = 0;
+						renderer.setRenderTarget( target );
+						renderer.render( scene, camera );
+						renderer.setRenderTarget( previousTarget );
+						return Array.from( await renderer.readRenderTargetPixelsAsync( target, 0, 0, size, size ) );
+
+					};
+
+					renderer.shadowMap.enabled = true;
+					backend.draw = function ( ...args ) {
+
+						drawCalls ++;
+						return backendDraw.apply( this, args );
+
+					};
+
+					try {
+
+						const shared = create( true );
+						const single = create( false );
+
+						// moves some meshes, and draws the map of one light again
+
+						const steps = [
+							[ 'nothing moved', () => {} ],
+							[ 'different motions', ( { meshes } ) => meshes.forEach( ( mesh, i ) => {
+
+								mesh.position.z = - 0.1 * ( i % 5 );
+								mesh.rotation.z = 0.1 * ( i % 3 );
+								mesh.scale.setScalar( 1 - 0.05 * ( i % 2 ) );
+
+							} ) ],
+							[ 'one map is new', ( { lights, meshes } ) => {
+
+								lights[ 1 ].shadow.needsUpdate = true;
+								meshes[ 3 ].position.z = - 1;
+
+							} ],
+							[ 'both maps have other motions', ( { meshes } ) => {
+
+								meshes[ 3 ].position.z = - 0.5;
+								meshes[ 7 ].position.z = - 0.5;
+
+							} ],
+							[ 'other rows', ( { meshes } ) => {
+
+								meshes[ 0 ].visible = false;
+								meshes[ 5 ].position.x += 0.1;
+
+							} ],
+							[ 'both maps are new', ( { lights } ) => lights.forEach( ( { shadow } ) => shadow.needsUpdate = true ) ],
+							[ 'stands still', () => {} ],
+							[ 'one mesh moves', ( { meshes } ) => meshes[ 6 ].position.z -= 0.4 ],
+							[ 'a callback moves another one', ( { meshes, first } ) => first.onBeforeRender = () => {
+
+								meshes[ 9 ].position.z = - 0.6;
+								meshes[ 9 ].updateMatrixWorld();
+
+							} ],
+							[ 'both maps are new again', ( { lights, first } ) => {
+
+								first.onBeforeRender = () => {};
+
+								lights.forEach( ( { shadow } ) => shadow.needsUpdate = true );
+
+							} ],
+							// the shaders already know that nothing has moved, so the meshes are drawn one by one
+							[ 'a callback moves the first one', ( { meshes, first } ) => first.onBeforeRender = () => {
+
+								meshes[ 2 ].position.z = - 0.9;
+								meshes[ 2 ].updateMatrixWorld();
+
+							}, 13 ],
+							[ 'and the next picture', ( { first } ) => first.onBeforeRender = () => {} ]
+						];
+
+						for ( const [ name, change, maxCalls = 4 ] of steps ) {
+
+							change( shared );
+							change( single );
+
+							const pixels = await render( shared.scene );
+							const calls = drawCalls;
+							const reference = await render( single.scene );
+
+							let wrong = 0;
+							for ( let i = 0; i < pixels.length; i ++ ) if ( Math.abs( pixels[ i ] - reference[ i ] ) > 1 ) wrong ++;
+
+							assert.equal( wrong, 0, `${ name }: same pixels` );
+							assert.ok( calls <= maxCalls && drawCalls >= 12, `${ name }: ${ calls } instead of ${ drawCalls } draw calls` );
+
+						}
+
+						shared.lights.concat( single.lights ).forEach( ( light ) => light.dispose() );
+
+					} finally {
+
+						backend.draw = backendDraw;
+						renderer.shadowMap.enabled = enabled;
+						target.dispose();
+						geometry.dispose();
+						material.dispose();
+
+					}
+
+				} );
+
 				test( 'other objects still cast shadows on a moving mesh', async ( assert, renderer ) => {
 
 					const mesh = new Mesh( new BoxGeometry( 2, 2, 1 ), new MeshLambertMaterial( { side: DoubleSide } ) );

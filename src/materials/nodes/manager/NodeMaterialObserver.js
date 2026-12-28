@@ -1403,9 +1403,26 @@ class NodeMaterialObserver {
 
 		renderObjectData.sceneVersion = this.sceneVersion;
 		renderObjectData.side = renderObject.material.side;
-		renderObjectData.transparent = renderObject.material.transparent;,
-				hasMoved: true,
-				shadowMotionVersion: 0
+		renderObjectData.transparent = renderObject.material.transparent;
+
+		// an object looks up a shadow map at the place where it was when the map was drawn, so a new map changes
+		// the uniforms of an object that has moved, even if it stands still now. a shared refresh might draw the map.
+		// the objects of a shared render object have a table for that, see `ShadowMotionTable`
+
+		if ( renderObject.kind === null && renderObjectData.hasMoved === true ) {
+
+			const shadowMotionVersion = getShadowMotionVersion();
+
+			if ( shadowMotionVersion > 0 && ( refreshType === RenderObjectRefreshType.SHARED || renderObjectData.shadowMotionVersion !== shadowMotionVersion ) ) {
+
+				renderObjectData.shadowMotionVersion = shadowMotionVersion;
+				renderObjectData.hasMoved = hasShadowMotion( renderObject.object );
+
+				refreshType = RenderObjectRefreshType.FULL;
+
+			}
+
+		}
 
 		return refreshType;
 
