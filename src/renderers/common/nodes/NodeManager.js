@@ -994,14 +994,15 @@ class NodeManager extends DataMap {
 	 * Returns the refresh type of the given render object.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
+	 * @param {number} [epoch] - The epoch of the object table if the render object is shared.
 	 * @return {number} The refresh type, see `RenderObjectRefreshType`.
 	 */
-	needsRefresh( renderObject ) {
+	needsRefresh( renderObject, epoch ) {
 
 		const nodeFrame = this.getNodeFrameForRender( renderObject );
 		const monitor = renderObject.getMonitor();
 
-		return monitor.needsRefresh( renderObject, nodeFrame );
+		return monitor.needsRefresh( renderObject, nodeFrame, epoch );
 
 	}
 

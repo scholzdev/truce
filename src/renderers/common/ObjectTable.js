@@ -207,8 +207,8 @@ class ObjectTable {
 		this.stale = false;
 
 		/**
-		 * The number of objects with callbacks that were drawn in the current render call. A callback can change
-		 * materials, so the objects before and after it don't share their bindings.
+		 * The ID of the part of the render call in which no custom code runs. A callback can change materials,
+		 * so they are checked again in each epoch, and draw calls of different epochs can't share changed bindings.
 		 *
 		 * @type {number}
 		 * @default 0
@@ -236,16 +236,17 @@ class ObjectTable {
 	 * Writes the rows of all objects of a render call.
 	 *
 	 * @param {RenderList} renderList - The sorted render list.
+	 * @param {number} [epoch=0] - The ID of the first epoch.
 	 * @return {boolean} Whether the texture has to be uploaded or not.
 	 */
-	begin( renderList ) {
+	begin( renderList, epoch = 0 ) {
 
 		const lists = this.lists = [ renderList.opaque, renderList.transparentDoublePass, renderList.transparent ];
 
 		this.count = lists[ 0 ].length + lists[ 1 ].length + lists[ 2 ].length;
 		this.enabled = this.count > 0 && this.count <= MAX_OBJECTS;
 		this.stale = false;
-		this.epoch = 0;
+		this.epoch = epoch;
 		this.run = null;
 
 		if ( this.enabled === false ) return false;

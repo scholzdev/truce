@@ -144,19 +144,28 @@ class NodeMaterialObserver {
 	constructor( builder ) {
 
 		/**
-		 * The state of the scenes per render context, see {@link NodeMaterialObserver#getSceneVersion}.
+		 * The state of the scenes per render context, see {@link NodeMaterialObserver#updateSceneVersion}.
 		 *
 		 * @type {WeakMap<RenderContext,{key: string, version: number, outputTarget: Object}>}
 		 */
 		this.scenes = new WeakMap();
 
 		/**
-		 * The scene version of the current render ID.
+		 * The scene version of the current epoch.
 		 *
 		 * @type {number}
 		 * @default 0
 		 */
 		this.sceneVersion = 0;
+
+		/**
+		 * The epoch of the scene version. It is the render ID until custom code runs in a render call with an
+		 * object table, see {@link ObjectTable#epoch}.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.epoch = 0;
 
 		/**
 		 * Whether the builder's context uses node objects or not.
@@ -1157,21 +1166,23 @@ class NodeMaterialObserver {
 	}
 
 	/**
-	 * Returns a version for everything the render objects of a render call have in common. It only stays the
+	 * Updates the version for everything the render objects of a render call have in common. It only stays the
 	 * same if the scene, the lights and the output of a render context did not change.
 	 *
 	 * @param {RenderObject} renderObject - One of the render objects.
-	 * @param {NodeFrame} nodeFrame - The current node frame.
-	 * @return {number} The scene version.
+	 * @param {number} epoch - The current epoch.
 	 */
-	getSceneVersion( renderObject, nodeFrame ) {
+	updateSceneVersion( renderObject, epoch ) {
 
-		const { context, scene, lightsNode } = renderObject;
+		if ( this.epoch === epoch ) return;
+
+		this.epoch = epoch;
+
+		const { context, scene, lightsNode, renderer } = renderObject;
 		const { environment, environmentIntensity, environmentRotation } = scene;
-		const { renderer } = nodeFrame;
 
 		const outputTarget = this.getOutputTarget( renderer );
-		const lightsData = this.getLights( lightsNode, nodeFrame.renderId );
+		const lightsData = this.getLights( lightsNode, epoch );
 
 		const key = [
 			scene.id, lightsNode.id, renderObject.getDynamicCacheKey(), renderObject._geometries.attributes.disposeVersion,
@@ -1200,7 +1211,7 @@ class NodeMaterialObserver {
 
 		}
 
-		return sceneData.version;
+		this.sceneVersion = sceneData.version;
 
 	}
 
@@ -1224,11 +1235,14 @@ class NodeMaterialObserver {
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {number} renderId - The current render ID.
+	 * @param {number} epoch - The current epoch.
 	 * @return {boolean} Whether the render object is unchanged or not.
 	 */
-	isUnchanged( renderObject, renderId ) {
+	isUnchanged( renderObject, renderId, epoch ) {
 
 		if ( this.renderId !== renderId || this.hasUnknownNode( renderObject ) ) return false;
+
+		this.updateSceneVersion( renderObject, epoch );
 
 		const { material, geometry, _sourceMaterial } = renderObject;
 		const renderObjectData = renderObject.monitorData;
@@ -1239,8 +1253,8 @@ class NodeMaterialObserver {
 
 		const { materialData, geometryData } = renderObjectData;
 
-		this.updateMaterialVersion( material, materialData, renderId );
-		this.updateGeometryVersion( geometry, geometryData, renderId );
+		this.updateMaterialVersion( material, materialData, epoch );
+		this.updateGeometryVersion( geometry, geometryData, epoch );
 
 		return renderObjectData.materialVersion === materialData._version && renderObjectData.geometryVersion === geometryData._version;
 
@@ -1251,9 +1265,10 @@ class NodeMaterialObserver {
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {NodeFrame} nodeFrame - The current node frame.
+	 * @param {number} [epoch=nodeFrame.renderId] - The current epoch.
 	 * @return {number} The refresh type, see {@link RenderObjectRefreshType}.
 	 */
-	needsRefresh( renderObject, nodeFrame ) {
+	needsRefresh( renderObject, nodeFrame, epoch = nodeFrame.renderId ) {
 
 		if ( this.hasUnknownNode( renderObject ) || this.hasAnimation || this.hasDynamicInstancing( renderObject.object ) || nthDecal( renderObject.object, 0 ) !== null || this.firstInitialization( renderObject ) || this.needsVelocity( nodeFrame.renderer ) )
 			return RenderObjectRefreshType.FULL;
@@ -1268,13 +1283,14 @@ class NodeMaterialObserver {
 		if ( this.renderId !== renderId ) {
 
 			this.renderId = renderId;
-			this.sceneVersion = this.getSceneVersion( renderObject, nodeFrame );
 
 			// no early out here. instead, use the equals() code path below so the internal cache state gets synched
 
 			refreshType = RenderObjectRefreshType.SHARED;
 
 		}
+
+		this.updateSceneVersion( renderObject, epoch );
 
 		// bindings might refer to per-target resources so a target switch needs a full refresh
 
@@ -1305,9 +1321,9 @@ class NodeMaterialObserver {
 		if ( isStatic || isBundle )
 			return refreshType;
 
-		const lightsData = this.getLights( renderObject.lightsNode, renderId );
+		const lightsData = this.getLights( renderObject.lightsNode, epoch );
 
-		if ( this.equals( renderObject, lightsData, renderId ) === false ) {
+		if ( this.equals( renderObject, lightsData, epoch ) === false ) {
 
 			refreshType = RenderObjectRefreshType.FULL;
 

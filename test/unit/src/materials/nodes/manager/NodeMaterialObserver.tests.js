@@ -2,7 +2,7 @@ import { BoxGeometry, DirectionalLight, Mesh, MeshBasicMaterial, Scene } from '.
 import NodeMaterialObserver from '../../../../../../src/materials/nodes/manager/NodeMaterialObserver.js';
 
 const output = {};
-const renderer = { getRenderTarget: () => output };
+const renderer = { getRenderTarget: () => output, getMRT: () => null };
 
 function createRenderObject( lights = [] ) {
 
@@ -11,10 +11,13 @@ function createRenderObject( lights = [] ) {
 	return {
 		object, renderer, geometry: object.geometry, material: object.material, scene: new Scene(),
 		lightsNode: { getBuiltinLights: () => lights }, context: { width: 1, height: 1 },
-		_geometries: { attributes: { disposeVersion: 0 } }, kind: 0, bundle: null, monitorData: null
+		_geometries: { attributes: { disposeVersion: 0 } }, _sourceMaterial: null, version: 0, getDynamicCacheKey: () => 0,
+		getNodeBuilderState: () => ( { isObserved: true } ), kind: 0, bundle: null, monitorData: null
 	};
 
 }
+
+const createObserver = ( { object, material } ) => new NodeMaterialObserver( { object, material, context: {} } );
 
 function createLight() {
 
@@ -33,7 +36,7 @@ export default QUnit.module( 'Materials', () => {
 
 			const lights = [ createLight() ];
 			const renderObject = createRenderObject( lights );
-			const observer = new NodeMaterialObserver( { object: renderObject.object, material: renderObject.material, context: {} } );
+			const observer = createObserver( renderObject );
 
 			let renderId = 0;
 			const isEqual = () => observer.equals( renderObject, observer.getLights( renderObject.lightsNode, ++ renderId ), renderId );
@@ -48,6 +51,26 @@ export default QUnit.module( 'Materials', () => {
 			lights.pop();
 			assert.false( isEqual(), 'removed' );
 			assert.true( isEqual(), 'unchanged after it was removed' );
+
+		} );
+
+		QUnit.test( 'custom code changes a material during a render call', ( assert ) => {
+
+			const renderObject = createRenderObject();
+			const observer = createObserver( renderObject );
+			const renderId = 1;
+
+			observer.needsRefresh( renderObject, { renderer, renderId } );
+			observer.needsRefresh( renderObject, { renderer, renderId } );
+			assert.true( observer.isUnchanged( renderObject, renderId, renderId ), 'first epoch' );
+			assert.true( observer.isUnchanged( renderObject, renderId, 2 ), 'callback without a change' );
+
+			renderObject.material.color.set( 0xff0000 );
+			assert.true( observer.isUnchanged( renderObject, renderId, 2 ), 'checked once per epoch' );
+			assert.false( observer.isUnchanged( renderObject, renderId, 3 ), 'callback with a change' );
+
+			observer.needsRefresh( renderObject, { renderer, renderId }, 3 );
+			assert.true( observer.isUnchanged( renderObject, renderId, 3 ), 'refreshed' );
 
 		} );
 

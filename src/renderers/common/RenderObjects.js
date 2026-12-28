@@ -246,19 +246,22 @@ class RenderObjects {
 			renderObject.context === renderContext && renderObject.lightsNode === lightsNode && renderObject.passId === passId &&
 			renderObject._sourceMaterial === this.renderer._currentSourceMaterial ) {
 
-			// nothing can change until the next render call or the next epoch
-			if ( renderObject.renderId === renderId && renderObject.epoch === epoch && renderObject.copy === 0 ) return renderObject.isShareable === true ? renderObject : null;
+			// nothing can change until the next epoch
+			if ( renderObject.epoch === epoch && renderObject.copy === 0 ) return renderObject.isShareable === true ? renderObject : null;
 
-			// it can be drawn without an update
+			renderObject.object = object;
+			renderObject.camera = camera;
 
-			if ( epoch === 0 && ( renderObject.tableVersion === objectTable.version || renderObject.getNodeBuilderState().isObserved === true ) &&
-				renderObject.getMonitor().isUnchanged( renderObject, renderId ) === true && renderObject.isShareable === true ) {
+			// it can be drawn without an update, even if another epoch already uses its bindings
 
-				renderObject.object = object;
-				renderObject.camera = camera;
+			if ( ( ( epoch === renderId && renderObject.tableVersion === objectTable.version ) || renderObject.getNodeBuilderState().isObserved === true ) &&
+				renderObject.getMonitor().isUnchanged( renderObject, renderId, epoch ) === true && renderObject.isShareable === true ) {
+
+				// the number of copies this render call already uses must not get lost
+				if ( renderObject.renderId !== renderId ) renderObject.copy = 0;
+
 				renderObject.renderId = renderId;
-				renderObject.epoch = 0;
-				renderObject.copy = 0;
+				renderObject.epoch = epoch;
 
 				return renderObject;
 
@@ -300,9 +303,10 @@ class RenderObjects {
 
 		if ( renderObject.copy === 0 ) return renderObject;
 
-		// the bindings of the first render object are already used by a draw call, so they can't be updated anymore
+		// the bindings of the first render object are already used by a draw call, so they can't be updated anymore.
+		// a callback can change the side without a new version of the material, but the shader depends on it
 
-		return this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ renderObject.copy }`, kind );
+		return this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ renderObject.copy }-${ material.side }`, kind );
 
 	}
 

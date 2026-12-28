@@ -46,7 +46,7 @@ const _drawingBufferSize = /*@__PURE__*/ new Vector2();
 const _screen = /*@__PURE__*/ new Vector4();
 const _vector4 = /*@__PURE__*/ new Vector4();
 
-// Unique for all renderers, because they check the changes of shared materials and geometries once per render ID.
+// Unique for all renderers, because they check the changes of shared materials and geometries once per ID.
 let _renderId = 0;
 
 const _shadowSide = { [ FrontSide ]: BackSide, [ BackSide ]: FrontSide, [ DoubleSide ]: DoubleSide };
@@ -2520,6 +2520,7 @@ class Renderer {
 
 			// the nested render call can have custom code
 			objectTable.stale = true;
+			objectTable.epoch = ++ _renderId;
 
 		}
 
@@ -2549,7 +2550,7 @@ class Renderer {
 		// a context can replace every node of a shader
 		if ( Object.keys( this.contextNode.value ).length > 0 ) return;
 
-		const needsUpload = objectTable.begin( renderList );
+		const needsUpload = objectTable.begin( renderList, this._nodes.nodeFrame.renderId );
 
 		if ( objectTable.enabled === true ) {
 
@@ -4117,7 +4118,7 @@ class Renderer {
 
 				objectTable.run = null;
 
-				if ( hasCallback( object ) === true ) objectTable.epoch ++;
+				if ( hasCallback( object ) === true ) objectTable.epoch = ++ _renderId;
 
 			}
 
@@ -4626,7 +4627,7 @@ class Renderer {
 
 		if ( objectTable.stale === true && this._updateRun( objectTable ) === false ) return false;
 
-		const { run } = objectTable;
+		const { run, epoch } = objectTable;
 		const { renderId } = this._nodes.nodeFrame;
 		const renderObject = this._objects.getShared( objectTable, renderId, object, material, scene, camera, lightsNode, this._currentRenderContext, clippingContext, passId );
 
@@ -4639,17 +4640,17 @@ class Renderer {
 
 		if ( renderObject.renderId !== renderId ) {
 
-			refreshType = this._nodes.needsRefresh( renderObject );
+			refreshType = this._nodes.needsRefresh( renderObject, epoch );
 
-			if ( objectTable.epoch > 0 || ( renderObject.tableVersion !== objectTable.version && renderObject.getNodeBuilderState().isObserved === false ) ) refreshType = RenderObjectRefreshType.FULL;
+			if ( renderObject.tableVersion !== objectTable.version && renderObject.getNodeBuilderState().isObserved === false ) refreshType = RenderObjectRefreshType.FULL;
 
 			this._refreshRenderObject( renderObject, refreshType );
 
-			// the nodes can start a nested render call
-			if ( objectTable.stale === true && this._updateRun( objectTable ) === false ) return false;
-
 			renderObject.renderId = renderId;
 			renderObject.tableVersion = objectTable.version;
+
+			// the nodes can start a nested render call, whose custom code can change everything that was checked
+			if ( objectTable.epoch !== epoch ) return this._renderRun( ...arguments );
 
 		}
 
@@ -4735,7 +4736,8 @@ class Renderer {
 
 		if ( run === null ) return [ this._objects.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) ];
 
-		const renderObject = this._objects.getShared( { run, epoch: 0, version: null }, this._nodes.nodeFrame.renderId, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
+		const { renderId } = this._nodes.nodeFrame;
+		const renderObject = this._objects.getShared( { run, epoch: renderId, version: null }, renderId, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
 
 		if ( renderObject !== null ) return [ renderObject ];
 

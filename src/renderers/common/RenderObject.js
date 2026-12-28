@@ -402,9 +402,9 @@ class RenderObject {
 		 * The epoch of the object table in which the shared render object was used, see {@link ObjectTable#epoch}.
 		 *
 		 * @type {number}
-		 * @default 0
+		 * @default -1
 		 */
-		this.epoch = 0;
+		this.epoch = - 1;
 
 		/**
 		 * The index of the copy that is used in the epoch.
