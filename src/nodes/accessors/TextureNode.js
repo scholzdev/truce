@@ -13,7 +13,6 @@ import { getTextureType, hash } from '../core/NodeUtils.js';
 import { Compatibility, GreaterCompare, GreaterEqualCompare, IntType, LessCompare, LessEqualCompare, NearestFilter, UnsignedIntType } from '../../constants.js';
 
 import { Texture } from '../../textures/Texture.js';
-import { warnOnce } from '../../utils.js';
 
 import NodeError from '../core/NodeError.js';
 import StackTrace from '../core/StackTrace.js';
@@ -341,17 +340,14 @@ class TextureNode extends UniformNode {
 	}
 
 	/**
-	 * This method has no effect.
+	 * This method has been removed.
 	 *
 	 * @deprecated Use {@link textureMatrix} to transform explicit UVs instead.
-	 * @param {boolean} value - The previous UV matrix setting.
-	 * @return {TextureNode} A reference to this node.
+	 * @throws {Error} Always, because the texture would not look as intended.
 	 */
 	setUpdateMatrix( /* value */ ) {
 
-		warnOnce( 'TSL: "TextureNode.setUpdateMatrix()" is deprecated and has no effect. Use "textureMatrix()" to transform explicit UVs instead.' ); // @deprecated r188
-
-		return this;
+		throw new NodeError( 'THREE.TSL: "setUpdateMatrix()" of a texture node has been removed. Use "textureMatrix()" to transform explicit UVs.', new StackTrace() ); // @deprecated r188
 
 	}
 
@@ -495,9 +491,7 @@ class TextureNode extends UniformNode {
 
 				} else {
 
-					compareNode = this.compareNode;
-
-					warnOnce( 'TSL: Only "LessCompare", "LessEqualCompare", "GreaterCompare" and "GreaterEqualCompare" are supported for depth texture comparison fallback.' );
+					throw new NodeError( 'THREE.TSL: This device can only compare the values of a depth texture with LessCompare, LessEqualCompare, GreaterCompare or GreaterEqualCompare.', this.stackTrace );
 
 				}
 

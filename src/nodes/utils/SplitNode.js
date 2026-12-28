@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+import NodeError from '../core/NodeError.js';
 import { vectorComponents } from '../core/constants.js';
 
 const _stringVectorComponents = vectorComponents.join( '' );
@@ -118,6 +119,16 @@ class SplitNode extends Node {
 			let type = null;
 
 			const componentsLength = this.getVectorLength();
+
+			// a color without alpha is opaque, so only the fourth component of a vector with three is allowed
+
+			const lastComponent = Math.max( ...Array.from( this.components, ( component ) => vectorComponents.indexOf( component ) ) );
+
+			if ( lastComponent >= nodeTypeLength && ! ( nodeTypeLength === 3 && lastComponent === 3 ) ) {
+
+				throw new NodeError( `THREE.TSL: ".${ this.components }" does not exist, because the type of this node is "${ node.getNodeType( builder ) }".`, this.stackTrace );
+
+			}
 
 			if ( componentsLength >= nodeTypeLength ) {
 

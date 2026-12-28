@@ -1,5 +1,6 @@
 import OutputStructNode from './OutputStructNode.js';
-import { nodeProxy, vec4 } from '../tsl/TSLBase.js';
+import NodeError from './NodeError.js';
+import { nodeProxy } from '../tsl/TSLBase.js';
 import { MaterialBlending, NoBlending } from '../../constants.js';
 import BlendMode from '../../renderers/common/BlendMode.js';
 import Color4 from '../../renderers/common/Color4.js';
@@ -186,7 +187,14 @@ class MRTNode extends OutputStructNode {
 
 		for ( let i = 0; i < textures.length; i ++ ) {
 
-			const outputNode = outputNodes[ textures[ i ].name ] || vec4( 0 );
+			const { name } = textures[ i ];
+			const outputNode = outputNodes[ name ];
+
+			if ( outputNode === undefined ) {
+
+				throw new NodeError( `THREE.TSL: The texture ${ i } of the render target has the name "${ name }", but mrt() has no output with this name. It has: ${ Object.keys( outputNodes ).join( ', ' ) }.`, this.stackTrace );
+
+			}
 
 			members[ i ] = outputNode.convert( builder.getOutputType( i ) );
 

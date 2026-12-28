@@ -267,7 +267,9 @@ class LightsNode extends Node {
 
 					if ( lightNodeClass === undefined ) {
 
-						throw new Error( `THREE.LightsNode: The renderer does not know how a ${ light.type }${ light.name ? ` "${ light.name }"` : '' } shines. Assign a node to its class with registerNode().` );
+						const solution = light.isLightProbe === true ? 'Use a LightProbeGrid or scene.environment instead.' : 'Assign a node to its class with registerNode().';
+
+						throw new Error( `THREE.LightsNode: The renderer does not know how a ${ light.type }${ light.name ? ` "${ light.name }"` : '' } shines. ${ solution }` );
 
 					}
 
