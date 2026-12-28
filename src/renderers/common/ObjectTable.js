@@ -21,6 +21,10 @@ const MIRRORED = 4;
 export const CAST_SHADOW = 8;
 export const PLAIN = 16;
 
+// Every object of a shadow pass gives its values to the material of the pass, see `Renderer.renderObject()`.
+
+const OVERRIDDEN_PROPERTIES = [ 'alphaMap', 'alphaTest', 'displacementMap', 'displacementScale', 'displacementBias' ];
+
 const { onBeforeRender, onAfterRender, onBeforeShadow, onAfterShadow } = Object3D.prototype;
 
 const _normalMatrix = /*@__PURE__*/ new Matrix3();
@@ -73,6 +77,7 @@ export function analyzeObjectAccess( builder, state, frame ) {
 
 	const { material, renderer } = frame;
 	const { observer } = state;
+	const isObserved = ( property ) => observer.refreshUniforms.includes( property ) && ( material.isShadowPassMaterial !== true || OVERRIDDEN_PROPERTIES.includes( property ) === false );
 	const observedNodes = new Set();
 	const textureUniforms = new Set();
 
@@ -102,7 +107,7 @@ export function analyzeObjectAccess( builder, state, frame ) {
 
 		}
 
-		if ( node.updateReference( frame ) === material && ( node.property === undefined || observer.refreshUniforms.includes( node.property ) ) ) {
+		if ( node.updateReference( frame ) === material && ( node.property === undefined || isObserved( node.property ) ) ) {
 
 			uniforms.forEach( ( uniform ) => observedNodes.add( uniform ) );
 

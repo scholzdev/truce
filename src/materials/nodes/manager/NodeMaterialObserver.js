@@ -269,6 +269,7 @@ class NodeMaterialObserver {
 				materialVersion: this.getMaterialData( renderObject.material )._version,
 				sceneVersion: 0,
 				side: renderObject.material.side,
+				transparent: renderObject.material.transparent,
 				attributesDisposeVersion: renderObject._geometries.attributes.disposeVersion,
 				// the object table of a shared render object holds the values of its objects
 				worldMatrix: renderObject.kind === null ? object.matrixWorld.clone() : null,
@@ -1204,6 +1205,19 @@ class NodeMaterialObserver {
 	}
 
 	/**
+	 * Whether the nodes of a render object can have values the observer doesn't know. The nodes of a render
+	 * object that is shared with the object table were already analyzed.
+	 *
+	 * @param {RenderObject} renderObject - The render object.
+	 * @return {boolean} Whether there can be unknown values or not.
+	 */
+	hasUnknownNode( renderObject ) {
+
+		return this.hasNode === true && ( renderObject.kind === null || renderObject.getNodeBuilderState().isObserved === false );
+
+	}
+
+	/**
 	 * Whether nothing changed since the last refresh of a render object that is shared with the object table.
 	 * This is a short version of {@link NodeMaterialObserver#needsRefresh} that only compares versions. The
 	 * first render object of a render call always has to take the long way.
@@ -1214,13 +1228,14 @@ class NodeMaterialObserver {
 	 */
 	isUnchanged( renderObject, renderId ) {
 
-		if ( this.renderId !== renderId || this.hasNode === true ) return false;
+		if ( this.renderId !== renderId || this.hasUnknownNode( renderObject ) ) return false;
 
-		const { material, geometry } = renderObject;
+		const { material, geometry, _sourceMaterial } = renderObject;
 		const renderObjectData = this.renderObjects.get( renderObject );
 
 		if ( renderObjectData === undefined || renderObjectData.sceneVersion !== this.sceneVersion ||
-			renderObjectData.side !== material.side || renderObject.version !== material.version ) return false;
+			renderObjectData.side !== material.side || renderObjectData.transparent !== material.transparent || renderObject.version !== material.version ||
+			( _sourceMaterial !== null && renderObject.sourceMaterialVersion !== _sourceMaterial.version ) ) return false;
 
 		const { materialData, geometryData } = renderObjectData;
 
@@ -1240,7 +1255,7 @@ class NodeMaterialObserver {
 	 */
 	needsRefresh( renderObject, nodeFrame ) {
 
-		if ( this.hasNode || this.hasAnimation || this.hasDynamicInstancing( renderObject.object ) || nthDecal( renderObject.object, 0 ) !== null || this.firstInitialization( renderObject ) || this.needsVelocity( nodeFrame.renderer ) )
+		if ( this.hasUnknownNode( renderObject ) || this.hasAnimation || this.hasDynamicInstancing( renderObject.object ) || nthDecal( renderObject.object, 0 ) !== null || this.firstInitialization( renderObject ) || this.needsVelocity( nodeFrame.renderer ) )
 			return RenderObjectRefreshType.FULL;
 
 		const { renderId } = nodeFrame;
@@ -1300,6 +1315,7 @@ class NodeMaterialObserver {
 
 		renderObjectData.sceneVersion = this.sceneVersion;
 		renderObjectData.side = renderObject.material.side;
+		renderObjectData.transparent = renderObject.material.transparent;
 
 		return refreshType;
 
