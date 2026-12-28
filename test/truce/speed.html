@@ -18,7 +18,7 @@ const scenes = {
 	'10,000 of 100 kinds, still, camera moves': { count: 10000, geometries: 100, materials: 20 },
 	'3,000 equal, moving, shadows': { count: 3000, geometries: 1, materials: 1, moving: true, shadows: true },
 	'200 with 50,000 vertices each, moving': { count: 200, geometries: 20, materials: 20, moving: true, dense: true }, // 44 MB of buffers
-	'400 walls behind each other, camera moves': { count: 400, geometries: 1, materials: 400, walls: true }
+	'400 walls behind each other, farthest first': { count: 400, geometries: 1, materials: 400, walls: true }
 };
 
 window.measure = async ( name, warmup, frames ) => {
@@ -42,14 +42,22 @@ window.measure = async ( name, warmup, frames ) => {
 
 	const geometry = Array.from( { length: geometries }, () => dense ? new THREE.TorusKnotGeometry( 1 + random(), 0.4, 624, 80 ) : new THREE.BoxGeometry( 0.5 + random(), 0.5 + random(), 0.5 + random() ) );
 	const material = Array.from( { length: materials }, () => new THREE.MeshStandardMaterial( { color: new THREE.Color( 0.3 + random() * 0.7, 0.3 + random() * 0.7, 0.3 + random() * 0.7 ), roughness: 0.3 + random() * 0.7 } ) );
+	if ( walls ) {
+
+		// the worst case for a sort by material: every wall has its own, in the wrong order, and a slow shader
+		for ( let i = 0; i < count; i ++ ) material[ i ] = new THREE.MeshPhysicalMaterial( { color: material[ i ].color, roughness: 0.5, clearcoat: 1, sheen: 1 } );
+		for ( let i = 0; i < 6; i ++ ) scene.add( new THREE.PointLight( 0xffffff, 500 ).translateX( i * 20 - 50 ).translateZ( 50 ) );
+
+	}
+
 	const side = Math.ceil( Math.sqrt( count ) );
 
 	const meshes = Array.from( { length: count }, ( _, i ) => {
 
-		const mesh = new THREE.Mesh( geometry[ i % geometries ], material[ Math.floor( i / 7 ) % materials ] );
+		const mesh = new THREE.Mesh( geometry[ i % geometries ], material[ ( walls ? i : Math.floor( i / 7 ) ) % materials ] );
 		mesh.position.set( ( i % side / side - 0.5 ) * 150, ( Math.floor( i / side ) / side - 0.5 ) * 85, random() * 10 );
 		mesh.rotation.set( random() * 6, random() * 6, 0 );
-		if ( walls ) mesh.position.set( 0, 0, - random() * 100 ), mesh.rotation.set( 0, 0, 0 ), mesh.scale.set( 1000, 1000, 0.1 );
+		if ( walls ) mesh.position.set( 0, 0, i / count * 100 - 100 ), mesh.rotation.set( 0, 0, 0 ), mesh.scale.set( 1000, 1000, 0.1 );
 		mesh.castShadow = mesh.receiveShadow = shadows;
 		mesh.zLayer = 0;
 		scene.add( mesh );
