@@ -4,7 +4,7 @@ import { NodeUpdateType } from '../core/constants.js';
 import { context } from '../tsl/TSLBase.js';
 import { mergeContext } from '../core/NodeUtils.js';
 import { uniform } from '../core/UniformNode.js';
-import { viewZToOrthographicDepth, depthToViewZ } from './ViewportDepthNode.js';
+import { viewZToOrthographicDepth, depthToViewZ, viewDepth } from './ViewportDepthNode.js';
 
 import { HalfFloatType, FloatType, DepthStencilFormat, UnsignedInt248Type } from '../../constants.js';
 import { Vector2 } from '../../math/Vector2.js';
@@ -409,6 +409,14 @@ class PassNode extends Node {
 		this._viewZNodes = {};
 
 		/**
+		 * A dictionary holding the internal view depth nodes.
+		 *
+		 * @private
+		 * @type {Object}
+		 */
+		this._viewDepthNodes = {};
+
+		/**
 		 * A dictionary holding the texture data of the previous frame.
 		 * Used for computing velocity/motion vectors.
 		 *
@@ -764,7 +772,31 @@ class PassNode extends Node {
 	}
 
 	/**
-	 * Returns a viewZ node of this pass.
+	 * Returns a node of this pass with the distance of the scene in metres, see {@link viewDepth}.
+	 *
+	 * ```js
+	 * const fogFactor = scenePass.getViewDepthNode().smoothstep( 10, 50 );
+	 * ```
+	 *
+	 * @param {string} [name='depth'] - The output name to get the view depth node for. In most cases the default `'depth'` can be used however the parameter exists for custom depth outputs.
+	 * @return {Node<float>} The view depth node.
+	 */
+	getViewDepthNode( name = 'depth' ) {
+
+		let viewDepthNode = this._viewDepthNodes[ name ];
+
+		if ( viewDepthNode === undefined ) {
+
+			this._viewDepthNodes[ name ] = viewDepthNode = viewDepth( this.getTextureNode( name ) );
+
+		}
+
+		return viewDepthNode;
+
+	}
+
+	/**
+	 * Returns a viewZ node of this pass. The values are negative in front of the camera.
 	 *
 	 * @param {string} [name='depth'] - The output name to get the viewZ node for. In most cases the default `'depth'` can be used however the parameter exists for custom depth outputs.
 	 * @return {Node} The viewZ node.
@@ -787,7 +819,7 @@ class PassNode extends Node {
 	}
 
 	/**
-	 * Returns a linear depth node of this pass.
+	 * Returns a linear depth node of this pass. The values are in the `[0, 1]` range (near to far).
 	 *
 	 * @param {string} [name='depth'] - The output name to get the linear depth node for. In most cases the default `'depth'` can be used however the parameter exists for custom depth outputs.
 	 * @return {Node} The linear depth node.

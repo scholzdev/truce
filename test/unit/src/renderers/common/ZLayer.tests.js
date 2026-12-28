@@ -144,7 +144,7 @@ async function testTouchingObjects( assert, renderer, { scene, camera, getColor 
 }
 
 // The fallback of the WebGL 2 backend for browsers without EXT_clip_control. Returns null if there is no WebGL 2.
-async function createLogarithmicRenderer() {
+export async function createLogarithmicRenderer() {
 
 	const { WebGL2RenderingContext } = globalThis;
 

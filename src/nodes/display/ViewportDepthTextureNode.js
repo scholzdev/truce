@@ -51,7 +51,8 @@ class ViewportDepthTextureNode extends ViewportTextureNode {
 export default ViewportDepthTextureNode;
 
 /**
- * TSL function for a viewport depth texture node.
+ * TSL function for a viewport depth texture node. It returns the values of the depth buffer, which is
+ * reversed (`1` at the near plane) or logarithmic. Use {@link viewDepth} to convert them to metres.
  *
  * @tsl
  * @function

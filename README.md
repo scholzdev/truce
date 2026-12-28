@@ -73,7 +73,10 @@ To convert existing code, give every object that is added to a scene a `zLayer`.
 ## Known limits
 
 - The protection only works with `WebGPURenderer`. `WebGLRenderer` ignores `zLayer` and decals.
-- Shaders that read the raw depth have to expect 1 at the near plane and 0 at the far plane.
+- The raw depth in a shader is 1 at the near plane and 0 at the far plane, or logarithmic. Use `viewDepth()` from `three/tsl`, which always returns metres, and `scenePass.getViewDepthNode()` in post-processing:
+  ```js
+  const water = viewDepth( viewportDepthTexture() ).sub( viewDepth() ); // metres between the surface and the ground
+  ```
 - Decals are lost in `toJSON()`.
 - WebXR was only tested with a simulated headset.
 

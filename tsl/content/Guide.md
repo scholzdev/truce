@@ -4089,7 +4089,14 @@ Viewport nodes return values and textures representing the screen-space viewport
 
 ### Depth
 
-::: api viewportLinearDepth : float - Returns the linear (orthographic) depth value of the current fragment. :::
+::: api viewDepth( depth?, camera? ) : float - Returns how far something is away from the camera along its view direction, in world units (metres). Without parameters, it is the distance of the surface that is drawn. Works with every camera and depth buffer type.
+- **depth**: `float` - (Optional) The depth buffer value, e.g. `viewportDepthTexture()` for the scene behind a transparent object or the depth texture of a pass.
+- **camera**: `Camera` - (Optional) The camera that has drawn the depth. Only required for the depth texture of a render target that was drawn with another camera.
+:::
+
+> AI: Prefer `viewDepth()`, or `pass.getViewDepthNode()` in post-processing, over manual conversions like `linearDepth().mul( cameraFar.sub( cameraNear ) )` or `depthToViewZ( depth, near, far, camera ).negate()` to get distances in world units.
+
+::: api viewportLinearDepth : float - Returns the linear depth in the `[0, 1]` range (near to far) of the scene behind the current fragment. :::
 
 ::: api viewportDepthTexture( uv?, level? ) - Returns the depth texture of the current viewport for screen-space depth evaluation and volume effects.
 - **uv**: `Node` - (Optional) Coordinate node used for sampling the depth texture. Defaults to `screenUV`.
@@ -4153,7 +4160,7 @@ model.material.transparent = true;
 
 ```tsl depthVolumeExample
 import 'scenes/shaderball';
-import { color, normalLocal, positionLocal, modelNormalMatrix, viewportUV, viewportSharedTexture, positionView, positionViewDirection, viewportLinearDepth, linearDepth, cameraNear, cameraFar } from 'three/tsl';
+import { color, normalLocal, positionLocal, modelNormalMatrix, viewportUV, viewportSharedTexture, viewportDepthTexture, viewDepth, positionView, positionViewDirection } from 'three/tsl';
 import { hashBlur } from 'three/addons/tsl/display/hashBlur.js';
 
 // 1. Isolate high-frequency surface details by subtracting
@@ -4169,7 +4176,7 @@ const distance = positionView.negate().dot( positionViewDirection );
 const refractedUV = viewportUV.add( detailNormalView.xy.mul( 0.4 ).div( distance ) );
 
 // 4. Calculate the distance (thickness) between the surface and the background in actual scene units
-const thickness = viewportLinearDepth.sub( linearDepth() ).mul( cameraFar.sub( cameraNear ) );
+const thickness = viewDepth( viewportDepthTexture() ).sub( viewDepth() );
 
 // 5. Compute the blur amount based on depth (objects further behind look blurrier)
 const blurAmount = thickness.mul( 0.025 ).clamp( 0.0, 0.12 );
@@ -4805,6 +4812,8 @@ This is the cornerstone of post-processing pipelines and compositing in WebGPU: 
 ::: api pass.getLinearDepthNode() : Node - Returns the linear depth (normalized 0 to 1) from the pass's depth buffer. :::
 
 ::: api pass.getViewZNode() : Node - Returns the view-space Z depth node from the pass's depth buffer. :::
+
+::: api pass.getViewDepthNode() : Node - Returns the distance of the scene along the view direction in world units (metres), see [viewDepth](#viewport). :::
 
 ::: api pass.setResolutionScale( scale ) - Sets a multiplier for the pass resolution relative to the renderer size (e.g. `0.5` for half resolution). :::
 
