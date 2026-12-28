@@ -5,7 +5,7 @@
  */
 import { Material, LineBasicMaterial, LineDashedMaterial, NoBlending, warnOnce, MeshNormalMaterial, SRGBColorSpace, RenderTarget, CubeTexture, BoxGeometry, BackSide, Mesh, Scene, LinearMipmapLinearFilter, LinearFilter, CubeCamera, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeReflectionMapping, CubeRefractionMapping, warn, AddOperation, MixOperation, MultiplyOperation, MeshBasicMaterial, MeshLambertMaterial, MeshPhongMaterial, MeshStandardMaterial, MeshPhysicalMaterial, MeshToonMaterial, MeshMatcapMaterial, SpriteMaterial, PointsMaterial, Vector2, ShadowMaterial, WebGLCoordinateSystem, Vector3, DataTexture, RGBAFormat, FloatType, Matrix4, Matrix3, hasCallback, nthDecal, DynamicDrawUsage, Uint32BufferAttribute, Uint16BufferAttribute, error, ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType, IntType, UnsignedIntType, AlphaFormat, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, getByteLength, NormalBlending, LessEqualDepth, LessDepth, DoubleSide, Vector4, DepthTexture, ColorManagement, SRGBTransfer, SphereGeometry, Color, Matrix2, LinearMipmapNearestFilter, NearestMipmapLinearFilter, REVISION, Data3DTexture, Texture, Plane, EventDispatcher, PerspectiveCamera, ArrayCamera, PlaneGeometry, FrontSide, CustomBlending, AddEquation, ZeroFactor, CylinderGeometry, Quaternion, WebXRController, toNormalizedProjectionMatrix, toReversedProjectionMatrix, RAD2DEG, FramebufferTexture, Frustum, FrustumArray, getZLayer, LinearSRGBColorSpace, floorPowerOfTwo, NoToneMapping, PCFShadowMap, PCFSoftShadowMap, RenderObjectRefreshType, VSMShadowMap, yieldToMain, NoColorSpace, createCanvasElement, RGBAIntegerFormat, MaxEquation, MinEquation, ReverseSubtractEquation, SubtractEquation, OneMinusConstantAlphaFactor, ConstantAlphaFactor, OneMinusConstantColorFactor, ConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, DstAlphaFactor, DstColorFactor, SrcAlphaSaturateFactor, SrcAlphaFactor, SrcColorFactor, OneFactor, CullFaceNone, CullFaceBack, CullFaceFront, MaterialBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, AlwaysDepth, NeverDepth, ReversedDepthFuncs, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NearestMipmapNearestFilter, NearestFilter, NotEqualCompare, GreaterCompare, GreaterEqualCompare, EqualCompare, LessEqualCompare, LessCompare, AlwaysCompare, NeverCompare, LinearTransfer, Compatibility, isTypedArray, NotEqualStencilFunc, GreaterStencilFunc, GreaterEqualStencilFunc, EqualStencilFunc, LessEqualStencilFunc, LessStencilFunc, AlwaysStencilFunc, NeverStencilFunc, DecrementWrapStencilOp, IncrementWrapStencilOp, DecrementStencilOp, IncrementStencilOp, InvertStencilOp, ReplaceStencilOp, ZeroStencilOp, KeepStencilOp, WebGPUCoordinateSystem, SpotLight, PointLight, DirectionalLight, RectAreaLight, AmbientLight, HemisphereLight, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, AgXToneMapping, NeutralToneMapping, Group, Loader, FileLoader, MaterialLoader, ObjectLoader } from './three.core.js';
 export { AdditiveAnimationBlendMode, AnimationAction, AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, AnimationUtils, ArcCurve, ArrowHelper, AttachedBindMode, Audio, AudioAnalyser, AudioContext, AudioListener, AudioLoader, AxesHelper, BasicDepthPacking, BasicShadowMap, BatchedMesh, BezierInterpolant, Bone, BooleanKeyframeTrack, Box2, Box3, Box3Helper, BoxHelper, BufferAttribute, BufferGeometry, BufferGeometryLoader, Cache, Camera, CameraHelper, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CircleGeometry, Clock, ColorKeyframeTrack, CompressedArrayTexture, CompressedCubeTexture, CompressedTexture, CompressedTextureLoader, ConeGeometry, Controls, CubeDepthTexture, CubeTextureLoader, CubicBezierCurve, CubicBezierCurve3, CubicInterpolant, CullFaceFrontBack, Curve, CurvePath, CustomToneMapping, Cylindrical, DataArrayTexture, DataTextureLoader, DataUtils, Decal, DefaultLoadingManager, DetachedBindMode, DirectionalLightHelper, DiscreteInterpolant, DodecahedronGeometry, DynamicCopyUsage, DynamicReadUsage, EdgesGeometry, EllipseCurve, Euler, ExternalTexture, ExtrudeGeometry, Float16BufferAttribute, Float32BufferAttribute, Fog, FogExp2, GLBufferAttribute, GLSL1, GLSL3, GridHelper, HTMLTexture, HemisphereLightHelper, IcosahedronGeometry, ImageBitmapLoader, ImageLoader, ImageUtils, InstancedBufferAttribute, InstancedBufferGeometry, InstancedInterleavedBuffer, InstancedMesh, Int16BufferAttribute, Int32BufferAttribute, Int8BufferAttribute, InterleavedBuffer, InterleavedBufferAttribute, Interpolant, InterpolateBezier, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolationSamplingMode, InterpolationSamplingType, KeyframeTrack, LOD, LatheGeometry, Layers, Light, LightProbe, LightShadow, Line, Line3, LineCurve, LineCurve3, LineLoop, LineSegments, LinearInterpolant, LinearMipMapLinearFilter, LinearMipMapNearestFilter, LoaderUtils, LoadingManager, LoopOnce, LoopPingPong, LoopRepeat, MOUSE, MathUtils, MeshDepthMaterial, MeshDistanceMaterial, NearestMipMapLinearFilter, NearestMipMapNearestFilter, NoNormalPacking, NormalAnimationBlendMode, NormalGAPacking, NormalRGPacking, NumberKeyframeTrack, Object3D, ObjectSpaceNormalMap, OctahedronGeometry, OrthographicCamera, Path, PlaneHelper, PointLightHelper, Points, PolarGridHelper, PolyhedronGeometry, PositionalAudio, PropertyBinding, PropertyMixer, QuadraticBezierCurve, QuadraticBezierCurve3, QuaternionKeyframeTrack, QuaternionLinearInterpolant, RGBADepthPacking, RGBDepthPacking, RGDepthPacking, RawShaderMaterial, Ray, Raycaster, RenderTarget3D, RingGeometry, ShaderMaterial, Shape, ShapeGeometry, ShapePath, ShapeUtils, Skeleton, SkeletonHelper, SkinnedMesh, Source, Sphere, Spherical, SphericalHarmonics3, SplineCurve, SpotLightHelper, Sprite, StaticCopyUsage, StaticDrawUsage, StaticReadUsage, StereoCamera, StreamCopyUsage, StreamDrawUsage, StreamReadUsage, StringKeyframeTrack, TOUCH, TangentSpaceNormalMap, TetrahedronGeometry, TextureLoader, TextureSource, TextureUtils, Timer, TimestampQuery, TorusGeometry, TorusKnotGeometry, Triangle, TriangleFanDrawMode, TriangleStripDrawMode, TrianglesDrawMode, TubeGeometry, UVMapping, Uint8BufferAttribute, Uint8ClampedBufferAttribute, Uniform, UniformsGroup, VectorKeyframeTrack, VideoFrameTexture, VideoTexture, WebGL3DRenderTarget, WebGLArrayRenderTarget, WebGLRenderTarget, WireframeGeometry, WrapAroundEnding, ZeroCurvatureEnding, ZeroSlopeEnding, assertNoFights, getConsoleFunction, log, setConsoleFunction } from './three.core.js';
-import { NodeMaterial, float, materialLineDashOffset, materialLineScale, materialLineDashSize, materialLineGapSize, dashSize, gapSize, varying, attribute, varyingProperty, Fn, cameraProjectionMatrix, vec2, vec4, modelViewMatrix, viewport, If, positionGeometry, mix, vec3, materialLineWidth, screenDPR, uv, smoothstep, diffuseColor, viewportOpaqueMipTexture, cameraProjectionMatrixInverse, modelWorldMatrixInverse, cameraWorldMatrix, positionLocal, positionPrevious, materialOpacity, colorSpaceToWorking, packNormalToRGB, normalView, equirectUV, positionWorldDirection, texture, Node, cubeTexture, NodeUpdateType, nodeProxy, LightingNode, materialEnvRotation, materialSpecularStrength, materialReflectivity, negateOnBackSide, normalViewGeometry, materialLightMap, BRDF_Lambert, positionViewDirection, F_Schlick, specularColor, shininess, materialShininess, materialSpecular, iridescenceThickness, iridescenceIOR, metalness, Schlick_to_F0, cameraPosition, positionWorld, normalWorld, roughness, diffuseContribution, specularColorBlended, specularF90, modelWorldMatrix, cameraViewMatrix, ior, thickness, attenuationColor, attenuationDistance, dispersion, transmission, DFGLUT, EON_DirectionalAlbedo, diffuseRoughness, iridescence, EnvironmentBRDF_MultiScattering, BRDF_Sheen, sheenRoughness, sheen, clearcoatNormalView, BRDF_GGX, clearcoatRoughness, retroreflectivity, BRDF_EON, positionView, LTC_Uv, mat3, LTC_Evaluate, bentNormalView, EnvironmentBRDF, clearcoat, pow4, Loop, length, refract, normalize, div, cameraViewport, screenSize, log2, textureBicubicLevel, log, exp, viewportMipTexture, clamp, pmremTexture, renderGroup, isolate, materialEnvIntensity, materialMetalness, materialRoughness, getRoughness, materialIOR, materialSpecularColor, materialSpecularIntensity, min, pow2, materialDiffuseRoughness, materialClearcoat, materialClearcoatRoughness, materialSheen, materialSheenRoughness, materialRetroreflectivity, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialAnisotropy, anisotropy, alphaT, anisotropyT, TBNViewMatrix, anisotropyB, materialTransmission, materialThickness, materialAttenuationDistance, materialAttenuationColor, materialDispersion, materialClearcoatNormal, subBuild, materialReference, matcapUV, reference$1 as reference, materialRotation, rotate, materialPointSize, viewportSize, uniform, property, max, depthToViewZ, cameraNear, cameraFar, Discard, int, Break, LTC_Evaluate_Volume, BasicPointShadowFilter, BasicShadowFilter, VSMShadowFilter, MATRICES_PER_LINE, getMotionMatrix, getShadowMotionVersion, OBJECTS_PER_LINE, TEXELS_PER_OBJECT, getZLayerShift, hashString, hasZLayerShift, hashArray, ChainMap, Color4, backgroundIntensity, backgroundBlurriness, backgroundRotation, normalWorldGeometry, abs, select, textureSize, floor, nodeObject, stack, getTextureType, shaderStages, mergeContext, getTypeFromLength, setCurrentStack, FunctionNode, ParameterNode, isArrayAsParameter, defaultBuildStages, getCurrentStack, texture3D, AnalyticLightNode, lightTargetDirection, lightPosition, lightProjectionUV, getDistanceAttenuation, remap, atan, lightShadowMatrix, sub, acos, saturate, lightViewPosition, StackTrace, hasNodeProperty, textureMatrix, screenUV, reference as reference$1, fog, densityFogFactor, rangeFogFactor, builtin, LightsNode, context, renderOutput, cross, sqrt, inverseSqrt, dot, ggxConvolution, uint, ggxIntegration, sphericalGaussianBlur, InspectorBase, ObjectTableNode, MotionTableNode, highpModelViewMatrix, highpModelNormalViewMatrix, QuadMesh, CodeNode, TextureNode, vectorComponents, NodeAccess, VarNode, ExpressionNode, updatePipelineState, PointLightNode, linearToneMapping, reinhardToneMapping, cineonToneMapping, acesFilmicToneMapping, agxToneMapping, neutralToneMapping, output, StorageBufferAttribute } from './three.nodes.js';
+import { NodeMaterial, float, materialLineDashOffset, materialLineScale, materialLineDashSize, materialLineGapSize, dashSize, gapSize, varying, attribute, varyingProperty, Fn, cameraProjectionMatrix, vec2, vec4, modelViewMatrix, viewport, If, positionGeometry, mix, vec3, materialLineWidth, screenDPR, uv, smoothstep, diffuseColor, viewportOpaqueMipTexture, cameraProjectionMatrixInverse, modelWorldMatrixInverse, cameraWorldMatrix, positionLocal, positionPrevious, materialOpacity, colorSpaceToWorking, packNormalToRGB, normalView, equirectUV, positionWorldDirection, texture, Node, cubeTexture, NodeUpdateType, nodeProxy, LightingNode, materialEnvRotation, materialSpecularStrength, materialReflectivity, negateOnBackSide, normalViewGeometry, materialLightMap, BRDF_Lambert, positionViewDirection, F_Schlick, specularColor, shininess, materialShininess, materialSpecular, iridescenceThickness, iridescenceIOR, metalness, Schlick_to_F0, cameraPosition, positionWorld, normalWorld, roughness, diffuseContribution, specularColorBlended, specularF90, modelWorldMatrix, cameraViewMatrix, ior, thickness, attenuationColor, attenuationDistance, dispersion, transmission, DFGLUT, EON_DirectionalAlbedo, diffuseRoughness, iridescence, EnvironmentBRDF_MultiScattering, BRDF_Sheen, sheenRoughness, sheen, clearcoatNormalView, BRDF_GGX, clearcoatRoughness, retroreflectivity, BRDF_EON, positionView, LTC_Uv, mat3, LTC_Evaluate, bentNormalView, EnvironmentBRDF, clearcoat, pow4, Loop, length, refract, normalize, div, cameraViewport, screenSize, log2, textureBicubicLevel, log, exp, viewportMipTexture, clamp, pmremTexture, renderGroup, isolate, materialEnvIntensity, materialMetalness, materialRoughness, getRoughness, materialIOR, materialSpecularColor, materialSpecularIntensity, min, pow2, materialDiffuseRoughness, materialClearcoat, materialClearcoatRoughness, materialSheen, materialSheenRoughness, materialRetroreflectivity, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialAnisotropy, anisotropy, alphaT, anisotropyT, TBNViewMatrix, anisotropyB, materialTransmission, materialThickness, materialAttenuationDistance, materialAttenuationColor, materialDispersion, materialClearcoatNormal, subBuild, materialReference, matcapUV, reference$1 as reference, materialRotation, rotate, materialPointSize, viewportSize, uniform, property, max, depthToViewZ, cameraNear, cameraFar, Discard, int, Break, LTC_Evaluate_Volume, BasicPointShadowFilter, BasicShadowFilter, VSMShadowFilter, MATRICES_PER_LINE, getMotionMatrix, getShadowMotionVersion, OBJECTS_PER_LINE, TEXELS_PER_OBJECT, getZLayerShift, hashString, hasZLayerShift, hashArray, ChainMap, Color4, backgroundIntensity, backgroundBlurriness, backgroundRotation, normalWorldGeometry, abs, select, textureSize, floor, nodeObject, stack, getTextureType, shaderStages, mergeContext, getTypeFromLength, setCurrentStack, FunctionNode, ParameterNode, isArrayAsParameter, defaultBuildStages, getCurrentStack, texture3D, AnalyticLightNode, lightTargetDirection, lightPosition, lightProjectionUV, isInDistance, getDistanceAttenuation, remap, atan, lightShadowMatrix, sub, acos, saturate, lightViewPosition, StackTrace, hasNodeProperty, textureMatrix, screenUV, reference as reference$1, fog, densityFogFactor, rangeFogFactor, builtin, LightsNode, context, renderOutput, cross, sqrt, inverseSqrt, dot, ggxConvolution, uint, ggxIntegration, sphericalGaussianBlur, InspectorBase, ObjectTableNode, MotionTableNode, highpModelViewMatrix, highpModelNormalViewMatrix, QuadMesh, CodeNode, TextureNode, vectorComponents, NodeAccess, VarNode, ExpressionNode, updatePipelineState, PointLightNode, linearToneMapping, reinhardToneMapping, cineonToneMapping, acesFilmicToneMapping, agxToneMapping, neutralToneMapping, output, StorageBufferAttribute } from './three.nodes.js';
 export { AONode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BarrierNode, BitcastNode, BitcountNode, BlendMode, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ClippingNode, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, ConstNode, ContextNode, ConvertNode, CubeTextureNode, DebugNode, DeferredNode, EventNode, FlipNode, FrontFacingNode, FunctionCallNode, FunctionOverloadingNode, IndexNode, InputNode, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LightingContextNode, LoopNode, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, NodeError, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUtils, NormalMapNode, Object3DNode, OperatorNode, OutputStructNode, OverrideContextNode, PMREMNode, PackFloatNode, Packed4x8IntegerNode, PassNode, PointShadowNode, PointUVNode, PropertyNode, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, RotateNode, SampleNode, SetNode, ShadowBaseNode, ShadowNode, SplitNode, StackNode, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Three_Nodes as TSL, Texture3DNode, TextureSizeNode, ToneMappingNode, ToonOutlinePassNode, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, defaultShaderStages } from './three.nodes.js';
 
 /**
@@ -1543,6 +1543,22 @@ class BasicLightMapNode extends LightingNode {
 class LightingModel {
 
 	/**
+	 * Constructs a new lighting model.
+	 */
+	constructor() {
+
+		/**
+		 * Whether all that {@link LightingModel#direct} does is to add light in proportion to the light color. The
+		 * shader can then skip it for the pixels that a light does not reach.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.isProportional = false;
+
+	}
+
+	/**
 	 * Whether the lighting model is required for the given lights. By default,
 	 * it is skipped if there are no lights.
 	 *
@@ -1932,6 +1948,8 @@ class PhongLightingModel extends BasicLightingModel {
 	constructor( specular = true ) {
 
 		super();
+
+		this.isProportional = true;
 
 		/**
 		 * Whether specular is supported or not. Set this to `false` if you are
@@ -2545,6 +2563,8 @@ class PhysicalLightingModel extends LightingModel {
 	constructor( clearcoat = false, sheen = false, iridescence = false, anisotropy = false, transmission = false, dispersion = false, retroreflection = false, diffuseRoughness = false ) {
 
 		super();
+
+		this.isProportional = true;
 
 		/**
 		 * Whether clearcoat is supported or not.
@@ -5585,6 +5605,96 @@ class Animation {
 
 }
 
+/**
+ * How the bindings of shared render objects are used. WebGPU uploads all values before it draws the first object of a
+ * pass. So if custom code changes a value between two draw calls, the second one needs a copy of the bindings.
+ *
+ * @private
+ */
+class BindingsUse {
+
+	/**
+	 * Constructs a new state.
+	 */
+	constructor() {
+
+		/**
+		 * The render call in which the bindings were used the last time.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.renderId = -1;
+
+		/**
+		 * The epoch in which the current copy is used, see {@link ObjectTable#epoch}.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.epoch = -1;
+
+		/**
+		 * The index of the current copy, `0` for the bindings themselves.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.copy = 0;
+
+		/**
+		 * Whether an object was drawn with the current copy in this render call.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.isDrawn = false;
+
+		/**
+		 * Incremented whenever a value of the bindings changes.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.version = 0;
+
+		/**
+		 * The bindings for each shader. Geometries with other attributes lead to another shader for the same material.
+		 *
+		 * @type {WeakMap<NodeBuilderState,Array<BindGroup>>}
+		 */
+		this.bindings = new WeakMap();
+
+	}
+
+	/**
+	 * Selects the copy for a draw call that updates the bindings. It is another one if an object was already drawn with
+	 * them in a previous epoch.
+	 *
+	 * @param {number} renderId - The ID of the render call.
+	 * @param {number} epoch - The current epoch.
+	 */
+	begin( renderId, epoch ) {
+
+		if ( this.renderId !== renderId ) {
+
+			this.renderId = renderId;
+			this.copy = 0;
+			this.isDrawn = false;
+
+		} else if ( this.epoch !== epoch && this.isDrawn === true ) {
+
+			this.copy ++;
+			this.isDrawn = false;
+
+		}
+
+		this.epoch = epoch;
+
+	}
+
+}
+
 const TEXELS_PER_MATRIX = 4;
 const FLOATS_PER_MATRIX = TEXELS_PER_MATRIX * 4;
 
@@ -6194,6 +6304,14 @@ class ObjectTable {
 		 */
 		this.run = null;
 
+		/**
+		 * How the bindings of the current run are used.
+		 *
+		 * @type {?BindingsUse}
+		 * @default null
+		 */
+		this.bindingsUse = null;
+
 	}
 
 	/**
@@ -6467,7 +6585,7 @@ class ObjectTable {
 
 }
 
-let _id$a = 0;
+let _id$b = 0;
 const _protoKeysCache = new WeakMap();
 const _cacheKeyValues$1 = [ 0, 0, 0, 0, 0, 0 ];
 const _enumProperties = [ 'side', 'blending', 'combine', 'normalMapType' ];
@@ -6565,7 +6683,7 @@ class RenderObject {
 	 */
 	constructor( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, kind = null ) {
 
-		this.id = _id$a ++;
+		this.id = _id$b ++;
 
 		/**
 		 * Renderer component for managing nodes related logic.
@@ -6898,12 +7016,29 @@ class RenderObject {
 		this.checkedRenderId = null;
 
 		/**
-		 * The index of the copy that is used in the epoch.
+		 * How the bindings of the material are used. Only relevant if the render object is shared, see {@link RenderObject#getUse}.
+		 *
+		 * @type {?BindingsUse}
+		 * @default null
+		 */
+		this.materialUse = null;
+
+		/**
+		 * How the bindings of this render object are used.
+		 *
+		 * @private
+		 * @type {?BindingsUse}
+		 * @default null
+		 */
+		this._use = null;
+
+		/**
+		 * The version of the bindings at the last refresh of the shared render object.
 		 *
 		 * @type {number}
-		 * @default 0
+		 * @default -1
 		 */
-		this.copy = 0;
+		this.bindingsVersion = -1;
 
 		/**
 		 * Whether the objects of one draw call can share this render object or not.
@@ -7089,7 +7224,43 @@ class RenderObject {
 	 */
 	getBindings() {
 
-		return this._bindings || ( this._bindings = this.getNodeBuilderState().createBindings( this.renderer._bindings, this.context ) );
+		if ( this._bindings !== null ) return this._bindings;
+
+		const { renderer, context } = this;
+		const nodeBuilderState = this.getNodeBuilderState();
+
+		if ( this.kind !== null && this.getUse() === this.materialUse ) {
+
+			// the ones that another geometry already uses. they are destroyed with their last render object
+
+			const { bindings } = this.materialUse;
+			const materialBindings = bindings.get( nodeBuilderState );
+
+			if ( materialBindings !== undefined && renderer._bindings.isCreated( materialBindings ) === true ) return this._bindings = materialBindings;
+
+			bindings.set( nodeBuilderState, this._bindings = nodeBuilderState.createBindings( renderer._bindings, context ) );
+
+		} else {
+
+			this._bindings = nodeBuilderState.createBindings( renderer._bindings, context );
+
+		}
+
+		return this._bindings;
+
+	}
+
+	/**
+	 * Returns how the bindings of this shared render object are used. If the observer sees all changes of their values, they
+	 * only depend on the material, so all geometries with the same material use the same bindings.
+	 *
+	 * @return {BindingsUse} The state.
+	 */
+	getUse() {
+
+		if ( this._use === null ) this._use = this.getNodeBuilderState().isObserved === true ? this.materialUse : new BindingsUse();
+
+		return this._use;
 
 	}
 
@@ -7756,7 +7927,7 @@ class RenderObject {
 
 const _chainKeys$3 = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
-const _rejectedKeys = [ null, null, null, null ];
+const _materialKeys = [ null, null, null, null ];
 
 // when to look for geometries that are not used anymore, see `_checkGeometries()`
 const NEW_OBJECTS_PER_CHECK = 32;
@@ -7775,6 +7946,28 @@ function isUnshareable( attribute ) {
 	const buffer = attribute.isInterleavedBufferAttribute === true ? attribute.data : attribute;
 
 	return buffer.isInstancedBufferAttribute === true || buffer.isInstancedInterleavedBuffer === true || buffer.usage === DynamicDrawUsage;
+
+}
+
+/**
+ * Lets the renderer compare the values of a shared render object at its first use in an epoch, also if it was already
+ * refreshed in this render call. The refresh itself can lead to a new epoch, for example because of a shadow map.
+ *
+ * @private
+ * @param {RenderObject} renderObject - The render object.
+ * @param {number} epoch - The current epoch.
+ * @return {RenderObject} The render object.
+ */
+function startEpoch( renderObject, epoch ) {
+
+	if ( renderObject.epoch !== epoch ) {
+
+		renderObject.epoch = epoch;
+		renderObject.renderId = -1;
+
+	}
+
+	return renderObject;
 
 }
 
@@ -7919,6 +8112,14 @@ class RenderObjects {
 		 * @type {Array<ChainMap>}
 		 */
 		this._rejectedMaterials = [];
+
+		/**
+		 * How the bindings of the materials are used, by the pass ID of the shared render objects.
+		 *
+		 * @private
+		 * @type {Object<string,ChainMap>}
+		 */
+		this._materialUses = {};
 
 	}
 
@@ -8144,8 +8345,10 @@ class RenderObjects {
 			renderObject.context === renderContext && renderObject.lightsNode === lightsNode && renderObject.passId === passId &&
 			renderObject._sourceMaterial === this.renderer._currentSourceMaterial ) {
 
+			const use = objectTable.bindingsUse = renderObject.getUse();
+
 			// nothing can change until the next epoch
-			if ( renderObject.epoch === epoch && renderObject.copy === 0 ) return renderObject.isShareable === true ? renderObject : null;
+			if ( renderObject.epoch === epoch && use.copy === 0 ) return renderObject.isShareable === true ? renderObject : null;
 
 			renderObject.object = object;
 			renderObject.camera = camera;
@@ -8153,10 +8356,9 @@ class RenderObjects {
 			// it can be drawn without an update, even if another epoch already uses its bindings
 
 			if ( ( ( epoch === renderId && renderObject.tableVersion === objectTable.version ) || renderObject.getNodeBuilderState().isObserved === true ) &&
-				renderObject.getMonitor().isUnchanged( renderObject, renderId, epoch ) === true && renderObject.isShareable === true ) {
+				renderObject.bindingsVersion === use.version && renderObject.getMonitor().isUnchanged( renderObject, renderId, epoch ) === true && renderObject.isShareable === true ) {
 
-				// the number of copies this render call already uses must not get lost
-				if ( renderObject.renderId !== renderId ) renderObject.copy = 0;
+				if ( use.renderId !== renderId || use.isDrawn === false ) use.begin( renderId, epoch );
 
 				renderObject.renderId = renderId;
 				renderObject.epoch = epoch;
@@ -8218,39 +8420,20 @@ class RenderObjects {
 
 		}
 
-		if ( renderObject.renderId !== renderId ) {
+		const use = objectTable.bindingsUse = renderObject.getUse();
 
-			renderObject.epoch = epoch;
-			renderObject.copy = 0;
+		use.begin( renderId, epoch );
 
-		} else if ( renderObject.epoch !== epoch ) {
+		if ( use.copy === 0 ) return startEpoch( renderObject, epoch );
 
-			renderObject.epoch = epoch;
-			renderObject.copy ++;
+		renderObject.epoch = epoch;
 
-		}
+		// a draw call already uses the bindings with other values, so they can't be updated anymore. a callback can change
+		// the side without a new version of the material, but the shader depends on it
 
-		if ( renderObject.copy === 0 ) return renderObject;
+		const copy = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ use.copy }-${ material.side }`, kind );
 
-		// the bindings of the first render object are already used by a draw call, so they can't be updated anymore.
-		// a callback can change the side without a new version of the material, but the shader depends on it
-
-		const getCopy = () => this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ renderObject.copy }-${ material.side }`, kind );
-
-		let copy = getCopy();
-
-		// a new first render object does not know which copies the other epochs of this render call already use
-
-		while ( copy.renderId === renderId && copy.epoch !== epoch ) {
-
-			renderObject.copy ++;
-			copy = getCopy();
-
-		}
-
-		copy.epoch = epoch;
-
-		return copy;
+		return startEpoch( copy, epoch );
 
 	}
 
@@ -8273,16 +8456,45 @@ class RenderObjects {
 
 		const objectMaterial = this.renderer._currentSourceMaterial || material;
 
-		_rejectedKeys[ 0 ] = renderContext;
-		_rejectedKeys[ 1 ] = lightsNode;
-		_rejectedKeys[ 2 ] = material;
-		_rejectedKeys[ 3 ] = objectMaterial;
+		_materialKeys[ 0 ] = renderContext;
+		_materialKeys[ 1 ] = lightsNode;
+		_materialKeys[ 2 ] = material;
+		_materialKeys[ 3 ] = objectMaterial;
 
-		const rejectedState = chainMap.get( _rejectedKeys );
+		const rejectedState = chainMap.get( _materialKeys );
 
-		_rejectedKeys.fill( null );
+		_materialKeys.fill( null );
 
 		return rejectedState !== undefined && rejectedState === this.nodes.getCacheKey( scene, lightsNode ) + objectMaterial.version;
+
+	}
+
+	/**
+	 * Returns how the bindings of a material are used in a pass.
+	 *
+	 * @private
+	 * @param {string} passId - The ID of the pass, with the kind of the objects and the copy.
+	 * @param {Material} material - The material.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @return {BindingsUse} The state.
+	 */
+	_getMaterialUse( passId, material, lightsNode, renderContext ) {
+
+		const chainMap = this._materialUses[ passId ] || ( this._materialUses[ passId ] = new ChainMap() );
+
+		_materialKeys[ 0 ] = renderContext;
+		_materialKeys[ 1 ] = lightsNode;
+		_materialKeys[ 2 ] = material;
+		_materialKeys[ 3 ] = this.renderer._currentSourceMaterial || material; // a shadow pass takes some values from it
+
+		let use = chainMap.get( _materialKeys );
+
+		if ( use === undefined ) chainMap.set( _materialKeys, use = new BindingsUse() );
+
+		_materialKeys.fill( null );
+
+		return use;
 
 	}
 
@@ -8315,6 +8527,7 @@ class RenderObjects {
 
 		this._chainMaps = {};
 		this._rejectedMaterials = [];
+		this._materialUses = {};
 
 	}
 
@@ -8404,6 +8617,8 @@ class RenderObjects {
 			const { _sourceMaterial, initialGeometryCacheKey } = renderObject;
 
 			renderObject.slot = `${ passId }-${ material.id }-${ _sourceMaterial !== null ? _sourceMaterial.id : '' }-${ renderContext.id }-${ initialGeometryCacheKey }`;
+
+			renderObject.materialUse = this._getMaterialUse( passId, material, lightsNode, renderContext );
 
 			this._newObjects ++;
 
@@ -9736,6 +9951,8 @@ class Info {
 
 }
 
+let _id$a = 0;
+
 /**
  * Abstract class for representing pipelines.
  *
@@ -9750,6 +9967,8 @@ class Pipeline {
 	 * @param {string} cacheKey - The pipeline's cache key.
 	 */
 	constructor( cacheKey ) {
+
+		this.id = ++ _id$a;
 
 		/**
 		 * The pipeline's cache key.
@@ -9919,6 +10138,22 @@ class ProgrammableStage {
 		this.usedTimes = 0;
 
 	}
+
+}
+
+const _pipelineOrder = /*@__PURE__*/ new WeakMap();
+
+/**
+ * Returns a number that is the same for materials whose objects were drawn with the same pipeline. The render lists
+ * use it to change the pipeline less often. A material can have several pipelines, then it is one of them.
+ *
+ * @private
+ * @param {Material} material - The material.
+ * @return {number} The number. `0` if the material was not drawn yet.
+ */
+function getPipelineOrder( material ) {
+
+	return _pipelineOrder.get( material ) || 0;
 
 }
 
@@ -10167,6 +10402,10 @@ class Pipelines extends DataMap {
 			//
 
 			data.pipeline = pipeline;
+
+			// the render lists know nothing of the override material of a shadow pass
+
+			if ( renderObject._sourceMaterial === null ) _pipelineOrder.set( renderObject.material, pipeline.id );
 
 		}
 
@@ -10663,7 +10902,31 @@ class Bindings extends DataMap {
 	 */
 	updateForRender( renderObject ) {
 
-		this._updateBindings( this.getForRender( renderObject ) );
+		const isChanged = this._updateBindings( this.getForRender( renderObject ) );
+
+		if ( renderObject.kind !== null ) {
+
+			// other render objects can use the same bindings
+
+			const use = renderObject.getUse();
+
+			if ( isChanged === true ) use.version ++;
+
+			renderObject.bindingsVersion = use.version;
+
+		}
+
+	}
+
+	/**
+	 * Whether the given bindings are used by a render object.
+	 *
+	 * @param {Array<BindGroup>} bindings - The bind groups.
+	 * @return {boolean} Whether the bindings exist or not.
+	 */
+	isCreated( bindings ) {
+
+		return bindings.every( ( bindGroup ) => this.has( bindGroup ) );
 
 	}
 
@@ -10897,6 +11160,7 @@ class Bindings extends DataMap {
 	 *
 	 * @private
 	 * @param {UniformBuffer} binding - The uniform buffer binding.
+	 * @return {boolean} Whether a value has changed.
 	 */
 	_updateUniformBuffer( binding ) {
 
@@ -10910,20 +11174,27 @@ class Bindings extends DataMap {
 
 		if ( binding.updateRanges.length > 0 ) binding.clearUpdateRanges();
 
+		return updated;
+
 	}
 
 	/**
 	 * Updates the given array of bindings.
 	 *
 	 * @param {Array<BindGroup>} bindings - The bind groups.
+	 * @return {boolean} Whether a value of a bind group that is not shared by all objects has changed.
 	 */
 	_updateBindings( bindings ) {
 
+		let isChanged = false;
+
 		for ( const bindGroup of bindings ) {
 
-			this._update( bindGroup, bindings );
+			if ( this._update( bindGroup, bindings ) === true && bindGroup.bindings[ 0 ].groupNode.shared !== true ) isChanged = true;
 
 		}
+
+		return isChanged;
 
 	}
 
@@ -10932,11 +11203,13 @@ class Bindings extends DataMap {
 	 *
 	 * @param {BindGroup} bindGroup - The bind group to update.
 	 * @param {Array<BindGroup>} bindings - The bind groups.
+	 * @return {boolean} Whether a value, a texture or a sampler has changed.
 	 */
 	_update( bindGroup, bindings ) {
 
 		const { backend } = this;
 
+		let isChanged = false;
 		let needsBindingsUpdate = false;
 		let cacheBindings = true;
 		let cacheKeyLength = 0;
@@ -10984,7 +11257,7 @@ class Bindings extends DataMap {
 
 			if ( binding.isUniformBuffer ) {
 
-				this._updateUniformBuffer( binding );
+				if ( this._updateUniformBuffer( binding ) === true ) isChanged = true;
 
 			} else if ( binding.isSampledTexture ) {
 
@@ -10996,6 +11269,8 @@ class Bindings extends DataMap {
 				const textureData = this.textures.get( texture );
 
 				if ( updated ) {
+
+					isChanged = true;
 
 					// version: update the texture data or create a new one
 
@@ -11079,13 +11354,20 @@ class Bindings extends DataMap {
 
 			this.backend.updateBindings( bindGroup, bindings, cacheKey, version );
 
+			isChanged = true;
+
 		}
+
+		return isChanged;
 
 	}
 
 }
 
 const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
+
+// the distance of a depth step is 41 % larger than the one before
+const DEPTH_STEPS_PER_OCTAVE = 2;
 
 /**
  * Default sorting function for opaque render items. It makes neighbors of the items that the object table can
@@ -11135,7 +11417,8 @@ function batchSortStable( a, b ) {
 
 /**
  * Default sorting function for the batches of opaque render items. The nearest ones come first, so that the
- * GPU can reject the hidden pixels of the others early.
+ * GPU can reject the hidden pixels of the others early. Among batches with a similar distance, the ones with the
+ * same shader and the same material come one after the other, because it takes time to change them.
  *
  * @private
  * @function
@@ -11143,7 +11426,7 @@ function batchSortStable( a, b ) {
  * @param {Object} b - The second batch.
  * @return {number} A numeric value which defines the sort order.
  */
-function nearestSortStable( { nearest: a, start: startA }, { nearest: b, start: startB } ) {
+function nearestSortStable( { nearest: a, start: startA, step: stepA, pipeline: pipelineA }, { nearest: b, start: startB, step: stepB, pipeline: pipelineB } ) {
 
 	if ( a.groupOrder !== b.groupOrder ) {
 
@@ -11160,6 +11443,18 @@ function nearestSortStable( { nearest: a, start: startA }, { nearest: b, start: 
 	} else if ( a.zLayer !== b.zLayer ) {
 
 		return a.zLayer - b.zLayer;
+
+	} else if ( stepA !== stepB ) {
+
+		return stepA - stepB;
+
+	} else if ( pipelineA !== pipelineB ) {
+
+		return pipelineA - pipelineB;
+
+	} else if ( a.materialId !== b.materialId ) {
+
+		return a.materialId - b.materialId;
 
 	} else if ( a.z !== b.z ) {
 
@@ -11284,6 +11579,25 @@ function getVariant( object, geometry, group ) {
 	const isMirrored = object.matrixWorld.determinantAffine() < 0;
 
 	return part * 8 + ( object.receiveShadow ? 1 : 0 ) + ( object.castShadow === true ? 2 : 0 ) + ( isMirrored ? 4 : 0 );
+
+}
+
+/**
+ * Returns the depth step of a batch. The steps get larger with the distance.
+ *
+ * @private
+ * @function
+ * @param {Object} item - The nearest render item of the batch.
+ * @param {Camera} camera - The camera.
+ * @return {number} The depth step.
+ */
+function getDepthStep( { z }, { reversedDepth, projectionMatrix: { elements } } ) {
+
+	if ( elements[ 10 ] === 0 ) return 0; // the projected z does not depend on the distance
+
+	const depth = ( elements[ 14 ] - ( reversedDepth === true ? - z : z ) ) / elements[ 10 ];
+
+	return Math.floor( Math.log2( Math.max( depth, 1e-3 ) ) * DEPTH_STEPS_PER_OCTAVE );
 
 }
 
@@ -11788,11 +12102,13 @@ class RenderList {
 
 			if ( batch === null || item.materialId === Infinity || isSameBatch( batch.nearest, item ) === false ) {
 
-				if ( count === batches.length ) batches.push( { nearest: null, start: 0, end: 0 } );
+				if ( count === batches.length ) batches.push( { nearest: null, start: 0, end: 0, step: 0, pipeline: 0 } );
 
 				batch = batches[ count ++ ];
 				batch.nearest = item;
 				batch.start = i;
+				batch.step = getDepthStep( item, this.camera );
+				batch.pipeline = getPipelineOrder( item.material );
 
 			}
 
@@ -19971,6 +20287,35 @@ class SpotLightNode extends AnalyticLightNode {
 
 	}
 
+	/**
+	 * Overwritten to skip the pixels outside of the cone, and the ones that are further away than the distance of the light.
+	 *
+	 * @param {NodeBuilder} builder - The builder object used for setting up the light.
+	 * @return {?Node<bool>} Whether the light reaches the pixel.
+	 */
+	setupRange( builder ) {
+
+		const { light } = this;
+
+		// a shadow map and a projected image can only be sampled outside of a condition
+
+		if ( light.castShadow === true || light.map || light.colorNode ) return null;
+
+		const lightVector = this.getLightVector( builder );
+
+		// other light distributions, like IES profiles, do not end at the cone
+
+		const isInCone = this.getSpotAttenuation === SpotLightNode.prototype.getSpotAttenuation ?
+			lightVector.normalize().dot( lightTargetDirection( light ) ).greaterThan( this.coneCosNode ) : null;
+
+		if ( light.distance <= 0 ) return isInCone;
+
+		const isInRange = isInDistance( lightVector, this.cutoffDistanceNode );
+
+		return isInCone !== null ? isInRange.and( isInCone ) : isInRange;
+
+	}
+
 	setupDirect( builder ) {
 
 		const { colorNode, cutoffDistanceNode, decayExponentNode, light } = this;
@@ -25129,6 +25474,8 @@ class StandardDrawingPipeline {
 	 */
 	pushRenderItem( renderList, object, geometry, material, groupOrder, z, group, clippingContext ) {
 
+		if ( clippingContext.shadowPass === true ) material = this.renderer.getCasterMaterial( object, material );
+
 		renderList.push( object, geometry, material, groupOrder, z, group, clippingContext );
 
 	}
@@ -26402,6 +26749,9 @@ const _vector4 = /*@__PURE__*/ new Vector4();
 let _renderId = 0;
 
 const _shadowSide = { [ FrontSide ]: BackSide, [ BackSide ]: FrontSide, [ DoubleSide ]: DoubleSide };
+
+// The materials that stand in for all materials with the same side in a shadow pass.
+const _casterMaterials = {};
 
 // The maximum number of pipelines an async compilation creates at the same time.
 // Too many pipelines in flight stall the rendering of new frames.
@@ -30532,6 +30882,46 @@ class Renderer {
 	}
 
 	/**
+	 * Returns the material that stands in for the given one in a shadow pass. Most shadows only depend on the side of the
+	 * triangles that casts them, so objects with different materials can be drawn together.
+	 *
+	 * @param {Object3D} object - The 3D object.
+	 * @param {Material} material - The material of the object.
+	 * @return {Material} The given material if it shapes the shadow, otherwise the one that stands in for it.
+	 */
+	getCasterMaterial( object, material ) {
+
+		if ( object.isMesh !== true || hasCallback( object ) === true || material.allowOverride === false ) return material;
+
+		if ( material.transparent === true || material.alphaTest > 0 || material.alphaHash === true || material.alphaMap || material.displacementMap ||
+			material.transmission > 0 || material.transmissionNode || material.backdropNode ) return material;
+
+		const { colorNode, depthNode, positionNode } = this._getShadowNodes( material );
+
+		if ( colorNode !== null || depthNode !== null || positionNode !== null ) return material;
+
+		const side = this._getCasterSide( material );
+
+		return _casterMaterials[ side ] || ( _casterMaterials[ side ] = new MeshBasicMaterial( { shadowSide: side } ) );
+
+	}
+
+	/**
+	 * Returns the side of the triangles that casts the shadow.
+	 *
+	 * @private
+	 * @param {Material} material - The material.
+	 * @return {number} The side.
+	 */
+	_getCasterSide( material ) {
+
+		if ( material.shadowSide !== null ) return material.shadowSide;
+
+		return this.shadowMap.type === VSMShadowMap ? material.side : _shadowSide[ material.side ];
+
+	}
+
+	/**
 	 * Retrieves shadow nodes for the given material. This is used to setup shadow passes.
 	 * The result is cached per material and updated when the material's version changes.
 	 *
@@ -30825,15 +31215,7 @@ class Renderer {
 
 				const { colorNode, depthNode, positionNode } = this._getShadowNodes( material );
 
-				if ( this.shadowMap.type === VSMShadowMap ) {
-
-					overrideMaterial.side = ( material.shadowSide !== null ) ? material.shadowSide : material.side;
-
-				} else {
-
-					overrideMaterial.side = ( material.shadowSide !== null ) ? material.shadowSide : _shadowSide[ material.side ];
-
-				}
+				overrideMaterial.side = this._getCasterSide( material );
 
 				if ( colorNode !== null ) overrideMaterial.colorNode = colorNode;
 				if ( depthNode !== null ) overrideMaterial.depthNode = depthNode;
@@ -31051,6 +31433,9 @@ class Renderer {
 
 			if ( renderObject.tableVersion !== objectTable.version && renderObject.getNodeBuilderState().isObserved === false ) refreshType = RenderObjectRefreshType.FULL;
 
+			// another geometry with the same material has changed the bindings since the last refresh
+			if ( renderObject.bindingsVersion !== renderObject.getUse().version ) refreshType = RenderObjectRefreshType.FULL;
+
 			this._refreshRenderObject( renderObject, refreshType );
 
 			renderObject.renderId = renderId;
@@ -31082,6 +31467,8 @@ class Renderer {
 
 			renderObject.firstInstance = run.row;
 			renderObject.instanceCount = run.count;
+
+			objectTable.bindingsUse.isDrawn = true;
 
 			this.backend.draw( renderObject, this.info );
 
