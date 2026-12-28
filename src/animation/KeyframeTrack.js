@@ -183,6 +183,7 @@ class KeyframeTrack {
 	 *
 	 * @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} interpolation - The interpolation type.
 	 * @return {KeyframeTrack} A reference to this keyframe track.
+	 * @throws {Error} If the values of the track can't be interpolated this way.
 	 */
 	setInterpolation( interpolation ) {
 

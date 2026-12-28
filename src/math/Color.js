@@ -145,6 +145,7 @@ class Color {
 	 * @param {number} [g] - The green component.
 	 * @param {number} [b] - The blue component.
 	 * @return {Color} A reference to this color.
+	 * @throws {Error} If the value is not a color.
 	 */
 	set( r, g, b ) {
 

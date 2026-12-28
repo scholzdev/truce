@@ -114,6 +114,7 @@ class Raycaster {
 	 * @param {Vector2} coords - 2D coordinates of the mouse, in normalized device coordinates (NDC).
 	 * X and Y components should be between `-1` and `1`.
 	 * @param {Camera} camera - The camera from which the ray should originate.
+	 * @throws {Error} If the camera is neither a perspective nor an orthographic camera.
 	 */
 	setFromCamera( coords, camera ) {
 

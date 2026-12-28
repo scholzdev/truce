@@ -629,6 +629,7 @@ class BufferGeometry extends EventDispatcher {
 	 *
 	 * @param {Array<Vector2>|Array<Vector3>} points - The points.
 	 * @return {BufferGeometry} A reference to this instance.
+	 * @throws {Error} If the geometry already has positions, but not enough for all points.
 	 */
 	setFromPoints( points ) {
 

@@ -196,6 +196,7 @@ class AnimationAction {
 	 * Starts the playback of the animation.
 	 *
 	 * @return {AnimationAction} A reference to this animation action.
+	 * @throws {Error} If a track of the clip has no target.
 	 */
 	play() {
 
