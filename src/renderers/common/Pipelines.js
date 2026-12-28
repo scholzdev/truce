@@ -19,6 +19,10 @@ export function getPipelineOrder( material ) {
 
 }
 
+// The render pipelines that are kept although nobody uses them.
+
+const MAX_UNUSED_PIPELINES = 64;
+
 /**
  * This renderer module manages the pipelines of the renderer.
  *
@@ -89,6 +93,15 @@ class Pipelines extends DataMap {
 			fragment: new Map(),
 			compute: new Map()
 		};
+
+		/**
+		 * The render pipelines that nobody uses at the moment, the last one at the end. A lamp or an effect that
+		 * comes back needs them again, and building them would interrupt the app each time.
+		 *
+		 * @private
+		 * @type {Set<RenderObjectPipeline>}
+		 */
+		this._unusedPipelines = new Set();
 
 	}
 
@@ -239,6 +252,12 @@ class Pipelines extends DataMap {
 
 			// keep track of all used times
 
+			if ( this._unusedPipelines.delete( pipeline ) === true ) {
+
+				for ( const program of this._getPrograms( pipeline ) ) program.usedTimes --; // counted again below
+
+			}
+
 			pipeline.usedTimes ++;
 			stageVertex.usedTimes ++;
 			stageFragment.usedTimes ++;
@@ -329,6 +348,7 @@ class Pipelines extends DataMap {
 
 		super.dispose();
 
+		this._unusedPipelines.clear();
 		this.caches = new Map();
 		this.programs = {
 			vertex: new Map(),
@@ -475,7 +495,23 @@ class Pipelines extends DataMap {
 	}
 
 	/**
-	 * Must be called when a render object or a compute node does not use its pipeline anymore.
+	 * Releases the given pipeline if it is only kept, see `_unusedPipelines`.
+	 *
+	 * @param {Pipeline} pipeline - The pipeline.
+	 */
+	releaseUnused( pipeline ) {
+
+		if ( this._unusedPipelines.delete( pipeline ) === false ) return;
+
+		for ( const program of this._getPrograms( pipeline ) ) program.usedTimes --;
+
+		this._releaseUnused( pipeline );
+
+	}
+
+	/**
+	 * Must be called when a render object or a compute node does not use its pipeline anymore. The last unused render
+	 * pipelines are kept with their programs.
 	 *
 	 * @private
 	 * @param {Pipeline} pipeline - The pipeline.
@@ -483,6 +519,18 @@ class Pipelines extends DataMap {
 	_leave( pipeline ) {
 
 		pipeline.usedTimes --;
+
+		if ( pipeline.usedTimes === 0 && pipeline.isComputePipeline !== true && pipeline.hasError === false ) {
+
+			this._unusedPipelines.add( pipeline );
+
+			if ( this._unusedPipelines.size <= MAX_UNUSED_PIPELINES ) return;
+
+			this.releaseUnused( this._unusedPipelines.values().next().value );
+
+			return;
+
+		}
 
 		for ( const program of this._getPrograms( pipeline ) ) program.usedTimes --;
 

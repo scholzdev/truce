@@ -32,6 +32,15 @@ class Pipeline {
 		 */
 		this.usedTimes = 0;
 
+		/**
+		 * Whether the graphics card has reported an error for the pipeline. Then it has to be built again for each user,
+		 * so that each of them gets the error.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.hasError = false;
+
 	}
 
 }

@@ -104,6 +104,9 @@ class DeviceErrors {
 
 		const entry = { message, place, sources, versions, isDisposed: false, onDispose: () => entry.isDisposed = true };
 
+		pipeline.hasError = true;
+		this.renderer._pipelines.releaseUnused( pipeline );
+
 		if ( this.renderer._pipelines.caches.get( pipeline.cacheKey ) === pipeline ) {
 
 			for ( const source of sources ) source.addEventListener( 'dispose', entry.onDispose );

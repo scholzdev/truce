@@ -6,8 +6,8 @@ import {
 import NodeManager from '../../../../../src/renderers/common/nodes/NodeManager.js';
 import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
 import RenderObjects from '../../../../../src/renderers/common/RenderObjects.js';
-import { Node, NodeUpdateType } from 'truce/webgpu';
-import { color, float, fog, uniform } from 'truce/tsl';
+import { MeshBasicNodeMaterial, Node, NodeUpdateType } from 'truce/webgpu';
+import { color, float, fog, uniform, vec4 } from 'truce/tsl';
 import { countBuiltPrograms, getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 const scene = new Scene();
@@ -1388,7 +1388,59 @@ export default QUnit.module( 'Renderers', () => {
 				assert.strictEqual( renderObjects.size, size, 'only the last one is kept' );
 
 				material.dispose();
-				assert.strictEqual( memory.programs, programs, 'the shaders are freed with the material' );
+				assert.ok( memory.programs <= programs + 4, 'only the shaders with and without the light are kept' );
+
+			} );
+
+			pixelTest( 'a lamp that is switched on and off', async ( assert, scene, draw, renderer ) => {
+
+				const mesh = new Mesh( new PlaneGeometry( 2, 2 ), new MeshLambertMaterial() );
+				mesh.zLayer = 0;
+				scene.add( mesh );
+
+				const lamp = new DirectionalLight();
+				lamp.position.set( 0, 0, 1 );
+
+				const switchLamp = async () => {
+
+					if ( lamp.parent === null ) scene.add( lamp );
+					else scene.remove( lamp );
+
+					return draw();
+
+				};
+
+				const dark = await draw();
+				const bright = await switchLamp();
+				assert.notDeepEqual( bright, dark, 'the lamp shines' );
+
+				const pictures = [];
+				const built = await countBuiltPrograms( renderer, async () => {
+
+					for ( let i = 0; i < 4; i ++ ) pictures.push( await switchLamp() );
+
+				} );
+
+				assert.strictEqual( built, 0, 'no shader is built again' );
+				assert.deepEqual( pictures, [ dark, bright, dark, bright ], 'pictures' );
+
+				// the shaders of things that do not come back must not pile up
+
+				const pipelines = renderer._pipelines;
+
+				for ( let i = 0; i < 80; i ++ ) {
+
+					const effect = new Mesh( mesh.geometry, new MeshBasicNodeMaterial( { colorNode: vec4( i / 100, 0, 0, 1 ) } ) );
+					effect.zLayer = 1;
+					scene.add( effect );
+					await draw();
+					scene.remove( effect );
+					effect.material.dispose();
+
+				}
+
+				assert.strictEqual( pipelines._unusedPipelines.size, 64, 'the last ones are kept' );
+				assert.ok( pipelines.caches.size <= 64 + 20, 'the others are freed' );
 
 			} );
 
