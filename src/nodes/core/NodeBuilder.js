@@ -68,11 +68,11 @@ function checkMaterial( material ) {
 
 		if ( value === undefined ) throw new Error( `THREE.NodeBuilder: material.${ property } is undefined. Set it to a node, or to null.` );
 
-		// numbers, colors, vectors and matrices are converted
+		// Numbers, colors, vectors and matrices are converted. Some properties are functions, like VolumeNodeMaterial#scatteringNode.
 
 		const type = getValueType( value );
 
-		if ( type === null || type === 'string' || type === 'shader' && value.isNode !== true || type === 'ArrayBuffer' ) {
+		if ( type === null || type === 'string' || type === 'ArrayBuffer' ) {
 
 			throw new Error( `THREE.NodeBuilder: material.${ property } must be a node, for example color( 'red' ), texture( map ) or Fn( () => { ... } )().` );
 

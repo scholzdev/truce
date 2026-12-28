@@ -1056,9 +1056,19 @@ const ConvertType = function ( type, cacheMap = null ) {
 
 		for ( const param of params ) {
 
-			if ( param === undefined ) {
+			if ( param === undefined || param === null ) {
 
-				throw new NodeError( `THREE.TSL: A parameter of "${ type }()" is undefined. Is it a property or a swizzle that does not exist?`, new StackTrace() );
+				throw new NodeError( `THREE.TSL: A parameter of "${ type }()" is ${ param }. Is it a property or a swizzle that does not exist?`, new StackTrace() );
+
+			}
+
+			const paramType = typeof param;
+
+			if ( ( paramType === 'object' || paramType === 'function' ) && param.isNode !== true && param.x === undefined && param.r === undefined && param.elements === undefined ) {
+
+				const description = paramType === 'function' ? 'a function. Call it like "Fn( () => { ... } )()"' : Array.isArray( param ) || ArrayBuffer.isView( param ) ? `an array. Use "${ type }( ...array )"` : 'neither a node nor a number, a vector, a color or a matrix';
+
+				throw new NodeError( `THREE.TSL: A parameter of "${ type }()" is ${ description }.`, new StackTrace() );
 
 			}
 

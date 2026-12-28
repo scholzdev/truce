@@ -153,6 +153,7 @@ const materialMistakes = {
 	'a removed method': [ () => createNodeMaterial( { colorNode: Fn( () => texture( createTexture(), uv() ).setUpdateMatrix( true ) )() } ), /setUpdateMatrix\(\)" of a texture node has been removed/ ],
 	'a texture node without a texture': [ () => createNodeMaterial( { colorNode: texture( {} ) } ), /texture\( value \)/ ],
 	'no node': [ () => createNodeMaterial( { colorNode: 'red' } ), /material\.colorNode must be a node/ ],
+	'a function that is not called': [ () => createNodeMaterial( { colorNode: () => vec3( 1 ) } ), /A parameter of "vec4\(\)" is a function\. Call it/ ],
 	'an undefined node': [ () => Object.assign( createNodeMaterial( {} ), { colorNode: undefined } ), /material\.colorNode is undefined/ ],
 	'an invalid context': [ () => createNodeMaterial( { contextNode: vec3( 1 ) } ), /material\.contextNode/ ],
 
@@ -948,6 +949,9 @@ export default QUnit.module( 'Renderers', () => {
 				'float().add()': [ () => float( 1 ).add(), /"add\(\)" needs at least 2 parameters, but it got 1/ ],
 				'sin( 1, 2, 3 )': [ () => float( 1 ).sin( 2, 3 ), /takes at most/ ],
 				'vec3( undefined )': [ () => vec3( undefined ), /A parameter of "vec3\(\)" is undefined/ ],
+				'vec3( null )': [ () => vec3( null ), /A parameter of "vec3\(\)" is null/ ],
+				'vec3( {} )': [ () => vec3( {} ), /A parameter of "vec3\(\)" is neither a node nor a number/ ],
+				'vec3( [ 1, 2, 3 ] )': [ () => vec3( [ 1, 2, 3 ] ), /A parameter of "vec3\(\)" is an array\. Use "vec3\( \.\.\.array \)"/ ],
 				'float( 1 ).mul( undefined )': [ () => float( 1 ).mul( new Object3D().unknown ), /Parameter 2 of "mul\(\)" is undefined/ ],
 				'assign outside of a Fn': [ () => vec3( 1 ).assign( 2 ), /only be assigned inside of a Fn\(\)/ ],
 				'If outside of a Fn': [ () => If( float( 1 ).greaterThan( 0 ), () => {} ), /"If\(\)" can only be used inside of a Fn\(\)/ ],
