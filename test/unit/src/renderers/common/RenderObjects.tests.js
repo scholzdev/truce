@@ -1116,6 +1116,84 @@ export default QUnit.module( 'Renderers', () => {
 
 			} );
 
+			pixelTest( 'materials that cast the same shadow', async ( assert, scene, draw, renderer ) => {
+
+				// Four casters with different materials in front of a wall, the light shines along the view direction.
+
+				const light = new DirectionalLight( 0xffffff, Math.PI );
+				light.position.z = 5;
+				light.castShadow = true;
+				Object.assign( light.shadow.camera, { left: - 1, right: 1, top: 1, bottom: - 1 } );
+				scene.add( light );
+
+				const wall = new Mesh( new PlaneGeometry( 2, 2 ), new MeshLambertMaterial() );
+				wall.position.z = - 1;
+				wall.receiveShadow = true;
+				wall.zLayer = 0;
+				scene.add( wall );
+
+				const alphaMap = new DataTexture( new Uint8Array( 4 ), 1, 1 );
+				alphaMap.needsUpdate = true;
+
+				const materials = [ 0xff0000, 0x00ff00, 0x0000ff, 0xffffff ].map( ( color ) => new MeshLambertMaterial( { color, side: DoubleSide } ) );
+
+				const casters = createRow( scene ).map( ( mesh, i ) => {
+
+					mesh.material = materials[ i ];
+					mesh.castShadow = true;
+					mesh.layers.set( 1 ); // only the shadow is visible
+					return mesh;
+
+				} );
+
+				light.shadow.camera.layers.enable( 1 );
+
+				const isEnabled = renderer.shadowMap.enabled;
+				renderer.shadowMap.enabled = true;
+
+				// compares which casters shade the wall, and the number of draw calls without the one of the wall
+
+				const check = async ( isLit, drawCalls, message ) => {
+
+					renderer.updateFrame(); // a new shadow map, and the counters begin at 0
+					const pixels = draw();
+					const count = renderer.info.render.drawCalls - 1;
+					assert.deepEqual( ( await pixels ).map( ( red ) => red > 200 ), isLit.flatMap( ( value ) => new Array( 4 ).fill( value ) ), message );
+					assert.strictEqual( count, drawCalls, `${ message }: draw calls` );
+
+				};
+
+				try {
+
+					await check( [ false, false, false, false ], 1, 'one draw call for all shadows' );
+
+					casters[ 1 ].position.x += 0.5;
+					await check( [ false, true, false, false ], 1, 'one of them moves' );
+					casters[ 1 ].position.x -= 0.5;
+
+					materials[ 2 ].alphaMap = alphaMap;
+					materials[ 2 ].alphaTest = 0.5;
+					materials[ 2 ].needsUpdate = true;
+					await check( [ false, false, true, false ], 2, 'an alpha test cuts a hole' );
+
+					materials[ 2 ].alphaMap = null;
+					materials[ 2 ].alphaTest = 0;
+					materials[ 2 ].needsUpdate = true;
+					await check( [ false, false, false, false ], 1, 'without it again' );
+
+					casters[ 3 ].castShadow = false;
+					await check( [ false, false, false, true ], 1, 'an object without a shadow' );
+
+				} finally {
+
+					renderer.shadowMap.enabled = isEnabled;
+					light.dispose();
+					alphaMap.dispose();
+
+				}
+
+			} );
+
 			pixelTest( 'the shadow map changes a material that is already bound', async ( assert, scene, draw, renderer ) => {
 
 				const material = new MeshLambertMaterial( { color: 0 } );

@@ -26,6 +26,7 @@ import BackgroundBlurGenerator from './extras/BackgroundBlurGenerator.js';
 import PMREMGenerator from './extras/PMREMGenerator.js';
 
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
+import { MeshBasicMaterial } from '../../materials/MeshBasicMaterial.js';
 
 import { Scene } from '../../scenes/Scene.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
@@ -51,6 +52,9 @@ const _vector4 = /*@__PURE__*/ new Vector4();
 let _renderId = 0;
 
 const _shadowSide = { [ FrontSide ]: BackSide, [ BackSide ]: FrontSide, [ DoubleSide ]: DoubleSide };
+
+// The materials that stand in for all materials with the same side in a shadow pass.
+const _casterMaterials = {};
 
 // The maximum number of pipelines an async compilation creates at the same time.
 // Too many pipelines in flight stall the rendering of new frames.
@@ -4157,6 +4161,46 @@ class Renderer {
 	}
 
 	/**
+	 * Returns the material that stands in for the given one in a shadow pass. Most shadows only depend on the side of the
+	 * triangles that casts them, so objects with different materials can be drawn together.
+	 *
+	 * @param {Object3D} object - The 3D object.
+	 * @param {Material} material - The material of the object.
+	 * @return {Material} The given material if it shapes the shadow, otherwise the one that stands in for it.
+	 */
+	getCasterMaterial( object, material ) {
+
+		if ( object.isMesh !== true || hasCallback( object ) === true || material.allowOverride === false ) return material;
+
+		if ( material.transparent === true || material.alphaTest > 0 || material.alphaHash === true || material.alphaMap || material.displacementMap ||
+			material.transmission > 0 || material.transmissionNode || material.backdropNode ) return material;
+
+		const { colorNode, depthNode, positionNode } = this._getShadowNodes( material );
+
+		if ( colorNode !== null || depthNode !== null || positionNode !== null ) return material;
+
+		const side = this._getCasterSide( material );
+
+		return _casterMaterials[ side ] || ( _casterMaterials[ side ] = new MeshBasicMaterial( { shadowSide: side } ) );
+
+	}
+
+	/**
+	 * Returns the side of the triangles that casts the shadow.
+	 *
+	 * @private
+	 * @param {Material} material - The material.
+	 * @return {number} The side.
+	 */
+	_getCasterSide( material ) {
+
+		if ( material.shadowSide !== null ) return material.shadowSide;
+
+		return this.shadowMap.type === VSMShadowMap ? material.side : _shadowSide[ material.side ];
+
+	}
+
+	/**
 	 * Retrieves shadow nodes for the given material. This is used to setup shadow passes.
 	 * The result is cached per material and updated when the material's version changes.
 	 *
@@ -4450,15 +4494,7 @@ class Renderer {
 
 				const { colorNode, depthNode, positionNode } = this._getShadowNodes( material );
 
-				if ( this.shadowMap.type === VSMShadowMap ) {
-
-					overrideMaterial.side = ( material.shadowSide !== null ) ? material.shadowSide : material.side;
-
-				} else {
-
-					overrideMaterial.side = ( material.shadowSide !== null ) ? material.shadowSide : _shadowSide[ material.side ];
-
-				}
+				overrideMaterial.side = this._getCasterSide( material );
 
 				if ( colorNode !== null ) overrideMaterial.colorNode = colorNode;
 				if ( depthNode !== null ) overrideMaterial.depthNode = depthNode;

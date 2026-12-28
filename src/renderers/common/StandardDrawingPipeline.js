@@ -266,6 +266,8 @@ class StandardDrawingPipeline {
 	 */
 	pushRenderItem( renderList, object, geometry, material, groupOrder, z, group, clippingContext ) {
 
+		if ( clippingContext.shadowPass === true ) material = this.renderer.getCasterMaterial( object, material );
+
 		renderList.push( object, geometry, material, groupOrder, z, group, clippingContext );
 
 	}
