@@ -6,6 +6,8 @@ import {
 import NodeManager from '../../../../../src/renderers/common/nodes/NodeManager.js';
 import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
 import RenderObjects from '../../../../../src/renderers/common/RenderObjects.js';
+import { Node, NodeUpdateType } from 'three/webgpu';
+import { color, float, fog } from 'three/tsl';
 import { getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 const scene = new Scene();
@@ -638,6 +640,65 @@ export default QUnit.module( 'Renderers', () => {
 					b.castShadow = true;
 					a.onBeforeShadow = () => c.castShadow = false;
 					assert.strictEqual( await getCasters(), 3, 'without a later one' );
+
+				} finally {
+
+					renderer.shadowMap.enabled = isEnabled;
+					light.dispose();
+
+				}
+
+			} );
+
+			pixelTest( 'nodes are updated after a frame with a shadow map', async ( assert, scene, draw, renderer ) => {
+
+				let count = 0;
+
+				class CounterNode extends Node {
+
+					constructor() {
+
+						super( 'float' );
+						this.updateAfterType = NodeUpdateType.FRAME;
+
+					}
+
+					updateAfter() {
+
+						count ++;
+
+					}
+
+					setup() {
+
+						return float( 0 );
+
+					}
+
+				}
+
+				const mesh = new Mesh( new PlaneGeometry( 2, 2 ), new MeshLambertMaterial() );
+				mesh.zLayer = 0;
+				mesh.castShadow = mesh.receiveShadow = true;
+				const light = new DirectionalLight();
+				light.position.z = 5;
+				light.castShadow = true;
+				scene.add( mesh, light );
+				scene.fogNode = fog( color( 0 ), new CounterNode() );
+
+				const isEnabled = renderer.shadowMap.enabled;
+				renderer.shadowMap.enabled = true;
+
+				try {
+
+					for ( let i = 1; i < 5; i ++ ) {
+
+						renderer.updateFrame();
+						mesh.position.z -= 0.01;
+						await draw();
+						assert.strictEqual( count, i, `frame ${ i }` );
+
+					}
 
 				} finally {
 

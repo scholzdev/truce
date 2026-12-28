@@ -4660,7 +4660,17 @@ class Renderer {
 			renderObject.tableVersion = objectTable.version;
 
 			// the nodes can start a nested render call, whose custom code can change everything that was checked
-			if ( objectTable.epoch !== epoch ) return this._renderRun( ...arguments );
+
+			if ( objectTable.epoch !== epoch ) {
+
+				const isDrawn = this._renderRun( ...arguments );
+
+				if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
+
+				return isDrawn;
+
+			}
+
 		}
 
 		if ( this._pipelines.isReady( renderObject ) ) {
