@@ -933,6 +933,8 @@ class Material extends EventDispatcher {
 
 		const getTexture = ( uuid ) => {
 
+			if ( uuid === null ) return null;
+
 			if ( textures[ uuid ] === undefined ) throw new Error( `THREE.Material: The material${ json.name ? ` "${ json.name }"` : '' } uses the texture ${ uuid }, but it does not exist. See MaterialLoader.setTextures().` );
 
 			return textures[ uuid ];

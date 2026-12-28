@@ -286,11 +286,10 @@ export default QUnit.module( 'Mistakes throw', () => {
 
 	} );
 
-	QUnit.test( 'What stays a warning', ( assert ) => {
-
-		// The material has no own type, but nothing is wrong with it.
+	QUnit.test( 'What is no mistake', ( assert ) => {
 
 		assert.ok( new Material().isMaterial );
+		assert.strictEqual( new MaterialLoader().parse( { type: 'MeshBasicMaterial', map: null } ).map, null, 'A file can say that there is no texture' );
 		assert.ok( new Raycaster().setFromCamera( new Vector2(), new OrthographicCamera() ) === undefined );
 
 	} );
