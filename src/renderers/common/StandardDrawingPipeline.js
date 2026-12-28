@@ -3,7 +3,7 @@ import { FrustumArray } from '../../math/FrustumArray.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Vector4 } from '../../math/Vector4.js';
 import { getZLayer } from '../../core/Object3D.js';
-import { describeObject } from './RenderError.js';
+import RenderError, { describeObject } from './RenderError.js';
 
 const _vector4 = /*@__PURE__*/ new Vector4();
 
@@ -259,6 +259,29 @@ class StandardDrawingPipeline {
 	}
 
 	/**
+	 * Collects everything that is visible in a scene or 3D object, see `project()`.
+	 *
+	 * @param {Object3D} scene - The scene or 3D object.
+	 * @param {Camera} camera - The camera the scene is rendered with.
+	 * @param {RenderList} renderList - The render list.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @throws {RenderError} If an object can't be drawn, for example because its positions are not numbers.
+	 */
+	projectScene( scene, camera, renderList, clippingContext ) {
+
+		try {
+
+			this.project( scene, camera, 0, renderList, clippingContext );
+
+		} catch ( error ) {
+
+			throw RenderError.fromScene( error, scene );
+
+		}
+
+	}
+
+	/**
 	 * This method is used to traverse the scene graph and collect all renderable objects
 	 * and lights into the given render list. Call {@link StandardDrawingPipeline#begin} before.
 	 *
@@ -355,11 +378,21 @@ class StandardDrawingPipeline {
 							const group = groups[ i ];
 							const groupMaterial = material[ group.materialIndex ];
 
-							if ( groupMaterial && groupMaterial.visible ) {
+							if ( groupMaterial ) {
 
-								this.pushRenderItem( renderList, object, geometry, groupMaterial, groupOrder, _vector4.z, group, clippingContext );
+								if ( groupMaterial.visible ) this.pushRenderItem( renderList, object, geometry, groupMaterial, groupOrder, _vector4.z, group, clippingContext );
+
+							} else if ( groupMaterial === undefined ) {
+
+								throw new RenderError( `THREE.WebGPURenderer: A group of the geometry needs the material ${ group.materialIndex }, but the object only has ${ material.length }. Use null if it must not be drawn.`, `\nObject: ${ describeObject( object ) }` );
 
 							}
+
+						}
+
+						if ( groups.length === 0 ) {
+
+							throw new RenderError( 'THREE.WebGPURenderer: An object with several materials needs a geometry with groups, see geometry.addGroup().', `\nObject: ${ describeObject( object ) }` );
 
 						}
 

@@ -149,6 +149,47 @@ class RenderError extends Error {
 	}
 
 	/**
+	 * Returns an error that names the object that can't be added to a render list.
+	 *
+	 * @param {any} error - The original error.
+	 * @param {Object3D} scene - The rendered scene or 3D object.
+	 * @return {RenderError} The error.
+	 */
+	static fromScene( error, scene ) {
+
+		if ( error instanceof RenderError ) return error;
+
+		let faulty = null;
+
+		scene.traverse( ( object ) => {
+
+			if ( faulty !== null || object.geometry === undefined ) return;
+
+			if ( ! object.material ) {
+
+				faulty = object;
+				error = new Error( `THREE.Renderer: The material of an object is ${ object.material }.` );
+				return;
+
+			}
+
+			try {
+
+				if ( object.geometry.boundingSphere === null ) object.geometry.computeBoundingSphere();
+
+			} catch ( _ ) {
+
+				faulty = object; // this is the original error
+
+			}
+
+		} );
+
+		return new RenderError( error, faulty !== null ? `\nObject: ${ describeObject( faulty ) }` : '' );
+
+	}
+
+	/**
 	 * Returns an error that names a compute node.
 	 *
 	 * @param {any} error - The original error.

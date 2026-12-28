@@ -1,9 +1,9 @@
 import {
-	AddOperation, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CubeTexture, CustomBlending, DataTexture, DirectionalLight, DoubleSide, Fog, Light, LineBasicMaterial, LineLoop, LinearSRGBColorSpace,
-	Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, MultiplyBlending, NoToneMapping, Object3D, OrthographicCamera, PlaneGeometry, RenderTarget, Scene, ShaderMaterial, SubtractiveBlending, Texture, Vector3
+	AddOperation, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, Color, CubeTexture, CustomBlending, DataTexture, DirectionalLight, DoubleSide, Fog, Light, LightProbe, LineBasicMaterial, LineLoop, LinearSRGBColorSpace,
+	Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, MultiplyBlending, NoToneMapping, Object3D, OrthographicCamera, PlaneGeometry, PointLight, RenderTarget, Scene, ShaderMaterial, SubtractiveBlending, Texture, Vector3
 } from '../../../../../src/Three.Core.js';
-import { BundleGroup, MeshBasicNodeMaterial, MeshLambertNodeMaterial, Node, NodeUpdateType, PMREMGenerator, RenderPipeline } from 'truce/webgpu';
-import { Fn, If, Loop, atomicAdd, attribute, color, float, glslFn, instancedArray, instanceIndex, mix, normalLocal, pass, positionLocal, rtt, struct, texture, uv, vec2, vec3, vec4, wgslFn, workgroupBarrier } from 'truce/tsl';
+import { BlendMode, BundleGroup, MeshBasicNodeMaterial, MeshLambertNodeMaterial, Node, NodeUpdateType, PMREMGenerator, RenderPipeline } from 'truce/webgpu';
+import { Fn, If, Loop, atomicAdd, attribute, color, float, glslFn, instancedArray, instanceIndex, mix, mrt, normalLocal, output, pass, positionLocal, rtt, struct, texture, uv, vec2, vec3, vec4, wgslFn, workgroupBarrier } from 'truce/tsl';
 import { getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 const GREEN = [ 0, 255, 0 ];
@@ -122,6 +122,7 @@ const materialMistakes = {
 	'a Fn() without a value': [ () => createNodeMaterial( { colorNode: Fn( () => {} )() } ), /Does a Fn\(\) return nothing/ ],
 	'a mistake in a Fn()': [ () => createNodeMaterial( { colorNode: Fn( () => uv().unknown.mul( 2 ) )() } ), /Cannot read|undefined/ ],
 	'an unknown swizzle': [ () => createNodeMaterial( { colorNode: Fn( () => vec3( 1 ).mul( uv().xyq ) )() } ), /Parameter 2 of "mul\(\)" is undefined/ ],
+	'a swizzle out of range': [ () => createNodeMaterial( { colorNode: vec3( uv().z ) } ), /"\.z" does not exist, because the type of this node is "vec2"/ ],
 	'an unknown member': [ () => createNodeMaterial( { colorNode: struct( { a: 'vec3' } )( vec3( 1 ) ).get( 'b' ) } ), /no member "b"/ ],
 	'a missing input': [ () => createNodeMaterial( { colorNode: Fn( ( { a, b } ) => a.add( b ), { a: 'vec3', b: 'vec3', return: 'vec3' } )( { a: vec3( 1 ) } ) } ), /undefined|missing/ ],
 	'an invalid loop': [ () => createNodeMaterial( { colorNode: Fn( () => {
@@ -148,6 +149,7 @@ const materialMistakes = {
 	'a missing normal': [ () => ( { material: createNodeMaterial( { positionNode: positionLocal.add( normalLocal ) } ), geometry: createTriangle() } ), /no attribute "normal".*computeVertexNormals/ ],
 	'a missing uv': [ () => ( { material: new MeshBasicMaterial( { name: 'faulty', map: createTexture() } ), geometry: createTriangle() } ), /no attribute "uv"/ ],
 	'missing vertex colors': [ () => new MeshBasicMaterial( { name: 'faulty', vertexColors: true } ), /no attribute "color"/ ],
+	'a removed method': [ () => createNodeMaterial( { colorNode: Fn( () => texture( createTexture(), uv() ).setUpdateMatrix( true ) )() } ), /setUpdateMatrix\(\)" of a texture node has been removed/ ],
 	'a texture node without a texture': [ () => createNodeMaterial( { colorNode: texture( {} ) } ), /texture\( value \)/ ],
 	'no node': [ () => createNodeMaterial( { colorNode: 'red' } ), /material\.colorNode must be a node/ ],
 	'an undefined node': [ () => Object.assign( createNodeMaterial( {} ), { colorNode: undefined } ), /material\.colorNode is undefined/ ],
@@ -224,7 +226,22 @@ const sceneMistakes = {
 		mesh.zLayer = 1;
 		scene.add( mesh );
 
-	}, /NaN/ ]
+	}, /The vertex 0 of a BufferGeometry has a position with NaN.*\nObject: Mesh "broken" in Scene/ ],
+	'no material': [ ( scene ) => scene.children[ 0 ].material = undefined, /The material of an object is undefined.*\nObject: Mesh "wall" in Scene/ ],
+	'a missing material of a group': [ ( scene ) => {
+
+		const mesh = new Mesh( new BoxGeometry(), [ new MeshBasicMaterial(), null ] );
+		mesh.name = 'box';
+		mesh.zLayer = 1;
+		scene.add( mesh );
+
+	}, /needs the material 2, but the object only has 2.*\nObject: Mesh "box" in Scene/ ],
+	'several materials without groups': [ ( scene ) => scene.children[ 0 ].material = [ new MeshBasicMaterial() ], /needs a geometry with groups.*\nObject: Mesh "wall" in Scene/ ],
+	'a light probe': [ ( scene ) => {
+
+		scene.add( new LightProbe(), new Mesh( plane, new MeshLambertMaterial() ) ).children.at( - 1 ).zLayer = 2;
+
+	}, /LightProbe shines\. Use a LightProbeGrid/ ]
 
 };
 
@@ -372,6 +389,47 @@ export default QUnit.module( 'Renderers', () => {
 				assert.deepEqual( await getColor(), GREEN, 'Another image' );
 
 				map.dispose();
+
+			} );
+
+			errorTest( 'What is no mistake', async ( assert, { renderer, scene, createMesh, render, getColor } ) => {
+
+				// a swizzle can repeat components, and a color without alpha is opaque
+
+				const wall = createMesh( 'wall', createNodeMaterial( { colorNode: vec3( uv().xyxy.w.mul( 0 ), vec3( 0 ).a, 0 ) } ) );
+				scene.add( wall );
+				render();
+				assert.deepEqual( await getColor(), GREEN, 'Swizzles' );
+
+				// the clear color stays the same while the six sides of the shadow are drawn
+
+				const light = new PointLight( 0xffffff, 100 );
+				light.position.z = 3;
+				light.castShadow = true;
+				wall.material = new MeshLambertMaterial();
+				wall.material.color.set( 0x00ff00 );
+				wall.receiveShadow = true;
+				scene.add( light );
+
+				const { enabled } = renderer.shadowMap;
+				const clearColor = renderer.getClearColor( new Color() );
+				const clearAlpha = renderer.getClearAlpha();
+				renderer.shadowMap.enabled = true;
+				renderer.setClearColor( 0x123456, 0.5 );
+
+				try {
+
+					render();
+					assert.deepEqual( await getColor(), GREEN, 'A point light with a shadow' );
+					assert.deepEqual( [ renderer.getClearColor( new Color() ).getHex(), renderer.getClearAlpha() ], [ 0x123456, 0.5 ] );
+
+				} finally {
+
+					renderer.shadowMap.enabled = enabled;
+					renderer.setClearColor( clearColor, clearAlpha );
+					light.dispose();
+
+				}
 
 			} );
 
@@ -538,6 +596,63 @@ export default QUnit.module( 'Renderers', () => {
 				bundle.needsUpdate = true;
 				render();
 				assert.deepEqual( await getColor(), GREEN );
+
+			} );
+
+			errorTest( 'Several textures of a render target', async ( assert, { renderer, scene, camera, createMesh } ) => {
+
+				const wall = createMesh( 'wall', new MeshBasicMaterial( { transparent: true } ) );
+				scene.add( wall );
+
+				const target = new RenderTarget( 8, 8, { count: 2 } );
+				target.textures[ 0 ].name = 'output';
+				target.textures[ 1 ].name = 'normals';
+
+				const state = getState( renderer );
+
+				const draw = async ( mrtNode ) => {
+
+					renderer.setRenderTarget( target );
+					renderer.setMRT( mrtNode );
+
+					try {
+
+						renderer.render( scene, camera );
+
+					} finally {
+
+						renderer.setMRT( null );
+						renderer.setRenderTarget( null );
+
+					}
+
+					const pixel = await renderer.readRenderTargetPixelsAsync( target, 4, 4, 1, 1, 1 );
+					return Array.from( pixel.slice( 0, 3 ) );
+
+				};
+
+				const green = vec4( 0, 1, 0, 1 );
+
+				await assert.rejects( draw( mrt( { output, normal: green } ) ), /The texture 1 of the render target has the name "normals", but mrt\(\) has no output with this name.*output, normal\..*\nObject: Mesh "wall"/ );
+				assert.deepEqual( getState( renderer ), state );
+				assert.deepEqual( await draw( mrt( { output, normals: green } ) ), GREEN );
+
+				// they can have their own blending, if the device supports it
+
+				if ( backend === 'webgl' && renderer.backend.drawBuffersIndexedExt === null ) return;
+
+				const blendMode = new BlendMode( MultiplyBlending );
+				const multiplied = mrt( { output, normals: green } ).setBlendMode( 'normals', blendMode );
+				multiplied.setClearColor( 'normals', 0xffffff );
+
+				await assert.rejects( draw( multiplied ), /MultiplyBlending needs .*premultiply?i?e?d?Alpha = true/ );
+				assert.deepEqual( getState( renderer ), state );
+
+				blendMode.premultiplyAlpha = true;
+				wall.material.needsUpdate = true;
+				assert.deepEqual( await draw( multiplied ), GREEN );
+
+				target.dispose();
 
 			} );
 

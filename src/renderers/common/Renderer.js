@@ -943,11 +943,11 @@ class Renderer {
 		/**
 		 * Debug configuration.
 		 * @typedef {Object} DebugConfig
-		 * @property {boolean} checkShaderErrors - Whether shader errors should be checked or not.
+		 * @property {boolean} checkShaderErrors - Has no effect. A shader that does not compile always throws an error.
 		 * @property {Object} diagnostics - Diagnostics configuration for the shader generation.
 		 * @property {boolean} diagnostics.keywords - Whether declaration names that collide with reserved keywords should be renamed or not.
 		 * @property {?Function} onNodeBuilderCreated - A callback function that is executed after a node builder has been created and before it is built.
-		 * @property {?Function} onShaderError - A callback function that is executed when a shader error happens. Only supported with WebGL 2 right now.
+		 * @property {?Function} onShaderError - A callback function that is executed before the error of a shader is thrown. Only supported with WebGL 2 right now.
 		 * @property {Function} getShaderAsync - Allows the get the raw shader code for the given scene, camera and 3D object.
 		 */
 
@@ -1228,7 +1228,7 @@ class Renderer {
 			const renderList = this._renderLists.get( sceneRef, camera, this.lighting );
 			this.drawingPipeline.beginRenderList( renderList );
 
-			this.drawingPipeline.project( scene, camera, 0, renderList, renderContext.clippingContext );
+			this.drawingPipeline.projectScene( scene, camera, renderList, renderContext.clippingContext );
 
 			// include lights from target scene
 			if ( targetScene !== scene ) {
@@ -2547,7 +2547,7 @@ class Renderer {
 		const renderList = this._renderLists.get( scene, camera, this.lighting );
 		this.drawingPipeline.beginRenderList( renderList );
 
-		this.drawingPipeline.project( scene, camera, 0, renderList, renderContext.clippingContext );
+		this.drawingPipeline.projectScene( scene, camera, renderList, renderContext.clippingContext );
 
 		this.drawingPipeline.finishRenderList( renderList );
 
