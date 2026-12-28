@@ -55,23 +55,23 @@
 		<script type="importmap">
 			{
 				"imports": {
-				"three": "../build/three.webgpu.js",
-				"three/webgpu": "../build/three.webgpu.js",
-				"three/tsl": "../build/three.tsl.js",
-				"three/addons/": "./jsm/"
+				"truce": "../build/three.webgpu.js",
+				"truce/webgpu": "../build/three.webgpu.js",
+				"truce/tsl": "../build/three.tsl.js",
+				"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass, uv, uniform } from 'three/tsl';
-			import WebGPU from 'three/addons/capabilities/WebGPU.js';
-			import { afterImage } from 'three/addons/tsl/display/AfterImageNode.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass, uv, uniform } from 'truce/tsl';
+			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
+			import { afterImage } from 'truce/addons/tsl/display/AfterImageNode.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { ExtendedSRGBColorSpace, ExtendedSRGBColorSpaceImpl } from 'three/addons/math/ColorSpaces.js';
+			import { ExtendedSRGBColorSpace, ExtendedSRGBColorSpaceImpl } from 'truce/addons/math/ColorSpaces.js';
 
 			const params = {
 				intensity: uniform( 4.0, 'float' ).setName( 'intensity' ),

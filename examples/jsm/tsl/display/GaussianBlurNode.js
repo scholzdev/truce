@@ -1,5 +1,5 @@
-import { FloatType, LinearFilter, RenderTarget, Vector2, NodeMaterial, RendererUtils, QuadMesh, Node, NodeUpdateType, warnOnce } from 'three/webgpu';
-import { Fn, uv, uniform, convertToTexture, vec2, vec4, passTexture, premultiplyAlpha, unpremultiplyAlpha, context, texture } from 'three/tsl';
+import { FloatType, LinearFilter, RenderTarget, Vector2, NodeMaterial, RendererUtils, QuadMesh, Node, NodeUpdateType, warnOnce } from 'truce/webgpu';
+import { Fn, uv, uniform, convertToTexture, vec2, vec4, passTexture, premultiplyAlpha, unpremultiplyAlpha, context, texture } from 'truce/tsl';
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 
@@ -9,7 +9,7 @@ let _rendererState;
  * Post processing node for creating a gaussian blur effect.
  *
  * @augments Node
- * @three_import import { gaussianBlur, premultipliedGaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js';
+ * @three_import import { gaussianBlur, premultipliedGaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
  */
 class GaussianBlurNode extends Node {
 

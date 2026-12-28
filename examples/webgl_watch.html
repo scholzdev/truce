@@ -20,8 +20,8 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/",
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/",
 					"tween": "./jsm/libs/tween.module.js"
 				}
 			}
@@ -29,18 +29,18 @@
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 			import * as TWEEN from 'tween';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
-			import { DRACOLoader, DRACO_GLTF_CONFIG } from 'three/addons/loaders/DRACOLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
+			import { DRACOLoader, DRACO_GLTF_CONFIG } from 'truce/addons/loaders/DRACOLoader.js';
 
-			import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
-			import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-			import { SSAARenderPass } from 'three/addons/postprocessing/SSAARenderPass.js';
+			import { UnrealBloomPass } from 'truce/addons/postprocessing/UnrealBloomPass.js';
+			import { SSAARenderPass } from 'truce/addons/postprocessing/SSAARenderPass.js';
 
 			let camera, scene, renderer;
 			let gui, dirLight, pointLight, controls, bloomPass, ssaaPass;

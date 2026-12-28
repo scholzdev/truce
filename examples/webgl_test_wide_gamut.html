@@ -83,19 +83,19 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { DisplayP3ColorSpace, DisplayP3ColorSpaceImpl, LinearDisplayP3ColorSpace, LinearDisplayP3ColorSpaceImpl } from 'three/addons/math/ColorSpaces.js';
+			import { DisplayP3ColorSpace, DisplayP3ColorSpaceImpl, LinearDisplayP3ColorSpace, LinearDisplayP3ColorSpaceImpl } from 'truce/addons/math/ColorSpaces.js';
 
-			import WebGL from 'three/addons/capabilities/WebGL.js';
+			import WebGL from 'truce/addons/capabilities/WebGL.js';
 
 			let container, camera, renderer, loader;
 			let sceneL, sceneR, textureL, textureR;

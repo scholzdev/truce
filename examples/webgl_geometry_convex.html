@@ -17,19 +17,19 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
-			import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { ConvexGeometry } from 'truce/addons/geometries/ConvexGeometry.js';
+			import * as BufferGeometryUtils from 'truce/addons/utils/BufferGeometryUtils.js';
 
 			let group, camera, scene, renderer;
 

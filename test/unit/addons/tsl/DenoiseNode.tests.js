@@ -1,5 +1,5 @@
-import { Texture } from 'three/webgpu';
-import { texture } from 'three/tsl';
+import { Texture } from 'truce/webgpu';
+import { texture } from 'truce/tsl';
 import { denoise } from '../../../../examples/jsm/tsl/display/DenoiseNode.js';
 
 export default QUnit.module( 'Addons', () => {

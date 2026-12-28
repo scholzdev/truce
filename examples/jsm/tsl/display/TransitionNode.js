@@ -1,11 +1,11 @@
-import { Node } from 'three/webgpu';
-import { nodeObject, Fn, float, uv, convertToTexture, vec4, If, int, clamp, sub, mix } from 'three/tsl';
+import { Node } from 'truce/webgpu';
+import { nodeObject, Fn, float, uv, convertToTexture, vec4, If, int, clamp, sub, mix } from 'truce/tsl';
 
 /**
  * Post processing node for creating a transition effect between scenes.
  *
  * @augments Node
- * @three_import import { transition } from 'three/addons/tsl/display/TransitionNode.js';
+ * @three_import import { transition } from 'truce/addons/tsl/display/TransitionNode.js';
  */
 class TransitionNode extends Node {
 

@@ -1,5 +1,5 @@
-import { mrt, vec4 } from 'three/tsl';
-import { HalfFloatType, NodeMaterial, QuadMesh, RenderTarget, UnsignedByteType } from 'three/webgpu';
+import { mrt, vec4 } from 'truce/tsl';
+import { HalfFloatType, NodeMaterial, QuadMesh, RenderTarget, UnsignedByteType } from 'truce/webgpu';
 import { getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 export default QUnit.module( 'Renderers', () => {

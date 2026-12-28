@@ -27,17 +27,17 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 			import {
 				color,
 				exp,
@@ -59,13 +59,13 @@
 				vec2,
 				vec3,
 				vec4
-			} from 'three/tsl';
+			} from 'truce/tsl';
 
-			import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js';
+			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { PLYLoader } from 'truce/addons/loaders/PLYLoader.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			let camera, scene, renderer, renderPipeline, controls, timer;
 			let lucyMesh, cloudSpeed, cloudTimeUniform;

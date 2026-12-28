@@ -28,28 +28,28 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass, mrt, normalView, metalness, roughness, color, positionLocal, screenUV, sample, packNormalToOctahedral, unpackOctahedralToNormal, vec2, vec3, vec4, uniform, mix, velocity, velocityViewZ, builtinIndirectSpecularContext } from 'three/tsl';
-			import { ssr } from 'three/addons/tsl/display/SSRNode.js';
-			import { reprojectedBeauty } from 'three/addons/tsl/display/ReprojectedBeautyNode.js';
-			import { temporalReproject } from 'three/addons/tsl/display/TemporalReprojectNode.js';
-			import { recurrentDenoise } from 'three/addons/tsl/display/RecurrentDenoiseNode.js';
-			import { traa } from 'three/addons/tsl/display/TRAANode.js';
-			import { smaa } from 'three/addons/tsl/display/SMAANode.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass, mrt, normalView, metalness, roughness, color, positionLocal, screenUV, sample, packNormalToOctahedral, unpackOctahedralToNormal, vec2, vec3, vec4, uniform, mix, velocity, velocityViewZ, builtinIndirectSpecularContext } from 'truce/tsl';
+			import { ssr } from 'truce/addons/tsl/display/SSRNode.js';
+			import { reprojectedBeauty } from 'truce/addons/tsl/display/ReprojectedBeautyNode.js';
+			import { temporalReproject } from 'truce/addons/tsl/display/TemporalReprojectNode.js';
+			import { recurrentDenoise } from 'truce/addons/tsl/display/RecurrentDenoiseNode.js';
+			import { traa } from 'truce/addons/tsl/display/TRAANode.js';
+			import { smaa } from 'truce/addons/tsl/display/SMAANode.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			const params = {
 				output: 'Beauty', traa: true,

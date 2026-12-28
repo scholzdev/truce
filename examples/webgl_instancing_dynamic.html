@@ -20,18 +20,18 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-			import TWEEN from 'three/addons/libs/tween.module.js';
+			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
+			import TWEEN from 'truce/addons/libs/tween.module.js';
 
 			let camera, scene, renderer, timer, mesh;
 

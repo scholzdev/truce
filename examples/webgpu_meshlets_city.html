@@ -28,29 +28,29 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass, mrt, output, velocity, fog, pmremTexture, positionWorld, positionView, cameraPosition, cameraViewMatrix, cameraProjectionMatrix, modelViewProjection, overrideNodes, context, uniform, vec3, vec4, select, abs, exp, max } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { pass, mrt, output, velocity, fog, pmremTexture, positionWorld, positionView, cameraPosition, cameraViewMatrix, cameraProjectionMatrix, modelViewProjection, overrideNodes, context, uniform, vec3, vec4, select, abs, exp, max } from 'truce/tsl';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
-			import { FirstPersonControls } from 'three/addons/controls/FirstPersonControls.js';
-			import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-			import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
-			import { bloom } from 'three/addons/tsl/display/BloomNode.js';
-			import { traa } from 'three/addons/tsl/display/TRAANode.js';
-			import { CityGenerator, createBuildingMaterial, createRoadMaterial } from 'three/addons/generators/CityGenerator.js';
-			import { MeshletDrawingPipeline } from 'three/addons/pipelines/MeshletDrawingPipeline.js';
-			import { VisibilityBufferDrawingPipeline } from 'three/addons/pipelines/VisibilityBufferDrawingPipeline.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
+			import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
+			import { PointerLockControls } from 'truce/addons/controls/PointerLockControls.js';
+			import { SkyMesh } from 'truce/addons/objects/SkyMesh.js';
+			import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
+			import { traa } from 'truce/addons/tsl/display/TRAANode.js';
+			import { CityGenerator, createBuildingMaterial, createRoadMaterial } from 'truce/addons/generators/CityGenerator.js';
+			import { MeshletDrawingPipeline } from 'truce/addons/pipelines/MeshletDrawingPipeline.js';
+			import { VisibilityBufferDrawingPipeline } from 'truce/addons/pipelines/VisibilityBufferDrawingPipeline.js';
 
 			let camera, scene, renderer, controls, timer;
 			let cityGroup, tilesGroup, ground, materials, city, renderPipeline;

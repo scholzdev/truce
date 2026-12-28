@@ -3,7 +3,7 @@ import {
 	D_GGX, D_GGX_Anisotropic, F_Schlick, Schlick_to_F0,
 	V_GGX_SmithCorrelated, V_GGX_SmithCorrelated_Anisotropic,
 	BRDF_EON, BRDF_Lambert, BRDF_GGX, EON_DirectionalAlbedo, getDistanceAttenuation
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Coverage for the physically-based BRDF building blocks in

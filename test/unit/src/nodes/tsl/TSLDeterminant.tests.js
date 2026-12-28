@@ -1,6 +1,6 @@
 import {
 	float, mat3, mat4, determinant
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 export default QUnit.module( 'Nodes', () => {

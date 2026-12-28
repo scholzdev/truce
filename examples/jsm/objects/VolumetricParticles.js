@@ -1,4 +1,4 @@
-import { BufferGeometry, Object3D, Sphere, StorageInstancedBufferAttribute, Vector3 } from 'three/webgpu';
+import { BufferGeometry, Object3D, Sphere, StorageInstancedBufferAttribute, Vector3 } from 'truce/webgpu';
 
 /**
  * GPU particles that are rendered as a continuous volume, like smoke and fire.
@@ -45,7 +45,7 @@ import { BufferGeometry, Object3D, Sphere, StorageInstancedBufferAttribute, Vect
  * If `visible` is `false`, the particles are paused.
  *
  * @augments Object3D
- * @three_import import { VolumetricParticles } from 'three/addons/objects/VolumetricParticles.js';
+ * @three_import import { VolumetricParticles } from 'truce/addons/objects/VolumetricParticles.js';
  */
 class VolumetricParticles extends Object3D {
 

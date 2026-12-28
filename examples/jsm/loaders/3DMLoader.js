@@ -26,7 +26,7 @@ import {
 	SpriteMaterial,
 	TextureLoader,
 	EquirectangularReflectionMapping
-} from 'three';
+} from 'truce';
 
 import { EXRLoader } from '../loaders/EXRLoader.js';
 import { HDRLoader } from '../loaders/HDRLoader.js';
@@ -51,7 +51,7 @@ const _taskCache = new WeakMap();
  * ```
  *
  * @augments Loader
- * @three_import import { Rhino3dmLoader } from 'three/addons/loaders/3DMLoader.js';
+ * @three_import import { Rhino3dmLoader } from 'truce/addons/loaders/3DMLoader.js';
  */
 class Rhino3dmLoader extends Loader {
 

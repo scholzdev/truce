@@ -1,7 +1,7 @@
 import {
 	vec3,
 	sRGBTransferEOTF, sRGBTransferOETF
-} from 'three/tsl';
+} from 'truce/tsl';
 import { SRGBToLinear, LinearToSRGB } from '../../../../../src/math/ColorManagement.js';
 import { gpuTest } from './gpu-test-utils.js';
 

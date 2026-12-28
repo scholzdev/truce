@@ -1,5 +1,5 @@
-import { RedFormat, RenderTarget, Vector2, RendererUtils, QuadMesh, Node, NodeMaterial, NodeUpdateType, UnsignedByteType } from 'three/webgpu';
-import { reference, getViewPosition, interleavedGradientNoise, screenCoordinate, Fn, passTexture, uv, uniform, depthToViewZ, vec3, lightPosition, lightTargetPosition, fract, rand, mix, context, float, int, isBackgroundDepth, projectionDepth, getScreenPositionAndDepth } from 'three/tsl';
+import { RedFormat, RenderTarget, Vector2, RendererUtils, QuadMesh, Node, NodeMaterial, NodeUpdateType, UnsignedByteType } from 'truce/webgpu';
+import { reference, getViewPosition, interleavedGradientNoise, screenCoordinate, Fn, passTexture, uv, uniform, depthToViewZ, vec3, lightPosition, lightTargetPosition, fract, rand, mix, context, float, int, isBackgroundDepth, projectionDepth, getScreenPositionAndDepth } from 'truce/tsl';
 import { traceLinear } from '../utils/traceLinear.js';
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
@@ -42,7 +42,7 @@ let _rendererState;
  * - {@link https://www.bendstudio.com/blog/inside-bend-screen-space-shadows/}.
  *
  * @augments Node
- * @three_import import { sss } from 'three/addons/tsl/display/SSSNode.js';
+ * @three_import import { sss } from 'truce/addons/tsl/display/SSSNode.js';
  */
 class SSSNode extends Node {
 

@@ -24,18 +24,18 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { ThreeMFLoader } from 'truce/addons/loaders/3MFLoader.js';
 
 			let camera, scene, renderer;
 

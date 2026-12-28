@@ -19,16 +19,16 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
-			import { ARButton } from 'three/addons/webxr/ARButton.js';
+			import * as THREE from 'truce';
+			import { ARButton } from 'truce/addons/webxr/ARButton.js';
 
 			let camera, scene, renderer;
 			let controller;

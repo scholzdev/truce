@@ -30,29 +30,29 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass, mrt, output, emissive, uniform, texture } from 'three/tsl';
-			import { bloom } from 'three/addons/tsl/display/BloomNode.js';
-			import { lensflare } from 'three/addons/tsl/display/LensflareNode.js';
-			import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js';
-			import { lensDirt } from 'three/addons/tsl/display/lensDirt.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass, mrt, output, emissive, uniform, texture } from 'truce/tsl';
+			import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
+			import { lensflare } from 'truce/addons/tsl/display/LensflareNode.js';
+			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
+			import { lensDirt } from 'truce/addons/tsl/display/lensDirt.js';
 
-			import { UltraHDRLoader } from 'three/addons/loaders/UltraHDRLoader.js';
+			import { UltraHDRLoader } from 'truce/addons/loaders/UltraHDRLoader.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			let camera, scene, renderer, controls;
 			let renderPipeline;

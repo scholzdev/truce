@@ -33,25 +33,25 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"three": "../build/three.module.js",
-				"three/webgpu": "../build/three.webgpu.js",
-				"three/addons/": "./jsm/",
-				"three/tsl": "../build/three.tsl.js"
+				"truce": "../build/three.module.js",
+				"truce/webgpu": "../build/three.webgpu.js",
+				"truce/addons/": "./jsm/",
+				"truce/tsl": "../build/three.tsl.js"
 			}
 		}
 	</script>
 
 	<script type="module">
-		import * as THREE from 'three';
-		import { WebGLNodesHandler } from 'three/addons/tsl/WebGLNodesHandler.js';
+		import * as THREE from 'truce';
+		import { WebGLNodesHandler } from 'truce/addons/tsl/WebGLNodesHandler.js';
 		
-		import Stats from 'three/addons/libs/stats.module.js';
-		import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+		import Stats from 'truce/addons/libs/stats.module.js';
+		import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
-		import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-		import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
-		import { MeshPhongNodeMaterial } from 'three/webgpu';
-		import { sin, time, vec3, positionWorld } from 'three/tsl';
+		import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+		import * as BufferGeometryUtils from 'truce/addons/utils/BufferGeometryUtils.js';
+		import { MeshPhongNodeMaterial } from 'truce/webgpu';
+		import { sin, time, vec3, positionWorld } from 'truce/tsl';
 
 		let container, stats, gui, guiStatsEl;
 		let camera, controls, scene, renderer, material;

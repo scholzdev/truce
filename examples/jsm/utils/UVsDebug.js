@@ -1,10 +1,10 @@
 import {
 	Vector2
-} from 'three';
+} from 'truce';
 
 /**
  * @module UVsDebug
- * @three_import import { UVsDebug } from 'three/addons/utils/UVsDebug.js';
+ * @three_import import { UVsDebug } from 'truce/addons/utils/UVsDebug.js';
  */
 
 /**

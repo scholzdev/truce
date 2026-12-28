@@ -1,4 +1,4 @@
-import { Group, Mesh, MeshStandardMaterial, PlaneGeometry, Scene } from 'three';
+import { Group, Mesh, MeshStandardMaterial, PlaneGeometry, Scene } from 'truce';
 import { SceneOptimizer } from '../../../../examples/jsm/utils/SceneOptimizer.js';
 
 export default QUnit.module( 'Addons', () => {

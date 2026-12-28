@@ -27,23 +27,23 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { stereoPass } from 'three/addons/tsl/display/StereoPassNode.js';
-			import { anaglyphPass, AnaglyphAlgorithm, AnaglyphColorMode } from 'three/addons/tsl/display/AnaglyphPassNode.js';
-			import { parallaxBarrierPass } from 'three/addons/tsl/display/ParallaxBarrierPassNode.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { stereoPass } from 'truce/addons/tsl/display/StereoPassNode.js';
+			import { anaglyphPass, AnaglyphAlgorithm, AnaglyphColorMode } from 'truce/addons/tsl/display/AnaglyphPassNode.js';
+			import { parallaxBarrierPass } from 'truce/addons/tsl/display/ParallaxBarrierPassNode.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			let camera, scene, renderer, renderPipeline;
 

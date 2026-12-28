@@ -2,7 +2,7 @@ import {
 	BatchedMesh, BoxGeometry, BufferAttribute, BufferGeometry, CylinderGeometry, Float32BufferAttribute,
 	Group, InstancedMesh, ObjectLoader, Mesh, PlaneGeometry, SphereGeometry,
 	TorusGeometry, Vector3
-} from 'three';
+} from 'truce';
 import { unwrapUVs as unwrap } from '../../../../examples/jsm/utils/unwrapUVs.js';
 import { CONSOLE_LEVEL } from '../../utils/console-wrapper.js';
 

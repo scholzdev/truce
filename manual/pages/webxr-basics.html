@@ -14,7 +14,7 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "../../build/three.module.js"
+    "truce": "../../build/three.module.js"
   }
 }
 </script>
@@ -64,8 +64,8 @@ so that you can see console warnings, errors, and of course actually
 this site.</p>
 <p>The first thing we need to do is include the VR support after
 including three.js</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'three';
-+import {VRButton} from 'three/addons/webxr/VRButton.js';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
++import {VRButton} from 'truce/addons/webxr/VRButton.js';
 </pre>
 <p>Then we need to enable three.js's WebXR support and add its
 VR button to our page</p>

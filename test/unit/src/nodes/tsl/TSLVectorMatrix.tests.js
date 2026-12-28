@@ -3,7 +3,7 @@ import {
 	dot, cross, length, distance, normalize,
 	reflect, refract,
 	transpose, inverse, mul
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Vector and mat3/mat4 coverage not already handled by TSLFaceForward.tests.js

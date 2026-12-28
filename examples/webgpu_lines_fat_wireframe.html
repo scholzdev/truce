@@ -30,24 +30,24 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { color } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { color } from 'truce/tsl';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { Wireframe } from 'three/addons/lines/webgpu/Wireframe.js';
-			import { WireframeGeometry2 } from 'three/addons/lines/WireframeGeometry2.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { Wireframe } from 'truce/addons/lines/webgpu/Wireframe.js';
+			import { WireframeGeometry2 } from 'truce/addons/lines/WireframeGeometry2.js';
 
 			let wireframe, renderer, scene, camera, camera2, controls, backgroundNode;
 			let wireframe1;

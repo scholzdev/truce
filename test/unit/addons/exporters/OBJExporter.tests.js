@@ -1,4 +1,4 @@
-import { BufferGeometry, Float32BufferAttribute, Line, LineSegments } from 'three';
+import { BufferGeometry, Float32BufferAttribute, Line, LineSegments } from 'truce';
 import { OBJExporter } from '../../../../examples/jsm/exporters/OBJExporter.js';
 
 function createSquare( index ) {

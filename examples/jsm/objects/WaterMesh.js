@@ -4,9 +4,9 @@ import {
 	Mesh,
 	Vector3,
 	NodeMaterial
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
-import { Fn, add, cameraPosition, cameraViewMatrix, inverseSqrt, normalize, positionWorld, sub, time, texture, vec2, vec3, max, dot, reflect, pow, uniform, reflector, mul, mix } from 'three/tsl';
+import { Fn, add, cameraPosition, cameraViewMatrix, inverseSqrt, normalize, positionWorld, sub, time, texture, vec2, vec3, max, dot, reflect, pow, uniform, reflector, mul, mix } from 'truce/tsl';
 
 /**
  * A basic flat, reflective water effect.
@@ -21,7 +21,7 @@ import { Fn, add, cameraPosition, cameraViewMatrix, inverseSqrt, normalize, posi
  * - [Water shader explanations in WebGL](http://29a.ch/slides/2012/webglwater/ )
  *
  * @augments Mesh
- * @three_import import { WaterMesh } from 'three/addons/objects/WaterMesh.js';
+ * @three_import import { WaterMesh } from 'truce/addons/objects/WaterMesh.js';
  */
 class WaterMesh extends Mesh {
 

@@ -3,7 +3,7 @@ import {
 	HalfFloatType,
 	RGBAFormat,
 	DataUtils,
-} from 'three';
+} from 'truce';
 import * as fflate from '../libs/fflate.module.js';
 
 const textEncoder = new TextEncoder();
@@ -40,7 +40,7 @@ const LONGEST_LONG_RUN = 255 + SHORTEST_LONG_RUN;
  * const result = await exporter.parse( renderer, options );
  * ```
  *
- * @three_import import { EXRExporter } from 'three/addons/exporters/EXRExporter.js';
+ * @three_import import { EXRExporter } from 'truce/addons/exporters/EXRExporter.js';
  */
 class EXRExporter {
 

@@ -28,35 +28,35 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { Fn, If, Loop, backgroundIntensity, bumpMap, cameraFar, cameraNear, cameraPosition, cameraViewMatrix, color, cross, deltaTime, depthToViewZ, dot, equirectUV, exp, float, fog, hash, instanceIndex, instancedArray, length, max, min, mix, modelPosition, normalGeometry, normalWorld, normalize, pass, positionGeometry, positionView, positionWorld, renderOutput, rotate, saturate, screenUV, sin, smoothstep, sqrt, step, storage, texture, time, transformNormalToView, uniform, uv, varying, vec2, vec3, vec4 } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { Fn, If, Loop, backgroundIntensity, bumpMap, cameraFar, cameraNear, cameraPosition, cameraViewMatrix, color, cross, deltaTime, depthToViewZ, dot, equirectUV, exp, float, fog, hash, instanceIndex, instancedArray, length, max, min, mix, modelPosition, normalGeometry, normalWorld, normalize, pass, positionGeometry, positionView, positionWorld, renderOutput, rotate, saturate, screenUV, sin, smoothstep, sqrt, step, storage, texture, time, transformNormalToView, uniform, uv, varying, vec2, vec3, vec4 } from 'truce/tsl';
 
-			import { bloom } from 'three/addons/tsl/display/BloomNode.js';
-			import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
-			import { volumetricParticlesPass } from 'three/addons/tsl/display/VolumetricParticlesPassNode.js';
-			import { curlNoise } from 'three/addons/tsl/math/curlNoise.js';
+			import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
+			import { fxaa } from 'truce/addons/tsl/display/FXAANode.js';
+			import { volumetricParticlesPass } from 'truce/addons/tsl/display/VolumetricParticlesPassNode.js';
+			import { curlNoise } from 'truce/addons/tsl/math/curlNoise.js';
 
-			import { VolumetricParticles } from 'three/addons/objects/VolumetricParticles.js';
-			import { VolumetricFireMaterial } from 'three/addons/materials/VolumetricFireMaterial.js';
-			import { VolumetricSmokeMaterial } from 'three/addons/materials/VolumetricSmokeMaterial.js';
+			import { VolumetricParticles } from 'truce/addons/objects/VolumetricParticles.js';
+			import { VolumetricFireMaterial } from 'truce/addons/materials/VolumetricFireMaterial.js';
+			import { VolumetricSmokeMaterial } from 'truce/addons/materials/VolumetricSmokeMaterial.js';
 
-			import { UltraHDRLoader } from 'three/addons/loaders/UltraHDRLoader.js';
-			import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
-			import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+			import { UltraHDRLoader } from 'truce/addons/loaders/UltraHDRLoader.js';
+			import { ImprovedNoise } from 'truce/addons/math/ImprovedNoise.js';
+			import { mergeGeometries, mergeVertices } from 'truce/addons/utils/BufferGeometryUtils.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
 
 			const DEFAULT_COUNT = 1800;
 			const REFERENCE_COUNT = 2500; // the points have their original size with this count

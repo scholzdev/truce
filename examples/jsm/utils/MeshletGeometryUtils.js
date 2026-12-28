@@ -1,5 +1,5 @@
-import { Box3, StorageBufferAttribute, Vector4 } from 'three/webgpu';
-import { vec2, storage, uniform, uniformArray } from 'three/tsl';
+import { Box3, StorageBufferAttribute, Vector4 } from 'truce/webgpu';
+import { vec2, storage, uniform, uniformArray } from 'truce/tsl';
 
 import { MeshoptClusterizer } from '../libs/meshopt_clusterizer.module.js';
 import { MeshoptSimplifier } from '../libs/meshopt_simplifier.module.js';
@@ -9,7 +9,7 @@ import { MeshoptSimplifier } from '../libs/meshopt_simplifier.module.js';
  * levels of detail, used by the meshlet drawing pipelines.
  *
  * @module MeshletGeometryUtils
- * @three_import import * as MeshletGeometryUtils from 'three/addons/utils/MeshletGeometryUtils.js';
+ * @three_import import * as MeshletGeometryUtils from 'truce/addons/utils/MeshletGeometryUtils.js';
  */
 
 /**

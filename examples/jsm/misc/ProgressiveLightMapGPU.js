@@ -1,5 +1,5 @@
-import { DoubleSide, FloatType, HalfFloatType, PlaneGeometry, Mesh, RenderTarget, Scene, MeshPhongNodeMaterial, NodeMaterial } from 'three/webgpu';
-import { add, float, mix, output, sub, texture, uniform, uv, vec2, vec4 } from 'three/tsl';
+import { DoubleSide, FloatType, HalfFloatType, PlaneGeometry, Mesh, RenderTarget, Scene, MeshPhongNodeMaterial, NodeMaterial } from 'truce/webgpu';
+import { add, float, mix, output, sub, texture, uniform, uv, vec2, vec4 } from 'truce/tsl';
 
 import { potpack } from '../libs/potpack.module.js';
 
@@ -18,7 +18,7 @@ import { potpack } from '../libs/potpack.module.js';
  *
  * This class can only be used with {@link WebGPURenderer}.
  *
- * @three_import import { ProgressiveLightMap } from 'three/addons/misc/ProgressiveLightMapGPU.js';
+ * @three_import import { ProgressiveLightMap } from 'truce/addons/misc/ProgressiveLightMapGPU.js';
  */
 class ProgressiveLightMap {
 

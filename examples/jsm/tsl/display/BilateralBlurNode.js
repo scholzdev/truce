@@ -1,5 +1,5 @@
-import { RenderTarget, Vector2, NodeMaterial, RendererUtils, QuadMesh, Node, NodeUpdateType } from 'three/webgpu';
-import { Fn, float, uv, uniform, convertToTexture, vec2, vec4, passTexture, luminance, abs, exp, max, context } from 'three/tsl';
+import { RenderTarget, Vector2, NodeMaterial, RendererUtils, QuadMesh, Node, NodeUpdateType } from 'truce/webgpu';
+import { Fn, float, uv, uniform, convertToTexture, vec2, vec4, passTexture, luminance, abs, exp, max, context } from 'truce/tsl';
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 
@@ -17,7 +17,7 @@ let _rendererState;
  * Reference: {@link https://en.wikipedia.org/wiki/Bilateral_filter}
  *
  * @augments Node
- * @three_import import { bilateralBlur } from 'three/addons/tsl/display/BilateralBlurNode.js';
+ * @three_import import { bilateralBlur } from 'truce/addons/tsl/display/BilateralBlurNode.js';
  */
 class BilateralBlurNode extends Node {
 

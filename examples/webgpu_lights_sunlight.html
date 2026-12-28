@@ -26,24 +26,24 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { cos, float, output, positionView, rangeFogFactor, reference, renderGroup, step, vec3, vec4 } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { cos, float, output, positionView, rangeFogFactor, reference, renderGroup, step, vec3, vec4 } from 'truce/tsl';
 
-			import { FirstPersonControls } from 'three/addons/controls/FirstPersonControls.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
-			import { SunLight } from 'three/addons/lights/SunLight.js';
-			import { SunLightNode } from 'three/addons/lights/SunLightNode.js';
+			import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { SkyMesh } from 'truce/addons/objects/SkyMesh.js';
+			import { SunLight } from 'truce/addons/lights/SunLight.js';
+			import { SunLightNode } from 'truce/addons/lights/SunLightNode.js';
 
 			let renderer, scene, camera, controls, timer, sunLight, sky, sceneEnv, pmremGenerator, renderTarget;
 

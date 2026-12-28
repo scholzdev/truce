@@ -109,14 +109,14 @@ CORRECT - modern pattern (\`./truce/\` is a clone of https://github.com/scholzde
 <script type="importmap">
 {
   "imports": {
-    "three": "./truce/build/three.module.js",
-    "three/addons/": "./truce/examples/jsm/"
+    "truce": "./truce/build/three.module.js",
+    "truce/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as THREE from 'truce';
+import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 </script>
 \`\`\`
 
@@ -130,7 +130,7 @@ Three.js maintains both renderers:
 - Most examples and tutorials use this
 
 \`\`\`js
-import * as THREE from 'three';
+import * as THREE from 'truce';
 const renderer = new THREE.WebGLRenderer();
 \`\`\`
 
@@ -138,24 +138,24 @@ const renderer = new THREE.WebGLRenderer();
 - Custom shaders/materials using TSL (Three.js Shading Language)
 - Compute shaders
 - Advanced node-based materials
-- Modern post-processing via \`RenderPipeline\` and TSL display nodes (for ambient occlusion, \`GTAOPass\`, \`SAOPass\`, and \`SSAOPass\` have been removed; use \`ao()\` from \`three/addons/tsl/display/GTAONode.js\` or \`ssao()\` from \`three/addons/tsl/display/SSAONode.js\` fed from an opaque pre-pass into \`builtinAOContext()\`, as in \`examples/webgpu_postprocessing_ao.html\`)
+- Modern post-processing via \`RenderPipeline\` and TSL display nodes (for ambient occlusion, \`GTAOPass\`, \`SAOPass\`, and \`SSAOPass\` have been removed; use \`ao()\` from \`truce/addons/tsl/display/GTAONode.js\` or \`ssao()\` from \`truce/addons/tsl/display/SSAONode.js\` fed from an opaque pre-pass into \`builtinAOContext()\`, as in \`examples/webgpu_postprocessing_ao.html\`)
 
-With import maps, WebGPURenderer pages map \`three\` to the WebGPU build and add the \`three/webgpu\` and \`three/tsl\` entries:
+With import maps, WebGPURenderer pages map \`truce\` to the WebGPU build and add the \`truce/webgpu\` and \`truce/tsl\` entries:
 \`\`\`html
 <script type="importmap">
 {
   "imports": {
-    "three": "./truce/build/three.webgpu.js",
-    "three/webgpu": "./truce/build/three.webgpu.js",
-    "three/tsl": "./truce/build/three.tsl.js",
-    "three/addons/": "./truce/examples/jsm/"
+    "truce": "./truce/build/three.webgpu.js",
+    "truce/webgpu": "./truce/build/three.webgpu.js",
+    "truce/tsl": "./truce/build/three.tsl.js",
+    "truce/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
 \`\`\`
 
 \`\`\`js
-import * as THREE from 'three/webgpu';
+import * as THREE from 'truce/webgpu';
 const renderer = new THREE.WebGPURenderer();
 await renderer.init();
 \`\`\`
@@ -165,8 +165,8 @@ await renderer.init();
 When using WebGPURenderer, use TSL instead of raw GLSL for custom materials:
 
 \`\`\`js
-import * as THREE from 'three/webgpu';
-import { texture, uv, color } from 'three/tsl';
+import * as THREE from 'truce/webgpu';
+import { texture, uv, color } from 'truce/tsl';
 
 const material = new THREE.MeshStandardNodeMaterial();
 material.colorNode = texture( myTexture ).mul( color( 0xff0000 ) );
@@ -298,14 +298,14 @@ CORRECT - modern pattern (\`./truce/\` is a clone of https://github.com/scholzde
 <script type="importmap">
 {
   "imports": {
-    "three": "./truce/build/three.module.js",
-    "three/addons/": "./truce/examples/jsm/"
+    "truce": "./truce/build/three.module.js",
+    "truce/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as THREE from 'truce';
+import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 </script>
 \`\`\`
 
@@ -319,7 +319,7 @@ Three.js maintains both renderers:
 - Most examples and tutorials use this
 
 \`\`\`js
-import * as THREE from 'three';
+import * as THREE from 'truce';
 const renderer = new THREE.WebGLRenderer();
 \`\`\`
 
@@ -327,24 +327,24 @@ const renderer = new THREE.WebGLRenderer();
 - Custom shaders/materials using TSL (Three.js Shading Language)
 - Compute shaders
 - Advanced node-based materials
-- Modern post-processing via \`RenderPipeline\` and TSL display nodes (for ambient occlusion, \`GTAOPass\`, \`SAOPass\`, and \`SSAOPass\` have been removed; use \`ao()\` from \`three/addons/tsl/display/GTAONode.js\` or \`ssao()\` from \`three/addons/tsl/display/SSAONode.js\` fed from an opaque pre-pass into \`builtinAOContext()\`, as in \`examples/webgpu_postprocessing_ao.html\`)
+- Modern post-processing via \`RenderPipeline\` and TSL display nodes (for ambient occlusion, \`GTAOPass\`, \`SAOPass\`, and \`SSAOPass\` have been removed; use \`ao()\` from \`truce/addons/tsl/display/GTAONode.js\` or \`ssao()\` from \`truce/addons/tsl/display/SSAONode.js\` fed from an opaque pre-pass into \`builtinAOContext()\`, as in \`examples/webgpu_postprocessing_ao.html\`)
 
-With import maps, WebGPURenderer pages map \`three\` to the WebGPU build and add the \`three/webgpu\` and \`three/tsl\` entries:
+With import maps, WebGPURenderer pages map \`truce\` to the WebGPU build and add the \`truce/webgpu\` and \`truce/tsl\` entries:
 \`\`\`html
 <script type="importmap">
 {
   "imports": {
-    "three": "./truce/build/three.webgpu.js",
-    "three/webgpu": "./truce/build/three.webgpu.js",
-    "three/tsl": "./truce/build/three.tsl.js",
-    "three/addons/": "./truce/examples/jsm/"
+    "truce": "./truce/build/three.webgpu.js",
+    "truce/webgpu": "./truce/build/three.webgpu.js",
+    "truce/tsl": "./truce/build/three.tsl.js",
+    "truce/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
 \`\`\`
 
 \`\`\`js
-import * as THREE from 'three/webgpu';
+import * as THREE from 'truce/webgpu';
 const renderer = new THREE.WebGPURenderer();
 await renderer.init();
 \`\`\`
@@ -354,8 +354,8 @@ await renderer.init();
 When using WebGPURenderer, use TSL instead of raw GLSL for custom materials:
 
 \`\`\`js
-import * as THREE from 'three/webgpu';
-import { texture, uv, color } from 'three/tsl';
+import * as THREE from 'truce/webgpu';
+import { texture, uv, color } from 'truce/tsl';
 
 const material = new THREE.MeshStandardNodeMaterial();
 material.colorNode = texture( myTexture ).mul( color( 0xff0000 ) );
@@ -406,14 +406,14 @@ gltf.scene.zLayer = 0; // the whole model
 <script type="importmap">
 {
   "imports": {
-    "three": "./truce/build/three.module.js",
-    "three/addons/": "./truce/examples/jsm/"
+    "truce": "./truce/build/three.module.js",
+    "truce/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as THREE from 'truce';
+import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 // Scene
 const scene = new THREE.Scene();
@@ -481,17 +481,17 @@ renderer.setAnimationLoop( animate );
 <script type="importmap">
 {
   "imports": {
-    "three": "./truce/build/three.webgpu.js",
-    "three/webgpu": "./truce/build/three.webgpu.js",
-    "three/tsl": "./truce/build/three.tsl.js",
-    "three/addons/": "./truce/examples/jsm/"
+    "truce": "./truce/build/three.webgpu.js",
+    "truce/webgpu": "./truce/build/three.webgpu.js",
+    "truce/tsl": "./truce/build/three.tsl.js",
+    "truce/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
 <script type="module">
-import * as THREE from 'three/webgpu';
-import { color, positionLocal, sin, time } from 'three/tsl';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as THREE from 'truce/webgpu';
+import { color, positionLocal, sin, time } from 'truce/tsl';
+import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 // Scene
 const scene = new THREE.Scene();
@@ -553,8 +553,8 @@ renderer.setAnimationLoop( animate );
 ### Loading a GLTF Model
 
 \`\`\`js
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as THREE from 'truce';
+import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 
 const loader = new GLTFLoader();
 

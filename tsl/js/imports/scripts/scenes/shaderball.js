@@ -1,9 +1,9 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
-import { Fn, float, fract, fwidth, abs, saturate, max, smoothstep, length, positionWorld, positionLocal, vec4, reflector, pass } from 'three/tsl';
-import { smaa } from 'three/addons/tsl/display/SMAANode.js';
+import * as THREE from 'truce';
+import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
+import { Fn, float, fract, fwidth, abs, saturate, max, smoothstep, length, positionWorld, positionLocal, vec4, reflector, pass } from 'truce/tsl';
+import { smaa } from 'truce/addons/tsl/display/SMAANode.js';
 
 let scene, camera, controls, defaultPass, defaultAA, renderPipeline, prefab, previewMesh, calibrationMesh, floor, reflection, dragging = false;
 let model;

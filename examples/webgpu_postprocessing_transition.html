@@ -25,24 +25,24 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import TWEEN from 'three/addons/libs/tween.module.js';
+			import TWEEN from 'truce/addons/libs/tween.module.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { uniform, pass } from 'three/tsl';
-			import { transition } from 'three/addons/tsl/display/TransitionNode.js';
+			import { uniform, pass } from 'truce/tsl';
+			import { transition } from 'truce/addons/tsl/display/TransitionNode.js';
 
 			let renderer, renderPipeline, transitionController, transitionPass;
 

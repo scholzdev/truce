@@ -24,24 +24,24 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { WebGLNodesHandler } from 'three/addons/tsl/WebGLNodesHandler.js';
-			import { WebGLRenderer } from 'three';
+			import * as THREE from 'truce/webgpu';
+			import { WebGLNodesHandler } from 'truce/addons/tsl/WebGLNodesHandler.js';
+			import { WebGLRenderer } from 'truce';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { HDRCubeTextureLoader } from 'three/addons/loaders/HDRCubeTextureLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { HDRCubeTextureLoader } from 'truce/addons/loaders/HDRCubeTextureLoader.js';
 
-			import { FlakesTexture } from 'three/addons/textures/FlakesTexture.js';
+			import { FlakesTexture } from 'truce/addons/textures/FlakesTexture.js';
 
 			let camera, scene, renderer;
 

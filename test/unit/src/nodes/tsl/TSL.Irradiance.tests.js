@@ -1,5 +1,5 @@
-import { SphericalHarmonics3, Vector3 } from 'three';
-import { vec3, array, getShIrradianceAt } from 'three/tsl';
+import { SphericalHarmonics3, Vector3 } from 'truce';
+import { vec3, array, getShIrradianceAt } from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Coverage for src/nodes/functions/material/getShIrradianceAt.js. Its 9-term

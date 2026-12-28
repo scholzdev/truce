@@ -1,14 +1,14 @@
 import {
 	Mesh,
 	warnOnce
-} from 'three';
+} from 'truce';
 
 /**
  * This helper no longer renders anything.
  *
  * @deprecated since r188. Use {@link LightProbeGridHelperWebGL} instead.
  * @augments Mesh
- * @three_import import { LightProbeHelper } from 'three/addons/helpers/LightProbeHelper.js';
+ * @three_import import { LightProbeHelper } from 'truce/addons/helpers/LightProbeHelper.js';
  */
 class LightProbeHelper extends Mesh {
 

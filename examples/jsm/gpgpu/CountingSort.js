@@ -1,5 +1,5 @@
-import { StorageBufferAttribute, DynamicDrawUsage } from 'three/webgpu';
-import { Fn, atomicAdd, atomicStore, instanceIndex, storage, uint } from 'three/tsl';
+import { StorageBufferAttribute, DynamicDrawUsage } from 'truce/webgpu';
+import { Fn, atomicAdd, atomicStore, instanceIndex, storage, uint } from 'truce/tsl';
 import { PrefixSum } from './PrefixSum.js';
 
 /**
@@ -31,7 +31,7 @@ import { PrefixSum } from './PrefixSum.js';
  * // `sort.orderRead` now holds a storage buffer of `count` indices, ordered by bin.
  * ```
  *
- * @three_import import { CountingSort } from 'three/addons/gpgpu/CountingSort.js';
+ * @three_import import { CountingSort } from 'truce/addons/gpgpu/CountingSort.js';
  */
 class CountingSort {
 

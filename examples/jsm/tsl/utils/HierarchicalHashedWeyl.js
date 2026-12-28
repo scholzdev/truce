@@ -1,4 +1,4 @@
-import { Fn, uint, vec4 } from 'three/tsl';
+import { Fn, uint, vec4 } from 'truce/tsl';
 import { R1_STEPS, R4_STEPS } from './RNoise.js';
 
 const hashUint = Fn( ( [ input ] ) => {

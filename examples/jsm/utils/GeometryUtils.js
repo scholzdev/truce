@@ -1,8 +1,8 @@
-import { Vector3 } from 'three';
+import { Vector3 } from 'truce';
 
 /**
  * @module GeometryUtils
- * @three_import import * as GeometryUtils from 'three/addons/utils/GeometryUtils.js';
+ * @three_import import * as GeometryUtils from 'truce/addons/utils/GeometryUtils.js';
  */
 
 /**

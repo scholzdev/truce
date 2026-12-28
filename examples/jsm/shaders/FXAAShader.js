@@ -1,10 +1,10 @@
 import {
 	Vector2
-} from 'three';
+} from 'truce';
 
 /**
  * @module FXAAShader
- * @three_import import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
+ * @three_import import { FXAAShader } from 'truce/addons/shaders/FXAAShader.js';
  */
 
 /**

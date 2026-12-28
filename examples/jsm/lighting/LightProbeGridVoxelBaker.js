@@ -19,7 +19,7 @@ import {
 	Vector2,
 	Vector3,
 	Vector4
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
 import {
 	Break,
@@ -50,7 +50,7 @@ import {
 	uniform,
 	vec3,
 	vec4
-} from 'three/tsl';
+} from 'truce/tsl';
 
 import { ATLAS_PADDING, evaluateGridIrradiance } from '../tsl/lighting/LightProbeGridNode.js';
 
@@ -328,7 +328,7 @@ function floodFillAir( voxels, dims, lo, voxelSize, seeds ) {
  * The sky capture, emissive voxels, the rays' radiance and the SH coefficients are kept in
  * half floats, so values beyond 65504 cannot be stored.
  *
- * @three_import import { LightProbeGridVoxelBaker } from 'three/addons/lighting/LightProbeGridVoxelBaker.js';
+ * @three_import import { LightProbeGridVoxelBaker } from 'truce/addons/lighting/LightProbeGridVoxelBaker.js';
  */
 class LightProbeGridVoxelBaker {
 

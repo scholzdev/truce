@@ -1,4 +1,4 @@
-import { bvec2, bvec3, bvec4, float, int, ivec2, ivec3, ivec4, select, uvec2, uvec3, uvec4, vec2, vec3, vec4 } from 'three/tsl';
+import { bvec2, bvec3, bvec4, float, int, ivec2, ivec3, ivec4, select, uvec2, uvec3, uvec4, vec2, vec3, vec4 } from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 export default QUnit.module( 'Nodes', () => {

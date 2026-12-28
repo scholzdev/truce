@@ -1,6 +1,6 @@
-import { AddEquation, CustomBlending, DoubleSide, OneFactor, OneMinusSrcAlphaFactor } from 'three/webgpu';
+import { AddEquation, CustomBlending, DoubleSide, OneFactor, OneMinusSrcAlphaFactor } from 'truce/webgpu';
 import { MaterialXLogCodes } from './MaterialXLog.js';
-import { Fn, float, vec3, mul, sub, dot, clamp, vec2, cos, sin, pow, mix, element, transformNormalToView, transformNormalByViewMatrix, cameraViewMatrix, positionLocal, normalLocal, tangentLocal, bitangentLocal } from 'three/tsl';
+import { Fn, float, vec3, mul, sub, dot, clamp, vec2, cos, sin, pow, mix, element, transformNormalToView, transformNormalByViewMatrix, cameraViewMatrix, positionLocal, normalLocal, tangentLocal, bitangentLocal } from 'truce/tsl';
 
 const mappedStandardSurfaceInputs = new Set( [
 	'base',

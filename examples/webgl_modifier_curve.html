@@ -21,19 +21,19 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
-			import * as THREE from 'three';
-			import { TransformControls } from 'three/addons/controls/TransformControls.js';
-			import Stats from 'three/addons/libs/stats.module.js';
-			import { Flow } from 'three/addons/modifiers/CurveModifier.js';
-			import { FontLoader } from 'three/addons/loaders/FontLoader.js';
-			import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+			import * as THREE from 'truce';
+			import { TransformControls } from 'truce/addons/controls/TransformControls.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
+			import { Flow } from 'truce/addons/modifiers/CurveModifier.js';
+			import { FontLoader } from 'truce/addons/loaders/FontLoader.js';
+			import { TextGeometry } from 'truce/addons/geometries/TextGeometry.js';
 
 			const ACTION_SELECT = 1, ACTION_NONE = 0;
 			const curveHandles = [];

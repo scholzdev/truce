@@ -1,4 +1,4 @@
-import { Fn, float, glslFn, texture, uniform, vec2, wgslFn } from 'three/tsl';
+import { Fn, float, glslFn, texture, uniform, vec2, wgslFn } from 'truce/tsl';
 import { DataTexture } from '../../../../../src/textures/DataTexture.js';
 import { gpuTest } from './gpu-test-utils.js';
 

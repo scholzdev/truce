@@ -1,14 +1,14 @@
 import {
 	LightProbe,
 	warnOnce
-} from 'three';
+} from 'truce';
 
 /**
  * Utility class for creating instances of {@link LightProbe}.
  *
  * @deprecated since r188. Use {@link LightProbeGrid} or {@link Scene#environment} instead.
  * @hideconstructor
- * @three_import import { LightProbeGenerator } from 'three/addons/lights/LightProbeGenerator.js';
+ * @three_import import { LightProbeGenerator } from 'truce/addons/lights/LightProbeGenerator.js';
  */
 class LightProbeGenerator {
 

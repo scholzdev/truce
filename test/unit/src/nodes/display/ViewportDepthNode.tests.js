@@ -2,11 +2,11 @@ import {
 	ArrayCamera, DepthTexture, FloatType, Group, Mesh, MeshBasicMaterial, NearestFilter, OrthographicCamera, PerspectiveCamera, PlaneGeometry,
 	RenderTarget, Scene, Vector2, Vector3, Vector4, getConsoleFunction, setConsoleFunction
 } from '../../../../../src/Three.Core.js';
-import { MeshBasicNodeMaterial, RenderPipeline } from 'three/webgpu';
+import { MeshBasicNodeMaterial, RenderPipeline } from 'truce/webgpu';
 import {
 	Fn, depth, float, fog, instanceIndex, instancedArray, ivec2, linearDepth, pass, reflector, screenUV, texture, textureLoad, vec3, vec4,
 	viewDepth, viewportDepthTexture, viewportLinearDepth
-} from 'three/tsl';
+} from 'truce/tsl';
 import { createLogarithmicRenderer } from '../../renderers/common/ZLayer.tests.js';
 import { getSharedRenderer } from '../tsl/gpu-test-utils.js';
 

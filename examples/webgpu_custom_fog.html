@@ -30,24 +30,24 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { color, fog, positionWorld, triNoise3D, normalWorld, uniform, renderGroup, densityFogFactor } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { color, fog, positionWorld, triNoise3D, normalWorld, uniform, renderGroup, densityFogFactor } from 'truce/tsl';
 
-			import { FirstPersonControls } from 'three/addons/controls/FirstPersonControls.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
-			import { TerrainGenerator } from 'three/addons/generators/TerrainGenerator.js';
-			import { ForestGenerator } from 'three/addons/generators/ForestGenerator.js';
+			import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { SkyMesh } from 'truce/addons/objects/SkyMesh.js';
+			import { TerrainGenerator } from 'truce/addons/generators/TerrainGenerator.js';
+			import { ForestGenerator } from 'truce/addons/generators/ForestGenerator.js';
 
 			let camera, scene, renderer, controls, timer;
 			let terrain, forest, terrainGroup, forestGroup;

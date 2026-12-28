@@ -1,4 +1,4 @@
-import { BoxGeometry, CylinderGeometry, Group, Mesh, MeshBasicMaterial } from 'three/webgpu';
+import { BoxGeometry, CylinderGeometry, Group, Mesh, MeshBasicMaterial } from 'truce/webgpu';
 import { SeamStitchGenerator } from '../../../../examples/jsm/utils/SeamStitchGenerator.js';
 
 function lightMapped( geometry ) {

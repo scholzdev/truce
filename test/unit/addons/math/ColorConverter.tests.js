@@ -1,4 +1,4 @@
-import { Color, SRGBColorSpace } from 'three';
+import { Color, SRGBColorSpace } from 'truce';
 import { ColorConverter } from '../../../../examples/jsm/math/ColorConverter.js';
 
 export default QUnit.module( 'Maths', () => {

@@ -1,5 +1,5 @@
-import { vec4, convertColorSpace, workingToColorSpace, colorSpaceToWorking, sRGBTransferEOTF, sRGBTransferOETF } from 'three/tsl';
-import { SRGBColorSpace, LinearSRGBColorSpace } from 'three';
+import { vec4, convertColorSpace, workingToColorSpace, colorSpaceToWorking, sRGBTransferEOTF, sRGBTransferOETF } from 'truce/tsl';
+import { SRGBColorSpace, LinearSRGBColorSpace } from 'truce';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Coverage for convertColorSpace()/workingToColorSpace()/colorSpaceToWorking()

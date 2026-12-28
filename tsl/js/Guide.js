@@ -1,7 +1,7 @@
-import * as THREE from 'three';
-import * as TSL from 'three/tsl';
+import * as THREE from 'truce';
+import * as TSL from 'truce/tsl';
 
-import { Inspector } from 'three/addons/inspector/Inspector.js';
+import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 import { parseGuide, parse, tokenizeCodeToElement } from './utils/MarkdownUtils.js';
 import { CodeRunner } from './code/CodeRunner.js';
@@ -431,8 +431,8 @@ class Guide {
 		this.webGLRenderer.debug.diagnostics.keywords = true;
 
 		this.runner.setValue( 'renderer', this.renderer );
-		this.runner.setImport( 'three', THREE );
-		this.runner.setImport( 'three/tsl', TSL );
+		this.runner.setImport( 'truce', THREE );
+		this.runner.setImport( 'truce/tsl', TSL );
 
 		let resizeTimeout;
 		this.resizeObserver = new ResizeObserver( ( entries ) => {

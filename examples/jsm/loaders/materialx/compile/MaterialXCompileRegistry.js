@@ -37,7 +37,7 @@ import {
 	attribute,
 	bool,
 	Fn,
-} from 'three/tsl';
+} from 'truce/tsl';
 import {
 	getComponentCountForType,
 	normalizeSpaceName,

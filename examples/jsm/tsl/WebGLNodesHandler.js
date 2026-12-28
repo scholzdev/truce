@@ -6,7 +6,7 @@ import {
 	UniformsLib,
 	UniformsUtils,
 	PMREMGenerator,
-} from 'three';
+} from 'truce';
 import {
 	context,
 	cubeTexture,
@@ -16,7 +16,7 @@ import {
 	rangeFogFactor,
 	densityFogFactor,
 	workingToColorSpace,
-} from 'three/tsl';
+} from 'truce/tsl';
 import {
 	NodeUtils,
 	NodeFrame,
@@ -25,7 +25,7 @@ import {
 	GLSLNodeBuilder,
 	BasicNodeLibrary,
 	WebGLCapabilities,
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
 // Limitations
 // - VSM shadows not supported

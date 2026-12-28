@@ -37,6 +37,9 @@
 		<script type="importmap">
 			{
 				"imports": {
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/",
+
 					"three": "../build/three.module.js",
 					"three/addons/": "./jsm/",
 					"three/examples/": "./",
@@ -47,11 +50,11 @@
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
       		import { useNeedleProgressive } from '@needle-tools/gltf-progressive';
 
 			let camera, scene, renderer, mixer;

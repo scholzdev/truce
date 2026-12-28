@@ -22,7 +22,7 @@ import {
 	VSMShadowMap,
 	NodeMaterial,
 	warnOnce
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
 import {
 	Fn, If, Loop, fract, floor, screenCoordinate, vec2, vec3, vec4, uvec4, int, uint, float, max, min, clamp, ceil, log2, select, dot, bool, distance, length, normalize, textureLoad, ivec2, mat4, sqrt,
@@ -30,7 +30,7 @@ import {
 	modelWorldMatrix, modelWorldMatrixInverse, modelNormalMatrix, modelPosition, modelViewPosition, mat3,
 	positionLocal, positionPrevious, normalLocal, transformNormal, velocity, materialColor, varyingProperty,
 	cameraViewMatrix, atomicAdd, atomicStore, atomicLoad, workgroupId, localId, floatBitsToUint, workgroupArray, workgroupBarrier, packHalf2x16, unpackHalf2x16, lodDither, lodTransitionState
-} from 'three/tsl';
+} from 'truce/tsl';
 
 import { createMeshlets, ready as clusterProcessingReady, MESHLET_SIZE, MAX_LODS, CHUNK_STRIDE } from '../utils/MeshletGeometryUtils.js';
 

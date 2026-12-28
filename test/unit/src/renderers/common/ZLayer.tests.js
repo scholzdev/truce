@@ -3,8 +3,8 @@ import {
 	Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, OrthographicCamera, PerspectiveCamera, PlaneGeometry, Points, PointsMaterial,
 	RenderTarget, Scene, Sprite, SpriteMaterial, Vector3, Vector4
 } from '../../../../../src/Three.Core.js';
-import { BundleGroup, CubeRenderTarget, MeshBasicNodeMaterial, PMREMGenerator, RenderPipeline, WebGPURenderer } from 'three/webgpu';
-import { modelViewProjection, pass, positionLocal } from 'three/tsl';
+import { BundleGroup, CubeRenderTarget, MeshBasicNodeMaterial, PMREMGenerator, RenderPipeline, WebGPURenderer } from 'truce/webgpu';
+import { modelViewProjection, pass, positionLocal } from 'truce/tsl';
 import { countBuiltPrograms, getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 const RED = [ 255, 0, 0 ];

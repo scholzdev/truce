@@ -1,5 +1,5 @@
-import { Box3, BufferGeometry, Float32BufferAttribute, HalfFloatType, Matrix3, NodeMaterial, OrthographicCamera, Points, QuadMesh, RendererUtils, RenderTarget, Scene, StorageBufferAttribute, Vector2, Vector3 } from 'three/webgpu';
-import { Fn, If, Loop, float, instanceIndex, ivec2, positionGeometry, screenCoordinate, storage, texture, varying, vec3, vec4, vertexIndex } from 'three/tsl';
+import { Box3, BufferGeometry, Float32BufferAttribute, HalfFloatType, Matrix3, NodeMaterial, OrthographicCamera, Points, QuadMesh, RendererUtils, RenderTarget, Scene, StorageBufferAttribute, Vector2, Vector3 } from 'truce/webgpu';
+import { Fn, If, Loop, float, instanceIndex, ivec2, positionGeometry, screenCoordinate, storage, texture, varying, vec3, vec4, vertexIndex } from 'truce/tsl';
 
 // the minimum cosine between the world-space normals of both sides of a seam, sharper edges are not stitched.
 // Smooth surfaces with welded normals have the same normal on both sides, but the normals of a curved surface
@@ -60,7 +60,7 @@ let _rendererState;
  * Instanced and skinned meshes are not supported. This class can only be used with {@link WebGPURenderer} and a
  * WebGPU backend.
  *
- * @three_import import { SeamStitchGenerator } from 'three/addons/utils/SeamStitchGenerator.js';
+ * @three_import import { SeamStitchGenerator } from 'truce/addons/utils/SeamStitchGenerator.js';
  */
 class SeamStitchGenerator {
 

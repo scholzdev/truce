@@ -17,19 +17,19 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import * as GeometryUtils from 'three/addons/utils/GeometryUtils.js';
+			import * as GeometryUtils from 'truce/addons/utils/GeometryUtils.js';
 
 			let renderer, scene, camera, stats;
 			const objects = [];

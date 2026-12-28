@@ -1,5 +1,5 @@
-import { AddEquation, BufferGeometry, CustomBlending, Float32BufferAttribute, Group, HalfFloatType, LightingModel, MathUtils, Matrix4, Mesh, NoBlending, NodeMaterial, OneFactor, OneMinusSrcAlphaFactor, PassNode, PerspectiveCamera, PlaneGeometry, RenderTarget, RendererUtils, Scene, Sphere, Vector2, Vector3, Vector4 } from 'three/webgpu';
-import { Discard, Fn, If, Loop, OnBeforeFrameUpdate, cameraFar, cameraNear, cameraPosition, cameraProjectionMatrix, cameraProjectionMatrixInverse, cameraViewMatrix, cameraWorldMatrix, depthToViewZ, diffuseColor, dot, exp, float, floor, hash, instanceIndex, isolate, lightingContext, materialEnvIntensity, max, min, mix, normalize, pmremTexture, positionGeometry, positionWorld, renderGroup, saturate, screenUV, select, smoothstep, storage, texture, uniform, uniformArray, varying, varyingProperty, vec2, vec3, vec4 } from 'three/tsl';
+import { AddEquation, BufferGeometry, CustomBlending, Float32BufferAttribute, Group, HalfFloatType, LightingModel, MathUtils, Matrix4, Mesh, NoBlending, NodeMaterial, OneFactor, OneMinusSrcAlphaFactor, PassNode, PerspectiveCamera, PlaneGeometry, RenderTarget, RendererUtils, Scene, Sphere, Vector2, Vector3, Vector4 } from 'truce/webgpu';
+import { Discard, Fn, If, Loop, OnBeforeFrameUpdate, cameraFar, cameraNear, cameraPosition, cameraProjectionMatrix, cameraProjectionMatrixInverse, cameraViewMatrix, cameraWorldMatrix, depthToViewZ, diffuseColor, dot, exp, float, floor, hash, instanceIndex, isolate, lightingContext, materialEnvIntensity, max, min, mix, normalize, pmremTexture, positionGeometry, positionWorld, renderGroup, saturate, screenUV, select, smoothstep, storage, texture, uniform, uniformArray, varying, varyingProperty, vec2, vec3, vec4 } from 'truce/tsl';
 
 const _vTile = /*@__PURE__*/ varyingProperty( 'vec2', 'vTile' ); // uv inside of the tile
 const _vCorner = /*@__PURE__*/ varyingProperty( 'vec2', 'vCorner' ); // position inside of the point, the unit circle is its outline
@@ -82,7 +82,7 @@ const START_TIME = 4; // seconds that are always simulated, so the particles can
  * The volumes share the simulation and the render passes of all these steps.
  *
  * @augments PassNode
- * @three_import import {  } from 'three/addons/tsl/display/VolumetricParticlesPassNode.js';
+ * @three_import import {  } from 'truce/addons/tsl/display/VolumetricParticlesPassNode.js';
  */
 class VolumetricParticlesPassNode extends PassNode {
 

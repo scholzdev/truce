@@ -20,20 +20,20 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
-			import { UltraHDRLoader } from 'three/addons/loaders/UltraHDRLoader.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+			import { UltraHDRLoader } from 'truce/addons/loaders/UltraHDRLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 			const params = {
 				autoRotate: true,

@@ -3,7 +3,7 @@ import {
 	instanceIndex, invocationLocalIndex,
 	instancedArray, workgroupArray, workgroupBarrier,
 	atomicAdd, atomicLoad, uint
-} from 'three/tsl';
+} from 'truce/tsl';
 import { getSharedRenderer } from './gpu-test-utils.js';
 
 // `readBuffer()` in gpu-test-utils.js always reinterprets the raw bytes as a

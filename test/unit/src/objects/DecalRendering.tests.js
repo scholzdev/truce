@@ -3,8 +3,8 @@ import {
 	MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PlaneGeometry, RenderTarget, Scene,
 	getConsoleFunction, setConsoleFunction
 } from '../../../../src/Three.Core.js';
-import { MeshBasicNodeMaterial } from 'three/webgpu';
-import { vec4 } from 'three/tsl';
+import { MeshBasicNodeMaterial } from 'truce/webgpu';
+import { vec4 } from 'truce/tsl';
 import { getSharedRenderer } from '../nodes/tsl/gpu-test-utils.js';
 
 const RED = [ 255, 0, 0 ];

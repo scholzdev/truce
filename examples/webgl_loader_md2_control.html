@@ -29,22 +29,22 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import { SunLight } from 'three/addons/lights/SunLight.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { MD2CharacterComplex } from 'three/addons/misc/MD2CharacterComplex.js';
-			import { Gyroscope } from 'three/addons/misc/Gyroscope.js';
+			import { SunLight } from 'truce/addons/lights/SunLight.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { MD2CharacterComplex } from 'truce/addons/misc/MD2CharacterComplex.js';
+			import { Gyroscope } from 'truce/addons/misc/Gyroscope.js';
 
 			let SCREEN_WIDTH = window.innerWidth;
 			let SCREEN_HEIGHT = window.innerHeight;

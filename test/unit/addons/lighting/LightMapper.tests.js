@@ -1,5 +1,5 @@
-import { Group, Mesh, MeshBasicMaterial, PlaneGeometry } from 'three/webgpu';
-import { vec3 } from 'three/tsl';
+import { Group, Mesh, MeshBasicMaterial, PlaneGeometry } from 'truce/webgpu';
+import { vec3 } from 'truce/tsl';
 import { LightMapper } from '../../../../examples/jsm/lighting/LightMapper.js';
 
 export default QUnit.module( 'Addons', () => {

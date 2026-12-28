@@ -26,27 +26,27 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { vec3, Fn, time, texture3D, screenUV, uniform, screenCoordinate, pass, vec4, checker, uv } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { vec3, Fn, time, texture3D, screenUV, uniform, screenCoordinate, pass, vec4, checker, uv } from 'truce/tsl';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
-			import { RectAreaLightTexturesLib } from 'three/addons/lights/RectAreaLightTexturesLib.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { ImprovedNoise } from 'truce/addons/math/ImprovedNoise.js';
+			import { RectAreaLightTexturesLib } from 'truce/addons/lights/RectAreaLightTexturesLib.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { bayer16 } from 'three/addons/tsl/math/Bayer.js';
-			import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js';
+			import { bayer16 } from 'truce/addons/tsl/math/Bayer.js';
+			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
 
 			let renderer, scene, camera;
 			let volumetricMesh;

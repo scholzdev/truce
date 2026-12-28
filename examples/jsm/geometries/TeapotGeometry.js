@@ -4,7 +4,7 @@ import {
 	Matrix4,
 	Vector3,
 	Vector4
-} from 'three';
+} from 'truce';
 
 /**
  * Tessellates the famous Utah teapot database by Martin Newell into triangles.
@@ -26,7 +26,7 @@ import {
  * ```
  *
  * @augments BufferGeometry
- * @three_import import { TeapotGeometry } from 'three/addons/geometries/TeapotGeometry.js';
+ * @three_import import { TeapotGeometry } from 'truce/addons/geometries/TeapotGeometry.js';
  */
 class TeapotGeometry extends BufferGeometry {
 

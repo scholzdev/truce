@@ -1,8 +1,8 @@
-import { ShaderChunk } from 'three';
+import { ShaderChunk } from 'truce';
 
 /**
  * @module CSMShader
- * @three_import import { CSMShader } from 'three/addons/csm/CSMShader.js';
+ * @three_import import { CSMShader } from 'truce/addons/csm/CSMShader.js';
  */
 
 /**

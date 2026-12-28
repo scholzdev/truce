@@ -1,4 +1,4 @@
-import { BufferGeometry } from 'three';
+import { BufferGeometry } from 'truce';
 import { SPLATLoader } from '../../../../examples/jsm/loaders/SPLATLoader.js';
 
 const EPS = 1e-6;

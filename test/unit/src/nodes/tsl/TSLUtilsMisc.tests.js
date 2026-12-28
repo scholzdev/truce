@@ -4,7 +4,7 @@ import {
 	spritesheetUV,
 	interleavedGradientNoise, vogelDiskSample,
 	getScreenPosition, getScreenPositionFromClip
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Coverage for the utility "grab-bag" functions in src/nodes/utils/EquirectUV.js,

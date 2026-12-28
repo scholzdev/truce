@@ -8,7 +8,7 @@ import {
 	packNormalToRGB, unpackRGBToNormal, unpackNormal,
 	packNormalToOctahedral, unpackOctahedralToNormal,
 	length, normalize
-} from 'three/tsl';
+} from 'truce/tsl';
 import { toHalfFloat } from '../../../../../src/extras/DataUtils.js';
 import { gpuTest, gpuFuzzTest } from './gpu-test-utils.js';
 

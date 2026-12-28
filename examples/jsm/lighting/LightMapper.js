@@ -1,5 +1,5 @@
-import { BackSide, BufferAttribute, BufferGeometry, CustomBlending, DoubleSide, FloatType, HalfFloatType, Mesh, MeshLambertNodeMaterial, NearestFilter, NoBlending, NodeMaterial, OneFactor, OrthographicCamera, QuadMesh, RedFormat, RGFormat, RendererUtils, RenderTarget, Scene, Vector2, warnOnce } from 'three/webgpu';
-import { Fn, If, Loop, attribute, float, ivec2, lights, luminance, modelViewMatrix, mrt, normalViewGeometry, normalWorldGeometry, output, positionLocal, positionWorld, round, screenCoordinate, texture, textureLoad, uniform, uv, vec2, vec4 } from 'three/tsl';
+import { BackSide, BufferAttribute, BufferGeometry, CustomBlending, DoubleSide, FloatType, HalfFloatType, Mesh, MeshLambertNodeMaterial, NearestFilter, NoBlending, NodeMaterial, OneFactor, OrthographicCamera, QuadMesh, RedFormat, RGFormat, RendererUtils, RenderTarget, Scene, Vector2, warnOnce } from 'truce/webgpu';
+import { Fn, If, Loop, attribute, float, ivec2, lights, luminance, modelViewMatrix, mrt, normalViewGeometry, normalWorldGeometry, output, positionLocal, positionWorld, round, screenCoordinate, texture, textureLoad, uniform, uv, vec2, vec4 } from 'truce/tsl';
 import { halton } from '../math/Halton.js';
 
 // half float sums keep their rounding error small up to this many samples, and their weights are scaled
@@ -48,7 +48,7 @@ let _rendererState;
  *
  * This class can only be used with {@link WebGPURenderer}.
  *
- * @three_import import { LightMapper } from 'three/addons/lighting/LightMapper.js';
+ * @three_import import { LightMapper } from 'truce/addons/lighting/LightMapper.js';
  */
 class LightMapper {
 

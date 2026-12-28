@@ -103,7 +103,7 @@ function generateNodeInterface( THREE ) {
 
 function generateThreeDeclarations( THREE ) {
 
-	let dts = 'declare module \'three\' {\n\n';
+	let dts = 'declare module \'truce\' {\n\n';
 
 	dts += generateNodeInterface( THREE );
 
@@ -149,8 +149,8 @@ function generateThreeDeclarations( THREE ) {
 
 function generateTslDeclarations( TSL ) {
 
-	let dts = 'declare module \'three/tsl\' {\n';
-	dts += '  import { Node } from \'three\';\n\n';
+	let dts = 'declare module \'truce/tsl\' {\n';
+	dts += '  import { Node } from \'truce\';\n\n';
 
 	Object.keys( TSL ).forEach( key => {
 
@@ -197,7 +197,7 @@ function generateAddonDeclarations( ADDONS_TSL_IMPORTS ) {
 	Object.entries( ADDONS_TSL_IMPORTS ).forEach( ( [ key, modulePath ] ) => {
 
 		dts += `declare module '${modulePath}' {\n`;
-		dts += '  import { Node } from \'three\';\n';
+		dts += '  import { Node } from \'truce\';\n';
 		dts += `  export const ${key}: any;\n`;
 		dts += '}\n\n';
 

@@ -25,29 +25,29 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { SunLight } from 'three/addons/lights/SunLight.js';
-			import { SunLightNode } from 'three/addons/lights/SunLightNode.js';
-			import { FirstPersonControls } from 'three/addons/controls/FirstPersonControls.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
-			import { LightProbeGrid } from 'three/addons/lighting/LightProbeGrid.js';
-			import { LightProbeGridVoxelBaker } from 'three/addons/lighting/LightProbeGridVoxelBaker.js';
-			import { LightProbeGridHelper } from 'three/addons/helpers/LightProbeGridHelper.js';
-			import { MeshletDrawingPipeline } from 'three/addons/pipelines/MeshletDrawingPipeline.js';
+			import { SunLight } from 'truce/addons/lights/SunLight.js';
+			import { SunLightNode } from 'truce/addons/lights/SunLightNode.js';
+			import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { SkyMesh } from 'truce/addons/objects/SkyMesh.js';
+			import { LightProbeGrid } from 'truce/addons/lighting/LightProbeGrid.js';
+			import { LightProbeGridVoxelBaker } from 'truce/addons/lighting/LightProbeGridVoxelBaker.js';
+			import { LightProbeGridHelper } from 'truce/addons/helpers/LightProbeGridHelper.js';
+			import { MeshletDrawingPipeline } from 'truce/addons/pipelines/MeshletDrawingPipeline.js';
 
 			const MODEL_INDEX_URL = 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/model-index.json';
 			const SAMPLE_ASSETS_BASE_URL = 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/';

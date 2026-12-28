@@ -1,4 +1,4 @@
-import { float, Fn, fract, int, uint, uvec2, uvec3, uvec4, vec2, vec3, vec4 } from 'three/tsl';
+import { float, Fn, fract, int, uint, uvec2, uvec3, uvec4, vec2, vec3, vec4 } from 'truce/tsl';
 
 /**
  * Per-dimension steps (0.32 fixed point) of the R1, R2, R3 and R4 generalized golden ratio

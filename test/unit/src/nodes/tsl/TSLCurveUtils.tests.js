@@ -4,7 +4,7 @@ import {
 	oscSine, oscSquare, oscTriangle, oscSawtooth,
 	floatBitsToInt, floatBitsToUint, intBitsToFloat, uintBitsToFloat,
 	int, uint
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Coverage for standalone TSL "curve"/remap-shape helpers not already covered

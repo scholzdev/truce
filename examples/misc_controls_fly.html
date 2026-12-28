@@ -34,22 +34,22 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass } from 'three/tsl';
-			import { film } from 'three/addons/tsl/display/FilmNode.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass } from 'truce/tsl';
+			import { film } from 'truce/addons/tsl/display/FilmNode.js';
 
-			import Stats from 'three/addons/libs/stats.module.js';
-			import { FlyControls } from 'three/addons/controls/FlyControls.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
+			import { FlyControls } from 'truce/addons/controls/FlyControls.js';
 
 			const radius = 6371;
 			const tilt = 0.41;

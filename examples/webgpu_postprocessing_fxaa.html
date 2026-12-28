@@ -26,21 +26,21 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass, renderOutput } from 'three/tsl';
-			import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass, renderOutput } from 'truce/tsl';
+			import { fxaa } from 'truce/addons/tsl/display/FXAANode.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			const params = {
 				enabled: true,

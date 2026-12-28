@@ -27,24 +27,24 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { color, mix, mx_noise_float, pass, positionLocal, positionWorld, materialColor, materialRoughness, reflector, transformNormalToView, vec2, vec3 } from 'three/tsl';
-			import { bloom } from 'three/addons/tsl/display/BloomNode.js';
-			import { hashBlur } from 'three/addons/tsl/display/hashBlur.js';
+			import * as THREE from 'truce/webgpu';
+			import { color, mix, mx_noise_float, pass, positionLocal, positionWorld, materialColor, materialRoughness, reflector, transformNormalToView, vec2, vec3 } from 'truce/tsl';
+			import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
+			import { hashBlur } from 'truce/addons/tsl/display/hashBlur.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import WebGPU from 'three/addons/capabilities/WebGPU.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
 
 			let camera, scene, renderer, renderPipeline, controls;
 			let frontLight, reflectedFlashLight, bandMaterial;

@@ -1,5 +1,5 @@
-import { RenderTarget, Vector2, Vector3, Node, QuadMesh, NodeMaterial, RendererUtils, HalfFloatType, RGBAFormat, RedFormat, UnsignedByteType } from 'three/webgpu';
-import { Fn, NodeUpdateType, uniform, reference, vec2, vec4, float, uv, mix, passTexture, getViewPosition, getNormalFromDepth, screenCoordinate, interleavedGradientNoise, normalize, floor, exp2, pow, PI, Loop, If, Break, outputStruct, context, projectionDepth, isBackgroundDepth } from 'three/tsl';
+import { RenderTarget, Vector2, Vector3, Node, QuadMesh, NodeMaterial, RendererUtils, HalfFloatType, RGBAFormat, RedFormat, UnsignedByteType } from 'truce/webgpu';
+import { Fn, NodeUpdateType, uniform, reference, vec2, vec4, float, uv, mix, passTexture, getViewPosition, getNormalFromDepth, screenCoordinate, interleavedGradientNoise, normalize, floor, exp2, pow, PI, Loop, If, Break, outputStruct, context, projectionDepth, isBackgroundDepth } from 'truce/tsl';
 
 import { VXGIVolume } from './VXGIVolume.js';
 import { createConeTracer, gather, intersectVolume, sampleDirectional } from './VXGIConeTracer.js';
@@ -39,7 +39,7 @@ let _rendererState;
  * Note: This node can only be used with `WebGPURenderer` and a WebGPU backend.
  *
  * @augments Node
- * @three_import import { vxgi } from 'three/addons/lighting/vxgi/VXGINode.js';
+ * @three_import import { vxgi } from 'truce/addons/lighting/vxgi/VXGINode.js';
  */
 class VXGINode extends Node {
 

@@ -1,4 +1,4 @@
-import { DirectionalLight, PointLight } from 'three/webgpu';
+import { DirectionalLight, PointLight } from 'truce/webgpu';
 import ClusteredLightsNode from '../../../../examples/jsm/tsl/lighting/ClusteredLightsNode.js';
 
 function createRenderer( width = 128, height = 128 ) {

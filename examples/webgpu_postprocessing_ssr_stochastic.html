@@ -46,29 +46,29 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"three": "../build/three.webgpu.js",
-				"three/webgpu": "../build/three.webgpu.js",
-				"three/tsl": "../build/three.tsl.js",
-				"three/addons/": "./jsm/"
+				"truce": "../build/three.webgpu.js",
+				"truce/webgpu": "../build/three.webgpu.js",
+				"truce/tsl": "../build/three.tsl.js",
+				"truce/addons/": "./jsm/"
 			}
 		}
 	</script>
 
 	<script type="module">
 
-		import * as THREE from 'three/webgpu';
-		import { pass, mrt, normalView, metalness, roughness, velocity, velocityViewZ, screenUV, sample, packNormalToRGB, packNormalToOctahedral, unpackOctahedralToNormal, vec2, vec3, vec4, uniform, mix, step, abs, float, renderOutput, saturation, builtinIndirectSpecularContext } from 'three/tsl';
-		import { ssr } from 'three/addons/tsl/display/SSRNode.js';
-		import { reprojectedBeauty } from 'three/addons/tsl/display/ReprojectedBeautyNode.js';
-		import { temporalReproject } from 'three/addons/tsl/display/TemporalReprojectNode.js';
-		import { recurrentDenoise } from 'three/addons/tsl/display/RecurrentDenoiseNode.js';
-		import { sharpen } from 'three/addons/tsl/display/SharpenNode.js';
-		import { traa } from 'three/addons/tsl/display/TRAANode.js';
+		import * as THREE from 'truce/webgpu';
+		import { pass, mrt, normalView, metalness, roughness, velocity, velocityViewZ, screenUV, sample, packNormalToRGB, packNormalToOctahedral, unpackOctahedralToNormal, vec2, vec3, vec4, uniform, mix, step, abs, float, renderOutput, saturation, builtinIndirectSpecularContext } from 'truce/tsl';
+		import { ssr } from 'truce/addons/tsl/display/SSRNode.js';
+		import { reprojectedBeauty } from 'truce/addons/tsl/display/ReprojectedBeautyNode.js';
+		import { temporalReproject } from 'truce/addons/tsl/display/TemporalReprojectNode.js';
+		import { recurrentDenoise } from 'truce/addons/tsl/display/RecurrentDenoiseNode.js';
+		import { sharpen } from 'truce/addons/tsl/display/SharpenNode.js';
+		import { traa } from 'truce/addons/tsl/display/TRAANode.js';
 
-		import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-		import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-		import { Inspector } from 'three/addons/inspector/Inspector.js';
-		import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+		import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+		import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+		import { Inspector } from 'truce/addons/inspector/Inspector.js';
+		import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
 
 		const OUTPUT_COMPARE_DENOISE = 8;
 		const OUTPUT_COMPARE_SSR = 9;

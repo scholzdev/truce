@@ -1,4 +1,4 @@
-import { float, vec3, triNoise3D } from 'three/tsl';
+import { float, vec3, triNoise3D } from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Coverage for triNoise3D() (src/nodes/math/TriNoise3D.js). This is

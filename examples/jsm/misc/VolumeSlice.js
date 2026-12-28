@@ -7,13 +7,13 @@ import {
 	PlaneGeometry,
 	Texture,
 	SRGBColorSpace
-} from 'three';
+} from 'truce';
 
 /**
  * This class has been made to hold a slice of a volume data.
  *
  * @see {@link Volume}
- * @three_import import { VolumeSlice } from 'three/addons/misc/VolumeSlice.js';
+ * @three_import import { VolumeSlice } from 'truce/addons/misc/VolumeSlice.js';
  */
 class VolumeSlice {
 

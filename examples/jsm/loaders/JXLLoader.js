@@ -6,7 +6,7 @@ import {
 	LinearSRGBColorSpace,
 	Loader,
 	RGBAFormat
-} from 'three';
+} from 'truce';
 
 /**
  * Loads HDR JPEG XL images using the browser's native decoder.
@@ -19,7 +19,7 @@ import {
  * ```
  *
  * @augments Loader
- * @three_import import { JXLLoader } from 'three/addons/loaders/JXLLoader.js';
+ * @three_import import { JXLLoader } from 'truce/addons/loaders/JXLLoader.js';
  */
 class JXLLoader extends Loader {
 

@@ -6,8 +6,8 @@ import {
 import NodeManager from '../../../../../src/renderers/common/nodes/NodeManager.js';
 import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
 import RenderObjects from '../../../../../src/renderers/common/RenderObjects.js';
-import { Node, NodeUpdateType } from 'three/webgpu';
-import { color, float, fog } from 'three/tsl';
+import { Node, NodeUpdateType } from 'truce/webgpu';
+import { color, float, fog } from 'truce/tsl';
 import { countBuiltPrograms, getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 const scene = new Scene();

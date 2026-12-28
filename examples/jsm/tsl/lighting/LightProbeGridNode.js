@@ -1,5 +1,5 @@
-import { AnalyticLightNode, NodeUpdateType, Vector3 } from 'three/webgpu';
-import { INFINITY, If, array, getShIrradianceAt, normalWorld, positionWorld, renderGroup, step, texture3D, uniform, vec3 } from 'three/tsl';
+import { AnalyticLightNode, NodeUpdateType, Vector3 } from 'truce/webgpu';
+import { INFINITY, If, array, getShIrradianceAt, normalWorld, positionWorld, renderGroup, step, texture3D, uniform, vec3 } from 'truce/tsl';
 
 // Padding texels at each boundary of every atlas sub-volume.
 export const ATLAS_PADDING = 1;

@@ -1,6 +1,6 @@
-import * as THREE from 'three';
-import * as TSL from 'three/tsl';
-import { EventDispatcher } from 'three';
+import * as THREE from 'truce';
+import * as TSL from 'truce/tsl';
+import { EventDispatcher } from 'truce';
 import { generateDeclarations } from '../utils/CodeEditorUtils.js';
 import { formatCode } from '../code/CodeFormatter.js';
 
@@ -26,7 +26,7 @@ const updateTokenizerForCode = async () => {
 	try {
 
 		const importedSymbols = new Set();
-		const importRegex = /import\s*\{([^}]+)\}\s*from\s*['"](?:three\/tsl|three\/addons\/tsl\/[^'"]+)['"]/g;
+		const importRegex = /import\s*\{([^}]+)\}\s*from\s*['"](?:truce\/tsl|truce\/addons\/tsl\/[^'"]+)['"]/g;
 
 		// Gather imports from all open models in Monaco
 		_monaco.editor.getModels().forEach( model => {
@@ -134,68 +134,68 @@ const updateTokenizerForCode = async () => {
 const ADDONS_TSL_IMPORTS = {
 
 	// display
-	hashBlur: 'three/addons/tsl/display/hashBlur.js',
-	gaussianBlur: 'three/addons/tsl/display/GaussianBlurNode.js',
-	premultipliedGaussianBlur: 'three/addons/tsl/display/GaussianBlurNode.js',
-	boxBlur: 'three/addons/tsl/display/boxBlur.js',
-	radialBlur: 'three/addons/tsl/display/radialBlur.js',
-	depthAwareBlur: 'three/addons/tsl/display/depthAwareBlur.js',
-	depthAwareBlend: 'three/addons/tsl/display/depthAwareBlend.js',
-	bilateralBlur: 'three/addons/tsl/display/BilateralBlurNode.js',
-	afterImage: 'three/addons/tsl/display/AfterImageNode.js',
-	anaglyphPass: 'three/addons/tsl/display/AnaglyphPassNode.js',
-	bleachBypass: 'three/addons/tsl/display/BleachBypass.js',
-	bloom: 'three/addons/tsl/display/BloomNode.js',
-	crt: 'three/addons/tsl/display/CRT.js',
-	chromaticAberration: 'three/addons/tsl/display/ChromaticAberrationNode.js',
-	denoise: 'three/addons/tsl/display/DenoiseNode.js',
-	depthOfField: 'three/addons/tsl/display/DepthOfFieldNode.js',
-	dof: 'three/addons/tsl/display/DepthOfFieldNode.js',
-	dotScreen: 'three/addons/tsl/display/DotScreenNode.js',
-	film: 'three/addons/tsl/display/FilmNode.js',
-	fsr1: 'three/addons/tsl/display/FSR1Node.js',
-	fxaa: 'three/addons/tsl/display/FXAANode.js',
-	godrays: 'three/addons/tsl/display/GodraysNode.js',
-	gtao: 'three/addons/tsl/display/GTAONode.js',
-	importanceSampledEnvironment: 'three/addons/tsl/display/ImportanceSampledEnvironment.js',
-	lensflare: 'three/addons/tsl/display/LensflareNode.js',
-	lut3D: 'three/addons/tsl/display/Lut3DNode.js',
-	motionBlur: 'three/addons/tsl/display/MotionBlur.js',
-	outline: 'three/addons/tsl/display/OutlineNode.js',
-	parallaxBarrierPass: 'three/addons/tsl/display/ParallaxBarrierPassNode.js',
-	pixelationPass: 'three/addons/tsl/display/PixelationPassNode.js',
-	recurrentDenoise: 'three/addons/tsl/display/RecurrentDenoiseNode.js',
-	retroPass: 'three/addons/tsl/display/RetroPassNode.js',
-	rgbShift: 'three/addons/tsl/display/RGBShiftNode.js',
-	sepia: 'three/addons/tsl/display/Sepia.js',
-	shape: 'three/addons/tsl/display/Shape.js',
-	sharpen: 'three/addons/tsl/display/SharpenNode.js',
-	smaa: 'three/addons/tsl/display/SMAANode.js',
-	sobelOperator: 'three/addons/tsl/display/SobelOperatorNode.js',
-	ssaaPass: 'three/addons/tsl/display/SSAAPassNode.js',
-	ssao: 'three/addons/tsl/display/SSAONode.js',
-	ssgi: 'three/addons/tsl/display/SSGINode.js',
-	ssr: 'three/addons/tsl/display/SSRNode.js',
-	sss: 'three/addons/tsl/display/SSSNode.js',
-	stereoCompositePass: 'three/addons/tsl/display/StereoCompositePassNode.js',
-	stereoPass: 'three/addons/tsl/display/StereoPassNode.js',
-	taau: 'three/addons/tsl/display/TAAUNode.js',
-	temporalReproject: 'three/addons/tsl/display/TemporalReprojectNode.js',
-	traa: 'three/addons/tsl/display/TRAANode.js',
-	transition: 'three/addons/tsl/display/TransitionNode.js',
+	hashBlur: 'truce/addons/tsl/display/hashBlur.js',
+	gaussianBlur: 'truce/addons/tsl/display/GaussianBlurNode.js',
+	premultipliedGaussianBlur: 'truce/addons/tsl/display/GaussianBlurNode.js',
+	boxBlur: 'truce/addons/tsl/display/boxBlur.js',
+	radialBlur: 'truce/addons/tsl/display/radialBlur.js',
+	depthAwareBlur: 'truce/addons/tsl/display/depthAwareBlur.js',
+	depthAwareBlend: 'truce/addons/tsl/display/depthAwareBlend.js',
+	bilateralBlur: 'truce/addons/tsl/display/BilateralBlurNode.js',
+	afterImage: 'truce/addons/tsl/display/AfterImageNode.js',
+	anaglyphPass: 'truce/addons/tsl/display/AnaglyphPassNode.js',
+	bleachBypass: 'truce/addons/tsl/display/BleachBypass.js',
+	bloom: 'truce/addons/tsl/display/BloomNode.js',
+	crt: 'truce/addons/tsl/display/CRT.js',
+	chromaticAberration: 'truce/addons/tsl/display/ChromaticAberrationNode.js',
+	denoise: 'truce/addons/tsl/display/DenoiseNode.js',
+	depthOfField: 'truce/addons/tsl/display/DepthOfFieldNode.js',
+	dof: 'truce/addons/tsl/display/DepthOfFieldNode.js',
+	dotScreen: 'truce/addons/tsl/display/DotScreenNode.js',
+	film: 'truce/addons/tsl/display/FilmNode.js',
+	fsr1: 'truce/addons/tsl/display/FSR1Node.js',
+	fxaa: 'truce/addons/tsl/display/FXAANode.js',
+	godrays: 'truce/addons/tsl/display/GodraysNode.js',
+	gtao: 'truce/addons/tsl/display/GTAONode.js',
+	importanceSampledEnvironment: 'truce/addons/tsl/display/ImportanceSampledEnvironment.js',
+	lensflare: 'truce/addons/tsl/display/LensflareNode.js',
+	lut3D: 'truce/addons/tsl/display/Lut3DNode.js',
+	motionBlur: 'truce/addons/tsl/display/MotionBlur.js',
+	outline: 'truce/addons/tsl/display/OutlineNode.js',
+	parallaxBarrierPass: 'truce/addons/tsl/display/ParallaxBarrierPassNode.js',
+	pixelationPass: 'truce/addons/tsl/display/PixelationPassNode.js',
+	recurrentDenoise: 'truce/addons/tsl/display/RecurrentDenoiseNode.js',
+	retroPass: 'truce/addons/tsl/display/RetroPassNode.js',
+	rgbShift: 'truce/addons/tsl/display/RGBShiftNode.js',
+	sepia: 'truce/addons/tsl/display/Sepia.js',
+	shape: 'truce/addons/tsl/display/Shape.js',
+	sharpen: 'truce/addons/tsl/display/SharpenNode.js',
+	smaa: 'truce/addons/tsl/display/SMAANode.js',
+	sobelOperator: 'truce/addons/tsl/display/SobelOperatorNode.js',
+	ssaaPass: 'truce/addons/tsl/display/SSAAPassNode.js',
+	ssao: 'truce/addons/tsl/display/SSAONode.js',
+	ssgi: 'truce/addons/tsl/display/SSGINode.js',
+	ssr: 'truce/addons/tsl/display/SSRNode.js',
+	sss: 'truce/addons/tsl/display/SSSNode.js',
+	stereoCompositePass: 'truce/addons/tsl/display/StereoCompositePassNode.js',
+	stereoPass: 'truce/addons/tsl/display/StereoPassNode.js',
+	taau: 'truce/addons/tsl/display/TAAUNode.js',
+	temporalReproject: 'truce/addons/tsl/display/TemporalReprojectNode.js',
+	traa: 'truce/addons/tsl/display/TRAANode.js',
+	transition: 'truce/addons/tsl/display/TransitionNode.js',
 
 	// math
-	bayer16: 'three/addons/tsl/math/Bayer.js',
-	bayerDither: 'three/addons/tsl/math/Bayer.js',
-	curlNoise: 'three/addons/tsl/math/curlNoise.js',
-	snoise: 'three/addons/tsl/math/curlNoise.js',
-	snoiseVec3: 'three/addons/tsl/math/curlNoise.js',
+	bayer16: 'truce/addons/tsl/math/Bayer.js',
+	bayerDither: 'truce/addons/tsl/math/Bayer.js',
+	curlNoise: 'truce/addons/tsl/math/curlNoise.js',
+	snoise: 'truce/addons/tsl/math/curlNoise.js',
+	snoiseVec3: 'truce/addons/tsl/math/curlNoise.js',
 
 	// utils
-	getGroundProjectedNormal: 'three/addons/tsl/utils/GroundedSkybox.js',
-	RaymarchingBox: 'three/addons/tsl/utils/Raymarching.js',
-	bindAnalyticNoise: 'three/addons/tsl/utils/RNoise.js',
-	softParticles: 'three/addons/tsl/utils/SoftParticles.js'
+	getGroundProjectedNormal: 'truce/addons/tsl/utils/GroundedSkybox.js',
+	RaymarchingBox: 'truce/addons/tsl/utils/Raymarching.js',
+	bindAnalyticNoise: 'truce/addons/tsl/utils/RNoise.js',
+	softParticles: 'truce/addons/tsl/utils/SoftParticles.js'
 };
 
 let _monacoLoaderPromise = null;
@@ -348,7 +348,7 @@ class CodeEditor extends EventDispatcher {
 						detail: 'TSL Function (Object parameters)',
 						insertText: 'Fn( ( { ${1:arg} } ) => {\n\t${0}\n} )',
 						insertTextRules: _monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-						moduleName: 'three/tsl'
+						moduleName: 'truce/tsl'
 					},
 					{
 						label: 'Fn',
@@ -356,7 +356,7 @@ class CodeEditor extends EventDispatcher {
 						detail: 'TSL Function (Array parameters)',
 						insertText: 'Fn( ( [ ${1:arg} ] ) => {\n\t${0}\n} )',
 						insertTextRules: _monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-						moduleName: 'three/tsl'
+						moduleName: 'truce/tsl'
 					},
 					{
 						label: 'If',
@@ -364,7 +364,7 @@ class CodeEditor extends EventDispatcher {
 						detail: 'TSL Conditional branch',
 						insertText: 'If( ${1:condition}, () => {\n\t${0}\n} )',
 						insertTextRules: _monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-						moduleName: 'three/tsl'
+						moduleName: 'truce/tsl'
 					},
 					{
 						label: 'ElseIf',
@@ -386,7 +386,7 @@ class CodeEditor extends EventDispatcher {
 						detail: 'TSL Loop (count)',
 						insertText: 'Loop( ${1:count}, ( { i } ) => {\n\t${0}\n} )',
 						insertTextRules: _monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-						moduleName: 'three/tsl'
+						moduleName: 'truce/tsl'
 					},
 					{
 						label: 'Loop',
@@ -394,7 +394,7 @@ class CodeEditor extends EventDispatcher {
 						detail: 'TSL Loop (range)',
 						insertText: 'Loop( { start: ${1:int( 0 )}, end: ${2:int( 10 )}, type: \'int\' }, ( { i } ) => {\n\t${0}\n} )',
 						insertTextRules: _monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-						moduleName: 'three/tsl'
+						moduleName: 'truce/tsl'
 					},
 					{
 						label: 'Switch',
@@ -402,7 +402,7 @@ class CodeEditor extends EventDispatcher {
 						detail: 'TSL Switch-Case',
 						insertText: 'Switch( ${1:value} )\n\t.Case( ${2:0}, () => {\n\t\t${3}\n\t} )\n\t.Default( () => {\n\t\t${4}\n\t} );',
 						insertTextRules: _monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-						moduleName: 'three/tsl'
+						moduleName: 'truce/tsl'
 					},
 					{
 						label: 'uniform',
@@ -410,7 +410,7 @@ class CodeEditor extends EventDispatcher {
 						detail: 'TSL uniform variable',
 						insertText: 'uniform( ${1:value} )',
 						insertTextRules: _monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-						moduleName: 'three/tsl'
+						moduleName: 'truce/tsl'
 					}
 				];
 
@@ -443,9 +443,9 @@ class CodeEditor extends EventDispatcher {
 						suggestionsTemplates.push( {
 							label: key,
 							kind: kind,
-							detail: 'Auto-import from three/tsl',
+							detail: 'Auto-import from truce/tsl',
 							insertText: key,
-							moduleName: 'three/tsl'
+							moduleName: 'truce/tsl'
 						} );
 
 					}
@@ -477,7 +477,7 @@ class CodeEditor extends EventDispatcher {
 							kind: kind,
 							detail: 'Auto-import from truce',
 							insertText: key,
-							moduleName: 'three'
+							moduleName: 'truce'
 						} );
 
 					}
@@ -536,7 +536,7 @@ class CodeEditor extends EventDispatcher {
 								return [
 									{
 										range: new _monaco.Range( 1, 1, 1, 1 ),
-										text: 'import * as THREE from \'three\';\n'
+										text: 'import * as THREE from \'truce\';\n'
 									}
 								];
 
@@ -598,7 +598,7 @@ class CodeEditor extends EventDispatcher {
 						let filteredTemplates = suggestionsTemplates;
 						if ( isNewKeyword ) {
 
-							filteredTemplates = suggestionsTemplates.filter( item => item.moduleName !== 'three/tsl' );
+							filteredTemplates = suggestionsTemplates.filter( item => item.moduleName !== 'truce/tsl' );
 
 						}
 

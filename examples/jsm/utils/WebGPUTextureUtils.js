@@ -3,12 +3,12 @@ import {
 	NodeMaterial,
 	WebGPURenderer,
 	CanvasTexture
-} from 'three/webgpu';
-import { texture, uv } from 'three/tsl';
+} from 'truce/webgpu';
+import { texture, uv } from 'truce/tsl';
 
 /**
  * @module WebGPUTextureUtils
- * @three_import import * as WebGPUTextureUtils from 'three/addons/utils/WebGPUTextureUtils.js';
+ * @three_import import * as WebGPUTextureUtils from 'truce/addons/utils/WebGPUTextureUtils.js';
  */
 
 let _renderer;

@@ -1,10 +1,10 @@
 import {
 	Color
-} from 'three';
+} from 'truce';
 
 /**
  * @module ColorifyShader
- * @three_import import { ColorifyShader } from 'three/addons/shaders/ColorifyShader.js';
+ * @three_import import { ColorifyShader } from 'truce/addons/shaders/ColorifyShader.js';
  */
 
 /**

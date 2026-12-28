@@ -1,7 +1,7 @@
 import {
 	Matrix4,
 	Vector3
-} from 'three';
+} from 'truce';
 
 const _pixelToLocal = new Matrix4();
 const _mvp = new Matrix4();
@@ -36,7 +36,7 @@ const _geometryOptions = { canvasTransform: _canvasTransform };
  * // In the animation loop
  * interactions.update();
  * ```
- * @three_import import { InteractionManager } from 'three/addons/interaction/InteractionManager.js';
+ * @three_import import { InteractionManager } from 'truce/addons/interaction/InteractionManager.js';
  */
 class InteractionManager {
 

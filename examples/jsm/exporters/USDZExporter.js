@@ -4,7 +4,7 @@ import {
 	DoubleSide,
 	Color,
 	PropertyBinding,
-} from 'three';
+} from 'truce';
 
 import {
 	strToU8,
@@ -134,7 +134,7 @@ class USDNode {
  * const arraybuffer = await exporter.parseAsync( scene );
  * ```
  *
- * @three_import import { USDZExporter } from 'three/addons/exporters/USDZExporter.js';
+ * @three_import import { USDZExporter } from 'truce/addons/exporters/USDZExporter.js';
  */
 class USDZExporter {
 

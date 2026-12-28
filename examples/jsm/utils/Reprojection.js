@@ -1,5 +1,5 @@
-import { DepthTexture, RenderTarget, Vector2 } from 'three/webgpu';
-import { depthToViewZ, getViewPosition, projectionDepth, texture, uniform, vec2, vec4, viewZToOrthographicDepth, viewZToPerspectiveDepth } from 'three/tsl';
+import { DepthTexture, RenderTarget, Vector2 } from 'truce/webgpu';
+import { depthToViewZ, getViewPosition, projectionDepth, texture, uniform, vec2, vec4, viewZToOrthographicDepth, viewZToPerspectiveDepth } from 'truce/tsl';
 
 /**
  * Maps the current frame to the previous one, for effects that reuse data of the

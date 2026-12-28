@@ -25,26 +25,26 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { Fn, If, Return, instancedArray, instanceIndex, uniform, attribute, float, clamp, struct, int, ivec3, array, vec3, atomicAdd, Loop, atomicLoad, max, pow, mat3, vec4, cross, step, atomicExchange } from 'three/tsl';
+			import { Fn, If, Return, instancedArray, instanceIndex, uniform, attribute, float, clamp, struct, int, ivec3, array, vec3, atomicAdd, Loop, atomicLoad, max, pow, mat3, vec4, cross, step, atomicExchange } from 'truce/tsl';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { UltraHDRLoader } from 'three/addons/loaders/UltraHDRLoader.js';
-			import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
-			import WebGPU from 'three/addons/capabilities/WebGPU.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { UltraHDRLoader } from 'truce/addons/loaders/UltraHDRLoader.js';
+			import * as BufferGeometryUtils from 'truce/addons/utils/BufferGeometryUtils.js';
+			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
 
 			let renderer, scene, camera, controls;
 

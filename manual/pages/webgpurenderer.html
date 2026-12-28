@@ -14,7 +14,7 @@
     <script type="importmap">
     {
       "imports": {
-        "three": "../../build/three.module.js"
+        "truce": "../../build/three.module.js"
       }
     }
     </script>
@@ -72,8 +72,8 @@
             </p>
             
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
--  import * as THREE from 'three';
-+  import * as THREE from 'three/webgpu';
+-  import * as THREE from 'truce';
++  import * as THREE from 'truce/webgpu';
 </pre>
 
             <p>
@@ -83,10 +83,10 @@
   &lt;script type="importmap"&gt;
     {
       "imports": {
-        "three": "../build/three.webgpu.js",
-        "three/webgpu": "../build/three.webgpu.js",
-        "three/tsl": "../build/three.tsl.js",
-        "three/addons/": "./jsm/"
+        "truce": "../build/three.webgpu.js",
+        "truce/webgpu": "../build/three.webgpu.js",
+        "truce/tsl": "../build/three.tsl.js",
+        "truce/addons/": "./jsm/"
       }
     }
   &lt;/script&gt;

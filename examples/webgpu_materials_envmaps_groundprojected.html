@@ -27,25 +27,25 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { DRACOLoader, DRACO_GLTF_CONFIG } from 'three/addons/loaders/DRACOLoader.js';
-			import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
-			import { getGroundProjectedNormal } from 'three/addons/tsl/utils/GroundedSkybox.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { DRACOLoader, DRACO_GLTF_CONFIG } from 'truce/addons/loaders/DRACOLoader.js';
+			import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
+			import { getGroundProjectedNormal } from 'truce/addons/tsl/utils/GroundedSkybox.js';
 
-			import { cubeTexture, float } from 'three/tsl';
+			import { cubeTexture, float } from 'truce/tsl';
 
 			const params = {
 				height: 15,

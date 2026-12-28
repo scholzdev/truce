@@ -1,6 +1,6 @@
 import { UIPanel } from './libs/ui.js';
 
-import { ViewHelper as ViewHelperBase } from 'three/addons/helpers/ViewHelper.js';
+import { ViewHelper as ViewHelperBase } from 'truce/addons/helpers/ViewHelper.js';
 
 class ViewHelper extends ViewHelperBase {
 

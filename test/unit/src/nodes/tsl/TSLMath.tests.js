@@ -7,7 +7,7 @@ import {
 	mod, reciprocal,
 	degrees, radians,
 	PI, HALF_PI, TWO_PI
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Core TSL math-function coverage. Every expected value below is derived
@@ -50,7 +50,7 @@ export default QUnit.module( 'Nodes', () => {
 
 			gpuTest( 'atan2-style quadrant handling (2-arg atan)', ( { assert } ) => {
 
-				// three/tsl has no separate `atan2` export -- 2-arg `atan(y, x)` is
+				// truce/tsl has no separate `atan2` export -- 2-arg `atan(y, x)` is
 				// the quadrant-aware form. Cover all four quadrants plus the two
 				// axis-aligned cases per quadrant, mirroring Math.atan2 exactly
 				// (deliberately NOT testing atan(0, 0), which is undefined by the

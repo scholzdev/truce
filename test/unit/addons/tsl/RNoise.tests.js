@@ -1,4 +1,4 @@
-import { float, uniform, vec2, vec3, vec4 } from 'three/tsl';
+import { float, uniform, vec2, vec3, vec4 } from 'truce/tsl';
 import { rSequence, R1_STEPS, R2_STEPS, R3_STEPS, R4_STEPS } from '../../../../examples/jsm/tsl/utils/RNoise.js';
 import { gpuTest } from '../../src/nodes/tsl/gpu-test-utils.js';
 

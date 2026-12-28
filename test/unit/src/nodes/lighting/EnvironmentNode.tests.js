@@ -3,8 +3,8 @@ import {
 	Mesh, MeshStandardMaterial, MeshPhysicalMaterial, OrthographicCamera,
 	RenderTarget, Scene, SphereGeometry
 } from '../../../../../src/Three.Core.js';
-import { MeshStandardNodeMaterial } from 'three/webgpu';
-import { texture } from 'three/tsl';
+import { MeshStandardNodeMaterial } from 'truce/webgpu';
+import { texture } from 'truce/tsl';
 import { countBuiltPrograms, getSharedRenderer } from '../tsl/gpu-test-utils.js';
 
 function createEnvironment( red, blue, width ) {

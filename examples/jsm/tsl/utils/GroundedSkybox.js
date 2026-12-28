@@ -1,8 +1,8 @@
-import { Fn, If, vec3, float, min, cameraPosition, positionWorld } from 'three/tsl';
+import { Fn, If, vec3, float, min, cameraPosition, positionWorld } from 'truce/tsl';
 
 /**
  * @module GroundedSkybox
- * @three_import import { getGroundProjectedNormal } from 'three/addons/tsl/utils/GroundedSkybox.js';
+ * @three_import import { getGroundProjectedNormal } from 'truce/addons/tsl/utils/GroundedSkybox.js';
  */
 
 /**

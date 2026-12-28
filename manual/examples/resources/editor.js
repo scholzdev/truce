@@ -260,7 +260,7 @@
 		const parentScriptInfo = scriptInfos[ baseUrl ];
 		const workerRE = /(new\s+Worker\s*\(\s*)('|")(.*?)('|")/g;
 		const importScriptsRE = /(importScripts\s*\(\s*)('|")(.*?)('|")/g;
-		const importRE = /(import.*?)(?!'three')('|")(.*?)('|")/g;
+		const importRE = /(import.*?)(?!'truce')('|")(.*?)('|")/g;
 
 		const newScripts = [];
 		const slashRE = /\/manual\/examples\/[^/]+$/;

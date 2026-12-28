@@ -14,7 +14,7 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "../../build/three.module.js"
+    "truce": "../../build/three.module.js"
   }
 }
 </script>
@@ -55,7 +55,7 @@
   <li>
     <i>main.js</i>
 <pre class="prettyprint notranslate lang-js" translate="no">
-import * as THREE from 'three';
+import * as THREE from 'truce';
 
 ...
 </pre>
@@ -111,7 +111,7 @@ npm install --save-dev vite
                     npm uses <i>package.json</i> to describe which versions of each dependency you've installed. If you have other people working on the project with you, they can install the original versions of each dependency simply by running <i>npm install</i>. If you're using version history, commit <i>package.json</i>.
                   </p>
                   <p>
-                    npm installs the code for each dependency in a new <i>node_modules/</i> folder. When Vite builds your application, it sees imports for 'three' and pulls three.js files automatically from this folder. The <i>node_modules/</i> folder is used only during development, and shouldn't be uploaded to your web hosting provider or committed to version history.
+                    npm installs the code for each dependency in a new <i>node_modules/</i> folder. When Vite builds your application, it sees imports for 'truce' and pulls three.js files automatically from this folder. The <i>node_modules/</i> folder is used only during development, and shouldn't be uploaded to your web hosting provider or committed to version history.
                   </p>
                 </details>
                 <details>
@@ -183,14 +183,14 @@ git -C truce sparse-checkout set build src examples/jsm
             </li>
             <li>
               <p>
-                We imported code from 'three' (an npm package) in <i>main.js</i>, and web browsers don't know what that means. In <i>index.html</i> we'll need to add an [link:https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap import map] defining where to get the package. Put the code below inside the <i>&lt;head>&lt/head></i> tag, after the styles.
+                We imported code from 'truce' (an npm package) in <i>main.js</i>, and web browsers don't know what that means. In <i>index.html</i> we'll need to add an [link:https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap import map] defining where to get the package. Put the code below inside the <i>&lt;head>&lt/head></i> tag, after the styles.
               </p>
 <pre class="prettyprint notranslate lang-js" translate="no">
 &lt;script type="importmap">
 {
   "imports": {
-    "three": "./truce/build/three.module.js",
-    "three/addons/": "./truce/examples/jsm/"
+    "truce": "./truce/build/three.module.js",
+    "truce/addons/": "./truce/examples/jsm/"
   }
 }
 &lt;/script>
@@ -276,9 +276,9 @@ git -C truce sparse-checkout set build src examples/jsm
           </p>
 
 <pre class="prettyprint notranslate lang-js" translate="no">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as THREE from 'truce';
+import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 
 const controls = new OrbitControls( camera, renderer.domElement );
 const loader = new GLTFLoader();

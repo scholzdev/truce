@@ -29,21 +29,21 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { FlyControls } from 'three/addons/controls/FlyControls.js';
-			import { LensflareMesh, LensflareElement } from 'three/addons/objects/LensflareMesh.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { FlyControls } from 'truce/addons/controls/FlyControls.js';
+			import { LensflareMesh, LensflareElement } from 'truce/addons/objects/LensflareMesh.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			let container;
 

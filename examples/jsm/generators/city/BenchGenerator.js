@@ -2,10 +2,10 @@ import {
 	BoxGeometry,
 	InterpolationSamplingMode,
 	InterpolationSamplingType
-} from 'three';
+} from 'truce';
 
-import { MeshStandardNodeMaterial } from 'three/webgpu';
-import { attribute, color, float, floor, fract, mix, mx_fractal_noise_float, positionGeometry, select, sin, varying, vec3 } from 'three/tsl';
+import { MeshStandardNodeMaterial } from 'truce/webgpu';
+import { attribute, color, float, floor, fract, mix, mx_fractal_noise_float, positionGeometry, select, sin, varying, vec3 } from 'truce/tsl';
 
 import { mergeGeometries } from '../../utils/BufferGeometryUtils.js';
 

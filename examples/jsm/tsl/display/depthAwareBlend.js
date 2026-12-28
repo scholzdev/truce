@@ -1,4 +1,4 @@
-import { abs, color, float, Fn, Loop, mix, nodeObject, reference, textureSize, uv, vec2, vec4, depthToViewZ, viewZToOrthographicDepth, int, If, array, ivec2 } from 'three/tsl';
+import { abs, color, float, Fn, Loop, mix, nodeObject, reference, textureSize, uv, vec2, vec4, depthToViewZ, viewZToOrthographicDepth, int, If, array, ivec2 } from 'truce/tsl';
 
 /**
  * Performs a depth-aware blend between a base scene and a secondary effect (like godrays).

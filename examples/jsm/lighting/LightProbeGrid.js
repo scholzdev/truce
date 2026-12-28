@@ -15,7 +15,7 @@ import {
 	RGBAFormat,
 	Vector3,
 	Vector4
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
 import {
 	array,
@@ -30,7 +30,7 @@ import {
 	uniform,
 	vec3,
 	vec4
-} from 'three/tsl';
+} from 'truce/tsl';
 
 import { LightProbeGridNode, ATLAS_PADDING } from '../tsl/lighting/LightProbeGridNode.js';
 import { replaceSunLights, restoreSunLights } from './LightProbeGridUtils.js';
@@ -363,7 +363,7 @@ function ensureBakeMaterials( cubemapSize, faceMap, batchMap ) {
  * happen on the GPU with zero CPU readback.
  *
  * @augments Light
- * @three_import import { LightProbeGrid } from 'three/addons/lighting/LightProbeGrid.js';
+ * @three_import import { LightProbeGrid } from 'truce/addons/lighting/LightProbeGrid.js';
  */
 class LightProbeGrid extends Light {
 

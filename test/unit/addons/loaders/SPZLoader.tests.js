@@ -1,4 +1,4 @@
-import { BufferGeometry } from 'three';
+import { BufferGeometry } from 'truce';
 import { gzipSync } from '../../../../examples/jsm/libs/fflate.module.js';
 import { SPZLoader } from '../../../../examples/jsm/loaders/SPZLoader.js';
 import { unpackSphericalHarmonicsBand } from '../utils/GaussianSplatTestUtils.js';

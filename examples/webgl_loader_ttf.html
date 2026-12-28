@@ -19,19 +19,19 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
-			import { Font } from 'three/addons/loaders/FontLoader.js';
-			import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+			import { TTFLoader } from 'truce/addons/loaders/TTFLoader.js';
+			import { Font } from 'truce/addons/loaders/FontLoader.js';
+			import { TextGeometry } from 'truce/addons/geometries/TextGeometry.js';
 
 			let container;
 			let camera, cameraTarget, scene, renderer;

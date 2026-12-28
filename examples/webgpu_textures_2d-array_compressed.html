@@ -29,21 +29,21 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { texture, uniform, uv } from 'three/tsl';
+			import { texture, uniform, uv } from 'truce/tsl';
 
-			import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+			import { KTX2Loader } from 'truce/addons/loaders/KTX2Loader.js';
 
 			//
 

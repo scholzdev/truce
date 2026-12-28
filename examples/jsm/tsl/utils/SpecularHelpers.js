@@ -1,4 +1,4 @@
-import { Fn, If, clamp, cos, dot, float, log, max, normalize, orthonormalBasis, reflect, sin, sqrt, vec3 } from 'three/tsl';
+import { Fn, If, clamp, cos, dot, float, log, max, normalize, orthonormalBasis, reflect, sin, sqrt, vec3 } from 'truce/tsl';
 
 /**
  * Specular / microfacet BRDF helpers: VNDF sampling, GTR distribution, Smith geometry,

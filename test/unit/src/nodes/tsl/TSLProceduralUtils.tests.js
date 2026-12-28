@@ -2,7 +2,7 @@ import {
 	float, vec2, vec4,
 	premultiplyAlpha, unpremultiplyAlpha,
 	rotateUV, spherizeUV, checker
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Standalone utility-function coverage: alpha premultiplication

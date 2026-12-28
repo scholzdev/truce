@@ -26,23 +26,23 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-			import { Sculptor } from 'three/addons/misc/Sculptor.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFExporter } from 'truce/addons/exporters/GLTFExporter.js';
+			import { Sculptor } from 'truce/addons/misc/Sculptor.js';
 
 			let renderer, scene, camera, controls, sculptor, mesh;
 			let cursorGroup, cursorRing, cursorDot, cursorMaterial;

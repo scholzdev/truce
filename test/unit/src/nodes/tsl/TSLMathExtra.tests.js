@@ -3,7 +3,7 @@ import {
 	sinh, cosh, tanh, asinh, acosh, atanh,
 	pow2, pow3, pow4, cbrt, lengthSq, difference,
 	all, any, greaterThan
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Additional TSL math-function coverage that doesn't already live in

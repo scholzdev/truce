@@ -8,11 +8,11 @@ import {
 	WebGLRenderer,
 	CanvasTexture,
 	SRGBColorSpace
-} from 'three';
+} from 'truce';
 
 /**
  * @module WebGLTextureUtils
- * @three_import import * as WebGLTextureUtils from 'three/addons/utils/WebGLTextureUtils.js';
+ * @three_import import * as WebGLTextureUtils from 'truce/addons/utils/WebGLTextureUtils.js';
  */
 
 let _renderer;

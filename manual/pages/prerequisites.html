@@ -14,7 +14,7 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "../../build/three.module.js"
+    "truce": "../../build/three.module.js"
   }
 }
 </script>
@@ -45,15 +45,15 @@ or inline via a <code class="notranslate" translate="no">&lt;script type="module
 &lt;script type="importmap"&gt;
 {
   "imports": {
-    "three": "./path/to/three.module.js",
-    "three/addons/": "./different/path/to/examples/jsm/"
+    "truce": "./path/to/three.module.js",
+    "truce/addons/": "./different/path/to/examples/jsm/"
   }
 }
 &lt;/script&gt;
 
 &lt;script type="module"&gt;
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as THREE from 'truce';
+import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 
 ...
 

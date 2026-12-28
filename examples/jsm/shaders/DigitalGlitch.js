@@ -1,6 +1,6 @@
 /**
  * @module DigitalGlitch
- * @three_import import { DigitalGlitch } from 'three/addons/shaders/DigitalGlitch.js';
+ * @three_import import { DigitalGlitch } from 'truce/addons/shaders/DigitalGlitch.js';
  */
 
 /**

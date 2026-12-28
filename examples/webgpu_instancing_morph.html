@@ -27,22 +27,22 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { SunLight } from 'three/addons/lights/SunLight.js';
-			import { SunLightNode } from 'three/addons/lights/SunLightNode.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { SunLight } from 'truce/addons/lights/SunLight.js';
+			import { SunLightNode } from 'truce/addons/lights/SunLightNode.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			let camera, scene, renderer, mesh, mixer, dummy;
 

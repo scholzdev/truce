@@ -1,5 +1,5 @@
-import { Color } from 'three/webgpu';
-import { mix, saturate, smoothstep, uniform, vec3 } from 'three/tsl';
+import { Color } from 'truce/webgpu';
+import { mix, saturate, smoothstep, uniform, vec3 } from 'truce/tsl';
 import { tileableNoise } from '../tsl/math/tileableNoise.js';
 import { VolumetricParticlesMaterial } from './VolumetricParticlesMaterial.js';
 
@@ -8,7 +8,7 @@ import { VolumetricParticlesMaterial } from './VolumetricParticlesMaterial.js';
  * softens it, by default this is their age.
  *
  * @augments VolumetricParticlesMaterial
- * @three_import import { VolumetricSmokeMaterial } from 'three/addons/materials/VolumetricSmokeMaterial.js';
+ * @three_import import { VolumetricSmokeMaterial } from 'truce/addons/materials/VolumetricSmokeMaterial.js';
  */
 class VolumetricSmokeMaterial extends VolumetricParticlesMaterial {
 

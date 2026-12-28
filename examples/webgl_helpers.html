@@ -18,20 +18,20 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 
-			import { VertexNormalsHelper } from 'three/addons/helpers/VertexNormalsHelper.js';
-			import { VertexTangentsHelper } from 'three/addons/helpers/VertexTangentsHelper.js';
+			import { VertexNormalsHelper } from 'truce/addons/helpers/VertexNormalsHelper.js';
+			import { VertexTangentsHelper } from 'truce/addons/helpers/VertexTangentsHelper.js';
 
 			let scene, renderer;
 			let camera, light;

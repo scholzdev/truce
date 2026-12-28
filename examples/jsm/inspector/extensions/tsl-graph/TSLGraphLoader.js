@@ -1,7 +1,7 @@
-import { FileLoader, error } from 'three';
+import { FileLoader, error } from 'truce';
 
-import * as THREE from 'three';
-import * as TSL from 'three/tsl';
+import * as THREE from 'truce';
+import * as TSL from 'truce/tsl';
 
 const _library = {
 	'truce': { ...THREE },

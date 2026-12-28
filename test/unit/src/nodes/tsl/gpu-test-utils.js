@@ -65,8 +65,8 @@
 // memory-size concern; see `gpuFuzzTest`'s `maxColumnsPerSite` option below
 // for where that budget is spent explicitly rather than by accident.
 
-import { Fn, If, Stack, instanceIndex, instancedArray, float, vec4 } from 'three/tsl';
-import { WebGPURenderer, Node } from 'three/webgpu';
+import { Fn, If, Stack, instanceIndex, instancedArray, float, vec4 } from 'truce/tsl';
+import { WebGPURenderer, Node } from 'truce/webgpu';
 
 export const Kind = {
 	EQ: 'eq',

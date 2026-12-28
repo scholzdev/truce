@@ -39,31 +39,31 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { Fn, If, atan, color, cos, cross, dot, exp, float, fract, fwidth, length, max, min, mix, normalWorldGeometry, normalize, output, pass, positionWorld, saturate, select, sin, smoothstep, sqrt, time, uniform, vec3, vec4 } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { Fn, If, atan, color, cos, cross, dot, exp, float, fract, fwidth, length, max, min, mix, normalWorldGeometry, normalize, output, pass, positionWorld, saturate, select, sin, smoothstep, sqrt, time, uniform, vec3, vec4 } from 'truce/tsl';
 
-			import { volumetricParticlesPass } from 'three/addons/tsl/display/VolumetricParticlesPassNode.js';
-			import { curlNoise } from 'three/addons/tsl/math/curlNoise.js';
+			import { volumetricParticlesPass } from 'truce/addons/tsl/display/VolumetricParticlesPassNode.js';
+			import { curlNoise } from 'truce/addons/tsl/math/curlNoise.js';
 
-			import { VolumetricParticles } from 'three/addons/objects/VolumetricParticles.js';
-			import { VolumetricFireMaterial } from 'three/addons/materials/VolumetricFireMaterial.js';
-			import { VolumetricParticlesMaterial } from 'three/addons/materials/VolumetricParticlesMaterial.js';
-			import { VolumetricSmokeMaterial } from 'three/addons/materials/VolumetricSmokeMaterial.js';
+			import { VolumetricParticles } from 'truce/addons/objects/VolumetricParticles.js';
+			import { VolumetricFireMaterial } from 'truce/addons/materials/VolumetricFireMaterial.js';
+			import { VolumetricParticlesMaterial } from 'truce/addons/materials/VolumetricParticlesMaterial.js';
+			import { VolumetricSmokeMaterial } from 'truce/addons/materials/VolumetricSmokeMaterial.js';
 
-			import { UltraHDRLoader } from 'three/addons/loaders/UltraHDRLoader.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { UltraHDRLoader } from 'truce/addons/loaders/UltraHDRLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { CSS2DObject, CSS2DRenderer } from 'truce/addons/renderers/CSS2DRenderer.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			const COLUMNS = 4;
 			const SPACING = 4.4;

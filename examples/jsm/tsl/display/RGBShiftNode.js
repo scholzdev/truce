@@ -1,12 +1,12 @@
-import { Node } from 'three/webgpu';
-import { nodeObject, Fn, uv, vec2, sin, cos, vec4, convertToTexture } from 'three/tsl';
+import { Node } from 'truce/webgpu';
+import { nodeObject, Fn, uv, vec2, sin, cos, vec4, convertToTexture } from 'truce/tsl';
 
 /**
  * Post processing node for shifting/splitting RGB color channels. The effect
  * separates color channels and offsets them from each other.
  *
  * @augments Node
- * @three_import import { rgbShift } from 'three/addons/tsl/display/RGBShiftNode.js';
+ * @three_import import { rgbShift } from 'truce/addons/tsl/display/RGBShiftNode.js';
  */
 class RGBShiftNode extends Node {
 

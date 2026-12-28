@@ -51,21 +51,21 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { LightProbeGrid } from 'three/addons/lighting/LightProbeGrid.js';
-			import { LightProbeGridVoxelBaker } from 'three/addons/lighting/LightProbeGridVoxelBaker.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { LightProbeGrid } from 'truce/addons/lighting/LightProbeGrid.js';
+			import { LightProbeGridVoxelBaker } from 'truce/addons/lighting/LightProbeGridVoxelBaker.js';
 
 			let camera, scene, renderer, torusKnot, probeBaker;
 

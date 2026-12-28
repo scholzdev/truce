@@ -4,7 +4,7 @@ import {
 	dot4I8Packed, dot4U8Packed,
 	pack4xI8, pack4xI8Clamp, pack4xU8, pack4xU8Clamp,
 	unpack4xI8, unpack4xU8
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 function byte( value, offset ) {

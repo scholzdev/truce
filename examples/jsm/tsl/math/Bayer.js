@@ -1,9 +1,9 @@
-import { ImageBitmapLoader, Texture } from 'three';
-import { Fn, int, ivec2, textureLoad, screenUV, screenSize, mod, floor, float, vec3 } from 'three/tsl';
+import { ImageBitmapLoader, Texture } from 'truce';
+import { Fn, int, ivec2, textureLoad, screenUV, screenSize, mod, floor, float, vec3 } from 'truce/tsl';
 
 /**
  * @module Bayer
- * @three_import import { bayer16 } from 'three/addons/tsl/math/Bayer.js';
+ * @three_import import { bayer16 } from 'truce/addons/tsl/math/Bayer.js';
  */
 
 let bayer16Texture = null;

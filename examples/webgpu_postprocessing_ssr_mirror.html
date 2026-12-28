@@ -33,27 +33,27 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"three": "../build/three.webgpu.js",
-				"three/webgpu": "../build/three.webgpu.js",
-				"three/tsl": "../build/three.tsl.js",
-				"three/addons/": "./jsm/"
+				"truce": "../build/three.webgpu.js",
+				"truce/webgpu": "../build/three.webgpu.js",
+				"truce/tsl": "../build/three.tsl.js",
+				"truce/addons/": "./jsm/"
 			}
 		}
 	</script>
 
 	<script type="module">
 
-		import * as THREE from 'three/webgpu';
-		import { pass, mrt, normalView, metalness, roughness, velocity, velocityViewZ, screenUV, color, sample, packNormalToRGB, packNormalToOctahedral, unpackOctahedralToNormal, vec2, vec3, vec4, uniform, mix, colorSpaceToWorking, builtinIndirectSpecularContext } from 'three/tsl';
-		import { ssr } from 'three/addons/tsl/display/SSRNode.js';
-		import { smaa } from 'three/addons/tsl/display/SMAANode.js';
-		import { reprojectedBeauty } from 'three/addons/tsl/display/ReprojectedBeautyNode.js';
+		import * as THREE from 'truce/webgpu';
+		import { pass, mrt, normalView, metalness, roughness, velocity, velocityViewZ, screenUV, color, sample, packNormalToRGB, packNormalToOctahedral, unpackOctahedralToNormal, vec2, vec3, vec4, uniform, mix, colorSpaceToWorking, builtinIndirectSpecularContext } from 'truce/tsl';
+		import { ssr } from 'truce/addons/tsl/display/SSRNode.js';
+		import { smaa } from 'truce/addons/tsl/display/SMAANode.js';
+		import { reprojectedBeauty } from 'truce/addons/tsl/display/ReprojectedBeautyNode.js';
 
-		import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-		import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-		import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-		import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-		import { Inspector } from 'three/addons/inspector/Inspector.js';
+		import { DRACOLoader } from 'truce/addons/loaders/DRACOLoader.js';
+		import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+		import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+		import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
+		import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 		const params = {
 			output: 'Beauty', enabled: true, quality: 0.5, intensity: 1,

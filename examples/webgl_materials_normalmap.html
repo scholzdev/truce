@@ -20,27 +20,27 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-			import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-			import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-			import { BleachBypassShader } from 'three/addons/shaders/BleachBypassShader.js';
-			import { ColorCorrectionShader } from 'three/addons/shaders/ColorCorrectionShader.js';
-			import { FXAAPass } from 'three/addons/postprocessing/FXAAPass.js';
-			import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
+			import { RenderPass } from 'truce/addons/postprocessing/RenderPass.js';
+			import { ShaderPass } from 'truce/addons/postprocessing/ShaderPass.js';
+			import { BleachBypassShader } from 'truce/addons/shaders/BleachBypassShader.js';
+			import { ColorCorrectionShader } from 'truce/addons/shaders/ColorCorrectionShader.js';
+			import { FXAAPass } from 'truce/addons/postprocessing/FXAAPass.js';
+			import { OutputPass } from 'truce/addons/postprocessing/OutputPass.js';
 
 			let container, loader;
 

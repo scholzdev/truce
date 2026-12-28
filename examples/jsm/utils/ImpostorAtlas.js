@@ -22,13 +22,13 @@ import {
 	Vector2,
 	Vector3,
 	Vector4
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
 import {
 	Fn, If, atan, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, clamp, cross, dFdx, dFdy, diffuseColor, float, floor, fract, int,
 	ivec2, length, max, min, mix, mod, modelWorldMatrixInverse, mrt, normalLocal, normalWorld, normalize, positionPrevious, screenCoordinate, select,
 	smoothstep, step, texture, textureLoad, transformNormalToView, uniform, uniformArray, varyingProperty, vec2, vec3, vec4, vertexIndex
-} from 'three/tsl';
+} from 'truce/tsl';
 
 import { impostorBlendLinear } from '../tsl/utils/ImpostorUtils.js';
 
@@ -92,7 +92,7 @@ const _vQuad = /*@__PURE__*/ varyingProperty( 'vec2', 'vImpostorUv' );
  *
  * This class is experimental and its interface might change.
  *
- * @three_import import { ImpostorAtlas } from 'three/addons/utils/ImpostorAtlas.js';
+ * @three_import import { ImpostorAtlas } from 'truce/addons/utils/ImpostorAtlas.js';
  */
 class ImpostorAtlas {
 

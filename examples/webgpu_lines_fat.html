@@ -20,26 +20,26 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { color } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { color } from 'truce/tsl';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { Line2 } from 'three/addons/lines/webgpu/Line2.js';
-			import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
-			import * as GeometryUtils from 'three/addons/utils/GeometryUtils.js';
+			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { Line2 } from 'truce/addons/lines/webgpu/Line2.js';
+			import { LineGeometry } from 'truce/addons/lines/LineGeometry.js';
+			import * as GeometryUtils from 'truce/addons/utils/GeometryUtils.js';
 
 			let line, renderer, scene, camera, camera2, controls, backgroundNode;
 			let line1;

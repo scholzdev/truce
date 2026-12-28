@@ -1,4 +1,4 @@
-import { Break, If, Loop, bool, float, int, isDepthInFront, projectionDepth, vec2 } from 'three/tsl';
+import { Break, If, Loop, bool, float, int, isDepthInFront, projectionDepth, vec2 } from 'truce/tsl';
 
 /**
  * Marches a screen-space ray through the depth one sample at a time, inside the calling TSL function.

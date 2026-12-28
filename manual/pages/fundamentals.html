@@ -14,7 +14,7 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "../../build/three.module.js"
+    "truce": "../../build/three.module.js"
   }
 }
 </script>
@@ -112,7 +112,7 @@ that looks like this</p>
 
 <p>First let's load three.js</p>
 <pre class="prettyprint showlinemods notranslate lang-html" translate="no">&lt;script type="module"&gt;
-import * as THREE from 'three';
+import * as THREE from 'truce';
 &lt;/script&gt;
 </pre>
 <p>It's important you put <code class="notranslate" translate="no">type="module"</code> in the script tag. This enables
@@ -127,7 +127,7 @@ they are dependent on.</p>
 </pre>
 <p>We will ask three.js to draw into that canvas so we need to look it up.</p>
 <pre class="prettyprint showlinemods notranslate lang-html" translate="no">&lt;script type="module"&gt;
-import * as THREE from 'three';
+import * as THREE from 'truce';
 
 +function main() {
 +  const canvas = document.querySelector('#c');
@@ -361,19 +361,19 @@ es6 modules can be loaded via the <code class="notranslate" translate="no">impor
 or inline via a <code class="notranslate" translate="no">&lt;script type="module"&gt;</code> tag. Here's an example
 </p>
 <pre class="prettyprint showlinemods notranslate lang-html" translate="no">&lt;script type="module"&gt;
-import * as THREE from 'three';
+import * as THREE from 'truce';
 
 ...
 
 &lt;/script&gt;
 </pre>
 <p>
-Notice <code class="notranslate" translate="no">'three'</code> specifier there. If you leave it as it is, it will likely produce an error. An <i>import map</i> should be used to tell the browser where to find three.js
+Notice <code class="notranslate" translate="no">'truce'</code> specifier there. If you leave it as it is, it will likely produce an error. An <i>import map</i> should be used to tell the browser where to find three.js
 </p>
 <pre class="prettyprint showlinemods notranslate lang-html" translate="no">&lt;script type="importmap"&gt;
 {
   "imports": {
-    "three": "./path/to/three.module.js"
+    "truce": "./path/to/three.module.js"
   }
 }
 &lt;/script&gt;
@@ -384,7 +384,7 @@ Note that path specifier can start only with <code class="notranslate" translate
 <p>
 To import addons like <a href="https://github.com/mrdoob/three.js/blob/master/examples/jsm/controls/OrbitControls.js"><code class="notranslate" translate="no">OrbitControls.js</code></a> use the following
 </p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 </pre>
 <p>
 Don't forget to add addons to the import map like so
@@ -392,8 +392,8 @@ Don't forget to add addons to the import map like so
 <pre class="prettyprint showlinemods notranslate lang-html" translate="no">&lt;script type="importmap"&gt;
 {
   "imports": {
-    "three": "./path/to/three.module.js",
-    "three/addons/": "./different/path/to/examples/jsm/"
+    "truce": "./path/to/three.module.js",
+    "truce/addons/": "./different/path/to/examples/jsm/"
   }
 }
 &lt;/script&gt;
@@ -405,15 +405,15 @@ To conclude, the recommended way of using three.js is
 &lt;script type="importmap"&gt;
 {
   "imports": {
-    "three": "./path/to/three.module.js",
-    "three/addons/": "./different/path/to/examples/jsm/"
+    "truce": "./path/to/three.module.js",
+    "truce/addons/": "./different/path/to/examples/jsm/"
   }
 }
 &lt;/script&gt;
 
 &lt;script type="module"&gt;
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as THREE from 'truce';
+import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 
 ...
 

@@ -1,8 +1,8 @@
-import { Fn, dot, float, floor, fract, max, mix, screenCoordinate, step, vec2, vec4 } from 'three/tsl';
+import { Fn, dot, float, floor, fract, max, mix, screenCoordinate, step, vec2, vec4 } from 'truce/tsl';
 
 /**
  * @module ImpostorUtils
- * @three_import import { impostorBlendDither, impostorBlendLinear } from 'three/addons/tsl/utils/ImpostorUtils.js';
+ * @three_import import { impostorBlendDither, impostorBlendLinear } from 'truce/addons/tsl/utils/ImpostorUtils.js';
  */
 
 /**

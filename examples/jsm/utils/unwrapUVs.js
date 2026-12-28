@@ -1,4 +1,4 @@
-import { Box2, BufferGeometry, Float32BufferAttribute, Vector2, Vector3 } from 'three';
+import { Box2, BufferGeometry, Float32BufferAttribute, Vector2, Vector3 } from 'truce';
 import { remapAttribute } from './BufferGeometryUtils.js';
 import { potpack } from '../libs/potpack.module.js';
 
@@ -9,7 +9,7 @@ import { potpack } from '../libs/potpack.module.js';
  * Excluded faces collapse onto the UV of a neighboring chart vertex, or (0, 0) if
  * isolated, and get a faceCharts entry of -1.
  *
- * @three_import import { unwrapUVs } from 'three/addons/utils/unwrapUVs.js';
+ * @three_import import { unwrapUVs } from 'truce/addons/utils/unwrapUVs.js';
  *
  * @param {Object3D} root - A mesh or hierarchy to unwrap.
  * @param {Object} [options] - Atlas and chart options.
