@@ -2499,6 +2499,23 @@ class WebGPUBackend extends Backend {
 
 	}
 
+	/**
+	 * Drops the vertex buffers of the last draw call of the given render object, otherwise they would stay in memory
+	 * as long as the render object.
+	 *
+	 * @param {RenderObject} renderObject - The render object.
+	 */
+	deleteVertexState( renderObject ) {
+
+		const data = this.get( renderObject );
+
+		data.vertexBuffers = undefined;
+		data.vertexBuffersData = undefined;
+		data.index = undefined;
+		data.indexData = undefined;
+
+	}
+
 	// cache key
 
 	/**

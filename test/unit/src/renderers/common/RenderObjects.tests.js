@@ -621,6 +621,124 @@ export default QUnit.module( 'Renderers', () => {
 
 			} );
 
+			pixelTest( 'two materials with the same shader', async ( assert, scene, draw, renderer ) => {
+
+				const meshes = [ 0, 1 ].map( () => {
+
+					const mesh = new Mesh( new PlaneGeometry( 2, 2 ), new MeshLambertMaterial( { emissive: 0xffffff } ) );
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				} );
+
+				const [ a, b ] = meshes;
+				await draw();
+
+				scene.remove( a );
+				a.geometry.dispose();
+				await draw();
+
+				scene.remove( b );
+				b.geometry.dispose();
+				b.material.dispose();
+				await draw();
+
+				a.geometry = new PlaneGeometry( 2, 2 );
+				scene.add( a );
+
+				let picture;
+				const built = await countBuiltPrograms( renderer, async () => picture = await draw() );
+				assert.deepEqual( picture, new Array( 16 ).fill( 255 ), 'picture' );
+				assert.strictEqual( built, 0, 'the first one still has its shader' );
+
+			} );
+
+			pixelTest( 'a listener disposes the geometry again', async ( assert, scene, draw ) => {
+
+				const { geometry } = createRow( scene )[ 0 ];
+
+				geometry.addEventListener( 'dispose', function listener() {
+
+					geometry.removeEventListener( 'dispose', listener );
+					geometry.dispose();
+
+				} );
+
+				await draw();
+				geometry.dispose();
+				assert.deepEqual( await draw(), new Array( 16 ).fill( 255 ), 'it can be used again' );
+
+			} );
+
+			pixelTest( 'a replaced attribute', async ( assert, scene, draw, renderer ) => {
+
+				const [ mesh ] = createRow( scene );
+				await draw();
+				const { attributes } = renderer.info.memory;
+
+				for ( let i = 0; i < 3; i ++ ) {
+
+					mesh.geometry = mesh.geometry.clone();
+					await draw();
+					mesh.geometry.setAttribute( 'position', mesh.geometry.getAttribute( 'position' ).clone() );
+					mesh.geometry.dispose();
+
+				}
+
+				assert.strictEqual( renderer.info.memory.attributes, attributes, 'all buffers are freed' );
+				mesh.geometry = new PlaneGeometry( 0.5, 2 );
+				assert.deepEqual( await draw(), new Array( 16 ).fill( 255 ), 'picture' );
+
+			} );
+
+			pixelTest( 'materials that cannot use the object table with new lights', async ( assert, scene, draw, renderer ) => {
+
+				const normalMap = new DataTexture( new Uint8Array( [ 128, 128, 255, 255 ] ), 1, 1 );
+				normalMap.needsUpdate = true;
+				const material = new MeshLambertMaterial( { normalMap, normalMapType: ObjectSpaceNormalMap } );
+				for ( const mesh of createRow( scene ) ) mesh.material = material;
+
+				const sizes = [];
+
+				for ( let i = 0; i < 6; i ++ ) {
+
+					const light = new DirectionalLight();
+					scene.add( light );
+					await draw();
+					scene.remove( light );
+					light.dispose();
+
+					const [ { context } ] = renderer._objects._renderObjects;
+					sizes.push( renderer._bindings._sharedBindGroups.get( context ).size );
+
+				}
+
+				assert.strictEqual( sizes[ 5 ], sizes[ 1 ], `the shared bind groups do not pile up: ${ sizes }` );
+				normalMap.dispose();
+
+			} );
+
+			pixelTest( 'a callback throws an error', async ( assert, scene, draw, renderer ) => {
+
+				const [ mesh ] = createRow( scene );
+				await draw();
+				const { size } = renderer._objects._renderObjects;
+
+				mesh.onBeforeRender = () => {
+
+					throw new Error( 'Expected' );
+
+				};
+
+				for ( let i = 0; i < 3; i ++ ) await assert.rejects( ( async () => await draw() )(), /Expected/, 'the app gets it' );
+
+				delete mesh.onBeforeRender;
+				assert.deepEqual( await draw(), new Array( 16 ).fill( 255 ), 'the next picture is right' );
+				assert.ok( renderer._objects._renderObjects.size <= size + 1, `no new render objects: ${ size }, ${ renderer._objects._renderObjects.size }` );
+
+			} );
+
 			pixelTest( 'objects that leave the picture and come back', async ( assert, scene, draw, renderer ) => {
 
 				const material = new MeshLambertMaterial( { emissive: 0xffffff } );
@@ -964,7 +1082,7 @@ export default QUnit.module( 'Renderers', () => {
 
 				}
 
-				assert.strictEqual( renderObjects.size - size, 15, 'only the last ones are kept' );
+				assert.strictEqual( renderObjects.size, size, 'only the last one is kept' );
 
 				material.dispose();
 				assert.strictEqual( memory.programs, programs, 'the shaders are freed with the material' );

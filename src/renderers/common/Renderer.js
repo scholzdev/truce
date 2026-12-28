@@ -1987,6 +1987,8 @@ class Renderer {
 
 		this._animation.start();
 
+		const callDepth = this._callDepth;
+
 		this._openRenderCalls ++;
 
 		try {
@@ -1994,6 +1996,8 @@ class Renderer {
 			this._renderScene( scene, camera );
 
 		} finally {
+
+			this._callDepth = callDepth; // a callback can throw an error
 
 			this._closeRenderCall();
 

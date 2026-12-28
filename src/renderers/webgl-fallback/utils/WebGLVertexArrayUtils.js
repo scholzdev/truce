@@ -169,6 +169,8 @@ class WebGLVertexArrayUtils {
 
 		ownerData.vaoKey = undefined;
 		ownerData.vaoVersion = undefined;
+		ownerData.vaoAttributes = undefined;
+		ownerData.vaoIndex = undefined;
 		ownerData.vaoGPU = undefined;
 		ownerData.vertexBuffers = undefined;
 		ownerData.indexBuffer = undefined;

@@ -303,6 +303,15 @@ class RenderObject {
 		this.passId = null;
 
 		/**
+		 * Identifies the shared render objects with the same material, pass and attributes. Only the last one whose geometry
+		 * was disposed is kept, see `RenderObjects`.
+		 *
+		 * @type {?string}
+		 * @default null
+		 */
+		this.slot = null;
+
+		/**
 		 * The initial node cache key.
 		 *
 		 * @type {number}
@@ -486,11 +495,17 @@ class RenderObject {
 
 			if ( this.kind !== null ) {
 
+				if ( this.geometry !== null ) this._geometries.deleteNodeAttributes( this );
+
 				this.onRelease();
 				this.kind = null; // render items don't use it anymore
 				return;
 
 			}
+
+			// another listener has disposed the geometry a second time
+
+			if ( this.geometry === null ) return;
 
 			this._geometries.deleteNodeAttributes( this );
 			this._geometries.deleteVertexState( this );

@@ -7,9 +7,6 @@ const _chainKeys = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
 const _rejectedKeys = [ null, null, null, null ];
 
-// more than the passes of a material need
-const MAX_KEPT_OBJECTS = 16;
-
 // when to look for geometries that are not used anymore, see `_checkGeometries()`
 const NEW_OBJECTS_PER_CHECK = 32;
 const RENDER_CALLS_PER_CHECK = 60;
@@ -109,8 +106,8 @@ class RenderObjects {
 		this._renderObjects = new Set();
 
 		/**
-		 * The shared render objects that were disposed, or whose geometry was disposed, during a render call.
-		 * A draw call of an unfinished pass can still use their bindings.
+		 * The render objects that were disposed, or whose geometry was disposed, during a render call. A draw call of an
+		 * unfinished pass can still use their bindings.
 		 *
 		 * @private
 		 * @type {Set<RenderObject>}
@@ -119,12 +116,12 @@ class RenderObjects {
 
 		/**
 		 * The render objects without a geometry that only keep a shader and a pipeline for the next geometry with
-		 * their material, see `_free()`. The oldest one of a material is the first.
+		 * their material, see `_free()`.
 		 *
 		 * @private
-		 * @type {WeakMap<Material,Set<RenderObject>>}
+		 * @type {Map<string,RenderObject>}
 		 */
-		this._keptObjects = new WeakMap();
+		this._keptObjects = new Map();
 
 		/**
 		 * The number of shared render objects that were created since the last check of the geometries.
@@ -175,8 +172,8 @@ class RenderObjects {
 	}
 
 	/**
-	 * Must be called when the outermost render call is finished. Frees the shared render objects that were
-	 * disposed in the meantime.
+	 * Must be called when the outermost render call is finished. Frees the render objects that were disposed in
+	 * the meantime.
 	 */
 	finishRender() {
 
@@ -571,9 +568,10 @@ class RenderObjects {
 	}
 
 	/**
-	 * Frees the resources of a disposed render object. If only the geometry was disposed and nothing else uses the
-	 * shader or the pipeline, it keeps them until the material is disposed, because the next geometry with the
-	 * material needs them again.
+	 * Frees the resources of a disposed render object. If only the geometry was disposed, it keeps the shader and the
+	 * pipeline until the material is disposed, because the next geometry with the material needs them again. The next
+	 * one that is kept for the same purpose replaces it. They would pile up otherwise, because each new light leads to
+	 * another shader, which also keeps the light and its scene in memory.
 	 *
 	 * @private
 	 * @param {RenderObject} renderObject - The render object.
@@ -587,51 +585,22 @@ class RenderObjects {
 
 			renderObject.release();
 
-			const { nodeBuilderState } = this.nodes.get( renderObject );
-			const { pipeline } = this.pipelines.get( renderObject );
+			const { slot } = renderObject;
+			const keptObject = this._keptObjects.get( slot );
 
-			if ( ( nodeBuilderState === undefined || nodeBuilderState.usedTimes > 1 ) && ( pipeline === undefined || pipeline.usedTimes > 1 ) ) {
+			this._keptObjects.set( slot, renderObject );
 
-				renderObject.dispose();
-				return;
-
-			}
-
-			const keptObjects = this._getKeptObjects( renderObject );
-
-			keptObjects.add( renderObject );
-
-			// each new light leads to another shader, so they could pile up
-
-			if ( keptObjects.size > MAX_KEPT_OBJECTS ) keptObjects.values().next().value.dispose();
+			if ( keptObject !== undefined ) keptObject.dispose();
 
 			return;
 
 		}
 
-		this._getKeptObjects( renderObject ).delete( renderObject );
+		if ( this._keptObjects.get( renderObject.slot ) === renderObject ) this._keptObjects.delete( renderObject.slot );
+
 
 		this.pipelines.delete( renderObject );
 		this.nodes.delete( renderObject );
-
-	}
-
-	/**
-	 * Returns the kept render objects with the same material as the given one.
-	 *
-	 * @private
-	 * @param {RenderObject} renderObject - The render object.
-	 * @return {Set<RenderObject>} The kept render objects.
-	 */
-	_getKeptObjects( renderObject ) {
-
-		const material = renderObject._sourceMaterial || renderObject.material;
-
-		let keptObjects = this._keptObjects.get( material );
-
-		if ( keptObjects === undefined ) this._keptObjects.set( material, keptObjects = new Set() );
-
-		return keptObjects;
 
 	}
 
@@ -664,7 +633,7 @@ class RenderObjects {
 
 			this._registry.unregister( renderObject );
 
-			if ( kind !== null && this.renderer._openRenderCalls > 0 ) this._unfinishedObjects.add( renderObject );
+			if ( this.renderer._openRenderCalls > 0 ) this._unfinishedObjects.add( renderObject );
 			else this._free( renderObject );
 
 		};
@@ -679,7 +648,15 @@ class RenderObjects {
 
 		this._renderObjects.add( renderObject );
 
-		if ( kind !== null ) this._newObjects ++;
+		if ( kind !== null ) {
+
+			const { _sourceMaterial, initialGeometryCacheKey } = renderObject;
+
+			renderObject.slot = `${ passId }-${ material.id }-${ _sourceMaterial !== null ? _sourceMaterial.id : '' }-${ renderContext.id }-${ initialGeometryCacheKey }`;
+
+			this._newObjects ++;
+
+		}
 
 		return renderObject;
 

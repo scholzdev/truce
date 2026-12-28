@@ -281,13 +281,46 @@ class Bindings extends DataMap {
 	deleteForRender( renderObject ) {
 
 		// a render object that was never drawn doesn't use its bindings
-		if ( this.has( renderObject ) === false ) return;
+
+		if ( this.has( renderObject ) === false ) {
+
+			const { nodeBuilderState } = this.nodes.get( renderObject );
+
+			if ( nodeBuilderState !== undefined && nodeBuilderState.usedTimes === 1 ) this._deleteUnusedBindGroups( nodeBuilderState.bindings );
+
+			return;
+
+		}
 
 		const bindings = renderObject.getBindings();
 
 		this._destroyBindings( bindings );
 
 		this.delete( renderObject );
+
+	}
+
+	/**
+	 * Building a shader already adds its shared bind groups to the cache. This method removes them again if no draw
+	 * call has used them.
+	 *
+	 * @private
+	 * @param {Array<BindGroup>} bindings - The bind groups of the shader.
+	 */
+	_deleteUnusedBindGroups( bindings ) {
+
+		for ( const bindGroup of bindings ) {
+
+			if ( this.has( bindGroup ) === false ) continue;
+
+			const { bindGroup: usedBindGroup, renderContext, cacheKey } = this.get( bindGroup );
+
+			if ( usedBindGroup !== undefined || cacheKey === undefined ) continue;
+
+			this._sharedBindGroups.get( renderContext ).delete( cacheKey );
+			this.delete( bindGroup );
+
+		}
 
 	}
 
