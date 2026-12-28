@@ -148,8 +148,17 @@ class ObjectTable {
 
 	/**
 	 * Constructs a new object table.
+	 *
+	 * @param {NodeManager} nodes - Renderer component for managing nodes related logic.
 	 */
-	constructor() {
+	constructor( nodes ) {
+
+		/**
+		 * Renderer component for managing nodes related logic.
+		 *
+		 * @type {NodeManager}
+		 */
+		this.nodes = nodes;
 
 		/**
 		 * The texture with the rows.
@@ -388,7 +397,8 @@ class ObjectTable {
 
 		const { matrices, kinds } = this;
 
-		if ( isPlainMesh( renderItem ) === false ) {
+		// the shader of a material with nodes can depend on the object
+		if ( isPlainMesh( renderItem ) === false || this.nodes.hasNodes( renderItem.material ) === true ) {
 
 			kinds[ row ] &= MIRRORED;
 

@@ -2538,7 +2538,7 @@ class Renderer {
 	 */
 	_beginObjectTable( renderList, scene, camera, isQuad ) {
 
-		const objectTable = this._objectTables[ this._callDepth ] || ( this._objectTables[ this._callDepth ] = new ObjectTable() );
+		const objectTable = this._objectTables[ this._callDepth ] || ( this._objectTables[ this._callDepth ] = new ObjectTable( this._nodes ) );
 		const renderObjectFunction = this._renderObjectFunction;
 
 		objectTable.enabled = false;
@@ -4087,14 +4087,13 @@ class Renderer {
 
 		for ( let i = 0, il = renderList.length; i < il; ) {
 
-			const { object, geometry, material, group, clippingContext, renderObject } = renderList[ i ];
+			const { object, geometry, material, group, clippingContext } = renderList[ i ];
 
 			const row = firstRow + i;
-			const isShared = renderObject !== null && renderObject.material === material;
 
 			let count = 1;
 
-			if ( useObjectTable === true && ( objectTable.kinds[ row ] & PLAIN ) !== 0 && ( isShared || this._nodes.hasNodes( material ) === false ) ) {
+			if ( useObjectTable === true && ( objectTable.kinds[ row ] & PLAIN ) !== 0 ) {
 
 				// the two sides of a transparent object are drawn before the next object
 				const isDoublePass = material.transparent === true && material.side === DoubleSide && material.forceSinglePass === false;

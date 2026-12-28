@@ -15,6 +15,7 @@ function createItem( x, properties = {} ) {
 
 }
 
+const createTable = () => new ObjectTable( { hasNodes: ( { colorNode = null } ) => colorNode !== null } );
 const createList = ( ...opaque ) => ( { opaque, transparentDoublePass: [], transparent: [] } );
 
 export default QUnit.module( 'Renderers', () => {
@@ -23,7 +24,7 @@ export default QUnit.module( 'Renderers', () => {
 
 		QUnit.test( 'rows', ( assert ) => {
 
-			const table = new ObjectTable();
+			const table = createTable();
 			const items = [ createItem( 1 ), createItem( 2 ) ];
 			const list = { opaque: [ items[ 0 ] ], transparentDoublePass: [], transparent: [ items[ 1 ] ] };
 
@@ -49,7 +50,7 @@ export default QUnit.module( 'Renderers', () => {
 
 		QUnit.test( 'version', ( assert ) => {
 
-			const table = new ObjectTable();
+			const table = createTable();
 			const item = createItem( 1 );
 			const list = createList( item );
 
@@ -76,7 +77,7 @@ export default QUnit.module( 'Renderers', () => {
 
 			const getLength = ( ...items ) => {
 
-				const table = new ObjectTable();
+				const table = createTable();
 				const list = createList( ...items );
 				table.begin( list );
 				return table.getRunLength( list.opaque, 0, 0 );
@@ -99,7 +100,7 @@ export default QUnit.module( 'Renderers', () => {
 
 			const isPlain = ( item ) => {
 
-				const table = new ObjectTable();
+				const table = createTable();
 				table.begin( createList( item ) );
 				return ( table.kinds[ 0 ] & PLAIN ) !== 0;
 
@@ -111,12 +112,13 @@ export default QUnit.module( 'Renderers', () => {
 			assert.false( isPlain( createItem( 0, { occlusionTest: true } ) ), 'occlusion test' );
 			assert.false( isPlain( { ...createItem( 0 ), clippingContext: { unionPlanes: [ null ], intersectionPlanes: [] } } ), 'clipping' );
 			assert.false( isPlain( { ...createItem( 0 ), clippingContext: null } ), 'background' );
+			assert.false( isPlain( { ...createItem( 0 ), material: { colorNode: {} } } ), 'node material' );
 
 		} );
 
 		QUnit.test( 'custom code changes the objects of a draw call', ( assert ) => {
 
-			const table = new ObjectTable();
+			const table = createTable();
 			const items = [ createItem( 0 ), createItem( 1 ) ];
 			const list = createList( ...items );
 			table.begin( list );
