@@ -38,6 +38,18 @@ A poster that lies exactly on a wall, share of wrong pixels:
 
 `node test/truce/measure.js <folder of an unmodified three.js build>` measures this again.
 
+## Mistakes throw
+
+If something is wrong, `render()` throws an error and draws nothing, instead of drawing something else. Examples are a mistake in TSL, a missing vertex attribute or a texture without an image. Unknown material properties and colors, animation tracks without a target and broken files are errors too, and not only logged.
+
+```
+THREE.AttributeNode: The shader needs the vertex attribute "uv", but the geometry has no attribute "uv". Add it with geometry.setAttribute().
+Object: Mesh "wall" in Scene
+Material: MeshStandardMaterial "brick"
+```
+
+WebGPU only finds mistakes in WGSL code after the draw call. The next `render()` throws them, until the material is changed or disposed. The renderer still works after an error. A loader gives the error to `onError`, or throws it if there is none.
+
 ## Speed
 
 `WebGPURenderer` draws meshes with the same geometry and material together, even if all of them move. An app does not have to be changed for this. Milliseconds per frame in `render()`, one round on an M2 Pro:
