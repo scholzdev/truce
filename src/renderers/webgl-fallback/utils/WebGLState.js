@@ -50,8 +50,10 @@ class WebGLState {
 		// Below properties are intended to cache
 		// the WebGL state and are not explicitly
 		// documented for convenience reasons.
+		// Maps are used for WebGL constants because
+		// objects are slow with such large keys.
 
-		this.enabled = {};
+		this.enabled = new Map();
 		this.parameters = {};
 		this.currentFlipSided = null;
 		this.currentCullFace = null;
@@ -91,8 +93,8 @@ class WebGLState {
 
 		this.maxTextures = this.gl.getParameter( this.gl.MAX_TEXTURE_IMAGE_UNITS );
 		this.currentTextureSlot = null;
-		this.currentBoundTextures = {};
-		this.currentBoundBufferBases = {};
+		this.currentBoundTextures = new Map();
+		this.currentBoundBufferBases = new Map();
 
 		this._init();
 
@@ -157,10 +159,10 @@ class WebGLState {
 
 		const { enabled } = this;
 
-		if ( enabled[ id ] !== true ) {
+		if ( enabled.get( id ) !== true ) {
 
 			this.gl.enable( id );
-			enabled[ id ] = true;
+			enabled.set( id, true );
 
 		}
 
@@ -178,10 +180,10 @@ class WebGLState {
 
 		const { enabled } = this;
 
-		if ( enabled[ id ] !== false ) {
+		if ( enabled.get( id ) !== false ) {
 
 			this.gl.disable( id );
-			enabled[ id ] = false;
+			enabled.set( id, false );
 
 		}
 
@@ -1279,12 +1281,12 @@ class WebGLState {
 
 		}
 
-		let boundTexture = currentBoundTextures[ webglSlot ];
+		let boundTexture = currentBoundTextures.get( webglSlot );
 
 		if ( boundTexture === undefined ) {
 
 			boundTexture = { type: undefined, texture: undefined };
-			currentBoundTextures[ webglSlot ] = boundTexture;
+			currentBoundTextures.set( webglSlot, boundTexture );
 
 		}
 
@@ -1321,7 +1323,14 @@ class WebGLState {
 
 		const { gl } = this;
 
-		const buffers = this.currentBoundBufferBases[ target ] || ( this.currentBoundBufferBases[ target ] = [] );
+		let buffers = this.currentBoundBufferBases.get( target );
+
+		if ( buffers === undefined ) {
+
+			buffers = [];
+			this.currentBoundBufferBases.set( target, buffers );
+
+		}
 
 		if ( buffers[ index ] !== buffer ) {
 
@@ -1346,7 +1355,7 @@ class WebGLState {
 
 		const { gl, currentTextureSlot, currentBoundTextures } = this;
 
-		const boundTexture = currentBoundTextures[ currentTextureSlot ];
+		const boundTexture = currentBoundTextures.get( currentTextureSlot );
 
 		if ( boundTexture !== undefined && boundTexture.type !== undefined ) {
 
@@ -1471,7 +1480,7 @@ class WebGLState {
 
 		// reset internal cache
 
-		this.enabled = {};
+		this.enabled = new Map();
 		this.parameters = {};
 		this.currentFlipSided = null;
 		this.currentCullFace = null;
@@ -1506,8 +1515,8 @@ class WebGLState {
 		this.currentDrawbuffers = new WeakMap();
 
 		this.currentTextureSlot = null;
-		this.currentBoundTextures = {};
-		this.currentBoundBufferBases = {};
+		this.currentBoundTextures = new Map();
+		this.currentBoundBufferBases = new Map();
 
 		this.currentScissor.set( 0, 0, gl.canvas.width, gl.canvas.height );
 		this.currentViewport.set( 0, 0, gl.canvas.width, gl.canvas.height );
