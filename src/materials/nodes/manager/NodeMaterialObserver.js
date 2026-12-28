@@ -975,6 +975,16 @@ class NodeMaterialObserver {
 
 		if ( renderObjectData.lights ) {
 
+			// the shadow passes draw with the same render objects for every number of lights
+
+			if ( renderObjectData.lights.length !== lightsData.length ) {
+
+				renderObjectData.lights = this.getLightsData( renderObject.lightsNode.getBuiltinLights(), [] );
+
+				return false;
+
+			}
+
 			for ( let i = 0; i < lightsData.length; i ++ ) {
 
 				const lightData = renderObjectData.lights[ i ];
