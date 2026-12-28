@@ -475,7 +475,7 @@ class CodeEditor extends EventDispatcher {
 						suggestionsTemplates.push( {
 							label: key,
 							kind: kind,
-							detail: 'Auto-import from three',
+							detail: 'Auto-import from truce',
 							insertText: key,
 							moduleName: 'three'
 						} );
@@ -530,7 +530,7 @@ class CodeEditor extends EventDispatcher {
 
 							if ( symbol === 'THREE' || moduleName === 'three-namespace' ) {
 
-								const hasThreeImport = /import\s+\*\s+as\s+THREE\s+from\s+['"]three(?:|\/webgpu)['"];?/.test( code );
+								const hasThreeImport = /import\s+\*\s+as\s+THREE\s+from\s+['"](?:three|truce)(?:|\/webgpu)['"];?/.test( code );
 								if ( hasThreeImport ) return [];
 
 								return [

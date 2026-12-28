@@ -104,13 +104,13 @@ WRONG - outdated pattern:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 \`\`\`
 
-CORRECT - modern pattern (always use latest version):
+CORRECT - modern pattern (\`./truce/\` is a clone of https://github.com/scholzdev/truce. There is no CDN, and \`truce\` in the npm registry is another package):
 \`\`\`html
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@${version}/examples/jsm/"
+    "three": "./truce/build/three.module.js",
+    "three/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
@@ -145,10 +145,10 @@ With import maps, WebGPURenderer pages map \`three\` to the WebGPU build and add
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.webgpu.js",
-    "three/webgpu": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.webgpu.js",
-    "three/tsl": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.tsl.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@${version}/examples/jsm/"
+    "three": "./truce/build/three.webgpu.js",
+    "three/webgpu": "./truce/build/three.webgpu.js",
+    "three/tsl": "./truce/build/three.tsl.js",
+    "three/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
@@ -293,13 +293,13 @@ WRONG - outdated pattern:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 \`\`\`
 
-CORRECT - modern pattern (always use latest version):
+CORRECT - modern pattern (\`./truce/\` is a clone of https://github.com/scholzdev/truce. There is no CDN, and \`truce\` in the npm registry is another package):
 \`\`\`html
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@${version}/examples/jsm/"
+    "three": "./truce/build/three.module.js",
+    "three/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
@@ -334,10 +334,10 @@ With import maps, WebGPURenderer pages map \`three\` to the WebGPU build and add
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.webgpu.js",
-    "three/webgpu": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.webgpu.js",
-    "three/tsl": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.tsl.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@${version}/examples/jsm/"
+    "three": "./truce/build/three.webgpu.js",
+    "three/webgpu": "./truce/build/three.webgpu.js",
+    "three/tsl": "./truce/build/three.tsl.js",
+    "three/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
@@ -406,8 +406,8 @@ gltf.scene.zLayer = 0; // the whole model
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@${version}/examples/jsm/"
+    "three": "./truce/build/three.module.js",
+    "three/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
@@ -481,10 +481,10 @@ renderer.setAnimationLoop( animate );
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.webgpu.js",
-    "three/webgpu": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.webgpu.js",
-    "three/tsl": "https://cdn.jsdelivr.net/npm/three@${version}/build/three.tsl.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@${version}/examples/jsm/"
+    "three": "./truce/build/three.webgpu.js",
+    "three/webgpu": "./truce/build/three.webgpu.js",
+    "three/tsl": "./truce/build/three.tsl.js",
+    "three/addons/": "./truce/examples/jsm/"
   }
 }
 </script>

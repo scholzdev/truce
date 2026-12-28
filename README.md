@@ -54,21 +54,40 @@ This is the time of the main thread, not the frame rate. A scene that is limited
 
 ## Use it
 
-The package is still called `three`, so existing imports and addons keep working.
+The package is called `truce`. Install it from this repository, because `truce` in the npm registry is a different package. Run these commands in the folder of your project:
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse https://github.com/scholzdev/truce.git
-git -C truce sparse-checkout set build src examples/jsm
-npm install three@file:./truce
+git clone --depth 1 --filter=blob:none --sparse https://github.com/scholzdev/truce.git ../truce
+git -C ../truce sparse-checkout set build src examples/jsm
+npm install truce@file:../truce
 ```
 
-The full repository has almost 1 GB, mostly examples. These commands only load the library and its addons.
+They load the library and its addons into a folder next to your project. Inside of your project, npm would also install all tools that Truce is developed with. The full repository has almost 1 GB, mostly examples.
 
 ```js
-import * as THREE from 'three/webgpu';
+import * as THREE from 'truce/webgpu';
+import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 ```
 
-To convert existing code, give every object that is added to a scene a `zLayer`. `test/truce/add-z-layers.mjs` did this for the examples in this repository.
+**Convert existing code.** First, change the name in the imports. Search your source files for the regular expression `(['"])three(['"/])` and replace it with `$1truce$2`. Then give every object that is added to a scene a `zLayer`. `test/truce/add-z-layers.mjs` did this for the examples in this repository.
+
+**Libraries that import `three`,** like react-three-fiber, drei or three-mesh-bvh, need the same folder under that name too:
+
+```sh
+npm install three@file:../truce
+```
+
+Install new libraries afterwards, in a command of their own, because npm can crash if it does both at once. Node, webpack, esbuild and the builds of Vite now load Truce only once. The development server of Vite needs one more setting in `vite.config.js`:
+
+```js
+export default {
+	optimizeDeps: {
+		include: [ 'truce', 'truce/webgpu', 'truce/tsl', 'three', 'three/webgpu', 'three/tsl' ]
+	}
+};
+```
+
+If you use an import map instead of a bundler, let `three` and `truce` point to the same files.
 
 ## Known limits
 

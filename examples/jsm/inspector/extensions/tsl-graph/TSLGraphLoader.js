@@ -4,8 +4,8 @@ import * as THREE from 'three';
 import * as TSL from 'three/tsl';
 
 const _library = {
-	'three': { ...THREE },
-	'three/tsl': { ...TSL }
+	'truce': { ...THREE },
+	'truce/tsl': { ...TSL }
 };
 
 const STORAGE_PREFIX = 'tsl-graph';
@@ -146,13 +146,16 @@ export class TSLGraphLoader extends FileLoader {
 
 		for ( const importData of json.imports ) {
 
-			if ( _library[ importData.from ] ) {
+			// the graph editor is made for three.js and writes that name
+			const library = _library[ importData.from.replace( /^three\b/, 'truce' ) ];
+
+			if ( library ) {
 
 				for ( const importName of importData.imports ) {
 
-					if ( _library[ importData.from ][ importName ] ) {
+					if ( library[ importName ] ) {
 
-						imports[ importName ] = _library[ importData.from ][ importName ];
+						imports[ importName ] = library[ importName ];
 
 					} else {
 
