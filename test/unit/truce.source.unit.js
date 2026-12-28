@@ -246,6 +246,7 @@ import './src/renderers/common/Errors.tests.js';
 import './src/renderers/common/FightGuard.tests.js';
 import './src/renderers/common/ObjectTable.tests.js';
 import './src/renderers/common/RenderList.tests.js'; import './src/renderers/common/RenderObjects.tests.js';
+import './src/renderers/common/StandardDrawingPipeline.tests.js';
 import './src/renderers/common/ZLayer.tests.js';
 
 //src/renderers/shaders

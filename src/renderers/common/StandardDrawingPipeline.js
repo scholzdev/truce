@@ -4,6 +4,7 @@ import { Matrix4 } from '../../math/Matrix4.js';
 import { Vector4 } from '../../math/Vector4.js';
 import { getZLayer } from '../../core/Object3D.js';
 import RenderError, { describeObject } from './RenderError.js';
+import { VSMShadowMap } from '../../constants.js';
 
 const _vector4 = /*@__PURE__*/ new Vector4();
 
@@ -76,6 +77,15 @@ class StandardDrawingPipeline {
 		this._projScreenMatrix = new Matrix4();
 
 		/**
+		 * The type of the shadow map that is drawn, `null` if the current render call draws no shadow map.
+		 *
+		 * @private
+		 * @type {?number}
+		 * @default null
+		 */
+		this._shadowType = null;
+
+		/**
 		 * The number of render bundles being recorded in the current projection.
 		 *
 		 * @protected
@@ -131,6 +141,10 @@ class StandardDrawingPipeline {
 	begin( camera, renderContext ) {
 
 		this.missesZLayer = false;
+
+		const renderObjectFunction = this.renderer.getRenderObjectFunction();
+
+		this._shadowType = renderObjectFunction !== null && renderObjectFunction.shadowType !== undefined ? renderObjectFunction.shadowType : null;
 
 		this._projScreenMatrix.multiplyMatrices( camera.projectionMatrix, camera.matrixWorldInverse );
 
@@ -241,6 +255,19 @@ class StandardDrawingPipeline {
 	}
 
 	/**
+	 * Whether the current render call can draw the given object. A shadow map holds only the objects that cast a shadow.
+	 *
+	 * @private
+	 * @param {Object3D} object - The 3D object.
+	 * @return {boolean} Whether the object can be drawn or not.
+	 */
+	_isInPass( object ) {
+
+		return this._shadowType === null || object.castShadow === true || ( this._shadowType === VSMShadowMap && object.receiveShadow );
+
+	}
+
+	/**
 	 * Pushes a render item to the render list.
 	 *
 	 * @param {RenderList} renderList - The current render list.
@@ -330,7 +357,7 @@ class StandardDrawingPipeline {
 
 				this._checkZLayer( object, zLayer );
 
-				if ( this.isCulled( object, camera ) === false ) {
+				if ( this._isInPass( object ) && this.isCulled( object, camera ) === false ) {
 
 					if ( renderer.sortObjects === true ) {
 
@@ -356,7 +383,7 @@ class StandardDrawingPipeline {
 
 				this._checkZLayer( object, zLayer );
 
-				if ( this.isCulled( object, camera ) === false ) {
+				if ( this._isInPass( object ) && this.isCulled( object, camera ) === false ) {
 
 					const { geometry, material } = object;
 
