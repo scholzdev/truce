@@ -9,7 +9,7 @@ import { LinearInterpolant } from '../math/interpolants/LinearInterpolant.js';
 import { DiscreteInterpolant } from '../math/interpolants/DiscreteInterpolant.js';
 import { BezierInterpolant } from '../math/interpolants/BezierInterpolant.js';
 import * as AnimationUtils from './AnimationUtils.js';
-import { warn, error } from '../utils.js';
+import { error } from '../utils.js';
 
 /**
  * Represents a timed sequence of keyframes, which are composed of lists of
@@ -218,26 +218,7 @@ class KeyframeTrack {
 
 		if ( factoryMethod === undefined ) {
 
-			const message = 'unsupported interpolation for ' +
-				this.ValueTypeName + ' keyframe track named ' + this.name;
-
-			if ( this.createInterpolant === undefined ) {
-
-				// fall back to default, unless the default itself is messed up
-				if ( interpolation !== this.DefaultInterpolation ) {
-
-					this.setInterpolation( this.DefaultInterpolation );
-
-				} else {
-
-					throw new Error( message ); // fatal, in this case
-
-				}
-
-			}
-
-			warn( 'KeyframeTrack:', message );
-			return this;
+			throw new Error( `THREE.KeyframeTrack: The track "${ this.name }" has values of the type "${ this.ValueTypeName }", which can't be interpolated with ${ interpolation }.` );
 
 		}
 
@@ -403,83 +384,49 @@ class KeyframeTrack {
 
 	/**
 	 * Performs minimal validation on the keyframe track. Returns `true` if the values
-	 * are valid.
+	 * are valid. {@link AnimationMixer#clipAction} throws an error if they are not.
 	 *
 	 * @return {boolean} Whether the keyframes are valid or not.
 	 */
 	validate() {
 
-		let valid = true;
+		const mistake = this._findMistake();
 
-		const valueSize = this.getValueSize();
-		if ( valueSize - Math.floor( valueSize ) !== 0 ) {
+		if ( mistake !== null ) error( `KeyframeTrack: ${ mistake }` );
 
-			error( 'KeyframeTrack: Invalid value size in track.', this );
-			valid = false;
+		return mistake === null;
 
-		}
+	}
 
-		const times = this.times,
-			values = this.values,
+	/**
+	 * Returns the first mistake in the keyframes.
+	 *
+	 * @private
+	 * @return {?string} The description of the mistake, or `null` if there is none.
+	 */
+	_findMistake() {
 
-			nKeys = times.length;
+		const { name, times, values } = this;
 
-		if ( nKeys === 0 ) {
+		if ( times.length === 0 ) return `The track "${ name }" is empty.`;
+		if ( Number.isInteger( this.getValueSize() ) === false ) return `The track "${ name }" has ${ values.length } values for ${ times.length } times.`;
 
-			error( 'KeyframeTrack: Track is empty.', this );
-			valid = false;
+		for ( let i = 0; i < times.length; i ++ ) {
 
-		}
-
-		let prevTime = null;
-
-		for ( let i = 0; i !== nKeys; i ++ ) {
-
-			const currTime = times[ i ];
-
-			if ( typeof currTime === 'number' && isNaN( currTime ) ) {
-
-				error( 'KeyframeTrack: Time is not a valid number.', this, i, currTime );
-				valid = false;
-				break;
-
-			}
-
-			if ( prevTime !== null && prevTime > currTime ) {
-
-				error( 'KeyframeTrack: Out of order keys.', this, i, currTime, prevTime );
-				valid = false;
-				break;
-
-			}
-
-			prevTime = currTime;
+			if ( Number.isNaN( times[ i ] ) ) return `The time of the key ${ i } in the track "${ name }" is not a number.`;
+			if ( i > 0 && times[ i - 1 ] > times[ i ] ) return `The keys of the track "${ name }" are not in order: ${ times[ i - 1 ] } comes before ${ times[ i ] }.`;
 
 		}
 
-		if ( values !== undefined ) {
+		if ( AnimationUtils.isTypedArray( values ) ) {
 
-			if ( AnimationUtils.isTypedArray( values ) ) {
+			const index = values.findIndex( ( value ) => Number.isNaN( value ) );
 
-				for ( let i = 0, n = values.length; i !== n; ++ i ) {
-
-					const value = values[ i ];
-
-					if ( isNaN( value ) ) {
-
-						error( 'KeyframeTrack: Value is not a valid number.', this, i, value );
-						valid = false;
-						break;
-
-					}
-
-				}
-
-			}
+			if ( index !== - 1 ) return `The value ${ index } of the track "${ name }" is not a number.`;
 
 		}
 
-		return valid;
+		return null;
 
 	}
 

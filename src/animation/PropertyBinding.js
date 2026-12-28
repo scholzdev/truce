@@ -1,4 +1,3 @@
-import { warn, error } from '../utils.js';
 // Characters [].:/ are reserved for track binding syntax.
 const _RESERVED_CHARS_RE = '\\[\\]\\.:\\/';
 const _reservedRe = new RegExp( '[' + _RESERVED_CHARS_RE + ']', 'g' );
@@ -102,8 +101,7 @@ class Composite {
 // Note: This class uses a State pattern on a per-method basis:
 // 'bind' sets 'this.getValue' / 'setValue' and shadows the
 // prototype version of these methods with one that represents
-// the bound state. When the property is not found, the methods
-// become no-ops.
+// the bound state. When the property is not found, 'bind' throws an error.
 
 
 /**
@@ -326,10 +324,6 @@ class PropertyBinding {
 
 	}
 
-	// these are used to "bind" a nonexistent property
-	_getValue_unavailable() {}
-	_setValue_unavailable() {}
-
 	// Getters
 
 	_getValue_direct( buffer, offset ) {
@@ -486,6 +480,8 @@ class PropertyBinding {
 
 	/**
 	 * Creates a getter / setter pair for the property tracked by this binding.
+	 *
+	 * @throws {Error} If the property does not exist.
 	 */
 	bind() {
 
@@ -504,23 +500,23 @@ class PropertyBinding {
 
 		}
 
-		// set fail state so we can just 'return' on error
-		this.getValue = this._getValue_unavailable;
-		this.setValue = this._setValue_unavailable;
+		const createError = ( reason ) => new Error( `THREE.PropertyBinding: The track "${ this.path }" can't be played, because ${ reason }.` );
 
 		// ensure there is a value node
 		if ( ! targetObject ) {
 
-			warn( 'PropertyBinding: No target node found for track: ' + this.path + '.' );
-			return;
+			const { type, name } = this.rootNode;
+
+			throw createError( `there is no node "${ parsedPath.nodeName }" in the ${ type }${ name ? ` "${ name }"` : '' }` );
 
 		}
+
+		const node = `the ${ targetObject.type }${ targetObject.name ? ` "${ targetObject.name }"` : '' }`;
 
 		if ( _unsafeKeys.includes( objectName ) || _unsafeKeys.includes( parsedPath.objectIndex ) ||
 			_unsafeKeys.includes( propertyName ) || _unsafeKeys.includes( propertyIndex ) ) {
 
-			error( 'PropertyBinding: Can not bind to unsafe property for track: ' + this.path + '.' );
-			return;
+			throw createError( 'the property is not safe' );
 
 		}
 
@@ -535,15 +531,13 @@ class PropertyBinding {
 
 					if ( ! targetObject.material ) {
 
-						error( 'PropertyBinding: Can not bind to material as node does not have a material.', this );
-						return;
+						throw createError( `${ node } has no material` );
 
 					}
 
 					if ( ! targetObject.material.materials ) {
 
-						error( 'PropertyBinding: Can not bind to material.materials as node.material does not have a materials array.', this );
-						return;
+						throw createError( `the material of ${ node } has no array "materials"` );
 
 					}
 
@@ -555,8 +549,7 @@ class PropertyBinding {
 
 					if ( ! targetObject.skeleton ) {
 
-						error( 'PropertyBinding: Can not bind to bones as node does not have a skeleton.', this );
-						return;
+						throw createError( `${ node } has no skeleton` );
 
 					}
 
@@ -590,15 +583,13 @@ class PropertyBinding {
 
 					if ( ! targetObject.material ) {
 
-						error( 'PropertyBinding: Can not bind to material as node does not have a material.', this );
-						return;
+						throw createError( `${ node } has no material` );
 
 					}
 
 					if ( ! targetObject.material.map ) {
 
-						error( 'PropertyBinding: Can not bind to material.map as node.material does not have a map.', this );
-						return;
+						throw createError( `the material of ${ node } has no map` );
 
 					}
 
@@ -609,8 +600,7 @@ class PropertyBinding {
 
 					if ( targetObject[ objectName ] === undefined ) {
 
-						error( 'PropertyBinding: Can not bind to objectName of node undefined.', this );
-						return;
+						throw createError( `${ node } has no "${ objectName }"` );
 
 					}
 
@@ -618,13 +608,13 @@ class PropertyBinding {
 
 			}
 
+			if ( targetObject === null ) throw createError( `"${ objectName }" of ${ node } is null` );
 
 			if ( objectIndex !== undefined ) {
 
 				if ( targetObject[ objectIndex ] === undefined ) {
 
-					error( 'PropertyBinding: Trying to bind to objectIndex of objectName, but is undefined.', this, targetObject );
-					return;
+					throw createError( `"${ objectName }" of ${ node } has no element "${ objectIndex }"` );
 
 				}
 
@@ -639,11 +629,7 @@ class PropertyBinding {
 
 		if ( nodeProperty === undefined ) {
 
-			const nodeName = parsedPath.nodeName;
-
-			error( 'PropertyBinding: Trying to update property for track: ' + nodeName +
-				'.' + propertyName + ' but it wasn\'t found.', targetObject );
-			return;
+			throw createError( `${ objectName ? `"${ objectName }" of ${ node }` : node } has no property "${ propertyName }"` );
 
 		}
 
@@ -676,15 +662,13 @@ class PropertyBinding {
 				// support resolving morphTarget names into indices.
 				if ( ! targetObject.geometry ) {
 
-					error( 'PropertyBinding: Can not bind to morphTargetInfluences because node does not have a geometry.', this );
-					return;
+					throw createError( `${ node } has no geometry` );
 
 				}
 
 				if ( ! targetObject.geometry.morphAttributes ) {
 
-					error( 'PropertyBinding: Can not bind to morphTargetInfluences because node does not have a geometry.morphAttributes.', this );
-					return;
+					throw createError( `the geometry of ${ node } has no morph targets` );
 
 				}
 
@@ -698,8 +682,7 @@ class PropertyBinding {
 
 			if ( nodeProperty[ propertyIndex ] === undefined ) {
 
-				error( 'PropertyBinding: Trying to update property index for track: ' + this.path + ' but it wasn\'t found.', targetObject );
-				return;
+				throw createError( `"${ propertyName }" of ${ node } has no element "${ propertyIndex }"` );
 
 			}
 
