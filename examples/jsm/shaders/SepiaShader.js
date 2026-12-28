@@ -1,6 +1,6 @@
 /**
  * @module SepiaShader
- * @three_import import { SepiaShader } from 'truce/addons/shaders/SepiaShader.js';
+ * @truce_import import { SepiaShader } from 'truce/addons/shaders/SepiaShader.js';
  */
 
 /**

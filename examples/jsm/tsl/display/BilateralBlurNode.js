@@ -17,7 +17,7 @@ let _rendererState;
  * Reference: {@link https://en.wikipedia.org/wiki/Bilateral_filter}
  *
  * @augments Node
- * @three_import import { bilateralBlur } from 'truce/addons/tsl/display/BilateralBlurNode.js';
+ * @truce_import import { bilateralBlur } from 'truce/addons/tsl/display/BilateralBlurNode.js';
  */
 class BilateralBlurNode extends Node {
 

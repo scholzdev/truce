@@ -14,7 +14,7 @@ import ClusteredLightsNode from '../tsl/lighting/ClusteredLightsNode.js';
  * ```
  *
  * @augments Lighting
- * @three_import import { ClusteredLighting } from 'truce/addons/lighting/ClusteredLighting.js';
+ * @truce_import import { ClusteredLighting } from 'truce/addons/lighting/ClusteredLighting.js';
  */
 export class ClusteredLighting extends Lighting {
 

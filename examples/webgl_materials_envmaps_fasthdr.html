@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - prefiltered HDR cubemaps</title>
+		<title>Truce webgl - materials - prefiltered HDR cubemaps</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - prefiltered HDR cubemaps">
+		<meta property="og:title" content="Truce webgl - materials - prefiltered HDR cubemaps">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_envmaps_fasthdr.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_envmaps_fasthdr.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - <a href="https://cloud.needle.tools/hdris" target="_blank" rel="noopener">FastHDR</a> prefiltered HDR cubemaps.<br/>Environments by <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0).</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - <a href="https://cloud.needle.tools/hdris" target="_blank" rel="noopener">FastHDR</a> prefiltered HDR cubemaps.<br/>Environments by <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0).</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -50,24 +48,24 @@
 
 				const container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( params.fov, window.innerWidth / window.innerHeight, .1, 50 );
+				camera = new TRUCE.PerspectiveCamera( params.fov, window.innerWidth / window.innerHeight, .1, 50 );
 				camera.position.set( 7, 0, 0 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 
 				container.appendChild( renderer.domElement );
 
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 
 				//
 
-				const sphereGeometry = new THREE.SphereGeometry( 0.45, 64, 32 );
+				const sphereGeometry = new TRUCE.SphereGeometry( 0.45, 64, 32 );
 
-				const sphere01 = new THREE.Mesh( sphereGeometry, new THREE.MeshPhysicalMaterial( {
+				const sphere01 = new TRUCE.Mesh( sphereGeometry, new TRUCE.MeshPhysicalMaterial( {
 					transmission: 1.0,
 					thickness: 2.0,
 					metalness: 0.0,
@@ -76,20 +74,20 @@
 				sphere01.position.z += 2;
 				scene.add( sphere01 );
 
-				const sphere02 = new THREE.Mesh( sphereGeometry, new THREE.MeshStandardMaterial( {
+				const sphere02 = new TRUCE.Mesh( sphereGeometry, new TRUCE.MeshStandardMaterial( {
 					metalness: 0.0,
 					roughness: 1.0,
 				} ) );
 				sphere02.position.z += 1;
 				scene.add( sphere02 );
 
-				const sphere03 = new THREE.Mesh( sphereGeometry, new THREE.MeshStandardMaterial( {
+				const sphere03 = new TRUCE.Mesh( sphereGeometry, new TRUCE.MeshStandardMaterial( {
 					metalness: 1.0,
 					roughness: 0.0,
 				} ) );
 				scene.add( sphere03 );
 
-				const sphere04 = new THREE.Mesh( sphereGeometry, new THREE.MeshStandardMaterial( {
+				const sphere04 = new TRUCE.Mesh( sphereGeometry, new TRUCE.MeshStandardMaterial( {
 					metalness: 1.0,
 					roughness: 0.5,
 					color: 0x888888
@@ -97,7 +95,7 @@
 				sphere04.position.z -= 1;
 				scene.add( sphere04 );
 
-				const sphere05 = new THREE.Mesh( sphereGeometry, new THREE.MeshStandardMaterial( {
+				const sphere05 = new TRUCE.Mesh( sphereGeometry, new TRUCE.MeshStandardMaterial( {
 					metalness: 0.0,
 					roughness: 0.0,
 					color: 0x6ab440

@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIPanel, UIRow, UIText, UIInput, UIButton, UISpan, UITextArea, UINumber, UIDiv, UIBreak } from './libs/ui.js';
 
@@ -69,9 +69,9 @@ function SidebarGeometry( editor ) {
 				newGeometry.applyMatrix( object.matrix );
 
 				let cmds = [ new SetGeometryCommand( editor, object, newGeometry ),
-					new SetPositionCommand( editor, object, new THREE.Vector3( 0, 0, 0 ) ),
-					new SetRotationCommand( editor, object, new THREE.Euler( 0, 0, 0 ) ),
-					new SetScaleCommand( editor, object, new THREE.Vector3( 1, 1, 1 ) ) ];
+					new SetPositionCommand( editor, object, new TRUCE.Vector3( 0, 0, 0 ) ),
+					new SetRotationCommand( editor, object, new TRUCE.Euler( 0, 0, 0 ) ),
+					new SetScaleCommand( editor, object, new TRUCE.Vector3( 1, 1, 1 ) ) ];
 
 				editor.execute( new MultiCmdsCommand( editor, cmds ), 'Flatten Geometry' );
 
@@ -101,7 +101,7 @@ function SidebarGeometry( editor ) {
 	const geometryUUID = new UIInput().setWidth( '102px' ).setFontSize( '12px' ).setDisabled( true );
 	const geometryUUIDRenew = new UIButton( strings.getKey( 'sidebar/geometry/new' ) ).setMarginLeft( '7px' ).onClick( function () {
 
-		geometryUUID.setValue( THREE.MathUtils.generateUUID() );
+		geometryUUID.setValue( TRUCE.MathUtils.generateUUID() );
 
 		editor.execute( new SetGeometryValueCommand( editor, editor.selected, 'uuid', geometryUUID.getValue() ) );
 

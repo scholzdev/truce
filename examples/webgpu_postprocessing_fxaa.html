@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - FXAA</title>
+		<title>Truce webgpu - FXAA</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - FXAA">
+		<meta property="og:title" content="Truce webgpu - FXAA">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_fxaa.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_fxaa.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>FXAA</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>FXAA</span>
 			</div>
 
 			<small>Fast Approximate Anti-Aliasing.</small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, renderOutput } from 'truce/tsl';
 			import { fxaa } from 'truce/addons/tsl/display/FXAANode.js';
 
@@ -54,34 +52,34 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 200 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 200 );
 				camera.position.z = 50;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xffffff );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xffffff );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				//
 
-				const hemiLight = new THREE.HemisphereLight( 0xffffff, 0x8d8d8d );
+				const hemiLight = new TRUCE.HemisphereLight( 0xffffff, 0x8d8d8d );
 				hemiLight.position.set( 0, 1000, 0 );
 				scene.add( hemiLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.position.set( - 3000, 1000, - 1000 );
 				scene.add( dirLight );
 
 				//
 
-				group = new THREE.Group();
+				group = new TRUCE.Group();
 
-				const geometry = new THREE.TetrahedronGeometry();
-				const material = new THREE.MeshStandardMaterial( { color: 0xf73232, flatShading: true } );
+				const geometry = new TRUCE.TetrahedronGeometry();
+				const material = new TRUCE.MeshStandardMaterial( { color: 0xf73232, flatShading: true } );
 
-				const mesh = new THREE.InstancedMesh( geometry, material, 100 );
-				const dummy = new THREE.Object3D();
+				const mesh = new TRUCE.InstancedMesh( geometry, material, 100 );
+				const dummy = new TRUCE.Object3D();
 
 				for ( let i = 0; i < 100; i ++ ) {
 
@@ -104,7 +102,7 @@
 				group.zLayer = 0;
 				scene.add( group );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -113,7 +111,7 @@
 
 				// post processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				// ignore default output color transform ( toneMapping and outputColorSpace )
 				// use renderOutput() for control the sequence

@@ -29,7 +29,7 @@ import {
  * ```
  *
  * @augments Loader
- * @three_import import { MTLLoader } from 'truce/addons/loaders/MTLLoader.js';
+ * @truce_import import { MTLLoader } from 'truce/addons/loaders/MTLLoader.js';
  */
 class MTLLoader extends Loader {
 

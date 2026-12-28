@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webaudio - timing</title>
+		<title>Truce webaudio - timing</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webaudio - timing">
+		<meta property="og:title" content="Truce webaudio - timing">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webaudio_timing.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webaudio_timing.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 <body>
@@ -17,21 +15,21 @@
 	</div>
 	<div id="container"></div>
 	<div id="info">
-		<a href="https://threejs.org" target="_blank" rel="noopener noreferrer">three.js</a> webaudio - timing<br/>
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener noreferrer">Truce</a> webaudio - timing<br/>
 		sound effect by <a href="https://freesound.org/people/michorvath/sounds/269718/" target="_blank" rel="noopener noreferrer">michorvath</a>
 	</div>
 
 	<script type="importmap">
 		{
 			"imports": {
-				"truce": "../build/three.module.js",
+				"truce": "../build/truce.module.js",
 				"truce/addons/": "./jsm/"
 			}
 		}
 	</script>
 
 	<script type="module">
-		import * as THREE from 'truce';
+		import * as TRUCE from 'truce';
 
 		import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
@@ -53,22 +51,22 @@
 
 			const container = document.getElementById( 'container' );
 
-			scene = new THREE.Scene();
+			scene = new TRUCE.Scene();
 
-			timer = new THREE.Timer();
+			timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			//
 
-			camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
+			camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
 			camera.position.set( 7, 3, 7 );
 
 			// lights
 
-			const ambientLight = new THREE.AmbientLight( 0xcccccc );
+			const ambientLight = new TRUCE.AmbientLight( 0xcccccc );
 			scene.add( ambientLight );
 
-			const directionalLight = new THREE.DirectionalLight( 0xffffff, 2.5 );
+			const directionalLight = new TRUCE.DirectionalLight( 0xffffff, 2.5 );
 			directionalLight.position.set( 0, 5, 5 );
 			scene.add( directionalLight );
 
@@ -87,17 +85,17 @@
 
 			// audio
 
-			const audioLoader = new THREE.AudioLoader();
+			const audioLoader = new TRUCE.AudioLoader();
 
-			const listener = new THREE.AudioListener();
+			const listener = new TRUCE.AudioListener();
 			camera.add( listener );
 
 			// floor
 
-			const floorGeometry = new THREE.PlaneGeometry( 10, 10 );
-			const floorMaterial = new THREE.MeshLambertMaterial( { color: 0x4676b6 } );
+			const floorGeometry = new TRUCE.PlaneGeometry( 10, 10 );
+			const floorMaterial = new TRUCE.MeshLambertMaterial( { color: 0x4676b6 } );
 
-			const floor = new THREE.Mesh( floorGeometry, floorMaterial );
+			const floor = new TRUCE.Mesh( floorGeometry, floorMaterial );
 			floor.rotation.x = Math.PI * - 0.5;
 			floor.receiveShadow = true;
 			scene.add( floor );
@@ -107,9 +105,9 @@
 			const count = 5;
 			const radius = 3;
 
-			const ballGeometry = new THREE.SphereGeometry( 0.3, 32, 16 );
+			const ballGeometry = new TRUCE.SphereGeometry( 0.3, 32, 16 );
 			ballGeometry.translate( 0, 0.3, 0 );
-			const ballMaterial = new THREE.MeshLambertMaterial( { color: 0xcccccc } );
+			const ballMaterial = new TRUCE.MeshLambertMaterial( { color: 0xcccccc } );
 
 			// create objects when audio buffer is loaded
 
@@ -119,14 +117,14 @@
 
 					const s = i / count * Math.PI * 2;
 
-					const ball = new THREE.Mesh( ballGeometry, ballMaterial );
+					const ball = new TRUCE.Mesh( ballGeometry, ballMaterial );
 					ball.castShadow = true;
 					ball.userData.down = false;
 
 					ball.position.x = radius * Math.cos( s );
 					ball.position.z = radius * Math.sin( s );
 
-					const audio = new THREE.PositionalAudio( listener );
+					const audio = new TRUCE.PositionalAudio( listener );
 					audio.setBuffer( buffer );
 					ball.add( audio );
 
@@ -141,7 +139,7 @@
 
 			//
 
-			renderer = new THREE.WebGLRenderer( { antialias: true } );
+			renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.shadowMap.enabled = true;

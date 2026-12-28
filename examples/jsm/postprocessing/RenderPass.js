@@ -13,7 +13,7 @@ import { Pass } from './Pass.js';
  * ```
  *
  * @augments Pass
- * @three_import import { RenderPass } from 'truce/addons/postprocessing/RenderPass.js';
+ * @truce_import import { RenderPass } from 'truce/addons/postprocessing/RenderPass.js';
  */
 class RenderPass extends Pass {
 
@@ -157,7 +157,7 @@ class RenderPass extends Pass {
 
 		if ( this.clear === true ) {
 
-			// TODO: Avoid using autoClear properties, see https://github.com/mrdoob/three.js/pull/15571#issuecomment-465669600
+			// TODO: Avoid using autoClear properties, see upstream #15571
 			renderer.clear( renderer.autoClearColor, renderer.autoClearDepth, renderer.autoClearStencil );
 
 		}

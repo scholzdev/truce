@@ -3,9 +3,7 @@
     <title>Multiple Canvases Multiple Scenes</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Multiple Canvases Multiple Scenes">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Multiple Canvases Multiple Scenes">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,7 +24,7 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>A common question is how to use THREE.js with multiple canvases.
+          <p>A common question is how to use Truce with multiple canvases.
 Let's say you want to make an e-commerce site or you want to make
 a page with lots of 3D diagrams. At first glance it appears easy.
 Just make a canvas every where you want a diagram. For each canvas
@@ -47,7 +45,7 @@ etc. It gets worse as there are more canvases.</p>
 </li>
 </ol>
 <p>So what's the solution?</p>
-<p>The solution is one canvas that fills the viewport in the background and some other element to represent each "virtual" canvas. We make a single <a href="/docs/#api/en/constants/Renderer"><code class="notranslate" translate="no">Renderer</code></a> and then one <a href="/docs/#api/en/scenes/Scene"><code class="notranslate" translate="no">Scene</code></a> for each virtual canvas. We'll then check the positions of the virtual canvas elements and if they are on the screen we'll tell THREE.js to draw their scene at the correct place.</p>
+<p>The solution is one canvas that fills the viewport in the background and some other element to represent each "virtual" canvas. We make a single <a href="/docs/#api/en/constants/Renderer"><code class="notranslate" translate="no">Renderer</code></a> and then one <a href="/docs/#api/en/scenes/Scene"><code class="notranslate" translate="no">Scene</code></a> for each virtual canvas. We'll then check the positions of the virtual canvas elements and if they are on the screen we'll tell Truce to draw their scene at the correct place.</p>
 <p>With this solution there is only 1 canvas so we solve both problem 1
 and 2 above. We won't run into the WebGL context limit because we
 will only be using one context. We also won't run into the sharing
@@ -96,13 +94,13 @@ make the HTML</p>
 <p>Now we'll make 2 scenes each with a light and a camera.
 To one scene we'll add a cube and to another a diamond.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function makeScene(elem) {
-  const scene = new THREE.Scene();
+  const scene = new TRUCE.Scene();
 
   const fov = 45;
   const aspect = 2;  // the canvas default
   const near = 0.1;
   const far = 5;
-  const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+  const camera = new TRUCE.PerspectiveCamera(fov, aspect, near, far);
   camera.position.z = 2;
   camera.position.set(0, 1, 2);
   camera.lookAt(0, 0, 0);
@@ -110,7 +108,7 @@ To one scene we'll add a cube and to another a diamond.</p>
   {
     const color = 0xFFFFFF;
     const intensity = 1;
-    const light = new THREE.DirectionalLight(color, intensity);
+    const light = new TRUCE.DirectionalLight(color, intensity);
     light.position.set(-1, 2, 4);
     scene.add(light);
   }
@@ -120,9 +118,9 @@ To one scene we'll add a cube and to another a diamond.</p>
 
 function setupScene1() {
   const sceneInfo = makeScene(document.querySelector('#box'));
-  const geometry = new THREE.BoxGeometry(1, 1, 1);
-  const material = new THREE.MeshPhongMaterial({color: 'red'});
-  const mesh = new THREE.Mesh(geometry, material);
+  const geometry = new TRUCE.BoxGeometry(1, 1, 1);
+  const material = new TRUCE.MeshPhongMaterial({color: 'red'});
+  const mesh = new TRUCE.Mesh(geometry, material);
   sceneInfo.scene.add(mesh);
   sceneInfo.mesh = mesh;
   return sceneInfo;
@@ -133,12 +131,12 @@ function setupScene2() {
   const radius = .8;
   const widthSegments = 4;
   const heightSegments = 2;
-  const geometry = new THREE.SphereGeometry(radius, widthSegments, heightSegments);
-  const material = new THREE.MeshPhongMaterial({
+  const geometry = new TRUCE.SphereGeometry(radius, widthSegments, heightSegments);
+  const material = new TRUCE.MeshPhongMaterial({
     color: 'blue',
     flatShading: true,
   });
-  const mesh = new THREE.Mesh(geometry, material);
+  const mesh = new TRUCE.Mesh(geometry, material);
   sceneInfo.scene.add(mesh);
   sceneInfo.mesh = mesh;
   return sceneInfo;
@@ -148,7 +146,7 @@ const sceneInfo1 = setupScene1();
 const sceneInfo2 = setupScene2();
 </pre>
 <p>And then we'll make a function to render each scene
-only if the element is on the screen. We can tell THREE.js
+only if the element is on the screen. We can tell Truce
 to only render to part of the canvas by turning on the <em>scissor</em>
 test with <a href="/docs/#api/en/constants/Renderer.setScissorTest"><code class="notranslate" translate="no">Renderer.setScissorTest</code></a> and then setting both the scissor and the viewport with <a href="/docs/#api/en/constants/Renderer.setViewport"><code class="notranslate" translate="no">Renderer.setViewport</code></a> and <a href="/docs/#api/en/constants/Renderer.setScissor"><code class="notranslate" translate="no">Renderer.setScissor</code></a>.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function renderSceneInfo(sceneInfo) {
@@ -199,9 +197,9 @@ and then render each scene.</p>
 }
 </pre>
 <p>And here it is</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/multiple-scenes-v1.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/multiple-scenes-v1.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/multiple-scenes-v1.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/multiple-scenes-v1.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -220,11 +218,11 @@ drawn into the canvas will lag behind the rest of the page.</p>
 }
 </pre>
 <p>And we set the background of each scene</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new THREE.Scene();
-+scene.background = new THREE.Color('red');
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new TRUCE.Scene();
++scene.background = new TRUCE.Color('red');
 </pre>
 <p>And if we <a href="../examples/multiple-scenes-v2.html" target="_blank">quickly scroll up and down</a> we'll see the issue. Here's an animation of scrolling slowed down by 10x.</p>
-<div class="threejs_center"><img class="border" src="../resources/images/multi-view-skew.gif"></div>
+<div class="truce_center"><img class="border" src="../resources/images/multi-view-skew.gif"></div>
 
 <p>We can switch to a different method which has a different tradeoff. We'll switch the canvas's CSS from <code class="notranslate" translate="no">position: fixed</code> to <code class="notranslate" translate="no">position: absolute</code>. </p>
 <pre class="prettyprint showlinemods notranslate lang-css" translate="no">#c {
@@ -242,7 +240,7 @@ the page is currently scrolled to.</p>
 </pre>
 <p><code class="notranslate" translate="no">position: fixed</code> kept the canvas from scrolling at all
 while the rest of the page scrolled over it. <code class="notranslate" translate="no">position: absolute</code> will let the canvas scroll with the rest of the page which means whatever we draw will stick with the page as it scrolls even if we're too slow to render. When we finally get a chance to render then we move the canvas so it matches where the page has been scrolled and then we re-render. This means only the edges of the window will show some un-rendered bits for a moment but <a href="../examples/multiple-scenes-v2.html" target="_blank">the stuff in the middle of the page should match up</a> and not slide. Here's a view of the results of the new method slowed down 10x.</p>
-<div class="threejs_center"><img class="border" src="../resources/images/multi-view-fixed.gif"></div>
+<div class="truce_center"><img class="border" src="../resources/images/multi-view-fixed.gif"></div>
 
 <h2 id="making-it-more-generic">Making it more Generic</h2>
 <p>Now that we've gotten multiple scenes working let's make this just slightly more generic.</p>
@@ -295,9 +293,9 @@ function render(time) {
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">{
   const elem = document.querySelector('#box');
   const {scene, camera} = makeScene();
-  const geometry = new THREE.BoxGeometry(1, 1, 1);
-  const material = new THREE.MeshPhongMaterial({color: 'red'});
-  const mesh = new THREE.Mesh(geometry, material);
+  const geometry = new TRUCE.BoxGeometry(1, 1, 1);
+  const material = new TRUCE.MeshPhongMaterial({color: 'red'});
+  const mesh = new TRUCE.Mesh(geometry, material);
   scene.add(mesh);
   addScene(elem, (time, rect) =&gt; {
     camera.aspect = rect.width / rect.height;
@@ -313,12 +311,12 @@ function render(time) {
   const radius = .8;
   const widthSegments = 4;
   const heightSegments = 2;
-  const geometry = new THREE.SphereGeometry(radius, widthSegments, heightSegments);
-  const material = new THREE.MeshPhongMaterial({
+  const geometry = new TRUCE.SphereGeometry(radius, widthSegments, heightSegments);
+  const material = new TRUCE.MeshPhongMaterial({
     color: 'blue',
     flatShading: true,
   });
-  const mesh = new THREE.Mesh(geometry, material);
+  const mesh = new TRUCE.Mesh(geometry, material);
   scene.add(mesh);
   addScene(elem, (time, rect) =&gt; {
     camera.aspect = rect.width / rect.height;
@@ -329,9 +327,9 @@ function render(time) {
 }
 </pre>
 <p>With that we no longer need <code class="notranslate" translate="no">sceneInfo1</code> and <code class="notranslate" translate="no">sceneInfo2</code> and the code that was rotating the meshes is now specific to each scene.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/multiple-scenes-generic.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/multiple-scenes-generic.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/multiple-scenes-generic.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/multiple-scenes-generic.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -363,9 +361,9 @@ function render(time) {
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const sceneInitFunctionsByName = {
   'box': () =&gt; {
     const {scene, camera} = makeScene();
-    const geometry = new THREE.BoxGeometry(1, 1, 1);
-    const material = new THREE.MeshPhongMaterial({color: 'red'});
-    const mesh = new THREE.Mesh(geometry, material);
+    const geometry = new TRUCE.BoxGeometry(1, 1, 1);
+    const material = new TRUCE.MeshPhongMaterial({color: 'red'});
+    const mesh = new TRUCE.Mesh(geometry, material);
     scene.add(mesh);
     return (time, rect) =&gt; {
       mesh.rotation.y = time * .1;
@@ -379,12 +377,12 @@ function render(time) {
     const radius = .8;
     const widthSegments = 4;
     const heightSegments = 2;
-    const geometry = new THREE.SphereGeometry(radius, widthSegments, heightSegments);
-    const material = new THREE.MeshPhongMaterial({
+    const geometry = new TRUCE.SphereGeometry(radius, widthSegments, heightSegments);
+    const material = new TRUCE.MeshPhongMaterial({
       color: 'blue',
       flatShading: true,
     });
-    const mesh = new THREE.Mesh(geometry, material);
+    const mesh = new TRUCE.Mesh(geometry, material);
     scene.add(mesh);
     return (time, rect) =&gt; {
       mesh.rotation.y = time * .1;
@@ -412,13 +410,13 @@ function render(time) {
 <p>And then we can add a <code class="notranslate" translate="no">TrackballControls</code> to each scene passing in the element associated with that scene.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">-function makeScene() {
 +function makeScene(elem) {
-  const scene = new THREE.Scene();
+  const scene = new TRUCE.Scene();
 
   const fov = 45;
   const aspect = 2;  // the canvas default
   const near = 0.1;
   const far = 5;
-  const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+  const camera = new TRUCE.PerspectiveCamera(fov, aspect, near, far);
   camera.position.set(0, 1, 2);
   camera.lookAt(0, 0, 0);
 +  scene.add(camera);
@@ -430,7 +428,7 @@ function render(time) {
   {
     const color = 0xFFFFFF;
     const intensity = 1;
-    const light = new THREE.DirectionalLight(color, intensity);
+    const light = new TRUCE.DirectionalLight(color, intensity);
     light.position.set(-1, 2, 4);
 -    scene.add(light);
 +    camera.add(light);
@@ -447,9 +445,9 @@ function render(time) {
 -    const {scene, camera} = makeScene();
 + 'box': (elem) =&gt; {
 +    const {scene, camera, controls} = makeScene(elem);
-    const geometry = new THREE.BoxGeometry(1, 1, 1);
-    const material = new THREE.MeshPhongMaterial({color: 'red'});
-    const mesh = new THREE.Mesh(geometry, material);
+    const geometry = new TRUCE.BoxGeometry(1, 1, 1);
+    const material = new TRUCE.MeshPhongMaterial({color: 'red'});
+    const mesh = new TRUCE.Mesh(geometry, material);
     scene.add(mesh);
     return (time, rect) =&gt; {
       mesh.rotation.y = time * .1;
@@ -467,12 +465,12 @@ function render(time) {
     const radius = .8;
     const widthSegments = 4;
     const heightSegments = 2;
-    const geometry = new THREE.SphereGeometry(radius, widthSegments, heightSegments);
-    const material = new THREE.MeshPhongMaterial({
+    const geometry = new TRUCE.SphereGeometry(radius, widthSegments, heightSegments);
+    const material = new TRUCE.MeshPhongMaterial({
       color: 'blue',
       flatShading: true,
     });
-    const mesh = new THREE.Mesh(geometry, material);
+    const mesh = new TRUCE.Mesh(geometry, material);
     scene.add(mesh);
     return (time, rect) =&gt; {
       mesh.rotation.y = time * .1;
@@ -486,9 +484,9 @@ function render(time) {
 };
 </pre>
 <p>And now if you drag the objects they'll rotate.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/multiple-scenes-controls.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/multiple-scenes-controls.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/multiple-scenes-controls.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/multiple-scenes-controls.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -532,7 +530,7 @@ just turn on the scissor test at the beginning.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function main() {
 -  const canvas = document.querySelector('#c');
 +  const canvas = document.createElement('canvas');
-  const renderer = new THREE.WebGLRenderer({antialias: true, canvas, alpha: true});
+  const renderer = new TRUCE.WebGLRenderer({antialias: true, canvas, alpha: true});
 +  renderer.setScissorTest(true);
 
   ...
@@ -614,9 +612,9 @@ render the scene for this area, then copy the result to the area's canvas.</p>
 }
 </pre>
 <p>The result looks the same</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/multiple-scenes-copy-canvas.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/multiple-scenes-copy-canvas.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/multiple-scenes-copy-canvas.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/multiple-scenes-copy-canvas.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>

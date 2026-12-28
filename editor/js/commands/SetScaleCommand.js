@@ -5,9 +5,9 @@ class SetScaleCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} object
-	 * @param {THREE.Vector3|null} newScale
-	 * @param {THREE.Vector3|null} optionalOldScale
+	 * @param {TRUCE.Object3D|null} object
+	 * @param {TRUCE.Vector3|null} newScale
+	 * @param {TRUCE.Vector3|null} optionalOldScale
 	 * @constructor
 	 */
 	constructor( editor, object = null, newScale = null, optionalOldScale = null ) {

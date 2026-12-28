@@ -23,7 +23,7 @@ import { HDRLoader } from '../loaders/HDRLoader.js';
  * ```
  *
  * @augments Loader
- * @three_import import { HDRCubeTextureLoader } from 'truce/addons/loaders/HDRCubeTextureLoader.js';
+ * @truce_import import { HDRCubeTextureLoader } from 'truce/addons/loaders/HDRCubeTextureLoader.js';
  */
 class HDRCubeTextureLoader extends Loader {
 

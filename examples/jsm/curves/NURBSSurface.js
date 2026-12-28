@@ -8,7 +8,7 @@ import * as NURBSUtils from '../curves/NURBSUtils.js';
  *
  * Implementation is based on `(x, y [, z=0 [, w=1]])` control points with `w=weight`.
  *
- * @three_import import { NURBSSurface } from 'truce/addons/curves/NURBSSurface.js';
+ * @truce_import import { NURBSSurface } from 'truce/addons/curves/NURBSSurface.js';
  */
 class NURBSSurface {
 

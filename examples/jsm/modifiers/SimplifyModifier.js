@@ -17,7 +17,7 @@ import { mergeVertices } from '../utils/BufferGeometryUtils.js';
  * geometry = await modifier.modify( geometry, count );
  * ```
  *
- * @three_import import { SimplifyModifier } from 'truce/addons/modifiers/SimplifyModifier.js';
+ * @truce_import import { SimplifyModifier } from 'truce/addons/modifiers/SimplifyModifier.js';
  */
 class SimplifyModifier {
 

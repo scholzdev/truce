@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - custom fog</title>
+		<title>Truce webgpu - custom fog</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - custom fog">
+		<meta property="og:title" content="Truce webgpu - custom fog">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_custom_fog.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_custom_fog.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			body { background-color: #d0dee7; } /* match the scene's background grey */
@@ -16,10 +14,10 @@
 	<body>
 
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Custom Fog</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Custom Fog</span>
 			</div>
 
 			<small>
@@ -30,9 +28,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -40,7 +38,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { color, fog, positionWorld, triNoise3D, normalWorld, uniform, renderGroup, densityFogFactor } from 'truce/tsl';
 
 			import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
@@ -62,11 +60,11 @@
 
 			async function init() {
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 0.62;
 				renderer.shadowMap.enabled = true;
 				renderer.inspector = new Inspector();
@@ -74,12 +72,12 @@
 
 				await renderer.init();
 
-				pmremGenerator = new THREE.PMREMGenerator( renderer );
+				pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 20000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 20000 );
 				camera.position.set( - 50, 88, 230 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.environmentIntensity = 0.16; // a dim, cool sky fill so the warm sun stays the key and shadows read
 
 				// a physical sky, used only to bake the image-based lighting ( it is not
@@ -91,8 +89,8 @@
 				sky.mieCoefficient.value = 0.03;
 				sky.mieDirectionalG.value = 0.88;
 
-				sun = new THREE.Vector3();
-				envScene = new THREE.Scene();
+				sun = new TRUCE.Vector3();
+				envScene = new TRUCE.Scene();
 				sky.showSunDisc.value = false;
 				sky.zLayer = 0;
 				envScene.add( sky );
@@ -152,7 +150,7 @@
 				// shadows the sky fill alone can't give. its colour, intensity and position —
 				// and the baked environment — are set by updateSun()
 
-				sunLight = new THREE.DirectionalLight();
+				sunLight = new TRUCE.DirectionalLight();
 				sunLight.castShadow = true;
 				sunLight.shadow.camera.left = - 420;
 				sunLight.shadow.camera.right = 420;
@@ -192,7 +190,7 @@
 
 				// controls
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 
 				controls = new FirstPersonControls( camera, renderer.domElement );
 				controls.movementSpeed = 20;
@@ -211,15 +209,15 @@
 
 				sun.setFromSphericalCoords(
 					1,
-					THREE.MathUtils.degToRad( 90 - elevation ),
-					THREE.MathUtils.degToRad( parameters.azimuth )
+					TRUCE.MathUtils.degToRad( 90 - elevation ),
+					TRUCE.MathUtils.degToRad( parameters.azimuth )
 				);
 				sky.sunPosition.value.copy( sun );
 
 				// the longer air path near the horizon dims and warms the sun. it stays
 				// far brighter than the sky fill, so it reads as the key and casts firm shadows
-				const transmittance = Math.sqrt( Math.max( Math.sin( THREE.MathUtils.degToRad( elevation ) ), 0 ) );
-				sunLight.color.set( 0xff7a2f ).lerp( new THREE.Color( 0xfff2e0 ), transmittance ); // deep orange → warm white
+				const transmittance = Math.sqrt( Math.max( Math.sin( TRUCE.MathUtils.degToRad( elevation ) ), 0 ) );
+				sunLight.color.set( 0xff7a2f ).lerp( new TRUCE.Color( 0xfff2e0 ), transmittance ); // deep orange → warm white
 				sunLight.intensity = 11 * transmittance + 0.3;
 				sunLight.position.copy( sun ).multiplyScalar( 900 );
 				sunLight.shadow.needsUpdate = true; // the sun moved, so the on-demand shadow map needs one refresh

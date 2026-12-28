@@ -106,7 +106,7 @@ chrome.runtime.onMessage.addListener( ( message, sender ) => {
 
 	const tabId = sender.tab.id;
 
-	// If three.js is detected, show its revision as a badge
+	// If Truce is detected, show its revision as a badge
 	if ( message.name === EVENT_REGISTER ) {
 
 		const revision = message.detail.revision;

@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - SSGI</title>
+		<title>Truce webgpu - SSGI</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - SSGI">
+		<meta property="og:title" content="Truce webgpu - SSGI">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_ssgi.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_ssgi.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>SSGI</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>SSGI</span>
 			</div>
 
 			<small>Multi-bounce screen space global illumination.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, pass, mrt, normalView, velocity, velocityViewZ, vec3, vec4, packNormalToRGB, unpackRGBToNormal, sample, screenUV, rtt, builtinIndirectDiffuseContext } from 'truce/tsl';
 			import { ssgi } from 'truce/addons/tsl/display/SSGINode.js';
 			import { traa } from 'truce/addons/tsl/display/TRAANode.js';
@@ -51,13 +49,13 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 0, 10, 30 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xaaaaaa );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xaaaaaa );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				//renderer.setPixelRatio( window.devicePixelRatio ); // probably too costly for most hardware
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -76,13 +74,13 @@
 
 				//
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				// The execution order for this pipeline is: Pre-Pass -> SSGI -> Beauty -> TRAA
 
 				// pre-pass: provides the data SSGI needs
 
-				const prePass = pass( scene, camera, { type: THREE.UnsignedByteType } ); // 8-bit normals
+				const prePass = pass( scene, camera, { type: TRUCE.UnsignedByteType } ); // 8-bit normals
 				prePass.setMRT( mrt( {
 					output: packNormalToRGB( normalView ), // the normals take the color attachment, so the pre-pass does not compute lighting
 					velocity: vec3( velocity, velocityViewZ )
@@ -97,7 +95,7 @@
 				const passNormal = prePass.getTextureNode().toInspector( 'Normal' );
 				const passVelocity = prePass.getTextureNode( 'velocity' ).toInspector( 'Velocity' );
 
-				prePass.getTexture( 'velocity' ).type = THREE.HalfFloatType; // the other attachments copy the output's 8-bit type, but velocity needs half floats
+				prePass.getTexture( 'velocity' ).type = TRUCE.HalfFloatType; // the other attachments copy the output's 8-bit type, but velocity needs half floats
 
 				const sceneNormal = sample( ( uv ) => {
 
@@ -140,11 +138,11 @@
 				// Cornell Box inspired scene
 
 				// Walls
-				const wallGeometry = new THREE.PlaneGeometry( 1, 1 );
+				const wallGeometry = new TRUCE.PlaneGeometry( 1, 1 );
 
 				// Left wall - red
-				const redWallMaterial = new THREE.MeshPhysicalMaterial( { color: '#ff0000' } );
-				const leftWall = new THREE.Mesh( wallGeometry, redWallMaterial );
+				const redWallMaterial = new TRUCE.MeshPhysicalMaterial( { color: '#ff0000' } );
+				const leftWall = new TRUCE.Mesh( wallGeometry, redWallMaterial );
 				leftWall.scale.set( 20, 15, 1 );
 				leftWall.rotation.y = Math.PI * 0.5;
 				leftWall.position.set( - 10, 7.5, 0 );
@@ -153,8 +151,8 @@
 				scene.add( leftWall );
 
 				// Right wall - green
-				const greenWallMaterial = new THREE.MeshPhysicalMaterial( { color: '#00ff00' } );
-				const rightWall = new THREE.Mesh( wallGeometry, greenWallMaterial );
+				const greenWallMaterial = new TRUCE.MeshPhysicalMaterial( { color: '#00ff00' } );
+				const rightWall = new TRUCE.Mesh( wallGeometry, greenWallMaterial );
 				rightWall.scale.set( 20, 15, 1 );
 				rightWall.rotation.y = Math.PI * - 0.5;
 				rightWall.position.set( 10, 7.5, 0 );
@@ -163,10 +161,10 @@
 				scene.add( rightWall );
 
 				// White walls and boxes
-				const whiteMaterial = new THREE.MeshPhysicalMaterial( { color: '#fff' } );
+				const whiteMaterial = new TRUCE.MeshPhysicalMaterial( { color: '#fff' } );
 
 				// Floor
-				const floor = new THREE.Mesh( wallGeometry, whiteMaterial );
+				const floor = new TRUCE.Mesh( wallGeometry, whiteMaterial );
 				floor.scale.set( 20, 20, 1 );
 				floor.rotation.x = Math.PI * - .5;
 				floor.receiveShadow = true;
@@ -174,7 +172,7 @@
 				scene.add( floor );
 
 				// Back wall
-				const backWall = new THREE.Mesh( wallGeometry, whiteMaterial );
+				const backWall = new TRUCE.Mesh( wallGeometry, whiteMaterial );
 				backWall.scale.set( 15, 20, 1 );
 				backWall.rotation.z = Math.PI * - 0.5;
 				backWall.position.set( 0, 7.5, - 10 );
@@ -183,7 +181,7 @@
 				scene.add( backWall );
 
 				// Ceiling
-				const ceiling = new THREE.Mesh( wallGeometry, whiteMaterial );
+				const ceiling = new TRUCE.Mesh( wallGeometry, whiteMaterial );
 				ceiling.scale.set( 20, 20, 1 );
 				ceiling.rotation.x = Math.PI * 0.5;
 				ceiling.position.set( 0, 15, 0 );
@@ -192,8 +190,8 @@
 				scene.add( ceiling );
 
 				// Boxes
-				const tallBoxGeometry = new THREE.BoxGeometry( 5, 7, 5 );
-				const tallBox = new THREE.Mesh( tallBoxGeometry, whiteMaterial );
+				const tallBoxGeometry = new TRUCE.BoxGeometry( 5, 7, 5 );
+				const tallBox = new TRUCE.Mesh( tallBoxGeometry, whiteMaterial );
 				tallBox.rotation.y = Math.PI * 0.25;
 				tallBox.position.set( - 3, 3.5, - 2 );
 				tallBox.castShadow = true;
@@ -201,8 +199,8 @@
 				tallBox.zLayer = 0;
 				scene.add( tallBox );
 
-				const shortBoxGeometry = new THREE.BoxGeometry( 4, 4, 4 );
-				const shortBox = new THREE.Mesh( shortBoxGeometry, whiteMaterial );
+				const shortBoxGeometry = new TRUCE.BoxGeometry( 4, 4, 4 );
+				const shortBox = new TRUCE.Mesh( shortBoxGeometry, whiteMaterial );
 				shortBox.rotation.y = Math.PI * - 0.1;
 				shortBox.position.set( 4, 2, 4 );
 				shortBox.castShadow = true;
@@ -211,15 +209,15 @@
 				scene.add( shortBox );
 
 				// Light source geometry
-				const lightSourceGeometry = new THREE.CylinderGeometry( 2.5, 2.5, 1, 64 );
-				const lightSourceMaterial = new THREE.MeshBasicMaterial();
-				const lightSource = new THREE.Mesh( lightSourceGeometry, lightSourceMaterial );
+				const lightSourceGeometry = new TRUCE.CylinderGeometry( 2.5, 2.5, 1, 64 );
+				const lightSourceMaterial = new TRUCE.MeshBasicMaterial();
+				const lightSource = new TRUCE.Mesh( lightSourceGeometry, lightSourceMaterial );
 				lightSource.position.y = 15;
 				lightSource.zLayer = 0;
 				scene.add( lightSource );
 
 				// Point light
-				const pointLight = new THREE.PointLight( '#ffffff', 100 );
+				const pointLight = new TRUCE.PointLight( '#ffffff', 100 );
 				pointLight.position.set( 0, 13, 0 );
 				pointLight.distance = 100;
 				pointLight.castShadow = true;
@@ -228,7 +226,7 @@
 				scene.add( pointLight );
 
 				// Ambient light
-				const ambientLight = new THREE.AmbientLight( '#0c0c0c' );
+				const ambientLight = new TRUCE.AmbientLight( '#0c0c0c' );
 				scene.add( ambientLight );
 
 				window.addEventListener( 'resize', onWindowResize );

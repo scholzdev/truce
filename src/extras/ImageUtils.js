@@ -125,7 +125,7 @@ class ImageUtils {
 
 		} else {
 
-			throw new Error( 'THREE.ImageUtils: sRGBToLinear() needs an image, a canvas, an ImageBitmap or an object with data.' );
+			throw new Error( 'TRUCE.ImageUtils: sRGBToLinear() needs an image, a canvas, an ImageBitmap or an object with data.' );
 
 		}
 

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - skinning and morphing</title>
+		<title>Truce webgl - skinning and morphing</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - skinning and morphing">
+		<meta property="og:title" content="Truce webgl - skinning and morphing">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_animation_skinning_morph.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_animation_skinning_morph.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -29,7 +27,7 @@
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - skinning and morphing<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - skinning and morphing<br />
 			<p>
 				The animation system allows clips to be played individually, looped, or crossfaded with other clips. This example shows a character looping in one of several base animation states, then transitioning smoothly to one-time actions. Facial expressions are controlled independently with morph targets.
 			</p>
@@ -41,7 +39,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -49,7 +47,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -68,34 +66,34 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 100 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 100 );
 				camera.position.set( - 5, 3, 10 );
 				camera.lookAt( 0, 2, 0 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xe0e0e0 );
-				scene.fog = new THREE.Fog( 0xe0e0e0, 20, 100 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xe0e0e0 );
+				scene.fog = new TRUCE.Fog( 0xe0e0e0, 20, 100 );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				// lights
 
-				const hemiLight = new THREE.HemisphereLight( 0xffffff, 0x8d8d8d, 3 );
+				const hemiLight = new TRUCE.HemisphereLight( 0xffffff, 0x8d8d8d, 3 );
 				hemiLight.position.set( 0, 20, 0 );
 				scene.add( hemiLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.position.set( 0, 20, 10 );
 				scene.add( dirLight );
 
 				// ground
 
-				const mesh = new THREE.Mesh( new THREE.PlaneGeometry( 2000, 2000 ), new THREE.MeshPhongMaterial( { color: 0xcbcbcb, depthWrite: false } ) );
+				const mesh = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 2000, 2000 ), new TRUCE.MeshPhongMaterial( { color: 0xcbcbcb, depthWrite: false } ) );
 				mesh.rotation.x = - Math.PI / 2;
 				scene.add( mesh );
 
-				const grid = new THREE.GridHelper( 200, 40, 0x000000, 0x000000 );
+				const grid = new TRUCE.GridHelper( 200, 40, 0x000000, 0x000000 );
 				grid.material.opacity = 0.2;
 				grid.material.transparent = true;
 				scene.add( grid );
@@ -116,7 +114,7 @@
 
 				} );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -137,7 +135,7 @@
 
 				gui = new GUI();
 
-				mixer = new THREE.AnimationMixer( model );
+				mixer = new TRUCE.AnimationMixer( model );
 
 				actions = {};
 
@@ -150,7 +148,7 @@
 					if ( emotes.indexOf( clip.name ) >= 0 || states.indexOf( clip.name ) >= 4 ) {
 
 						action.clampWhenFinished = true;
-						action.loop = THREE.LoopOnce;
+						action.loop = TRUCE.LoopOnce;
 
 					}
 

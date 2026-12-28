@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UINumber, UIRow, UIText } from './libs/ui.js';
 import { SetMaterialVectorCommand } from './commands/SetMaterialVectorCommand.js';
@@ -21,9 +21,9 @@ function SidebarMaterialEulerProperty( editor, property, name ) {
 
 	function onChange() {
 
-		const x = rotationX.getValue() * THREE.MathUtils.DEG2RAD;
-		const y = rotationY.getValue() * THREE.MathUtils.DEG2RAD;
-		const z = rotationZ.getValue() * THREE.MathUtils.DEG2RAD;
+		const x = rotationX.getValue() * TRUCE.MathUtils.DEG2RAD;
+		const y = rotationY.getValue() * TRUCE.MathUtils.DEG2RAD;
+		const z = rotationZ.getValue() * TRUCE.MathUtils.DEG2RAD;
 
 		if ( material[ property ].x !== x || material[ property ].y !== y || material[ property ].z !== z ) {
 
@@ -45,9 +45,9 @@ function SidebarMaterialEulerProperty( editor, property, name ) {
 
 		if ( property in material ) {
 
-			rotationX.setValue( material[ property ].x * THREE.MathUtils.RAD2DEG );
-			rotationY.setValue( material[ property ].y * THREE.MathUtils.RAD2DEG );
-			rotationZ.setValue( material[ property ].z * THREE.MathUtils.RAD2DEG );
+			rotationX.setValue( material[ property ].x * TRUCE.MathUtils.RAD2DEG );
+			rotationY.setValue( material[ property ].y * TRUCE.MathUtils.RAD2DEG );
+			rotationZ.setValue( material[ property ].z * TRUCE.MathUtils.RAD2DEG );
 			container.setDisplay( '' );
 
 		} else {

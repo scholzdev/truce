@@ -2,12 +2,10 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<title>Three.js webgpu - procedural wood materials</title>
+		<title>Truce webgpu - procedural wood materials</title>
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="Three.js webgpu - procedural wood materials">
+		<meta property="og:title" content="Truce webgpu - procedural wood materials">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_tsl_wood.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_tsl_wood.jpg">
 		<meta name="author" content="Logan Seeley"/>
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
@@ -21,10 +19,10 @@
 	<body>
 
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Procedural Woord Material</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Procedural Woord Material</span>
 			</div>
 
 			<small>
@@ -35,9 +33,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -45,7 +43,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import * as TSL from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -76,7 +74,7 @@
 			// Helper function to create the grid plane
 			function createGridPlane() {
 
-				const material = new THREE.MeshBasicNodeMaterial();
+				const material = new TRUCE.MeshBasicNodeMaterial();
 
 				const gridXZ = TSL.Fn( ( [ gridSize = TSL.float( 1.0 ), dotWidth = TSL.float( 0.1 ), lineWidth = TSL.float( 0.02 ) ] ) => {
 
@@ -115,7 +113,7 @@
 				material.colorNode = gridPattern.mix( baseColor, gridColor ).mul( radialGradient( 30.0, 20.0 ) );
 				material.transparent = true;
 
-				const plane = new THREE.Mesh( new THREE.CircleGeometry( 40 ), material );
+				const plane = new TRUCE.Mesh( new TRUCE.CircleGeometry( 40 ), material );
 				plane.rotation.x = - Math.PI / 2;
 				plane.renderOrder = - 1;
 
@@ -140,8 +138,8 @@
 				const offz = - 0.5 * ( txt_geo.boundingBox.max.z - txt_geo.boundingBox.min.z );
 				txt_geo.translate( offx, offy, offz );
 
-				const label = new THREE.Group();
-				const mesh = new THREE.Mesh( txt_geo );
+				const label = new TRUCE.Group();
+				const mesh = new TRUCE.Mesh( txt_geo );
 				label.add( mesh );
 
 				// Apply default rotation for labels
@@ -155,17 +153,17 @@
 
 			async function init() {
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xffffff );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xffffff );
 			
 
-				camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
 				camera.position.set( - 0.1, 5, 0.548 );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( 1.0 ); // important for performance
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.toneMappingExposure = 1.0;
 				renderer.inspector = new Inspector();
 				renderer.setAnimationLoop( render );
@@ -181,13 +179,13 @@
 				// Create shared block geometry
 				blockGeometry = new RoundedBoxGeometry( 0.125, 0.9, 0.9, 10, 0.02 );
 
-				base = new THREE.Group();
+				base = new TRUCE.Group();
 				base.rotation.set( 0, 0, - Math.PI / 2 );
 				base.position.set( 0, 0, 0.548 );
 				base.zLayer = 0;
 				scene.add( base );
 
-				const text_mat = new THREE.MeshStandardNodeMaterial();
+				const text_mat = new TRUCE.MeshStandardNodeMaterial();
 				text_mat.colorNode = TSL.color( '#000000' );
 
 				// Create finish labels (using negative wood index for left column)
@@ -206,7 +204,7 @@
 					.setPath( 'textures/equirectangular/' )
 					.loadAsync( 'san_giuseppe_bridge_2k.hdr' ).then( ( texture ) => {
 
-						texture.mapping = THREE.EquirectangularReflectionMapping;
+						texture.mapping = TRUCE.EquirectangularReflectionMapping;
 
 						scene.environment = texture;
 						scene.environmentIntensity = 2;
@@ -226,10 +224,10 @@
 					for ( let y = 0; y < Finishes.length; y ++ ) {
 
 						const material = WoodNodeMaterial.fromPreset( WoodGenuses[ x ], Finishes[ y ] );
-						const cube = new THREE.Mesh( blockGeometry, material );
+						const cube = new TRUCE.Mesh( blockGeometry, material );
 
 						cube.position.copy( getGridPosition( x, y ) );
-						material.transformationMatrix = new THREE.Matrix4().setPosition( new THREE.Vector3( - 0.1, 0, Math.random() ) );
+						material.transformationMatrix = new TRUCE.Matrix4().setPosition( new TRUCE.Vector3( - 0.1, 0, Math.random() ) );
 						base.add( cube );
 
 						await new Promise( resolve => setTimeout( resolve, 0 ) );
@@ -293,8 +291,8 @@
 					splotchIntensity: 0.541,
 					cellScale: 910,
 					cellSize: 0.1,
-					darkGrainColor: new THREE.Color( '#0c0504' ),
-					lightGrainColor: new THREE.Color( '#926c50' ),
+					darkGrainColor: new TRUCE.Color( '#0c0504' ),
+					lightGrainColor: new TRUCE.Color( '#926c50' ),
 					clearcoat: 1,
 					clearcoatRoughness: 0.2
 				} );
@@ -320,9 +318,9 @@
 				gui.add( customMaterial, 'clearcoat', 0.0, 1.0, 0.01 ).name( 'clearcoat' );
 				gui.add( customMaterial, 'clearcoatRoughness', 0.0, 1.0, 0.01 ).name( 'clearcoatRoughness' );
 
-				const cube = new THREE.Mesh( blockGeometry, customMaterial );
+				const cube = new TRUCE.Mesh( blockGeometry, customMaterial );
 
-				customMaterial.transformationMatrix = new THREE.Matrix4().setPosition( new THREE.Vector3( - 0.1, 0, Math.random() ) );
+				customMaterial.transformationMatrix = new TRUCE.Matrix4().setPosition( new TRUCE.Vector3( - 0.1, 0, Math.random() ) );
 				cube.position.copy( getGridPosition( Math.round( WoodGenuses.length / 2 ), 5 ) );
 
 				base.add( cube );

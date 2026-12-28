@@ -27,7 +27,7 @@ import {
  * scene.add( object );
  *
  * @augments Loader
- * @three_import import { TDSLoader } from 'truce/addons/loaders/TDSLoader.js';
+ * @truce_import import { TDSLoader } from 'truce/addons/loaders/TDSLoader.js';
  */
 class TDSLoader extends Loader {
 

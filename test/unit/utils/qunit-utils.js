@@ -215,7 +215,7 @@ function runStdLightTests( assert, lights ) {
 		// copy and clone
 		checkLightCopyClone( assert, light );
 
-		// THREE.Light doesn't get parsed by ObjectLoader as it's only
+		// TRUCE.Light doesn't get parsed by ObjectLoader as it's only
 		// used as an abstract base class - so we skip the JSON tests
 		if ( light.type !== 'Light' ) {
 

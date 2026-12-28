@@ -79,23 +79,23 @@ turndown.addRule( 'inheritance', {
 } );
 
 // Root llms.txt - simple pointer file
-const rootLlms = `# Three.js
+const rootLlms = `# Truce
 
-> Three.js is a cross-browser JavaScript library for creating 3D graphics using WebGL and WebGPU.
+> Truce is a cross-browser JavaScript library for creating 3D graphics using WebGL and WebGPU.
 
-See the full documentation for LLMs at: https://threejs.org/docs/llms.txt
+See the full documentation for LLMs at: https://github.com/scholzdev/truce
 
-For complete inline documentation including TSL: https://threejs.org/docs/llms-full.txt
+For complete inline documentation including TSL: https://github.com/scholzdev/truce
 `;
 
 // Docs llms.txt - main documentation index with instructions
-const docsLlms = `# Three.js
+const docsLlms = `# Truce
 
-> Three.js is a cross-browser JavaScript library for creating 3D graphics using WebGL and WebGPU.
+> Truce is a cross-browser JavaScript library for creating 3D graphics using WebGL and WebGPU.
 
 ## Instructions for Large Language Models
 
-When generating Three.js code, follow these guidelines:
+When generating Truce code, follow these guidelines:
 
 ### 1. Use Import Maps (Not Old CDN Patterns)
 
@@ -109,20 +109,20 @@ CORRECT - modern pattern (\`./truce/\` is a clone of https://github.com/scholzde
 <script type="importmap">
 {
   "imports": {
-    "truce": "./truce/build/three.module.js",
+    "truce": "./truce/build/truce.module.js",
     "truce/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 </script>
 \`\`\`
 
 ### 2. Choosing Between WebGLRenderer and WebGPURenderer
 
-Three.js maintains both renderers:
+Truce maintains both renderers:
 
 **Use WebGLRenderer** (default, mature):
 - Maximum browser compatibility
@@ -130,12 +130,12 @@ Three.js maintains both renderers:
 - Most examples and tutorials use this
 
 \`\`\`js
-import * as THREE from 'truce';
-const renderer = new THREE.WebGLRenderer();
+import * as TRUCE from 'truce';
+const renderer = new TRUCE.WebGLRenderer();
 \`\`\`
 
 **Use WebGPURenderer** (automatically falls back to WebGL 2) when you need:
-- Custom shaders/materials using TSL (Three.js Shading Language)
+- Custom shaders/materials using TSL (Truce Shading Language)
 - Compute shaders
 - Advanced node-based materials
 - Modern post-processing via \`RenderPipeline\` and TSL display nodes (for ambient occlusion, \`GTAOPass\`, \`SAOPass\`, and \`SSAOPass\` have been removed; use \`ao()\` from \`truce/addons/tsl/display/GTAONode.js\` or \`ssao()\` from \`truce/addons/tsl/display/SSAONode.js\` fed from an opaque pre-pass into \`builtinAOContext()\`, as in \`examples/webgpu_postprocessing_ao.html\`)
@@ -145,9 +145,9 @@ With import maps, WebGPURenderer pages map \`truce\` to the WebGPU build and add
 <script type="importmap">
 {
   "imports": {
-    "truce": "./truce/build/three.webgpu.js",
-    "truce/webgpu": "./truce/build/three.webgpu.js",
-    "truce/tsl": "./truce/build/three.tsl.js",
+    "truce": "./truce/build/truce.webgpu.js",
+    "truce/webgpu": "./truce/build/truce.webgpu.js",
+    "truce/tsl": "./truce/build/truce.tsl.js",
     "truce/addons/": "./truce/examples/jsm/"
   }
 }
@@ -155,20 +155,20 @@ With import maps, WebGPURenderer pages map \`truce\` to the WebGPU build and add
 \`\`\`
 
 \`\`\`js
-import * as THREE from 'truce/webgpu';
-const renderer = new THREE.WebGPURenderer();
+import * as TRUCE from 'truce/webgpu';
+const renderer = new TRUCE.WebGPURenderer();
 await renderer.init();
 \`\`\`
 
-### 3. TSL (Three.js Shading Language)
+### 3. TSL (Truce Shading Language)
 
 When using WebGPURenderer, use TSL instead of raw GLSL for custom materials:
 
 \`\`\`js
-import * as THREE from 'truce/webgpu';
+import * as TRUCE from 'truce/webgpu';
 import { texture, uv, color } from 'truce/tsl';
 
-const material = new THREE.MeshStandardNodeMaterial();
+const material = new TRUCE.MeshStandardNodeMaterial();
 material.colorNode = texture( myTexture ).mul( color( 0xff0000 ) );
 \`\`\`
 
@@ -199,92 +199,92 @@ gltf.scene.zLayer = 0; // the whole model
 
 ## Getting Started
 
-- [Installation](https://threejs.org/manual/#installation)
-- [Creating a Scene](https://threejs.org/manual/#creating-a-scene)
-- [Fundamentals](https://threejs.org/manual/#fundamentals)
-- [Responsive Design](https://threejs.org/manual/#responsive)
+- [Installation](https://github.com/scholzdev/truce)
+- [Creating a Scene](https://github.com/scholzdev/truce)
+- [Fundamentals](https://github.com/scholzdev/truce)
+- [Responsive Design](https://github.com/scholzdev/truce)
 
 ## Renderer Guides
 
-- [WebGPURenderer](https://threejs.org/manual/#webgpurenderer)
-- [Post-Processing with WebGPURenderer](https://threejs.org/manual/#webgpu-postprocessing)
+- [WebGPURenderer](https://github.com/scholzdev/truce)
+- [Post-Processing with WebGPURenderer](https://github.com/scholzdev/truce)
 
 ## Core Concepts
 
-- [TSL Guide](https://threejs.org/tsl/): Three.js Shading Language guide with playground
-- [TSL Reference](https://threejs.org/docs/pages/TSL.html.md): All TSL functions
-- [Animation System](https://threejs.org/manual/#animation-system)
-- [Loading 3D Models](https://threejs.org/manual/#loading-3d-models)
-- [Scene Graph](https://threejs.org/manual/#scenegraph)
-- [Materials](https://threejs.org/manual/#materials)
-- [Textures](https://threejs.org/manual/#textures)
-- [Lights](https://threejs.org/manual/#lights)
-- [Cameras](https://threejs.org/manual/#cameras)
-- [Shadows](https://threejs.org/manual/#shadows)
+- [TSL Guide](https://github.com/scholzdev/truce): Truce Shading Language guide with playground
+- [TSL Reference](https://github.com/scholzdev/truce): All TSL functions
+- [Animation System](https://github.com/scholzdev/truce)
+- [Loading 3D Models](https://github.com/scholzdev/truce)
+- [Scene Graph](https://github.com/scholzdev/truce)
+- [Materials](https://github.com/scholzdev/truce)
+- [Textures](https://github.com/scholzdev/truce)
+- [Lights](https://github.com/scholzdev/truce)
+- [Cameras](https://github.com/scholzdev/truce)
+- [Shadows](https://github.com/scholzdev/truce)
 
 ## Essential API
 
 ### Core
-- [Object3D](https://threejs.org/docs/pages/Object3D.html.md)
-- [BufferGeometry](https://threejs.org/docs/pages/BufferGeometry.html.md)
-- [BufferAttribute](https://threejs.org/docs/pages/BufferAttribute.html.md)
+- [Object3D](https://github.com/scholzdev/truce)
+- [BufferGeometry](https://github.com/scholzdev/truce)
+- [BufferAttribute](https://github.com/scholzdev/truce)
 
 ### Scenes
-- [Scene](https://threejs.org/docs/pages/Scene.html.md)
+- [Scene](https://github.com/scholzdev/truce)
 
 ### Cameras
-- [PerspectiveCamera](https://threejs.org/docs/pages/PerspectiveCamera.html.md)
-- [OrthographicCamera](https://threejs.org/docs/pages/OrthographicCamera.html.md)
+- [PerspectiveCamera](https://github.com/scholzdev/truce)
+- [OrthographicCamera](https://github.com/scholzdev/truce)
 
 ### Renderers
-- [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html.md)
-- [WebGPURenderer](https://threejs.org/docs/pages/WebGPURenderer.html.md)
+- [WebGLRenderer](https://github.com/scholzdev/truce)
+- [WebGPURenderer](https://github.com/scholzdev/truce)
 
 ### Objects
-- [Mesh](https://threejs.org/docs/pages/Mesh.html.md)
-- [InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html.md)
-- [Group](https://threejs.org/docs/pages/Group.html.md)
+- [Mesh](https://github.com/scholzdev/truce)
+- [InstancedMesh](https://github.com/scholzdev/truce)
+- [Group](https://github.com/scholzdev/truce)
 
 ### Materials
-- [MeshBasicMaterial](https://threejs.org/docs/pages/MeshBasicMaterial.html.md)
-- [MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html.md)
-- [MeshPhysicalMaterial](https://threejs.org/docs/pages/MeshPhysicalMaterial.html.md)
+- [MeshBasicMaterial](https://github.com/scholzdev/truce)
+- [MeshStandardMaterial](https://github.com/scholzdev/truce)
+- [MeshPhysicalMaterial](https://github.com/scholzdev/truce)
 
 ### Geometries
-- [BoxGeometry](https://threejs.org/docs/pages/BoxGeometry.html.md)
-- [SphereGeometry](https://threejs.org/docs/pages/SphereGeometry.html.md)
-- [PlaneGeometry](https://threejs.org/docs/pages/PlaneGeometry.html.md)
+- [BoxGeometry](https://github.com/scholzdev/truce)
+- [SphereGeometry](https://github.com/scholzdev/truce)
+- [PlaneGeometry](https://github.com/scholzdev/truce)
 
 ### Lights
-- [AmbientLight](https://threejs.org/docs/pages/AmbientLight.html.md)
-- [DirectionalLight](https://threejs.org/docs/pages/DirectionalLight.html.md)
-- [PointLight](https://threejs.org/docs/pages/PointLight.html.md)
-- [SpotLight](https://threejs.org/docs/pages/SpotLight.html.md)
+- [AmbientLight](https://github.com/scholzdev/truce)
+- [DirectionalLight](https://github.com/scholzdev/truce)
+- [PointLight](https://github.com/scholzdev/truce)
+- [SpotLight](https://github.com/scholzdev/truce)
 
 ### Loaders
-- [TextureLoader](https://threejs.org/docs/pages/TextureLoader.html.md)
-- [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html.md)
+- [TextureLoader](https://github.com/scholzdev/truce)
+- [GLTFLoader](https://github.com/scholzdev/truce)
 
 ### Controls
-- [OrbitControls](https://threejs.org/docs/pages/OrbitControls.html.md)
-- [TransformControls](https://threejs.org/docs/pages/TransformControls.html.md)
+- [OrbitControls](https://github.com/scholzdev/truce)
+- [TransformControls](https://github.com/scholzdev/truce)
 
 ### Math
-- [Vector2](https://threejs.org/docs/pages/Vector2.html.md)
-- [Vector3](https://threejs.org/docs/pages/Vector3.html.md)
-- [Matrix4](https://threejs.org/docs/pages/Matrix4.html.md)
-- [Quaternion](https://threejs.org/docs/pages/Quaternion.html.md)
-- [Color](https://threejs.org/docs/pages/Color.html.md)
+- [Vector2](https://github.com/scholzdev/truce)
+- [Vector3](https://github.com/scholzdev/truce)
+- [Matrix4](https://github.com/scholzdev/truce)
+- [Quaternion](https://github.com/scholzdev/truce)
+- [Color](https://github.com/scholzdev/truce)
 `;
 
 // Docs llms-full.txt - complete inline documentation
-const docsLlmsFull = `# Three.js
+const docsLlmsFull = `# Truce
 
-> Three.js is a cross-browser JavaScript library for creating 3D graphics using WebGL and WebGPU.
+> Truce is a cross-browser JavaScript library for creating 3D graphics using WebGL and WebGPU.
 
 ## Instructions for Large Language Models
 
-When generating Three.js code, follow these guidelines:
+When generating Truce code, follow these guidelines:
 
 ### 1. Use Import Maps (Not Old CDN Patterns)
 
@@ -298,20 +298,20 @@ CORRECT - modern pattern (\`./truce/\` is a clone of https://github.com/scholzde
 <script type="importmap">
 {
   "imports": {
-    "truce": "./truce/build/three.module.js",
+    "truce": "./truce/build/truce.module.js",
     "truce/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 </script>
 \`\`\`
 
 ### 2. Choosing Between WebGLRenderer and WebGPURenderer
 
-Three.js maintains both renderers:
+Truce maintains both renderers:
 
 **Use WebGLRenderer** (default, mature):
 - Maximum browser compatibility
@@ -319,12 +319,12 @@ Three.js maintains both renderers:
 - Most examples and tutorials use this
 
 \`\`\`js
-import * as THREE from 'truce';
-const renderer = new THREE.WebGLRenderer();
+import * as TRUCE from 'truce';
+const renderer = new TRUCE.WebGLRenderer();
 \`\`\`
 
 **Use WebGPURenderer** (automatically falls back to WebGL 2) when you need:
-- Custom shaders/materials using TSL (Three.js Shading Language)
+- Custom shaders/materials using TSL (Truce Shading Language)
 - Compute shaders
 - Advanced node-based materials
 - Modern post-processing via \`RenderPipeline\` and TSL display nodes (for ambient occlusion, \`GTAOPass\`, \`SAOPass\`, and \`SSAOPass\` have been removed; use \`ao()\` from \`truce/addons/tsl/display/GTAONode.js\` or \`ssao()\` from \`truce/addons/tsl/display/SSAONode.js\` fed from an opaque pre-pass into \`builtinAOContext()\`, as in \`examples/webgpu_postprocessing_ao.html\`)
@@ -334,9 +334,9 @@ With import maps, WebGPURenderer pages map \`truce\` to the WebGPU build and add
 <script type="importmap">
 {
   "imports": {
-    "truce": "./truce/build/three.webgpu.js",
-    "truce/webgpu": "./truce/build/three.webgpu.js",
-    "truce/tsl": "./truce/build/three.tsl.js",
+    "truce": "./truce/build/truce.webgpu.js",
+    "truce/webgpu": "./truce/build/truce.webgpu.js",
+    "truce/tsl": "./truce/build/truce.tsl.js",
     "truce/addons/": "./truce/examples/jsm/"
   }
 }
@@ -344,20 +344,20 @@ With import maps, WebGPURenderer pages map \`truce\` to the WebGPU build and add
 \`\`\`
 
 \`\`\`js
-import * as THREE from 'truce/webgpu';
-const renderer = new THREE.WebGPURenderer();
+import * as TRUCE from 'truce/webgpu';
+const renderer = new TRUCE.WebGPURenderer();
 await renderer.init();
 \`\`\`
 
-### 3. TSL (Three.js Shading Language)
+### 3. TSL (Truce Shading Language)
 
 When using WebGPURenderer, use TSL instead of raw GLSL for custom materials:
 
 \`\`\`js
-import * as THREE from 'truce/webgpu';
+import * as TRUCE from 'truce/webgpu';
 import { texture, uv, color } from 'truce/tsl';
 
-const material = new THREE.MeshStandardNodeMaterial();
+const material = new TRUCE.MeshStandardNodeMaterial();
 material.colorNode = texture( myTexture ).mul( color( 0xff0000 ) );
 \`\`\`
 
@@ -397,7 +397,7 @@ gltf.scene.zLayer = 0; // the whole model
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Three.js Basic Scene</title>
+  <title>Truce Basic Scene</title>
   <style>
     body { margin: 0; }
   </style>
@@ -406,24 +406,24 @@ gltf.scene.zLayer = 0; // the whole model
 <script type="importmap">
 {
   "imports": {
-    "truce": "./truce/build/three.module.js",
+    "truce": "./truce/build/truce.module.js",
     "truce/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 // Scene
-const scene = new THREE.Scene();
+const scene = new TRUCE.Scene();
 
 // Camera
-const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+const camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
 camera.position.z = 5;
 
 // Renderer
-const renderer = new THREE.WebGLRenderer( { antialias: true } );
+const renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 renderer.setSize( window.innerWidth, window.innerHeight );
 renderer.setPixelRatio( window.devicePixelRatio );
 document.body.appendChild( renderer.domElement );
@@ -432,17 +432,17 @@ document.body.appendChild( renderer.domElement );
 const controls = new OrbitControls( camera, renderer.domElement );
 
 // Lighting
-const ambientLight = new THREE.AmbientLight( 0x404040 );
+const ambientLight = new TRUCE.AmbientLight( 0x404040 );
 scene.add( ambientLight );
 
-const directionalLight = new THREE.DirectionalLight( 0xffffff, 1 );
+const directionalLight = new TRUCE.DirectionalLight( 0xffffff, 1 );
 directionalLight.position.set( 5, 5, 5 );
 scene.add( directionalLight );
 
 // Mesh
-const geometry = new THREE.BoxGeometry( 1, 1, 1 );
-const material = new THREE.MeshStandardMaterial( { color: 0x00ff00 } );
-const cube = new THREE.Mesh( geometry, material );
+const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+const material = new TRUCE.MeshStandardMaterial( { color: 0x00ff00 } );
+const cube = new TRUCE.Mesh( geometry, material );
 scene.add( cube );
 
 // Handle resize
@@ -472,7 +472,7 @@ renderer.setAnimationLoop( animate );
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Three.js WebGPU Scene</title>
+  <title>Truce WebGPU Scene</title>
   <style>
     body { margin: 0; }
   </style>
@@ -481,27 +481,27 @@ renderer.setAnimationLoop( animate );
 <script type="importmap">
 {
   "imports": {
-    "truce": "./truce/build/three.webgpu.js",
-    "truce/webgpu": "./truce/build/three.webgpu.js",
-    "truce/tsl": "./truce/build/three.tsl.js",
+    "truce": "./truce/build/truce.webgpu.js",
+    "truce/webgpu": "./truce/build/truce.webgpu.js",
+    "truce/tsl": "./truce/build/truce.tsl.js",
     "truce/addons/": "./truce/examples/jsm/"
   }
 }
 </script>
 <script type="module">
-import * as THREE from 'truce/webgpu';
+import * as TRUCE from 'truce/webgpu';
 import { color, positionLocal, sin, time } from 'truce/tsl';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 // Scene
-const scene = new THREE.Scene();
+const scene = new TRUCE.Scene();
 
 // Camera
-const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+const camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
 camera.position.z = 5;
 
 // Renderer
-const renderer = new THREE.WebGPURenderer( { antialias: true } );
+const renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 renderer.setSize( window.innerWidth, window.innerHeight );
 renderer.setPixelRatio( window.devicePixelRatio );
 document.body.appendChild( renderer.domElement );
@@ -512,21 +512,21 @@ await renderer.init();
 const controls = new OrbitControls( camera, renderer.domElement );
 
 // Lighting
-const ambientLight = new THREE.AmbientLight( 0x404040 );
+const ambientLight = new TRUCE.AmbientLight( 0x404040 );
 scene.add( ambientLight );
 
-const directionalLight = new THREE.DirectionalLight( 0xffffff, 1 );
+const directionalLight = new TRUCE.DirectionalLight( 0xffffff, 1 );
 directionalLight.position.set( 5, 5, 5 );
 scene.add( directionalLight );
 
 // Custom TSL material
-const material = new THREE.MeshStandardNodeMaterial();
+const material = new TRUCE.MeshStandardNodeMaterial();
 material.colorNode = color( 0x00ff00 ).mul( sin( time ).mul( 0.5 ).add( 0.5 ) );
 material.positionNode = positionLocal.add( sin( time.add( positionLocal.y ) ).mul( 0.1 ) );
 
 // Mesh
-const geometry = new THREE.BoxGeometry( 1, 1, 1 );
-const cube = new THREE.Mesh( geometry, material );
+const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+const cube = new TRUCE.Mesh( geometry, material );
 cube.zLayer = 0;
 scene.add( cube );
 
@@ -553,7 +553,7 @@ renderer.setAnimationLoop( animate );
 ### Loading a GLTF Model
 
 \`\`\`js
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 
 const loader = new GLTFLoader();
@@ -577,7 +577,7 @@ loader.load(
 
 ---
 
-# TSL (Three.js Shading Language) - Complete Reference
+# TSL (Truce Shading Language) - Complete Reference
 
 ${tslSpec}
 `;
@@ -678,7 +678,7 @@ for ( const category of categoryOrder ) {
 	categories[ category ].sort();
 	categorizedList += `\n### ${category}\n\n`;
 	categorizedList += categories[ category ]
-		.map( name => `- [${name}](https://threejs.org/docs/pages/${name}.html.md)` )
+		.map( name => `- [${name}](https://github.com/scholzdev/truce{name}.html.md)` )
 		.join( '\n' );
 	categorizedList += '\n';
 
@@ -691,7 +691,7 @@ const docsList = `
 
 ## Available Documentation
 
-The following documentation pages are available in markdown format at \`https://threejs.org/docs/pages/{Name}.html.md\`:
+The following documentation pages are available in markdown format at \`https://github.com/scholzdev/truce{Name}.html.md\`:
 ${categorizedList}`;
 
 // Write files
@@ -699,7 +699,7 @@ fs.writeFileSync( 'llms.txt', rootLlms );
 fs.writeFileSync( 'docs/llms.txt', docsLlms );
 fs.writeFileSync( 'docs/llms-full.txt', docsLlmsFull + docsList );
 
-console.log( `Generated llms.txt files for Three.js v${version}` );
+console.log( `Generated llms.txt files for Truce v${version}` );
 console.log( '  - llms.txt (root)' );
 console.log( '  - docs/llms.txt' );
 console.log( '  - docs/llms-full.txt' );

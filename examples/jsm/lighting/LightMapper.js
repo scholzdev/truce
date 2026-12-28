@@ -48,7 +48,7 @@ let _rendererState;
  *
  * This class can only be used with {@link WebGPURenderer}.
  *
- * @three_import import { LightMapper } from 'truce/addons/lighting/LightMapper.js';
+ * @truce_import import { LightMapper } from 'truce/addons/lighting/LightMapper.js';
  */
 class LightMapper {
 
@@ -270,8 +270,8 @@ class LightMapper {
 
 		const map = { color: this.texture, variance: this.varianceTexture, position: this.positionTexture, normal: this.normalTexture }[ name ];
 
-		if ( map === undefined ) throw new Error( `THREE.LightMapper: Unknown texture "${ name }".` );
-		if ( map === null ) throw new Error( `THREE.LightMapper: The "${ name }" texture needs the ${ name === 'variance' ? 'variance' : 'guides' } option.` );
+		if ( map === undefined ) throw new Error( `TRUCE.LightMapper: Unknown texture "${ name }".` );
+		if ( map === null ) throw new Error( `TRUCE.LightMapper: The "${ name }" texture needs the ${ name === 'variance' ? 'variance' : 'guides' } option.` );
 
 		return map;
 

@@ -122,10 +122,10 @@ const KHR_DF_CHANNEL_SAMPLE_LOWER_UPPER = {
 
 };
 
-const ERROR_INPUT = 'THREE.KTX2Exporter: Supported inputs are DataTexture, Data3DTexture, or WebGLRenderer and WebGLRenderTarget.';
-const ERROR_FORMAT = 'THREE.KTX2Exporter: Supported formats are RGBAFormat, RGFormat, or RedFormat.';
-const ERROR_TYPE = 'THREE.KTX2Exporter: Supported types are FloatType, HalfFloatType, or UnsignedByteType."';
-const ERROR_COLOR_SPACE = 'THREE.KTX2Exporter: Supported color spaces are SRGBColorSpace (UnsignedByteType only), LinearSRGBColorSpace, or NoColorSpace.';
+const ERROR_INPUT = 'TRUCE.KTX2Exporter: Supported inputs are DataTexture, Data3DTexture, or WebGLRenderer and WebGLRenderTarget.';
+const ERROR_FORMAT = 'TRUCE.KTX2Exporter: Supported formats are RGBAFormat, RGFormat, or RedFormat.';
+const ERROR_TYPE = 'TRUCE.KTX2Exporter: Supported types are FloatType, HalfFloatType, or UnsignedByteType."';
+const ERROR_COLOR_SPACE = 'TRUCE.KTX2Exporter: Supported color spaces are SRGBColorSpace (UnsignedByteType only), LinearSRGBColorSpace, or NoColorSpace.';
 
 /**
  * An exporter for KTX2.
@@ -135,7 +135,7 @@ const ERROR_COLOR_SPACE = 'THREE.KTX2Exporter: Supported color spaces are SRGBCo
  * const result = await exporter.parse( dataTexture );
  * ```
  *
- * @three_import import { KTX2Exporter } from 'truce/addons/exporters/KTX2Exporter.js';
+ * @truce_import import { KTX2Exporter } from 'truce/addons/exporters/KTX2Exporter.js';
  */
 export class KTX2Exporter {
 
@@ -268,7 +268,7 @@ export class KTX2Exporter {
 
 		//
 
-		container.keyValue[ 'KTXwriter' ] = `three.js ${ REVISION }`;
+		container.keyValue[ 'KTXwriter' ] = `Truce ${ REVISION }`;
 
 		//
 

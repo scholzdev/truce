@@ -4,9 +4,9 @@ import { CylinderGeometry } from './CylinderGeometry.js';
  * A geometry class for representing a cone.
  *
  * ```js
- * const geometry = new THREE.ConeGeometry( 5, 20, 32 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const cone = new THREE.Mesh(geometry, material );
+ * const geometry = new TRUCE.ConeGeometry( 5, 20, 32 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const cone = new TRUCE.Mesh(geometry, material );
  * scene.add( cone );
  * ```
  *

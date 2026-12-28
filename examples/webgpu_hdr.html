@@ -3,11 +3,9 @@
 	<head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-		<meta property="og:title" content="three.js webgpu - HDR Draw">
+		<meta property="og:title" content="Truce webgpu - HDR Draw">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_hdr.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_hdr.jpg">
-	<title>three.js webgpu - HDR Draw</title>
+	<title>Truce webgpu - HDR Draw</title>
 	<link type="text/css" rel="stylesheet" href="example.css">
 	<style>
 		body {
@@ -32,10 +30,10 @@
 	<body>
 
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>HDR</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>HDR</span>
 			</div>
 
 			<small>
@@ -55,9 +53,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-				"truce": "../build/three.webgpu.js",
-				"truce/webgpu": "../build/three.webgpu.js",
-				"truce/tsl": "../build/three.tsl.js",
+				"truce": "../build/truce.webgpu.js",
+				"truce/webgpu": "../build/truce.webgpu.js",
+				"truce/tsl": "../build/truce.tsl.js",
 				"truce/addons/": "./jsm/"
 				}
 			}
@@ -65,7 +63,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, uv, uniform } from 'truce/tsl';
 			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
 			import { afterImage } from 'truce/addons/tsl/display/AfterImageNode.js';
@@ -100,12 +98,12 @@
 			}
 
 			// Enable Extended sRGB output color space for HDR presentation
-			THREE.ColorManagement.define( { [ ExtendedSRGBColorSpace ]: ExtendedSRGBColorSpaceImpl } );
+			TRUCE.ColorManagement.define( { [ ExtendedSRGBColorSpace ]: ExtendedSRGBColorSpaceImpl } );
 
 			// Renderer (HalfFloat output + Extended sRGB)
-			const renderer = new THREE.WebGPURenderer( {
+			const renderer = new TRUCE.WebGPURenderer( {
 				antialias: true,
-				outputType: THREE.HalfFloatType,
+				outputType: TRUCE.HalfFloatType,
 			} );
 
 			renderer.outputColorSpace = ExtendedSRGBColorSpace;
@@ -114,21 +112,21 @@
 			renderer.inspector = new Inspector();
 			document.body.appendChild( renderer.domElement );
 
-			const camera = new THREE.OrthographicCamera( 0, window.innerWidth, window.innerHeight, 0, 1, 2 );
+			const camera = new TRUCE.OrthographicCamera( 0, window.innerWidth, window.innerHeight, 0, 1, 2 );
 			camera.position.z = 1;
 
 			// Brush scene (rendered into drawTarget)
-			const brushScene = new THREE.Scene();
+			const brushScene = new TRUCE.Scene();
 
-			brushScene.background = new THREE.Color( 0xffffff );
-			const brushMat = new THREE.MeshBasicNodeMaterial();
+			brushScene.background = new TRUCE.Color( 0xffffff );
+			const brushMat = new TRUCE.MeshBasicNodeMaterial();
 			brushMat.transparent = true;
 			brushMat.depthTest = false;
 			brushMat.depthWrite = false;
-			brushMat.blending = THREE.AdditiveBlending; // additive to build HDR energy
+			brushMat.blending = TRUCE.AdditiveBlending; // additive to build HDR energy
 
-			const renderPipeline = new THREE.RenderPipeline( renderer );
-			const brushPass = pass( brushScene, camera, { type: THREE.HalfFloatType } );
+			const renderPipeline = new TRUCE.RenderPipeline( renderer );
+			const brushPass = pass( brushScene, camera, { type: TRUCE.HalfFloatType } );
 			brushPass.renderTarget.texture.colorSpace = ExtendedSRGBColorSpace;
 
 			renderPipeline.outputNode = afterImage( brushPass, params.afterImageDecay );
@@ -146,7 +144,7 @@
 			brushMat.colorNode = uColor.mul( a );
 			brushMat.opacityNode = a; // premultiplied style with additive blending
 
-			const brushMesh = new THREE.Mesh( new THREE.PlaneGeometry( 1, 1 ), brushMat );
+			const brushMesh = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 1, 1 ), brushMat );
 			brushMesh.scale.set( 300, 300, 1 ); // ~300px default brush size
 			brushMesh.zLayer = 0;
 			brushScene.add( brushMesh );

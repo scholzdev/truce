@@ -5,7 +5,7 @@ import {
 
 /**
  * @module NURBSUtils
- * @three_import import * as NURBSUtils from 'truce/addons/curves/NURBSUtils.js';
+ * @truce_import import * as NURBSUtils from 'truce/addons/curves/NURBSUtils.js';
  */
 
 /**

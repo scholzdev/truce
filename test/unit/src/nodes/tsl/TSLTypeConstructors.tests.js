@@ -20,7 +20,7 @@ export default QUnit.module( 'Nodes', () => {
 				// Same finding as mat3()'s 9-scalar constructor: a plain-number
 				// call routes through getValueFromType('mat2', ...) ->
 				// `new Matrix2().set(...)`, and Matrix2.set(n11,n12,n21,n22) is
-				// ROW-major (matching every other three.js Matrix API) while
+				// ROW-major (matching every other Truce Matrix API) while
 				// storing column-major internally. So mat2(1,2,3,4)'s *rows*
 				// (conventionally written) are (1,2) and (3,4) -- element(i)
 				// means "column i" of that (conventional) matrix, so column 0

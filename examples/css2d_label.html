@@ -3,11 +3,9 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js css2d - label">
+		<meta property="og:title" content="Truce css2d - label">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/css2d_label.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/css2d_label.jpg">
-		<title>three.js css2d - label</title>
+		<title>Truce css2d - label</title>
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			.label {
@@ -19,12 +17,12 @@
 		</style>
 	</head>
 	<body>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> css2d - label</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> css2d - label</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -32,7 +30,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { CSS2DRenderer, CSS2DObject } from 'truce/addons/renderers/CSS2DRenderer.js';
@@ -69,9 +67,9 @@
 
 			};
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
-			const textureLoader = new THREE.TextureLoader();
+			const textureLoader = new TRUCE.TextureLoader();
 
 			let moon;
 
@@ -83,43 +81,43 @@
 				const EARTH_RADIUS = 1;
 				const MOON_RADIUS = 0.27;
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 200 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 200 );
 				camera.position.set( 10, 5, 20 );
 				camera.layers.enableAll();
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.position.set( 0, 0, 1 );
 				dirLight.layers.enableAll();
 				scene.add( dirLight );
 
-				const axesHelper = new THREE.AxesHelper( 5 );
+				const axesHelper = new TRUCE.AxesHelper( 5 );
 				axesHelper.layers.enableAll();
 				scene.add( axesHelper );
 
 				//
 
-				const earthGeometry = new THREE.SphereGeometry( EARTH_RADIUS, 16, 16 );
-				const earthMaterial = new THREE.MeshPhongMaterial( {
+				const earthGeometry = new TRUCE.SphereGeometry( EARTH_RADIUS, 16, 16 );
+				const earthMaterial = new TRUCE.MeshPhongMaterial( {
 					specular: 0x333333,
 					shininess: 5,
 					map: textureLoader.load( 'textures/planets/earth_atmos_2048.jpg' ),
 					specularMap: textureLoader.load( 'textures/planets/earth_specular_2048.jpg' ),
 					normalMap: textureLoader.load( 'textures/planets/earth_normal_2048.jpg' ),
-					normalScale: new THREE.Vector2( 0.85, 0.85 )
+					normalScale: new TRUCE.Vector2( 0.85, 0.85 )
 				} );
-				earthMaterial.map.colorSpace = THREE.SRGBColorSpace;
-				const earth = new THREE.Mesh( earthGeometry, earthMaterial );
+				earthMaterial.map.colorSpace = TRUCE.SRGBColorSpace;
+				const earth = new TRUCE.Mesh( earthGeometry, earthMaterial );
 				scene.add( earth );
 
-				const moonGeometry = new THREE.SphereGeometry( MOON_RADIUS, 16, 16 );
-				const moonMaterial = new THREE.MeshPhongMaterial( {
+				const moonGeometry = new TRUCE.SphereGeometry( MOON_RADIUS, 16, 16 );
+				const moonMaterial = new TRUCE.MeshPhongMaterial( {
 					shininess: 5,
 					map: textureLoader.load( 'textures/planets/moon_1024.jpg' )
 				} );
-				moonMaterial.map.colorSpace = THREE.SRGBColorSpace;
-				moon = new THREE.Mesh( moonGeometry, moonMaterial );
+				moonMaterial.map.colorSpace = TRUCE.SRGBColorSpace;
+				moon = new TRUCE.Mesh( moonGeometry, moonMaterial );
 				scene.add( moon );
 
 				//
@@ -173,7 +171,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );

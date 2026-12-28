@@ -31,7 +31,7 @@ import { PrefixSum } from './PrefixSum.js';
  * // `sort.orderRead` now holds a storage buffer of `count` indices, ordered by bin.
  * ```
  *
- * @three_import import { CountingSort } from 'truce/addons/gpgpu/CountingSort.js';
+ * @truce_import import { CountingSort } from 'truce/addons/gpgpu/CountingSort.js';
  */
 class CountingSort {
 

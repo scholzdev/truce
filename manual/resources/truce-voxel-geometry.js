@@ -1,6 +1,6 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import * as BufferGeometryUtils from '../../examples/jsm/utils/BufferGeometryUtils.js';
-import { threejsLessonUtils } from './threejs-lesson-utils.js';
+import { truceLessonUtils } from './truce-lesson-utils.js';
 
 {
 
@@ -16,7 +16,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 	const colors = isDarkMode ? darkColors : lightColors;
 
 
-	threejsLessonUtils.addDiagrams( {
+	truceLessonUtils.addDiagrams( {
 		mergedCubes: {
 			create() {
 
@@ -30,8 +30,8 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 						for ( let x = 0; x < width; ++ x ) {
 
-							const geometry = new THREE.BoxGeometry( 1, 1, 1 );
-							geometry.applyMatrix4( ( new THREE.Matrix4() ).makeTranslation( x, y, z ) );
+							const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+							geometry.applyMatrix4( ( new TRUCE.Matrix4() ).makeTranslation( x, y, z ) );
 							geometries.push( geometry );
 
 						}
@@ -41,16 +41,16 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				}
 
 				const mergedGeometry = BufferGeometryUtils.mergeGeometries( geometries, false );
-				const material = new THREE.MeshBasicMaterial( {
+				const material = new TRUCE.MeshBasicMaterial( {
 					color: colors.wire,
 					wireframe: true,
 				} );
-				const mesh = new THREE.Mesh( mergedGeometry, material );
+				const mesh = new TRUCE.Mesh( mergedGeometry, material );
 				mesh.position.set(
 					0.5 - width / 2,
 					0.5 - height / 2,
 					0.5 - depth / 2 );
-				const base = new THREE.Object3D();
+				const base = new TRUCE.Object3D();
 				base.add( mesh );
 				base.scale.setScalar( 3.5 );
 				return base;
@@ -60,12 +60,12 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		culledCubes: {
 			create() {
 
-				const geometry = new THREE.BoxGeometry( 3, 2, 2, 3, 2, 2 );
-				const material = new THREE.MeshBasicMaterial( {
+				const geometry = new TRUCE.BoxGeometry( 3, 2, 2, 3, 2, 2 );
+				const material = new TRUCE.MeshBasicMaterial( {
 					color: colors.wire,
 					wireframe: true,
 				} );
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.scale.setScalar( 3.5 );
 				return mesh;
 

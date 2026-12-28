@@ -15,7 +15,7 @@ const _scale = new Vector3();
  * The base 3D object that is supported by {@link CSS3DRenderer}.
  *
  * @augments Object3D
- * @three_import import { CSS3DObject } from 'truce/addons/renderers/CSS3DRenderer.js';
+ * @truce_import import { CSS3DObject } from 'truce/addons/renderers/CSS3DRenderer.js';
  */
 class CSS3DObject extends Object3D {
 
@@ -87,7 +87,7 @@ class CSS3DObject extends Object3D {
  * DOM elements as sprites.
  *
  * @augments CSS3DObject
- * @three_import import { CSS3DSprite } from 'truce/addons/renderers/CSS3DRenderer.js';
+ * @truce_import import { CSS3DSprite } from 'truce/addons/renderers/CSS3DRenderer.js';
  */
 class CSS3DSprite extends CSS3DObject {
 
@@ -144,14 +144,14 @@ const _matrix2 = new Matrix4();
  *
  * There are, however, some important limitations:
  *
- * - It's not possible to use the material system of *three.js*.
+ * - It's not possible to use the material system of *Truce*.
  * - It's also not possible to use geometries.
  * - The renderer only supports 100% browser and display zoom.
  *
  * So `CSS3DRenderer` is just focused on ordinary DOM elements. These elements are wrapped into special
  * 3D objects ({@link CSS3DObject} or {@link CSS3DSprite}) and then added to the scene graph.
  *
- * @three_import import { CSS3DRenderer } from 'truce/addons/renderers/CSS3DRenderer.js';
+ * @truce_import import { CSS3DRenderer } from 'truce/addons/renderers/CSS3DRenderer.js';
  */
 class CSS3DRenderer {
 

@@ -6,22 +6,22 @@ import { Quaternion } from './Quaternion.js';
  * (labeled x, y and z), which can be used to represent a number of things, such as:
  *
  * - A point in 3D space.
- * - A direction and length in 3D space. In three.js the length will
+ * - A direction and length in 3D space. In Truce the length will
  * always be the Euclidean distance(straight-line distance) from `(0, 0, 0)` to `(x, y, z)`
  * and the direction is also measured from `(0, 0, 0)` towards `(x, y, z)`.
  * - Any arbitrary ordered triplet of numbers.
  *
  * There are other things a 3D vector can be used to represent, such as
  * momentum vectors and so on, however these are the most
- * common uses in three.js.
+ * common uses in Truce.
  *
  * Iterating through a vector instance will yield its components `(x, y, z)` in
  * the corresponding order.
  * ```js
- * const a = new THREE.Vector3( 0, 1, 0 );
+ * const a = new TRUCE.Vector3( 0, 1, 0 );
  *
  * //no arguments; will be initialised to (0, 0, 0)
- * const b = new THREE.Vector3( );
+ * const b = new TRUCE.Vector3( );
  *
  * const d = a.distanceTo( b );
  * ```
@@ -165,7 +165,7 @@ class Vector3 {
 			case 0: this.x = value; break;
 			case 1: this.y = value; break;
 			case 2: this.z = value; break;
-			default: throw new Error( 'THREE.Vector3: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector3: index is out of range: ' + index );
 
 		}
 
@@ -186,7 +186,7 @@ class Vector3 {
 			case 0: return this.x;
 			case 1: return this.y;
 			case 2: return this.z;
-			default: throw new Error( 'THREE.Vector3: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector3: index is out of range: ' + index );
 
 		}
 
@@ -524,7 +524,7 @@ class Vector3 {
 	 */
 	transformDirection( m ) {
 
-		// input: THREE.Matrix4 affine matrix
+		// input: TRUCE.Matrix4 affine matrix
 		// vector interpreted as a direction
 
 		const x = this.x, y = this.y, z = this.z;

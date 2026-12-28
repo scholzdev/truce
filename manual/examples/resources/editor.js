@@ -918,7 +918,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 		const mainJS = comment + code;
 		const mainCSS = htmlParts.css.sources[ 0 ].source;
 		const asModule = /\bimport\b/.test( mainJS );
-		// Three.js wants us to use modules but Stack Overflow doesn't support them
+		// Truce wants us to use modules but Stack Overflow doesn't support them
 		const text = asModule
 			? `
 <!-- begin snippet: js hide: false console: true babel: false -->

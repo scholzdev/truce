@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - lines - fat</title>
+		<title>Truce webgl - lines - fat</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - lines - fat">
+		<meta property="og:title" content="Truce webgl - lines - fat">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_lines_fat.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_lines_fat.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
@@ -15,12 +13,12 @@
 
 		<div id="container"></div>
 
-		<div id="info"><a href="https://threejs.org" target="_blank">three.js</a> - fat lines</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank">Truce</a> - fat lines</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -54,26 +52,26 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setClearColor( 0x000000, 0.0 );
 				renderer.setAnimationLoop( animate );
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				const aspect = window.innerWidth / window.innerHeight;
 
-				cameraPerspective = new THREE.PerspectiveCamera( 40, aspect, 1, 1000 );
+				cameraPerspective = new TRUCE.PerspectiveCamera( 40, aspect, 1, 1000 );
 				cameraPerspective.position.set( - 40, 0, 60 );
 
-				cameraOrthographic = new THREE.OrthographicCamera( - frustumSize * aspect / 2, frustumSize * aspect / 2, frustumSize / 2, - frustumSize / 2, 1, 1000 );
+				cameraOrthographic = new TRUCE.OrthographicCamera( - frustumSize * aspect / 2, frustumSize * aspect / 2, frustumSize / 2, - frustumSize / 2, 1, 1000 );
 				cameraOrthographic.position.copy( cameraPerspective.position );
 
 				camera = cameraPerspective;
 
-				camera2 = new THREE.PerspectiveCamera( 40, 1, 1, 1000 );
+				camera2 = new TRUCE.PerspectiveCamera( 40, 1, 1, 1000 );
 				camera2.position.copy( camera.position );
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -82,17 +80,17 @@
 				controls.maxDistance = 500;
 
 
-				// Position and THREE.Color Data
+				// Position and TRUCE.Color Data
 
 				const positions = [];
 				const colors = [];
 
-				const points = GeometryUtils.hilbert3D( new THREE.Vector3( 0, 0, 0 ), 20.0, 1, 0, 1, 2, 3, 4, 5, 6, 7 );
+				const points = GeometryUtils.hilbert3D( new TRUCE.Vector3( 0, 0, 0 ), 20.0, 1, 0, 1, 2, 3, 4, 5, 6, 7 );
 
-				const spline = new THREE.CatmullRomCurve3( points );
+				const spline = new TRUCE.CatmullRomCurve3( points );
 				const divisions = Math.round( 12 * points.length );
-				const point = new THREE.Vector3();
-				const color = new THREE.Color();
+				const point = new TRUCE.Vector3();
+				const color = new TRUCE.Color();
 
 				for ( let i = 0, l = divisions; i < l; i ++ ) {
 
@@ -101,7 +99,7 @@
 					spline.getPoint( t, point );
 					positions.push( point.x, point.y, point.z );
 
-					color.setHSL( t, 1.0, 0.5, THREE.SRGBColorSpace );
+					color.setHSL( t, 1.0, 0.5, TRUCE.SRGBColorSpace );
 					colors.push( color.r, color.g, color.b );
 
 				}
@@ -130,16 +128,16 @@
 				scene.add( line );
 
 
-				// THREE.Line ( THREE.BufferGeometry, THREE.LineBasicMaterial ) - rendered with gl.LINE_STRIP
+				// TRUCE.Line ( TRUCE.BufferGeometry, TRUCE.LineBasicMaterial ) - rendered with gl.LINE_STRIP
 
-				const geo = new THREE.BufferGeometry();
-				geo.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
-				geo.setAttribute( 'color', new THREE.Float32BufferAttribute( colors, 3 ) );
+				const geo = new TRUCE.BufferGeometry();
+				geo.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
+				geo.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors, 3 ) );
 
-				matLineBasic = new THREE.LineBasicMaterial( { vertexColors: true } );
-				matLineDashed = new THREE.LineDashedMaterial( { vertexColors: true, scale: 2, dashSize: 1, gapSize: 1 } );
+				matLineBasic = new TRUCE.LineBasicMaterial( { vertexColors: true } );
+				matLineDashed = new TRUCE.LineDashedMaterial( { vertexColors: true, scale: 2, dashSize: 1, gapSize: 1 } );
 
-				line1 = new THREE.Line( geo, matLineBasic );
+				line1 = new TRUCE.Line( geo, matLineBasic );
 				line1.computeLineDistances();
 				line1.visible = false;
 				scene.add( line1 );

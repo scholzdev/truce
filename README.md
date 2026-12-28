@@ -22,7 +22,7 @@ poster.zLayer = 1; // lies on the wall
 **Decals are painted, not placed.** The shader of the wall draws the image, so there is no second surface that could fight.
 
 ```js
-const poster = new THREE.Decal( { map } );
+const poster = new TRUCE.Decal( { map } );
 poster.position.set( 0, 1, 0.5 );
 poster.scale.set( 2, 1, 0.2 );
 wall.add( poster );
@@ -49,7 +49,7 @@ A poster that lies exactly on a wall, share of wrong pixels:
 If something is wrong, `render()` throws an error and draws nothing, instead of drawing something else. Examples are a mistake in TSL, a missing vertex attribute or a texture without an image. Unknown material properties and colors, animation tracks without a target and broken files are errors too, and not only logged.
 
 ```
-THREE.AttributeNode: The shader needs the vertex attribute "uv", but the geometry has no attribute "uv". Add it with geometry.setAttribute().
+TRUCE.AttributeNode: The shader needs the vertex attribute "uv", but the geometry has no attribute "uv". Add it with geometry.setAttribute().
 Object: Mesh "wall" in Scene
 Material: MeshStandardMaterial "brick"
 ```
@@ -89,7 +89,7 @@ npm install truce@file:../truce
 They load the library and its addons into a folder next to your project. Inside of your project, npm would also install all tools that Truce is developed with. The full repository has almost 1 GB, mostly examples.
 
 ```js
-import * as THREE from 'truce/webgpu';
+import * as TRUCE from 'truce/webgpu';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 ```
 

@@ -32,7 +32,7 @@ const _matrix = new Matrix4();
  *
  * `CCDIKSolver` is designed to work with instances of {@link SkinnedMesh}.
  *
- * @three_import import { CCDIKSolver } from 'truce/addons/animation/CCDIKSolver.js';
+ * @truce_import import { CCDIKSolver } from 'truce/addons/animation/CCDIKSolver.js';
  */
 class CCDIKSolver {
 
@@ -304,7 +304,7 @@ class CCDIKSolver {
 
 				if ( link0.parent !== link1 ) {
 
-					console.warn( 'THREE.CCDIKSolver: bone ' + link0.name + ' is not the child of bone ' + link1.name );
+					console.warn( 'TRUCE.CCDIKSolver: bone ' + link0.name + ' is not the child of bone ' + link1.name );
 
 				}
 
@@ -340,7 +340,7 @@ function setPositionOfBoneToAttributeArray( array, index, bone, matrixWorldInv )
  * Helper for visualizing IK bones.
  *
  * @augments Object3D
- * @three_import import { CCDIKHelper } from 'truce/addons/animation/CCDIKSolver.js';
+ * @truce_import import { CCDIKHelper } from 'truce/addons/animation/CCDIKSolver.js';
  */
 class CCDIKHelper extends Object3D {
 

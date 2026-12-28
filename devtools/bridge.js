@@ -1,14 +1,14 @@
 /* global MESSAGE_ID, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, MESSAGE_SELECT_OBJECTS, EVENT_REGISTER, EVENT_OBSERVE, EVENT_RENDERER, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_OBJECT_DETAILS */
 
 /**
- * Injected into the page by the three.js DevTools extension. Exposes
- * window.__THREE_DEVTOOLS__ for three.js to report renderers and scenes,
+ * Injected into the page by the Truce DevTools extension. Exposes
+ * window.__TRUCE_DEVTOOLS__ for Truce to report renderers and scenes,
  * and answers the panel's requests.
  */
 
 ( function () {
 
-	if ( window.__THREE_DEVTOOLS__ ) return;
+	if ( window.__TRUCE_DEVTOOLS__ ) return;
 
 	const CANVAS_FLASH_DURATION = 1000;
 	const SCENE_EMPTY_TICKS_THRESHOLD = 5; // Polls before an empty scene is hidden from the panel, ~5s
@@ -19,9 +19,9 @@
 	const sceneEmptyTicks = new Map(); // Consecutive sendState ticks each scene has been empty
 	const sceneViews = new Map(); // Where each scene is shown: the renderer, camera and viewport of the pass that put it on screen
 
-	// three.js reports its renderers and scenes by dispatching events on this
+	// Truce reports its renderers and scenes by dispatching events on this
 	const devTools = new EventTarget();
-	Object.defineProperty( window, '__THREE_DEVTOOLS__', { value: devTools, enumerable: true } );
+	Object.defineProperty( window, '__TRUCE_DEVTOOLS__', { value: devTools, enumerable: true } );
 
 	// Shared with highlight.js and preview.js, which add their own functions here
 	devTools.utils = { findObjectInScenes, getSceneView, hasVertexData };
@@ -291,9 +291,9 @@
 
 	}
 
-	// --- Three.js events ---
+	// --- Truce events ---
 
-	// Kept, since the panel may open after three.js registered and asks for the state then
+	// Kept, since the panel may open after Truce registered and asks for the state then
 	let revision = null;
 
 	function register( value ) {
@@ -327,10 +327,10 @@
 
 	} );
 
-	// Old three.js versions don't register themselves, detect the global instead
+	// Old Truce versions don't register themselves, detect the global instead
 	window.addEventListener( 'load', () => {
 
-		if ( window.THREE && window.THREE.REVISION ) register( window.THREE.REVISION );
+		if ( window.TRUCE && window.TRUCE.REVISION ) register( window.TRUCE.REVISION );
 
 	} );
 

@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>three.js webgpu - batch mesh</title>
+	<title>Truce webgpu - batch mesh</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - batch mesh">
+		<meta property="og:title" content="Truce webgpu - batch mesh">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_mesh_batch.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_mesh_batch.jpg">
 	<link type="text/css" rel="stylesheet" href="example.css">
 </head>
 <body>
 
 	<div id="info">
-		<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 		<div class="title-wrapper">
-			<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Batch Mesh</span>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Batch Mesh</span>
 		</div>
 
 		<small>Batched mesh with randomized geometries and transformations.</small>
@@ -25,9 +23,9 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"truce": "../build/three.webgpu.js",
-				"truce/webgpu": "../build/three.webgpu.js",
-				"truce/tsl": "../build/three.tsl.js",
+				"truce": "../build/truce.webgpu.js",
+				"truce/webgpu": "../build/truce.webgpu.js",
+				"truce/tsl": "../build/truce.tsl.js",
 				"truce/addons/": "./jsm/"
 			}
 		}
@@ -35,7 +33,7 @@
 
 	<script type="module">
 
-		import * as THREE from 'truce/webgpu';
+		import * as TRUCE from 'truce/webgpu';
 
 		import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
@@ -50,14 +48,14 @@
 		let geometries, mesh, material;
 		const ids = [];
 
-		const matrix = new THREE.Matrix4();
+		const matrix = new TRUCE.Matrix4();
 
 		//
 
-		const position = new THREE.Vector3();
-		const rotation = new THREE.Euler();
-		const quaternion = new THREE.Quaternion();
-		const scale = new THREE.Vector3();
+		const position = new TRUCE.Vector3();
+		const rotation = new TRUCE.Euler();
+		const quaternion = new TRUCE.Quaternion();
+		const scale = new TRUCE.Vector3();
 
 		//
 
@@ -118,9 +116,9 @@
 		function initGeometries() {
 
 			geometries = [
-				new THREE.ConeGeometry( 1.0, 2.0 ),
-				new THREE.BoxGeometry( 2.0, 2.0, 2.0 ),
-				new THREE.SphereGeometry( 1.0, 16, 8 ),
+				new TRUCE.ConeGeometry( 1.0, 2.0 ),
+				new TRUCE.BoxGeometry( 2.0, 2.0, 2.0 ),
+				new TRUCE.SphereGeometry( 1.0, 16, 8 ),
 			];
 
 		}
@@ -129,7 +127,7 @@
 
 			if ( ! material ) {
 
-				material = new THREE.MeshBasicNodeMaterial();
+				material = new TRUCE.MeshBasicNodeMaterial();
 				material.outputNode = vec4(
 					diffuseColor.mul( packNormalToRGB( normalView ).y.add( 0.5 ) ).rgb,
 					diffuseColor.a,
@@ -170,9 +168,9 @@
 			const vertexCount = geometries.length * 512;
 			const indexCount = geometries.length * 1024;
 
-			const euler = new THREE.Euler();
-			const matrix = new THREE.Matrix4();
-			mesh = new THREE.BatchedMesh( geometryCount, vertexCount, indexCount, createMaterial() );
+			const euler = new TRUCE.Euler();
+			const matrix = new TRUCE.Matrix4();
+			mesh = new TRUCE.BatchedMesh( geometryCount, vertexCount, indexCount, createMaterial() );
 			mesh.userData.rotationSpeeds = [];
 
 			// disable full-object frustum culling since all of the objects can be dynamic.
@@ -189,9 +187,9 @@
 
 				const id = mesh.addInstance( geometryIds[ i % geometryIds.length ] );
 				mesh.setMatrixAt( id, randomizeMatrix( matrix ) );
-				mesh.setColorAt( id, new THREE.Color( Math.random() * 0xffffff ) );
+				mesh.setColorAt( id, new TRUCE.Color( Math.random() * 0xffffff ) );
 
-				const rotationMatrix = new THREE.Matrix4();
+				const rotationMatrix = new TRUCE.Matrix4();
 				rotationMatrix.makeRotationFromEuler( randomizeRotationSpeed( euler ) );
 				mesh.userData.rotationSpeeds.push( rotationMatrix );
 
@@ -218,12 +216,12 @@
 
 			const aspect = window.innerWidth / window.innerHeight;
 
-			camera = new THREE.PerspectiveCamera( 70, aspect, 1, 100 );
+			camera = new TRUCE.PerspectiveCamera( 70, aspect, 1, 100 );
 			camera.position.z = 30;
 
 			// renderer
 
-			renderer = new THREE.WebGPURenderer( { antialias: true, forceWebGL } );
+			renderer = new TRUCE.WebGPURenderer( { antialias: true, forceWebGL } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.inspector = new Inspector();
@@ -231,8 +229,8 @@
 
 			// scene
 
-			scene = new THREE.Scene();
-			scene.background = forceWebGL ? new THREE.Color( 0xffc1c1 ) : new THREE.Color( 0xc1c1ff );
+			scene = new TRUCE.Scene();
+			scene.background = forceWebGL ? new TRUCE.Color( 0xffc1c1 ) : new TRUCE.Color( 0xc1c1ff );
 
 			document.body.appendChild( renderer.domElement );
 

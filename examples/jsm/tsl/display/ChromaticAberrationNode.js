@@ -14,7 +14,7 @@ import {
  * by separating and offsetting the red, green, and blue channels.
  *
  * @augments Node
- * @three_import import { chromaticAberration } from 'truce/addons/tsl/display/ChromaticAberrationNode.js';
+ * @truce_import import { chromaticAberration } from 'truce/addons/tsl/display/ChromaticAberrationNode.js';
  */
 class ChromaticAberrationNode extends Node {
 

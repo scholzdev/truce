@@ -28,7 +28,7 @@ import { OutputShader } from '../shaders/OutputShader.js';
  * ```
  *
  * @augments Pass
- * @three_import import { OutputPass } from 'truce/addons/postprocessing/OutputPass.js';
+ * @truce_import import { OutputPass } from 'truce/addons/postprocessing/OutputPass.js';
  */
 class OutputPass extends Pass {
 

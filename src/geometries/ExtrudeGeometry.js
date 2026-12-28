@@ -12,16 +12,16 @@ import { ShapeUtils } from '../extras/ShapeUtils.js';
  * ```js
  * const length = 12, width = 8;
  *
- * const shape = new THREE.Shape();
+ * const shape = new TRUCE.Shape();
  * shape.moveTo( 0,0 );
  * shape.lineTo( 0, width );
  * shape.lineTo( length, width );
  * shape.lineTo( length, 0 );
  * shape.lineTo( 0, 0 );
  *
- * const geometry = new THREE.ExtrudeGeometry( shape );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const mesh = new THREE.Mesh( geometry, material ) ;
+ * const geometry = new TRUCE.ExtrudeGeometry( shape );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const mesh = new TRUCE.Mesh( geometry, material ) ;
  * scene.add( mesh );
  * ```
  *
@@ -220,7 +220,7 @@ class ExtrudeGeometry extends BufferGeometry {
 
 			function scalePt2( pt, vec, size ) {
 
-				if ( ! vec ) throw new Error( 'THREE.ExtrudeGeometry: A shape can\'t be extruded, because the direction of one of its points is unknown.' );
+				if ( ! vec ) throw new Error( 'TRUCE.ExtrudeGeometry: A shape can\'t be extruded, because the direction of one of its points is unknown.' );
 
 				return pt.clone().addScaledVector( vec, size );
 

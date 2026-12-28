@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - procedural texture</title>
+		<title>Truce webgpu - procedural texture</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - procedural texture">
+		<meta property="og:title" content="Truce webgpu - procedural texture">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_procedural_texture.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_procedural_texture.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Procedural Texture</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Procedural Texture</span>
 			</div>
 
 			<small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { checker, uv, uniform, convertToTexture } from 'truce/tsl';
 			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
 
@@ -49,10 +47,10 @@
 			function init() {
 
 				const aspect = window.innerWidth / window.innerHeight;
-				camera = new THREE.OrthographicCamera( - aspect, aspect, 1, - 1, 0, 2 );
+				camera = new TRUCE.OrthographicCamera( - aspect, aspect, 1, - 1, 0, 2 );
 				camera.position.z = 1;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// procedural to texture
 
@@ -71,16 +69,16 @@
 
 				// scene
 
-				const material = new THREE.MeshBasicNodeMaterial();
+				const material = new TRUCE.MeshBasicNodeMaterial();
 				material.colorNode = colorNode;
 
-				const plane = new THREE.Mesh( new THREE.PlaneGeometry( 1, 1 ), material );
+				const plane = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 1, 1 ), material );
 				plane.zLayer = 0;
 				scene.add( plane );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );

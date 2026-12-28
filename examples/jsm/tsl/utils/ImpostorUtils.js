@@ -2,7 +2,7 @@ import { Fn, dot, float, floor, fract, max, mix, screenCoordinate, step, vec2, v
 
 /**
  * @module ImpostorUtils
- * @three_import import { impostorBlendDither, impostorBlendLinear } from 'truce/addons/tsl/utils/ImpostorUtils.js';
+ * @truce_import import { impostorBlendDither, impostorBlendLinear } from 'truce/addons/tsl/utils/ImpostorUtils.js';
  */
 
 /**

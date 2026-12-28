@@ -13,13 +13,13 @@ import {
  * ```js
  * const loader = new HDRLoader();
  * const envMap = await loader.loadAsync( 'textures/equirectangular/blouberg_sunrise_2_1k.hdr' );
- * envMap.mapping = THREE.EquirectangularReflectionMapping;
+ * envMap.mapping = TRUCE.EquirectangularReflectionMapping;
  *
  * scene.environment = envMap;
  * ```
  *
  * @augments DataTextureLoader
- * @three_import import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
+ * @truce_import import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
  */
 class HDRLoader extends DataTextureLoader {
 
@@ -62,11 +62,11 @@ class HDRLoader extends DataTextureLoader {
 
 				switch ( rgbe_error_code ) {
 
-					case rgbe_read_error: throw new Error( 'THREE.HDRLoader: Read Error: ' + ( msg || '' ) );
-					case rgbe_write_error: throw new Error( 'THREE.HDRLoader: Write Error: ' + ( msg || '' ) );
-					case rgbe_format_error: throw new Error( 'THREE.HDRLoader: Bad File Format: ' + ( msg || '' ) );
+					case rgbe_read_error: throw new Error( 'TRUCE.HDRLoader: Read Error: ' + ( msg || '' ) );
+					case rgbe_write_error: throw new Error( 'TRUCE.HDRLoader: Write Error: ' + ( msg || '' ) );
+					case rgbe_format_error: throw new Error( 'TRUCE.HDRLoader: Bad File Format: ' + ( msg || '' ) );
 					default:
-					case rgbe_memory_error: throw new Error( 'THREE.HDRLoader: Memory Error: ' + ( msg || '' ) );
+					case rgbe_memory_error: throw new Error( 'TRUCE.HDRLoader: Memory Error: ' + ( msg || '' ) );
 
 				}
 
@@ -423,7 +423,7 @@ class HDRLoader extends DataTextureLoader {
 
 			default:
 
-				throw new Error( 'THREE.HDRLoader: Unsupported type: ' + this.type );
+				throw new Error( 'TRUCE.HDRLoader: Unsupported type: ' + this.type );
 
 		}
 

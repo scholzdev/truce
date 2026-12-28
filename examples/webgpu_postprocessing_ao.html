@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - ambient occlusion</title>
+		<title>Truce webgpu - ambient occlusion</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - ambient occlusion">
+		<meta property="og:title" content="Truce webgpu - ambient occlusion">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_ao.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_ao.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>AO</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>AO</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { sample, pass, mrt, screenUV, normalView, velocity, vec3, vec4, packNormalToRGB, unpackRGBToNormal, colorSpaceToWorking, builtinAOContext } from 'truce/tsl';
 			import { ao } from 'truce/addons/tsl/display/GTAONode.js';
 			import { ssao } from 'truce/addons/tsl/display/SSAONode.js';
@@ -76,13 +74,13 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 50 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 50 );
 				camera.position.set( 1, 3, 7 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				renderer = new THREE.WebGPURenderer();
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer = new TRUCE.WebGPURenderer();
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -102,9 +100,9 @@
 				// environment
 
 				const environment = new RoomEnvironment();
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
-				scene.background = new THREE.Color( 0x666666 );
+				scene.background = new TRUCE.Color( 0x666666 );
 				scene.environment = pmremGenerator.fromScene( environment, 0.04 ).texture;
 				scene.environmentIntensity = 0.3;
 				environment.dispose();
@@ -112,11 +110,11 @@
 
 				// post-processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				// pre-pass
 
-				const prePass = pass( scene, camera, { type: THREE.UnsignedByteType } ).toInspector( 'Normal', ( inspectNode ) => colorSpaceToWorking( inspectNode, THREE.SRGBColorSpace ) );
+				const prePass = pass( scene, camera, { type: TRUCE.UnsignedByteType } ).toInspector( 'Normal', ( inspectNode ) => colorSpaceToWorking( inspectNode, TRUCE.SRGBColorSpace ) );
 				prePass.name = 'Pre-Pass';
 				prePass.transparent = false;
 
@@ -137,8 +135,8 @@
 				// pre-pass - bandwidth optimization: 8-bit normals, 16-bit RG velocity
 
 				const velocityTexture = prePass.getTexture( 'velocity' );
-				velocityTexture.type = THREE.HalfFloatType;
-				velocityTexture.format = THREE.RGFormat;
+				velocityTexture.type = TRUCE.HalfFloatType;
+				velocityTexture.format = TRUCE.RGFormat;
 
 				// scene pass
 
@@ -162,7 +160,7 @@
 					scenePass.options.samples = useTRAA ? 0 : 4;
 
 					renderPipeline.outputNode = params.aoOnly ? vec4( vec3( aoPass.getTextureNode().sample( screenUV ).r ), 1 ) : ( useTRAA ? traaPass : scenePass );
-					renderer.toneMapping = params.aoOnly ? THREE.NoToneMapping : THREE.NeutralToneMapping;
+					renderer.toneMapping = params.aoOnly ? TRUCE.NoToneMapping : TRUCE.NeutralToneMapping;
 					renderPipeline.needsUpdate = true;
 
 				}
@@ -197,7 +195,7 @@
 
 				function addSpotLight( position, targetPosition ) {
 
-					const light = new THREE.SpotLight( 0xffe09e, 40 );
+					const light = new TRUCE.SpotLight( 0xffe09e, 40 );
 					light.position.copy( position );
 					light.angle = 0.6;
 					light.penumbra = 1;
@@ -209,9 +207,9 @@
 
 				}
 
-				addSpotLight( new THREE.Vector3( - 2.5, 5, - 4.8 ), new THREE.Vector3( - 2.5, - 2, - 4.8 ) );
-				addSpotLight( new THREE.Vector3( 2.5, 5, - 4.8 ), new THREE.Vector3( 2.5, - 2, - 4.8 ) );
-				addSpotLight( new THREE.Vector3( - 5.3, 5, 0 ), new THREE.Vector3( - 5.3, - 2, 0 ) );
+				addSpotLight( new TRUCE.Vector3( - 2.5, 5, - 4.8 ), new TRUCE.Vector3( - 2.5, - 2, - 4.8 ) );
+				addSpotLight( new TRUCE.Vector3( 2.5, 5, - 4.8 ), new TRUCE.Vector3( 2.5, - 2, - 4.8 ) );
+				addSpotLight( new TRUCE.Vector3( - 5.3, 5, 0 ), new TRUCE.Vector3( - 5.3, - 2, 0 ) );
 
 				// checkerboard floor
 
@@ -233,13 +231,13 @@
 
 				}
 
-				const floorTexture = new THREE.CanvasTexture( floorCanvas );
-				floorTexture.colorSpace = THREE.SRGBColorSpace;
-				floorTexture.wrapS = THREE.RepeatWrapping;
-				floorTexture.wrapT = THREE.RepeatWrapping;
+				const floorTexture = new TRUCE.CanvasTexture( floorCanvas );
+				floorTexture.colorSpace = TRUCE.SRGBColorSpace;
+				floorTexture.wrapS = TRUCE.RepeatWrapping;
+				floorTexture.wrapT = TRUCE.RepeatWrapping;
 
-				const floorMat = new THREE.MeshStandardMaterial( { map: floorTexture, roughness: 0.7, metalness: 0.05 } );
-				const floor = new THREE.Mesh( new THREE.PlaneGeometry( tilesX, tilesZ ), floorMat );
+				const floorMat = new TRUCE.MeshStandardMaterial( { map: floorTexture, roughness: 0.7, metalness: 0.05 } );
+				const floor = new TRUCE.Mesh( new TRUCE.PlaneGeometry( tilesX, tilesZ ), floorMat );
 				floor.rotation.x = - Math.PI / 2;
 				floor.position.y = - 2;
 				floor.zLayer = 0;
@@ -247,14 +245,14 @@
 
 				// walls
 
-				const wallMat = new THREE.MeshStandardMaterial( { color: '#e0d8d0', roughness: 0.9, metalness: 0 } );
+				const wallMat = new TRUCE.MeshStandardMaterial( { color: '#e0d8d0', roughness: 0.9, metalness: 0 } );
 
-				const backWall = new THREE.Mesh( new THREE.PlaneGeometry( 16, 10 ), wallMat );
+				const backWall = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 16, 10 ), wallMat );
 				backWall.position.set( 0, 3, - 5 );
 				backWall.zLayer = 0;
 				scene.add( backWall );
 
-				const leftWall = new THREE.Mesh( new THREE.PlaneGeometry( 16, 10 ), wallMat );
+				const leftWall = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 16, 10 ), wallMat );
 				leftWall.rotation.y = Math.PI / 2;
 				leftWall.position.set( - 5.5, 3, 0 );
 				leftWall.zLayer = 0;
@@ -262,48 +260,48 @@
 
 				// central pedestal
 
-				const pedestalMat = new THREE.MeshStandardMaterial( { color: '#f0ece8', roughness: 0.4, metalness: 0.05 } );
+				const pedestalMat = new TRUCE.MeshStandardMaterial( { color: '#f0ece8', roughness: 0.4, metalness: 0.05 } );
 
-				const pedestalBase = new THREE.Mesh( new THREE.CylinderGeometry( 0.9, 1.0, 0.2, 32 ), pedestalMat );
+				const pedestalBase = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.9, 1.0, 0.2, 32 ), pedestalMat );
 				pedestalBase.position.set( 0, - 1.9, 0 );
 				pedestalBase.zLayer = 0;
 				scene.add( pedestalBase );
 
-				const pedestalShaft = new THREE.Mesh( new THREE.CylinderGeometry( 0.55, 0.65, 1.5, 32 ), pedestalMat );
+				const pedestalShaft = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.55, 0.65, 1.5, 32 ), pedestalMat );
 				pedestalShaft.position.set( 0, - 1.05, 0 );
 				pedestalShaft.zLayer = 0;
 				scene.add( pedestalShaft );
 
-				const pedestalTop = new THREE.Mesh( new THREE.CylinderGeometry( 0.8, 0.7, 0.25, 32 ), pedestalMat );
+				const pedestalTop = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.8, 0.7, 0.25, 32 ), pedestalMat );
 				pedestalTop.position.set( 0, - 0.18, 0 );
 				pedestalTop.zLayer = 0;
 				scene.add( pedestalTop );
 
 				// torus knot
 
-				const knotMat = new THREE.MeshStandardMaterial( { color: '#c0a060', roughness: 0.45, metalness: 0 } );
-				const torusKnot = new THREE.Mesh( new THREE.TorusKnotGeometry( 0.5, 0.17, 128, 32 ), knotMat );
+				const knotMat = new TRUCE.MeshStandardMaterial( { color: '#c0a060', roughness: 0.45, metalness: 0 } );
+				const torusKnot = new TRUCE.Mesh( new TRUCE.TorusKnotGeometry( 0.5, 0.17, 128, 32 ), knotMat );
 				torusKnot.position.set( 0, 0.82, 0 );
 				torusKnot.zLayer = 0;
 				scene.add( torusKnot );
 
 				// columns
 
-				const columnMat = new THREE.MeshStandardMaterial( { color: '#e8e4de', roughness: 0.5, metalness: 0 } );
+				const columnMat = new TRUCE.MeshStandardMaterial( { color: '#e8e4de', roughness: 0.5, metalness: 0 } );
 
 				function addColumn( x, z ) {
 
-					const columnGroup = new THREE.Group();
+					const columnGroup = new TRUCE.Group();
 
-					const base = new THREE.Mesh( new THREE.BoxGeometry( 0.6, 0.2, 0.6 ), columnMat );
+					const base = new TRUCE.Mesh( new TRUCE.BoxGeometry( 0.6, 0.2, 0.6 ), columnMat );
 					base.position.y = - 1.9;
 					columnGroup.add( base );
 
-					const shaft = new THREE.Mesh( new THREE.CylinderGeometry( 0.18, 0.22, 5, 16 ), columnMat );
+					const shaft = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.18, 0.22, 5, 16 ), columnMat );
 					shaft.position.y = 0.7;
 					columnGroup.add( shaft );
 
-					const capital = new THREE.Mesh( new THREE.BoxGeometry( 0.55, 0.25, 0.55 ), columnMat );
+					const capital = new TRUCE.Mesh( new TRUCE.BoxGeometry( 0.55, 0.25, 0.55 ), columnMat );
 					capital.position.y = 3.35;
 					columnGroup.add( capital );
 
@@ -321,36 +319,36 @@
 				// vase on its own pedestal
 
 				const vaseProfile = [
-					new THREE.Vector2( 0, 0.5 ),
-					new THREE.Vector2( 0.12, 0.5 ),
-					new THREE.Vector2( 0.18, 0.7 ),
-					new THREE.Vector2( 0.28, 0.9 ),
-					new THREE.Vector2( 0.32, 1.0 ),
-					new THREE.Vector2( 0.3, 1.1 ),
-					new THREE.Vector2( 0.22, 1.15 ),
-					new THREE.Vector2( 0.2, 1.2 ),
-					new THREE.Vector2( 0.22, 1.25 ),
-					new THREE.Vector2( 0, 1.25 )
+					new TRUCE.Vector2( 0, 0.5 ),
+					new TRUCE.Vector2( 0.12, 0.5 ),
+					new TRUCE.Vector2( 0.18, 0.7 ),
+					new TRUCE.Vector2( 0.28, 0.9 ),
+					new TRUCE.Vector2( 0.32, 1.0 ),
+					new TRUCE.Vector2( 0.3, 1.1 ),
+					new TRUCE.Vector2( 0.22, 1.15 ),
+					new TRUCE.Vector2( 0.2, 1.2 ),
+					new TRUCE.Vector2( 0.22, 1.25 ),
+					new TRUCE.Vector2( 0, 1.25 )
 				];
 
-				const vaseMat = new THREE.MeshStandardMaterial( { color: '#d4806a', roughness: 0.6, metalness: 0.02 } );
+				const vaseMat = new TRUCE.MeshStandardMaterial( { color: '#d4806a', roughness: 0.6, metalness: 0.02 } );
 
-				const vasePedestalBase = new THREE.Mesh( new THREE.CylinderGeometry( 0.6, 0.7, 0.15, 32 ), pedestalMat );
+				const vasePedestalBase = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.6, 0.7, 0.15, 32 ), pedestalMat );
 				vasePedestalBase.position.set( - 5, - 1.925, - 2 );
 				vasePedestalBase.zLayer = 0;
 				scene.add( vasePedestalBase );
 
-				const vasePedestalShaft = new THREE.Mesh( new THREE.CylinderGeometry( 0.35, 0.42, 1, 32 ), pedestalMat );
+				const vasePedestalShaft = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.35, 0.42, 1, 32 ), pedestalMat );
 				vasePedestalShaft.position.set( - 5, - 1.35, - 2 );
 				vasePedestalShaft.zLayer = 0;
 				scene.add( vasePedestalShaft );
 
-				const vasePedestalTop = new THREE.Mesh( new THREE.CylinderGeometry( 0.55, 0.48, 0.15, 32 ), pedestalMat );
+				const vasePedestalTop = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.55, 0.48, 0.15, 32 ), pedestalMat );
 				vasePedestalTop.position.set( - 5, - 0.775, - 2 );
 				vasePedestalTop.zLayer = 0;
 				scene.add( vasePedestalTop );
 
-				const vase = new THREE.Mesh( new THREE.LatheGeometry( vaseProfile, 24 ), vaseMat );
+				const vase = new TRUCE.Mesh( new TRUCE.LatheGeometry( vaseProfile, 24 ), vaseMat );
 				vase.position.set( - 5, - 1.6, - 2 );
 				vase.scale.setScalar( 1.8 );
 				vase.zLayer = 0;
@@ -358,27 +356,27 @@
 
 				// armchair
 
-				const woodMat = new THREE.MeshStandardMaterial( { color: '#8b6840', roughness: 0.8, metalness: 0 } );
-				const fabricMat = new THREE.MeshStandardMaterial( { color: '#8b3a3a', roughness: 0.9, metalness: 0 } );
+				const woodMat = new TRUCE.MeshStandardMaterial( { color: '#8b6840', roughness: 0.8, metalness: 0 } );
+				const fabricMat = new TRUCE.MeshStandardMaterial( { color: '#8b3a3a', roughness: 0.9, metalness: 0 } );
 
-				const chairGroup = new THREE.Group();
+				const chairGroup = new TRUCE.Group();
 
-				const seat = new THREE.Mesh( new RoundedBoxGeometry( 0.9, 0.25, 0.8, 4, 0.06 ), fabricMat );
+				const seat = new TRUCE.Mesh( new RoundedBoxGeometry( 0.9, 0.25, 0.8, 4, 0.06 ), fabricMat );
 				seat.position.set( 0, - 1.35, 0 );
 				chairGroup.add( seat );
 
-				const backrest = new THREE.Mesh( new RoundedBoxGeometry( 0.9, 0.6, 0.12, 4, 0.04 ), fabricMat );
+				const backrest = new TRUCE.Mesh( new RoundedBoxGeometry( 0.9, 0.6, 0.12, 4, 0.04 ), fabricMat );
 				backrest.position.set( 0, - 0.95, - 0.4 );
 				backrest.rotation.x = - 0.3;
 				chairGroup.add( backrest );
 
 				for ( const side of [ - 1, 1 ] ) {
 
-					const armrest = new THREE.Mesh( new THREE.BoxGeometry( 0.1, 0.25, 0.7 ), woodMat );
+					const armrest = new TRUCE.Mesh( new TRUCE.BoxGeometry( 0.1, 0.25, 0.7 ), woodMat );
 					armrest.position.set( side * 0.5, - 1.2, 0 );
 					chairGroup.add( armrest );
 
-					const armTop = new THREE.Mesh( new THREE.BoxGeometry( 0.14, 0.06, 0.8 ), woodMat );
+					const armTop = new TRUCE.Mesh( new TRUCE.BoxGeometry( 0.14, 0.06, 0.8 ), woodMat );
 					armTop.position.set( side * 0.5, - 1.07, 0 );
 					chairGroup.add( armTop );
 
@@ -387,7 +385,7 @@
 				const legPositions = [[ - 0.38, - 0.32 ], [ - 0.38, 0.32 ], [ 0.38, - 0.32 ], [ 0.38, 0.32 ]];
 				for ( const [ lx, lz ] of legPositions ) {
 
-					const leg = new THREE.Mesh( new THREE.CylinderGeometry( 0.03, 0.035, 0.2, 8 ), woodMat );
+					const leg = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.03, 0.035, 0.2, 8 ), woodMat );
 					leg.position.set( lx, - 1.575, lz );
 					chairGroup.add( leg );
 
@@ -401,22 +399,22 @@
 
 				// side table with cup
 
-				const tableGroup = new THREE.Group();
+				const tableGroup = new TRUCE.Group();
 
-				const tableTop = new THREE.Mesh( new THREE.CylinderGeometry( 0.4, 0.4, 0.05, 24 ), woodMat );
+				const tableTop = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.4, 0.4, 0.05, 24 ), woodMat );
 				tableTop.position.y = - 1.05;
 				tableGroup.add( tableTop );
 
-				const tableLeg = new THREE.Mesh( new THREE.CylinderGeometry( 0.04, 0.06, 0.9, 8 ), woodMat );
+				const tableLeg = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.04, 0.06, 0.9, 8 ), woodMat );
 				tableLeg.position.y = - 1.5;
 				tableGroup.add( tableLeg );
 
-				const tableBase = new THREE.Mesh( new THREE.CylinderGeometry( 0.25, 0.28, 0.06, 24 ), woodMat );
+				const tableBase = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.25, 0.28, 0.06, 24 ), woodMat );
 				tableBase.position.y = - 1.92;
 				tableGroup.add( tableBase );
 
-				const cupMat = new THREE.MeshStandardMaterial( { color: '#f0ece0', roughness: 0.4, metalness: 0.05 } );
-				const cupBody = new THREE.Mesh( new THREE.CylinderGeometry( 0.1, 0.08, 0.2, 16 ), cupMat );
+				const cupMat = new TRUCE.MeshStandardMaterial( { color: '#f0ece0', roughness: 0.4, metalness: 0.05 } );
+				const cupBody = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.1, 0.08, 0.2, 16 ), cupMat );
 				cupBody.scale.setScalar( 1 / 2.2 );
 				cupBody.position.set( 0.15, - 0.98, 0 );
 				tableGroup.add( cupBody );
@@ -428,14 +426,14 @@
 
 				// rug
 
-				const rugMat = new THREE.MeshStandardMaterial( { color: '#c8a0a8', roughness: 0.95, metalness: 0 } );
-				const rug = new THREE.Mesh( new THREE.BoxGeometry( 6, 0.02, 5 ), rugMat );
+				const rugMat = new TRUCE.MeshStandardMaterial( { color: '#c8a0a8', roughness: 0.95, metalness: 0 } );
+				const rug = new TRUCE.Mesh( new TRUCE.BoxGeometry( 6, 0.02, 5 ), rugMat );
 				rug.position.set( 0, - 1.99, 0.5 );
 				rug.zLayer = 0;
 				scene.add( rug );
 
-				const rugBorderMat = new THREE.MeshStandardMaterial( { color: '#d4b880', roughness: 0.95, metalness: 0 } );
-				const rugBorder = new THREE.Mesh( new THREE.BoxGeometry( 6.3, 0.015, 5.3 ), rugBorderMat );
+				const rugBorderMat = new TRUCE.MeshStandardMaterial( { color: '#d4b880', roughness: 0.95, metalness: 0 } );
+				const rugBorder = new TRUCE.Mesh( new TRUCE.BoxGeometry( 6.3, 0.015, 5.3 ), rugBorderMat );
 				rugBorder.position.set( 0, - 1.9925, 0.5 );
 				rugBorder.zLayer = 0;
 				scene.add( rugBorder );
@@ -444,19 +442,19 @@
 
 				function addFrame( x, y, z, width, height, paintColor, rotY = 0 ) {
 
-					const frameGroup = new THREE.Group();
+					const frameGroup = new TRUCE.Group();
 					const t = 0.1;
 
 					const outerW = width + t * 2;
 					const outerH = height + t * 2;
-					const frameShape = new THREE.Shape();
+					const frameShape = new TRUCE.Shape();
 					frameShape.moveTo( - outerW / 2, - outerH / 2 );
 					frameShape.lineTo( outerW / 2, - outerH / 2 );
 					frameShape.lineTo( outerW / 2, outerH / 2 );
 					frameShape.lineTo( - outerW / 2, outerH / 2 );
 					frameShape.closePath();
 
-					const hole = new THREE.Path();
+					const hole = new TRUCE.Path();
 					hole.moveTo( - width / 2, - height / 2 );
 					hole.lineTo( width / 2, - height / 2 );
 					hole.lineTo( width / 2, height / 2 );
@@ -464,19 +462,19 @@
 					hole.closePath();
 					frameShape.holes.push( hole );
 
-					const frameMat = new THREE.MeshStandardMaterial( { color: '#8b6840', roughness: 0.7, metalness: 0 } );
-					const geo = new THREE.ExtrudeGeometry( frameShape, {
+					const frameMat = new TRUCE.MeshStandardMaterial( { color: '#8b6840', roughness: 0.7, metalness: 0 } );
+					const geo = new TRUCE.ExtrudeGeometry( frameShape, {
 						depth: 0.12,
 						bevelEnabled: true,
 						bevelThickness: 0.02,
 						bevelSize: 0.02,
 						bevelSegments: 2
 					} );
-					const frame = new THREE.Mesh( geo, frameMat );
+					const frame = new TRUCE.Mesh( geo, frameMat );
 					frameGroup.add( frame );
 
-					const paintMat = new THREE.MeshStandardMaterial( { color: paintColor, roughness: 0.95, metalness: 0 } );
-					const canvas = new THREE.Mesh( new THREE.PlaneGeometry( width, height ), paintMat );
+					const paintMat = new TRUCE.MeshStandardMaterial( { color: paintColor, roughness: 0.95, metalness: 0 } );
+					const canvas = new TRUCE.Mesh( new TRUCE.PlaneGeometry( width, height ), paintMat );
 					canvas.position.z = 0.001;
 					frameGroup.add( canvas );
 
@@ -498,17 +496,17 @@
 				const bustX = - 3;
 				const bustZ = - 3.2;
 
-				const bustBase = new THREE.Mesh( new THREE.CylinderGeometry( 0.6, 0.7, 0.15, 32 ), pedestalMat );
+				const bustBase = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.6, 0.7, 0.15, 32 ), pedestalMat );
 				bustBase.position.set( bustX, - 1.925, bustZ );
 				bustBase.zLayer = 0;
 				scene.add( bustBase );
 
-				const bustShaft = new THREE.Mesh( new THREE.CylinderGeometry( 0.35, 0.42, 1, 32 ), pedestalMat );
+				const bustShaft = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.35, 0.42, 1, 32 ), pedestalMat );
 				bustShaft.position.set( bustX, - 1.35, bustZ );
 				bustShaft.zLayer = 0;
 				scene.add( bustShaft );
 
-				const bustTop = new THREE.Mesh( new THREE.CylinderGeometry( 0.55, 0.48, 0.15, 32 ), pedestalMat );
+				const bustTop = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.55, 0.48, 0.15, 32 ), pedestalMat );
 				bustTop.position.set( bustX, - 0.775, bustZ );
 				bustTop.zLayer = 0;
 				scene.add( bustTop );
@@ -516,7 +514,7 @@
 
 				// Transparent plane for testing
 
-				transparentMesh = new THREE.Mesh( new THREE.PlaneGeometry( 1.8, 2 ), new THREE.MeshStandardNodeMaterial( { transparent: true, opacity: params.transparentOpacity } ) );
+				transparentMesh = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 1.8, 2 ), new TRUCE.MeshStandardNodeMaterial( { transparent: true, opacity: params.transparentOpacity } ) );
 				transparentMesh.visible = false;
 				transparentMesh.position.set( 0, 1.2, 1.5 );
 				transparentMesh.zLayer = 0;
@@ -531,13 +529,13 @@
 				bust.rotation.y = Math.PI;
 
 				const targetHeight = 2.64;
-				const sizeBox = new THREE.Box3().setFromObject( bust );
-				const size = new THREE.Vector3();
+				const sizeBox = new TRUCE.Box3().setFromObject( bust );
+				const size = new TRUCE.Vector3();
 				sizeBox.getSize( size );
 				bust.scale.setScalar( targetHeight / size.y );
 
-				const fitBox = new THREE.Box3().setFromObject( bust );
-				const center = new THREE.Vector3();
+				const fitBox = new TRUCE.Box3().setFromObject( bust );
+				const center = new TRUCE.Vector3();
 				fitBox.getCenter( center );
 				bust.position.set( bustX - center.x, - 0.7 - fitBox.min.y, bustZ - center.z + 0.1 );
 				bust.zLayer = 0;

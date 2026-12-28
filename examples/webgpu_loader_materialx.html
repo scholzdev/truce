@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - materialx loader</title>
+		<title>Truce webgpu - materialx loader</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - materialx loader">
+		<meta property="og:title" content="Truce webgpu - materialx loader">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_loader_materialx.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_loader_materialx.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			.dg .property-name {
@@ -18,10 +16,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>MaterialX Loader</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>MaterialX Loader</span>
 			</div>
 
 			<small>
@@ -32,9 +30,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -42,7 +40,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Fn, abs, fract, fwidth, length, max, saturate, smoothstep, vec4, positionWorld, float } from 'truce/tsl';
 
@@ -125,9 +123,9 @@
 			const strictInterfaceValidator = createStrictInterfaceValidator();
 
 			// Let MaterialX <image> nodes load .exr, .tif and .hdr files through their loaders.
-			THREE.DefaultLoadingManager.addHandler( /\.exr$/i, new EXRLoader() );
-			THREE.DefaultLoadingManager.addHandler( /\.tiff?$/i, new TIFFLoader() );
-			THREE.DefaultLoadingManager.addHandler( /\.hdr$/i, new HDRLoader() );
+			TRUCE.DefaultLoadingManager.addHandler( /\.exr$/i, new EXRLoader() );
+			TRUCE.DefaultLoadingManager.addHandler( /\.tiff?$/i, new TIFFLoader() );
+			TRUCE.DefaultLoadingManager.addHandler( /\.hdr$/i, new HDRLoader() );
 
 			init();
 
@@ -136,10 +134,10 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.LinearToneMapping;
+				renderer.toneMapping = TRUCE.LinearToneMapping;
 				renderer.toneMappingExposure = .5;
 				renderer.inspector = new Inspector();
 
@@ -149,15 +147,15 @@
 				renderer.setAnimationLoop( render );
 				container.appendChild( renderer.domElement );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 200 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 200 );
 				camera.position.set( 10, 10, 20 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xffffff );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xffffff );
 
 				// Ground plane
 
-				const material = new THREE.MeshBasicNodeMaterial();
+				const material = new TRUCE.MeshBasicNodeMaterial();
 
 				const grid = Fn( ( [ coord, lineWidth = float( 0.01 ), dotSize = float( 0.03 ) ] ) => {
 
@@ -192,7 +190,7 @@
 				material.colorNode = grid( positionWorld.xz, 0.007, 0.03 ).mix( baseColor, gridColor ).mul( fade( 30.0, 20.0 ) );
 				material.transparent = true;
 
-				const plane = new THREE.Mesh( new THREE.CircleGeometry( 40 ), material );
+				const plane = new TRUCE.Mesh( new TRUCE.CircleGeometry( 40 ), material );
 				plane.rotation.x = - Math.PI / 2;
 				plane.renderOrder = - 1;
 				plane.zLayer = 0;
@@ -212,7 +210,7 @@
 					.setPath( 'textures/equirectangular/' )
 					.load( 'san_giuseppe_bridge_2k.hdr', async ( texture ) => {
 
-						texture.mapping = THREE.EquirectangularReflectionMapping;
+						texture.mapping = TRUCE.EquirectangularReflectionMapping;
 
 						scene.environment = texture;
 
@@ -290,7 +288,7 @@
 				const label = materialName ? `"${materialName}"` : `"${sample}"`;
 				const errorCount = log.filter( ( entry ) => entry.severity === 'error' ).length;
 				const warningCount = log.filter( ( entry ) => entry.severity === 'warning' ).length;
-				console.groupCollapsed( `THREE.MaterialXLoader: ${errorCount} error(s), ${warningCount} warning(s) for ${label} (${sample})` );
+				console.groupCollapsed( `TRUCE.MaterialXLoader: ${errorCount} error(s), ${warningCount} warning(s) for ${label} (${sample})` );
 
 				for ( const entry of log ) {
 
@@ -309,7 +307,7 @@
 				const model = prefab.clone();
 
 				// Single-sided plane facing up with UVs running (0,0) at the front-left to (1,1) at the back-right.
-				const uvPlane = new THREE.Mesh( new THREE.PlaneGeometry( 2, 2 ) );
+				const uvPlane = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 2, 2 ) );
 				uvPlane.name = 'UV_Plane';
 				uvPlane.rotation.x = - Math.PI / 2;
 				uvPlane.position.y = 0.05;

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - geometry - minecraft</title>
+		<title>Truce webgl - geometry - minecraft</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - geometry - minecraft">
+		<meta property="og:title" content="Truce webgl - geometry - minecraft">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_geometry_minecraft.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_geometry_minecraft.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,12 +20,12 @@
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - <a href="https://www.minecraft.net/" target="_blank" rel="noopener">minecraft</a> demo. featuring <a href="https://painterlypack.net/" target="_blank" rel="noopener">painterly pack</a><br />(left click: forward, right click: backward)</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - <a href="https://www.minecraft.net/" target="_blank" rel="noopener">minecraft</a> demo. featuring <a href="https://painterlypack.net/" target="_blank" rel="noopener">painterly pack</a><br />(left click: forward, right click: backward)</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -52,7 +50,7 @@
 			const worldHalfDepth = worldDepth / 2;
 			const data = generateHeight( worldWidth, worldDepth );
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			init();
@@ -61,40 +59,40 @@
 
 				container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 20000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 20000 );
 				camera.position.y = getY( worldHalfWidth, worldHalfDepth ) * 100 + 100;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xbfd1e5 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xbfd1e5 );
 
 				// sides
 
-				const matrix = new THREE.Matrix4();
+				const matrix = new TRUCE.Matrix4();
 
-				const pxGeometry = new THREE.PlaneGeometry( 100, 100 );
+				const pxGeometry = new TRUCE.PlaneGeometry( 100, 100 );
 				pxGeometry.attributes.uv.array[ 1 ] = 0.5;
 				pxGeometry.attributes.uv.array[ 3 ] = 0.5;
 				pxGeometry.rotateY( Math.PI / 2 );
 				pxGeometry.translate( 50, 0, 0 );
 
-				const nxGeometry = new THREE.PlaneGeometry( 100, 100 );
+				const nxGeometry = new TRUCE.PlaneGeometry( 100, 100 );
 				nxGeometry.attributes.uv.array[ 1 ] = 0.5;
 				nxGeometry.attributes.uv.array[ 3 ] = 0.5;
 				nxGeometry.rotateY( - Math.PI / 2 );
 				nxGeometry.translate( - 50, 0, 0 );
 
-				const pyGeometry = new THREE.PlaneGeometry( 100, 100 );
+				const pyGeometry = new TRUCE.PlaneGeometry( 100, 100 );
 				pyGeometry.attributes.uv.array[ 5 ] = 0.5;
 				pyGeometry.attributes.uv.array[ 7 ] = 0.5;
 				pyGeometry.rotateX( - Math.PI / 2 );
 				pyGeometry.translate( 0, 50, 0 );
 
-				const pzGeometry = new THREE.PlaneGeometry( 100, 100 );
+				const pzGeometry = new TRUCE.PlaneGeometry( 100, 100 );
 				pzGeometry.attributes.uv.array[ 1 ] = 0.5;
 				pzGeometry.attributes.uv.array[ 3 ] = 0.5;
 				pzGeometry.translate( 0, 0, 50 );
 
-				const nzGeometry = new THREE.PlaneGeometry( 100, 100 );
+				const nzGeometry = new TRUCE.PlaneGeometry( 100, 100 );
 				nzGeometry.attributes.uv.array[ 1 ] = 0.5;
 				nzGeometry.attributes.uv.array[ 3 ] = 0.5;
 				nzGeometry.rotateY( Math.PI );
@@ -154,21 +152,21 @@
 				const geometry = BufferGeometryUtils.mergeGeometries( geometries );
 				geometry.computeBoundingSphere();
 
-				const texture = new THREE.TextureLoader().load( 'textures/minecraft/atlas.png' );
-				texture.colorSpace = THREE.SRGBColorSpace;
-				texture.magFilter = THREE.NearestFilter;
+				const texture = new TRUCE.TextureLoader().load( 'textures/minecraft/atlas.png' );
+				texture.colorSpace = TRUCE.SRGBColorSpace;
+				texture.magFilter = TRUCE.NearestFilter;
 
-				const mesh = new THREE.Mesh( geometry, new THREE.MeshLambertMaterial( { map: texture, side: THREE.DoubleSide } ) );
+				const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshLambertMaterial( { map: texture, side: TRUCE.DoubleSide } ) );
 				scene.add( mesh );
 
-				const ambientLight = new THREE.AmbientLight( 0xeeeeee, 3 );
+				const ambientLight = new TRUCE.AmbientLight( 0xeeeeee, 3 );
 				scene.add( ambientLight );
 
-				const directionalLight = new THREE.DirectionalLight( 0xffffff, 12 );
+				const directionalLight = new TRUCE.DirectionalLight( 0xffffff, 12 );
 				directionalLight.position.set( 1, 1, 0.5 ).normalize();
 				scene.add( directionalLight );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

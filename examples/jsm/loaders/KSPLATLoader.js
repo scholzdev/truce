@@ -70,7 +70,7 @@ const COMPRESSION_LEVELS = {
  * ```
  *
  * @augments Loader
- * @three_import import { KSPLATLoader } from 'truce/addons/loaders/KSPLATLoader.js';
+ * @truce_import import { KSPLATLoader } from 'truce/addons/loaders/KSPLATLoader.js';
  */
 class KSPLATLoader extends Loader {
 
@@ -141,7 +141,7 @@ class KSPLATLoader extends Loader {
 
 		if ( buffer.byteLength < HEADER_SIZE_BYTES ) {
 
-			throw new Error( 'THREE.KSPLATLoader: Invalid KSPLAT header.' );
+			throw new Error( 'TRUCE.KSPLATLoader: Invalid KSPLAT header.' );
 
 		}
 
@@ -151,19 +151,19 @@ class KSPLATLoader extends Loader {
 
 		if ( header.versionMajor !== CURRENT_VERSION_MAJOR || header.versionMinor < CURRENT_VERSION_MINOR ) {
 
-			throw new Error( `THREE.KSPLATLoader: Unsupported KSPLAT version ${ header.versionMajor }.${ header.versionMinor }.` );
+			throw new Error( `TRUCE.KSPLATLoader: Unsupported KSPLAT version ${ header.versionMajor }.${ header.versionMinor }.` );
 
 		}
 
 		if ( header.compressionLevel < 0 || header.compressionLevel > 2 ) {
 
-			throw new Error( `THREE.KSPLATLoader: Unsupported KSPLAT compression level ${ header.compressionLevel }.` );
+			throw new Error( `TRUCE.KSPLATLoader: Unsupported KSPLAT compression level ${ header.compressionLevel }.` );
 
 		}
 
 		if ( header.splatCount > MAX_SPLATS ) {
 
-			throw new Error( `THREE.KSPLATLoader: KSPLAT file contains too many splats (${ header.splatCount }).` );
+			throw new Error( `TRUCE.KSPLATLoader: KSPLAT file contains too many splats (${ header.splatCount }).` );
 
 		}
 
@@ -172,7 +172,7 @@ class KSPLATLoader extends Loader {
 
 		if ( bytes.byteLength < sectionDataOffset ) {
 
-			throw new Error( 'THREE.KSPLATLoader: Invalid KSPLAT section headers.' );
+			throw new Error( 'TRUCE.KSPLATLoader: Invalid KSPLAT section headers.' );
 
 		}
 
@@ -193,7 +193,7 @@ class KSPLATLoader extends Loader {
 
 			if ( shComponents === undefined ) {
 
-				throw new Error( `THREE.KSPLATLoader: Unsupported KSPLAT spherical harmonics degree ${ section.sphericalHarmonicsDegree }.` );
+				throw new Error( `TRUCE.KSPLATLoader: Unsupported KSPLAT spherical harmonics degree ${ section.sphericalHarmonicsDegree }.` );
 
 			}
 
@@ -206,7 +206,7 @@ class KSPLATLoader extends Loader {
 
 			if ( sectionBase + storageSizeBytes > bytes.byteLength ) {
 
-				throw new Error( 'THREE.KSPLATLoader: Invalid KSPLAT byte length.' );
+				throw new Error( 'TRUCE.KSPLATLoader: Invalid KSPLAT byte length.' );
 
 			}
 
@@ -240,7 +240,7 @@ class KSPLATLoader extends Loader {
 
 		if ( splatOffset !== header.splatCount ) {
 
-			throw new Error( 'THREE.KSPLATLoader: KSPLAT splat count mismatch.' );
+			throw new Error( 'TRUCE.KSPLATLoader: KSPLAT splat count mismatch.' );
 
 		}
 
@@ -426,7 +426,7 @@ function getBucketIndex( view, section, sectionBase, splatIndex, fullBucketSplat
 
 	}
 
-	throw new Error( 'THREE.KSPLATLoader: Invalid KSPLAT bucket data.' );
+	throw new Error( 'TRUCE.KSPLATLoader: Invalid KSPLAT bucket data.' );
 
 }
 

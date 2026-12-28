@@ -94,7 +94,7 @@ class IndexNode extends Node {
 
 		} else {
 
-			throw new Error( 'THREE.IndexNode: Unknown scope: ' + scope );
+			throw new Error( 'TRUCE.IndexNode: Unknown scope: ' + scope );
 
 		}
 
@@ -144,9 +144,9 @@ export const vertexIndex = /*@__PURE__*/ nodeImmutable( IndexNode, IndexNode.VER
  *
  * ```js
  * // instanceIndex will equal the current mesh's instance index between 0-499
- * const material = new THREE.MeshBasicNodeMaterial();
+ * const material = new TRUCE.MeshBasicNodeMaterial();
  * material.positionNode = vec3( instanceIndex.mod( 10 ), instanceIndex.div( 10 ), 0 );
- * const mesh = new THREE.InstancedMesh( geometry, material, 500 );
+ * const mesh = new TRUCE.InstancedMesh( geometry, material, 500 );
  * ```
  *
  * Within the compute stage, `instanceIndex` will represent the global index of a compute invocation within the 3-dimensional compute workgroup load.

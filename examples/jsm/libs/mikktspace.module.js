@@ -161,7 +161,7 @@ export function generateTangents( position, normal, texcoord ) {
 
 	if ( ! ( position instanceof Float32Array ) || ! ( normal instanceof Float32Array ) || ! ( texcoord instanceof Float32Array ) ) {
 
-		throw new TypeError( 'THREE.MikkTSpace: Expected Float32Array inputs.' );
+		throw new TypeError( 'TRUCE.MikkTSpace: Expected Float32Array inputs.' );
 
 	}
 
@@ -169,7 +169,7 @@ export function generateTangents( position, normal, texcoord ) {
 
 	if ( position.length % 9 || normal.length !== position.length || texcoord.length !== vertexCount * 2 ) {
 
-		throw new Error( 'THREE.MikkTSpace: Expected matching unindexed triangle attributes.' );
+		throw new Error( 'TRUCE.MikkTSpace: Expected matching unindexed triangle attributes.' );
 
 	}
 

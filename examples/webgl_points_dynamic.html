@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - particles - dynamic - postprocessing</title>
+		<title>Truce webgl - particles - dynamic - postprocessing</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - particles - dynamic - postprocessing">
+		<meta property="og:title" content="Truce webgl - particles - dynamic - postprocessing">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_points_dynamic.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_points_dynamic.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl dynamic particles + postprocessing<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl dynamic particles + postprocessing<br/>
 			models by <a href="https://3dwarehouse.sketchup.com/model/2c6fd128fca34052adc5f5b98d513da1" target="_blank" rel="noopener">Reallusion</a>
 			<a href="https://3dwarehouse.sketchup.com/model/f526cc4abf7cb68d76cab47c765b7255" target="_blank" rel="noopener">iClone</a>
 		</div>
@@ -22,7 +20,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -30,7 +28,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -51,7 +49,7 @@
 
 			let composer, effectFocus;
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			let stats;
@@ -62,12 +60,12 @@
 
 				const container = document.querySelector( '#container' );
 
-				camera = new THREE.PerspectiveCamera( 20, window.innerWidth / window.innerHeight, 1, 50000 );
+				camera = new TRUCE.PerspectiveCamera( 20, window.innerWidth / window.innerHeight, 1, 50000 );
 				camera.position.set( 0, 700, 7000 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000104 );
-				scene.fog = new THREE.FogExp2( 0x000104, 0.0000675 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000104 );
+				scene.fog = new TRUCE.FogExp2( 0x000104, 0.0000675 );
 
 				camera.lookAt( scene.position );
 
@@ -97,17 +95,17 @@
 				} );
 
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.autoClear = false;
 				container.appendChild( renderer.domElement );
 
-				parent = new THREE.Object3D();
+				parent = new TRUCE.Object3D();
 				scene.add( parent );
 
-				const grid = new THREE.Points( new THREE.PlaneGeometry( 15000, 15000, 64, 64 ), new THREE.PointsMaterial( { color: 0xff0000, size: 10 } ) );
+				const grid = new TRUCE.Points( new TRUCE.PlaneGeometry( 15000, 15000, 64, 64 ), new TRUCE.PointsMaterial( { color: 0xff0000, size: 10 } ) );
 				grid.position.y = - 400;
 				grid.rotation.x = - Math.PI / 2;
 				parent.add( grid );
@@ -190,17 +188,17 @@
 
 				} );
 
-				return new THREE.BufferAttribute( combined, 3 );
+				return new TRUCE.BufferAttribute( combined, 3 );
 
 			}
 
 			function createMesh( positions, scene, scale, x, y, z, color ) {
 
-				const geometry = new THREE.BufferGeometry();
+				const geometry = new TRUCE.BufferGeometry();
 				geometry.setAttribute( 'position', positions.clone() );
 				geometry.setAttribute( 'initialPosition', positions.clone() );
 
-				geometry.attributes.position.setUsage( THREE.DynamicDrawUsage );
+				geometry.attributes.position.setUsage( TRUCE.DynamicDrawUsage );
 
 				const clones = [
 
@@ -220,7 +218,7 @@
 
 					const c = ( i < clones.length - 1 ) ? 0x252525 : color;
 
-					mesh = new THREE.Points( geometry, new THREE.PointsMaterial( { size: 30, color: c } ) );
+					mesh = new TRUCE.Points( geometry, new TRUCE.PointsMaterial( { size: 30, color: c } ) );
 					mesh.scale.x = mesh.scale.y = mesh.scale.z = scale;
 
 					mesh.position.x = x + clones[ i ][ 0 ];

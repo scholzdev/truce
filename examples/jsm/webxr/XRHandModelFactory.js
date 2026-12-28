@@ -91,7 +91,7 @@ class XRHandModel extends Object3D {
  * scene.add( hand );
  * ```
  *
- * @three_import import { XRHandModelFactory } from 'truce/addons/webxr/XRHandModelFactory.js';
+ * @truce_import import { XRHandModelFactory } from 'truce/addons/webxr/XRHandModelFactory.js';
  */
 class XRHandModelFactory {
 

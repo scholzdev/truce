@@ -75,7 +75,7 @@ const USD_CAMERA_DEFAULTS = {
 /**
  * USDComposer handles scene composition from parsed USD data.
  * This includes reference resolution, variant selection, transform handling,
- * and building the Three.js scene graph.
+ * and building the Truce scene graph.
  *
  * Works with specsByPath format from USDCParser.
  */
@@ -92,12 +92,12 @@ class USDComposer {
 	}
 
 	/**
-	 * Compose a Three.js scene from parsed USD data.
+	 * Compose a Truce scene from parsed USD data.
 	 * @param {Object} parsedData - Data from USDCParser or USDAParser
 	 * @param {Object} assets - Dictionary of referenced assets (specsByPath or blob URLs)
 	 * @param {Object} variantSelections - External variant selections
 	 * @param {string} basePath - Base path for resolving relative references
-	 * @returns {Group} Three.js scene graph
+	 * @returns {Group} Truce scene graph
 	 */
 	compose( parsedData, assets = {}, variantSelections = {}, basePath = '' ) {
 
@@ -158,9 +158,9 @@ class USDComposer {
 	}
 
 	/**
-	 * Apply USD transforms to a Three.js object.
+	 * Apply USD transforms to a Truce object.
 	 * Handles xformOpOrder with proper matrix composition.
-	 * USD uses row-vector convention, Three.js uses column-vector.
+	 * USD uses row-vector convention, Truce uses column-vector.
 	 */
 	applyTransform( obj, fields, attrs = {} ) {
 
@@ -176,7 +176,7 @@ class USDComposer {
 			// Track scale for handling negative scale with rotation
 			let scaleValues = null;
 
-			// Iterate FORWARD for Three.js column-vector convention
+			// Iterate FORWARD for Truce column-vector convention
 			for ( let i = 0; i < xformOpOrder.length; i ++ ) {
 
 				const op = xformOpOrder[ i ];
@@ -249,7 +249,7 @@ class USDComposer {
 					if ( r ) {
 
 						// USD rotateXYZ: matrix = Rx * Ry * Rz
-						// Three.js Euler 'ZYX' order produces same result
+						// Truce Euler 'ZYX' order produces same result
 						const order = opName.slice( - 3 ).split( '' ).reverse().join( '' );
 						const euler = new Euler(
 							r[ 0 ] * Math.PI / 180,
@@ -941,7 +941,7 @@ class USDComposer {
 
 		}
 
-		// If it's already a Three.js Group (legacy support), clone it
+		// If it's already a Truce Group (legacy support), clone it
 		if ( referencedData.isGroup || referencedData.isObject3D ) {
 
 			return referencedData.clone();
@@ -1330,7 +1330,7 @@ class USDComposer {
 
 		}
 
-		// USD defaults axis to "Z", Three.js uses Y
+		// USD defaults axis to "Z", Truce uses Y
 		const axis = attrs[ 'axis' ] || 'Z';
 
 		if ( axis === 'X' ) {
@@ -1526,7 +1526,7 @@ class USDComposer {
 
 			if ( verticalApertureOffset !== 0 ) {
 
-				// Three.js supports only horizontal film offset directly.
+				// Truce supports only horizontal film offset directly.
 				camera.userData.verticalApertureOffset = verticalApertureOffset;
 
 			}
@@ -3529,7 +3529,7 @@ class USDComposer {
 
 			if ( thinFilmThickness !== undefined ) {
 
-				// OpenPBR uses micrometers, Three.js uses nanometers
+				// OpenPBR uses micrometers, Truce uses nanometers
 				const thicknessNm = thinFilmThickness * 1000;
 				material.iridescenceThicknessMinimum = thicknessNm;
 				material.iridescenceThicknessMaximum = thicknessNm;
@@ -4041,7 +4041,7 @@ class USDComposer {
 			if ( bindTransforms && bindTransforms.length >= ( i + 1 ) * 16 ) {
 
 				const bindMatrix = new Matrix4();
-				// USD matrices are row-major, Three.js is column-major - need to transpose
+				// USD matrices are row-major, Truce is column-major - need to transpose
 				const m = bindTransforms.slice( i * 16, ( i + 1 ) * 16 );
 				bindMatrix.set(
 					m[ 0 ], m[ 4 ], m[ 8 ], m[ 12 ],
@@ -4220,7 +4220,7 @@ class USDComposer {
 
 			if ( geomBindTransform && geomBindTransform.length === 16 ) {
 
-				// USD matrices are row-major, Three.js is column-major - need to transpose
+				// USD matrices are row-major, Truce is column-major - need to transpose
 				const m = geomBindTransform;
 				bindMatrix.set(
 					m[ 0 ], m[ 4 ], m[ 8 ], m[ 12 ],
@@ -4329,7 +4329,7 @@ class USDComposer {
 					keyframeTimes.push( times[ i ] / this.fps );
 
 					const r = values[ i ];
-					// USD rotateXYZ: matrix = Rx * Ry * Rz, use 'ZYX' order in Three.js
+					// USD rotateXYZ: matrix = Rx * Ry * Rz, use 'ZYX' order in Truce
 					tempEuler.set(
 						r[ 0 ] * Math.PI / 180,
 						r[ 1 ] * Math.PI / 180,
@@ -4445,7 +4445,7 @@ class USDComposer {
 
 					const t = times[ i ] / this.fps;
 
-					// USD matrices are row-major, Three.js is column-major
+					// USD matrices are row-major, Truce is column-major
 					matrix.set(
 						m[ 0 ], m[ 4 ], m[ 8 ], m[ 12 ],
 						m[ 1 ], m[ 5 ], m[ 9 ], m[ 13 ],
@@ -4527,7 +4527,7 @@ class USDComposer {
 					keyframeTimes.push( times[ t ] / this.fps );
 
 					// USD GfQuatf stores imaginary (x,y,z) first, then real (w)
-					// This matches Three.js quaternion order (x,y,z,w)
+					// This matches Truce quaternion order (x,y,z,w)
 					const x = quatData[ jointIdx * 4 + 0 ];
 					const y = quatData[ jointIdx * 4 + 1 ];
 					const z = quatData[ jointIdx * 4 + 2 ];

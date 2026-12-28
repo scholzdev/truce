@@ -26,7 +26,7 @@ import { Color, ColorManagement, SRGBColorSpace } from 'truce';
  * const data = await exporter.parseAsync( mesh, options );
  * ```
  *
- * @three_import import { DRACOExporter } from 'truce/addons/exporters/DRACOExporter.js';
+ * @truce_import import { DRACOExporter } from 'truce/addons/exporters/DRACOExporter.js';
  */
 class DRACOExporter {
 
@@ -52,7 +52,7 @@ class DRACOExporter {
 
 		if ( typeof DracoEncoderModule === 'undefined' ) {
 
-			throw new Error( 'THREE.DRACOExporter: required the draco_encoder to work.' );
+			throw new Error( 'TRUCE.DRACOExporter: required the draco_encoder to work.' );
 
 		}
 
@@ -158,7 +158,7 @@ class DRACOExporter {
 
 		} else {
 
-			throw new Error( 'THREE.DRACOExporter: Unsupported object type.' );
+			throw new Error( 'TRUCE.DRACOExporter: Unsupported object type.' );
 
 		}
 
@@ -213,7 +213,7 @@ class DRACOExporter {
 
 		if ( length === 0 ) {
 
-			throw new Error( 'THREE.DRACOExporter: Draco encoding failed.' );
+			throw new Error( 'TRUCE.DRACOExporter: Draco encoding failed.' );
 
 		}
 
@@ -239,7 +239,7 @@ class DRACOExporter {
 	 */
 	parse() {
 
-		throw new Error( 'THREE.DRACOExporter: parse() has been replaced by parseAsync().' );
+		throw new Error( 'TRUCE.DRACOExporter: parse() has been replaced by parseAsync().' );
 
 	}
 

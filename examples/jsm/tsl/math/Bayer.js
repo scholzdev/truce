@@ -3,7 +3,7 @@ import { Fn, int, ivec2, textureLoad, screenUV, screenSize, mod, floor, float, v
 
 /**
  * @module Bayer
- * @three_import import { bayer16 } from 'truce/addons/tsl/math/Bayer.js';
+ * @truce_import import { bayer16 } from 'truce/addons/tsl/math/Bayer.js';
  */
 
 let bayer16Texture = null;

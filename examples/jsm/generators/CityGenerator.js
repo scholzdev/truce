@@ -24,7 +24,7 @@ import { bumpNormal } from './city/CityGeneratorUtils.js';
 /**
  * Lays out a grid of city blocks and fills each lot with a {@link SkyscraperGenerator}
  * tower of its own seed, height and footprint, optionally on raised sidewalk
- * slabs (curbs). Returns a `THREE.Group` ready to add to a scene.
+ * slabs (curbs). Returns a `TRUCE.Group` ready to add to a scene.
  *
  * Pass a building material to dress the towers; the sidewalks dress themselves
  * via {@link SidewalkGenerator}. The layout is exposed as

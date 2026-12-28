@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - buffer geometry custom attributes - particles</title>
+		<title>Truce webgl - buffer geometry custom attributes - particles</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - buffer geometry custom attributes - particles">
+		<meta property="og:title" content="Truce webgl - buffer geometry custom attributes - particles">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_buffergeometry_custom_attributes_particles.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_buffergeometry_custom_attributes_particles.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - buffergeometry custom attributes - particles</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - buffergeometry custom attributes - particles</div>
 
 		<script type="x-shader/x-vertex" id="vertexshader">
 
@@ -53,7 +51,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -61,7 +59,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -75,24 +73,24 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 300;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				uniforms = {
 
-					pointTexture: { value: new THREE.TextureLoader().load( 'textures/sprites/spark1.png' ) }
+					pointTexture: { value: new TRUCE.TextureLoader().load( 'textures/sprites/spark1.png' ) }
 
 				};
 
-				const shaderMaterial = new THREE.ShaderMaterial( {
+				const shaderMaterial = new TRUCE.ShaderMaterial( {
 
 					uniforms: uniforms,
 					vertexShader: document.getElementById( 'vertexshader' ).textContent,
 					fragmentShader: document.getElementById( 'fragmentshader' ).textContent,
 
-					blending: THREE.AdditiveBlending,
+					blending: TRUCE.AdditiveBlending,
 					depthTest: false,
 					transparent: true,
 					vertexColors: true
@@ -102,13 +100,13 @@
 
 				const radius = 200;
 
-				geometry = new THREE.BufferGeometry();
+				geometry = new TRUCE.BufferGeometry();
 
 				const positions = [];
 				const colors = [];
 				const sizes = [];
 
-				const color = new THREE.Color();
+				const color = new TRUCE.Color();
 
 				for ( let i = 0; i < particles; i ++ ) {
 
@@ -124,15 +122,15 @@
 
 				}
 
-				geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'color', new THREE.Float32BufferAttribute( colors, 3 ) );
-				geometry.setAttribute( 'size', new THREE.Float32BufferAttribute( sizes, 1 ).setUsage( THREE.DynamicDrawUsage ) );
+				geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors, 3 ) );
+				geometry.setAttribute( 'size', new TRUCE.Float32BufferAttribute( sizes, 1 ).setUsage( TRUCE.DynamicDrawUsage ) );
 
-				particleSystem = new THREE.Points( geometry, shaderMaterial );
+				particleSystem = new TRUCE.Points( geometry, shaderMaterial );
 
 				scene.add( particleSystem );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

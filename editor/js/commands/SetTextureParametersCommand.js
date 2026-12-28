@@ -6,7 +6,7 @@ class SetTextureParametersCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Texture} texture
+	 * @param {TRUCE.Texture} texture
 	 * @param {Object} newParameters
 	 * @constructor
 	 */

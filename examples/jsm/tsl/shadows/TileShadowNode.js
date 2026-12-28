@@ -49,7 +49,7 @@ class LwLight extends Object3D {
  *
  * @class
  * @augments ShadowBaseNode
- * @three_import import { TileShadowNode } from 'truce/addons/tsl/shadows/TileShadowNode.js';
+ * @truce_import import { TileShadowNode } from 'truce/addons/tsl/shadows/TileShadowNode.js';
  */
 class TileShadowNode extends ShadowBaseNode {
 
@@ -325,7 +325,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		if ( light.isPointLight !== true && shadowType === VSMShadowMap ) {
 
-			console.warn( 'THREE.TileShadowNode: VSM shadow map is not supported yet.' );
+			console.warn( 'TRUCE.TileShadowNode: VSM shadow map is not supported yet.' );
 			// this.vsmPass( renderer );
 
 		}

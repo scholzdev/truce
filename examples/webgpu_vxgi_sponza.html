@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - VXGI (Sponza)</title>
+		<title>Truce webgpu - VXGI (Sponza)</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - voxel GI (Sponza)">
+		<meta property="og:title" content="Truce webgpu - voxel GI (Sponza)">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_vxgi_sponza.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_vxgi_sponza.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>VXGI (Sponza)</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>VXGI (Sponza)</span>
 			</div>
 
 			<small>Diffuse global illumination using Voxel Cone Tracing. WASD to move, mouse to look.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, mrt, normalView, velocity, vec3, vec4, packNormalToRGB, unpackRGBToNormal, sample, screenUV, builtinIndirectDiffuseContext } from 'truce/tsl';
 			import { vxgi } from 'truce/addons/lighting/vxgi/VXGINode.js';
 			import { traa } from 'truce/addons/tsl/display/TRAANode.js';
@@ -53,11 +51,11 @@
 			let camera, scene, renderer, renderPipeline, controls, timer;
 			let dirLight = null, sky = null;
 
-			const sun = new THREE.Vector3();
+			const sun = new TRUCE.Vector3();
 
-			const _box = new THREE.Box3();
-			const _size = new THREE.Vector3();
-			const _center = new THREE.Vector3();
+			const _box = new TRUCE.Box3();
+			const _size = new TRUCE.Vector3();
+			const _center = new TRUCE.Vector3();
 
 			if ( WebGPU.isAvailable() === false ) {
 
@@ -71,13 +69,13 @@
 
 			async function init() {
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 1000 );
 				camera.position.set( - 10.25, 4.99, 0.40 );
 				camera.rotation.set( 1.6505, - 1.5008, 1.6507 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				sky = new SkyMesh();
 				sky.scale.setScalar( 450000 );
@@ -87,12 +85,12 @@
 				sky.zLayer = 0;
 				scene.add( sky );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				// renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.shadowMap.enabled = true;
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 1.0;
 				renderer.inspector = new Inspector();
 
@@ -143,7 +141,7 @@
 				const targetY = modelCenter.y + modelSize.y * 0.2;
 				const lightBaseDistance = Math.max( modelSize.x, modelSize.z );
 
-				dirLight = new THREE.DirectionalLight( 0xfff2dc, 100.0 );
+				dirLight = new TRUCE.DirectionalLight( 0xfff2dc, 100.0 );
 				dirLight.target.position.set( modelCenter.x, targetY, modelCenter.z );
 				scene.add( dirLight.target );
 				dirLight.castShadow = true;
@@ -160,17 +158,17 @@
 				// A subtle ambient light fills areas that end up too dark.
 				// The respective irradiance is modulated by the AO of the GI pass.
 
-				const ambientLight = new THREE.AmbientLight( 0xffffff, 0.5 );
+				const ambientLight = new TRUCE.AmbientLight( 0xffffff, 0.5 );
 				scene.add( ambientLight );
 
 
 				// post processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				// pre-pass
 
-				const prePass = pass( scene, camera, { type: THREE.UnsignedByteType } );
+				const prePass = pass( scene, camera, { type: TRUCE.UnsignedByteType } );
 				prePass.name = 'Pre-Pass';
 				prePass.transparent = false;
 
@@ -189,8 +187,8 @@
 				const prePassVelocity = prePass.getTextureNode( 'velocity' ).toInspector( 'Velocity' );
 
 				const velocityTexture = prePass.getTexture( 'velocity' );
-				velocityTexture.type = THREE.HalfFloatType;
-				velocityTexture.format = THREE.RGFormat;
+				velocityTexture.type = TRUCE.HalfFloatType;
+				velocityTexture.format = TRUCE.RGFormat;
 
 				// gi
 
@@ -223,8 +221,8 @@
 
 				function updateLightPosition() {
 
-					const elevation = THREE.MathUtils.degToRad( params.lightElevation );
-					const azimuth = THREE.MathUtils.degToRad( params.lightAzimuth );
+					const elevation = TRUCE.MathUtils.degToRad( params.lightElevation );
+					const azimuth = TRUCE.MathUtils.degToRad( params.lightAzimuth );
 
 					sun.setFromSphericalCoords( 1, Math.PI / 2 - elevation, azimuth );
 					sky.sunPosition.value.copy( sun );

@@ -12,7 +12,7 @@ import { mergeGeometries } from './BufferGeometryUtils.js';
 /**
  * Utility class for LDraw models.
  *
- * @three_import import { LDrawUtils } from 'truce/addons/utils/LDrawUtils.js';
+ * @truce_import import { LDrawUtils } from 'truce/addons/utils/LDrawUtils.js';
  */
 class LDrawUtils {
 

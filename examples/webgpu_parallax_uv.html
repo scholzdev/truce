@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - parallax uv</title>
+		<title>Truce webgpu - parallax uv</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - parallax uv">
+		<meta property="og:title" content="Truce webgpu - parallax uv">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_parallax_uv.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_parallax_uv.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Parallax UV</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Parallax UV</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { texture, parallaxUV, blendOverlay, uv, normalMap, uniform } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -56,11 +54,11 @@
 
 				// scene
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// camera
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, .1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, .1, 100 );
 				camera.position.set( 15, 7, 15 );
 
 				// environment
@@ -68,7 +66,7 @@
 				const environmentTexture = await new HDRLoader()
 					.loadAsync( './textures/equirectangular/752-hdri-skies-com_1k.hdr' );
 
-				environmentTexture.mapping = THREE.EquirectangularReflectionMapping;
+				environmentTexture.mapping = TRUCE.EquirectangularReflectionMapping;
 
 
 				scene.environment = environmentTexture;
@@ -77,34 +75,34 @@
 
 				// textures
 
-				const loader = new THREE.TextureLoader();
+				const loader = new TRUCE.TextureLoader();
 
 				const topTexture = await loader.loadAsync( 'textures/ambientcg/Ice002_1K-JPG_Color.jpg' );
-				topTexture.colorSpace = THREE.SRGBColorSpace;
-				topTexture.wrapS = THREE.RepeatWrapping;
-				topTexture.wrapT = THREE.RepeatWrapping;
+				topTexture.colorSpace = TRUCE.SRGBColorSpace;
+				topTexture.wrapS = TRUCE.RepeatWrapping;
+				topTexture.wrapT = TRUCE.RepeatWrapping;
 
 				const roughnessTexture = await loader.loadAsync( 'textures/ambientcg/Ice002_1K-JPG_Roughness.jpg' );
-				roughnessTexture.colorSpace = THREE.NoColorSpace;
-				roughnessTexture.wrapS = THREE.RepeatWrapping;
-				roughnessTexture.wrapT = THREE.RepeatWrapping;
+				roughnessTexture.colorSpace = TRUCE.NoColorSpace;
+				roughnessTexture.wrapS = TRUCE.RepeatWrapping;
+				roughnessTexture.wrapT = TRUCE.RepeatWrapping;
 
 				const normalTexture = await loader.loadAsync( 'textures/ambientcg/Ice002_1K-JPG_NormalGL.jpg' );
-				normalTexture.colorSpace = THREE.NoColorSpace;
-				normalTexture.wrapS = THREE.RepeatWrapping;
-				normalTexture.wrapT = THREE.RepeatWrapping;
+				normalTexture.colorSpace = TRUCE.NoColorSpace;
+				normalTexture.wrapS = TRUCE.RepeatWrapping;
+				normalTexture.wrapT = TRUCE.RepeatWrapping;
 
 				const displaceTexture = await loader.loadAsync( 'textures/ambientcg/Ice002_1K-JPG_Displacement.jpg' );
-				displaceTexture.colorSpace = THREE.NoColorSpace;
-				displaceTexture.wrapS = THREE.RepeatWrapping;
-				displaceTexture.wrapT = THREE.RepeatWrapping;
+				displaceTexture.colorSpace = TRUCE.NoColorSpace;
+				displaceTexture.wrapS = TRUCE.RepeatWrapping;
+				displaceTexture.wrapT = TRUCE.RepeatWrapping;
 
 				//
 
 				const bottomTexture = await loader.loadAsync( 'textures/ambientcg/Ice003_1K-JPG_Color.jpg' );
-				bottomTexture.colorSpace = THREE.SRGBColorSpace;
-				bottomTexture.wrapS = THREE.RepeatWrapping;
-				bottomTexture.wrapT = THREE.RepeatWrapping;
+				bottomTexture.colorSpace = TRUCE.SRGBColorSpace;
+				bottomTexture.wrapS = TRUCE.RepeatWrapping;
+				bottomTexture.wrapT = TRUCE.RepeatWrapping;
 
 				// parallax effect
 
@@ -121,26 +119,26 @@
 
 				// material
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 				material.colorNode = iceNode.mul( 5 ); // increase the color intensity to 5 ( contrast )
 				material.roughnessNode = texture( roughnessTexture, scaledUV );
 				material.normalNode = normalMap( texture( normalTexture, scaledUV ) );
 				material.metalness = 0;
 
-				const geometry = new THREE.CircleGeometry( 25, 64 );
+				const geometry = new TRUCE.CircleGeometry( 25, 64 );
 
-				const ground = new THREE.Mesh( geometry, material );
+				const ground = new TRUCE.Mesh( geometry, material );
 				ground.rotateX( - Math.PI / 2 );
 				ground.zLayer = 0;
 				scene.add( ground );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ReinhardToneMapping;
+				renderer.toneMapping = TRUCE.ReinhardToneMapping;
 				renderer.toneMappingExposure = 6;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );

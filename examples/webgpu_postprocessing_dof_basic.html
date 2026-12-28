@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - postprocessing dof - basic</title>
+		<title>Truce webgpu - postprocessing dof - basic</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - postprocessing dof - basic">
+		<meta property="og:title" content="Truce webgpu - postprocessing dof - basic">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_dof_basic.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_dof_basic.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>DoF Basic</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>DoF Basic</span>
 			</div>
 
 			<small>
@@ -29,9 +27,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -39,7 +37,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { mix, pass, renderOutput, smoothstep, uniform, vec3 } from 'truce/tsl';
 			import { boxBlur } from 'truce/addons/tsl/display/boxBlur.js';
 			import { fxaa } from 'truce/addons/tsl/display/FXAANode.js';
@@ -54,15 +52,15 @@
 
 			let camera, controls, scene, timer, renderer, model, mixer, raycaster, renderPipeline;
 
-			const pointerCoords = new THREE.Vector2();
-			const focusPoint = new THREE.Vector3( 1, 1.75, - 0.4 );
+			const pointerCoords = new TRUCE.Vector2();
+			const focusPoint = new TRUCE.Vector3( 1, 1.75, - 0.4 );
 			const focusPointView = uniform( vec3() );
 
 			init();
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( - 6, 5, 6 );
 
 				controls = new OrbitControls( camera );
@@ -70,12 +68,12 @@
 				controls.enableDamping = true;
 				controls.update();
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x90D5FF );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x90D5FF );
 
-				raycaster = new THREE.Raycaster();
+				raycaster = new TRUCE.Raycaster();
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 
 				const dracoLoader = new DRACOLoader();
 				dracoLoader.setDecoderPath( DRACO_GLTF_CONFIG );
@@ -88,7 +86,7 @@
 				model.zLayer = 0;
 				scene.add( model );
 
-				mixer = new THREE.AnimationMixer( model );
+				mixer = new TRUCE.AnimationMixer( model );
 				const action = mixer.clipAction( gltf.animations[ 0 ] );
 				action.play();
 
@@ -96,23 +94,23 @@
 
 				const hdrLoader = new UltraHDRLoader();
 				const envMap = await hdrLoader.loadAsync( 'textures/equirectangular/spruit_sunrise_2k.hdr.jpg' );
-				envMap.mapping = THREE.EquirectangularReflectionMapping;
+				envMap.mapping = TRUCE.EquirectangularReflectionMapping;
 				scene.environmentRotation.y = Math.PI * - 0.5;
 				scene.environment = envMap;
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.inspector = new Inspector();
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				document.body.appendChild( renderer.domElement );
 
 				// post processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputColorTransform = false;
 
 				// DOF uniforms

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Shadows - Fake</title>
+    <title>Truce - Shadows - Fake</title>
     <style>
     html, body {
         margin: 0;
@@ -23,51 +23,51 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 45;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 100;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( 0, 10, 20 );
 	camera.lookAt( 0, 0, 0 );
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'white' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'white' );
 
-	const loader = new THREE.TextureLoader();
+	const loader = new TRUCE.TextureLoader();
 
 	{
 
 		const planeSize = 40;
 
 		const texture = loader.load( 'resources/images/checker.png' );
-		texture.wrapS = THREE.RepeatWrapping;
-		texture.wrapT = THREE.RepeatWrapping;
-		texture.magFilter = THREE.NearestFilter;
-		texture.colorSpace = THREE.SRGBColorSpace;
+		texture.wrapS = TRUCE.RepeatWrapping;
+		texture.wrapT = TRUCE.RepeatWrapping;
+		texture.magFilter = TRUCE.NearestFilter;
+		texture.colorSpace = TRUCE.SRGBColorSpace;
 		const repeats = planeSize / 2;
 		texture.repeat.set( repeats, repeats );
 
-		const planeGeo = new THREE.PlaneGeometry( planeSize, planeSize );
-		const planeMat = new THREE.MeshBasicMaterial( {
+		const planeGeo = new TRUCE.PlaneGeometry( planeSize, planeSize );
+		const planeMat = new TRUCE.MeshBasicMaterial( {
 			map: texture,
-			side: THREE.DoubleSide,
+			side: TRUCE.DoubleSide,
 		} );
 		planeMat.color.setRGB( 1.5, 1.5, 1.5 );
-		const mesh = new THREE.Mesh( planeGeo, planeMat );
+		const mesh = new TRUCE.Mesh( planeGeo, planeMat );
 		mesh.rotation.x = Math.PI * - .5;
 		scene.add( mesh );
 
@@ -80,29 +80,29 @@ function main() {
 		const sphereRadius = 1;
 		const sphereWidthDivisions = 32;
 		const sphereHeightDivisions = 16;
-		const sphereGeo = new THREE.SphereGeometry( sphereRadius, sphereWidthDivisions, sphereHeightDivisions );
+		const sphereGeo = new TRUCE.SphereGeometry( sphereRadius, sphereWidthDivisions, sphereHeightDivisions );
 
 		const planeSize = 1;
-		const shadowGeo = new THREE.PlaneGeometry( planeSize, planeSize );
+		const shadowGeo = new TRUCE.PlaneGeometry( planeSize, planeSize );
 
 		const numSpheres = 15;
 		for ( let i = 0; i < numSpheres; ++ i ) {
 
 			// make a base for the shadow and the sphere.
 			// so they move together.
-			const base = new THREE.Object3D();
+			const base = new TRUCE.Object3D();
 			scene.add( base );
 
 			// add the shadow to the base
 			// note: we make a new material for each sphere
 			// so we can set that sphere's material transparency
 			// separately.
-			const shadowMat = new THREE.MeshBasicMaterial( {
+			const shadowMat = new TRUCE.MeshBasicMaterial( {
 				map: shadowTexture,
 				transparent: true, // so we can see the ground
 				depthWrite: false, // so we don't have to sort
 			} );
-			const shadowMesh = new THREE.Mesh( shadowGeo, shadowMat );
+			const shadowMesh = new TRUCE.Mesh( shadowGeo, shadowMat );
 			shadowMesh.position.y = 0.001; // so we're above the ground slightly
 			shadowMesh.rotation.x = Math.PI * - .5;
 			const shadowSize = sphereRadius * 4;
@@ -111,9 +111,9 @@ function main() {
 
 			// add the sphere to the base
 			const u = i / numSpheres;
-			const sphereMat = new THREE.MeshPhongMaterial();
+			const sphereMat = new TRUCE.MeshPhongMaterial();
 			sphereMat.color.setHSL( u, 1, .75 );
-			const sphereMesh = new THREE.Mesh( sphereGeo, sphereMat );
+			const sphereMesh = new TRUCE.Mesh( sphereGeo, sphereMat );
 			sphereMesh.position.set( 0, sphereRadius + 2, 0 );
 			base.add( sphereMesh );
 
@@ -129,7 +129,7 @@ function main() {
 		const skyColor = 0xB1E1FF; // light blue
 		const groundColor = 0xB97A20; // brownish orange
 		const intensity = 0.75;
-		const light = new THREE.HemisphereLight( skyColor, groundColor, intensity );
+		const light = new TRUCE.HemisphereLight( skyColor, groundColor, intensity );
 		scene.add( light );
 
 	}
@@ -138,7 +138,7 @@ function main() {
 
 		const color = 0xFFFFFF;
 		const intensity = 2.5;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( 0, 10, 5 );
 		light.target.position.set( - 5, 0, 0 );
 		scene.add( light );
@@ -193,9 +193,9 @@ function main() {
 			// yOff is a value that goes from 0 to 1
 			const yOff = Math.abs( Math.sin( time * 2 + ndx ) );
 			// move the sphere up and down
-			sphereMesh.position.y = y + THREE.MathUtils.lerp( - 2, 2, yOff );
+			sphereMesh.position.y = y + TRUCE.MathUtils.lerp( - 2, 2, yOff );
 			// fade the shadow as the sphere goes up
-			shadowMesh.material.opacity = THREE.MathUtils.lerp( 1, .25, yOff );
+			shadowMesh.material.opacity = TRUCE.MathUtils.lerp( 1, .25, yOff );
 
 		} );
 

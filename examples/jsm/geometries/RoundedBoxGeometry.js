@@ -43,13 +43,13 @@ function getUv( faceDirVector, normal, uvAxis, projectionAxis, radius, sideLengt
  *
  * ```js
  * const geometry = new RoundedBoxGeometry();
- * const material = new THREE.MeshStandardMaterial( { color: 0x00ff00 } );
- * const cube = new THREE.Mesh( geometry, material );
+ * const material = new TRUCE.MeshStandardMaterial( { color: 0x00ff00 } );
+ * const cube = new TRUCE.Mesh( geometry, material );
  * scene.add( cube );
  * ```
  *
  * @augments BoxGeometry
- * @three_import import { RoundedBoxGeometry } from 'truce/addons/geometries/RoundedBoxGeometry.js';
+ * @truce_import import { RoundedBoxGeometry } from 'truce/addons/geometries/RoundedBoxGeometry.js';
  */
 class RoundedBoxGeometry extends BoxGeometry {
 

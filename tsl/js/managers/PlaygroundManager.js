@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { formatCode } from '../code/CodeFormatter.js';
 import { parseScript, isStandardModule, resolvePath } from '../code/CodeRunner.js';
 import { compressString, decompressString } from '../utils/GuideUtils.js';
@@ -861,7 +861,7 @@ class PlaygroundManager {
 		const encoded = await compressString( JSON.stringify( {
 			tabs: persistTabs
 		} ) );
-		const release = THREE.REVISION;
+		const release = TRUCE.REVISION;
 		const newHash = 'playground=' + encoded + ( release ? '&release=' + release : '' );
 
 		this.guide.lastHandledHash = newHash;

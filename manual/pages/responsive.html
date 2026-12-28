@@ -3,9 +3,7 @@
     <title>Responsive Design</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Responsive Design">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Responsive Design">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,14 +24,14 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>This is the second article in a series of articles about three.js.
+          <p>This is the second article in a series of articles about Truce.
 The first article was <a href="fundamentals.html">about fundamentals</a>.
 If you haven't read that yet you might want to start there.</p>
-<p>This article is about how to make your three.js app be responsive
+<p>This article is about how to make your Truce app be responsive
 to any situation. Making a webpage responsive generally refers
 to the page displaying well on different sized displays from
 desktops to tablets to phones.</p>
-<p>For three.js there are even more situations to consider. For
+<p>For Truce there are even more situations to consider. For
 example, a 3D editor with controls on the left, right, top, or
 bottom is something we might want to handle. A live diagram
 in the middle of a document is another example.</p>
@@ -69,9 +67,9 @@ default display mode is <code class="notranslate" translate="no">inline</code>. 
 elements can end up adding whitespace to what is displayed. By
 setting the canvas to <code class="notranslate" translate="no">block</code> that issue goes away.</p>
 <p>Here's the result</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive-no-resize.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/responsive-no-resize.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive-no-resize.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/responsive-no-resize.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -80,11 +78,11 @@ problems. One our cubes are stretched. They are not cubes they
 are more like boxes. Too tall or too wide. Open the
 example in its own window and resize it. You'll see how
 the cubes get stretched wide and tall.</p>
-<p><img src="../resources/images/resize-incorrect-aspect.png" width="407" class="threejs_center nobg"></p>
+<p><img src="../resources/images/resize-incorrect-aspect.png" width="407" class="truce_center nobg"></p>
 <p>The second problem is they look low resolution or blocky and
 blurry. Stretch the window really large and you'll really see
 the issue.</p>
-<p><img src="../resources/images/resize-low-res.png" class="threejs_center nobg"></p>
+<p><img src="../resources/images/resize-low-res.png" class="truce_center nobg"></p>
 <p>Let's fix the stretchy problem first. To do that we need
 to set the aspect of the camera to the aspect of the canvas's
 display size. We can do that by looking at the canvas's
@@ -100,16 +98,16 @@ display size. We can do that by looking at the canvas's
   ...
 </pre>
 <p>Now the cubes should stop being distorted.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive-update-camera.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/responsive-update-camera.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive-update-camera.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/responsive-update-camera.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>Open the example in a separate window and resize the window
 and you should see the cubes are no longer stretched tall or wide.
 They stay the correct aspect regardless of window size.</p>
-<p><img src="../resources/images/resize-correct-aspect.png" width="407" class="threejs_center nobg"></p>
+<p><img src="../resources/images/resize-correct-aspect.png" width="407" class="truce_center nobg"></p>
 <p>Now let's fix the blockiness.</p>
 <p>Canvas elements have 2 sizes. One size is the size the canvas is displayed
 on the page. That's what we set with CSS. The other size is the
@@ -119,7 +117,7 @@ CSS we might display as 400x200 pixels.</p>
 <pre class="prettyprint showlinemods notranslate lang-html" translate="no">&lt;img src="some128x64image.jpg" style="width:400px; height:200px"&gt;
 </pre>
 <p>A canvas's internal size, its resolution, is often called its drawingbuffer size.
-In three.js we can set the canvas's drawingbuffer size by calling <code class="notranslate" translate="no">renderer.setSize</code>.
+In Truce we can set the canvas's drawingbuffer size by calling <code class="notranslate" translate="no">renderer.setSize</code>.
 What size should we pick? The most obvious answer is "the same size the canvas is displayed".
 Again, to do that we can look at the canvas's <code class="notranslate" translate="no">clientWidth</code> and <code class="notranslate" translate="no">clientHeight</code>
 properties.</p>
@@ -144,7 +142,7 @@ pass in the new width and height. It's important to pass <code class="notranslat
 <code class="notranslate" translate="no">renderer.setSize</code> by default sets the canvas's CSS size but doing so is not
 what we want. We want the browser to continue to work how it does for all other
 elements which is to use CSS to determine the display size of the element. We don't
-want canvases used by three to be different than other elements.</p>
+want canvases used by Truce to be different than other elements.</p>
 <p>Note that our function returns true if the canvas was resized. We can use
 this to check if there are other things we should update. Let's modify
 our render loop to use the new function</p>
@@ -162,30 +160,30 @@ our render loop to use the new function</p>
 <p>Since the aspect is only going to change if the canvas's display size
 changed we only set the camera's aspect if <code class="notranslate" translate="no">resizeRendererToDisplaySize</code>
 returns <code class="notranslate" translate="no">true</code>.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/responsive.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/responsive.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>It should now render with a resolution that matches the display
 size of the canvas.</p>
 <p>To make the point about letting CSS handle the resizing let's take
-our code and put it in a <a href="../examples/threejs-responsive.js">separate <code class="notranslate" translate="no">.js</code> file</a>.
+our code and put it in a <a href="../examples/truce-responsive.js">separate <code class="notranslate" translate="no">.js</code> file</a>.
 Here then are a few more examples where we let CSS choose the size and notice we had
 to change zero code for them to work.</p>
 <p>Let's put our cubes in the middle of a paragraph of text.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive-paragraph.html&amp;startPane=html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/responsive-paragraph.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive-paragraph.html&amp;startPane=html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/responsive-paragraph.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>and here's our same code used in an editor style layout
 where the control area on the right can be resized.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive-editor.html&amp;startPane=html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/responsive-editor.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive-editor.html&amp;startPane=html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/responsive-editor.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -200,7 +198,7 @@ CSS pixels to set the sizes which are supposed to be the same
 regardless of how high res the display is. The browser
 will just render text with more detail but the
 same physical size.</p>
-<p>There are various ways to handle HD-DPI with three.js.</p>
+<p>There are various ways to handle HD-DPI with Truce.</p>
 <p>The first one is just not to do anything special. This
 is arguably the most common. Rendering 3D graphics
 takes a lot of GPU processing power. Mobile GPUs have
@@ -213,13 +211,13 @@ the rendering.</p>
 <p>Computing 9x the pixels is a lot of work so if we just
 leave the code as it is we'll compute 1x the pixels and the
 browser will just draw it at 3x the size (3x by 3x = 9x pixels).</p>
-<p>For any heavy three.js app that's probably what you want
+<p>For any heavy Truce app that's probably what you want
 otherwise you're likely to get a slow framerate.</p>
 <p>That said if you actually do want to render at the resolution
-of the device there are a couple of ways to do this in three.js.</p>
-<p>One is to tell three.js a resolution multiplier using <code class="notranslate" translate="no">renderer.setPixelRatio</code>.
+of the device there are a couple of ways to do this in Truce.</p>
+<p>One is to tell Truce a resolution multiplier using <code class="notranslate" translate="no">renderer.setPixelRatio</code>.
 You ask the browser what the multiplier is from CSS pixels to device pixels
-and pass that to three.js</p>
+and pass that to Truce</p>
 <pre class="prettyprint showlinemods notranslate notranslate" translate="no"> renderer.setPixelRatio(window.devicePixelRatio);
 </pre><p>After that any calls to <code class="notranslate" translate="no">renderer.setSize</code> will magically
 use the size you request multiplied by whatever pixel ratio
@@ -238,19 +236,19 @@ you passed in. <strong>This is strongly NOT RECOMMENDED</strong>. See below</p>
     }
 </pre>
 <p>This second way is objectively better. Why? Because it means I get what I ask for.
-There are many cases when using three.js where we need to know the actual
+There are many cases when using Truce where we need to know the actual
 size of the canvas's drawingBuffer. For example when making a post processing filter,
 or if we are making a shader that accesses <code class="notranslate" translate="no">gl_FragCoord</code>, if we are making
 a screenshot, or reading pixels for GPU picking, for drawing into a 2D canvas,
 etc... There are many cases where if we use <code class="notranslate" translate="no">setPixelRatio</code> then our actual size will be different
 than the size we requested and we'll have to guess when to use the size
-we asked for and when to use the size three.js is actually using.
+we asked for and when to use the size Truce is actually using.
 By doing it ourselves we always know the size being used is the size we requested.
 There is no special case where magic is happening behind the scenes.</p>
 <p>Here's an example using the code above.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive-hd-dpi.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/responsive-hd-dpi.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/responsive-hd-dpi.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/responsive-hd-dpi.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -289,7 +287,7 @@ width × height) so the buffer remains within safe bounds.</p>
     }
 </pre>
 <p>This article covered a very basic but fundamental topic. Next up lets quickly
-<a href="primitives.html">go over the basic primitives that three.js provides</a>.</p>
+<a href="primitives.html">go over the basic primitives that Truce provides</a>.</p>
         </div>
       </div>
     </div>

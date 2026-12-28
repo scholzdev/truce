@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js WebGL 2 - Uniform Buffer Objects</title>
+		<title>Truce WebGL 2 - Uniform Buffer Objects</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js WebGL 2 - Uniform Buffer Objects">
+		<meta property="og:title" content="Truce WebGL 2 - Uniform Buffer Objects">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_ubo.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_ubo.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - Uniform Buffer Objects
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - Uniform Buffer Objects
 		</div>
 		<div id="container"></div>
 
@@ -180,7 +178,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -190,7 +188,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			let camera, scene, renderer, timer;
 
@@ -200,46 +198,46 @@
 
 				const container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 0, 0, 25 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				camera.lookAt( scene.position );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				// geometry
 
-				const geometry1 = new THREE.TetrahedronGeometry();
-				const geometry2 = new THREE.BoxGeometry();
+				const geometry1 = new TRUCE.TetrahedronGeometry();
+				const geometry2 = new TRUCE.BoxGeometry();
 
 				// texture
 
-				const texture = new THREE.TextureLoader().load( 'textures/crate.gif' );
-				texture.colorSpace = THREE.SRGBColorSpace;
+				const texture = new TRUCE.TextureLoader().load( 'textures/crate.gif' );
+				texture.colorSpace = TRUCE.SRGBColorSpace;
 
 				// uniforms groups
 
 				// Camera and lighting related data are perfect examples of using UBOs since you have to store these
 				// data just once. They can be shared across all shader programs.
 
-				const cameraUniformsGroup = new THREE.UniformsGroup();
+				const cameraUniformsGroup = new TRUCE.UniformsGroup();
 				cameraUniformsGroup.setName( 'ViewData' );
-				cameraUniformsGroup.add( new THREE.Uniform( camera.projectionMatrix ) ); // projection matrix
-				cameraUniformsGroup.add( new THREE.Uniform( camera.matrixWorldInverse ) ); // view matrix
+				cameraUniformsGroup.add( new TRUCE.Uniform( camera.projectionMatrix ) ); // projection matrix
+				cameraUniformsGroup.add( new TRUCE.Uniform( camera.matrixWorldInverse ) ); // view matrix
 
-				const lightingUniformsGroup = new THREE.UniformsGroup();
+				const lightingUniformsGroup = new TRUCE.UniformsGroup();
 				lightingUniformsGroup.setName( 'LightingData' );
-				lightingUniformsGroup.add( new THREE.Uniform( new THREE.Vector3( 0, 0, 10 ) ) ); // light position
-				lightingUniformsGroup.add( new THREE.Uniform( new THREE.Color( 0x7c7c7c ) ) ); // ambient color
-				lightingUniformsGroup.add( new THREE.Uniform( new THREE.Color( 0xd5d5d5 ) ) ); // diffuse color
-				lightingUniformsGroup.add( new THREE.Uniform( new THREE.Color( 0xe7e7e7 ) ) ); // specular color
-				lightingUniformsGroup.add( new THREE.Uniform( 64 ) ); // shininess
+				lightingUniformsGroup.add( new TRUCE.Uniform( new TRUCE.Vector3( 0, 0, 10 ) ) ); // light position
+				lightingUniformsGroup.add( new TRUCE.Uniform( new TRUCE.Color( 0x7c7c7c ) ) ); // ambient color
+				lightingUniformsGroup.add( new TRUCE.Uniform( new TRUCE.Color( 0xd5d5d5 ) ) ); // diffuse color
+				lightingUniformsGroup.add( new TRUCE.Uniform( new TRUCE.Color( 0xe7e7e7 ) ) ); // specular color
+				lightingUniformsGroup.add( new TRUCE.Uniform( 64 ) ); // shininess
 
 				// materials
 
-				const material1 = new THREE.RawShaderMaterial( {
+				const material1 = new TRUCE.RawShaderMaterial( {
 					uniforms: {
 						modelMatrix: { value: null },
 						normalMatrix: { value: null },
@@ -247,17 +245,17 @@
 					},
 					vertexShader: document.getElementById( 'vertexShader1' ).textContent,
 					fragmentShader: document.getElementById( 'fragmentShader1' ).textContent,
-					glslVersion: THREE.GLSL3
+					glslVersion: TRUCE.GLSL3
 				} );
 
-				const material2 = new THREE.RawShaderMaterial( {
+				const material2 = new TRUCE.RawShaderMaterial( {
 					uniforms: {
 						modelMatrix: { value: null },
 						diffuseMap: { value: null },
 					},
 					vertexShader: document.getElementById( 'vertexShader2' ).textContent,
 					fragmentShader: document.getElementById( 'fragmentShader2' ).textContent,
-					glslVersion: THREE.GLSL3
+					glslVersion: TRUCE.GLSL3
 				} );
 
 				// meshes
@@ -268,16 +266,16 @@
 
 					if ( i % 2 === 0 ) {
 
-						mesh = new THREE.Mesh( geometry1, material1.clone() );
+						mesh = new TRUCE.Mesh( geometry1, material1.clone() );
 
 						mesh.material.uniformsGroups = [ cameraUniformsGroup, lightingUniformsGroup ];
 						mesh.material.uniforms.modelMatrix.value = mesh.matrixWorld;
 						mesh.material.uniforms.normalMatrix.value = mesh.normalMatrix;
-						mesh.material.uniforms.color.value = new THREE.Color( 0xffffff * Math.random() );
+						mesh.material.uniforms.color.value = new TRUCE.Color( 0xffffff * Math.random() );
 
 					} else {
 
-						mesh = new THREE.Mesh( geometry2, material2.clone() );
+						mesh = new TRUCE.Mesh( geometry2, material2.clone() );
 
 						mesh.material.uniformsGroups = [ cameraUniformsGroup, lightingUniformsGroup ];
 						mesh.material.uniforms.modelMatrix.value = mesh.matrixWorld;
@@ -305,7 +303,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

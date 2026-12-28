@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - buffergeometry - particles</title>
+		<title>Truce webgl - buffergeometry - particles</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - buffergeometry - particles">
+		<meta property="og:title" content="Truce webgl - buffergeometry - particles">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_buffergeometry_points_interleaved.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_buffergeometry_points_interleaved.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - buffergeometry - particles</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - buffergeometry - particles</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -42,18 +40,18 @@
 
 				container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 5, 3500 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 5, 3500 );
 				camera.position.z = 2750;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x050505 );
-				scene.fog = new THREE.Fog( 0x050505, 2000, 3500 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x050505 );
+				scene.fog = new TRUCE.Fog( 0x050505, 2000, 3500 );
 
 				//
 
 				const particles = 500000;
 
-				const geometry = new THREE.BufferGeometry();
+				const geometry = new TRUCE.BufferGeometry();
 
 				// create a generic buffer of binary data (a single particle has 16 bytes of data)
 
@@ -66,7 +64,7 @@
 
 				//
 
-				const color = new THREE.Color();
+				const color = new TRUCE.Color();
 
 				const n = 1000, n2 = n / 2; // particles spread in the cube
 
@@ -88,7 +86,7 @@
 					const vy = ( y / n ) + 0.5;
 					const vz = ( z / n ) + 0.5;
 
-					color.setRGB( vx, vy, vz, THREE.SRGBColorSpace );
+					color.setRGB( vx, vy, vz, TRUCE.SRGBColorSpace );
 
 					const j = ( i + 3 ) * 4;
 
@@ -99,22 +97,22 @@
 
 				}
 
-				const interleavedBuffer32 = new THREE.InterleavedBuffer( interleavedFloat32Buffer, 4 );
-				const interleavedBuffer8 = new THREE.InterleavedBuffer( interleavedUint8Buffer, 16 );
+				const interleavedBuffer32 = new TRUCE.InterleavedBuffer( interleavedFloat32Buffer, 4 );
+				const interleavedBuffer8 = new TRUCE.InterleavedBuffer( interleavedUint8Buffer, 16 );
 
-				geometry.setAttribute( 'position', new THREE.InterleavedBufferAttribute( interleavedBuffer32, 3, 0, false ) );
-				geometry.setAttribute( 'color', new THREE.InterleavedBufferAttribute( interleavedBuffer8, 3, 12, true ) );
+				geometry.setAttribute( 'position', new TRUCE.InterleavedBufferAttribute( interleavedBuffer32, 3, 0, false ) );
+				geometry.setAttribute( 'color', new TRUCE.InterleavedBufferAttribute( interleavedBuffer8, 3, 12, true ) );
 
 				//
 
-				const material = new THREE.PointsMaterial( { size: 15, vertexColors: true } );
+				const material = new TRUCE.PointsMaterial( { size: 15, vertexColors: true } );
 
-				points = new THREE.Points( geometry, material );
+				points = new TRUCE.Points( geometry, material );
 				scene.add( points );
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

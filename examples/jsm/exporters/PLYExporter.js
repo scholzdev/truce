@@ -19,7 +19,7 @@ import {
  * const data = exporter.parse( scene, options );
  * ```
  *
- * @three_import import { PLYExporter } from 'truce/addons/exporters/PLYExporter.js';
+ * @truce_import import { PLYExporter } from 'truce/addons/exporters/PLYExporter.js';
  */
 class PLYExporter {
 

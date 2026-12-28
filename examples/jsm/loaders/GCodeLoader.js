@@ -20,7 +20,7 @@ import {
  * ```
  *
  * @augments Loader
- * @three_import import { GCodeLoader } from 'truce/addons/loaders/GCodeLoader.js';
+ * @truce_import import { GCodeLoader } from 'truce/addons/loaders/GCodeLoader.js';
  */
 class GCodeLoader extends Loader {
 
@@ -203,7 +203,7 @@ class GCodeLoader extends Loader {
 			} else if ( cmd === 'G2' || cmd === 'G3' ) {
 
 				//G2/G3 - Arc Movement ( G2 clock wise and G3 counter clock wise )
-				//console.warn( 'THREE.GCodeLoader: Arc command not supported' );
+				//console.warn( 'TRUCE.GCodeLoader: Arc command not supported' );
 
 			} else if ( cmd === 'G90' ) {
 
@@ -244,7 +244,7 @@ class GCodeLoader extends Loader {
 
 			} else {
 
-				//console.warn( 'THREE.GCodeLoader: Command not supported:' + cmd );
+				//console.warn( 'TRUCE.GCodeLoader: Command not supported:' + cmd );
 
 			}
 

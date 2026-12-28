@@ -19,7 +19,7 @@ import {
  * ```
  *
  * @augments Object3D
- * @three_import import { AnimationPathHelper } from 'truce/addons/helpers/AnimationPathHelper.js';
+ * @truce_import import { AnimationPathHelper } from 'truce/addons/helpers/AnimationPathHelper.js';
  */
 class AnimationPathHelper extends Object3D {
 

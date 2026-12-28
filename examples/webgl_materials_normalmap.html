@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - normal map [Lee Perry-Smith]</title>
+		<title>Truce webgl - materials - normal map [Lee Perry-Smith]</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - normal map [Lee Perry-Smith]">
+		<meta property="og:title" content="Truce webgl - materials - normal map [Lee Perry-Smith]">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_normalmap.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_normalmap.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl normalmap demo.<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl normalmap demo.<br/>
 			<a href="https://casual-effects.com/data/" target="_blank" rel="noopener">Lee Perry-Smith</a> head.
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -64,44 +62,44 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.z = 12;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x494949 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x494949 );
 
 				// LIGHTS
 
-				ambientLight = new THREE.AmbientLight( 0xffffff );
+				ambientLight = new TRUCE.AmbientLight( 0xffffff );
 				scene.add( ambientLight );
 
-				pointLight = new THREE.PointLight( 0xffffff, 30 );
+				pointLight = new TRUCE.PointLight( 0xffffff, 30 );
 				pointLight.position.set( 0, 0, 6 );
 
 				scene.add( pointLight );
 
-				directionalLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				directionalLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				directionalLight.position.set( 1, - 0.5, - 1 );
 				scene.add( directionalLight );
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				const diffuseMap = textureLoader.load( 'models/gltf/LeePerrySmith/Map-COL.jpg' );
-				diffuseMap.colorSpace = THREE.SRGBColorSpace;
+				diffuseMap.colorSpace = TRUCE.SRGBColorSpace;
 
 				const specularMap = textureLoader.load( 'models/gltf/LeePerrySmith/Map-SPEC.jpg' );
-				specularMap.colorSpace = THREE.SRGBColorSpace;
+				specularMap.colorSpace = TRUCE.SRGBColorSpace;
 
 				const normalMap = textureLoader.load( 'models/gltf/LeePerrySmith/Infinite-Level_02_Tangent_SmoothUV.jpg' );
 
-				const material = new THREE.MeshPhongMaterial( {
+				const material = new TRUCE.MeshPhongMaterial( {
 					color: 0xefefef,
 					specular: 0x222222,
 					shininess: 35,
 					map: diffuseMap,
 					specularMap: specularMap,
 					normalMap: normalMap,
-					normalScale: new THREE.Vector2( params.normalScale, params.normalScale )
+					normalScale: new TRUCE.Vector2( params.normalScale, params.normalScale )
 				} );
 
 				loader = new GLTFLoader();
@@ -109,7 +107,7 @@
 
 					const geometry = gltf.scene.children[ 0 ].geometry;
 
-					mesh = new THREE.Mesh( geometry, material );
+					mesh = new TRUCE.Mesh( geometry, material );
 
 					mesh.position.y = - 0.5;
 
@@ -118,7 +116,7 @@
 
 				} );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				container.appendChild( renderer.domElement );
@@ -139,7 +137,7 @@
 				effectColor.uniforms[ 'powRGB' ].value.set( 1.4, 1.45, 1.45 );
 				effectColor.uniforms[ 'mulRGB' ].value.set( 1.1, 1.1, 1.1 );
 
-				const renderTarget = new THREE.WebGLRenderTarget( window.innerWidth, window.innerHeight, { type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture() } );
+				const renderTarget = new TRUCE.WebGLRenderTarget( window.innerWidth, window.innerHeight, { type: TRUCE.HalfFloatType, depthTexture: new TRUCE.DepthTexture() } );
 
 				composer = new EffectComposer( renderer, renderTarget );
 

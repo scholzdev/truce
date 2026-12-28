@@ -1,6 +1,6 @@
 import {
 	DataTexture, LinearSRGBColorSpace, Mesh, OrthographicCamera, PlaneGeometry, PointLight, RenderTarget, RGBAFormat, Scene, SpotLight, Vector3
-} from '../../../../../src/Three.Core.js';
+} from '../../../../../src/Truce.Core.js';
 import { MeshLambertNodeMaterial, MeshPhongNodeMaterial, MeshPhysicalNodeMaterial, MeshSSSNodeMaterial, MeshStandardNodeMaterial, MeshToonNodeMaterial } from 'truce/webgpu';
 import { getSharedRenderer } from '../tsl/gpu-test-utils.js';
 

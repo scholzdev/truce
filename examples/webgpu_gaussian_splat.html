@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - gaussian splatting</title>
+		<title>Truce webgpu - gaussian splatting</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - gaussian splatting">
+		<meta property="og:title" content="Truce webgpu - gaussian splatting">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_gaussian_splatting.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_gaussian_splatting.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			#info > small#license {
@@ -18,10 +16,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Gaussian Splatting</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Gaussian Splatting</span>
 			</div>
 
 			<small id="status">WebGPU TSL Gaussian splat renderer by <a href="https://ben3d.ca" target="_blank" rel="noopener">Ben Houston</a>.</small>
@@ -31,9 +29,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -41,7 +39,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { SPLATLoader } from 'truce/addons/loaders/SPLATLoader.js';
@@ -51,11 +49,11 @@
 			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
 
 			let camera, scene, renderer, controls, splats, splatRoot, hitMarker;
-			THREE.ColorManagement.workingColorSpace = THREE.SRGBColorSpace;
+			TRUCE.ColorManagement.workingColorSpace = TRUCE.SRGBColorSpace;
 
-			const zeroVector = new THREE.Vector3();
-			const raycaster = new THREE.Raycaster();
-			const pointer = new THREE.Vector2();
+			const zeroVector = new TRUCE.Vector3();
+			const raycaster = new TRUCE.Raycaster();
+			const pointer = new TRUCE.Vector2();
 
 			// for raycast testing
 			const CLICK_DRAG_THRESHOLD = 4;
@@ -68,8 +66,8 @@
 					name: 'Splat Lab (SPZ v4)',
 					url: './models/spz/splat_lab.v4.spz',
 					loader: SPZLoader,
-					cameraPosition: new THREE.Vector3( 0, 0.35, 1 ),
-					rotation: new THREE.Euler( - Math.PI * 0.09, 0, Math.PI ),
+					cameraPosition: new TRUCE.Vector3( 0, 0.35, 1 ),
+					rotation: new TRUCE.Euler( - Math.PI * 0.09, 0, Math.PI ),
 					credit: {
 						author: 'Felix Herbst',
 						authorUrl: 'https://superspl.at/user/hybridherbst',
@@ -82,8 +80,8 @@
 					name: 'Millipede (SPLAT)',
 					url: './models/splat/millipede.splat',
 					loader: SPLATLoader,
-					rotation: new THREE.Euler( - Math.PI * - 1.10, Math.PI * - 0.10, Math.PI * 0.15 ),
-					cameraPosition: new THREE.Vector3( 0, 0.4, 1 ),
+					rotation: new TRUCE.Euler( - Math.PI * - 1.10, Math.PI * - 0.10, Math.PI * 0.15 ),
+					cameraPosition: new TRUCE.Vector3( 0, 0.4, 1 ),
 					credit: {
 						author: 'Fabian Plum',
 						authorUrl: 'https://superspl.at/user?id=scant3d',
@@ -96,8 +94,8 @@
 					name: 'Lion (SPZ)',
 					url: './models/spz/lion.v3.spz',
 					loader: SPZLoader,
-					rotation: new THREE.Euler( Math.PI, 0, 0 ),
-					cameraPosition: new THREE.Vector3( 0, 0.2, 1 ),
+					rotation: new TRUCE.Euler( Math.PI, 0, 0 ),
+					cameraPosition: new TRUCE.Vector3( 0, 0.2, 1 ),
 					credit: {
 						author: 'Renaud',
 						authorUrl: 'https://superspl.at/user?id=rohls',
@@ -110,7 +108,7 @@
 					name: 'Tomatoes (SPZ v4)',
 					url: './models/spz/tomatoes.v4.spz',
 					loader: SPZLoader,
-					cameraPosition: new THREE.Vector3( 0, 0.35, 1 ),
+					cameraPosition: new TRUCE.Vector3( 0, 0.35, 1 ),
 					credit: {
 						author: 'Grail',
 						authorUrl: 'https://superspl.at/user/grail',
@@ -129,13 +127,13 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 100 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 100 );
 				camera.position.set( 0, 0.35, 3.2 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x07080f );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x07080f );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -162,9 +160,9 @@
 
 				} );
 
-				hitMarker = new THREE.Mesh(
-					new THREE.SphereGeometry( 1, 16, 12 ),
-					new THREE.MeshBasicMaterial( { color: 0xff0000, depthTest: false } )
+				hitMarker = new TRUCE.Mesh(
+					new TRUCE.SphereGeometry( 1, 16, 12 ),
+					new TRUCE.MeshBasicMaterial( { color: 0xff0000, depthTest: false } )
 				);
 				hitMarker.visible = false;
 				hitMarker.zLayer = 0;
@@ -291,7 +289,7 @@
 
 				const sphere = getWorldBoundingSphere( mesh );
 				const radius = Math.max( sphere.radius, 0.01 );
-				const distance = radius / Math.sin( THREE.MathUtils.degToRad( camera.fov ) * 0.5 );
+				const distance = radius / Math.sin( TRUCE.MathUtils.degToRad( camera.fov ) * 0.5 );
 
 				controls.minDistance = source.minDistance || radius * 1.1;
 				controls.maxDistance = source.maxDistance || radius * 8;

@@ -11,7 +11,7 @@ import StorageBufferNode from './StorageBufferNode.js';
  * 	elements: 'array<u32>'
  * }, 'Queue' );
  *
- * const queue = storageStruct( new THREE.StorageBufferAttribute( new Uint32Array( count + 1 ), 1 ), Queue );
+ * const queue = storageStruct( new TRUCE.StorageBufferAttribute( new Uint32Array( count + 1 ), 1 ), Queue );
  * ```
  *
  * The node is only supported with the WebGPU backend.

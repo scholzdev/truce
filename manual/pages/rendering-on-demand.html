@@ -3,9 +3,7 @@
     <title>Rendering on Demand</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Rendering on Demand">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Rendering on Demand">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,7 +24,7 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>The topic might be obvious to many people but just in case ... most Three.js
+          <p>The topic might be obvious to many people but just in case ... most Truce
 examples render continuously. In other words they setup a
 <code class="notranslate" translate="no">requestAnimationFrame</code> loop or "<em>rAF loop</em>" something like this</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function render() {
@@ -46,7 +44,7 @@ or the camera or giving other relevant input.</p>
 and modify it to render on demand.</p>
 <p>First we'll add in the <a href="/docs/#examples/controls/OrbitControls"><code class="notranslate" translate="no">OrbitControls</code></a> so there is something that could change
 that we can render in response to.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 +import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 </pre>
 <p>and set them up</p>
@@ -54,7 +52,7 @@ that we can render in response to.</p>
 const aspect = 2;  // the canvas default
 const near = 0.1;
 const far = 5;
-const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+const camera = new TRUCE.PerspectiveCamera(fov, aspect, near, far);
 camera.position.z = 2;
 
 +const controls = new OrbitControls(camera, canvas);
@@ -110,9 +108,9 @@ we are not we need to render when the window changes size.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">window.addEventListener('resize', render);
 </pre>
 <p>And with that we get something that renders on demand.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/render-on-demand.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/render-on-demand.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/render-on-demand.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/render-on-demand.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -163,14 +161,14 @@ use the arrow keys to move around or dragging to spin. Then try clicking on the
 example above and do the same thing and you should be able to tell the
 difference. The one above snaps when you press an arrow key or drag, the one
 below slides.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/render-on-demand-w-damping.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/render-on-demand-w-damping.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/render-on-demand-w-damping.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/render-on-demand-w-damping.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>Let's also add a simple lil-gui GUI and make its changes render on demand.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 +import {GUI} from 'truce/addons/libs/lil-gui.module.min.js';
 </pre>
@@ -183,9 +181,9 @@ lights</a>.</p>
 <p>and then for each cube we'll create a folder and add 2 controls, one for
 <code class="notranslate" translate="no">material.color</code> and another for <code class="notranslate" translate="no">cube.scale.x</code>.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function makeInstance(geometry, color, x) {
-  const material = new THREE.MeshPhongMaterial({color});
+  const material = new TRUCE.MeshPhongMaterial({color});
 
-  const cube = new THREE.Mesh(geometry, material);
+  const cube = new TRUCE.Mesh(geometry, material);
   scene.add(cube);
 
   cube.position.x = x;
@@ -206,15 +204,15 @@ lights</a>.</p>
 callback to be called when the GUI changes a value. In our case we just need it
 to call <code class="notranslate" translate="no">requestRenderIfNotRequested</code>. The call to <code class="notranslate" translate="no">folder.open</code> makes the
 folder start expanded.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/render-on-demand-w-gui.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/render-on-demand-w-gui.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/render-on-demand-w-gui.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/render-on-demand-w-gui.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
-<p>I hope this gives some idea of how to make three.js render on demand instead of
-continuously. Apps/pages that render three.js on demand are not as common as
-most pages using three.js are either games or 3D animated art but examples of
+<p>I hope this gives some idea of how to make Truce render on demand instead of
+continuously. Apps/pages that render Truce on demand are not as common as
+most pages using Truce are either games or 3D animated art but examples of
 pages that might be better rendering on demand would be say a map viewer, a 3d
 editor, a 3d graph generator, a product catalog, etc...</p>
 

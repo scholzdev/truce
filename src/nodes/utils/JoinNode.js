@@ -77,7 +77,7 @@ class JoinNode extends Node {
 
 				const types = nodes.map( ( node ) => node.getNodeType( builder ) ).join( ', ' );
 
-				throw new NodeError( `THREE.TSL: "${ type }( ${ types } )" has too many values, "${ type }" only takes ${ maxLength }.`, this.stackTrace );
+				throw new NodeError( `TRUCE.TSL: "${ type }( ${ types } )" has too many values, "${ type }" only takes ${ maxLength }.`, this.stackTrace );
 
 			}
 

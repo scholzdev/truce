@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - gpgpu - protoplanet</title>
+		<title>Truce webgl - gpgpu - protoplanet</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - gpgpu - protoplanet">
+		<meta property="og:title" content="Truce webgl - gpgpu - protoplanet">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_gpgpu_protoplanet.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_gpgpu_protoplanet.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - <span id="protoplanets"></span> webgl gpgpu debris
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - <span id="protoplanets"></span> webgl gpgpu debris
 		</div>
 
 		<!-- Fragment shader for protoplanet's position -->
@@ -235,7 +233,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -243,7 +241,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -273,13 +271,13 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 5, 15000 );
+				camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 5, 15000 );
 				camera.position.y = 120;
 				camera.position.z = 400;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -365,7 +363,7 @@
 
 			function initProtoplanets() {
 
-				geometry = new THREE.BufferGeometry();
+				geometry = new TRUCE.BufferGeometry();
 
 				const positions = new Float32Array( PARTICLES * 3 );
 				let p = 0;
@@ -392,8 +390,8 @@
 
 				}
 
-				geometry.setAttribute( 'position', new THREE.BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'uv', new THREE.BufferAttribute( uvs, 2 ) );
+				geometry.setAttribute( 'position', new TRUCE.BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'uv', new TRUCE.BufferAttribute( uvs, 2 ) );
 
 				particleUniforms = {
 					'texturePosition': { value: null },
@@ -402,14 +400,14 @@
 					'density': { value: 0.0 }
 				};
 
-				// THREE.ShaderMaterial
-				const material = new THREE.ShaderMaterial( {
+				// TRUCE.ShaderMaterial
+				const material = new TRUCE.ShaderMaterial( {
 					uniforms: particleUniforms,
 					vertexShader: document.getElementById( 'particleVertexShader' ).textContent,
 					fragmentShader: document.getElementById( 'particleFragmentShader' ).textContent
 				} );
 
-				const particles = new THREE.Points( geometry, material );
+				const particles = new TRUCE.Points( geometry, material );
 				particles.matrixAutoUpdate = false;
 				particles.updateMatrix();
 
@@ -530,7 +528,7 @@
 
 			function getCameraConstant( camera ) {
 
-				return window.innerHeight / ( Math.tan( THREE.MathUtils.DEG2RAD * 0.5 * camera.fov ) / camera.zoom );
+				return window.innerHeight / ( Math.tan( TRUCE.MathUtils.DEG2RAD * 0.5 * camera.fov ) / camera.zoom );
 
 			}
 

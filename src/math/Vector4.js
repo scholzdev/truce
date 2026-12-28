@@ -5,21 +5,21 @@ import { clamp } from './MathUtils.js';
  * (labeled x, y, z and w), which can be used to represent a number of things, such as:
  *
  * - A point in 4D space.
- * - A direction and length in 4D space. In three.js the length will
+ * - A direction and length in 4D space. In Truce the length will
  * always be the Euclidean distance(straight-line distance) from `(0, 0, 0, 0)` to `(x, y, z, w)`
  * and the direction is also measured from `(0, 0, 0, 0)` towards `(x, y, z, w)`.
  * - Any arbitrary ordered quadruplet of numbers.
  *
  * There are other things a 4D vector can be used to represent, however these
- * are the most common uses in *three.js*.
+ * are the most common uses in *Truce*.
  *
  * Iterating through a vector instance will yield its components `(x, y, z, w)` in
  * the corresponding order.
  * ```js
- * const a = new THREE.Vector4( 0, 1, 0, 0 );
+ * const a = new TRUCE.Vector4( 0, 1, 0, 0 );
  *
  * //no arguments; will be initialised to (0, 0, 0, 1)
- * const b = new THREE.Vector4( );
+ * const b = new TRUCE.Vector4( );
  *
  * const d = a.dot( b );
  * ```
@@ -222,7 +222,7 @@ class Vector4 {
 			case 1: this.y = value; break;
 			case 2: this.z = value; break;
 			case 3: this.w = value; break;
-			default: throw new Error( 'THREE.Vector4: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector4: index is out of range: ' + index );
 
 		}
 
@@ -245,7 +245,7 @@ class Vector4 {
 			case 1: return this.y;
 			case 2: return this.z;
 			case 3: return this.w;
-			default: throw new Error( 'THREE.Vector4: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector4: index is out of range: ' + index );
 
 		}
 

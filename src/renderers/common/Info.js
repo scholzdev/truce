@@ -247,7 +247,7 @@ class Info {
 
 		} else {
 
-			throw new Error( `THREE.WebGPURenderer: An object of the type "${ object.type }" can't be drawn. It must be a mesh, a sprite, points or a line.` );
+			throw new Error( `TRUCE.WebGPURenderer: An object of the type "${ object.type }" can't be drawn. It must be a mesh, a sprite, points or a line.` );
 
 		}
 

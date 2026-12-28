@@ -1,4 +1,4 @@
-# Three.js end-to-end testing
+# Truce end-to-end testing
 
 ### Motivation
 Simplify code reviews with quick pixel testing inside CI. The same screenshots are used for thumbnails.

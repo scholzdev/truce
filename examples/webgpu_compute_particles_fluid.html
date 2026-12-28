@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - compute fluid particles</title>
+		<title>Truce webgpu - compute fluid particles</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - compute fluid particles">
+		<meta property="og:title" content="Truce webgpu - compute fluid particles">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compute_particles_fluid.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compute_particles_fluid.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Fluid Particles</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Fluid Particles</span>
 			</div>
 
 			<small>MLS-MPM particle simulation running in compute shaders.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Fn, If, Return, instancedArray, instanceIndex, uniform, attribute, float, clamp, struct, int, ivec3, array, vec3, atomicAdd, Loop, atomicLoad, max, pow, mat3, vec4, cross, step, atomicExchange } from 'truce/tsl';
 
@@ -48,21 +46,21 @@
 
 			let renderer, scene, camera, controls;
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			const maxParticles = 8192 * 16;
 			const gridSize1d = 64;
 			const workgroupSize = 64;
-			const gridSize = new THREE.Vector3( gridSize1d, gridSize1d, gridSize1d );
+			const gridSize = new TRUCE.Vector3( gridSize1d, gridSize1d, gridSize1d );
 			const fixedPointMultiplier = 1e7;
 
 			let stiffnessUniform, restDensityUniform, dynamicViscosityUniform, dtUniform, gravityUniform, gridSizeUniform;
 			let particleBuffer, cellBuffer, cellBufferFloat;
 			let p2g1Kernel, p2g2Kernel, updateGridKernel, g2pKernel;
 			let particleMesh;
-			const mouseCoord = new THREE.Vector3();
-			const prevMouseCoord = new THREE.Vector3();
+			const mouseCoord = new TRUCE.Vector3();
+			const prevMouseCoord = new TRUCE.Vector3();
 			let mouseRayOriginUniform, mouseRayDirectionUniform, mouseForceUniform;
 
 			if ( WebGPU.isAvailable() === false ) {
@@ -80,17 +78,17 @@
 
 			async function init() {
 
-				renderer = new THREE.WebGPURenderer( { antialias: true, requiredLimits: { maxStorageBuffersInVertexStage: 1 } } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true, requiredLimits: { maxStorageBuffersInVertexStage: 1 } } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 1.35;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.01, 10 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.01, 10 );
 				camera.position.set( - 1.3, 1.3, - 1.3 );
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -98,12 +96,12 @@
 				controls.minDistance = 1;
 				controls.maxDistance = 3;
 				controls.maxPolarAngle = Math.PI * 0.35;
-				controls.touches = { TWO: THREE.TOUCH.DOLLY_ROTATE };
+				controls.touches = { TWO: TRUCE.TOUCH.DOLLY_ROTATE };
 
 				const hdrLoader = new UltraHDRLoader().setPath( 'textures/equirectangular/' );
 
 				const hdrTexture = await hdrLoader.loadAsync( 'royal_esplanade_2k.hdr.jpg' );
-				hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
+				hdrTexture.mapping = TRUCE.EquirectangularReflectionMapping;
 				scene.background = hdrTexture;
 				scene.backgroundBlurriness = 0.5;
 				scene.environment = hdrTexture;
@@ -172,10 +170,10 @@
 				restDensityUniform = uniform( 1.5 );
 				dynamicViscosityUniform = uniform( 0.1 );
 				dtUniform = uniform( 1 / 60 );
-				gravityUniform = uniform( new THREE.Vector3( 0, - ( 9.81 * 9.81 ), 0 ) );
-				mouseRayOriginUniform = uniform( new THREE.Vector3( 0, 0, 0 ) );
-				mouseRayDirectionUniform = uniform( new THREE.Vector3( 0, 0, 0 ) );
-				mouseForceUniform = uniform( new THREE.Vector3( 0, 0, 0 ) );
+				gravityUniform = uniform( new TRUCE.Vector3( 0, - ( 9.81 * 9.81 ), 0 ) );
+				mouseRayOriginUniform = uniform( new TRUCE.Vector3( 0, 0, 0 ) );
+				mouseRayDirectionUniform = uniform( new TRUCE.Vector3( 0, 0, 0 ) );
+				mouseForceUniform = uniform( new TRUCE.Vector3( 0, 0, 0 ) );
 
 				// gui.add(restDensityUniform, "value", 1.0, 3, 0.1).name("restDensity");
 				// it's interesting to adjust the restDensity but it might cause the simulation to become unstable
@@ -461,9 +459,9 @@
 			function setupMesh() {
 
 				// mergeVertices to reduce the number of vertexShaderCalls
-				const geometry = BufferGeometryUtils.mergeVertices( new THREE.IcosahedronGeometry( 0.008, 1 ).deleteAttribute( 'uv' ) );
+				const geometry = BufferGeometryUtils.mergeVertices( new TRUCE.IcosahedronGeometry( 0.008, 1 ).deleteAttribute( 'uv' ) );
 
-				const material = new THREE.MeshStandardNodeMaterial( {
+				const material = new TRUCE.MeshStandardNodeMaterial( {
 					color: '#0066FF'
 				} );
 
@@ -473,7 +471,7 @@
 					return attribute( 'position' ).add( particlePosition );
 			
 				} )();
-				particleMesh = new THREE.Mesh( geometry, material );
+				particleMesh = new TRUCE.Mesh( geometry, material );
 				particleMesh.count = params.particleCount;
 				particleMesh.position.set( - 0.5, 0, - 0.5 );
 				particleMesh.frustumCulled = false;
@@ -484,12 +482,12 @@
 
 			function setupMouse() {
 
-				const raycaster = new THREE.Raycaster();
-				const raycastPlane = new THREE.Plane( new THREE.Vector3( 0, 1, 0 ) );
+				const raycaster = new TRUCE.Raycaster();
+				const raycastPlane = new TRUCE.Plane( new TRUCE.Vector3( 0, 1, 0 ) );
 
 				const onMove = ( event ) => {
 
-					const pointer = new THREE.Vector2( ( event.clientX / window.innerWidth ) * 2 - 1, - ( event.clientY / window.innerHeight ) * 2 + 1 );
+					const pointer = new TRUCE.Vector2( ( event.clientX / window.innerWidth ) * 2 - 1, - ( event.clientY / window.innerHeight ) * 2 + 1 );
 					raycaster.setFromCamera( pointer, camera );
 					raycaster.ray.origin.x += 0.5;
 					raycaster.ray.origin.z += 0.5;
@@ -528,7 +526,7 @@
 
 				timer.update();
 
-				const deltaTime = THREE.MathUtils.clamp( timer.getDelta(), 0.00001, 1 / 60 ); // don't advance the time too far, for example when the window is out of focus
+				const deltaTime = TRUCE.MathUtils.clamp( timer.getDelta(), 0.00001, 1 / 60 ); // don't advance the time too far, for example when the window is out of focus
 				dtUniform.value = deltaTime;
 
 				mouseForceUniform.value.copy( mouseCoord ).sub( prevMouseCoord ).multiplyScalar( 2 );

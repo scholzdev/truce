@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials</title>
+		<title>Truce webgl - materials</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials">
+		<meta property="og:title" content="Truce webgl - materials">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_toon.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_toon.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - Toon Material with OutlineEffect</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - Toon Material with OutlineEffect</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -52,17 +50,17 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 2500 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 2500 );
 				camera.position.set( 0.0, 400, 400 * 3.5 );
 
 				//
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x444488 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x444488 );
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -75,7 +73,7 @@
 				const sphereRadius = ( cubeWidth / numberOfSpheresPerSide ) * 0.8 * 0.5;
 				const stepSize = 1.0 / numberOfSpheresPerSide;
 
-				const geometry = new THREE.SphereGeometry( sphereRadius, 32, 16 );
+				const geometry = new TRUCE.SphereGeometry( sphereRadius, 32, 16 );
 
 				for ( let alpha = 0, alphaIndex = 0; alpha <= 1.0; alpha += stepSize, alphaIndex ++ ) {
 
@@ -87,7 +85,7 @@
 
 					}
 
-					const gradientMap = new THREE.DataTexture( colors, colors.length, 1, THREE.RedFormat );
+					const gradientMap = new TRUCE.DataTexture( colors, colors.length, 1, TRUCE.RedFormat );
 					gradientMap.needsUpdate = true;
 
 					for ( let beta = 0; beta <= 1.0; beta += stepSize ) {
@@ -95,14 +93,14 @@
 						for ( let gamma = 0; gamma <= 1.0; gamma += stepSize ) {
 
 							// basic monochromatic energy preservation
-							const diffuseColor = new THREE.Color().setHSL( alpha, 0.5, gamma * 0.5 + 0.1 ).multiplyScalar( 1 - beta * 0.2 );
+							const diffuseColor = new TRUCE.Color().setHSL( alpha, 0.5, gamma * 0.5 + 0.1 ).multiplyScalar( 1 - beta * 0.2 );
 
-							const material = new THREE.MeshToonMaterial( {
+							const material = new TRUCE.MeshToonMaterial( {
 								color: diffuseColor,
 								gradientMap: gradientMap
 							} );
 
-							const mesh = new THREE.Mesh( geometry, material );
+							const mesh = new TRUCE.Mesh( geometry, material );
 
 							mesh.position.x = alpha * 400 - 200;
 							mesh.position.y = beta * 400 - 200;
@@ -128,30 +126,30 @@
 
 					} );
 
-					const textMaterial = new THREE.MeshBasicMaterial();
-					const textMesh = new THREE.Mesh( textGeo, textMaterial );
+					const textMaterial = new TRUCE.MeshBasicMaterial();
+					const textMesh = new TRUCE.Mesh( textGeo, textMaterial );
 					textMesh.position.copy( location );
 					scene.add( textMesh );
 
 				}
 
-				addLabel( '-gradientMap', new THREE.Vector3( - 350, 0, 0 ) );
-				addLabel( '+gradientMap', new THREE.Vector3( 350, 0, 0 ) );
+				addLabel( '-gradientMap', new TRUCE.Vector3( - 350, 0, 0 ) );
+				addLabel( '+gradientMap', new TRUCE.Vector3( 350, 0, 0 ) );
 
-				addLabel( '-diffuse', new THREE.Vector3( 0, 0, - 300 ) );
-				addLabel( '+diffuse', new THREE.Vector3( 0, 0, 300 ) );
+				addLabel( '-diffuse', new TRUCE.Vector3( 0, 0, - 300 ) );
+				addLabel( '+diffuse', new TRUCE.Vector3( 0, 0, 300 ) );
 
-				particleLight = new THREE.Mesh(
-					new THREE.SphereGeometry( 4, 8, 8 ),
-					new THREE.MeshBasicMaterial( { color: 0xffffff } )
+				particleLight = new TRUCE.Mesh(
+					new TRUCE.SphereGeometry( 4, 8, 8 ),
+					new TRUCE.MeshBasicMaterial( { color: 0xffffff } )
 				);
 				scene.add( particleLight );
 
 				// Lights
 
-				scene.add( new THREE.AmbientLight( 0xc1c1c1, 3 ) );
+				scene.add( new TRUCE.AmbientLight( 0xc1c1c1, 3 ) );
 
-				const pointLight = new THREE.PointLight( 0xffffff, 2, 800, 0 );
+				const pointLight = new TRUCE.PointLight( 0xffffff, 2, 800, 0 );
 				particleLight.add( pointLight );
 
 				//

@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - 3d luts</title>
+		<title>Truce webgl - 3d luts</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - 3d luts">
+		<meta property="og:title" content="Truce webgl - 3d luts">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_postprocessing_3dlut.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_postprocessing_3dlut.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - 3D LUTs<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - 3D LUTs<br />
 			Battle Damaged Sci-fi Helmet by
 			theblueturtle_<br />
 			<a href="https://hdrihaven.com/hdri/?h=royal_esplanade" target="_blank" rel="noopener">Royal Esplanade</a> from <a href="https://hdrihaven.com/" target="_blank" rel="noopener">HDRI Haven</a><br />
@@ -23,14 +21,14 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
@@ -73,16 +71,16 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 20 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 20 );
 				camera.position.set( - 1.8, 0.6, 2.7 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				new UltraHDRLoader()
 					.setPath( 'textures/equirectangular/' )
 					.load( 'royal_esplanade_2k.hdr.jpg', function ( texture ) {
 
-						texture.mapping = THREE.EquirectangularReflectionMapping;
+						texture.mapping = TRUCE.EquirectangularReflectionMapping;
 
 						scene.background = texture;
 						scene.environment = texture;
@@ -131,11 +129,11 @@
 
 				} );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				container.appendChild( renderer.domElement );
 
 				composer = new EffectComposer( renderer );

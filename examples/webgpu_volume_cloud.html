@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - volumetric cloud</title>
+		<title>Truce webgpu - volumetric cloud</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - volumetric cloud">
+		<meta property="og:title" content="Truce webgpu - volumetric cloud">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_volume_cloud.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_volume_cloud.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Volumetric Cloud</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Volumetric Cloud</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { float, vec3, vec4, If, Break, Fn, smoothstep, texture3D, uniform } from 'truce/tsl';
 
 			import { RaymarchingBox } from 'truce/addons/tsl/utils/Raymarching.js';
@@ -55,16 +53,16 @@
 
 			function init() {
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 0, 0, 1.5 );
 
 				new OrbitControls( camera, renderer.domElement );
@@ -83,12 +81,12 @@
 				context.fillStyle = gradient;
 				context.fillRect( 0, 0, 1, 32 );
 
-				const skyMap = new THREE.CanvasTexture( canvas );
-				skyMap.colorSpace = THREE.SRGBColorSpace;
+				const skyMap = new TRUCE.CanvasTexture( canvas );
+				skyMap.colorSpace = TRUCE.SRGBColorSpace;
 
-				const sky = new THREE.Mesh(
-					new THREE.SphereGeometry( 10 ),
-					new THREE.MeshBasicNodeMaterial( { map: skyMap, side: THREE.BackSide } )
+				const sky = new TRUCE.Mesh(
+					new TRUCE.SphereGeometry( 10 ),
+					new TRUCE.MeshBasicNodeMaterial( { map: skyMap, side: TRUCE.BackSide } )
 				);
 				sky.zLayer = 0;
 				scene.add( sky );
@@ -101,7 +99,7 @@
 				let i = 0;
 				const scale = 0.05;
 				const perlin = new ImprovedNoise();
-				const vector = new THREE.Vector3();
+				const vector = new TRUCE.Vector3();
 
 				for ( let z = 0; z < size; z ++ ) {
 
@@ -119,10 +117,10 @@
 
 				}
 
-				const texture = new THREE.Data3DTexture( data, size, size, size );
-				texture.format = THREE.RedFormat;
-				texture.minFilter = THREE.LinearFilter;
-				texture.magFilter = THREE.LinearFilter;
+				const texture = new TRUCE.Data3DTexture( data, size, size, size );
+				texture.format = TRUCE.RedFormat;
+				texture.minFilter = TRUCE.LinearFilter;
+				texture.magFilter = TRUCE.LinearFilter;
 				texture.unpackAlignment = 1;
 				texture.needsUpdate = true;
 
@@ -166,7 +164,7 @@
 
 				// Material
 
-				const baseColor = uniform( new THREE.Color( 0x798aa0 ) );
+				const baseColor = uniform( new TRUCE.Color( 0x798aa0 ) );
 				const range = uniform( 0.1 );
 				const threshold = uniform( 0.25 );
 				const opacity = uniform( 0.25 );
@@ -182,12 +180,12 @@
 
 				const finalCloud = cloud3d.setRGB( cloud3d.rgb.add( baseColor ) );
 
-				const material = new THREE.NodeMaterial();
+				const material = new TRUCE.NodeMaterial();
 				material.colorNode = finalCloud;
-				material.side = THREE.BackSide;
+				material.side = TRUCE.BackSide;
 				material.transparent = true;
 
-				mesh = new THREE.Mesh( new THREE.BoxGeometry( 1, 1, 1 ), material );
+				mesh = new TRUCE.Mesh( new TRUCE.BoxGeometry( 1, 1, 1 ), material );
 				mesh.zLayer = 0;
 				scene.add( mesh );
 

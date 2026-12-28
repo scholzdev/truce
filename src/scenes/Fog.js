@@ -6,8 +6,8 @@ import { Color } from '../math/Color.js';
  * depth along the camera's view direction.
  *
  * ```js
- * const scene = new THREE.Scene();
- * scene.fog = new THREE.Fog( 0xcccccc, 10, 15 );
+ * const scene = new TRUCE.Scene();
+ * scene.fog = new TRUCE.Fog( 0xcccccc, 10, 15 );
  * ```
  */
 class Fog {

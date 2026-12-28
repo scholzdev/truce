@@ -1,7 +1,7 @@
 
 /**
  * @module SortUtils
- * @three_import import * as SortUtils from 'truce/addons/utils/SortUtils.js';
+ * @truce_import import * as SortUtils from 'truce/addons/utils/SortUtils.js';
  */
 
 const POWER = 3;
@@ -28,7 +28,7 @@ const defaultGet = ( el ) => el;
  * Hybrid radix sort from.
  *
  * - {@link https://gist.github.com/sciecode/93ed864dd77c5c8803c6a86698d68dab}
- * - {@link https://github.com/mrdoob/three.js/pull/27202#issuecomment-1817640271}
+ * - upstream #27202
  *
  * Expects unsigned 32b integer values.
  *

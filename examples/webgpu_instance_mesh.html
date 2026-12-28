@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - instance mesh</title>
+		<title>Truce webgpu - instance mesh</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - instance mesh">
+		<meta property="og:title" content="Truce webgpu - instance mesh">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_instance_mesh.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_instance_mesh.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Instancing</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Instancing</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { mix, range, normalWorld, oscSine, time } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -47,33 +45,33 @@
 			let mesh;
 			const amount = parseInt( window.location.search.slice( 1 ) ) || 10;
 			const count = Math.pow( amount, 3 );
-			const dummy = new THREE.Object3D();
+			const dummy = new TRUCE.Object3D();
 
 			init();
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( amount * 0.9, amount * 0.9, amount * 0.9 );
 				camera.lookAt( 0, 0, 0 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const material = new THREE.MeshBasicNodeMaterial();
+				const material = new TRUCE.MeshBasicNodeMaterial();
 
 				// random colors between instances from 0x000000 to 0xFFFFFF
-				const randomColors = range( new THREE.Color( 0x000000 ), new THREE.Color( 0xFFFFFF ) );
+				const randomColors = range( new TRUCE.Color( 0x000000 ), new TRUCE.Color( 0xFFFFFF ) );
 
 				material.colorNode = mix( normalWorld, randomColors, oscSine( time.mul( .1 ) ) );
 
-				const loader = new THREE.BufferGeometryLoader();
+				const loader = new TRUCE.BufferGeometryLoader();
 				loader.load( 'models/json/suzanne_buffergeometry.json', function ( geometry ) {
 
 					geometry.computeVertexNormals();
 					geometry.scale( 0.5, 0.5, 0.5 );
 
-					mesh = new THREE.InstancedMesh( geometry, material, count );
-					mesh.instanceMatrix.setUsage( THREE.DynamicDrawUsage );
+					mesh = new TRUCE.InstancedMesh( geometry, material, count );
+					mesh.instanceMatrix.setUsage( TRUCE.DynamicDrawUsage );
 
 					mesh.zLayer = 0;
 					scene.add( mesh );
@@ -87,7 +85,7 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

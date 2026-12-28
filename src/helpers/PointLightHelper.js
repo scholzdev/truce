@@ -7,12 +7,12 @@ import { SphereGeometry } from '../geometries/SphereGeometry.js';
  * visualizing an instance of {@link PointLight}.
  *
  * ```js
- * const pointLight = new THREE.PointLight( 0xff0000, 1, 100 );
+ * const pointLight = new TRUCE.PointLight( 0xff0000, 1, 100 );
  * pointLight.position.set( 10, 10, 10 );
  * scene.add( pointLight );
  *
  * const sphereSize = 1;
- * const pointLightHelper = new THREE.PointLightHelper( pointLight, sphereSize );
+ * const pointLightHelper = new TRUCE.PointLightHelper( pointLight, sphereSize );
  * scene.add( pointLightHelper );
  * ```
  *

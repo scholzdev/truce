@@ -25,7 +25,7 @@ import { Fn, depthToViewZ, float, isBackgroundDepth, ivec2, texture, textureSize
  * Note: This node can only be used with `WebGPURenderer`.
  *
  * @augments SampleNode
- * @three_import import { reprojectedBeauty } from 'truce/addons/tsl/display/ReprojectedBeautyNode.js';
+ * @truce_import import { reprojectedBeauty } from 'truce/addons/tsl/display/ReprojectedBeautyNode.js';
  */
 class ReprojectedBeautyNode extends SampleNode {
 

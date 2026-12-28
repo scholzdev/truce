@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>three.js webgl - marching cubes</title>
+	<title>Truce webgl - marching cubes</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - marching cubes">
+		<meta property="og:title" content="Truce webgl - marching cubes">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_marchingcubes.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_marchingcubes.jpg">
 	<link type="text/css" rel="stylesheet" href="main.css">
 </head>
 
@@ -15,7 +13,7 @@
 
 	<div id="container"></div>
 	<div id="info">
-		<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> -
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> -
 		marching cubes<br/>
 		based on greggman's <a href="https://webglsamples.org/blob/blob.html">blob</a>, original code by Henrik Rydgård
 	</div>
@@ -23,14 +21,14 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"truce": "../build/three.module.js",
+				"truce": "../build/truce.module.js",
 				"truce/addons/": "./jsm/"
 			}
 		}
 	</script>
 
 	<script type="module">
-		import * as THREE from 'truce';
+		import * as TRUCE from 'truce';
 
 		import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -53,7 +51,7 @@
 
 		let time = 0;
 
-		const timer = new THREE.Timer();
+		const timer = new TRUCE.Timer();
 		timer.connect( document );
 
 		init();
@@ -64,25 +62,25 @@
 
 			// CAMERA
 
-			camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 10000 );
+			camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 10000 );
 			camera.position.set( - 500, 500, 1500 );
 
 			// SCENE
 
-			scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0x050505 );
+			scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0x050505 );
 
 			// LIGHTS
 
-			light = new THREE.DirectionalLight( 0xffffff, 3 );
+			light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 			light.position.set( 0.5, 0.5, 1 );
 			scene.add( light );
 
-			pointLight = new THREE.PointLight( 0xff7c00, 3, 0, 0 );
+			pointLight = new TRUCE.PointLight( 0xff7c00, 3, 0, 0 );
 			pointLight.position.set( 0, 0, 100 );
 			scene.add( pointLight );
 
-			ambientLight = new THREE.AmbientLight( 0x323232, 3 );
+			ambientLight = new TRUCE.AmbientLight( 0x323232, 3 );
 			scene.add( ambientLight );
 
 			// MATERIALS
@@ -102,7 +100,7 @@
 
 			// RENDERER
 
-			renderer = new THREE.WebGLRenderer();
+			renderer = new TRUCE.WebGLRenderer();
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setAnimationLoop( animate );
@@ -152,11 +150,11 @@
 				path + 'pz' + format, path + 'nz' + format
 			];
 
-			const cubeTextureLoader = new THREE.CubeTextureLoader();
+			const cubeTextureLoader = new TRUCE.CubeTextureLoader();
 
 			const reflectionCube = cubeTextureLoader.load( urls );
 			const refractionCube = cubeTextureLoader.load( urls );
-			refractionCube.mapping = THREE.CubeRefractionMapping;
+			refractionCube.mapping = TRUCE.CubeRefractionMapping;
 
 			// toons
 
@@ -165,21 +163,21 @@
 			const hatchingMaterial = createShaderMaterial( ToonShaderHatching, light, ambientLight );
 			const dottedMaterial = createShaderMaterial( ToonShaderDotted, light, ambientLight );
 
-			const texture = new THREE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
-			texture.wrapS = THREE.RepeatWrapping;
-			texture.wrapT = THREE.RepeatWrapping;
-			texture.colorSpace = THREE.SRGBColorSpace;
+			const texture = new TRUCE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
+			texture.wrapS = TRUCE.RepeatWrapping;
+			texture.wrapT = TRUCE.RepeatWrapping;
+			texture.colorSpace = TRUCE.SRGBColorSpace;
 
 			const materials = {
-				'shiny': new THREE.MeshStandardMaterial( { color: 0x9c0000, envMap: reflectionCube, roughness: 0.1, metalness: 1.0 } ),
-				'chrome': new THREE.MeshLambertMaterial( { color: 0xffffff, envMap: reflectionCube } ),
-				'liquid': new THREE.MeshLambertMaterial( { color: 0xffffff, envMap: refractionCube, refractionRatio: 0.85 } ),
-				'matte': new THREE.MeshPhongMaterial( { specular: 0x494949, shininess: 1 } ),
-				'flat': new THREE.MeshLambertMaterial( { /*TODO flatShading: true */ } ),
-				'textured': new THREE.MeshPhongMaterial( { color: 0xffffff, specular: 0x111111, shininess: 1, map: texture } ),
-				'colors': new THREE.MeshPhongMaterial( { color: 0xffffff, specular: 0xffffff, shininess: 2, vertexColors: true } ),
-				'multiColors': new THREE.MeshPhongMaterial( { shininess: 2, vertexColors: true } ),
-				'plastic': new THREE.MeshPhongMaterial( { specular: 0xc1c1c1, shininess: 250 } ),
+				'shiny': new TRUCE.MeshStandardMaterial( { color: 0x9c0000, envMap: reflectionCube, roughness: 0.1, metalness: 1.0 } ),
+				'chrome': new TRUCE.MeshLambertMaterial( { color: 0xffffff, envMap: reflectionCube } ),
+				'liquid': new TRUCE.MeshLambertMaterial( { color: 0xffffff, envMap: refractionCube, refractionRatio: 0.85 } ),
+				'matte': new TRUCE.MeshPhongMaterial( { specular: 0x494949, shininess: 1 } ),
+				'flat': new TRUCE.MeshLambertMaterial( { /*TODO flatShading: true */ } ),
+				'textured': new TRUCE.MeshPhongMaterial( { color: 0xffffff, specular: 0x111111, shininess: 1, map: texture } ),
+				'colors': new TRUCE.MeshPhongMaterial( { color: 0xffffff, specular: 0xffffff, shininess: 2, vertexColors: true } ),
+				'multiColors': new TRUCE.MeshPhongMaterial( { shininess: 2, vertexColors: true } ),
+				'plastic': new TRUCE.MeshPhongMaterial( { specular: 0xc1c1c1, shininess: 250 } ),
 				'toon1': toonMaterial1,
 				'toon2': toonMaterial2,
 				'hatching': hatchingMaterial,
@@ -192,12 +190,12 @@
 
 		function createShaderMaterial( shader, light, ambientLight ) {
 
-			const u = THREE.UniformsUtils.clone( shader.uniforms );
+			const u = TRUCE.UniformsUtils.clone( shader.uniforms );
 
 			const vs = shader.vertexShader;
 			const fs = shader.fragmentShader;
 
-			const material = new THREE.ShaderMaterial( { uniforms: u, vertexShader: vs, fragmentShader: fs } );
+			const material = new TRUCE.ShaderMaterial( { uniforms: u, vertexShader: vs, fragmentShader: fs } );
 
 			material.uniforms[ 'uDirLightPos' ].value = light.position;
 			material.uniforms[ 'uDirLightColor' ].value = light.color;
@@ -276,13 +274,13 @@
 		// this controls content of marching cubes voxel field
 
 		const rainbow = [
-			new THREE.Color( 0xff0000 ),
-			new THREE.Color( 0xffbb00 ),
-			new THREE.Color( 0xffff00 ),
-			new THREE.Color( 0x00ff00 ),
-			new THREE.Color( 0x0000ff ),
-			new THREE.Color( 0x9400bd ),
-			new THREE.Color( 0xc800eb )
+			new TRUCE.Color( 0xff0000 ),
+			new TRUCE.Color( 0xffbb00 ),
+			new TRUCE.Color( 0xffff00 ),
+			new TRUCE.Color( 0x00ff00 ),
+			new TRUCE.Color( 0x0000ff ),
+			new TRUCE.Color( 0x9400bd ),
+			new TRUCE.Color( 0xc800eb )
 		];
 
 		function updateCubes( object, time, numblobs, floor, wallx, wallz ) {

@@ -277,13 +277,13 @@ function setText( element, text ) {
  * out and removes itself.
  *
  * ```js
- * const renderer = new THREE.WebGPURenderer();
+ * const renderer = new TRUCE.WebGPURenderer();
  *
  * const loadingScreen = new LoadingScreen( renderer );
  * loadingScreen.show();
  * ```
  *
- * @three_import import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
+ * @truce_import import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
  */
 class LoadingScreen {
 
@@ -307,7 +307,7 @@ class LoadingScreen {
 		 * @type {HTMLDivElement}
 		 */
 		this.domElement = document.createElement( 'div' );
-		this.domElement.className = 'three-loading';
+		this.domElement.className = 'truce-loading';
 
 		/**
 		 * Whether the loading screen is shown, until it starts to fade out.

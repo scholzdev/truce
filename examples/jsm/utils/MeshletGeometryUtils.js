@@ -9,7 +9,7 @@ import { MeshoptSimplifier } from '../libs/meshopt_simplifier.module.js';
  * levels of detail, used by the meshlet drawing pipelines.
  *
  * @module MeshletGeometryUtils
- * @three_import import * as MeshletGeometryUtils from 'truce/addons/utils/MeshletGeometryUtils.js';
+ * @truce_import import * as MeshletGeometryUtils from 'truce/addons/utils/MeshletGeometryUtils.js';
  */
 
 /**

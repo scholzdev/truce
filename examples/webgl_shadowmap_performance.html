@@ -1,27 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - shadow map</title>
+		<title>Truce webgl - shadow map</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - shadow map">
+		<meta property="og:title" content="Truce webgl - shadow map">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_shadowmap_performance.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_shadowmap_performance.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-		<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - shadowmap - models by <a href="https://mirada.com/" target="_blank" rel="noopener">mirada</a> from <a href="https://rome.mrdoob.com" target="_blank" rel="noopener">rome</a><br />
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - shadowmap - models by <a href="https://mirada.com/" target="_blank" rel="noopener">mirada</a> from <a href="https://rome.mrdoob.com" target="_blank" rel="noopener">rome</a><br />
 		move camera with WASD / RF + mouse
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -29,7 +27,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -55,7 +53,7 @@
 
 			const morphs = [], animGroups = [];
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			init();
@@ -67,21 +65,21 @@
 
 				// CAMERA
 
-				camera = new THREE.PerspectiveCamera( 23, SCREEN_WIDTH / SCREEN_HEIGHT, NEAR, FAR );
+				camera = new TRUCE.PerspectiveCamera( 23, SCREEN_WIDTH / SCREEN_HEIGHT, NEAR, FAR );
 				camera.position.set( 700, 50, 1900 );
 
 				// SCENE
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x59472b );
-				scene.fog = new THREE.Fog( 0x59472b, 1000, FAR );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x59472b );
+				scene.fog = new TRUCE.Fog( 0x59472b, 1000, FAR );
 
 				// LIGHTS
 
-				const ambient = new THREE.AmbientLight( 0xffffff );
+				const ambient = new TRUCE.AmbientLight( 0xffffff );
 				scene.add( ambient );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				light.position.set( 0, 1500, 1000 );
 				light.castShadow = true;
 				light.shadow.camera.top = 2000;
@@ -101,7 +99,7 @@
 
 				// RENDERER
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( SCREEN_WIDTH, SCREEN_HEIGHT );
 				renderer.setAnimationLoop( animate );
@@ -112,7 +110,7 @@
 				//
 
 				renderer.shadowMap.enabled = true;
-				renderer.shadowMap.type = THREE.PCFShadowMap;
+				renderer.shadowMap.type = TRUCE.PCFShadowMap;
 
 				// CONTROLS
 
@@ -151,10 +149,10 @@
 
 				// GROUND
 
-				const geometry = new THREE.PlaneGeometry( 100, 100 );
-				const planeMaterial = new THREE.MeshPhongMaterial( { color: 0xffdd99 } );
+				const geometry = new TRUCE.PlaneGeometry( 100, 100 );
+				const planeMaterial = new TRUCE.MeshPhongMaterial( { color: 0xffdd99 } );
 
-				const ground = new THREE.Mesh( geometry, planeMaterial );
+				const ground = new TRUCE.Mesh( geometry, planeMaterial );
 
 				ground.position.set( 0, FLOOR, 0 );
 				ground.rotation.x = - Math.PI / 2;
@@ -170,7 +168,7 @@
 				const loader = new FontLoader();
 				loader.load( 'fonts/helvetiker_bold.typeface.json', function ( font ) {
 
-					const textGeo = new TextGeometry( 'THREE.JS', {
+					const textGeo = new TextGeometry( 'TRUCE.JS', {
 
 						font: font,
 
@@ -187,9 +185,9 @@
 					textGeo.computeBoundingBox();
 					const centerOffset = - 0.5 * ( textGeo.boundingBox.max.x - textGeo.boundingBox.min.x );
 
-					const textMaterial = new THREE.MeshPhongMaterial( { color: 0xff0000, specular: 0xffffff } );
+					const textMaterial = new TRUCE.MeshPhongMaterial( { color: 0xff0000, specular: 0xffffff } );
 
-					const mesh = new THREE.Mesh( textGeo, textMaterial );
+					const mesh = new TRUCE.Mesh( textGeo, textMaterial );
 					mesh.position.x = centerOffset;
 					mesh.position.y = FLOOR + 67;
 
@@ -202,7 +200,7 @@
 
 				// CUBES
 
-				const cubes1 = new THREE.Mesh( new THREE.BoxGeometry( 1500, 220, 150 ), planeMaterial );
+				const cubes1 = new TRUCE.Mesh( new TRUCE.BoxGeometry( 1500, 220, 150 ), planeMaterial );
 
 				cubes1.position.y = FLOOR - 50;
 				cubes1.position.z = 20;
@@ -212,7 +210,7 @@
 
 				scene.add( cubes1 );
 
-				const cubes2 = new THREE.Mesh( new THREE.BoxGeometry( 1600, 170, 250 ), planeMaterial );
+				const cubes2 = new TRUCE.Mesh( new TRUCE.BoxGeometry( 1600, 170, 250 ), planeMaterial );
 
 				cubes2.position.y = FLOOR - 50;
 				cubes2.position.z = 20;
@@ -222,11 +220,11 @@
 
 				scene.add( cubes2 );
 
-				mixer = new THREE.AnimationMixer( scene );
+				mixer = new TRUCE.AnimationMixer( scene );
 
 				for ( let i = 0; i !== ANIMATION_GROUPS; ++ i ) {
 
-					const group = new THREE.AnimationObjectGroup();
+					const group = new TRUCE.AnimationObjectGroup();
 					animGroups.push( group );
 
 				}

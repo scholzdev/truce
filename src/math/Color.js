@@ -50,39 +50,39 @@ function hue2rgb( p, q, t ) {
  *
  * ```js
  * // converted automatically from SRGBColorSpace to LinearSRGBColorSpace
- * const color = new THREE.Color().setHex( 0x112233 );
+ * const color = new TRUCE.Color().setHex( 0x112233 );
  * ```
  * Source color spaces may be specified explicitly, to ensure correct conversions.
  * ```js
  * // assumed already LinearSRGBColorSpace; no conversion
- * const color = new THREE.Color().setRGB( 0.5, 0.5, 0.5 );
+ * const color = new TRUCE.Color().setRGB( 0.5, 0.5, 0.5 );
  *
  * // converted explicitly from SRGBColorSpace to LinearSRGBColorSpace
- * const color = new THREE.Color().setRGB( 0.5, 0.5, 0.5, SRGBColorSpace );
+ * const color = new TRUCE.Color().setRGB( 0.5, 0.5, 0.5, SRGBColorSpace );
  * ```
- * If THREE.ColorManagement is disabled, no conversions occur. For details,
+ * If TRUCE.ColorManagement is disabled, no conversions occur. For details,
  * see <i>Color management</i>. Iterating through a Color instance will yield
  * its components (r, g, b) in the corresponding order. A Color can be initialised
  * in any of the following ways:
  * ```js
  * //empty constructor - will default white
- * const color1 = new THREE.Color();
+ * const color1 = new TRUCE.Color();
  *
  * //Hexadecimal color (recommended)
- * const color2 = new THREE.Color( 0xff0000 );
+ * const color2 = new TRUCE.Color( 0xff0000 );
  *
  * //RGB string
- * const color3 = new THREE.Color("rgb(255, 0, 0)");
- * const color4 = new THREE.Color("rgb(100%, 0%, 0%)");
+ * const color3 = new TRUCE.Color("rgb(255, 0, 0)");
+ * const color4 = new TRUCE.Color("rgb(100%, 0%, 0%)");
  *
  * //X11 color name - all 140 color names are supported.
  * //Note the lack of CamelCase in the name
- * const color5 = new THREE.Color( 'skyblue' );
+ * const color5 = new TRUCE.Color( 'skyblue' );
  * //HSL string
- * const color6 = new THREE.Color("hsl(0, 100%, 50%)");
+ * const color6 = new TRUCE.Color("hsl(0, 100%, 50%)");
  *
  * //Separate RGB values between 0 and 1
- * const color7 = new THREE.Color( 1, 0, 0 );
+ * const color7 = new TRUCE.Color( 1, 0, 0 );
  * ```
  */
 class Color {
@@ -90,7 +90,7 @@ class Color {
 	/**
 	 * Constructs a new color.
 	 *
-	 * Note that standard method of specifying color in three.js is with a hexadecimal triplet,
+	 * Note that standard method of specifying color in Truce is with a hexadecimal triplet,
 	 * and that method is used throughout the rest of the documentation.
 	 *
 	 * @param {(number|string|Color)} [r] - The red component of the color. If `g` and `b` are
@@ -151,7 +151,7 @@ class Color {
 
 		if ( g === undefined && b === undefined ) {
 
-			// r is THREE.Color, hex or string
+			// r is TRUCE.Color, hex or string
 
 			const value = r;
 
@@ -169,7 +169,7 @@ class Color {
 
 			} else {
 
-				throw new Error( `THREE.Color: ${ String( value ) } is not a color. Use a number like 0xff0000, a string like "red" or "#ff0000", or a Color.` );
+				throw new Error( `TRUCE.Color: ${ String( value ) } is not a color. Use a number like 0xff0000, a string like "red" or "#ff0000", or a Color.` );
 
 			}
 
@@ -373,7 +373,7 @@ class Color {
 
 			}
 
-			throw new Error( `THREE.Color: The color "${ style }" can't be read. Write it like rgb( 255, 0, 0 ), rgb( 100%, 0%, 0% ) or hsl( 0, 100%, 50% ).` );
+			throw new Error( `TRUCE.Color: The color "${ style }" can't be read. Write it like rgb( 255, 0, 0 ), rgb( 100%, 0%, 0% ) or hsl( 0, 100%, 50% ).` );
 
 		} else if ( m = /^\#([A-Fa-f\d]+)$/.exec( style ) ) {
 
@@ -399,7 +399,7 @@ class Color {
 
 			} else {
 
-				throw new Error( `THREE.Color: The color "${ style }" needs 3 or 6 digits, like #f00 or #ff0000.` );
+				throw new Error( `TRUCE.Color: The color "${ style }" needs 3 or 6 digits, like #f00 or #ff0000.` );
 
 			}
 
@@ -428,7 +428,7 @@ class Color {
 		// color keywords
 		const hex = _colorKeywords[ style.toLowerCase() ];
 
-		if ( hex === undefined ) throw new Error( `THREE.Color: There is no color with the name "${ style }".` );
+		if ( hex === undefined ) throw new Error( `TRUCE.Color: There is no color with the name "${ style }".` );
 
 		// red
 		return this.setHex( hex, colorSpace );

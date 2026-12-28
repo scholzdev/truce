@@ -78,9 +78,9 @@ class Loader {
 		 */
 		this.cache = 'default';
 
-		if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
+		if ( typeof __TRUCE_DEVTOOLS__ !== 'undefined' ) {
 
-			__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
+			__TRUCE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
 
 		}
 
@@ -119,7 +119,7 @@ class Loader {
 
 	/**
 	 * This method needs to be implemented by all concrete loaders. It holds the
-	 * logic for parsing the asset into three.js entities.
+	 * logic for parsing the asset into Truce entities.
 	 *
 	 * @abstract
 	 * @param {any} data - The data to parse.

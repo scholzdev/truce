@@ -103,7 +103,7 @@ class ToneMappingNode extends Node {
 
 		if ( toneMappingFn === null ) {
 
-			throw new Error( `THREE.ToneMappingNode: Unsupported toneMapping: ${ toneMapping }. Use one of the constants like NeutralToneMapping, or add the function with renderer.library.addToneMapping().` );
+			throw new Error( `TRUCE.ToneMappingNode: Unsupported toneMapping: ${ toneMapping }. Use one of the constants like NeutralToneMapping, or add the function with renderer.library.addToneMapping().` );
 
 		}
 

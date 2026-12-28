@@ -1,6 +1,6 @@
 /**
  * @module VerticalTiltShiftShader
- * @three_import import { VerticalTiltShiftShader } from 'truce/addons/shaders/VerticalTiltShiftShader.js';
+ * @truce_import import { VerticalTiltShiftShader } from 'truce/addons/shaders/VerticalTiltShiftShader.js';
  */
 
 /**

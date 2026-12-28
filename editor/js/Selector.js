@@ -1,13 +1,13 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
-const mouse = new THREE.Vector2();
-const raycaster = new THREE.Raycaster();
+const mouse = new TRUCE.Vector2();
+const raycaster = new TRUCE.Raycaster();
 
-const _box = new THREE.Box3();
-const _vector = new THREE.Vector3();
-const _deltaMatrix = new THREE.Matrix4();
-const _objectMatrix = new THREE.Matrix4();
-const _parentMatrixInverse = new THREE.Matrix4();
+const _box = new TRUCE.Box3();
+const _vector = new TRUCE.Vector3();
+const _deltaMatrix = new TRUCE.Matrix4();
+const _objectMatrix = new TRUCE.Matrix4();
+const _parentMatrixInverse = new TRUCE.Matrix4();
 
 class Selector {
 
@@ -22,9 +22,9 @@ class Selector {
 
 		// an intermediate group used as pivot when transforming multiple objects
 
-		this.group = new THREE.Group();
+		this.group = new TRUCE.Group();
 
-		this._groupMatrixWorldInverse = new THREE.Matrix4();
+		this._groupMatrixWorldInverse = new TRUCE.Matrix4();
 		this._memberStates = [];
 
 		// signals

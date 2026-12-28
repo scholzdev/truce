@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js physics - rapier3d vehicle controller</title>
+		<title>Truce physics - rapier3d vehicle controller</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js physics - rapier3d vehicle controller">
+		<meta property="og:title" content="Truce physics - rapier3d vehicle controller">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/physics_rapier_vehicle_controller.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/physics_rapier_vehicle_controller.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -18,7 +16,7 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> physics - <a href="https://github.com/dimforge/rapier.js" target="_blank">rapier</a> vehicle controller
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> physics - <a href="https://github.com/dimforge/rapier.js" target="_blank">rapier</a> vehicle controller
 			<p>WASD or Arrow keys to move</p>
 			<p>Space to brake</p>
    			<p>R to reset</p>
@@ -27,7 +25,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { RapierPhysics } from 'truce/addons/physics/RapierPhysics.js';
 			import { RapierHelper } from 'truce/addons/helpers/RapierHelper.js';
@@ -49,17 +47,17 @@
 
 			async function init() {
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xbfd1e5 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xbfd1e5 );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 0, 4, 10 );
 
-				const ambient = new THREE.HemisphereLight( 0x555555, 0xFFFFFF );
+				const ambient = new TRUCE.HemisphereLight( 0x555555, 0xFFFFFF );
 
 				scene.add( ambient );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 4 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 4 );
 
 				light.position.set( 0, 12.5, 12.5 );
 				light.castShadow = true;
@@ -78,7 +76,7 @@
 
 				scene.add( light );
 			
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.shadowMap.enabled = true;
@@ -86,13 +84,13 @@
 				renderer.setAnimationLoop( animate );
 
 				controls = new OrbitControls( camera, renderer.domElement );
-				controls.target = new THREE.Vector3( 0, 2, 0 );
+				controls.target = new TRUCE.Vector3( 0, 2, 0 );
 				controls.update();
 
-				const geometry = new THREE.BoxGeometry( 100, 0.5, 100 );
-				const material = new THREE.MeshStandardMaterial( { color: 0xFFFFFF } );
+				const geometry = new TRUCE.BoxGeometry( 100, 0.5, 100 );
+				const material = new TRUCE.MeshStandardMaterial( { color: 0xFFFFFF } );
 			
-				const ground = new THREE.Mesh( geometry, material );
+				const ground = new TRUCE.Mesh( geometry, material );
 				ground.receiveShadow = true;
 
 				ground.position.set( 0, - 0.25, - 20 );
@@ -100,10 +98,10 @@
 
   				scene.add( ground );
 
-				new THREE.TextureLoader().load( 'textures/grid.png', function ( texture ) {
+				new TRUCE.TextureLoader().load( 'textures/grid.png', function ( texture ) {
 
-					texture.wrapS = THREE.RepeatWrapping;
-					texture.wrapT = THREE.RepeatWrapping;
+					texture.wrapS = TRUCE.RepeatWrapping;
+					texture.wrapT = TRUCE.RepeatWrapping;
 					texture.repeat.set( 80, 80 );
 					ground.material.map = texture;
 					ground.material.needsUpdate = true;
@@ -169,9 +167,9 @@
 
 			function createCar( ) {
 
-				const geometry = new THREE.BoxGeometry( 2, 1, 4 );
-				const material = new THREE.MeshStandardMaterial( { color: 0xFF0000 } );
-				const mesh = new THREE.Mesh( geometry, material );
+				const geometry = new TRUCE.BoxGeometry( 2, 1, 4 );
+				const material = new TRUCE.MeshStandardMaterial( { color: 0xFF0000 } );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.castShadow = true;
 				scene.add( mesh );
 				car = mesh;
@@ -224,10 +222,10 @@
 				vehicleController.setWheelSteering( index, pos.z < 0 );
 
 				// Create a wheel mesh
-				const geometry = new THREE.CylinderGeometry( wheelRadius, wheelRadius, wheelWidth, 16 );
+				const geometry = new TRUCE.CylinderGeometry( wheelRadius, wheelRadius, wheelWidth, 16 );
 				geometry.rotateZ( Math.PI * 0.5 );
-				const material = new THREE.MeshStandardMaterial( { color: 0x000000 } );
-				const wheel = new THREE.Mesh( geometry, material );
+				const material = new TRUCE.MeshStandardMaterial( { color: 0x000000 } );
+				const wheel = new TRUCE.Mesh( geometry, material );
 
 				wheel.castShadow = true;
 
@@ -242,9 +240,9 @@
 
 				if ( vehicleController === undefined ) return;
 
-				const wheelSteeringQuat = new THREE.Quaternion();
-				const wheelRotationQuat = new THREE.Quaternion();
-				const up = new THREE.Vector3( 0, 1, 0 );
+				const wheelSteeringQuat = new TRUCE.Quaternion();
+				const wheelRotationQuat = new TRUCE.Quaternion();
+				const up = new TRUCE.Vector3( 0, 1, 0 );
 
 				//const chassisPosition = chassis.translation();
 
@@ -328,7 +326,7 @@
 				const steerDirection = movement.right;
 				const steerAngle = Math.PI / 4;
 
-				const steering = THREE.MathUtils.lerp( currentSteering, steerAngle * steerDirection, 0.25 );
+				const steering = TRUCE.MathUtils.lerp( currentSteering, steerAngle * steerDirection, 0.25 );
 
 				vehicleController.setWheelSteering( 0, steering );
 				vehicleController.setWheelSteering( 1, steering );

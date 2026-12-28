@@ -1932,7 +1932,7 @@ function createElementNS( name ) {
  * Creates a canvas element configured for block display.
  *
  * This is a convenience function that creates a canvas element with
- * display style set to 'block', which is commonly used in three.js
+ * display style set to 'block', which is commonly used in Truce
  * rendering contexts to avoid inline element spacing issues.
  *
  * @return {HTMLCanvasElement} A canvas element with display set to 'block'.
@@ -1965,7 +1965,7 @@ let _setConsoleFunction = null;
  * Sets a custom function to handle console output.
  *
  * This allows external code to intercept and handle console.log, console.warn,
- * and console.error calls made by three.js, which is useful for custom logging,
+ * and console.error calls made by Truce, which is useful for custom logging,
  * testing, or debugging workflows.
  *
  * @param {Function} fn - The function to handle console output. Should accept
@@ -1989,18 +1989,18 @@ function getConsoleFunction() {
 }
 
 /**
- * Logs an informational message with the 'THREE.' prefix.
+ * Logs an informational message with the 'TRUCE.' prefix.
  *
  * If a custom console function is set via setConsoleFunction(), it will be used
  * instead of the native console.log. The first parameter is treated as the
- * method name and is automatically prefixed with 'THREE.'.
+ * method name and is automatically prefixed with 'TRUCE.'.
  *
  * @param {...any} params - The message components. The first param is used as
- *                          the method name and prefixed with 'THREE.'.
+ *                          the method name and prefixed with 'TRUCE.'.
  */
 function log( ...params ) {
 
-	const message = 'THREE.' + params.shift();
+	const message = 'TRUCE.' + params.shift();
 
 	if ( _setConsoleFunction ) {
 
@@ -2034,7 +2034,7 @@ function enhanceLogMessage( params ) {
 
 		} else {
 
-			params[ 1 ] = 'Stack trace not available. Enable "THREE.Node.captureStackTrace" to capture stack traces.';
+			params[ 1 ] = 'Stack trace not available. Enable "TRUCE.Node.captureStackTrace" to capture stack traces.';
 
 		}
 
@@ -2045,20 +2045,20 @@ function enhanceLogMessage( params ) {
 }
 
 /**
- * Logs a warning message with the 'THREE.' prefix.
+ * Logs a warning message with the 'TRUCE.' prefix.
  *
  * If a custom console function is set via setConsoleFunction(), it will be used
  * instead of the native console.warn. The first parameter is treated as the
- * method name and is automatically prefixed with 'THREE.'.
+ * method name and is automatically prefixed with 'TRUCE.'.
  *
  * @param {...any} params - The message components. The first param is used as
- *                          the method name and prefixed with 'THREE.'.
+ *                          the method name and prefixed with 'TRUCE.'.
  */
 function warn( ...params ) {
 
 	params = enhanceLogMessage( params );
 
-	const message = 'THREE.' + params.shift();
+	const message = 'TRUCE.' + params.shift();
 
 	if ( _setConsoleFunction ) {
 
@@ -2083,20 +2083,20 @@ function warn( ...params ) {
 }
 
 /**
- * Logs an error message with the 'THREE.' prefix.
+ * Logs an error message with the 'TRUCE.' prefix.
  *
  * If a custom console function is set via setConsoleFunction(), it will be used
  * instead of the native console.error. The first parameter is treated as the
- * method name and is automatically prefixed with 'THREE.'.
+ * method name and is automatically prefixed with 'TRUCE.'.
  *
  * @param {...any} params - The message components. The first param is used as
- *                          the method name and prefixed with 'THREE.'.
+ *                          the method name and prefixed with 'TRUCE.'.
  */
 function error( ...params ) {
 
 	params = enhanceLogMessage( params );
 
-	const message = 'THREE.' + params.shift();
+	const message = 'TRUCE.' + params.shift();
 
 	if ( _setConsoleFunction ) {
 
@@ -2138,6 +2138,23 @@ function warnOnce( ...params ) {
 	_cache[ message ] = true;
 
 	warn( ...params );
+
+}
+
+/**
+ * Throws an error that no callback handles, so that it ends up as an uncaught error of the page.
+ * Used in event listeners and promises, which have to finish their work first.
+ *
+ * @private
+ * @param {Error} error - The error.
+ */
+function throwAsync( error ) {
+
+	setTimeout( () => {
+
+		throw error;
+
+	} );
 
 }
 
@@ -2786,7 +2803,7 @@ function setQuaternionFromProperEuler( q, a, b, c, order ) {
 			break;
 
 		default:
-			warn( 'MathUtils: .setQuaternionFromProperEuler() encountered an unknown order: ' + order );
+			throw new Error( `TRUCE.MathUtils: setQuaternionFromProperEuler() does not know the order "${ order }". Use XYX, YZY, ZXZ, XZX, YXY or ZYZ.` );
 
 	}
 
@@ -2849,7 +2866,7 @@ function denormalize( value, array ) {
 
 	const scale = getNormalizationScale( array );
 
-	if ( scale === undefined ) throw new Error( 'THREE.MathUtils: Invalid component type.' );
+	if ( scale === undefined ) throw new Error( 'TRUCE.MathUtils: Invalid component type.' );
 
 	return Math.max( value / scale, -1 );
 
@@ -2868,7 +2885,7 @@ function normalize( value, array ) {
 
 	const scale = getNormalizationScale( array );
 
-	if ( scale === undefined ) throw new Error( 'THREE.MathUtils: Invalid component type.' );
+	if ( scale === undefined ) throw new Error( 'TRUCE.MathUtils: Invalid component type.' );
 
 	return Math.round( value * scale );
 
@@ -3130,22 +3147,22 @@ const MathUtils = {
  * (labeled x and y), which can be used to represent a number of things, such as:
  *
  * - A point in 2D space (i.e. a position on a plane).
- * - A direction and length across a plane. In three.js the length will
+ * - A direction and length across a plane. In Truce the length will
  * always be the Euclidean distance(straight-line distance) from `(0, 0)` to `(x, y)`
  * and the direction is also measured from `(0, 0)` towards `(x, y)`.
  * - Any arbitrary ordered pair of numbers.
  *
  * There are other things a 2D vector can be used to represent, such as
  * momentum vectors, complex numbers and so on, however these are the most
- * common uses in three.js.
+ * common uses in Truce.
  *
  * Iterating through a vector instance will yield its components `(x, y)` in
  * the corresponding order.
  * ```js
- * const a = new THREE.Vector2( 0, 1 );
+ * const a = new TRUCE.Vector2( 0, 1 );
  *
  * //no arguments; will be initialised to (0, 0)
- * const b = new THREE.Vector2( );
+ * const b = new TRUCE.Vector2( );
  *
  * const d = a.distanceTo( b );
  * ```
@@ -3295,7 +3312,7 @@ class Vector2 {
 
 			case 0: this.x = value; break;
 			case 1: this.y = value; break;
-			default: throw new Error( 'THREE.Vector2: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector2: index is out of range: ' + index );
 
 		}
 
@@ -3315,7 +3332,7 @@ class Vector2 {
 
 			case 0: return this.x;
 			case 1: return this.y;
-			default: throw new Error( 'THREE.Vector2: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector2: index is out of range: ' + index );
 
 		}
 
@@ -3993,17 +4010,17 @@ class Vector2 {
 }
 
 /**
- * Class for representing a Quaternion. Quaternions are used in three.js to represent rotations.
+ * Class for representing a Quaternion. Quaternions are used in Truce to represent rotations.
  *
  * Iterating through a vector instance will yield its components `(x, y, z, w)` in
  * the corresponding order.
  *
- * Note that three.js expects Quaternions to be normalized.
+ * Note that Truce expects Quaternions to be normalized.
  * ```js
- * const quaternion = new THREE.Quaternion();
- * quaternion.setFromAxisAngle( new THREE.Vector3( 0, 1, 0 ), Math.PI / 2 );
+ * const quaternion = new TRUCE.Quaternion();
+ * quaternion.setFromAxisAngle( new TRUCE.Vector3( 0, 1, 0 ), Math.PI / 2 );
  *
- * const vector = new THREE.Vector3( 1, 0, 0 );
+ * const vector = new TRUCE.Vector3( 1, 0, 0 );
  * vector.applyQuaternion( quaternion );
  * ```
  */
@@ -4349,7 +4366,7 @@ class Quaternion {
 				break;
 
 			default:
-				warn( 'Quaternion: .setFromEuler() encountered an unknown order: ' + order );
+				throw new Error( `TRUCE.Quaternion: setFromEuler() does not know the order "${ order }". Use XYZ, YZX, ZXY, XZY, YXZ or ZYX.` );
 
 		}
 
@@ -4901,22 +4918,22 @@ class Quaternion {
  * (labeled x, y and z), which can be used to represent a number of things, such as:
  *
  * - A point in 3D space.
- * - A direction and length in 3D space. In three.js the length will
+ * - A direction and length in 3D space. In Truce the length will
  * always be the Euclidean distance(straight-line distance) from `(0, 0, 0)` to `(x, y, z)`
  * and the direction is also measured from `(0, 0, 0)` towards `(x, y, z)`.
  * - Any arbitrary ordered triplet of numbers.
  *
  * There are other things a 3D vector can be used to represent, such as
  * momentum vectors and so on, however these are the most
- * common uses in three.js.
+ * common uses in Truce.
  *
  * Iterating through a vector instance will yield its components `(x, y, z)` in
  * the corresponding order.
  * ```js
- * const a = new THREE.Vector3( 0, 1, 0 );
+ * const a = new TRUCE.Vector3( 0, 1, 0 );
  *
  * //no arguments; will be initialised to (0, 0, 0)
- * const b = new THREE.Vector3( );
+ * const b = new TRUCE.Vector3( );
  *
  * const d = a.distanceTo( b );
  * ```
@@ -5060,7 +5077,7 @@ class Vector3 {
 			case 0: this.x = value; break;
 			case 1: this.y = value; break;
 			case 2: this.z = value; break;
-			default: throw new Error( 'THREE.Vector3: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector3: index is out of range: ' + index );
 
 		}
 
@@ -5081,7 +5098,7 @@ class Vector3 {
 			case 0: return this.x;
 			case 1: return this.y;
 			case 2: return this.z;
-			default: throw new Error( 'THREE.Vector3: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector3: index is out of range: ' + index );
 
 		}
 
@@ -5419,7 +5436,7 @@ class Vector3 {
 	 */
 	transformDirection( m ) {
 
-		// input: THREE.Matrix4 affine matrix
+		// input: TRUCE.Matrix4 affine matrix
 		// vector interpreted as a direction
 
 		const x = this.x, y = this.y, z = this.z;
@@ -6166,7 +6183,7 @@ const _quaternion$5 = /*@__PURE__*/ new Quaternion();
  * order, while internally they are stored in the {@link Matrix3#elements} array in column-major order.
  * This means that calling:
  * ```js
- * const m = new THREE.Matrix3();
+ * const m = new TRUCE.Matrix3();
  * m.set( 11, 12, 13,
  *        21, 22, 23,
  *        31, 32, 33 );
@@ -6180,7 +6197,7 @@ const _quaternion$5 = /*@__PURE__*/ new Quaternion();
  * and internally all calculations are performed using column-major ordering.
  * However, as the actual ordering makes no difference mathematically and
  * most people are used to thinking about matrices in row-major order, the
- * three.js documentation shows matrices in row-major order. Just bear in
+ * Truce documentation shows matrices in row-major order. Just bear in
  * mind that if you are reading the source code, you'll have to take the
  * transpose of any matrices outlined here to make sense of the calculations.
  */
@@ -7123,8 +7140,7 @@ class ImageUtils {
 
 		} else {
 
-			warn( 'ImageUtils.sRGBToLinear(): Unsupported image type. No color space conversion applied.' );
-			return image;
+			throw new Error( 'TRUCE.ImageUtils: sRGBToLinear() needs an image, a canvas, an ImageBitmap or an object with data.' );
 
 		}
 
@@ -7348,8 +7364,7 @@ function serializeImage( image ) {
 
 		} else {
 
-			warn( 'Texture: Unable to serialize Texture.' );
-			return {};
+			throw new Error( 'TRUCE.TextureSource: The image of a texture can\'t be saved, because it has no data. Only images, canvases, image bitmaps and data textures can be saved.' );
 
 		}
 
@@ -7370,7 +7385,7 @@ class Source extends TextureSource {
 	 */
 	constructor( data = null ) {
 
-		warnOnce( 'Source: "Source" has been renamed to "TextureSource". Please update your code to use "THREE.TextureSource" instead.' ); // @deprecated, r186
+		warnOnce( 'Source: "Source" has been renamed to "TextureSource". Please update your code to use "TRUCE.TextureSource" instead.' ); // @deprecated, r186
 
 		super( data );
 
@@ -7928,6 +7943,7 @@ class Texture extends EventDispatcher {
 	/**
 	 * Sets this texture's properties based on `values`.
 	 * @param {Object} values - A container with texture parameters.
+	 * @throws {Error} If a value is undefined, or if the texture has no such property.
 	 */
 	setValues( values ) {
 
@@ -7937,8 +7953,7 @@ class Texture extends EventDispatcher {
 
 			if ( newValue === undefined ) {
 
-				warn( `Texture.setValues(): parameter '${ key }' has value of undefined.` );
-				continue;
+				throw new Error( `TRUCE.Texture: The value of "${ key }" is undefined. Leave it out.` );
 
 			}
 
@@ -7946,8 +7961,7 @@ class Texture extends EventDispatcher {
 
 			if ( currentValue === undefined ) {
 
-				warn( `Texture.setValues(): property '${ key }' does not exist.` );
-				continue;
+				throw new Error( `TRUCE.Texture: A texture has no property "${ key }".` );
 
 			}
 
@@ -8225,21 +8239,21 @@ Texture.DEFAULT_ANISOTROPY = 1;
  * (labeled x, y, z and w), which can be used to represent a number of things, such as:
  *
  * - A point in 4D space.
- * - A direction and length in 4D space. In three.js the length will
+ * - A direction and length in 4D space. In Truce the length will
  * always be the Euclidean distance(straight-line distance) from `(0, 0, 0, 0)` to `(x, y, z, w)`
  * and the direction is also measured from `(0, 0, 0, 0)` towards `(x, y, z, w)`.
  * - Any arbitrary ordered quadruplet of numbers.
  *
  * There are other things a 4D vector can be used to represent, however these
- * are the most common uses in *three.js*.
+ * are the most common uses in *Truce*.
  *
  * Iterating through a vector instance will yield its components `(x, y, z, w)` in
  * the corresponding order.
  * ```js
- * const a = new THREE.Vector4( 0, 1, 0, 0 );
+ * const a = new TRUCE.Vector4( 0, 1, 0, 0 );
  *
  * //no arguments; will be initialised to (0, 0, 0, 1)
- * const b = new THREE.Vector4( );
+ * const b = new TRUCE.Vector4( );
  *
  * const d = a.dot( b );
  * ```
@@ -8442,7 +8456,7 @@ class Vector4 {
 			case 1: this.y = value; break;
 			case 2: this.z = value; break;
 			case 3: this.w = value; break;
-			default: throw new Error( 'THREE.Vector4: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector4: index is out of range: ' + index );
 
 		}
 
@@ -8465,7 +8479,7 @@ class Vector4 {
 			case 1: return this.y;
 			case 2: return this.z;
 			case 3: return this.w;
-			default: throw new Error( 'THREE.Vector4: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector4: index is out of range: ' + index );
 
 		}
 
@@ -9571,7 +9585,7 @@ class RenderTarget extends EventDispatcher {
 		if ( options.mapping !== undefined ) values.mapping = options.mapping;
 		if ( options.wrapS !== undefined ) values.wrapS = options.wrapS;
 		if ( options.wrapT !== undefined ) values.wrapT = options.wrapT;
-		if ( options.wrapR !== undefined ) values.wrapR = options.wrapR;
+		if ( options.wrapR !== undefined && this.texture.isData3DTexture === true ) values.wrapR = options.wrapR;
 		if ( options.magFilter !== undefined ) values.magFilter = options.magFilter;
 		if ( options.minFilter !== undefined ) values.minFilter = options.minFilter;
 		if ( options.format !== undefined ) values.format = options.format;
@@ -10033,7 +10047,7 @@ class Data3DTexture extends Texture {
 		// We're going to add .setXXX() methods for setting properties later.
 		// Users can still set in Data3DTexture directly.
 		//
-		//	const texture = new THREE.Data3DTexture( data, width, height, depth );
+		//	const texture = new TRUCE.Data3DTexture( data, width, height, depth );
 		// 	texture.anisotropy = 16;
 		//
 		// See #14839
@@ -10198,7 +10212,7 @@ class WebGL3DRenderTarget extends WebGLRenderTarget {
  * order, while internally they are stored in the {@link Matrix4#elements} array in column-major order.
  * This means that calling:
  * ```js
- * const m = new THREE.Matrix4();
+ * const m = new TRUCE.Matrix4();
  * m.set( 11, 12, 13, 14,
  *        21, 22, 23, 24,
  *        31, 32, 33, 34,
@@ -10214,7 +10228,7 @@ class WebGL3DRenderTarget extends WebGLRenderTarget {
  * and internally all calculations are performed using column-major ordering.
  * However, as the actual ordering makes no difference mathematically and
  * most people are used to thinking about matrices in row-major order, the
- * three.js documentation shows matrices in row-major order. Just bear in
+ * Truce documentation shows matrices in row-major order. Just bear in
  * mind that if you are reading the source code, you'll have to take the
  * transpose of any matrices outlined here to make sense of the calculations.
  */
@@ -11349,7 +11363,7 @@ class Matrix4 {
 
 			} else {
 
-				throw new Error( 'THREE.Matrix4.makePerspective(): Invalid coordinate system: ' + coordinateSystem );
+				throw new Error( 'TRUCE.Matrix4.makePerspective(): Invalid coordinate system: ' + coordinateSystem );
 
 			}
 
@@ -11409,7 +11423,7 @@ class Matrix4 {
 
 			} else {
 
-				throw new Error( 'THREE.Matrix4.makeOrthographic(): Invalid coordinate system: ' + coordinateSystem );
+				throw new Error( 'TRUCE.Matrix4.makeOrthographic(): Invalid coordinate system: ' + coordinateSystem );
 
 			}
 
@@ -11524,8 +11538,8 @@ const _quaternion$4 = /*@__PURE__*/ new Quaternion();
  * order) in the corresponding order.
  *
  * ```js
- * const a = new THREE.Euler( 0, 1, 1.57, 'XYZ' );
- * const b = new THREE.Vector3( 1, 0, 1 );
+ * const a = new TRUCE.Euler( 0, 1, 1.57, 'XYZ' );
+ * const b = new TRUCE.Vector3( 1, 0, 1 );
  * b.applyEuler(a);
  * ```
  */
@@ -11617,7 +11631,7 @@ class Euler {
 	/**
 	 * A string representing the order that the rotations are applied.
 	 *
-	 * three.js uses intrinsic rotations, meaning each rotation is performed around
+	 * Truce uses intrinsic rotations, meaning each rotation is performed around
 	 * the local axes of the already rotated object. For `'XYZ'`, the object is rotated
 	 * around its local X axis first, then its local Y axis and finally its local Z axis,
 	 * which equals the rotation matrix `Rx * Ry * Rz`.
@@ -11817,7 +11831,7 @@ class Euler {
 
 			default:
 
-				warn( 'Euler: .setFromRotationMatrix() encountered an unknown order: ' + order );
+				throw new Error( `TRUCE.Euler: setFromRotationMatrix() does not know the order "${ order }". Use XYZ, YZX, ZXY, XZY, YXZ or ZYX.` );
 
 		}
 
@@ -12136,7 +12150,7 @@ let _defaultMatrixAutoUpdate = true;
 let _defaultMatrixWorldAutoUpdate = true;
 
 /**
- * This is the base class for most objects in three.js and provides a set of
+ * This is the base class for most objects in Truce and provides a set of
  * properties and methods for manipulating objects in 3D space.
  *
  * @augments EventDispatcher
@@ -12887,8 +12901,11 @@ class Object3D extends EventDispatcher {
 	 * @fires Object3D#childadded
 	 * @param {Object3D} object - The 3D object to add.
 	 * @return {Object3D} A reference to this instance.
+	 * @throws {Error} If one of the parameters is not a 3D object, or this object itself.
 	 */
 	add( object ) {
+
+		if ( arguments.length === 0 ) return this; // for example if an empty array is spread
 
 		if ( arguments.length > 1 ) {
 
@@ -12902,30 +12919,25 @@ class Object3D extends EventDispatcher {
 
 		}
 
-		if ( object === this ) {
+		if ( ! object || object.isObject3D !== true || object === this ) {
 
-			error( 'Object3D.add: object can\'t be added as a child of itself.', object );
-			return this;
+			const name = `${ this.type }${ this.name ? ` "${ this.name }"` : '' }`;
 
-		}
+			if ( object === this ) throw new Error( `TRUCE.Object3D: ${ name } can't be its own child.` );
 
-		if ( object && object.isObject3D ) {
-
-			object.removeFromParent();
-			object.parent = this;
-			this.children.push( object );
-
-			object.dispatchEvent( _addedEvent );
-
-			_childaddedEvent.child = object;
-			this.dispatchEvent( _childaddedEvent );
-			_childaddedEvent.child = null;
-
-		} else {
-
-			error( 'Object3D.add: object not an instance of THREE.Object3D.', object );
+			throw new Error( `TRUCE.Object3D: Only an Object3D can be added to ${ name }, but this is ${ object && object.type ? `a ${ object.type }` : String( object ) }.` );
 
 		}
+
+		object.removeFromParent();
+		object.parent = this;
+		this.children.push( object );
+
+		object.dispatchEvent( _addedEvent );
+
+		_childaddedEvent.child = object;
+		this.dispatchEvent( _childaddedEvent );
+		_childaddedEvent.child = null;
 
 		return this;
 
@@ -13931,7 +13943,7 @@ function getZLayer( object ) {
  * ```js
  * // Create a group and add the two cubes.
  * // These cubes can now be rotated / scaled etc as a group.
- * const group = new THREE.Group();
+ * const group = new TRUCE.Group();
  *
  * group.add( meshA );
  * group.add( meshB );
@@ -14444,39 +14456,39 @@ function hue2rgb( p, q, t ) {
  *
  * ```js
  * // converted automatically from SRGBColorSpace to LinearSRGBColorSpace
- * const color = new THREE.Color().setHex( 0x112233 );
+ * const color = new TRUCE.Color().setHex( 0x112233 );
  * ```
  * Source color spaces may be specified explicitly, to ensure correct conversions.
  * ```js
  * // assumed already LinearSRGBColorSpace; no conversion
- * const color = new THREE.Color().setRGB( 0.5, 0.5, 0.5 );
+ * const color = new TRUCE.Color().setRGB( 0.5, 0.5, 0.5 );
  *
  * // converted explicitly from SRGBColorSpace to LinearSRGBColorSpace
- * const color = new THREE.Color().setRGB( 0.5, 0.5, 0.5, SRGBColorSpace );
+ * const color = new TRUCE.Color().setRGB( 0.5, 0.5, 0.5, SRGBColorSpace );
  * ```
- * If THREE.ColorManagement is disabled, no conversions occur. For details,
+ * If TRUCE.ColorManagement is disabled, no conversions occur. For details,
  * see <i>Color management</i>. Iterating through a Color instance will yield
  * its components (r, g, b) in the corresponding order. A Color can be initialised
  * in any of the following ways:
  * ```js
  * //empty constructor - will default white
- * const color1 = new THREE.Color();
+ * const color1 = new TRUCE.Color();
  *
  * //Hexadecimal color (recommended)
- * const color2 = new THREE.Color( 0xff0000 );
+ * const color2 = new TRUCE.Color( 0xff0000 );
  *
  * //RGB string
- * const color3 = new THREE.Color("rgb(255, 0, 0)");
- * const color4 = new THREE.Color("rgb(100%, 0%, 0%)");
+ * const color3 = new TRUCE.Color("rgb(255, 0, 0)");
+ * const color4 = new TRUCE.Color("rgb(100%, 0%, 0%)");
  *
  * //X11 color name - all 140 color names are supported.
  * //Note the lack of CamelCase in the name
- * const color5 = new THREE.Color( 'skyblue' );
+ * const color5 = new TRUCE.Color( 'skyblue' );
  * //HSL string
- * const color6 = new THREE.Color("hsl(0, 100%, 50%)");
+ * const color6 = new TRUCE.Color("hsl(0, 100%, 50%)");
  *
  * //Separate RGB values between 0 and 1
- * const color7 = new THREE.Color( 1, 0, 0 );
+ * const color7 = new TRUCE.Color( 1, 0, 0 );
  * ```
  */
 class Color {
@@ -14484,7 +14496,7 @@ class Color {
 	/**
 	 * Constructs a new color.
 	 *
-	 * Note that standard method of specifying color in three.js is with a hexadecimal triplet,
+	 * Note that standard method of specifying color in Truce is with a hexadecimal triplet,
 	 * and that method is used throughout the rest of the documentation.
 	 *
 	 * @param {(number|string|Color)} [r] - The red component of the color. If `g` and `b` are
@@ -14527,7 +14539,7 @@ class Color {
 		 */
 		this.b = 1;
 
-		return this.set( r, g, b );
+		return r !== undefined ? this.set( r, g, b ) : this;
 
 	}
 
@@ -14539,12 +14551,13 @@ class Color {
 	 * @param {number} [g] - The green component.
 	 * @param {number} [b] - The blue component.
 	 * @return {Color} A reference to this color.
+	 * @throws {Error} If the value is not a color.
 	 */
 	set( r, g, b ) {
 
 		if ( g === undefined && b === undefined ) {
 
-			// r is THREE.Color, hex or string
+			// r is TRUCE.Color, hex or string
 
 			const value = r;
 
@@ -14559,6 +14572,10 @@ class Color {
 			} else if ( typeof value === 'string' ) {
 
 				this.setStyle( value );
+
+			} else {
+
+				throw new Error( `TRUCE.Color: ${ String( value ) } is not a color. Use a number like 0xff0000, a string like "red" or "#ff0000", or a Color.` );
 
 			}
 
@@ -14676,6 +14693,7 @@ class Color {
 	 * @param {string} style - Color as a CSS-style string.
 	 * @param {string} [colorSpace=SRGBColorSpace] - The color space.
 	 * @return {Color} A reference to this color.
+	 * @throws {Error} If the string is not a color.
 	 */
 	setStyle( style, colorSpace = SRGBColorSpace ) {
 
@@ -14759,11 +14777,9 @@ class Color {
 
 					break;
 
-				default:
-
-					warn( 'Color: Unknown color model ' + style );
-
 			}
+
+			throw new Error( `TRUCE.Color: The color "${ style }" can't be read. Write it like rgb( 255, 0, 0 ), rgb( 100%, 0%, 0% ) or hsl( 0, 100%, 50% ).` );
 
 		} else if ( m = /^\#([A-Fa-f\d]+)$/.exec( style ) ) {
 
@@ -14789,17 +14805,13 @@ class Color {
 
 			} else {
 
-				warn( 'Color: Invalid hex color ' + style );
+				throw new Error( `TRUCE.Color: The color "${ style }" needs 3 or 6 digits, like #f00 or #ff0000.` );
 
 			}
 
-		} else if ( style && style.length > 0 ) {
-
-			return this.setColorName( style, colorSpace );
-
 		}
 
-		return this;
+		return this.setColorName( style, colorSpace );
 
 	}
 
@@ -14815,25 +14827,17 @@ class Color {
 	 * @param {string} style - The color name.
 	 * @param {string} [colorSpace=SRGBColorSpace] - The color space.
 	 * @return {Color} A reference to this color.
+	 * @throws {Error} If there is no color with this name.
 	 */
 	setColorName( style, colorSpace = SRGBColorSpace ) {
 
 		// color keywords
 		const hex = _colorKeywords[ style.toLowerCase() ];
 
-		if ( hex !== undefined ) {
+		if ( hex === undefined ) throw new Error( `TRUCE.Color: There is no color with the name "${ style }".` );
 
-			// red
-			this.setHex( hex, colorSpace );
-
-		} else {
-
-			// unknown color
-			warn( 'Color: Unknown color ' + style );
-
-		}
-
-		return this;
+		// red
+		return this.setHex( hex, colorSpace );
 
 	}
 
@@ -15370,8 +15374,8 @@ Color.NAMES = _colorKeywords;
  * densening fog farther from the camera.
  *
  * ```js
- * const scene = new THREE.Scene();
- * scene.fog = new THREE.FogExp2( 0xcccccc, 0.002 );
+ * const scene = new TRUCE.Scene();
+ * scene.fog = new TRUCE.FogExp2( 0xcccccc, 0.002 );
  * ```
  */
 class FogExp2 {
@@ -15453,8 +15457,8 @@ class FogExp2 {
  * depth along the camera's view direction.
  *
  * ```js
- * const scene = new THREE.Scene();
- * scene.fog = new THREE.Fog( 0xcccccc, 10, 15 );
+ * const scene = new TRUCE.Scene();
+ * scene.fog = new TRUCE.Fog( 0xcccccc, 10, 15 );
  * ```
  */
 class Fog {
@@ -15544,7 +15548,7 @@ class Fog {
 }
 
 /**
- * Scenes allow you to set up what is to be rendered and where by three.js.
+ * Scenes allow you to set up what is to be rendered and where by Truce.
  * This is where you place 3D objects like meshes, lines or lights.
  *
  * @augments Object3D
@@ -15659,9 +15663,9 @@ class Scene extends Object3D {
 		 */
 		this.overrideMaterial = null;
 
-		if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
+		if ( typeof __TRUCE_DEVTOOLS__ !== 'undefined' ) {
 
-			__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
+			__TRUCE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
 
 		}
 
@@ -16592,7 +16596,7 @@ class Box3 {
 
 					}
 
-					_box$4.copy( object.boundingBox );
+					_box$5.copy( object.boundingBox );
 
 
 				} else {
@@ -16605,13 +16609,13 @@ class Box3 {
 
 					}
 
-					_box$4.copy( geometry.boundingBox );
+					_box$5.copy( geometry.boundingBox );
 
 				}
 
-				_box$4.applyMatrix4( object.matrixWorld );
+				_box$5.applyMatrix4( object.matrixWorld );
 
-				this.union( _box$4 );
+				this.union( _box$5 );
 
 			}
 
@@ -17008,7 +17012,7 @@ const _points = [
 
 const _vector$b = /*@__PURE__*/ new Vector3();
 
-const _box$4 = /*@__PURE__*/ new Box3();
+const _box$5 = /*@__PURE__*/ new Box3();
 
 // triangle centered vertices
 
@@ -17082,7 +17086,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( Array.isArray( array ) ) {
 
-			throw new TypeError( 'THREE.BufferAttribute: array should be a Typed Array.' );
+			throw new TypeError( 'TRUCE.BufferAttribute: array should be a Typed Array.' );
 
 		}
 
@@ -17997,7 +18001,7 @@ class Float32BufferAttribute extends BufferAttribute {
 
 }
 
-const _box$3 = /*@__PURE__*/ new Box3();
+const _box$4 = /*@__PURE__*/ new Box3();
 const _v1$3 = /*@__PURE__*/ new Vector3();
 const _v2$2 = /*@__PURE__*/ new Vector3();
 
@@ -18078,7 +18082,7 @@ class Sphere {
 
 		} else {
 
-			_box$3.setFromPoints( points ).getCenter( center );
+			_box$4.setFromPoints( points ).getCenter( center );
 
 		}
 
@@ -18422,11 +18426,45 @@ let _id$1 = 0;
 const _m1 = /*@__PURE__*/ new Matrix4();
 const _obj = /*@__PURE__*/ new Object3D();
 const _offset = /*@__PURE__*/ new Vector3();
-const _box$2 = /*@__PURE__*/ new Box3();
+const _box$3 = /*@__PURE__*/ new Box3();
 const _boxMorphTargets = /*@__PURE__*/ new Box3();
 const _vector$9 = /*@__PURE__*/ new Vector3();
 const _min = /*@__PURE__*/ new Vector3();
 const _max = /*@__PURE__*/ new Vector3();
+
+/**
+ * Describes a geometry in an error message.
+ *
+ * @private
+ * @param {BufferGeometry} geometry - The geometry.
+ * @return {string} The description.
+ */
+function describe( { type, name } ) {
+
+	return name ? `the ${ type } "${ name }"` : `a ${ type }`;
+
+}
+
+/**
+ * Returns the message for a geometry whose positions are not all numbers.
+ *
+ * @private
+ * @param {BufferGeometry} geometry - The geometry.
+ * @return {string} The message.
+ */
+function getNaNMessage( geometry ) {
+
+	const { position } = geometry.attributes;
+
+	let vertex = 0;
+
+	while ( vertex < position.count && ! Number.isNaN( position.getX( vertex ) + position.getY( vertex ) + ( position.itemSize > 2 ? position.getZ( vertex ) : 0 ) ) ) vertex ++;
+
+	const place = vertex < position.count ? `The vertex ${ vertex } of ${ describe( geometry ) } has a position with NaN` : `The morph targets of ${ describe( geometry ) } have positions with NaN`;
+
+	return `TRUCE.BufferGeometry: ${ place }, so its bounds can't be computed.`;
+
+}
 
 /**
  * A representation of mesh, line, or point geometry. Includes vertex
@@ -18434,7 +18472,7 @@ const _max = /*@__PURE__*/ new Vector3();
  * within buffers, reducing the cost of passing all this data to the GPU.
  *
  * ```js
- * const geometry = new THREE.BufferGeometry();
+ * const geometry = new TRUCE.BufferGeometry();
  * // create a simple square shape. We duplicate the top left and bottom right
  * // vertices because each vertex needs to appear once per triangle.
  * const vertices = new Float32Array( [
@@ -18447,9 +18485,9 @@ const _max = /*@__PURE__*/ new Vector3();
  * 	-1.0, -1.0,  1.0  // v5
  * ] );
  * // itemSize = 3 because there are 3 values (components) per vertex
- * geometry.setAttribute( 'position', new THREE.BufferAttribute( vertices, 3 ) );
- * const material = new THREE.MeshBasicMaterial( { color: 0xff0000 } );
- * const mesh = new THREE.Mesh( geometry, material );
+ * geometry.setAttribute( 'position', new TRUCE.BufferAttribute( vertices, 3 ) );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xff0000 } );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * ```
  *
  * @augments EventDispatcher
@@ -19002,6 +19040,7 @@ class BufferGeometry extends EventDispatcher {
 	 *
 	 * @param {Array<Vector2>|Array<Vector3>} points - The points.
 	 * @return {BufferGeometry} A reference to this instance.
+	 * @throws {Error} If the geometry already has positions, but not enough for all points.
 	 */
 	setFromPoints( points ) {
 
@@ -19022,18 +19061,16 @@ class BufferGeometry extends EventDispatcher {
 
 		} else {
 
-			const l = Math.min( points.length, positionAttribute.count ); // make sure data do not exceed buffer size
+			if ( points.length > positionAttribute.count ) {
 
-			for ( let i = 0; i < l; i ++ ) {
-
-				const point = points[ i ];
-				positionAttribute.setXYZ( i, point.x, point.y, point.z || 0 );
+				throw new Error( `TRUCE.BufferGeometry: setFromPoints() got ${ points.length } points, but the geometry only has room for ${ positionAttribute.count }. Call dispose() and create a new geometry.` );
 
 			}
 
-			if ( points.length > positionAttribute.count ) {
+			for ( let i = 0, l = points.length; i < l; i ++ ) {
 
-				warn( 'BufferGeometry: Buffer size too small for points data. Use .dispose() and create a new geometry.' );
+				const point = points[ i ];
+				positionAttribute.setXYZ( i, point.x, point.y, point.z || 0 );
 
 			}
 
@@ -19049,28 +19086,23 @@ class BufferGeometry extends EventDispatcher {
 	 * Computes the bounding box of the geometry, and updates the `boundingBox` member.
 	 * The bounding box is not computed by the engine; it must be computed by your app.
 	 * You may need to recompute the bounding box if the geometry vertices are modified.
+	 *
+	 * @throws {Error} If the positions contain NaN values, or if they are only known to the graphics card (`GLBufferAttribute`).
 	 */
 	computeBoundingBox() {
-
-		if ( this.boundingBox === null ) {
-
-			this.boundingBox = new Box3();
-
-		}
 
 		const position = this.attributes.position;
 		const morphAttributesPosition = this.morphAttributes.position;
 
 		if ( position && position.isGLBufferAttribute ) {
 
-			error( 'BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.', this );
+			throw new Error( `TRUCE.BufferGeometry: The bounding box of ${ describe( this ) } can't be computed, because its positions are a GLBufferAttribute. Set geometry.boundingBox instead.` );
 
-			this.boundingBox.set(
-				new Vector3( - Infinity, - Infinity, - Infinity ),
-				new Vector3( + Infinity, + Infinity, + Infinity )
-			);
+		}
 
-			return;
+		if ( this.boundingBox === null ) {
+
+			this.boundingBox = new Box3();
 
 		}
 
@@ -19085,20 +19117,20 @@ class BufferGeometry extends EventDispatcher {
 				for ( let i = 0, il = morphAttributesPosition.length; i < il; i ++ ) {
 
 					const morphAttribute = morphAttributesPosition[ i ];
-					_box$2.setFromBufferAttribute( morphAttribute );
+					_box$3.setFromBufferAttribute( morphAttribute );
 
 					if ( this.morphTargetsRelative ) {
 
-						_min.addVectors( this.boundingBox.min, _box$2.min );
-						_max.addVectors( this.boundingBox.max, _box$2.max );
+						_min.addVectors( this.boundingBox.min, _box$3.min );
+						_max.addVectors( this.boundingBox.max, _box$3.max );
 
 						this.boundingBox.expandByPoint( _min );
 						this.boundingBox.expandByPoint( _max );
 
 					} else {
 
-						this.boundingBox.expandByPoint( _box$2.min );
-						this.boundingBox.expandByPoint( _box$2.max );
+						this.boundingBox.expandByPoint( _box$3.min );
+						this.boundingBox.expandByPoint( _box$3.max );
 
 					}
 
@@ -19114,7 +19146,9 @@ class BufferGeometry extends EventDispatcher {
 
 		if ( isNaN( this.boundingBox.min.x ) || isNaN( this.boundingBox.min.y ) || isNaN( this.boundingBox.min.z ) ) {
 
-			error( 'BufferGeometry.computeBoundingBox(): Computed min/max have NaN values. The "position" attribute is likely to have NaN values.', this );
+			this.boundingBox = null;
+
+			throw new Error( getNaNMessage( this ) );
 
 		}
 
@@ -19124,25 +19158,23 @@ class BufferGeometry extends EventDispatcher {
 	 * Computes the bounding sphere of the geometry, and updates the `boundingSphere` member.
 	 * The engine automatically computes the bounding sphere when it is needed, e.g., for ray casting or view frustum culling.
 	 * You may need to recompute the bounding sphere if the geometry vertices are modified.
+	 *
+	 * @throws {Error} If the positions contain NaN values, or if they are only known to the graphics card (`GLBufferAttribute`).
 	 */
 	computeBoundingSphere() {
-
-		if ( this.boundingSphere === null ) {
-
-			this.boundingSphere = new Sphere();
-
-		}
 
 		const position = this.attributes.position;
 		const morphAttributesPosition = this.morphAttributes.position;
 
 		if ( position && position.isGLBufferAttribute ) {
 
-			error( 'BufferGeometry.computeBoundingSphere(): GLBufferAttribute requires a manual bounding sphere.', this );
+			throw new Error( `TRUCE.BufferGeometry: The bounding sphere of ${ describe( this ) } can't be computed, because its positions are a GLBufferAttribute. Set geometry.boundingSphere instead, for example to new Sphere( new Vector3(), Infinity ).` );
 
-			this.boundingSphere.set( new Vector3(), Infinity );
+		}
 
-			return;
+		if ( this.boundingSphere === null ) {
+
+			this.boundingSphere = new Sphere();
 
 		}
 
@@ -19152,7 +19184,7 @@ class BufferGeometry extends EventDispatcher {
 
 			const center = this.boundingSphere.center;
 
-			_box$2.setFromBufferAttribute( position );
+			_box$3.setFromBufferAttribute( position );
 
 			// process morph attributes if present
 
@@ -19165,16 +19197,16 @@ class BufferGeometry extends EventDispatcher {
 
 					if ( this.morphTargetsRelative ) {
 
-						_min.addVectors( _box$2.min, _boxMorphTargets.min );
-						_max.addVectors( _box$2.max, _boxMorphTargets.max );
+						_min.addVectors( _box$3.min, _boxMorphTargets.min );
+						_max.addVectors( _box$3.max, _boxMorphTargets.max );
 
-						_box$2.expandByPoint( _min );
-						_box$2.expandByPoint( _max );
+						_box$3.expandByPoint( _min );
+						_box$3.expandByPoint( _max );
 
 					} else {
 
-						_box$2.expandByPoint( _boxMorphTargets.min );
-						_box$2.expandByPoint( _boxMorphTargets.max );
+						_box$3.expandByPoint( _boxMorphTargets.min );
+						_box$3.expandByPoint( _boxMorphTargets.max );
 
 					}
 
@@ -19182,7 +19214,7 @@ class BufferGeometry extends EventDispatcher {
 
 			}
 
-			_box$2.getCenter( center );
+			_box$3.getCenter( center );
 
 			// second, try to find a boundingSphere with a radius smaller than the
 			// boundingSphere of the boundingBox: sqrt(3) smaller in the best case
@@ -19229,7 +19261,9 @@ class BufferGeometry extends EventDispatcher {
 
 			if ( isNaN( this.boundingSphere.radius ) ) {
 
-				error( 'BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values.', this );
+				this.boundingSphere = null;
+
+				throw new Error( getNaNMessage( this ) );
 
 			}
 
@@ -19243,6 +19277,8 @@ class BufferGeometry extends EventDispatcher {
 	 * The computation is only supported for indexed geometries and if position, normal, and uv attributes
 	 * are defined. When using a tangent space normal map, prefer the MikkTSpace algorithm provided by
 	 * {@link module:BufferGeometryUtils~computeMikkTSpaceTangents | BufferGeometryUtils.computeMikkTSpaceTangents()} instead.
+	 *
+	 * @throws {Error} If the index or one of the attributes is missing.
 	 */
 	computeTangents() {
 
@@ -19257,8 +19293,7 @@ class BufferGeometry extends EventDispatcher {
 			 attributes.normal === undefined ||
 			 attributes.uv === undefined ) {
 
-			error( 'BufferGeometry: .computeTangents() failed. Missing required attributes (index, position, normal or uv)' );
-			return;
+			throw new Error( `TRUCE.BufferGeometry: The tangents of ${ describe( this ) } can't be computed. This needs an index, and the attributes "position", "normal" and "uv".` );
 
 		}
 
@@ -21083,7 +21118,7 @@ class Plane {
 	 *
 	 * The optional normal matrix can be pre-computed like so:
 	 * ```js
-	 * const optionalNormalMatrix = new THREE.Matrix3().getNormalMatrix( matrix );
+	 * const optionalNormalMatrix = new TRUCE.Matrix3().getNormalMatrix( matrix );
 	 * ```
 	 *
 	 * @param {Matrix4} matrix - The transformation matrix.
@@ -21471,7 +21506,7 @@ class Material extends EventDispatcher {
 		this.stencilWrite = false;
 
 		/**
-		 * User-defined clipping planes specified as THREE.Plane objects in world
+		 * User-defined clipping planes specified as TRUCE.Plane objects in world
 		 * space. These planes apply to the objects this material is attached to.
 		 * Points in space whose signed distance to the plane is negative are clipped
 		 * (not rendered). This requires {@link WebGLRenderer#localClippingEnabled} to
@@ -21700,7 +21735,7 @@ class Material extends EventDispatcher {
 	 *
 	 * This method can only be used when rendering with {@link WebGLRenderer}. The
 	 * recommended approach when customizing materials is to use `WebGPURenderer` with the new
-	 * Node Material system and [TSL](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language).
+	 * Node Material system and [TSL](https://github.com/scholzdev/truce/blob/main/tsl/content/Guide.md).
 	 *
 	 * @param {{vertexShader:string,fragmentShader:string,uniforms:Object}} shaderobject - The object holds the uniforms and the vertex and fragment shader source.
 	 * @param {WebGLRenderer} renderer - A reference to the renderer.
@@ -21709,7 +21744,7 @@ class Material extends EventDispatcher {
 
 	/**
 	 * In case {@link Material#onBeforeCompile} is used, this callback can be used to identify
-	 * values of settings used in `onBeforeCompile()`, so three.js can reuse a cached
+	 * values of settings used in `onBeforeCompile()`, so Truce can reuse a cached
 	 * shader or recompile the shader for this material as needed.
 	 *
 	 * This method can only be used when rendering with {@link WebGLRenderer}.
@@ -21728,6 +21763,7 @@ class Material extends EventDispatcher {
 	 * of materials.
 	 *
 	 * @param {Object} [values] - The material values to set.
+	 * @throws {Error} If a value is undefined, or if the material has no such property.
 	 */
 	setValues( values ) {
 
@@ -21739,8 +21775,7 @@ class Material extends EventDispatcher {
 
 			if ( newValue === undefined ) {
 
-				warn( `Material: parameter '${ key }' has value of undefined.` );
-				continue;
+				throw new Error( `TRUCE.Material: The value of "${ key }" for a ${ this.type } is undefined. Leave it out, or set it to null.` );
 
 			}
 
@@ -21748,8 +21783,7 @@ class Material extends EventDispatcher {
 
 			if ( currentValue === undefined ) {
 
-				warn( `Material: '${ key }' is not a property of THREE.${ this.type }.` );
-				continue;
+				throw new Error( `TRUCE.Material: A ${ this.type } has no property "${ key }".` );
 
 			}
 
@@ -22100,6 +22134,16 @@ class Material extends EventDispatcher {
 	 */
 	fromJSON( json, textures ) {
 
+		const getTexture = ( uuid ) => {
+
+			if ( uuid === null ) return null;
+
+			if ( textures[ uuid ] === undefined ) throw new Error( `TRUCE.Material: The material${ json.name ? ` "${ json.name }"` : '' } uses the texture ${ uuid }, but it does not exist. See MaterialLoader.setTextures().` );
+
+			return textures[ uuid ];
+
+		};
+
 		if ( json.uuid !== undefined ) this.uuid = json.uuid;
 		if ( json.name !== undefined ) this.name = json.name;
 		if ( json.color !== undefined && this.color !== undefined ) this.color.setHex( json.color );
@@ -22223,15 +22267,15 @@ class Material extends EventDispatcher {
 
 		// maps
 
-		if ( json.map !== undefined ) this.map = textures[ json.map ] || null;
-		if ( json.matcap !== undefined ) this.matcap = textures[ json.matcap ] || null;
+		if ( json.map !== undefined ) this.map = getTexture( json.map );
+		if ( json.matcap !== undefined ) this.matcap = getTexture( json.matcap );
 
-		if ( json.alphaMap !== undefined ) this.alphaMap = textures[ json.alphaMap ] || null;
+		if ( json.alphaMap !== undefined ) this.alphaMap = getTexture( json.alphaMap );
 
-		if ( json.bumpMap !== undefined ) this.bumpMap = textures[ json.bumpMap ] || null;
+		if ( json.bumpMap !== undefined ) this.bumpMap = getTexture( json.bumpMap );
 		if ( json.bumpScale !== undefined ) this.bumpScale = json.bumpScale;
 
-		if ( json.normalMap !== undefined ) this.normalMap = textures[ json.normalMap ] || null;
+		if ( json.normalMap !== undefined ) this.normalMap = getTexture( json.normalMap );
 		if ( json.normalMapType !== undefined ) this.normalMapType = json.normalMapType;
 		if ( json.normalScale !== undefined ) {
 
@@ -22249,52 +22293,52 @@ class Material extends EventDispatcher {
 
 		}
 
-		if ( json.displacementMap !== undefined ) this.displacementMap = textures[ json.displacementMap ] || null;
+		if ( json.displacementMap !== undefined ) this.displacementMap = getTexture( json.displacementMap );
 		if ( json.displacementScale !== undefined ) this.displacementScale = json.displacementScale;
 		if ( json.displacementBias !== undefined ) this.displacementBias = json.displacementBias;
 
-		if ( json.roughnessMap !== undefined ) this.roughnessMap = textures[ json.roughnessMap ] || null;
-		if ( json.metalnessMap !== undefined ) this.metalnessMap = textures[ json.metalnessMap ] || null;
+		if ( json.roughnessMap !== undefined ) this.roughnessMap = getTexture( json.roughnessMap );
+		if ( json.metalnessMap !== undefined ) this.metalnessMap = getTexture( json.metalnessMap );
 
-		if ( json.emissiveMap !== undefined ) this.emissiveMap = textures[ json.emissiveMap ] || null;
+		if ( json.emissiveMap !== undefined ) this.emissiveMap = getTexture( json.emissiveMap );
 		if ( json.emissiveIntensity !== undefined ) this.emissiveIntensity = json.emissiveIntensity;
 
-		if ( json.specularMap !== undefined ) this.specularMap = textures[ json.specularMap ] || null;
-		if ( json.specularIntensityMap !== undefined ) this.specularIntensityMap = textures[ json.specularIntensityMap ] || null;
-		if ( json.specularColorMap !== undefined ) this.specularColorMap = textures[ json.specularColorMap ] || null;
+		if ( json.specularMap !== undefined ) this.specularMap = getTexture( json.specularMap );
+		if ( json.specularIntensityMap !== undefined ) this.specularIntensityMap = getTexture( json.specularIntensityMap );
+		if ( json.specularColorMap !== undefined ) this.specularColorMap = getTexture( json.specularColorMap );
 
-		if ( json.envMap !== undefined ) this.envMap = textures[ json.envMap ] || null;
+		if ( json.envMap !== undefined ) this.envMap = getTexture( json.envMap );
 		if ( json.envMapRotation !== undefined ) this.envMapRotation.fromArray( json.envMapRotation );
 		if ( json.envMapIntensity !== undefined ) this.envMapIntensity = json.envMapIntensity;
 
 		if ( json.reflectivity !== undefined ) this.reflectivity = json.reflectivity;
 		if ( json.refractionRatio !== undefined ) this.refractionRatio = json.refractionRatio;
 
-		if ( json.lightMap !== undefined ) this.lightMap = textures[ json.lightMap ] || null;
+		if ( json.lightMap !== undefined ) this.lightMap = getTexture( json.lightMap );
 		if ( json.lightMapIntensity !== undefined ) this.lightMapIntensity = json.lightMapIntensity;
 
-		if ( json.aoMap !== undefined ) this.aoMap = textures[ json.aoMap ] || null;
+		if ( json.aoMap !== undefined ) this.aoMap = getTexture( json.aoMap );
 		if ( json.aoMapIntensity !== undefined ) this.aoMapIntensity = json.aoMapIntensity;
 
-		if ( json.gradientMap !== undefined ) this.gradientMap = textures[ json.gradientMap ] || null;
+		if ( json.gradientMap !== undefined ) this.gradientMap = getTexture( json.gradientMap );
 
-		if ( json.clearcoatMap !== undefined ) this.clearcoatMap = textures[ json.clearcoatMap ] || null;
-		if ( json.clearcoatRoughnessMap !== undefined ) this.clearcoatRoughnessMap = textures[ json.clearcoatRoughnessMap ] || null;
-		if ( json.clearcoatNormalMap !== undefined ) this.clearcoatNormalMap = textures[ json.clearcoatNormalMap ] || null;
+		if ( json.clearcoatMap !== undefined ) this.clearcoatMap = getTexture( json.clearcoatMap );
+		if ( json.clearcoatRoughnessMap !== undefined ) this.clearcoatRoughnessMap = getTexture( json.clearcoatRoughnessMap );
+		if ( json.clearcoatNormalMap !== undefined ) this.clearcoatNormalMap = getTexture( json.clearcoatNormalMap );
 		if ( json.clearcoatNormalScale !== undefined ) this.clearcoatNormalScale = new Vector2().fromArray( json.clearcoatNormalScale );
-		if ( json.diffuseRoughnessMap !== undefined ) this.diffuseRoughnessMap = textures[ json.diffuseRoughnessMap ] || null;
-		if ( json.retroreflectivityMap !== undefined ) this.retroreflectivityMap = textures[ json.retroreflectivityMap ] || null;
+		if ( json.diffuseRoughnessMap !== undefined ) this.diffuseRoughnessMap = getTexture( json.diffuseRoughnessMap );
+		if ( json.retroreflectivityMap !== undefined ) this.retroreflectivityMap = getTexture( json.retroreflectivityMap );
 
-		if ( json.iridescenceMap !== undefined ) this.iridescenceMap = textures[ json.iridescenceMap ] || null;
-		if ( json.iridescenceThicknessMap !== undefined ) this.iridescenceThicknessMap = textures[ json.iridescenceThicknessMap ] || null;
+		if ( json.iridescenceMap !== undefined ) this.iridescenceMap = getTexture( json.iridescenceMap );
+		if ( json.iridescenceThicknessMap !== undefined ) this.iridescenceThicknessMap = getTexture( json.iridescenceThicknessMap );
 
-		if ( json.transmissionMap !== undefined ) this.transmissionMap = textures[ json.transmissionMap ] || null;
-		if ( json.thicknessMap !== undefined ) this.thicknessMap = textures[ json.thicknessMap ] || null;
+		if ( json.transmissionMap !== undefined ) this.transmissionMap = getTexture( json.transmissionMap );
+		if ( json.thicknessMap !== undefined ) this.thicknessMap = getTexture( json.thicknessMap );
 
-		if ( json.anisotropyMap !== undefined ) this.anisotropyMap = textures[ json.anisotropyMap ] || null;
+		if ( json.anisotropyMap !== undefined ) this.anisotropyMap = getTexture( json.anisotropyMap );
 
-		if ( json.sheenColorMap !== undefined ) this.sheenColorMap = textures[ json.sheenColorMap ] || null;
-		if ( json.sheenRoughnessMap !== undefined ) this.sheenRoughnessMap = textures[ json.sheenRoughnessMap ] || null;
+		if ( json.sheenColorMap !== undefined ) this.sheenColorMap = getTexture( json.sheenColorMap );
+		if ( json.sheenRoughnessMap !== undefined ) this.sheenRoughnessMap = getTexture( json.sheenRoughnessMap );
 
 		return this;
 
@@ -22437,10 +22481,10 @@ class Material extends EventDispatcher {
  * A material for rendering instances of {@link Sprite}.
  *
  * ```js
- * const map = new THREE.TextureLoader().load( 'textures/sprite.png' );
- * const material = new THREE.SpriteMaterial( { map: map, color: 0xffffff } );
+ * const map = new TRUCE.TextureLoader().load( 'textures/sprite.png' );
+ * const material = new TRUCE.SpriteMaterial( { map: map, color: 0xffffff } );
  *
- * const sprite = new THREE.Sprite( material );
+ * const sprite = new TRUCE.Sprite( material );
  * sprite.scale.set(200, 200, 1)
  * scene.add( sprite );
  * ```
@@ -22598,10 +22642,10 @@ const _uvC$1 = /*@__PURE__*/ new Vector2();
  * have no effect.
  *
  * ```js
- * const map = new THREE.TextureLoader().load( 'sprite.png' );
- * const material = new THREE.SpriteMaterial( { map: map } );
+ * const map = new TRUCE.TextureLoader().load( 'sprite.png' );
+ * const material = new TRUCE.SpriteMaterial( { map: map } );
  *
- * const sprite = new THREE.Sprite( material );
+ * const sprite = new TRUCE.Sprite( material );
  * scene.add( sprite );
  * ```
  *
@@ -22705,7 +22749,7 @@ class Sprite extends Object3D {
 
 		if ( raycaster.camera === null ) {
 
-			error( 'Sprite: "Raycaster.camera" needs to be set in order to raycast against sprites.' );
+			throw new Error( 'TRUCE.Sprite: Sprites face the camera, so raycaster.camera is needed to find them. Set it, or call raycaster.setFromCamera().' );
 
 		}
 
@@ -22842,14 +22886,14 @@ const _v2$1 = /*@__PURE__*/ new Vector3();
  * detail) and one for close up (high detail).
  *
  * ```js
- * const lod = new THREE.LOD();
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const lod = new TRUCE.LOD();
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
  *
  * //Create spheres with 3 levels of detail and create new LOD levels for them
  * for( let i = 0; i < 3; i++ ) {
  *
- * 	const geometry = new THREE.IcosahedronGeometry( 10, 3 - i );
- * 	const mesh = new THREE.Mesh( geometry, material );
+ * 	const geometry = new TRUCE.IcosahedronGeometry( 10, 3 - i );
+ * 	const mesh = new TRUCE.Mesh( geometry, material );
  * 	lod.addLevel( mesh, i * 75 );
  *
  * }
@@ -24212,9 +24256,9 @@ const _intersectionPointWorld = /*@__PURE__*/ new Vector3();
  * Class representing triangular polygon mesh based objects.
  *
  * ```js
- * const geometry = new THREE.BoxGeometry( 1, 1, 1 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const mesh = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * scene.add( mesh );
  * ```
  *
@@ -25041,7 +25085,7 @@ class SkinnedMesh extends Mesh {
 
 		} else {
 
-			warn( 'SkinnedMesh: Unrecognized bindMode: ' + this.bindMode );
+			throw new Error( `TRUCE.SkinnedMesh: Unsupported bindMode${ this.name ? ` of "${ this.name }"` : '' }: ${ this.bindMode }. Use AttachedBindMode or DetachedBindMode.` );
 
 		}
 
@@ -25102,44 +25146,6 @@ class SkinnedMesh extends Mesh {
 		}
 
 		return target.applyMatrix4( this.bindMatrixInverse );
-
-	}
-
-}
-
-/**
- * A bone which is part of a {@link Skeleton}. The skeleton in turn is used by
- * the {@link SkinnedMesh}.
- *
- * ```js
- * const root = new THREE.Bone();
- * const child = new THREE.Bone();
- *
- * root.add( child );
- * child.position.y = 5;
- * ```
- *
- * @augments Object3D
- */
-class Bone extends Object3D {
-
-	/**
-	 * Constructs a new bone.
-	 */
-	constructor() {
-
-		super();
-
-		/**
-		 * This flag can be used for type testing.
-		 *
-		 * @type {boolean}
-		 * @readonly
-		 * @default true
-		 */
-		this.isBone = true;
-
-		this.type = 'Bone';
 
 	}
 
@@ -25232,15 +25238,15 @@ const _offsetMatrix = /*@__PURE__*/ new Matrix4();
 const _identityMatrix = /*@__PURE__*/ new Matrix4();
 
 /**
- * Class for representing the armatures in `three.js`. The skeleton
+ * Class for representing the armatures in `Truce`. The skeleton
  * is defined by a hierarchy of bones.
  *
  * ```js
  * const bones = [];
  *
- * const shoulder = new THREE.Bone();
- * const elbow = new THREE.Bone();
- * const hand = new THREE.Bone();
+ * const shoulder = new TRUCE.Bone();
+ * const elbow = new TRUCE.Bone();
+ * const hand = new TRUCE.Bone();
  *
  * shoulder.add( elbow );
  * elbow.add( hand );
@@ -25251,7 +25257,7 @@ const _identityMatrix = /*@__PURE__*/ new Matrix4();
  * elbow.position.y = 0;
  * hand.position.y = 5;
  *
- * const armSkeleton = new THREE.Skeleton( bones );
+ * const armSkeleton = new TRUCE.Skeleton( bones );
  * ```
  */
 class Skeleton {
@@ -25345,15 +25351,7 @@ class Skeleton {
 
 			if ( bones.length !== boneInverses.length ) {
 
-				warn( 'Skeleton: Number of inverse bone matrices does not match amount of bones.' );
-
-				this.boneInverses = [];
-
-				for ( let i = 0, il = this.bones.length; i < il; i ++ ) {
-
-					this.boneInverses.push( new Matrix4() );
-
-				}
+				throw new Error( `TRUCE.Skeleton: There are ${ bones.length } bones, but ${ boneInverses.length } inverse matrices.` );
 
 			}
 
@@ -25572,14 +25570,9 @@ class Skeleton {
 		for ( let i = 0, l = json.bones.length; i < l; i ++ ) {
 
 			const uuid = json.bones[ i ];
-			let bone = bones[ uuid ];
+			const bone = bones[ uuid ];
 
-			if ( bone === undefined ) {
-
-				warn( 'Skeleton: No bone found with UUID:', uuid );
-				bone = new Bone();
-
-			}
+			if ( bone === undefined ) throw new Error( `TRUCE.Skeleton: The bone ${ uuid } does not exist.` );
 
 			this.bones.push( bone );
 			this.boneInverses.push( new Matrix4().fromArray( json.boneInverses[ i ] ) );
@@ -25632,6 +25625,44 @@ class Skeleton {
 }
 
 /**
+ * A bone which is part of a {@link Skeleton}. The skeleton in turn is used by
+ * the {@link SkinnedMesh}.
+ *
+ * ```js
+ * const root = new TRUCE.Bone();
+ * const child = new TRUCE.Bone();
+ *
+ * root.add( child );
+ * child.position.y = 5;
+ * ```
+ *
+ * @augments Object3D
+ */
+class Bone extends Object3D {
+
+	/**
+	 * Constructs a new bone.
+	 */
+	constructor() {
+
+		super();
+
+		/**
+		 * This flag can be used for type testing.
+		 *
+		 * @type {boolean}
+		 * @readonly
+		 * @default true
+		 */
+		this.isBone = true;
+
+		this.type = 'Bone';
+
+	}
+
+}
+
+/**
  * An image painted onto the surface of its parent mesh. Since the parent's shader
  * mixes it into the base color before lighting, it can not z-fight with the surface.
  *
@@ -25644,7 +25675,7 @@ class Skeleton {
  * Otherwise antialiasing can show the face's own color along the edge.
  *
  * ```js
- * const poster = new THREE.Decal( { map, color: 0xffffff, opacity: 1 } );
+ * const poster = new TRUCE.Decal( { map, color: 0xffffff, opacity: 1 } );
  * poster.position.set( 0, 1, 0.5 );
  * poster.scale.set( 2, 1, 0.2 );
  * wall.add( poster );
@@ -25705,7 +25736,7 @@ class Decal extends Object3D {
 
 			if ( this.parent.isMesh !== true ) {
 
-				throw new Error( 'THREE.Decal: A decal is painted by the shader of its parent, which must be a mesh. Add the Decal to the mesh it should appear on.' );
+				throw new Error( 'TRUCE.Decal: A decal is painted by the shader of its parent, which must be a mesh. Add the Decal to the mesh it should appear on.' );
 
 			}
 
@@ -26372,7 +26403,7 @@ class Frustum {
 
 			} else {
 
-				throw new Error( 'THREE.Frustum.setFromProjectionMatrix(): Invalid coordinate system: ' + coordinateSystem );
+				throw new Error( 'TRUCE.Frustum.setFromProjectionMatrix(): Invalid coordinate system: ' + coordinateSystem );
 
 			}
 
@@ -26842,7 +26873,7 @@ const _matrix$1 = /*@__PURE__*/ new Matrix4();
 const _whiteColor = /*@__PURE__*/ new Color( 1, 1, 1 );
 const _frustum = /*@__PURE__*/ new Frustum();
 const _frustumArray = /*@__PURE__*/ new FrustumArray();
-const _box$1 = /*@__PURE__*/ new Box3();
+const _box$2 = /*@__PURE__*/ new Box3();
 const _sphere$2 = /*@__PURE__*/ new Sphere();
 const _vector$5 = /*@__PURE__*/ new Vector3();
 const _cameraPosition = /*@__PURE__*/ new Vector3();
@@ -26913,9 +26944,9 @@ function copyArrayContents( src, target ) {
  * rendering performance in your application.
  *
  * ```js
- * const box = new THREE.BoxGeometry( 1, 1, 1 );
- * const sphere = new THREE.SphereGeometry( 1, 12, 12 );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const box = new TRUCE.BoxGeometry( 1, 1, 1 );
+ * const sphere = new TRUCE.SphereGeometry( 1, 12, 12 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
  *
  * // initialize and add geometries into the batched mesh
  * const batchedMesh = new BatchedMesh( 10, 5000, 10000, material );
@@ -27224,7 +27255,7 @@ class BatchedMesh extends Mesh {
 		const batchGeometry = this.geometry;
 		if ( Boolean( geometry.getIndex() ) !== Boolean( batchGeometry.getIndex() ) ) {
 
-			throw new Error( 'THREE.BatchedMesh: All geometries must consistently have "index".' );
+			throw new Error( 'TRUCE.BatchedMesh: All geometries must consistently have "index".' );
 
 		}
 
@@ -27232,7 +27263,7 @@ class BatchedMesh extends Mesh {
 
 			if ( ! geometry.hasAttribute( attributeName ) ) {
 
-				throw new Error( `THREE.BatchedMesh: Added geometry missing "${ attributeName }". All geometries must have consistent attributes.` );
+				throw new Error( `TRUCE.BatchedMesh: Added geometry missing "${ attributeName }". All geometries must have consistent attributes.` );
 
 			}
 
@@ -27240,7 +27271,7 @@ class BatchedMesh extends Mesh {
 			const dstAttribute = batchGeometry.getAttribute( attributeName );
 			if ( srcAttribute.itemSize !== dstAttribute.itemSize || srcAttribute.normalized !== dstAttribute.normalized ) {
 
-				throw new Error( `THREE.BatchedMesh: Added geometry attribute "${ attributeName }" has an inconsistent itemSize or normalized value.` );
+				throw new Error( `TRUCE.BatchedMesh: Added geometry attribute "${ attributeName }" has an inconsistent itemSize or normalized value.` );
 
 			}
 
@@ -27258,7 +27289,7 @@ class BatchedMesh extends Mesh {
 		const instanceInfo = this._instanceInfo;
 		if ( instanceId < 0 || instanceId >= instanceInfo.length || instanceInfo[ instanceId ].active === false ) {
 
-			throw new Error( `THREE.BatchedMesh: Invalid instanceId ${instanceId}. Instance is either out of range or has been deleted.` );
+			throw new Error( `TRUCE.BatchedMesh: Invalid instanceId ${instanceId}. Instance is either out of range or has been deleted.` );
 
 		}
 
@@ -27274,7 +27305,7 @@ class BatchedMesh extends Mesh {
 		const geometryInfoList = this._geometryInfo;
 		if ( geometryId < 0 || geometryId >= geometryInfoList.length || geometryInfoList[ geometryId ].active === false ) {
 
-			throw new Error( `THREE.BatchedMesh: Invalid geometryId ${geometryId}. Geometry is either out of range or has been deleted.` );
+			throw new Error( `TRUCE.BatchedMesh: Invalid geometryId ${geometryId}. Geometry is either out of range or has been deleted.` );
 
 		}
 
@@ -27317,8 +27348,8 @@ class BatchedMesh extends Mesh {
 
 			const geometryId = instanceInfo[ i ].geometryIndex;
 			this.getMatrixAt( i, _matrix$1 );
-			this.getBoundingBoxAt( geometryId, _box$1 ).applyMatrix4( _matrix$1 );
-			boundingBox.union( _box$1 );
+			this.getBoundingBoxAt( geometryId, _box$2 ).applyMatrix4( _matrix$1 );
+			boundingBox.union( _box$2 );
 
 		}
 
@@ -27368,7 +27399,7 @@ class BatchedMesh extends Mesh {
 		// ensure we're not over geometry
 		if ( atCapacity && this._availableInstanceIds.length === 0 ) {
 
-			throw new Error( 'THREE.BatchedMesh: Maximum item count reached.' );
+			throw new Error( 'TRUCE.BatchedMesh: Maximum item count reached.' );
 
 		}
 
@@ -27470,7 +27501,7 @@ class BatchedMesh extends Mesh {
 			geometryInfo.vertexStart + geometryInfo.reservedVertexCount > this._maxVertexCount
 		) {
 
-			throw new Error( 'THREE.BatchedMesh: Reserved space request exceeds the maximum buffer size.' );
+			throw new Error( 'TRUCE.BatchedMesh: Reserved space request exceeds the maximum buffer size.' );
 
 		}
 
@@ -27514,7 +27545,7 @@ class BatchedMesh extends Mesh {
 
 		if ( geometryId >= this._geometryCount ) {
 
-			throw new Error( 'THREE.BatchedMesh: Maximum geometry count reached.' );
+			throw new Error( 'TRUCE.BatchedMesh: Maximum geometry count reached.' );
 
 		}
 
@@ -27531,7 +27562,7 @@ class BatchedMesh extends Mesh {
 			geometry.attributes.position.count > geometryInfo.reservedVertexCount
 		) {
 
-			throw new Error( 'THREE.BatchedMesh: Reserved space not large enough for provided geometry.' );
+			throw new Error( 'TRUCE.BatchedMesh: Reserved space not large enough for provided geometry.' );
 
 		}
 
@@ -27832,8 +27863,8 @@ class BatchedMesh extends Mesh {
 		if ( geometryInfo.boundingSphere === null ) {
 
 			const sphere = new Sphere();
-			this.getBoundingBoxAt( geometryId, _box$1 );
-			_box$1.getCenter( sphere.center );
+			this.getBoundingBoxAt( geometryId, _box$2 );
+			_box$2.getCenter( sphere.center );
 
 			const index = geometry.index;
 			const position = geometry.attributes.position;
@@ -28078,7 +28109,7 @@ class BatchedMesh extends Mesh {
 		// throw an error if it can't be shrunk to the desired size
 		if ( maxInstanceCount < instanceInfo.length ) {
 
-			throw new Error( `THREE.BatchedMesh: Instance ids outside the range ${ maxInstanceCount } are being used. Cannot shrink instance count.` );
+			throw new Error( `TRUCE.BatchedMesh: Instance ids outside the range ${ maxInstanceCount } are being used. Cannot shrink instance count.` );
 
 		}
 
@@ -28150,7 +28181,7 @@ class BatchedMesh extends Mesh {
 		const requiredVertexLength = Math.max( ...validRanges.map( range => range.vertexStart + range.reservedVertexCount ) );
 		if ( requiredVertexLength > maxVertexCount ) {
 
-			throw new Error( `THREE.BatchedMesh: Geometry vertex values are being used outside the range ${ maxVertexCount }. Cannot shrink further.` );
+			throw new Error( `TRUCE.BatchedMesh: Geometry vertex values are being used outside the range ${ maxVertexCount }. Cannot shrink further.` );
 
 		}
 
@@ -28160,7 +28191,7 @@ class BatchedMesh extends Mesh {
 			const requiredIndexLength = Math.max( ...validRanges.map( range => range.indexStart + range.reservedIndexCount ) );
 			if ( requiredIndexLength > maxIndexCount ) {
 
-				throw new Error( `THREE.BatchedMesh: Geometry index values are being used outside the range ${ maxIndexCount }. Cannot shrink further.` );
+				throw new Error( `TRUCE.BatchedMesh: Geometry index values are being used outside the range ${ maxIndexCount }. Cannot shrink further.` );
 
 			}
 
@@ -28645,7 +28676,7 @@ class BatchedMesh extends Mesh {
  * Materials define the appearance of renderable 3D objects.
  *
  * ```js
- * const material = new THREE.LineBasicMaterial( { color: 0xffffff } );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0xffffff } );
  * ```
  *
  * @augments Material
@@ -28776,16 +28807,16 @@ const _intersectPointOnSegment = /*@__PURE__*/ new Vector3();
  * vertices with straight lines.
  *
  * ```js
- * const material = new THREE.LineBasicMaterial( { color: 0x0000ff } );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0x0000ff } );
  *
  * const points = [];
- * points.push( new THREE.Vector3( - 10, 0, 0 ) );
- * points.push( new THREE.Vector3( 0, 10, 0 ) );
- * points.push( new THREE.Vector3( 10, 0, 0 ) );
+ * points.push( new TRUCE.Vector3( - 10, 0, 0 ) );
+ * points.push( new TRUCE.Vector3( 0, 10, 0 ) );
+ * points.push( new TRUCE.Vector3( 10, 0, 0 ) );
  *
- * const geometry = new THREE.BufferGeometry().setFromPoints( points );
+ * const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
  *
- * const line = new THREE.Line( geometry, material );
+ * const line = new TRUCE.Line( geometry, material );
  * scene.add( line );
  * ```
  *
@@ -28890,35 +28921,28 @@ class Line extends Object3D {
 	 * current point to the very beginning of the line. Only supported for non-indexed geometries.
 	 *
 	 * @return {Line} A reference to this line.
+	 * @throws {Error} If the geometry has an index.
 	 */
 	computeLineDistances() {
 
 		const geometry = this.geometry;
 
-		// we assume non-indexed geometry
+		if ( geometry.index !== null ) throw new Error( 'TRUCE.Line: computeLineDistances() needs a geometry without an index. Use geometry.toNonIndexed().' );
 
-		if ( geometry.index === null ) {
+		const positionAttribute = geometry.attributes.position;
+		const lineDistances = [ 0 ];
 
-			const positionAttribute = geometry.attributes.position;
-			const lineDistances = [ 0 ];
+		for ( let i = 1, l = positionAttribute.count; i < l; i ++ ) {
 
-			for ( let i = 1, l = positionAttribute.count; i < l; i ++ ) {
+			_vStart.fromBufferAttribute( positionAttribute, i - 1 );
+			_vEnd.fromBufferAttribute( positionAttribute, i );
 
-				_vStart.fromBufferAttribute( positionAttribute, i - 1 );
-				_vEnd.fromBufferAttribute( positionAttribute, i );
-
-				lineDistances[ i ] = lineDistances[ i - 1 ];
-				lineDistances[ i ] += _vStart.distanceTo( _vEnd );
-
-			}
-
-			geometry.setAttribute( 'lineDistance', new Float32BufferAttribute( lineDistances, 1 ) );
-
-		} else {
-
-			warn( 'Line.computeLineDistances(): Computation only possible with non-indexed BufferGeometry.' );
+			lineDistances[ i ] = lineDistances[ i - 1 ];
+			lineDistances[ i ] += _vStart.distanceTo( _vEnd );
 
 		}
+
+		geometry.setAttribute( 'lineDistance', new Float32BufferAttribute( lineDistances, 1 ) );
 
 		return this;
 
@@ -29148,30 +29172,22 @@ class LineSegments extends Line {
 
 		const geometry = this.geometry;
 
-		// we assume non-indexed geometry
+		if ( geometry.index !== null ) throw new Error( 'TRUCE.LineSegments: computeLineDistances() needs a geometry without an index. Use geometry.toNonIndexed().' );
 
-		if ( geometry.index === null ) {
+		const positionAttribute = geometry.attributes.position;
+		const lineDistances = [];
 
-			const positionAttribute = geometry.attributes.position;
-			const lineDistances = [];
+		for ( let i = 0, l = positionAttribute.count; i < l; i += 2 ) {
 
-			for ( let i = 0, l = positionAttribute.count; i < l; i += 2 ) {
+			_start.fromBufferAttribute( positionAttribute, i );
+			_end.fromBufferAttribute( positionAttribute, i + 1 );
 
-				_start.fromBufferAttribute( positionAttribute, i );
-				_end.fromBufferAttribute( positionAttribute, i + 1 );
-
-				lineDistances[ i ] = ( i === 0 ) ? 0 : lineDistances[ i - 1 ];
-				lineDistances[ i + 1 ] = lineDistances[ i ] + _start.distanceTo( _end );
-
-			}
-
-			geometry.setAttribute( 'lineDistance', new Float32BufferAttribute( lineDistances, 1 ) );
-
-		} else {
-
-			warn( 'LineSegments.computeLineDistances(): Computation only possible with non-indexed BufferGeometry.' );
+			lineDistances[ i ] = ( i === 0 ) ? 0 : lineDistances[ i - 1 ];
+			lineDistances[ i + 1 ] = lineDistances[ i ] + _start.distanceTo( _end );
 
 		}
+
+		geometry.setAttribute( 'lineDistance', new Float32BufferAttribute( lineDistances, 1 ) );
 
 		return this;
 
@@ -29222,17 +29238,17 @@ class LineLoop extends Line {
  * const vertices = [];
  *
  * for ( let i = 0; i < 10000; i ++ ) {
- * 	const x = THREE.MathUtils.randFloatSpread( 2000 );
- * 	const y = THREE.MathUtils.randFloatSpread( 2000 );
- * 	const z = THREE.MathUtils.randFloatSpread( 2000 );
+ * 	const x = TRUCE.MathUtils.randFloatSpread( 2000 );
+ * 	const y = TRUCE.MathUtils.randFloatSpread( 2000 );
+ * 	const z = TRUCE.MathUtils.randFloatSpread( 2000 );
  *
  * 	vertices.push( x, y, z );
  * }
  *
- * const geometry = new THREE.BufferGeometry();
- * geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( vertices, 3 ) );
- * const material = new THREE.PointsMaterial( { color: 0x888888 } );
- * const points = new THREE.Points( geometry, material );
+ * const geometry = new TRUCE.BufferGeometry();
+ * geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices, 3 ) );
+ * const material = new TRUCE.PointsMaterial( { color: 0x888888 } );
+ * const points = new TRUCE.Points( geometry, material );
  * scene.add( points );
  * ```
  *
@@ -29614,11 +29630,11 @@ function testPoint( point, index, localThresholdSq, matrixWorld, raycaster, inte
  * ```js
  * // assuming you have created a HTML video element with id="video"
  * const video = document.getElementById( 'video' );
- * const texture = new THREE.VideoTexture( video );
+ * const texture = new TRUCE.VideoTexture( video );
  * ```
  *
  * Note: When using video textures with {@link WebGPURenderer}, {@link Texture#colorSpace} must be
- * set to THREE.SRGBColorSpace.
+ * set to TRUCE.SRGBColorSpace.
  *
  * Note: After the initial use of a texture, its dimensions, format, and type
  * cannot be changed. Instead, call {@link Texture#dispose} on the texture and instantiate a new one.
@@ -29738,7 +29754,7 @@ class VideoTexture extends Texture {
  * video frames are decoded with the WebCodecs API.
  *
  * ```js
- * const texture = new THREE.VideoFrameTexture();
+ * const texture = new TRUCE.VideoFrameTexture();
  * texture.setFrame( frame );
  * ```
  *
@@ -30123,14 +30139,14 @@ class CompressedCubeTexture extends CompressedTexture {
  * Creates a cube texture made up of six images.
  *
  * ```js
- * const loader = new THREE.CubeTextureLoader();
+ * const loader = new TRUCE.CubeTextureLoader();
  * loader.setPath( 'textures/cube/pisa/' );
  *
  * const textureCube = loader.load( [
  * 	'px.png', 'nx.png', 'py.png', 'ny.png', 'pz.png', 'nz.png'
  * ] );
  *
- * const material = new THREE.MeshBasicMaterial( { color: 0xffffff, envMap: textureCube } );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffffff, envMap: textureCube } );
  * ```
  *
  * @augments Texture
@@ -30336,7 +30352,7 @@ class DepthTexture extends Texture {
 
 		if ( format !== DepthFormat && format !== DepthStencilFormat ) {
 
-			throw new Error( 'THREE.DepthTexture: format must be either THREE.DepthFormat or THREE.DepthStencilFormat' );
+			throw new Error( 'TRUCE.DepthTexture: format must be either TRUCE.DepthFormat or TRUCE.DepthStencilFormat' );
 
 		}
 
@@ -30536,9 +30552,9 @@ class ExternalTexture extends Texture {
  * of the axes.
  *
  * ```js
- * const geometry = new THREE.BoxGeometry( 1, 1, 1 );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const cube = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const cube = new TRUCE.Mesh( geometry, material );
  * scene.add( cube );
  * ```
  *
@@ -30748,9 +30764,9 @@ class BoxGeometry extends BufferGeometry {
  * A geometry class for representing a capsule.
  *
  * ```js
- * const geometry = new THREE.CapsuleGeometry( 1, 1, 4, 8, 1 );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const capsule = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.CapsuleGeometry( 1, 1, 4, 8, 1 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const capsule = new TRUCE.Mesh( geometry, material );
  * scene.add( capsule );
  * ```
  *
@@ -30966,9 +30982,9 @@ class CapsuleGeometry extends BufferGeometry {
  * sides.
  *
  * ```js
- * const geometry = new THREE.CircleGeometry( 5, 32 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const circle = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.CircleGeometry( 5, 32 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const circle = new TRUCE.Mesh( geometry, material );
  * scene.add( circle )
  * ```
  *
@@ -31096,9 +31112,9 @@ class CircleGeometry extends BufferGeometry {
  * A geometry class for representing a cylinder.
  *
  * ```js
- * const geometry = new THREE.CylinderGeometry( 5, 5, 20, 32 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const cylinder = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.CylinderGeometry( 5, 5, 20, 32 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const cylinder = new TRUCE.Mesh( geometry, material );
  * scene.add( cylinder );
  * ```
  *
@@ -31422,9 +31438,9 @@ class CylinderGeometry extends BufferGeometry {
  * A geometry class for representing a cone.
  *
  * ```js
- * const geometry = new THREE.ConeGeometry( 5, 20, 32 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const cone = new THREE.Mesh(geometry, material );
+ * const geometry = new TRUCE.ConeGeometry( 5, 20, 32 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const cone = new TRUCE.Mesh(geometry, material );
  * scene.add( cone );
  * ```
  *
@@ -31831,9 +31847,9 @@ class PolyhedronGeometry extends BufferGeometry {
  * A geometry class for representing a dodecahedron.
  *
  * ```js
- * const geometry = new THREE.DodecahedronGeometry();
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const dodecahedron = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.DodecahedronGeometry();
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const dodecahedron = new TRUCE.Mesh( geometry, material );
  * scene.add( dodecahedron );
  * ```
  *
@@ -31931,9 +31947,9 @@ const _triangle = /*@__PURE__*/ new Triangle();
  * Can be used as a helper object to view the edges of a geometry.
  *
  * ```js
- * const geometry = new THREE.BoxGeometry();
- * const edges = new THREE.EdgesGeometry( geometry );
- * const line = new THREE.LineSegments( edges );
+ * const geometry = new TRUCE.BoxGeometry();
+ * const edges = new TRUCE.EdgesGeometry( geometry );
+ * const line = new TRUCE.LineSegments( edges );
  * scene.add( line );
  * ```
  *
@@ -32160,7 +32176,7 @@ class Curve {
 	 */
 	getPoint( /* t, optionalTarget */ ) {
 
-		warn( 'Curve: .getPoint() not implemented.' );
+		throw new Error( `TRUCE.Curve: "${ this.type }" does not implement getPoint().` );
 
 	}
 
@@ -32614,7 +32630,7 @@ class Curve {
  * A curve representing an ellipse.
  *
  * ```js
- * const curve = new THREE.EllipseCurve(
+ * const curve = new TRUCE.EllipseCurve(
  * 	0, 0,
  * 	10, 10,
  * 	0, 2 * Math.PI,
@@ -32623,12 +32639,12 @@ class Curve {
  * );
  *
  * const points = curve.getPoints( 50 );
- * const geometry = new THREE.BufferGeometry().setFromPoints( points );
+ * const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
  *
- * const material = new THREE.LineBasicMaterial( { color: 0xff0000 } );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0xff0000 } );
  *
  * // Create the final object to add to the scene
- * const ellipse = new THREE.Line( geometry, material );
+ * const ellipse = new TRUCE.Line( geometry, material );
  * ```
  *
  * @augments Curve
@@ -32917,7 +32933,7 @@ function CubicPoly() {
 	- http://ideone.com/NoEbVM
 
 	This CubicPoly class could be used for reusing some variables and calculations,
-	but for three.js curve use, it could be possible inlined and flatten into a single function call
+	but for Truce curve use, it could be possible inlined and flatten into a single function call
 	which can be placed in CurveUtils.
 	*/
 
@@ -32987,21 +33003,21 @@ const pz = /*@__PURE__*/ new CubicPoly();
  *
  * ```js
  * //Create a wavey curve
- * const curve = new THREE.CatmullRomCurve3( [
- * 	new THREE.Vector3( -10, 0, 10 ),
- * 	new THREE.Vector3( -5, 5, 5 ),
- * 	new THREE.Vector3( 0, 0, 0 ),
- * 	new THREE.Vector3( 5, -5, 5 ),
- * 	new THREE.Vector3( 10, 0, 10 )
+ * const curve = new TRUCE.CatmullRomCurve3( [
+ * 	new TRUCE.Vector3( -10, 0, 10 ),
+ * 	new TRUCE.Vector3( -5, 5, 5 ),
+ * 	new TRUCE.Vector3( 0, 0, 0 ),
+ * 	new TRUCE.Vector3( 5, -5, 5 ),
+ * 	new TRUCE.Vector3( 10, 0, 10 )
  * ] );
  *
  * const points = curve.getPoints( 50 );
- * const geometry = new THREE.BufferGeometry().setFromPoints( points );
+ * const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
  *
- * const material = new THREE.LineBasicMaterial( { color: 0xff0000 } );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0xff0000 } );
  *
  * // Create the final object to add to the scene
- * const curveObject = new THREE.Line( geometry, material );
+ * const curveObject = new TRUCE.Line( geometry, material );
  * ```
  *
  * @augments Curve
@@ -33337,20 +33353,20 @@ function CubicBezier( t, p0, p1, p2, p3 ) {
  * A curve representing a 2D Cubic Bezier curve.
  *
  * ```js
- * const curve = new THREE.CubicBezierCurve(
- * 	new THREE.Vector2( - 0, 0 ),
- * 	new THREE.Vector2( - 5, 15 ),
- * 	new THREE.Vector2( 20, 15 ),
- * 	new THREE.Vector2( 10, 0 )
+ * const curve = new TRUCE.CubicBezierCurve(
+ * 	new TRUCE.Vector2( - 0, 0 ),
+ * 	new TRUCE.Vector2( - 5, 15 ),
+ * 	new TRUCE.Vector2( 20, 15 ),
+ * 	new TRUCE.Vector2( 10, 0 )
  * );
  *
  * const points = curve.getPoints( 50 );
- * const geometry = new THREE.BufferGeometry().setFromPoints( points );
+ * const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
  *
- * const material = new THREE.LineBasicMaterial( { color: 0xff0000 } );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0xff0000 } );
  *
  * // Create the final object to add to the scene
- * const curveObject = new THREE.Line( geometry, material );
+ * const curveObject = new TRUCE.Line( geometry, material );
  * ```
  *
  * @augments Curve
@@ -33849,19 +33865,19 @@ class LineCurve3 extends Curve {
  * A curve representing a 2D Quadratic Bezier curve.
  *
  * ```js
- * const curve = new THREE.QuadraticBezierCurve(
- * 	new THREE.Vector2( - 10, 0 ),
- * 	new THREE.Vector2( 20, 15 ),
- * 	new THREE.Vector2( 10, 0 )
+ * const curve = new TRUCE.QuadraticBezierCurve(
+ * 	new TRUCE.Vector2( - 10, 0 ),
+ * 	new TRUCE.Vector2( 20, 15 ),
+ * 	new TRUCE.Vector2( 10, 0 )
  * )
  *
  * const points = curve.getPoints( 50 );
- * const geometry = new THREE.BufferGeometry().setFromPoints( points );
+ * const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
  *
- * const material = new THREE.LineBasicMaterial( { color: 0xff0000 } );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0xff0000 } );
  *
  * // Create the final object to add to the scene
- * const curveObject = new THREE.Line( geometry, material );
+ * const curveObject = new TRUCE.Line( geometry, material );
  * ```
  *
  * @augments Curve
@@ -34091,21 +34107,21 @@ class QuadraticBezierCurve3 extends Curve {
  *
  * ```js
  * // Create a sine-like wave
- * const curve = new THREE.SplineCurve( [
- * 	new THREE.Vector2( -10, 0 ),
- * 	new THREE.Vector2( -5, 5 ),
- * 	new THREE.Vector2( 0, 0 ),
- * 	new THREE.Vector2( 5, -5 ),
- * 	new THREE.Vector2( 10, 0 )
+ * const curve = new TRUCE.SplineCurve( [
+ * 	new TRUCE.Vector2( -10, 0 ),
+ * 	new TRUCE.Vector2( -5, 5 ),
+ * 	new TRUCE.Vector2( 0, 0 ),
+ * 	new TRUCE.Vector2( 5, -5 ),
+ * 	new TRUCE.Vector2( 10, 0 )
  * ] );
  *
  * const points = curve.getPoints( 50 );
- * const geometry = new THREE.BufferGeometry().setFromPoints( points );
+ * const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
  *
- * const material = new THREE.LineBasicMaterial( { color: 0xff0000 } );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0xff0000 } );
  *
  * // Create the final object to add to the scene
- * const splineObject = new THREE.Line( geometry, material );
+ * const splineObject = new TRUCE.Line( geometry, material );
  * ```
  *
  * @augments Curve
@@ -34369,8 +34385,8 @@ class CurvePath extends Curve {
 
 	getLength() {
 
-		// We cannot use the default THREE.Curve getPoint() with getLength() because in
-		// THREE.Curve, getLength() depends on getPoint() but in THREE.CurvePath
+		// We cannot use the default TRUCE.Curve getPoint() with getLength() because in
+		// TRUCE.Curve, getLength() depends on getPoint() but in TRUCE.CurvePath
 		// getPoint() depends on getLength
 
 		const lens = this.getCurveLengths();
@@ -34567,7 +34583,7 @@ class CurvePath extends Curve {
  * and contours of 2D shapes similar to the 2D Canvas API.
  *
  * ```js
- * const path = new THREE.Path();
+ * const path = new TRUCE.Path();
  *
  * path.lineTo( 0, 0.8 );
  * path.quadraticCurveTo( 0, 1, 0.2, 1 );
@@ -34575,10 +34591,10 @@ class CurvePath extends Curve {
  *
  * const points = path.getPoints();
  *
- * const geometry = new THREE.BufferGeometry().setFromPoints( points );
- * const material = new THREE.LineBasicMaterial( { color: 0xffffff } );
+ * const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0xffffff } );
  *
- * const line = new THREE.Line( geometry, material );
+ * const line = new TRUCE.Line( geometry, material );
  * scene.add( line );
  * ```
  *
@@ -34887,7 +34903,7 @@ class Path extends CurvePath {
  * points, or to get triangulated faces.
  *
  * ```js
- * const heartShape = new THREE.Shape();
+ * const heartShape = new TRUCE.Shape();
  *
  * heartShape.moveTo( 25, 25 );
  * heartShape.bezierCurveTo( 25, 25, 20, 0, 0, 0 );
@@ -34906,8 +34922,8 @@ class Path extends CurvePath {
  * 	bevelThickness: 1
  * };
  *
- * const geometry = new THREE.ExtrudeGeometry( heartShape, extrudeSettings );
- * const mesh = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial() );
+ * const geometry = new TRUCE.ExtrudeGeometry( heartShape, extrudeSettings );
+ * const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshBasicMaterial() );
  * ```
  *
  * @augments Path
@@ -35820,16 +35836,16 @@ function addContour( vertices, contour ) {
  * ```js
  * const length = 12, width = 8;
  *
- * const shape = new THREE.Shape();
+ * const shape = new TRUCE.Shape();
  * shape.moveTo( 0,0 );
  * shape.lineTo( 0, width );
  * shape.lineTo( length, width );
  * shape.lineTo( length, 0 );
  * shape.lineTo( 0, 0 );
  *
- * const geometry = new THREE.ExtrudeGeometry( shape );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const mesh = new THREE.Mesh( geometry, material ) ;
+ * const geometry = new TRUCE.ExtrudeGeometry( shape );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const mesh = new TRUCE.Mesh( geometry, material ) ;
  * scene.add( mesh );
  * ```
  *
@@ -36028,7 +36044,7 @@ class ExtrudeGeometry extends BufferGeometry {
 
 			function scalePt2( pt, vec, size ) {
 
-				if ( ! vec ) error( 'ExtrudeGeometry: vec does not exist' );
+				if ( ! vec ) throw new Error( 'TRUCE.ExtrudeGeometry: A shape can\'t be extruded, because the direction of one of its points is unknown.' );
 
 				return pt.clone().addScaledVector( vec, size );
 
@@ -36702,9 +36718,9 @@ function toJSON$1( shapes, options, data ) {
  * A geometry class for representing an icosahedron.
  *
  * ```js
- * const geometry = new THREE.IcosahedronGeometry();
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const icosahedron = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.IcosahedronGeometry();
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const icosahedron = new TRUCE.Mesh( geometry, material );
  * scene.add( icosahedron );
  * ```
  *
@@ -36775,11 +36791,11 @@ class IcosahedronGeometry extends PolyhedronGeometry {
  * ```js
  * const points = [];
  * for ( let i = 0; i < 10; i ++ ) {
- * 	points.push( new THREE.Vector2( Math.sin( i * 0.2 ) * 10 + 5, ( i - 5 ) * 2 ) );
+ * 	points.push( new TRUCE.Vector2( Math.sin( i * 0.2 ) * 10 + 5, ( i - 5 ) * 2 ) );
  * }
- * const geometry = new THREE.LatheGeometry( points );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const lathe = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.LatheGeometry( points );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const lathe = new TRUCE.Mesh( geometry, material );
  * scene.add( lathe );
  * ```
  *
@@ -36997,9 +37013,9 @@ class LatheGeometry extends BufferGeometry {
  * A geometry class for representing an octahedron.
  *
  * ```js
- * const geometry = new THREE.OctahedronGeometry();
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const octahedron = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.OctahedronGeometry();
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const octahedron = new TRUCE.Mesh( geometry, material );
  * scene.add( octahedron );
  * ```
  *
@@ -37064,9 +37080,9 @@ class OctahedronGeometry extends PolyhedronGeometry {
  * A geometry class for representing a plane.
  *
  * ```js
- * const geometry = new THREE.PlaneGeometry( 1, 1 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00, side: THREE.DoubleSide } );
- * const plane = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.PlaneGeometry( 1, 1 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00, side: TRUCE.DoubleSide } );
+ * const plane = new TRUCE.Mesh( geometry, material );
  * scene.add( plane );
  * ```
  *
@@ -37193,9 +37209,9 @@ class PlaneGeometry extends BufferGeometry {
  * A class for generating a two-dimensional ring geometry.
  *
  * ```js
- * const geometry = new THREE.RingGeometry( 1, 5, 32 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00, side: THREE.DoubleSide } );
- * const mesh = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.RingGeometry( 1, 5, 32 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00, side: TRUCE.DoubleSide } );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * scene.add( mesh );
  * ```
  *
@@ -37351,13 +37367,13 @@ class RingGeometry extends BufferGeometry {
  * Creates an one-sided polygonal geometry from one or more path shapes.
  *
  * ```js
- * const arcShape = new THREE.Shape()
+ * const arcShape = new TRUCE.Shape()
  *	.moveTo( 5, 1 )
  *	.absarc( 1, 1, 4, 0, Math.PI * 2, false );
  *
- * const geometry = new THREE.ShapeGeometry( arcShape );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00, side: THREE.DoubleSide } );
- * const mesh = new THREE.Mesh( geometry, material ) ;
+ * const geometry = new TRUCE.ShapeGeometry( arcShape );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00, side: TRUCE.DoubleSide } );
+ * const mesh = new TRUCE.Mesh( geometry, material ) ;
  * scene.add( mesh );
  * ```
  *
@@ -37579,9 +37595,9 @@ function toJSON( shapes, data ) {
  * A class for generating a sphere geometry.
  *
  * ```js
- * const geometry = new THREE.SphereGeometry( 15, 32, 16 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const sphere = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.SphereGeometry( 15, 32, 16 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const sphere = new TRUCE.Mesh( geometry, material );
  * scene.add( sphere );
  * ```
  *
@@ -37754,9 +37770,9 @@ class SphereGeometry extends BufferGeometry {
  * A geometry class for representing an tetrahedron.
  *
  * ```js
- * const geometry = new THREE.TetrahedronGeometry();
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const tetrahedron = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.TetrahedronGeometry();
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const tetrahedron = new TRUCE.Mesh( geometry, material );
  * scene.add( tetrahedron );
  * ```
  *
@@ -37818,9 +37834,9 @@ class TetrahedronGeometry extends PolyhedronGeometry {
  * A geometry class for representing an torus.
  *
  * ```js
- * const geometry = new THREE.TorusGeometry( 10, 3, 16, 100 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const torus = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.TorusGeometry( 10, 3, 16, 100 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const torus = new TRUCE.Mesh( geometry, material );
  * scene.add( torus );
  * ```
  *
@@ -37977,9 +37993,9 @@ class TorusGeometry extends BufferGeometry {
  * be a torus link.
  *
  * ```js
- * const geometry = new THREE.TorusKnotGeometry( 10, 3, 100, 16 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const torusKnot = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.TorusKnotGeometry( 10, 3, 100, 16 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const torusKnot = new TRUCE.Mesh( geometry, material );
  * scene.add( torusKnot );
  * ```
  *
@@ -38176,7 +38192,7 @@ class TorusKnotGeometry extends BufferGeometry {
  * Creates a tube that extrudes along a 3D curve.
  *
  * ```js
- * class CustomSinCurve extends THREE.Curve {
+ * class CustomSinCurve extends TRUCE.Curve {
  *
  * 	constructor( scale = 1 ) {
  *
@@ -38185,7 +38201,7 @@ class TorusKnotGeometry extends BufferGeometry {
  *
  * 	}
  *
- * 	getPoint( t, optionalTarget = new THREE.Vector3() ) {
+ * 	getPoint( t, optionalTarget = new TRUCE.Vector3() ) {
  *
  * 		const tx = t * 3 - 1.5;
  * 		const ty = Math.sin( 2 * Math.PI * t );
@@ -38197,9 +38213,9 @@ class TorusKnotGeometry extends BufferGeometry {
  * }
  *
  * const path = new CustomSinCurve( 10 );
- * const geometry = new THREE.TubeGeometry( path, 20, 2, 8, false );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const mesh = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.TubeGeometry( path, 20, 2, 8, false );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * scene.add( mesh );
  * ```
  *
@@ -38450,11 +38466,11 @@ class TubeGeometry extends BufferGeometry {
  * Can be used as a helper object to visualize a geometry as a wireframe.
  *
  * ```js
- * const geometry = new THREE.SphereGeometry();
+ * const geometry = new TRUCE.SphereGeometry();
  *
- * const wireframe = new THREE.WireframeGeometry( geometry );
+ * const wireframe = new TRUCE.WireframeGeometry( geometry );
  *
- * const line = new THREE.LineSegments( wireframe );
+ * const line = new TRUCE.LineSegments( wireframe );
  * line.material.depthWrite = false;
  * line.material.opacity = 0.25;
  * line.material.transparent = true;
@@ -38648,13 +38664,13 @@ var Geometries = /*#__PURE__*/Object.freeze({
  * This material can receive shadows, but otherwise is completely transparent.
  *
  * ```js
- * const geometry = new THREE.PlaneGeometry( 2000, 2000 );
+ * const geometry = new TRUCE.PlaneGeometry( 2000, 2000 );
  * geometry.rotateX( - Math.PI / 2 );
  *
- * const material = new THREE.ShadowMaterial();
+ * const material = new TRUCE.ShadowMaterial();
  * material.opacity = 0.2;
  *
- * const plane = new THREE.Mesh( geometry, material );
+ * const plane = new TRUCE.Mesh( geometry, material );
  * plane.position.y = -200;
  * plane.receiveShadow = true;
  * scene.add( plane );
@@ -38757,7 +38773,7 @@ function cloneUniforms( src ) {
 
 			const property = src[ u ][ p ];
 
-			if ( isThreeObject( property ) ) {
+			if ( isTruceObject( property ) ) {
 
 				if ( property.isRenderTargetTexture ) {
 
@@ -38772,7 +38788,7 @@ function cloneUniforms( src ) {
 
 			} else if ( Array.isArray( property ) ) {
 
-				if ( isThreeObject( property[ 0 ] ) ) {
+				if ( isTruceObject( property[ 0 ] ) ) {
 
 					const clonedProperty = [];
 
@@ -38832,7 +38848,7 @@ function mergeUniforms( uniforms ) {
 
 }
 
-function isThreeObject( property ) {
+function isTruceObject( property ) {
 
 	return ( property && ( property.isColor ||
 		property.isMatrix3 || property.isMatrix4 ||
@@ -38861,12 +38877,12 @@ function getUnlitUniformColorSpace( renderer ) {
 
 	if ( currentRenderTarget === null ) {
 
-		// https://github.com/mrdoob/three.js/pull/23937#issuecomment-1111067398
+		// upstream #23937
 		return renderer.outputColorSpace;
 
 	}
 
-	// https://github.com/mrdoob/three.js/issues/27868
+	// upstream #27868
 	if ( currentRenderTarget.isXRRenderTarget === true ) {
 
 		return currentRenderTarget.texture.colorSpace;
@@ -38905,10 +38921,10 @@ var default_fragment = "void main() {\n\tgl_FragColor = vec4( 1.0, 0.0, 0.0, 1.0
  * statements.
  *
  * ```js
- * const material = new THREE.ShaderMaterial( {
+ * const material = new TRUCE.ShaderMaterial( {
  * 	uniforms: {
  * 		time: { value: 1.0 },
- * 		resolution: { value: new THREE.Vector2() }
+ * 		resolution: { value: new TRUCE.Vector2() }
  * 	},
  * 	vertexShader: document.getElementById( 'vertexShader' ).textContent,
  * 	fragmentShader: document.getElementById( 'fragmentShader' ).textContent
@@ -39302,7 +39318,10 @@ class ShaderMaterial extends Material {
 				switch ( uniform.type ) {
 
 					case 't':
-						this.uniforms[ name ].value = textures[ uniform.value ] || null;
+
+						if ( uniform.value !== null && textures[ uniform.value ] === undefined ) throw new Error( `TRUCE.ShaderMaterial: The uniform "${ name }" uses the texture ${ uniform.value }, but it does not exist.` );
+
+						this.uniforms[ name ].value = uniform.value !== null ? textures[ uniform.value ] : null;
 						break;
 
 					case 'c':
@@ -39428,7 +39447,7 @@ class RawShaderMaterial extends ShaderMaterial {
  * - [Basic Theory of Physically Based Rendering](https://www.marmoset.co/posts/basic-theory-of-physically-based-rendering/)
  * - [Physically Based Rendering and You Can Too](https://www.marmoset.co/posts/physically-based-rendering-and-you-can-too/)
  *
- * Technical details of the approach used in three.js (and most other PBR systems) can be found is this
+ * Technical details of the approach used in Truce (and most other PBR systems) can be found is this
  * [paper from Disney](https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf)
  * (pdf), by Brent Burley.
  *
@@ -39890,7 +39909,7 @@ class MeshStandardMaterial extends Material {
  * - Sheen: Can be used for representing cloth and fabric materials.
  *
  * As a result of these complex shading features, `MeshPhysicalMaterial` has a
- * higher performance cost, per pixel, than other three.js materials. Most
+ * higher performance cost, per pixel, than other Truce materials. Most
  * effects are disabled by default, and add cost as they are enabled. For
  * best results, always specify an environment map when using this material.
  *
@@ -42548,14 +42567,14 @@ class MeshMatcapMaterial extends Material {
  * {@link Line#computeLineDistances} on the line. Otherwise, it renders solid.
  *
  * ```js
- * const material = new THREE.LineDashedMaterial( {
+ * const material = new TRUCE.LineDashedMaterial( {
  * 	color: 0xffffff,
  * 	scale: 1,
  * 	dashSize: 3,
  * 	gapSize: 1,
  * } );
  *
- * const line = new THREE.Line( geometry, material );
+ * const line = new TRUCE.Line( geometry, material );
  * line.computeLineDistances();
  * ```
  *
@@ -42757,7 +42776,7 @@ function flattenJSON( jsonKeys, times, values, valuePropertyName ) {
 
 	} else if ( value.toArray !== undefined ) {
 
-		// ...assume THREE.Math-ish
+		// ...assume TRUCE.Math-ish
 
 		do {
 
@@ -43440,7 +43459,7 @@ class Interpolant {
 	 */
 	interpolate_( /* i1, t0, t, t1 */ ) {
 
-		throw new Error( 'THREE.Interpolant: Call to abstract method.' );
+		throw new Error( 'TRUCE.Interpolant: Call to abstract method.' );
 		// implementations shall return this.resultBuffer
 
 	}
@@ -43825,8 +43844,8 @@ class KeyframeTrack {
 	 */
 	constructor( name, times, values, interpolation ) {
 
-		if ( name === undefined ) throw new Error( 'THREE.KeyframeTrack: track name is undefined' );
-		if ( times === undefined || times.length === 0 ) throw new Error( 'THREE.KeyframeTrack: no keyframes in track named ' + name );
+		if ( name === undefined ) throw new Error( 'TRUCE.KeyframeTrack: track name is undefined' );
+		if ( times === undefined || times.length === 0 ) throw new Error( 'TRUCE.KeyframeTrack: no keyframes in track named ' + name );
 
 		/**
 		 * The track's name can refer to morph targets or bones or
@@ -43980,6 +43999,7 @@ class KeyframeTrack {
 	 *
 	 * @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} interpolation - The interpolation type.
 	 * @return {KeyframeTrack} A reference to this keyframe track.
+	 * @throws {Error} If the values of the track can't be interpolated this way.
 	 */
 	setInterpolation( interpolation ) {
 
@@ -44015,26 +44035,7 @@ class KeyframeTrack {
 
 		if ( factoryMethod === undefined ) {
 
-			const message = 'unsupported interpolation for ' +
-				this.ValueTypeName + ' keyframe track named ' + this.name;
-
-			if ( this.createInterpolant === undefined ) {
-
-				// fall back to default, unless the default itself is messed up
-				if ( interpolation !== this.DefaultInterpolation ) {
-
-					this.setInterpolation( this.DefaultInterpolation );
-
-				} else {
-
-					throw new Error( message ); // fatal, in this case
-
-				}
-
-			}
-
-			warn( 'KeyframeTrack:', message );
-			return this;
+			throw new Error( `TRUCE.KeyframeTrack: The track "${ this.name }" has values of the type "${ this.ValueTypeName }", which can't be interpolated with ${ interpolation }.` );
 
 		}
 
@@ -44200,83 +44201,49 @@ class KeyframeTrack {
 
 	/**
 	 * Performs minimal validation on the keyframe track. Returns `true` if the values
-	 * are valid.
+	 * are valid. {@link AnimationMixer#clipAction} throws an error if they are not.
 	 *
 	 * @return {boolean} Whether the keyframes are valid or not.
 	 */
 	validate() {
 
-		let valid = true;
+		const mistake = this._findMistake();
 
-		const valueSize = this.getValueSize();
-		if ( valueSize - Math.floor( valueSize ) !== 0 ) {
+		if ( mistake !== null ) error( `KeyframeTrack: ${ mistake }` );
 
-			error( 'KeyframeTrack: Invalid value size in track.', this );
-			valid = false;
+		return mistake === null;
 
-		}
+	}
 
-		const times = this.times,
-			values = this.values,
+	/**
+	 * Returns the first mistake in the keyframes.
+	 *
+	 * @private
+	 * @return {?string} The description of the mistake, or `null` if there is none.
+	 */
+	_findMistake() {
 
-			nKeys = times.length;
+		const { name, times, values } = this;
 
-		if ( nKeys === 0 ) {
+		if ( times.length === 0 ) return `The track "${ name }" is empty.`;
+		if ( Number.isInteger( this.getValueSize() ) === false ) return `The track "${ name }" has ${ values.length } values for ${ times.length } times.`;
 
-			error( 'KeyframeTrack: Track is empty.', this );
-			valid = false;
+		for ( let i = 0; i < times.length; i ++ ) {
 
-		}
-
-		let prevTime = null;
-
-		for ( let i = 0; i !== nKeys; i ++ ) {
-
-			const currTime = times[ i ];
-
-			if ( typeof currTime === 'number' && isNaN( currTime ) ) {
-
-				error( 'KeyframeTrack: Time is not a valid number.', this, i, currTime );
-				valid = false;
-				break;
-
-			}
-
-			if ( prevTime !== null && prevTime > currTime ) {
-
-				error( 'KeyframeTrack: Out of order keys.', this, i, currTime, prevTime );
-				valid = false;
-				break;
-
-			}
-
-			prevTime = currTime;
+			if ( Number.isNaN( times[ i ] ) ) return `The time of the key ${ i } in the track "${ name }" is not a number.`;
+			if ( i > 0 && times[ i - 1 ] > times[ i ] ) return `The keys of the track "${ name }" are not in order: ${ times[ i - 1 ] } comes before ${ times[ i ] }.`;
 
 		}
 
-		if ( values !== undefined ) {
+		if ( isTypedArray( values ) ) {
 
-			if ( isTypedArray( values ) ) {
+			const index = values.findIndex( ( value ) => Number.isNaN( value ) );
 
-				for ( let i = 0, n = values.length; i !== n; ++ i ) {
-
-					const value = values[ i ];
-
-					if ( isNaN( value ) ) {
-
-						error( 'KeyframeTrack: Value is not a valid number.', this, i, value );
-						valid = false;
-						break;
-
-					}
-
-				}
-
-			}
+			if ( index !== -1 ) return `The value ${ index } of the track "${ name }" is not a number.`;
 
 		}
 
-		return valid;
+		return null;
 
 	}
 
@@ -45209,7 +45176,7 @@ function getTrackTypeForValueTypeName( typeName ) {
 
 	}
 
-	throw new Error( 'THREE.KeyframeTrack: Unsupported typeName: ' + typeName );
+	throw new Error( 'TRUCE.KeyframeTrack: Unsupported typeName: ' + typeName );
 
 }
 
@@ -45217,7 +45184,7 @@ function parseKeyframeTrack( json ) {
 
 	if ( json.type === undefined ) {
 
-		throw new Error( 'THREE.KeyframeTrack: track type undefined, can not parse' );
+		throw new Error( 'TRUCE.KeyframeTrack: track type undefined, can not parse' );
 
 	}
 
@@ -45265,7 +45232,7 @@ function parseKeyframeTrack( json ) {
  * @class
  * @classdesc A simple caching system, used internally by {@link FileLoader}, {@link ImageLoader}
  * and {@link ImageBitmapLoader}. To enable caching across all loaders that use these classes, add
- * `THREE.Cache.enabled = true.` once in your app.
+ * `TRUCE.Cache.enabled = true.` once in your app.
  *
  * Keys are the resolved URLs prefixed with the loader type (`file:`, `image:` or `image-bitmap:`).
  * Blob URLs are never cached.
@@ -45389,7 +45356,7 @@ function isBlobURL( key ) {
  * separate loading bars for objects and textures.
  *
  * ```js
- * const manager = new THREE.LoadingManager();
+ * const manager = new TRUCE.LoadingManager();
  * manager.onLoad = () => console.log( 'Loading complete!' );
  *
  * const loader1 = new OBJLoader( manager );
@@ -45563,7 +45530,7 @@ class LoadingManager {
 		 * ```js
 		 * const blobs = {'fish.gltf': blob1, 'diffuse.png': blob2, 'normal.png': blob3};
 		 *
-		 * const manager = new THREE.LoadingManager();
+		 * const manager = new TRUCE.LoadingManager();
 		 *
 		 * // Initialize loading manager with URL callback.
 		 * const objectURLs = [];
@@ -45797,9 +45764,9 @@ class Loader {
 		 */
 		this.cache = 'default';
 
-		if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
+		if ( typeof __TRUCE_DEVTOOLS__ !== 'undefined' ) {
 
-			__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
+			__TRUCE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
 
 		}
 
@@ -45813,7 +45780,7 @@ class Loader {
 	 * @param {string} url - The path/URL of the file to be loaded.
 	 * @param {Function} onLoad - Executed when the loading process has been finished.
 	 * @param {onProgressCallback} [onProgress] - Executed while the loading is in progress.
-	 * @param {onErrorCallback} [onError] - Executed when errors occur.
+	 * @param {onErrorCallback} [onError] - Executed when errors occur. Without it, they are uncaught errors of the page.
 	 */
 	load( /* url, onLoad, onProgress, onError */ ) {}
 
@@ -45822,7 +45789,7 @@ class Loader {
 	 *
 	 * @param {string} url - The path/URL of the file to be loaded.
 	 * @param {onProgressCallback} [onProgress] - Executed while the loading is in progress.
-	 * @return {Promise} A Promise that resolves when the asset has been loaded.
+	 * @return {Promise} A Promise that resolves when the asset has been loaded, and rejects when errors occur.
 	 */
 	loadAsync( url, onProgress ) {
 
@@ -45838,7 +45805,7 @@ class Loader {
 
 	/**
 	 * This method needs to be implemented by all concrete loaders. It holds the
-	 * logic for parsing the asset into three.js entities.
+	 * logic for parsing the asset into Truce entities.
 	 *
 	 * @abstract
 	 * @param {any} data - The data to parse.
@@ -46005,11 +45972,11 @@ class HttpError extends Error {
  * most loaders. It can also be used directly to load any file type that does
  * not have a loader.
  *
- * This loader supports caching. If you want to use it, add `THREE.Cache.enabled = true;`
+ * This loader supports caching. If you want to use it, add `TRUCE.Cache.enabled = true;`
  * once to your application.
  *
  * ```js
- * const loader = new THREE.FileLoader();
+ * const loader = new TRUCE.FileLoader();
  * const data = await loader.loadAsync( 'example.txt' );
  * ```
  *
@@ -46297,6 +46264,10 @@ class FileLoader extends Loader {
 
 				this.manager.itemError( url );
 
+				// nobody else notices it, unless the app has aborted the request
+
+				if ( err.name !== 'AbortError' && callbacks.some( ( { onError } ) => ! onError ) ) throwAsync( err );
+
 			} )
 			.finally( () => {
 
@@ -46355,7 +46326,7 @@ class FileLoader extends Loader {
  * loaded via {@link FileLoader}.
  *
  * ```js
- * const loader = new THREE.AnimationLoader();
+ * const loader = new TRUCE.AnimationLoader();
  * const animations = await loader.loadAsync( 'animations/animation.js' );
  * ```
  *
@@ -46401,15 +46372,9 @@ class AnimationLoader extends Loader {
 
 			} catch ( e ) {
 
-				if ( onError ) {
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-					onError( e );
-
-				} else {
-
-					error( e );
-
-				}
+				onError( e );
 
 				scope.manager.itemError( url );
 
@@ -46497,11 +46462,35 @@ class CompressedTextureLoader extends Loader {
 
 		let loaded = 0;
 
+		function load( url, onParse ) {
+
+			loader.load( url, function ( buffer ) {
+
+				let texDatas;
+
+				try {
+
+					texDatas = scope.parse( buffer, true );
+
+				} catch ( e ) {
+
+					if ( ! onError ) throw e; // the FileLoader handles it
+
+					onError( e );
+
+					return;
+
+				}
+
+				onParse( texDatas );
+
+			}, onProgress, onError );
+
+		}
+
 		function loadTexture( i ) {
 
-			loader.load( url[ i ], function ( buffer ) {
-
-				const texDatas = scope.parse( buffer, true );
+			load( url[ i ], function ( texDatas ) {
 
 				images[ i ] = {
 					width: texDatas.width,
@@ -46524,7 +46513,7 @@ class CompressedTextureLoader extends Loader {
 
 				}
 
-			}, onProgress, onError );
+			} );
 
 		}
 
@@ -46540,9 +46529,7 @@ class CompressedTextureLoader extends Loader {
 
 			// compressed cubemap texture stored in a single DDS file
 
-			loader.load( url, function ( buffer ) {
-
-				const texDatas = scope.parse( buffer, true );
+			load( url, function ( texDatas ) {
 
 				if ( texDatas.isCubemap ) {
 
@@ -46584,7 +46571,7 @@ class CompressedTextureLoader extends Loader {
 
 				if ( onLoad ) onLoad( texture );
 
-			}, onProgress, onError );
+			} );
 
 		}
 
@@ -46600,12 +46587,12 @@ const _loading = new WeakMap();
  * A loader for loading images. The class loads images with the HTML `Image` API.
  *
  * ```js
- * const loader = new THREE.ImageLoader();
+ * const loader = new TRUCE.ImageLoader();
  * const image = await loader.loadAsync( 'image.png' );
  * ```
  * Please note that `ImageLoader` has dropped support for progress
  * events in `r84`. For an `ImageLoader` that supports progress events, see
- * [this thread](https://github.com/mrdoob/three.js/issues/10439#issuecomment-275785639).
+ * upstream #10439.
  *
  * @augments Loader
  */
@@ -46727,6 +46714,10 @@ class ImageLoader extends Loader {
 			scope.manager.itemError( url );
 			scope.manager.itemEnd( url );
 
+			// nobody else notices it
+
+			if ( ! onError || callbacks.some( ( { onError } ) => ! onError ) ) throwAsync( new Error( `TRUCE.ImageLoader: The image "${ url }" can't be loaded.` ) );
+
 		}
 
 		function removeEventListeners() {
@@ -46766,15 +46757,15 @@ class ImageLoader extends Loader {
  *
  * Note that, by convention, cube maps are specified in a coordinate system
  * in which positive-x is to the right when looking up the positive-z axis --
- * in other words, using a left-handed coordinate system. Since three.js uses
- * a right-handed coordinate system, environment maps used in three.js will
+ * in other words, using a left-handed coordinate system. Since Truce uses
+ * a right-handed coordinate system, environment maps used in Truce will
  * have pos-x and neg-x swapped.
  *
  * The loaded cube texture is in sRGB color space. Meaning {@link Texture#colorSpace}
  * is set to `SRGBColorSpace` by default.
  *
  * ```js
- * const loader = new THREE.CubeTextureLoader().setPath( 'textures/cubeMaps/' );
+ * const loader = new TRUCE.CubeTextureLoader().setPath( 'textures/cubeMaps/' );
  * const cubeTexture = await loader.loadAsync( [
  * 	'px.png', 'nx.png', 'py.png', 'ny.png', 'pz.png', 'nz.png'
  * ] );
@@ -46913,15 +46904,9 @@ class DataTextureLoader extends Loader {
 
 			} catch ( e ) {
 
-				if ( onError !== undefined ) {
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-					onError( e );
-
-				} else {
-
-					error( e );
-
-				}
+				onError( e );
 
 				return;
 
@@ -47039,18 +47024,18 @@ class DataTextureLoader extends Loader {
  * loaded via {@link ImageLoader}.
  *
  * ```js
- * const loader = new THREE.TextureLoader();
+ * const loader = new TRUCE.TextureLoader();
  * const texture = await loader.loadAsync( 'textures/land_ocean_ice_cloud_2048.jpg' );
- * texture.colorSpace = THREE.SRGBColorSpace;
+ * texture.colorSpace = TRUCE.SRGBColorSpace;
  *
- * const material = new THREE.MeshBasicMaterial( { map:texture } );
+ * const material = new TRUCE.MeshBasicMaterial( { map:texture } );
  * ```
  * The loaded texture keeps the default {@link Texture#colorSpace} `NoColorSpace`. For
  * color textures like `map` or `emissiveMap`, set it to `SRGBColorSpace`.
  *
  * Please note that `TextureLoader` has dropped support for progress
  * events in `r84`. For a `TextureLoader` that supports progress events, see
- * [this thread](https://github.com/mrdoob/three.js/issues/10439#issuecomment-293260145).
+ * upstream #10439.
  *
  * @augments Loader
  */
@@ -47197,7 +47182,7 @@ class Light extends Object3D {
  * This light cannot be used to cast shadows.
  *
  * ```js
- * const light = new THREE.HemisphereLight( 0xffffbb, 0x080820, 1 );
+ * const light = new TRUCE.HemisphereLight( 0xffffbb, 0x080820, 1 );
  * scene.add( light );
  * ```
  *
@@ -47841,7 +47826,7 @@ const _maxTarget = /*@__PURE__*/ new Vector2();
  * is the most common projection mode used for rendering a 3D scene.
  *
  * ```js
- * const camera = new THREE.PerspectiveCamera( 45, width / height, 1, 1000 );
+ * const camera = new TRUCE.PerspectiveCamera( 45, width / height, 1, 1000 );
  * scene.add( camera );
  * ```
  *
@@ -48332,9 +48317,9 @@ class SpotLightShadow extends LightShadow {
  *
  * ```js
  * // white spotlight shining from the side, modulated by a texture
- * const spotLight = new THREE.SpotLight( 0xffffff );
+ * const spotLight = new TRUCE.SpotLight( 0xffffff );
  * spotLight.position.set( 100, 1000, 100 );
- * spotLight.map = new THREE.TextureLoader().load( url );
+ * spotLight.map = new TRUCE.TextureLoader().load( url );
  *
  * spotLight.castShadow = true;
  * spotLight.shadow.mapSize.width = 1024;
@@ -48546,7 +48531,7 @@ class PointLightShadow extends LightShadow {
  * This light can cast shadows - see the {@link PointLightShadow} for details.
  *
  * ```js
- * const light = new THREE.PointLight( 0xff0000, 1, 100 );
+ * const light = new TRUCE.PointLight( 0xff0000, 1, 100 );
  * light.position.set( 50, 50, 50 );
  * scene.add( light );
  * ```
@@ -48674,7 +48659,7 @@ class PointLight extends Light {
  * for rendering 2D scenes and UI elements, amongst other things.
  *
  * ```js
- * const camera = new THREE.OrthographicCamera( width / - 2, width / 2, height / 2, height / - 2, 1, 1000 );
+ * const camera = new TRUCE.OrthographicCamera( width / - 2, width / 2, height / 2, height / - 2, 1, 1000 );
  * scene.add( camera );
  * ```
  *
@@ -48943,7 +48928,7 @@ class DirectionalLightShadow extends LightShadow {
  * all light rays coming from it are parallel.
  *
  * A common point of confusion for directional lights is that setting the
- * rotation has no effect. This is because three.js's DirectionalLight is the
+ * rotation has no effect. This is because Truce's DirectionalLight is the
  * equivalent to what is often called a 'Target Direct Light' in other
  * applications.
  *
@@ -48956,7 +48941,7 @@ class DirectionalLightShadow extends LightShadow {
  *
  * ```js
  * // White directional light at half intensity shining from the top.
- * const directionalLight = new THREE.DirectionalLight( 0xffffff, 0.5 );
+ * const directionalLight = new TRUCE.DirectionalLight( 0xffffff, 0.5 );
  * scene.add( directionalLight );
  * ```
  *
@@ -49049,7 +49034,7 @@ class DirectionalLight extends Light {
  * It cannot be used to cast shadows as it does not have a direction.
  *
  * ```js
- * const light = new THREE.AmbientLight( 0x404040 ); // soft white light
+ * const light = new TRUCE.AmbientLight( 0x404040 ); // soft white light
  * scene.add( light );
  * ```
  *
@@ -49096,10 +49081,10 @@ class AmbientLight extends Light {
  *
  * ```js
  * RectAreaLightUniformsLib.init(); // only relevant for WebGLRenderer
- * THREE.RectAreaLightNode.setLTC( RectAreaLightTexturesLib.init() ); //  only relevant for WebGPURenderer
+ * TRUCE.RectAreaLightNode.setLTC( RectAreaLightTexturesLib.init() ); //  only relevant for WebGPURenderer
  *
  * const intensity = 1; const width = 10; const height = 10;
- * const rectLight = new THREE.RectAreaLight( 0xffffff, intensity, width, height );
+ * const rectLight = new TRUCE.RectAreaLight( 0xffffff, intensity, width, height );
  * rectLight.position.set( 5, 5, 0 );
  * rectLight.lookAt( 0, 0, 0 );
  * scene.add( rectLight )
@@ -49609,7 +49594,7 @@ const _customMaterials = {};
  * loaded via {@link FileLoader}.
  *
  * ```js
- * const loader = new THREE.MaterialLoader();
+ * const loader = new TRUCE.MaterialLoader();
  * const material = await loader.loadAsync( 'material.json' );
  * ```
  * This loader does not support node materials. Use {@link NodeMaterialLoader} instead.
@@ -49662,15 +49647,9 @@ class MaterialLoader extends Loader {
 
 			} catch ( e ) {
 
-				if ( onError ) {
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-					onError( e );
-
-				} else {
-
-					error( e );
-
-				}
+				onError( e );
 
 				scope.manager.itemError( url );
 
@@ -49728,6 +49707,7 @@ class MaterialLoader extends Loader {
 	 * @static
 	 * @param {string} type - The material type.
 	 * @return {Material} The new material.
+	 * @throws {Error} If the type is unknown.
 	 */
 	static createMaterialFromType( type ) {
 
@@ -49755,20 +49735,13 @@ class MaterialLoader extends Loader {
 
 		const MaterialType = materialLib[ type ];
 
-		let materialInstance;
-
 		if ( MaterialType === undefined ) {
 
-			warnOnce( `MaterialLoader: Unknown material type "${ type }". Use .registerMaterial() before starting the deserialization process.` );
-			materialInstance = new Material();
-
-		} else {
-
-			materialInstance = new MaterialType();
+			throw new Error( `TRUCE.MaterialLoader: Unknown material type "${ type }". Call MaterialLoader.registerMaterial() before.` );
 
 		}
 
-		return materialInstance;
+		return new MaterialType();
 
 	}
 
@@ -49979,11 +49952,11 @@ class InstancedInterleavedBuffer extends InterleavedBuffer {
  * loaded via {@link FileLoader}.
  *
  * ```js
- * const loader = new THREE.BufferGeometryLoader();
+ * const loader = new TRUCE.BufferGeometryLoader();
  * const geometry = await loader.loadAsync( 'models/json/pressure.json' );
  *
- * const material = new THREE.MeshBasicMaterial( { color: 0xF5F5F5 } );
- * const object = new THREE.Mesh( geometry, material );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xF5F5F5 } );
+ * const object = new TRUCE.Mesh( geometry, material );
  * scene.add( object );
  * ```
  *
@@ -50028,15 +50001,9 @@ class BufferGeometryLoader extends Loader {
 
 			} catch ( e ) {
 
-				if ( onError ) {
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-					onError( e );
-
-				} else {
-
-					error( e );
-
-				}
+				onError( e );
 
 				scope.manager.itemError( url );
 
@@ -50246,11 +50213,30 @@ class BufferGeometryLoader extends Loader {
 const _customGeometries = {};
 
 /**
+ * Returns something that the JSON refers to.
+ *
+ * @private
+ * @param {Object<string,any>} dictionary - Everything of this type, keyed by its UUID.
+ * @param {string} uuid - The UUID.
+ * @param {string} type - The type, for the error message.
+ * @param {string} user - What needs it, for the error message.
+ * @return {any} The value.
+ * @throws {Error} If it does not exist.
+ */
+function get( dictionary, uuid, type, user ) {
+
+	if ( dictionary[ uuid ] === undefined ) throw new Error( `TRUCE.ObjectLoader: ${ user[ 0 ].toUpperCase() + user.slice( 1 ) } needs the ${ type } ${ uuid }, but it does not exist.` );
+
+	return dictionary[ uuid ];
+
+}
+
+/**
  * A loader for loading a JSON resource in the [JSON Object/Scene format](https://github.com/mrdoob/three.js/wiki/JSON-Object-Scene-format-4).
  * The files are internally loaded via {@link FileLoader}.
  *
  * ```js
- * const loader = new THREE.ObjectLoader();
+ * const loader = new TRUCE.ObjectLoader();
  * const obj = await loader.loadAsync( 'models/json/example.json' );
  * scene.add( obj );
  *
@@ -50271,6 +50257,15 @@ class ObjectLoader extends Loader {
 	constructor( manager ) {
 
 		super( manager );
+
+		/**
+		 * The callback for the errors of the current `load()` call.
+		 *
+		 * @private
+		 * @type {onErrorCallback|undefined}
+		 * @default undefined
+		 */
+		this._onError = undefined;
 
 	}
 
@@ -50297,34 +50292,24 @@ class ObjectLoader extends Loader {
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, function ( text ) {
 
-			let json = null;
-
 			try {
 
-				json = JSON.parse( text );
+				const json = scope._parseText( text, url );
+
+				scope._onError = onError;
+				scope.parse( json, onLoad );
 
 			} catch ( e ) {
 
-				if ( onError !== undefined ) onError( e );
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-				error( 'ObjectLoader: Can\'t parse ' + url + '.', e.message );
+				onError( e );
 
-				return;
+			} finally {
 
-			}
-
-			const metadata = json.metadata;
-
-			if ( metadata === undefined || metadata.type === undefined || metadata.type.toLowerCase() === 'geometry' ) {
-
-				if ( onError !== undefined ) onError( new Error( 'THREE.ObjectLoader: Can\'t load ' + url ) );
-
-				error( 'ObjectLoader: Can\'t load ' + url );
-				return;
+				scope._onError = undefined;
 
 			}
-
-			scope.parse( json, onLoad );
 
 		}, onProgress, onError );
 
@@ -50354,6 +50339,21 @@ class ObjectLoader extends Loader {
 
 		const text = await loader.loadAsync( url, onProgress );
 
+		return await scope.parseAsync( scope._parseText( text, url ) );
+
+	}
+
+	/**
+	 * Parses the text of a file.
+	 *
+	 * @private
+	 * @param {string} text - The text.
+	 * @param {string} url - The path/URL of the file.
+	 * @return {Object} The serialized 3D object.
+	 * @throws {Error} If the file does not contain one.
+	 */
+	_parseText( text, url ) {
+
 		let json;
 
 		try {
@@ -50362,19 +50362,19 @@ class ObjectLoader extends Loader {
 
 		} catch ( e ) {
 
-			throw new Error( 'THREE.ObjectLoader: Can\'t parse ' + url + '. ' + e.message );
+			throw new Error( `TRUCE.ObjectLoader: Can't parse ${ url }. ${ e.message }` );
 
 		}
 
-		const metadata = json.metadata;
+		const { metadata } = json;
 
 		if ( metadata === undefined || metadata.type === undefined || metadata.type.toLowerCase() === 'geometry' ) {
 
-			throw new Error( 'THREE.ObjectLoader: Can\'t load ' + url );
+			throw new Error( `TRUCE.ObjectLoader: Can't load ${ url }, because it does not contain an object.` );
 
 		}
 
-		return await scope.parseAsync( json );
+		return json;
 
 	}
 
@@ -50385,6 +50385,7 @@ class ObjectLoader extends Loader {
 	 * @param {Object} json - The serialized 3D object.
 	 * @param {function(Object3D)} [onLoad] - Executed when all resources (e.g. textures) have been fully loaded.
 	 * @return {Object3D} The parsed 3D object.
+	 * @throws {Error} If the JSON contains an unknown type, or if something that it refers to is missing.
 	 */
 	parse( json, onLoad ) {
 
@@ -50559,7 +50560,7 @@ class ObjectLoader extends Loader {
 
 						} else {
 
-							warn( `ObjectLoader: Unknown geometry type "${ data.type }". Use .registerGeometry() before starting the deserialization process.` );
+							throw new Error( `TRUCE.ObjectLoader: Unknown geometry type "${ data.type }". Call ObjectLoader.registerGeometry() before.` );
 
 						}
 
@@ -50636,6 +50637,7 @@ class ObjectLoader extends Loader {
 
 		const scope = this;
 		const images = {};
+		const onError = this._onError;
 
 		let loader;
 
@@ -50653,6 +50655,11 @@ class ObjectLoader extends Loader {
 
 				scope.manager.itemError( url );
 				scope.manager.itemEnd( url );
+
+				const error = new Error( `TRUCE.ObjectLoader: The image "${ url }" can't be loaded.` );
+
+				if ( onError ) onError( error );
+				else throwAsync( error );
 
 			} );
 
@@ -50856,6 +50863,8 @@ class ObjectLoader extends Loader {
 
 			if ( typeof value === 'number' ) return value;
 
+			if ( type[ value ] === undefined ) throw new Error( `TRUCE.ObjectLoader: Unknown constant "${ value }" of a texture.` );
+
 			warn( 'ObjectLoader.parseTexture: Constant should be in numeric form.', value );
 
 			return type[ value ];
@@ -50870,19 +50879,7 @@ class ObjectLoader extends Loader {
 
 				const data = json[ i ];
 
-				if ( data.image === undefined ) {
-
-					warn( 'ObjectLoader: No "image" specified for', data.uuid );
-
-				}
-
-				if ( images[ data.image ] === undefined ) {
-
-					warn( 'ObjectLoader: Undefined image', data.image );
-
-				}
-
-				const source = images[ data.image ];
+				const source = get( images, data.image, 'image', `the texture ${ data.uuid }` );
 				const image = source.data;
 
 				let texture;
@@ -50964,63 +50961,27 @@ class ObjectLoader extends Loader {
 
 		let object;
 
-		function getGeometry( name ) {
+		const name = `the ${ data.type }${ data.name ? ` "${ data.name }"` : '' }`;
 
-			if ( geometries[ name ] === undefined ) {
+		function getGeometry( uuid ) {
 
-				warn( 'ObjectLoader: Undefined geometry', name );
-
-			}
-
-			return geometries[ name ];
+			return get( geometries, uuid, 'geometry', name );
 
 		}
 
-		function getMaterial( name ) {
+		function getMaterial( uuid ) {
 
-			if ( name === undefined ) return undefined;
+			if ( uuid === undefined ) return undefined;
 
-			if ( Array.isArray( name ) ) {
+			if ( Array.isArray( uuid ) ) return uuid.map( getMaterial );
 
-				const array = [];
-
-				for ( let i = 0, l = name.length; i < l; i ++ ) {
-
-					const uuid = name[ i ];
-
-					if ( materials[ uuid ] === undefined ) {
-
-						warn( 'ObjectLoader: Undefined material', uuid );
-
-					}
-
-					array.push( materials[ uuid ] );
-
-				}
-
-				return array;
-
-			}
-
-			if ( materials[ name ] === undefined ) {
-
-				warn( 'ObjectLoader: Undefined material', name );
-
-			}
-
-			return materials[ name ];
+			return get( materials, uuid, 'material', name );
 
 		}
 
 		function getTexture( uuid ) {
 
-			if ( textures[ uuid ] === undefined ) {
-
-				warn( 'ObjectLoader: Undefined texture', uuid );
-
-			}
-
-			return textures[ uuid ];
+			return get( textures, uuid, 'texture', name );
 
 		}
 
@@ -51061,6 +51022,10 @@ class ObjectLoader extends Loader {
 					} else if ( data.fog.type === 'FogExp2' ) {
 
 						object.fog = new FogExp2( data.fog.color, data.fog.density );
+
+					} else {
+
+						throw new Error( `TRUCE.ObjectLoader: Unknown fog type "${ data.fog.type }".` );
 
 					}
 
@@ -51317,9 +51282,15 @@ class ObjectLoader extends Loader {
 
 				break;
 
-			default:
+			case 'Object3D':
 
 				object = new Object3D();
+
+				break;
+
+			default:
+
+				throw new Error( `TRUCE.ObjectLoader: Unknown object type "${ data.type }".` );
 
 		}
 
@@ -51408,7 +51379,7 @@ class ObjectLoader extends Loader {
 
 				const uuid = objectAnimations[ i ];
 
-				object.animations.push( animations[ uuid ] );
+				object.animations.push( get( animations, uuid, 'animation', name ) );
 
 			}
 
@@ -51426,11 +51397,9 @@ class ObjectLoader extends Loader {
 				const level = levels[ l ];
 				const child = object.getObjectByProperty( 'uuid', level.object );
 
-				if ( child !== undefined ) {
+				if ( child === undefined ) throw new Error( `TRUCE.ObjectLoader: A level of ${ name } is the object ${ level.object }, but it does not exist.` );
 
-					object.addLevel( child, level.distance, level.hysteresis );
-
-				}
+				object.addLevel( child, level.distance, level.hysteresis );
 
 			}
 
@@ -51448,17 +51417,9 @@ class ObjectLoader extends Loader {
 
 			if ( child.isSkinnedMesh === true && child.skeleton !== undefined ) {
 
-				const skeleton = skeletons[ child.skeleton ];
+				const skeleton = get( skeletons, child.skeleton, 'skeleton', `the SkinnedMesh${ child.name ? ` "${ child.name }"` : '' }` );
 
-				if ( skeleton === undefined ) {
-
-					warn( 'ObjectLoader: No skeleton found with UUID:', child.skeleton );
-
-				} else {
-
-					child.bind( skeleton, child.bindMatrix );
-
-				}
+				child.bind( skeleton, child.bindMatrix );
 
 			}
 
@@ -51537,11 +51498,11 @@ const _errorMap = new WeakMap();
  * Also note that unlike {@link FileLoader}, this loader will only avoid multiple concurrent requests to the same URL if {@link Cache} is enabled.
  *
  * ```js
- * const loader = new THREE.ImageBitmapLoader();
+ * const loader = new TRUCE.ImageBitmapLoader();
  * loader.setOptions( { imageOrientation: 'flipY', premultiplyAlpha: 'none' } ); // set options if needed
  * const imageBitmap = await loader.loadAsync( 'image.png' );
  *
- * const texture = new THREE.Texture( imageBitmap );
+ * const texture = new TRUCE.Texture( imageBitmap );
  * texture.needsUpdate = true;
  * ```
  *
@@ -51650,10 +51611,7 @@ class ImageBitmapLoader extends Loader {
 
 					if ( _errorMap.has( cached ) === true ) {
 
-						if ( onError ) onError( _errorMap.get( cached ) );
-
-						scope.manager.itemError( url );
-						scope.manager.itemEnd( url );
+						handleError( _errorMap.get( cached ) );
 
 					} else {
 
@@ -51709,19 +51667,28 @@ class ImageBitmapLoader extends Loader {
 
 		} ).catch( function ( e ) {
 
-			if ( onError ) onError( e );
-
 			_errorMap.set( promise, e );
 
 			Cache.remove( `image-bitmap:${url}` );
 
-			scope.manager.itemError( url );
-			scope.manager.itemEnd( url );
+			handleError( e );
 
 		} );
 
 		Cache.add( `image-bitmap:${url}`, promise );
 		scope.manager.itemStart( url );
+
+		function handleError( e ) {
+
+			// nobody else notices it, unless the app has aborted the request
+
+			if ( onError ) onError( e );
+			else if ( e.name !== 'AbortError' ) throwAsync( e );
+
+			scope.manager.itemError( url );
+			scope.manager.itemEnd( url );
+
+		}
 
 	}
 
@@ -51785,10 +51752,10 @@ class AudioContext {
  * loaded via {@link FileLoader}.
  *
  * ```js
- * const audioListener = new THREE.AudioListener();
- * const ambientSound = new THREE.Audio( audioListener );
+ * const audioListener = new TRUCE.AudioListener();
+ * const ambientSound = new TRUCE.Audio( audioListener );
  *
- * const loader = new THREE.AudioLoader();
+ * const loader = new TRUCE.AudioLoader();
  * const audioBuffer = await loader.loadAsync( 'audio/ambient_ocean.ogg' );
  *
  * ambientSound.setBuffer( audioBuffer );
@@ -51865,15 +51832,8 @@ class AudioLoader extends Loader {
 
 		function handleError( e ) {
 
-			if ( onError ) {
-
-				onError( e );
-
-			} else {
-
-				error( e );
-
-			}
+			if ( onError ) onError( e );
+			else throwAsync( e );
 
 			scope.manager.itemError( url );
 
@@ -52044,15 +52004,15 @@ const aspect = 1;
  *
  * ```js
  * // Create cube render target
- * const cubeRenderTarget = new THREE.WebGLCubeRenderTarget( 256, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter } );
+ * const cubeRenderTarget = new TRUCE.WebGLCubeRenderTarget( 256, { generateMipmaps: true, minFilter: TRUCE.LinearMipmapLinearFilter } );
  *
  * // Create cube camera
- * const cubeCamera = new THREE.CubeCamera( 1, 100000, cubeRenderTarget );
+ * const cubeCamera = new TRUCE.CubeCamera( 1, 100000, cubeRenderTarget );
  * scene.add( cubeCamera );
  *
  * // Create car
- * const chromeMaterial = new THREE.MeshLambertMaterial( { color: 0xffffff, envMap: cubeRenderTarget.texture } );
- * const car = new THREE.Mesh( carGeometry, chromeMaterial );
+ * const chromeMaterial = new TRUCE.MeshLambertMaterial( { color: 0xffffff, envMap: cubeRenderTarget.texture } );
+ * const car = new TRUCE.Mesh( carGeometry, chromeMaterial );
  * scene.add( car );
  *
  * // Update the render target cube
@@ -52186,7 +52146,7 @@ class CubeCamera extends Object3D {
 
 		} else {
 
-			throw new Error( 'THREE.CubeCamera.updateCoordinateSystem(): Invalid coordinate system: ' + coordinateSystem );
+			throw new Error( 'TRUCE.CubeCamera.updateCoordinateSystem(): Invalid coordinate system: ' + coordinateSystem );
 
 		}
 
@@ -52235,7 +52195,7 @@ class CubeCamera extends Object3D {
 
 		renderTarget.texture.mipmapsAutoUpdate = false;
 
-		// https://github.com/mrdoob/three.js/issues/31413#issuecomment-3095966812
+		// upstream #31413
 
 		let reversedDepthBuffer = false;
 
@@ -52551,7 +52511,7 @@ const _up = /*@__PURE__*/ new Vector3();
 
 /**
  * The class represents a virtual listener of the all positional and non-positional audio effects
- * in the scene. A three.js application usually creates a single listener. It is a mandatory
+ * in the scene. A Truce application usually creates a single listener. It is a mandatory
  * constructor parameter for audios entities like {@link Audio} and {@link PositionalAudio}.
  *
  * In most cases, the listener object is a child of the camera. So the 3D transformation of the
@@ -52760,14 +52720,14 @@ class AudioListener extends Object3D {
  *
  * ```js
  * // create an AudioListener and add it to the camera
- * const listener = new THREE.AudioListener();
+ * const listener = new TRUCE.AudioListener();
  * camera.add( listener );
  *
  * // create a global audio source
- * const sound = new THREE.Audio( listener );
+ * const sound = new TRUCE.Audio( listener );
  *
  * // load a sound and set it as the Audio object's buffer
- * const audioLoader = new THREE.AudioLoader();
+ * const audioLoader = new TRUCE.AudioLoader();
  * audioLoader.load( 'sounds/ambient.ogg', function( buffer ) {
  * 	sound.setBuffer( buffer );
  * 	sound.setLoop( true );
@@ -53062,6 +53022,7 @@ class Audio extends Object3D {
 	 *
 	 * @param {number} [delay=0] - The delay, in seconds, at which the audio should start playing.
 	 * @return {Audio|undefined} A reference to this instance.
+	 * @throws {Error} If there is no buffer.
 	 */
 	play( delay = 0 ) {
 
@@ -53072,12 +53033,9 @@ class Audio extends Object3D {
 
 		}
 
-		if ( this.hasPlaybackControl === false ) {
+		this._checkPlaybackControl();
 
-			warn( 'Audio: this Audio has no playback control.' );
-			return;
-
-		}
+		if ( this.buffer === null ) throw new Error( 'TRUCE.Audio: There is nothing to play. Call setBuffer() before.' );
 
 		this._startedAt = this.context.currentTime + delay;
 
@@ -53109,12 +53067,7 @@ class Audio extends Object3D {
 	 */
 	pause() {
 
-		if ( this.hasPlaybackControl === false ) {
-
-			warn( 'Audio: this Audio has no playback control.' );
-			return;
-
-		}
+		this._checkPlaybackControl();
 
 		if ( this.isPlaying === true ) {
 
@@ -53151,12 +53104,7 @@ class Audio extends Object3D {
 	 */
 	stop( delay = 0 ) {
 
-		if ( this.hasPlaybackControl === false ) {
-
-			warn( 'Audio: this Audio has no playback control.' );
-			return;
-
-		}
+		this._checkPlaybackControl();
 
 		this._progress = 0;
 
@@ -53344,12 +53292,7 @@ class Audio extends Object3D {
 	 */
 	setPlaybackRate( value ) {
 
-		if ( this.hasPlaybackControl === false ) {
-
-			warn( 'Audio: this Audio has no playback control.' );
-			return;
-
-		}
+		this._checkPlaybackControl();
 
 		this.playbackRate = value;
 
@@ -53393,12 +53336,7 @@ class Audio extends Object3D {
 	 */
 	getLoop() {
 
-		if ( this.hasPlaybackControl === false ) {
-
-			warn( 'Audio: this Audio has no playback control.' );
-			return false;
-
-		}
+		this._checkPlaybackControl();
 
 		return this.loop;
 
@@ -53414,12 +53352,7 @@ class Audio extends Object3D {
 	 */
 	setLoop( value ) {
 
-		if ( this.hasPlaybackControl === false ) {
-
-			warn( 'Audio: this Audio has no playback control.' );
-			return;
-
-		}
+		this._checkPlaybackControl();
 
 		this.loop = value;
 
@@ -53491,15 +53424,29 @@ class Audio extends Object3D {
 
 	}
 
+	/**
+	 * Must be called before the playback is changed.
+	 *
+	 * @private
+	 * @throws {Error} If the source has its own playback control.
+	 */
+	_checkPlaybackControl() {
+
+		if ( this.hasPlaybackControl === false ) {
+
+			throw new Error( `TRUCE.Audio: The playback can't be controlled, because the source is a "${ this.sourceType }". Control this source instead.` );
+
+		}
+
+	}
+
 	copy( source, recursive ) {
 
 		super.copy( source, recursive );
 
 		if ( source.sourceType !== 'buffer' ) {
 
-			warn( 'Audio: Audio source type cannot be copied.' );
-
-			return this;
+			throw new Error( `TRUCE.Audio: Only an Audio with a buffer can be copied, but the source of this one is "${ source.sourceType }".` );
 
 		}
 
@@ -53540,14 +53487,14 @@ const _orientation = /*@__PURE__*/ new Vector3();
  *
  * ```js
  * // create an AudioListener and add it to the camera
- * const listener = new THREE.AudioListener();
+ * const listener = new TRUCE.AudioListener();
  * camera.add( listener );
  *
  * // create the PositionalAudio object (passing in the listener)
- * const sound = new THREE.PositionalAudio( listener );
+ * const sound = new TRUCE.PositionalAudio( listener );
  *
  * // load a sound and set it as the PositionalAudio object's buffer
- * const audioLoader = new THREE.AudioLoader();
+ * const audioLoader = new TRUCE.AudioLoader();
  * audioLoader.load( 'sounds/song.ogg', function( buffer ) {
  * 	sound.setBuffer( buffer );
  * 	sound.setRefDistance( 20 );
@@ -53555,9 +53502,9 @@ const _orientation = /*@__PURE__*/ new Vector3();
  * });
  *
  * // create an object for the sound to play from
- * const sphere = new THREE.SphereGeometry( 20, 32, 16 );
- * const material = new THREE.MeshPhongMaterial( { color: 0xff2200 } );
- * const mesh = new THREE.Mesh( sphere, material );
+ * const sphere = new TRUCE.SphereGeometry( 20, 32, 16 );
+ * const material = new TRUCE.MeshPhongMaterial( { color: 0xff2200 } );
+ * const mesh = new TRUCE.Mesh( sphere, material );
  * scene.add( mesh );
  *
  * // finally add the sound to the mesh
@@ -53784,14 +53731,14 @@ class PositionalAudio extends Audio {
  *
  * ```js
  * // create an AudioListener and add it to the camera
- * const listener = new THREE.AudioListener();
+ * const listener = new TRUCE.AudioListener();
  * camera.add( listener );
  *
  * // create an Audio source
- * const sound = new THREE.Audio( listener );
+ * const sound = new TRUCE.Audio( listener );
  *
  * // load a sound and set it as the Audio object's buffer
- * const audioLoader = new THREE.AudioLoader();
+ * const audioLoader = new TRUCE.AudioLoader();
  * audioLoader.load( 'sounds/ambient.ogg', function( buffer ) {
  * 	sound.setBuffer( buffer );
  * 	sound.setLoop(true);
@@ -53800,7 +53747,7 @@ class PositionalAudio extends Audio {
  * });
  *
  * // create an AudioAnalyser, passing in the sound and desired fftSize
- * const analyser = new THREE.AudioAnalyser( sound, 32 );
+ * const analyser = new TRUCE.AudioAnalyser( sound, 32 );
  *
  * // get the average magnitude of the frequency data
  * const data = analyser.getAverageFrequency();
@@ -54360,8 +54307,7 @@ class Composite {
 // Note: This class uses a State pattern on a per-method basis:
 // 'bind' sets 'this.getValue' / 'setValue' and shadows the
 // prototype version of these methods with one that represents
-// the bound state. When the property is not found, the methods
-// become no-ops.
+// the bound state. When the property is not found, 'bind' throws an error.
 
 
 /**
@@ -54473,7 +54419,7 @@ class PropertyBinding {
 
 		if ( matches === null ) {
 
-			throw new Error( 'THREE.PropertyBinding: Cannot parse trackName: ' + trackName );
+			throw new Error( 'TRUCE.PropertyBinding: Cannot parse trackName: ' + trackName );
 
 		}
 
@@ -54507,7 +54453,7 @@ class PropertyBinding {
 
 		if ( results.propertyName === null || results.propertyName.length === 0 ) {
 
-			throw new Error( 'THREE.PropertyBinding: can not parse propertyName from trackName: ' + trackName );
+			throw new Error( 'TRUCE.PropertyBinding: can not parse propertyName from trackName: ' + trackName );
 
 		}
 
@@ -54583,10 +54529,6 @@ class PropertyBinding {
 		return null;
 
 	}
-
-	// these are used to "bind" a nonexistent property
-	_getValue_unavailable() {}
-	_setValue_unavailable() {}
 
 	// Getters
 
@@ -54743,7 +54685,21 @@ class PropertyBinding {
 	}
 
 	/**
+	 * Whether the property was already found by `bind()` or not.
+	 *
+	 * @type {boolean}
+	 * @readonly
+	 */
+	get isBound() {
+
+		return this.getValue !== this._getValue_unbound;
+
+	}
+
+	/**
 	 * Creates a getter / setter pair for the property tracked by this binding.
+	 *
+	 * @throws {Error} If the property does not exist.
 	 */
 	bind() {
 
@@ -54762,23 +54718,23 @@ class PropertyBinding {
 
 		}
 
-		// set fail state so we can just 'return' on error
-		this.getValue = this._getValue_unavailable;
-		this.setValue = this._setValue_unavailable;
+		const createError = ( reason ) => new Error( `TRUCE.PropertyBinding: The track "${ this.path }" can't be played, because ${ reason }.` );
 
 		// ensure there is a value node
 		if ( ! targetObject ) {
 
-			warn( 'PropertyBinding: No target node found for track: ' + this.path + '.' );
-			return;
+			const { type, name } = this.rootNode;
+
+			throw createError( `there is no node "${ parsedPath.nodeName }" in the ${ type }${ name ? ` "${ name }"` : '' }` );
 
 		}
+
+		const node = `the ${ targetObject.type }${ targetObject.name ? ` "${ targetObject.name }"` : '' }`;
 
 		if ( _unsafeKeys.includes( objectName ) || _unsafeKeys.includes( parsedPath.objectIndex ) ||
 			_unsafeKeys.includes( propertyName ) || _unsafeKeys.includes( propertyIndex ) ) {
 
-			error( 'PropertyBinding: Can not bind to unsafe property for track: ' + this.path + '.' );
-			return;
+			throw createError( 'the property is not safe' );
 
 		}
 
@@ -54793,15 +54749,13 @@ class PropertyBinding {
 
 					if ( ! targetObject.material ) {
 
-						error( 'PropertyBinding: Can not bind to material as node does not have a material.', this );
-						return;
+						throw createError( `${ node } has no material` );
 
 					}
 
 					if ( ! targetObject.material.materials ) {
 
-						error( 'PropertyBinding: Can not bind to material.materials as node.material does not have a materials array.', this );
-						return;
+						throw createError( `the material of ${ node } has no array "materials"` );
 
 					}
 
@@ -54813,8 +54767,7 @@ class PropertyBinding {
 
 					if ( ! targetObject.skeleton ) {
 
-						error( 'PropertyBinding: Can not bind to bones as node does not have a skeleton.', this );
-						return;
+						throw createError( `${ node } has no skeleton` );
 
 					}
 
@@ -54848,15 +54801,13 @@ class PropertyBinding {
 
 					if ( ! targetObject.material ) {
 
-						error( 'PropertyBinding: Can not bind to material as node does not have a material.', this );
-						return;
+						throw createError( `${ node } has no material` );
 
 					}
 
 					if ( ! targetObject.material.map ) {
 
-						error( 'PropertyBinding: Can not bind to material.map as node.material does not have a map.', this );
-						return;
+						throw createError( `the material of ${ node } has no map` );
 
 					}
 
@@ -54867,8 +54818,7 @@ class PropertyBinding {
 
 					if ( targetObject[ objectName ] === undefined ) {
 
-						error( 'PropertyBinding: Can not bind to objectName of node undefined.', this );
-						return;
+						throw createError( `${ node } has no "${ objectName }"` );
 
 					}
 
@@ -54876,13 +54826,13 @@ class PropertyBinding {
 
 			}
 
+			if ( targetObject === null ) throw createError( `"${ objectName }" of ${ node } is null` );
 
 			if ( objectIndex !== undefined ) {
 
 				if ( targetObject[ objectIndex ] === undefined ) {
 
-					error( 'PropertyBinding: Trying to bind to objectIndex of objectName, but is undefined.', this, targetObject );
-					return;
+					throw createError( `"${ objectName }" of ${ node } has no element "${ objectIndex }"` );
 
 				}
 
@@ -54897,11 +54847,7 @@ class PropertyBinding {
 
 		if ( nodeProperty === undefined ) {
 
-			const nodeName = parsedPath.nodeName;
-
-			error( 'PropertyBinding: Trying to update property for track: ' + nodeName +
-				'.' + propertyName + ' but it wasn\'t found.', targetObject );
-			return;
+			throw createError( `${ objectName ? `"${ objectName }" of ${ node }` : node } has no property "${ propertyName }"` );
 
 		}
 
@@ -54934,15 +54880,13 @@ class PropertyBinding {
 				// support resolving morphTarget names into indices.
 				if ( ! targetObject.geometry ) {
 
-					error( 'PropertyBinding: Can not bind to morphTargetInfluences because node does not have a geometry.', this );
-					return;
+					throw createError( `${ node } has no geometry` );
 
 				}
 
 				if ( ! targetObject.geometry.morphAttributes ) {
 
-					error( 'PropertyBinding: Can not bind to morphTargetInfluences because node does not have a geometry.morphAttributes.', this );
-					return;
+					throw createError( `the geometry of ${ node } has no morph targets` );
 
 				}
 
@@ -54956,8 +54900,7 @@ class PropertyBinding {
 
 			if ( nodeProperty[ propertyIndex ] === undefined ) {
 
-				error( 'PropertyBinding: Trying to update property index for track: ' + this.path + ' but it wasn\'t found.', targetObject );
-				return;
+				throw createError( `"${ propertyName }" of ${ node } has no element "${ propertyIndex }"` );
 
 			}
 
@@ -55121,6 +55064,8 @@ class AnimationObjectGroup {
 		const indices = {};
 		this._indicesByUUID = indices; // for bookkeeping
 
+		this._checkUUIDs( arguments );
+
 		for ( let i = 0, n = arguments.length; i !== n; ++ i ) {
 
 			indices[ arguments[ i ].uuid ] = i;
@@ -55159,11 +55104,43 @@ class AnimationObjectGroup {
 	}
 
 	/**
+	 * Objects are identified by their UUID, so it must be unique.
+	 *
+	 * @private
+	 * @param {ArrayLike<Object3D>} objects - The 3D objects to add.
+	 * @throws {Error} If there already is another object with the same UUID.
+	 */
+	_checkUUIDs( objects ) {
+
+		const added = new Map();
+
+		for ( const object of objects ) {
+
+			const { uuid } = object;
+			const index = this._indicesByUUID[ uuid ];
+			const known = index !== undefined ? this._objects[ index ] : added.get( uuid );
+
+			if ( known !== undefined && known !== object ) {
+
+				throw new Error( `TRUCE.AnimationObjectGroup: There already is another object with the UUID ${ uuid }. Create a new group when a scene is loaded again.` );
+
+			}
+
+			added.set( uuid, object );
+
+		}
+
+	}
+
+	/**
 	 * Adds an arbitrary number of objects to this animation group.
 	 *
 	 * @param {...Object3D} arguments - The 3D objects to add.
+	 * @throws {Error} If the group already contains another object with the same UUID.
 	 */
 	add() {
+
+		this._checkUUIDs( arguments );
 
 		const objects = this._objects,
 			indicesByUUID = this._indicesByUUID,
@@ -55172,8 +55149,7 @@ class AnimationObjectGroup {
 			bindings = this._bindings,
 			nBindings = bindings.length;
 
-		let knownObject = undefined,
-			nObjects = objects.length,
+		let nObjects = objects.length,
 			nCachedObjects = this.nCachedObjects_;
 
 		for ( let i = 0, n = arguments.length; i !== n; ++ i ) {
@@ -55199,8 +55175,6 @@ class AnimationObjectGroup {
 				}
 
 			} else if ( index < nCachedObjects ) {
-
-				knownObject = objects[ index ];
 
 				// move existing object to the ACTIVE region
 
@@ -55237,11 +55211,6 @@ class AnimationObjectGroup {
 					bindingsForPath[ firstActiveIndex ] = binding;
 
 				}
-
-			} else if ( objects[ index ] !== knownObject ) {
-
-				error( 'AnimationObjectGroup: Different objects with the same UUID ' +
-					'detected. Clean the caches or recreate your infrastructure when reloading scenes.' );
 
 			} // else the object is already where we want it to be
 
@@ -55484,6 +55453,28 @@ class AnimationObjectGroup {
 
 }
 
+// the tracks that were already checked, because many objects can play the same clip
+const _checkedTracks = new WeakSet();
+
+/**
+ * Checks the keys of a track before it is played.
+ *
+ * @private
+ * @param {KeyframeTrack} track - The track.
+ * @throws {Error} If the keys are invalid.
+ */
+function checkTrack( track ) {
+
+	if ( _checkedTracks.has( track ) ) return;
+
+	const mistake = track._findMistake();
+
+	if ( mistake !== null ) throw new Error( `TRUCE.KeyframeTrack: ${ mistake }` );
+
+	_checkedTracks.add( track );
+
+}
+
 /**
  * An instance of `AnimationAction` schedules the playback of an animation which is
  * stored in {@link AnimationClip}.
@@ -55522,6 +55513,8 @@ class AnimationAction {
 		};
 
 		for ( let i = 0; i !== nTracks; ++ i ) {
+
+			checkTrack( tracks[ i ] );
 
 			const interpolant = tracks[ i ].createInterpolant( null );
 			interpolants[ i ] = interpolant;
@@ -55593,7 +55586,7 @@ class AnimationAction {
 		 * Can be set via {@link AnimationAction#setLoop}.
 		 *
 		 * Setting this number has no effect if {@link AnimationAction#loop} is set to
-		 * `THREE:LoopOnce`.
+		 * `TRUCE:LoopOnce`.
 		 *
 		 * @type {number}
 		 * @default Infinity
@@ -55656,6 +55649,7 @@ class AnimationAction {
 	 * Starts the playback of the animation.
 	 *
 	 * @return {AnimationAction} A reference to this animation action.
+	 * @throws {Error} If a track of the clip has no target.
 	 */
 	play() {
 
@@ -56448,6 +56442,46 @@ class AnimationAction {
 const _controlInterpolantsResultBuffer = new Float32Array( 1 );
 
 /**
+ * Binds the properties of an action.
+ *
+ * @private
+ * @param {Array<PropertyMixer>} bindings - The bindings of the action.
+ * @param {AnimationClip} clip - The clip of the action.
+ * @throws {Error} If one of the tracks has no target.
+ */
+function bindAll( bindings, clip ) {
+
+	const messages = [];
+
+	for ( const { useCount, binding } of bindings ) {
+
+		if ( useCount > 0 || binding.isBound === true ) continue;
+
+		try {
+
+			binding.bind();
+
+		} catch ( error ) {
+
+			messages.push( error.message );
+
+		}
+
+	}
+
+	if ( messages.length === 0 ) return;
+
+	const rest = messages.splice( 5 );
+
+	if ( rest.length > 0 ) messages.push( `The same is true for ${ rest.length } more tracks.` );
+
+	messages.push( `Add what is missing before the clip "${ clip.name }" is played, or remove the tracks from its list "tracks".` );
+
+	throw new Error( messages.join( '\n' ) );
+
+}
+
+/**
  * `AnimationMixer` is a player for animations on a particular object in
  * the scene. When multiple objects in the scene are animated independently,
  * one `AnimationMixer` may be used for each object.
@@ -56487,9 +56521,9 @@ class AnimationMixer extends EventDispatcher {
 		 */
 		this.timeScale = 1.0;
 
-		if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
+		if ( typeof __TRUCE_DEVTOOLS__ !== 'undefined' ) {
 
-			__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
+			__TRUCE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
 
 		}
 
@@ -56586,6 +56620,9 @@ class AnimationMixer extends EventDispatcher {
 			}
 
 			const bindings = action._propertyBindings;
+
+			// a track without a target must not leave an action behind that is active in part
+			bindAll( bindings, action._clip );
 
 			// increment reference counts / sort out state
 			for ( let i = 0, n = bindings.length; i !== n; ++ i ) {
@@ -56992,6 +57029,7 @@ class AnimationMixer extends EventDispatcher {
 	 * @param {Object3D} [optionalRoot] - An alternative root object.
 	 * @param {(NormalAnimationBlendMode|AdditiveAnimationBlendMode)} [blendMode] - The blend mode.
 	 * @return {?AnimationAction} The animation action.
+	 * @throws {Error} If the keys of a track are invalid. `AnimationAction.play()` throws an error if a track has no target.
 	 */
 	clipAction( clip, optionalRoot, blendMode ) {
 
@@ -57851,6 +57889,7 @@ class Raycaster {
 	 * @param {Vector2} coords - 2D coordinates of the mouse, in normalized device coordinates (NDC).
 	 * X and Y components should be between `-1` and `1`.
 	 * @param {Camera} camera - The camera from which the ray should originate.
+	 * @throws {Error} If the camera is neither a perspective nor an orthographic camera.
 	 */
 	setFromCamera( coords, camera ) {
 
@@ -57868,7 +57907,7 @@ class Raycaster {
 
 		} else {
 
-			error( 'Raycaster: Unsupported camera type: ' + camera.type );
+			throw new Error( `TRUCE.Raycaster: setFromCamera() needs a PerspectiveCamera or an OrthographicCamera, but this is a ${ camera.type }.` );
 
 		}
 
@@ -57925,7 +57964,7 @@ class Raycaster {
 	 * Note that for meshes, faces must be pointed towards the origin of the ray in order
 	 * to be detected; intersections of the ray passing through the back of a face will not
 	 * be detected. To raycast against both faces of an object, you'll want to set  {@link Material#side}
-	 * to `THREE.DoubleSide`.
+	 * to `TRUCE.DoubleSide`.
 	 *
 	 * Note that a ray hitting a triangle mesh exactly along an edge shared by two faces may be
 	 * reported by both faces, resulting in two coincident intersections (identical point and
@@ -58063,7 +58102,7 @@ class Clock {
 		 */
 		this.running = false;
 
-		warn( 'Clock: This module has been deprecated. Please use THREE.Timer instead.' ); // @deprecated, r183
+		warn( 'Clock: This module has been deprecated. Please use TRUCE.Timer instead.' ); // @deprecated, r183
 
 	}
 
@@ -58411,7 +58450,7 @@ class Cylindrical {
  * order, while internally they are stored in the {@link Matrix2#elements} array in column-major order.
  * This means that calling:
  * ```js
- * const m = new THREE.Matrix2();
+ * const m = new TRUCE.Matrix2();
  * m.set( 11, 12,
  *        21, 22 );
  * ```
@@ -58423,7 +58462,7 @@ class Cylindrical {
  * and internally all calculations are performed using column-major ordering.
  * However, as the actual ordering makes no difference mathematically and
  * most people are used to thinking about matrices in row-major order, the
- * three.js documentation shows matrices in row-major order. Just bear in
+ * Truce documentation shows matrices in row-major order. Just bear in
  * mind that if you are reading the source code, you'll have to take the
  * transpose of any matrices outlined here to make sense of the calculations.
  */
@@ -59248,11 +59287,11 @@ const _vector$3 = /*@__PURE__*/ new Vector3();
  * changed, it's necessary to call the `update()` method of the respective helper.
  *
  * ```js
- * const spotLight = new THREE.SpotLight( 0xffffff );
+ * const spotLight = new TRUCE.SpotLight( 0xffffff );
  * spotLight.position.set( 10, 10, 10 );
  * scene.add( spotLight );
  *
- * const spotLightHelper = new THREE.SpotLightHelper( spotLight );
+ * const spotLightHelper = new TRUCE.SpotLightHelper( spotLight );
  * scene.add( spotLightHelper );
  * ```
  *
@@ -59395,7 +59434,7 @@ const _matrixWorldInv = /*@__PURE__*/ new Matrix4();
  * A helper object to assist with visualizing a {@link Skeleton}.
  *
  * ```js
- * const helper = new THREE.SkeletonHelper( skinnedMesh );
+ * const helper = new TRUCE.SkeletonHelper( skinnedMesh );
  * scene.add( helper );
  * ```
  *
@@ -59579,12 +59618,12 @@ function getBoneList( object ) {
  * visualizing an instance of {@link PointLight}.
  *
  * ```js
- * const pointLight = new THREE.PointLight( 0xff0000, 1, 100 );
+ * const pointLight = new TRUCE.PointLight( 0xff0000, 1, 100 );
  * pointLight.position.set( 10, 10, 10 );
  * scene.add( pointLight );
  *
  * const sphereSize = 1;
- * const pointLightHelper = new THREE.PointLightHelper( pointLight, sphereSize );
+ * const pointLightHelper = new TRUCE.PointLightHelper( pointLight, sphereSize );
  * scene.add( pointLightHelper );
  * ```
  *
@@ -59696,8 +59735,8 @@ const _color2 = /*@__PURE__*/ new Color();
  * it's necessary to call the `update()` method of the respective helper.
  *
  * ```js
- * const light = new THREE.HemisphereLight( 0xffffbb, 0x080820, 1 );
- * const helper = new THREE.HemisphereLightHelper( light, 5 );
+ * const light = new TRUCE.HemisphereLight( 0xffffbb, 0x080820, 1 );
+ * const helper = new TRUCE.HemisphereLightHelper( light, 5 );
  * scene.add( helper );
  * ```
  *
@@ -59817,7 +59856,7 @@ class HemisphereLightHelper extends Object3D {
  * const size = 10;
  * const divisions = 10;
  *
- * const gridHelper = new THREE.GridHelper( size, divisions );
+ * const gridHelper = new TRUCE.GridHelper( size, divisions );
  * scene.add( gridHelper );
  * ```
  *
@@ -59896,7 +59935,7 @@ class GridHelper extends LineSegments {
  * const rings = 8;
  * const divisions = 64;
  *
- * const helper = new THREE.PolarGridHelper( radius, sectors, rings, divisions );
+ * const helper = new TRUCE.PolarGridHelper( radius, sectors, rings, divisions );
  * scene.add( helper );
  * ```
  *
@@ -60020,10 +60059,10 @@ const _v3 = /*@__PURE__*/ new Vector3();
  * are changed, it's necessary to call the `update()` method of the respective helper.
  *
  * ```js
- * const light = new THREE.DirectionalLight( 0xFFFFFF );
+ * const light = new TRUCE.DirectionalLight( 0xFFFFFF );
  * scene.add( light );
  *
- * const helper = new THREE.DirectionalLightHelper( light, 5 );
+ * const helper = new TRUCE.DirectionalLightHelper( light, 5 );
  * scene.add( helper );
  * ```
  *
@@ -60166,8 +60205,8 @@ const _camera = /*@__PURE__*/ new Camera();
  * to call the `update()` method of the respective helper.
  *
  * ```js
- * const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
- * const helper = new THREE.CameraHelper( camera );
+ * const camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+ * const helper = new TRUCE.CameraHelper( camera );
  * scene.add( helper );
  * ```
  *
@@ -60406,7 +60445,7 @@ class CameraHelper extends LineSegments {
 
 			} else {
 
-				throw new Error( 'THREE.CameraHelper.update(): Invalid coordinate system: ' + this.camera.coordinateSystem );
+				throw new Error( 'TRUCE.CameraHelper.update(): Invalid coordinate system: ' + this.camera.coordinateSystem );
 
 			}
 
@@ -60489,7 +60528,7 @@ function setPoint( point, pointMap, geometry, camera, x, y, z ) {
 
 }
 
-const _box = /*@__PURE__*/ new Box3();
+const _box$1 = /*@__PURE__*/ new Box3();
 
 /**
  * Helper object to graphically show the world-axis-aligned bounding box
@@ -60500,9 +60539,9 @@ const _box = /*@__PURE__*/ new Box3();
  * so it won't work with sprites.
  *
  * ```js
- * const sphere = new THREE.SphereGeometry();
- * const object = new THREE.Mesh( sphere, new THREE.MeshBasicMaterial( { color: 0xff0000 } ) );
- * const box = new THREE.BoxHelper( object, 0xffff00 );
+ * const sphere = new TRUCE.SphereGeometry();
+ * const object = new TRUCE.Mesh( sphere, new TRUCE.MeshBasicMaterial( { color: 0xff0000 } ) );
+ * const box = new TRUCE.BoxHelper( object, 0xffff00 );
  * scene.add( box );
  * ```
  *
@@ -60550,14 +60589,14 @@ class BoxHelper extends LineSegments {
 
 		if ( this.object !== undefined ) {
 
-			_box.setFromObject( this.object );
+			_box$1.setFromObject( this.object );
 
 		}
 
-		if ( _box.isEmpty() ) return;
+		if ( _box$1.isEmpty() ) return;
 
-		const min = _box.min;
-		const max = _box.max;
+		const min = _box$1.min;
+		const max = _box$1.max;
 
 		/*
 			5____4
@@ -60637,10 +60676,10 @@ class BoxHelper extends LineSegments {
  * A helper object to visualize an instance of {@link Box3}.
  *
  * ```js
- * const box = new THREE.Box3();
- * box.setFromCenterAndSize( new THREE.Vector3( 1, 1, 1 ), new THREE.Vector3( 2, 1, 3 ) );
+ * const box = new TRUCE.Box3();
+ * box.setFromCenterAndSize( new TRUCE.Vector3( 1, 1, 1 ), new TRUCE.Vector3( 2, 1, 3 ) );
  *
- * const helper = new THREE.Box3Helper( box, 0xffff00 );
+ * const helper = new TRUCE.Box3Helper( box, 0xffff00 );
  * scene.add( helper )
  * ```
  *
@@ -60717,8 +60756,8 @@ class Box3Helper extends LineSegments {
  * A helper object to visualize an instance of {@link Plane}.
  *
  * ```js
- * const plane = new THREE.Plane( new THREE.Vector3( 1, 1, 0.2 ).normalize(), 3 );
- * const helper = new THREE.PlaneHelper( plane, 1, 0xffff00 );
+ * const plane = new TRUCE.Plane( new TRUCE.Vector3( 1, 1, 0.2 ).normalize(), 3 );
+ * const helper = new TRUCE.PlaneHelper( plane, 1, 0xffff00 );
  * scene.add( helper );
  * ```
  *
@@ -60811,16 +60850,16 @@ let _lineGeometry, _coneGeometry;
  * An 3D arrow object for visualizing directions.
  *
  * ```js
- * const dir = new THREE.Vector3( 1, 2, 0 );
+ * const dir = new TRUCE.Vector3( 1, 2, 0 );
  *
  * //normalize the direction vector (convert to vector of length 1)
  * dir.normalize();
  *
- * const origin = new THREE.Vector3( 0, 0, 0 );
+ * const origin = new TRUCE.Vector3( 0, 0, 0 );
  * const length = 1;
  * const hex = 0xffff00;
  *
- * const arrowHelper = new THREE.ArrowHelper( dir, origin, length, hex );
+ * const arrowHelper = new TRUCE.ArrowHelper( dir, origin, length, hex );
  * scene.add( arrowHelper );
  * ```
  *
@@ -60972,7 +61011,7 @@ class ArrowHelper extends Object3D {
  * The X axis is red. The Y axis is green. The Z axis is blue.
  *
  * ```js
- * const axesHelper = new THREE.AxesHelper( 5 );
+ * const axesHelper = new TRUCE.AxesHelper( 5 );
  * scene.add( axesHelper );
  * ```
  *
@@ -61267,12 +61306,11 @@ class ShapePath {
 		}
 
 		// Resolve fill-rule. Defaults to 'nonzero'.
-		let fillRule = ( this.userData.style && this.userData.style.fillRule ) || 'nonzero';
+		const fillRule = ( this.userData.style && this.userData.style.fillRule ) || 'nonzero';
 
 		if ( fillRule !== 'nonzero' && fillRule !== 'evenodd' ) {
 
-			warn( 'Fill-rule "' + fillRule + '" is not supported, falling back to "nonzero".' );
-			fillRule = 'nonzero';
+			throw new Error( `TRUCE.ShapePath: Unsupported fill rule "${ fillRule }". Use "nonzero" or "evenodd".` );
 
 		}
 
@@ -61950,7 +61988,7 @@ function getTextureTypeByteLength( type ) {
 
 	}
 
-	throw new Error( `THREE.TextureUtils: Unknown texture type ${type}.` );
+	throw new Error( `TRUCE.TextureUtils: Unknown texture type ${type}.` );
 
 }
 
@@ -62023,215 +62061,1088 @@ class TextureUtils {
 const AXES = [ 'x', 'y', 'z' ];
 const PARALLEL = Math.cos( 0.5 * Math.PI / 180 );
 
-const _size = /*@__PURE__*/ new Vector3();
-const _union = /*@__PURE__*/ new Box3();
+// The triangles of a surface are grouped in the order of the geometry, which is mostly local.
+const LEAF_SIZE = 32;
+const BRANCH_SIZE = 8;
+const BLOCK_LEAVES = 16;
+
+// Many meshes can share a geometry, each with a material of its own that must not be kept forever.
+const MAX_CACHED_PARTS = 100;
+
+const _box = /*@__PURE__*/ new Box3();
+const _point = /*@__PURE__*/ new Vector3();
+const _matrixA = /*@__PURE__*/ new Matrix4();
+const _corners = [ /*@__PURE__*/ new Vector3(), /*@__PURE__*/ new Vector3(), /*@__PURE__*/ new Vector3() ];
+
+const _geometries = /*@__PURE__*/ new WeakMap();
 
 /**
- * Throws if two meshes of a scene would z-fight: they have overlapping triangles
- * on (nearly) the same plane which can be seen from the same side. The check runs
- * on the CPU and needs no renderer. The message is meant to be read by whoever has
- * to fix the scene code, and lists one line per fighting pair of meshes.
+ * Runs a generator to its end.
  *
- * Not checked: meshes with different layers (see {@link Object3D#zLayer}), invisible
- * objects, materials with `polygonOffset` enabled or `depthTest` disabled, instanced,
- * batched and skinned meshes, and overlaps of a mesh with itself.
- *
- * @param {Object3D} scene - The scene (or sub tree) to check.
- * @param {number} [minGap=0.001] - Surfaces closer than this distance, in world units, fight.
- * @throws {Error} If at least one pair of meshes fights.
+ * @private
+ * @param {Generator} generator - The generator.
  */
-function assertNoFights( scene, minGap = 0.001 ) {
+function drain( generator ) {
 
-	scene.updateWorldMatrix( true, true );
-	scene.updateMatrixWorld( true ); // some helpers place themselves in an override of this method
+	while ( generator.next().done !== true );
 
-	const meshes = [];
+}
 
-	// shortcut: instanced, batched and skinned meshes are not checked, add them when a scene builds its surfaces that way.
-	scene.traverseVisible( ( object ) => {
+// A range of triangles of a geometry, with a tree of boxes that is built when it is needed for the first time.
 
-		if ( ! object.isMesh || object.isInstancedMesh || object.isBatchedMesh || object.isSkinnedMesh ) return;
-		if ( object.geometry.getAttribute( 'position' ) === undefined ) return;
+class Surface {
 
-		object.geometry.computeBoundingBox();
-		const box = object.geometry.boundingBox.clone().applyMatrix4( object.matrixWorld );
+	constructor( mesh, start, end ) {
 
-		meshes.push( { object, box, zLayer: getZLayer( object ), triangles: null } );
+		const { index, attributes } = mesh.geometry;
 
-	} );
+		this.index = index;
+		this.position = attributes.position;
+		this.morphed = isMorphed( mesh ) ? mesh : null;
+		this.start = start;
+		this.count = Math.max( 0, Math.floor( ( end - start ) / 3 ) );
+		this.levels = null;
 
-	const fights = [];
+	}
 
-	sweep( meshes, minGap, ( a, b ) => {
+	getPoint( corner, target ) {
 
-		if ( a.zLayer !== null && b.zLayer !== null && a.zLayer !== b.zLayer ) return;
+		const vertex = this.index !== null ? this.index.getX( corner ) : corner;
 
-		const fight = findFight( a, b, minGap );
+		return this.morphed !== null ? this.morphed.getVertexPosition( vertex, target ) : target.fromBufferAttribute( this.position, vertex );
 
-		if ( fight !== null ) {
+	}
 
-			fights.push( `- "${ getName( a.object ) }" and "${ getName( b.object ) }": gap ${ format( fight.gap ) } at point (${ formatVector( fight.point ) }), normal (${ formatVector( fight.normal ) })` );
+	* build() {
+
+		const levels = [];
+		let count = Math.ceil( this.count / LEAF_SIZE );
+		let boxes = createBoxes( count );
+
+		for ( let i = 0; i < this.count; i ++ ) {
+
+			const leaf = Math.floor( i / LEAF_SIZE );
+
+			for ( let k = 0; k < 3; k ++ ) {
+
+				const { x, y, z } = this.getPoint( this.start + i * 3 + k, _point );
+				expand( boxes, leaf * 6, x, y, z, x, y, z );
+
+			}
+
+			if ( i % 256 === 255 ) yield;
 
 		}
 
-	} );
+		levels.push( boxes );
 
-	if ( fights.length > 0 ) {
+		while ( count > 1 ) {
 
-		throw new Error( `THREE.assertNoFights(): ${ fights.length } pair(s) of meshes z-fight (surfaces closer than ${ minGap }):\n${ fights.join( '\n' ) }\nTo fix a pair, give the mesh that should be visible a higher zLayer (poster.zLayer = 1 on wall.zLayer = 0, only for WebGPURenderer), make the smaller mesh a Decal child of the other one (wall.add( new Decal( { map } ) )), or move one of them at least ${ minGap } along the listed normal.` );
+			const children = boxes;
+			const childCount = count;
+
+			count = Math.ceil( childCount / BRANCH_SIZE );
+			boxes = createBoxes( count );
+
+			for ( let i = 0; i < childCount; i ++ ) {
+
+				const c = i * 6;
+				expand( boxes, Math.floor( i / BRANCH_SIZE ) * 6, children[ c ], children[ c + 1 ], children[ c + 2 ], children[ c + 3 ], children[ c + 4 ], children[ c + 5 ] );
+
+			}
+
+			levels.push( boxes );
+
+		}
+
+		this.levels = levels;
+
+	}
+
+	// Collects the leaves that touch a box in the space of the geometry.
+
+	query( box, target, level = this.levels.length - 1, from = 0, to = this.levels[ level ].length / 6 ) {
+
+		const boxes = this.levels[ level ];
+		const { min, max } = box;
+
+		for ( let i = from; i < to; i ++ ) {
+
+			const o = i * 6;
+
+			if ( boxes[ o ] > max.x || boxes[ o + 3 ] < min.x || boxes[ o + 1 ] > max.y || boxes[ o + 4 ] < min.y || boxes[ o + 2 ] > max.z || boxes[ o + 5 ] < min.z ) continue;
+
+			if ( level === 0 ) target.push( i );
+			else this.query( box, target, level - 1, i * BRANCH_SIZE, Math.min( ( i + 1 ) * BRANCH_SIZE, this.levels[ level - 1 ].length / 6 ) );
+
+		}
+
+		return target;
 
 	}
 
 }
 
-// Calls onPair() for every pair of items whose boxes are closer than gap, until it returns true.
+function createBoxes( count ) {
 
-function sweep( items, gap, onPair ) {
+	const boxes = new Float64Array( count * 6 );
 
-	// sweeping the longest axis, a wall facing the x axis would otherwise pair all its triangles
-	_union.makeEmpty();
-	for ( const item of items ) _union.union( item.box );
-	_union.getSize( _size );
+	for ( let i = 0; i < boxes.length; i ++ ) boxes[ i ] = i % 6 < 3 ? Infinity : - Infinity;
 
-	const axis = AXES[ _size.toArray().indexOf( Math.max( _size.x, _size.y, _size.z ) ) ];
+	return boxes;
 
-	items.sort( ( a, b ) => a.box.min[ axis ] - b.box.min[ axis ] );
+}
 
-	for ( let i = 0; i < items.length; i ++ ) {
+function expand( boxes, o, minX, minY, minZ, maxX, maxY, maxZ ) {
 
-		const a = items[ i ].box;
+	if ( minX < boxes[ o ] ) boxes[ o ] = minX;
+	if ( minY < boxes[ o + 1 ] ) boxes[ o + 1 ] = minY;
+	if ( minZ < boxes[ o + 2 ] ) boxes[ o + 2 ] = minZ;
+	if ( maxX > boxes[ o + 3 ] ) boxes[ o + 3 ] = maxX;
+	if ( maxY > boxes[ o + 4 ] ) boxes[ o + 4 ] = maxY;
+	if ( maxZ > boxes[ o + 5 ] ) boxes[ o + 5 ] = maxZ;
 
-		for ( let j = i + 1; j < items.length; j ++ ) {
+}
 
-			const b = items[ j ].box;
+// Up to BLOCK_LEAVES leaves of triangles in world space.
 
-			if ( b.min[ axis ] > a.max[ axis ] + gap ) break;
+class Block {
 
-			if ( b.min.x > a.max.x + gap || a.min.x > b.max.x + gap ||
-				b.min.y > a.max.y + gap || a.min.y > b.max.y + gap ||
-				b.min.z > a.max.z + gap || a.min.z > b.max.z + gap ) continue;
+	constructor() {
 
-			if ( onPair( items[ i ], items[ j ] ) === true ) return;
+		const size = LEAF_SIZE * BLOCK_LEAVES;
+
+		this.count = 0;
+		this.points = new Float64Array( size * 9 );
+		this.normals = new Float64Array( size * 3 ); // of the visible side
+		this.boxes = new Float64Array( size * 6 );
+		this.ids = new Uint32Array( size );
+		this.doubleSided = false;
+		this.box = new Box3();
+
+	}
+
+	load( surface, material, leaves, from, matrix, region ) {
+
+		const { points, normals, boxes, ids } = this;
+
+		// Truce flips the front face of mirrored objects, see WebGLRenderer.renderBufferDirect()
+		const flip = ( matrix.determinant() < 0 ? -1 : 1 ) * ( material.side === BackSide ? -1 : 1 );
+
+		this.doubleSided = material.side === DoubleSide;
+		this.box.makeEmpty();
+		this.count = 0;
+
+		const [ a, b, c ] = _corners;
+
+		for ( let l = from; l < Math.min( from + BLOCK_LEAVES, leaves.length ); l ++ ) {
+
+			const first = leaves[ l ] * LEAF_SIZE;
+
+			for ( let i = first; i < Math.min( first + LEAF_SIZE, surface.count ); i ++ ) {
+
+				for ( let k = 0; k < 3; k ++ ) surface.getPoint( surface.start + i * 3 + k, _corners[ k ] ).applyMatrix4( matrix );
+
+				_box.makeEmpty().expandByPoint( a ).expandByPoint( b ).expandByPoint( c );
+
+				if ( _box.intersectsBox( region ) === false ) continue;
+
+				const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
+				const vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
+				const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+				const length = Math.sqrt( nx * nx + ny * ny + nz * nz );
+				const longestSq = Math.max( ux * ux + uy * uy + uz * uz, vx * vx + vy * vy + vz * vz, b.distanceToSquared( c ) );
+
+				// slivers have no reliable normal
+				if ( ! ( length * 0.5 > longestSq * 1e-7 ) ) continue;
+
+				const t = this.count ++;
+
+				for ( let k = 0; k < 3; k ++ ) _corners[ k ].toArray( points, t * 9 + k * 3 );
+
+				normals[ t * 3 ] = nx / length * flip;
+				normals[ t * 3 + 1 ] = ny / length * flip;
+				normals[ t * 3 + 2 ] = nz / length * flip;
+				_box.min.toArray( boxes, t * 6 );
+				_box.max.toArray( boxes, t * 6 + 3 );
+				ids[ t ] = i;
+				this.box.union( _box );
+
+			}
 
 		}
 
 	}
 
+	getTriangle( t ) {
+
+		const points = [ 0, 1, 2 ].map( ( k ) => new Vector3().fromArray( this.points, t * 9 + k * 3 ) );
+
+		return { points, normal: new Vector3().fromArray( this.normals, t * 3 ), doubleSided: this.doubleSided };
+
+	}
+
 }
 
-function findFight( meshA, meshB, minGap ) {
+// A uniform grid per size of the boxes. A box is only in the cell of its minimum.
 
-	const region = meshA.box.clone().expandByScalar( minGap ).intersect( meshB.box.clone().expandByScalar( minGap ) );
-	const candidates = [];
+class Grid {
 
-	for ( const mesh of [ meshA, meshB ] ) {
+	constructor() {
 
-		if ( mesh.triangles === null ) mesh.triangles = getWorldTriangles( mesh.object );
+		this.levels = new Map();
 
-		for ( const triangle of mesh.triangles ) {
+	}
 
-			if ( triangle.box.intersectsBox( region ) ) candidates.push( triangle );
+	add( item ) {
+
+		const { box } = item;
+		const size = Math.max( box.max.x - box.min.x, box.max.y - box.min.y, box.max.z - box.min.z );
+
+		item.level = Math.min( Math.max( Math.ceil( Math.log2( size ) ) + 1, -30 ), 60 );
+
+		const cell = 2 ** item.level;
+		item.cell = hash( Math.floor( box.min.x / cell ), Math.floor( box.min.y / cell ), Math.floor( box.min.z / cell ) );
+
+		let level = this.levels.get( item.level );
+		if ( level === undefined ) this.levels.set( item.level, level = new Map() );
+
+		const items = level.get( item.cell );
+		if ( items === undefined ) level.set( item.cell, [ item ] );
+		else items.push( item );
+
+	}
+
+	remove( item ) {
+
+		const level = this.levels.get( item.level );
+		const items = level.get( item.cell );
+
+		items[ items.indexOf( item ) ] = items[ items.length - 1 ];
+		items.pop();
+
+		if ( items.length === 0 ) level.delete( item.cell );
+		if ( level.size === 0 ) this.levels.delete( item.level );
+
+	}
+
+	// Collects the items whose boxes are closer than reach.
+
+	query( box, reach, target ) {
+
+		for ( const [ key, level ] of this.levels ) {
+
+			const cell = 2 ** key;
+			const margin = cell / 2 + reach;
+
+			const minX = Math.floor( ( box.min.x - margin ) / cell ), maxX = Math.floor( ( box.max.x + reach ) / cell );
+			const minY = Math.floor( ( box.min.y - margin ) / cell ), maxY = Math.floor( ( box.max.y + reach ) / cell );
+			const minZ = Math.floor( ( box.min.z - margin ) / cell ), maxZ = Math.floor( ( box.max.z + reach ) / cell );
+
+			// a large box covers more small cells than there are
+
+			if ( ( maxX - minX + 1 ) * ( maxY - minY + 1 ) * ( maxZ - minZ + 1 ) > level.size ) {
+
+				for ( const items of level.values() ) collect( items, box, reach, target );
+				continue;
+
+			}
+
+			for ( let x = minX; x <= maxX; x ++ ) {
+
+				for ( let y = minY; y <= maxY; y ++ ) {
+
+					for ( let z = minZ; z <= maxZ; z ++ ) {
+
+						const items = level.get( hash( x, y, z ) );
+						if ( items !== undefined ) collect( items, box, reach, target );
+
+					}
+
+				}
+
+			}
+
+		}
+
+		return target;
+
+	}
+
+}
+
+function hash( x, y, z ) {
+
+	return Math.imul( x, 73856093 ) ^ Math.imul( y, 19349663 ) ^ Math.imul( z, 83492791 );
+
+}
+
+function collect( items, { min, max }, reach, target ) {
+
+	for ( const item of items ) {
+
+		const b = item.box;
+
+		if ( b.min.x > max.x + reach || min.x > b.max.x + reach ||
+			b.min.y > max.y + reach || min.y > b.max.y + reach ||
+			b.min.z > max.z + reach || min.z > b.max.z + reach ) continue;
+
+		target.push( item );
+
+	}
+
+}
+
+/**
+ * What a {@link FightFinder} knows about a mesh.
+ *
+ * @private
+ */
+class FightEntry {
+
+	constructor( object ) {
+
+		this.object = object;
+		this.zLayer = null;
+		this.geometry = null;
+		this.position = null;
+		this.index = null;
+		this.material = null;
+		this.version = -1;
+		this.instanceVersion = -1;
+		this.drawStart = 0;
+		this.drawCount = 0;
+		this.matrix = new Matrix4();
+
+		this.items = []; // one per instance
+		this.active = false; // whether the items are where the object is
+		this.plain = false; // whether all of its surfaces look the same
+		this.size = 0;
+		this.contacts = new Map(); // the fights with each other mesh
+		this.selfFights = [];
+
+		this.read();
+
+		this.moved = false; // whether the object or one of its instances has moved since then
+
+	}
+
+	/**
+	 * Takes over the state of the object.
+	 *
+	 * @return {boolean} Whether something changed that can start or end a fight.
+	 */
+	read() {
+
+		const { object, matrix } = this;
+		const { geometry, material } = object;
+		const { index } = geometry;
+		const { position } = geometry.attributes;
+		const { start, count } = geometry.drawRange;
+		const zLayer = getZLayer( object );
+		const elements = object.matrixWorld.elements;
+
+		// versions only grow
+
+		let version = Array.isArray( material ) ? material.length : material.version;
+		if ( position !== undefined ) version += position.isInterleavedBufferAttribute ? position.data.version : position.version;
+		if ( index !== null ) version += index.version;
+
+		let instanceVersion = 0;
+		if ( object.isInstancedMesh ) instanceVersion = object.instanceMatrix.version + object.count;
+		if ( object.isBatchedMesh ) instanceVersion = object._matricesTexture.version + object.instanceCount;
+
+		let changed = this.version !== version || this.geometry !== geometry || this.position !== position || this.index !== index ||
+			this.material !== material || this.zLayer !== zLayer || this.drawStart !== start || this.drawCount !== count;
+
+		let moved = this.instanceVersion !== instanceVersion;
+
+		for ( let i = 0; i < 16 && moved === false; i ++ ) moved = matrix.elements[ i ] !== elements[ i ];
+
+		if ( moved ) this.moved = changed = true;
+
+		if ( changed ) {
+
+			this.version = version;
+			this.instanceVersion = instanceVersion;
+			this.geometry = geometry;
+			this.position = position;
+			this.index = index;
+			this.material = material;
+			this.zLayer = zLayer;
+			this.drawStart = start;
+			this.drawCount = count;
+			matrix.copy( object.matrixWorld );
+
+		}
+
+		return changed;
+
+	}
+
+}
+
+/**
+ * Finds the pairs of meshes with overlapping triangles on (nearly) the same plane that can be seen
+ * from the same side. All work is done by generators, so that it can be spread over frames.
+ *
+ * @private
+ */
+class FightFinder {
+
+	/**
+	 * Constructs a new finder.
+	 *
+	 * @param {Object} options - The options.
+	 * @param {number} options.gap - Surfaces closer than this distance fight.
+	 * @param {boolean} [options.strict=false] - Whether two meshes only fight if the surfaces are on the same plane, apart from rounding errors, and face the same direction.
+	 * @param {number} [options.maxFights=1] - The number of fights per pair of meshes. The surfaces of each further one face another direction.
+	 * @param {number} [options.maxContacts=Infinity] - Two objects that both have this number of contacts are not tested against each other any more.
+	 * @param {function(FightEntry, FightEntry):boolean} options.accept - Whether a pair has to be tested.
+	 */
+	constructor( { gap, strict = false, maxFights = 1, maxContacts = Infinity, accept } ) {
+
+		this.gap = gap;
+		this.strict = strict;
+		this.maxFights = maxFights;
+		this.maxContacts = maxContacts;
+		this.accept = accept;
+
+		this._grid = new Grid();
+		this._blockA = new Block();
+		this._blockB = new Block();
+		this._order = new Uint16Array( LEAF_SIZE * BLOCK_LEAVES * 2 );
+
+	}
+
+	/**
+	 * Removes a mesh.
+	 *
+	 * @param {FightEntry} entry - The mesh.
+	 */
+	* remove( entry ) {
+
+		entry.active = false;
+
+		for ( let i = 0; i < entry.items.length; i ++ ) {
+
+			this._grid.remove( entry.items[ i ] );
+			if ( i % 64 === 63 ) yield;
+
+		}
+
+		entry.items.length = 0;
+
+	}
+
+	/**
+	 * Adds a mesh or updates it after a change, and tests it against all others.
+	 *
+	 * @param {FightEntry} entry - The mesh.
+	 */
+	* update( entry ) {
+
+		const { contacts, matrix } = entry;
+
+		yield* this.remove( entry );
+
+		for ( const other of contacts.keys() ) other.contacts.delete( entry );
+
+		contacts.clear();
+
+		entry.plain = isPlain( entry.object );
+		entry.selfFights = [];
+		entry.size = 0;
+
+		yield* this._createItems( entry );
+
+		entry.active = true;
+
+		const scale = matrix.getMaxScaleOnAxis();
+		const candidates = [];
+		let work = 0;
+
+		for ( const item of entry.items ) {
+
+			candidates.length = 0;
+			this._grid.query( item.box, this.gap, candidates );
+
+			for ( const other of candidates ) {
+
+				if ( ++ work % 64 === 0 ) yield;
+
+				if ( other.entry === entry ) {
+
+					// tells every pair of instances once, instances that look the same have nothing to flicker
+
+					if ( other.instance >= item.instance || entry.plain || entry.selfFights.length >= this.maxFights ) continue;
+
+				} else {
+
+					// a wall can have any number of posters, only a heap of objects on one spot is limited
+
+					if ( other.entry.active === false || contacts.size >= this.maxContacts && other.entry.contacts.size >= this.maxContacts ) continue;
+
+					if ( contacts.has( other.entry ) && contacts.get( other.entry ).length >= this.maxFights ) continue;
+					if ( this.accept( entry, other.entry ) === false ) continue;
+
+				}
+
+				yield* this._testItems( item, other );
+
+			}
+
+		}
+
+		entry.size *= scale;
+
+	}
+
+	/**
+	 * Looks for fights between the surfaces of one mesh, and stores them in `entry.selfFights`.
+	 *
+	 * @param {FightEntry} entry - The mesh.
+	 */
+	* testSelf( entry ) {
+
+		if ( entry.plain || entry.selfFights.length > 0 ) return;
+
+		const tested = new Set();
+
+		for ( const item of entry.items ) {
+
+			// instances share their triangles
+
+			if ( tested.has( item.parts ) ) continue;
+			tested.add( item.parts );
+
+			const matrix = getItemMatrix( item, new Matrix4() );
+			const scale = matrix.getMaxScaleOnAxis();
+
+			// neither do other meshes with the same geometry and materials need a second test, unless they are smaller
+
+			if ( scale >= item.parts.testedScale * 0.99 ) continue;
+
+			for ( let i = 0; i < item.parts.length; i ++ ) {
+
+				for ( let j = i; j < item.parts.length; j ++ ) {
+
+					const a = item.parts[ i ], b = item.parts[ j ];
+
+					if ( a.material === b.material && isPlainMaterial( a.material ) ) continue;
+
+					yield* this._testParts( a, matrix, b, matrix, item.box, ( fight ) => {
+
+						if ( fight.opposite || fight.samePlane === false ) return false;
+
+						return this._add( entry.selfFights, fight, item, item );
+
+					} );
+
+				}
+
+			}
+
+			if ( entry.selfFights.length > 0 ) return;
+
+			item.parts.testedScale = scale;
 
 		}
 
 	}
 
-	let fight = null;
+	* _createItems( entry ) {
 
-	sweep( candidates, minGap, ( a, b ) => {
+		const { object, items } = entry;
 
-		if ( a.object === b.object ) return false;
+		if ( entry.position === undefined || entry.position.count === 0 ) return;
 
-		// report in a stable order: the normal belongs to a one sided surface if there is one
-		fight = a.doubleSided ? testTriangles( b, a, minGap ) : testTriangles( a, b, minGap );
+		const cache = getCache( entry );
+		const count = object.isBatchedMesh ? object._instanceInfo.length : object.isInstancedMesh ? object.count : 1;
+		const several = object.isBatchedMesh || object.isInstancedMesh;
 
-		return fight !== null;
+		for ( let i = 0; i < count; i ++ ) {
 
-	} );
+			let geometryId = -1;
 
-	return fight;
+			if ( object.isBatchedMesh ) {
 
-}
+				const info = object._instanceInfo[ i ];
+				if ( info === undefined || info.active === false || info.visible === false ) continue;
+				geometryId = info.geometryIndex;
 
-function getWorldTriangles( object ) {
+			}
 
-	const geometry = object.geometry;
-	const material = object.material;
-	const index = geometry.index;
-	const count = index !== null ? index.count : geometry.getAttribute( 'position' ).count;
+			let shape = cache.shapes.get( geometryId );
 
-	// three.js flips the front face of mirrored objects, see WebGLRenderer.renderBufferDirect()
-	const flip = object.matrixWorld.determinant() < 0 ? -1 : 1;
+			if ( shape === undefined ) {
 
-	const drawStart = geometry.drawRange.start;
-	const drawEnd = Math.min( count, drawStart + geometry.drawRange.count );
+				shape = createShape( object, geometryId );
+				yield* computeBox( shape, object );
+				cache.shapes.set( geometryId, shape );
 
-	const groups = Array.isArray( material ) ? geometry.groups : [ { start: 0, count: count, materialIndex: 0 } ];
-	const triangles = [];
+			}
 
-	for ( const group of groups ) {
+			const parts = getParts( cache, object, geometryId);
+			if ( parts.length === 0 || shape.box.isEmpty() ) continue;
 
-		const groupMaterial = Array.isArray( material ) ? material[ group.materialIndex ] : material;
+			const item = { entry, instance: several ? i : -1, parts, box: new Box3(), level: 0, cell: 0 };
+			getItemMatrix( item, _matrixA );
 
-		if ( groupMaterial === undefined || groupMaterial.visible === false ) continue;
-		if ( groupMaterial.polygonOffset === true || groupMaterial.depthTest === false ) continue;
+			// nothing to see, for example an unused instance
 
-		const end = Math.min( drawEnd, group.start + group.count );
+			if ( Math.abs( _matrixA.determinant() ) > 0 === false ) continue;
 
-		for ( let i = Math.max( drawStart, group.start ); i + 2 < end; i += 3 ) {
+			item.box.copy( shape.box ).applyMatrix4( _matrixA );
+			if ( Number.isFinite( item.box.min.x + item.box.min.y + item.box.min.z + item.box.max.x + item.box.max.y + item.box.max.z ) === false ) continue;
 
-			const points = [ 0, 1, 2 ].map( ( k ) => {
+			items.push( item );
+			this._grid.add( item );
+			entry.size = Math.max( entry.size, shape.size );
 
-				const vertex = index !== null ? index.getX( i + k ) : i + k;
-
-				return object.getVertexPosition( vertex, new Vector3() ).applyMatrix4( object.matrixWorld );
-
-			} );
-
-			const [ a, b, c ] = points;
-			const area = new Triangle( a, b, c ).getArea();
-			const longestSq = Math.max( a.distanceToSquared( b ), b.distanceToSquared( c ), c.distanceToSquared( a ) );
-
-			// slivers have no reliable normal
-			if ( ! ( area > longestSq * 1e-7 ) ) continue;
-
-			const normal = Triangle.getNormal( a, b, c, new Vector3() ).multiplyScalar( groupMaterial.side === BackSide ? - flip : flip );
-
-			triangles.push( {
-				object,
-				points,
-				normal, // of the visible side
-				doubleSided: groupMaterial.side === DoubleSide,
-				box: new Box3().setFromPoints( points )
-			} );
+			if ( i % 32 === 31 ) yield;
 
 		}
 
 	}
 
-	return triangles;
+	* _testItems( itemA, itemB ) {
+
+		const { entry: a } = itemA;
+		const { entry: b } = itemB;
+		const matrixA = getItemMatrix( itemA, new Matrix4() );
+		const matrixB = getItemMatrix( itemB, new Matrix4() );
+		const region = new Box3().copy( itemA.box ).expandByScalar( this.gap );
+		region.intersect( _box.copy( itemB.box ).expandByScalar( this.gap ) );
+
+		const onFight = ( fight ) => {
+
+			if ( a === b ) {
+
+				return fight.opposite || fight.samePlane === false ? false : this._add( a.selfFights, fight, itemA, itemB );
+
+			}
+
+			if ( this.strict === true && ( fight.opposite || fight.samePlane === false ) ) return false;
+
+			if ( a.contacts.has( b ) === false ) {
+
+				const fights = [];
+				a.contacts.set( b, fights );
+				b.contacts.set( a, fights );
+
+			}
+
+			return this._add( a.contacts.get( b ), fight, itemA, itemB );
+
+		};
+
+		for ( const partA of itemA.parts ) {
+
+			for ( const partB of itemB.parts ) {
+
+				// surfaces that do not write depth cannot hide each other
+
+				if ( partA.material.depthWrite === false && partB.material.depthWrite === false ) continue;
+
+				yield* this._testParts( partA, matrixA, partB, matrixB, region, onFight );
+
+				const fights = a === b ? a.selfFights : a.contacts.get( b );
+				if ( fights !== undefined && fights.length >= this.maxFights ) return;
+
+			}
+
+		}
+
+	}
+
+	// Adds a fight if it faces another direction than the known ones, and returns whether there are enough of them.
+
+	_add( fights, fight, itemA, itemB ) {
+
+		if ( fights.every( ( { normal } ) => normal.dot( fight.normal ) < PARALLEL ) ) {
+
+			fights.push( { ...fight, items: [ itemA, itemB ] } );
+
+		}
+
+		return fights.length >= this.maxFights;
+
+	}
+
+	// Calls onFight() for the pairs of triangles that are closer than reach, until it returns true.
+
+	* _testParts( partA, matrixA, partB, matrixB, region, onFight ) {
+
+		const { surface: a } = partA;
+		const { surface: b } = partB;
+		const { _blockA: blockA, _blockB: blockB, gap: reach } = this;
+
+		if ( a.count === 0 || b.count === 0 ) return;
+		if ( a.levels === null ) yield* a.build();
+		if ( b.levels === null ) yield* b.build();
+
+		const self = partA === partB && matrixA === matrixB;
+
+		// a triangle that is drawn twice always has the same depth, for example with several materials, or by a copy of the
+		// mesh that highlights it
+
+		const shift = matrixA.equals( matrixB ) && a.index === b.index && a.position === b.position ? ( a.start - b.start ) / 3 : NaN;
+		const leavesA = a.query( getLocalBox( region, matrixA ), [] );
+		const leavesB = [];
+
+		for ( let i = 0; i < leavesA.length; i += BLOCK_LEAVES ) {
+
+			yield;
+
+			// nothing else uses the blocks before this generator ends, because the finder tests one pair at a time
+
+			blockA.load( a, partA.material, leavesA, i, matrixA, region );
+			if ( blockA.count === 0 ) continue;
+
+			const blockRegion = blockA.box.clone().expandByScalar( reach ).intersect( region );
+
+			leavesB.length = 0;
+			b.query( getLocalBox( blockRegion, matrixB ), leavesB );
+
+			for ( let j = 0; j < leavesB.length; j += BLOCK_LEAVES ) {
+
+				if ( self && leavesB[ Math.min( j + BLOCK_LEAVES, leavesB.length ) - 1 ] < leavesA[ i ] ) continue;
+
+				blockB.load( b, partB.material, leavesB, j, matrixB, blockRegion );
+
+				if ( blockB.count > 0 && ( yield* this._testBlocks( self, shift, onFight ) ) === true ) return;
+
+				yield;
+
+			}
+
+		}
+
+	}
+
+	* _testBlocks( self, shift, onFight ) {
+
+		const { _blockA: a, _blockB: b, gap: reach } = this;
+		const order = this._order.subarray( 0, a.count + b.count );
+
+		// sweeping the longest axis, a wall facing the x axis would otherwise pair all its triangles
+
+		const size = a.box.getSize( _point ).toArray();
+		const axis = size.indexOf( Math.max( ...size ) );
+		const getMin = ( i ) => i < a.count ? a.boxes[ i * 6 + axis ] : b.boxes[ ( i - a.count ) * 6 + axis ];
+
+		for ( let i = 0; i < order.length; i ++ ) order[ i ] = i;
+		order.sort( ( i, j ) => getMin( i ) - getMin( j ) );
+
+		let work = 0;
+
+		for ( let i = 0; i < order.length; i ++ ) {
+
+			const inA = order[ i ] < a.count;
+			const p = inA ? a : b;
+			const q = inA ? b : a;
+			const t = inA ? order[ i ] : order[ i ] - a.count;
+			const max = p.boxes[ t * 6 + 3 + axis ] + reach;
+
+			for ( let j = i + 1; j < order.length; j ++ ) {
+
+				if ( ( order[ j ] < a.count ) === inA ) continue;
+
+				const s = inA ? order[ j ] - a.count : order[ j ];
+
+				if ( q.boxes[ s * 6 + axis ] > max ) break;
+				if ( ++ work % 2048 === 0 ) yield;
+
+				const ta = inA ? t : s;
+				const tb = inA ? s : t;
+
+				if ( self ? a.ids[ ta ] >= b.ids[ tb ] : a.ids[ ta ] + shift === b.ids[ tb ] ) continue;
+				if ( canFight( a, ta, b, tb, reach ) === false ) continue;
+
+				// the normal belongs to a one sided surface if there is one
+
+				const fight = a.doubleSided && b.doubleSided === false ? testTriangles( b.getTriangle( tb ), a.getTriangle( ta ), reach ) : testTriangles( a.getTriangle( ta ), b.getTriangle( tb ), reach );
+
+				if ( fight === null ) continue;
+
+				fight.doubleSided = a.doubleSided && b.doubleSided;
+
+				if ( onFight( fight ) === true ) return true;
+
+			}
+
+		}
+
+		return false;
+
+	}
 
 }
 
-// Returns the gap, a point and the normal if the two triangles fight, otherwise null.
+function isMorphed( { geometry, morphTargetInfluences } ) {
 
-function testTriangles( a, b, minGap ) {
+	return geometry.morphAttributes.position !== undefined && morphTargetInfluences !== undefined;
 
-	const dot = a.normal.dot( b.normal );
+}
 
-	if ( Math.abs( dot ) < PARALLEL ) return null;
-	if ( dot < 0 && ! a.doubleSided && ! b.doubleSided ) return null;
+// The shapes of a geometry are shared by all meshes that use it, except for morphed ones.
+
+function getCache( { object, geometry, position, index } ) {
+
+	const key = isMorphed( object ) ? object : geometry;
+	const version = ( position.isInterleavedBufferAttribute ? position.data.version : position.version ) + ( index !== null ? index.version : 0 );
+
+	let cache = _geometries.get( key );
+
+	if ( cache === undefined || cache.version !== version || cache.position !== position || cache.index !== index || key === object ) {
+
+		cache = { version, position, index, shapes: new Map(), surfaces: new Map(), parts: new Map() };
+		_geometries.set( key, cache );
+
+	}
+
+	return cache;
+
+}
+
+function createShape( { geometry, isBatchedMesh, _geometryInfo }, geometryId ) {
+
+	const count = geometry.attributes.position.count;
+
+	if ( isBatchedMesh !== true ) return { start: 0, count, box: new Box3(), size: 0 };
+
+	const info = _geometryInfo[ geometryId ];
+	return { start: info.vertexStart, count: info.vertexCount, box: new Box3(), size: 0 };
+
+}
+
+function* computeBox( shape, mesh ) {
+
+	const { position } = mesh.geometry.attributes;
+	const morphed = isMorphed( mesh );
+
+	for ( let i = shape.start; i < shape.start + shape.count; i ++ ) {
+
+		if ( morphed ) mesh.getVertexPosition( i, _point );
+		else _point.fromBufferAttribute( position, i );
+
+		if ( Number.isFinite( _point.x + _point.y + _point.z ) ) shape.box.expandByPoint( _point );
+
+		if ( i % 1024 === 1023 ) yield;
+
+	}
+
+	// the largest side, a pole is smaller than the wall behind it
+
+	const [ , middle, large ] = shape.box.getSize( _point ).toArray().sort( ( a, b ) => a - b );
+	shape.size = Math.sqrt( Math.max( 0, middle * large ) );
+
+}
+
+// The ranges of triangles with their materials, without those that cannot fight.
+
+function getParts( cache, mesh, geometryId ) {
+
+	const { geometry, material } = mesh;
+	const { index, drawRange, groups } = geometry;
+	const materials = Array.isArray( material ) ? material : [ material ];
+
+	const state = materials.map( ( m ) => m ? `${ m.id }${ canMaterialFight( m ) }` : '' ).join();
+	const key = `${ geometryId }:${ drawRange.start }:${ drawRange.count }:${ Array.isArray( material ) }:${ state }`;
+
+	let parts = cache.parts.get( key );
+	if ( parts !== undefined ) return parts;
+
+	if ( cache.parts.size >= MAX_CACHED_PARTS && mesh.isBatchedMesh !== true ) {
+
+		cache.parts.clear();
+		cache.surfaces.clear();
+
+	}
+
+	parts = [];
+	parts.testedScale = Infinity; // the smallest scale without a fight between the parts
+
+	let start = drawRange.start;
+	let end = Math.min( index !== null ? index.count : geometry.attributes.position.count, start + drawRange.count );
+
+	if ( mesh.isBatchedMesh ) {
+
+		const info = mesh._geometryInfo[ geometryId ];
+		start = info.start;
+		end = info.start + info.count;
+
+	}
+
+	const ranges = Array.isArray( material ) && mesh.isBatchedMesh !== true ? groups : [ { start: 0, count: Infinity, materialIndex: 0 } ];
+
+	for ( const range of ranges ) {
+
+		const rangeMaterial = materials[ range.materialIndex ];
+		if ( ! rangeMaterial || canMaterialFight( rangeMaterial ) === false ) continue;
+
+		const from = Math.max( start, range.start );
+		const to = Math.min( end, range.start + range.count );
+		const surfaceKey = `${ from }:${ to }`;
+
+		let surface = cache.surfaces.get( surfaceKey );
+		if ( surface === undefined ) cache.surfaces.set( surfaceKey, surface = new Surface( mesh, from, to ) );
+
+		parts.push( { surface, material: rangeMaterial } );
+
+	}
+
+	cache.parts.set( key, parts );
+
+	return parts;
+
+}
+
+function canMaterialFight( material ) {
+
+	// where a shader moves its vertices to is not known here
+
+	if ( material.positionNode || material.vertexNode || material.displacementMap ) return false;
+
+	return material.visible && material.polygonOffset === false && material.depthTest;
+
+}
+
+// Whether nobody could tell two overlapping surfaces with this material apart.
+
+function isPlainMaterial( material ) {
+
+	if ( material.transparent || material.vertexColors ) return false;
+
+	for ( const key in material ) {
+
+		const value = material[ key ];
+		if ( value !== null && typeof value === 'object' && ( value.isTexture || value.isNode ) && key !== 'envMap' ) return false;
+
+	}
+
+	return true;
+
+}
+
+function isPlain( { material, instanceColor, _colorsTexture } ) {
+
+	return Array.isArray( material ) === false && ! instanceColor && ! _colorsTexture && isPlainMaterial( material );
+
+}
+
+function getItemMatrix( { entry, instance }, target ) {
+
+	if ( instance === -1 ) return target.copy( entry.matrix );
+
+	entry.object.getMatrixAt( instance, target );
+	return target.premultiply( entry.matrix );
+
+}
+
+const _localBox = /*@__PURE__*/ new Box3();
+const _inverse = /*@__PURE__*/ new Matrix4();
+
+function getLocalBox( box, matrix ) {
+
+	return _localBox.copy( box ).applyMatrix4( _inverse.copy( matrix ).invert() );
+
+}
+
+// Whether two triangles are close, parallel, seen from the same side and overlap. Without allocations, as most pairs fail here.
+
+function canFight( a, ta, b, tb, reach ) {
+
+	const boxesA = a.boxes, boxesB = b.boxes;
+	const oa = ta * 6, ob = tb * 6;
+
+	if ( boxesA[ oa ] > boxesB[ ob + 3 ] + reach || boxesB[ ob ] > boxesA[ oa + 3 ] + reach ||
+		boxesA[ oa + 1 ] > boxesB[ ob + 4 ] + reach || boxesB[ ob + 1 ] > boxesA[ oa + 4 ] + reach ||
+		boxesA[ oa + 2 ] > boxesB[ ob + 5 ] + reach || boxesB[ ob + 2 ] > boxesA[ oa + 5 ] + reach ) return false;
+
+	const nx = a.normals[ ta * 3 ], ny = a.normals[ ta * 3 + 1 ], nz = a.normals[ ta * 3 + 2 ];
+	const dot = nx * b.normals[ tb * 3 ] + ny * b.normals[ tb * 3 + 1 ] + nz * b.normals[ tb * 3 + 2 ];
+
+	if ( Math.abs( dot ) < PARALLEL ) return false;
+	if ( dot < 0 && ! a.doubleSided && ! b.doubleSided ) return false;
+
+	const pa = a.points, pb = b.points;
+	const ia = ta * 9, ib = tb * 9;
+
+	let min = Infinity, max = - Infinity;
+
+	for ( let k = 0; k < 9; k += 3 ) {
+
+		const d = nx * ( pb[ ib + k ] - pa[ ia ] ) + ny * ( pb[ ib + k + 1 ] - pa[ ia + 1 ] ) + nz * ( pb[ ib + k + 2 ] - pa[ ia + 2 ] );
+		if ( d < min ) min = d;
+		if ( d > max ) max = d;
+
+	}
+
+	if ( min > reach || max < - reach ) return false;
+
+	const drop = getDominantAxis( nx, ny, nz );
+	const u = ( drop + 1 ) % 3, v = ( drop + 2 ) % 3;
+
+	return isSeparated( pa, ia, pb, ib, u, v ) === false && isSeparated( pb, ib, pa, ia, u, v ) === false;
+
+}
+
+// Whether an edge of triangle p has all of triangle q on its outer side. Neighbours in a mesh share an edge or a corner.
+
+function isSeparated( p, ip, q, iq, u, v ) {
+
+	const area = ( p[ ip + 3 + u ] - p[ ip + u ] ) * ( p[ ip + 6 + v ] - p[ ip + v ] ) - ( p[ ip + 3 + v ] - p[ ip + v ] ) * ( p[ ip + 6 + u ] - p[ ip + u ] );
+	const sign = area < 0 ? -1 : 1;
+
+	for ( let k = 0; k < 9; k += 3 ) {
+
+		const x = p[ ip + k + u ], y = p[ ip + k + v ];
+		const next = ( k + 3 ) % 9;
+		const ex = ( p[ ip + next + u ] - x ) * sign, ey = ( p[ ip + next + v ] - y ) * sign;
+		const tolerance = ( ex * ex + ey * ey ) * 1e-6;
+
+		let outside = true;
+
+		for ( let l = 0; l < 9 && outside; l += 3 ) {
+
+			outside = ex * ( q[ iq + l + v ] - y ) - ey * ( q[ iq + l + u ] - x ) <= tolerance;
+
+		}
+
+		if ( outside ) return true;
+
+	}
+
+	return false;
+
+}
+
+function getDominantAxis( x, y, z ) {
+
+	x = Math.abs( x );
+	y = Math.abs( y );
+	z = Math.abs( z );
+
+	return x > y ? ( x > z ? 0 : 2 ) : ( y > z ? 1 : 2 );
+
+}
+
+// Returns the gap, a point and the normal if the two triangles are closer than reach, otherwise null.
+
+function testTriangles( a, b, reach ) {
 
 	// project to 2D by dropping the dominant axis of the normal
 
 	const n = a.normal;
-	const drop = Math.abs( n.x ) > Math.abs( n.y ) ? ( Math.abs( n.x ) > Math.abs( n.z ) ? 0 : 2 ) : ( Math.abs( n.y ) > Math.abs( n.z ) ? 1 : 2 );
+	const drop = getDominantAxis( n.x, n.y, n.z );
 	const u = AXES[ ( drop + 1 ) % 3 ];
 	const v = AXES[ ( drop + 2 ) % 3 ];
 
 	const clip = project( a.points, u, v );
 	let polygon = project( b.points, u, v );
-	const minArea = Math.min( getArea( clip ), getArea( polygon ) );
+	const areaA = getArea( clip ), areaB = getArea( polygon );
 
 	for ( let i = 0; i < 3 && polygon.length > 0; i ++ ) {
 
@@ -62241,7 +63152,7 @@ function testTriangles( a, b, minGap ) {
 
 	// shared edges and corners leave no area, apart from rounding noise
 	const area = getArea( polygon );
-	if ( ! ( area > minArea * 1e-4 ) ) return null;
+	if ( ! ( area > Math.min( areaA, areaB ) * 1e-4 ) ) return null;
 
 	// area weighted centroid of the overlap, lifted back onto the plane of a
 
@@ -62270,12 +63181,32 @@ function testTriangles( a, b, minGap ) {
 	point[ w ] = origin[ w ] - ( n[ u ] * ( x - origin[ u ] ) + n[ v ] * ( y - origin[ v ] ) ) / n[ w ];
 
 	// shortcut: the gap is sampled at the centroid only, take the minimum over the polygon if slightly tilted surfaces are missed.
-	const gap = Math.abs( b.normal.dot( _size.subVectors( point, b.points[ 0 ] ) ) );
+	const opposite = b.normal.dot( n ) < 0;
+	const height = b.normal.dot( _point.subVectors( b.points[ 0 ], point ) ) * ( opposite ? -1 : 1 ); // of b above a
+	const gap = Math.abs( height );
 
-	// tolerance so that moving a mesh by exactly minGap is enough despite rounding
-	if ( ! ( gap < minGap * 0.999 ) ) return null;
+	// tolerance so that moving a mesh by exactly this distance is enough despite rounding
+	if ( ! ( gap < reach * 0.999 ) ) return null;
 
-	return { gap, point, normal: n };
+	// curved surfaces that cross each other have triangles which are almost parallel, so all corners have to be close
+
+	let maxGap = gap;
+
+	for ( const p of polygon ) {
+
+		const above = origin[ w ] - ( n[ u ] * ( p[ 0 ] - origin[ u ] ) + n[ v ] * ( p[ 1 ] - origin[ v ] ) ) / n[ w ];
+		const { [ u ]: bu, [ v ]: bv, [ w ]: bw } = b.points[ 0 ];
+
+		maxGap = Math.max( maxGap, Math.abs( b.normal[ u ] * ( bu - p[ 0 ] ) + b.normal[ v ] * ( bv - p[ 1 ] ) + b.normal[ w ] * ( bw - above ) ) );
+
+	}
+
+	const extent = Math.max( Math.abs( point.x ), Math.abs( point.y ), Math.abs( point.z ) );
+
+	// the precision of 32 bit vertices, and what a layer could not keep apart either from as close as a small object is seen
+	const samePlane = maxGap < Math.min( 1e-5, Math.sqrt( Math.max( areaA, areaB ) ) * 1e-4 ) + extent * 1e-7;
+
+	return { gap, point, normal: n, opposite, samePlane };
 
 }
 
@@ -62347,27 +63278,139 @@ function clipPolygon( polygon, a, b ) {
 
 }
 
-function getName( object ) {
-
-	return object.name || `${ object.type } ${ object.uuid }`;
-
-}
-
 function format( value ) {
 
 	return String( Number( value.toFixed( 5 ) ) );
 
 }
 
-function formatVector( vector ) {
+/**
+ * Describes where two surfaces fight.
+ *
+ * @private
+ * @param {Object} fight - The fight.
+ * @return {string} The gap, the point and the normal.
+ */
+function describeFight( { gap, point, normal } ) {
 
-	return vector.toArray().map( format ).join( ', ' );
+	const formatVector = ( vector ) => vector.toArray().map( format ).join( ', ' );
+
+	return `gap ${ format( gap ) } at point (${ formatVector( point ) }), normal (${ formatVector( normal ) })`;
 
 }
 
-if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
+/**
+ * Throws if surfaces of a scene would z-fight: they have overlapping triangles
+ * on (nearly) the same plane which can be seen from the same side. The check runs
+ * on the CPU and needs no renderer. The message is meant to be read by whoever has
+ * to fix the scene code, and lists one line per fighting pair of meshes, and one per
+ * mesh that fights with itself.
+ *
+ * `WebGPURenderer` throws an error for most of these pairs on its own, see {@link Renderer#checkFights}.
+ * This check finds all of them without drawing, for example in a test.
+ *
+ * Not checked: meshes with different layers (see {@link Object3D#zLayer}), invisible
+ * objects, materials with `polygonOffset` enabled or `depthTest` disabled, two materials
+ * without `depthWrite`, surfaces that a shader moves, skinned meshes, and copies of a mesh at
+ * the same place. Overlaps within one mesh or between its instances are only reported if they
+ * are on the same plane, face the same side and can look different, which means that they have
+ * several materials, textures, vertex or instance colors, nodes or transparency.
+ *
+ * @param {Object3D} scene - The scene (or sub tree) to check.
+ * @param {number} [minGap=0.001] - Surfaces closer than this distance, in world units, fight.
+ * @throws {Error} If at least one pair of surfaces fights.
+ */
+function assertNoFights( scene, minGap = 0.001 ) {
 
-	__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'register', { detail: {
+	scene.updateWorldMatrix( true, true );
+	scene.updateMatrixWorld( true ); // some helpers place themselves in an override of this method
+
+	const finder = new FightFinder( {
+		gap: minGap,
+		maxFights: 6, // the sides of a box
+		accept: ( a, b ) => a.zLayer === null || b.zLayer === null || a.zLayer === b.zLayer
+	} );
+
+	const entries = [];
+
+	// shortcut: skinned meshes are not checked, add them when a scene builds its surfaces that way.
+	scene.traverseVisible( ( object ) => {
+
+		if ( ! object.isMesh || object.isSkinnedMesh || ! object.geometry || ! object.material ) return;
+
+		const entry = new FightEntry( object );
+		entries.push( entry );
+		drain( finder.update( entry ) );
+		drain( finder.testSelf( entry ) );
+
+	} );
+
+	const pairs = [], inside = [], listed = new Set();
+
+	for ( const entry of entries ) {
+
+		listed.add( entry );
+
+		if ( entry.selfFights.length > 0 ) {
+
+			const fight = getFirst( entry.selfFights );
+			const [ a, b ] = fight.items;
+			const where = a === b ? 'two surfaces of the same mesh' : `its instances ${ b.instance } and ${ a.instance }`;
+
+			inside.push( `- "${ getName( entry.object ) }", ${ where }: ${ describeFight( fight ) }` );
+
+		}
+
+		for ( const [ other, fights ] of entry.contacts ) {
+
+			if ( listed.has( other ) ) continue;
+
+			const fight = getFirst( fights );
+
+			const items = fight.items[ 0 ].entry === entry ? fight.items : [ fight.items[ 1 ], fight.items[ 0 ] ];
+			const [ a, b ] = items.map( ( { entry: { object }, instance } ) => `"${ getName( object ) }"${ instance !== -1 ? ` (instance ${ instance })` : '' }` );
+
+			pairs.push( `- ${ a } and ${ b }: ${ describeFight( fight ) }` );
+
+		}
+
+	}
+
+	const messages = [];
+
+	if ( pairs.length > 0 ) {
+
+		messages.push( `${ pairs.length } pair(s) of meshes z-fight (surfaces closer than ${ minGap }):\n${ pairs.join( '\n' ) }\nTo fix a pair, give the mesh that should be visible a higher zLayer (poster.zLayer = 1 on wall.zLayer = 0, only for WebGPURenderer), make the smaller mesh a Decal child of the other one (wall.add( new Decal( { map } ) )), or move one of them at least ${ minGap } along the listed normal.` );
+
+	}
+
+	if ( inside.length > 0 ) {
+
+		messages.push( `${ inside.length } mesh(es) z-fight with themselves:\n${ inside.join( '\n' ) }\nA layer cannot fix this, because it belongs to the whole mesh. Remove one of the surfaces, move it at least ${ minGap } along the listed normal, or make it a mesh of its own with a higher zLayer.` );
+
+	}
+
+	if ( messages.length > 0 ) throw new Error( `TRUCE.assertNoFights(): ${ messages.join( '\n' ) }` );
+
+}
+
+// The one that is seen best: two crates on a floor also fight at their bottoms.
+
+function getFirst( fights ) {
+
+	return fights.reduce( ( a, b ) => b.normal.y > a.normal.y + 0.5 ? b : a );
+
+}
+
+function getName( object ) {
+
+	return object.name || `${ object.type } ${ object.uuid }`;
+
+}
+
+if ( typeof __TRUCE_DEVTOOLS__ !== 'undefined' ) {
+
+	__TRUCE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'register', { detail: {
 		revision: REVISION,
 	} } ) );
 
@@ -62375,16 +63418,16 @@ if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
 
 if ( typeof window !== 'undefined' ) {
 
-	if ( window.__THREE__ ) {
+	if ( window.__TRUCE__ ) {
 
-		warn( 'WARNING: Multiple instances of Three.js being imported.' );
+		warn( 'WARNING: Multiple instances of Truce being imported.' );
 
 	} else {
 
-		window.__THREE__ = REVISION;
+		window.__TRUCE__ = REVISION;
 
 	}
 
 }
 
-export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlendMode, AdditiveBlending, AgXToneMapping, AlphaFormat, AlwaysCompare, AlwaysDepth, AlwaysStencilFunc, AmbientLight, AnimationAction, AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, AnimationUtils, ArcCurve, ArrayCamera, ArrowHelper, AttachedBindMode, Audio, AudioAnalyser, AudioContext, AudioListener, AudioLoader, AxesHelper, BackSide, BasicDepthPacking, BasicShadowMap, BatchedMesh, BezierInterpolant, Bone, BooleanKeyframeTrack, Box2, Box3, Box3Helper, BoxGeometry, BoxHelper, BufferAttribute, BufferGeometry, BufferGeometryLoader, ByteType, Cache, Camera, CameraHelper, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CineonToneMapping, CircleGeometry, ClampToEdgeWrapping, Clock, Color, ColorKeyframeTrack, ColorManagement, Compatibility, CompressedArrayTexture, CompressedCubeTexture, CompressedTexture, CompressedTextureLoader, ConeGeometry, ConstantAlphaFactor, ConstantColorFactor, Controls, CubeCamera, CubeDepthTexture, CubeReflectionMapping, CubeRefractionMapping, CubeTexture, CubeTextureLoader, CubicBezierCurve, CubicBezierCurve3, CubicInterpolant, CullFaceBack, CullFaceFront, CullFaceFrontBack, CullFaceNone, Curve, CurvePath, CustomBlending, CustomToneMapping, CylinderGeometry, Cylindrical, Data3DTexture, DataArrayTexture, DataTexture, DataTextureLoader, DataUtils, Decal, DecrementStencilOp, DecrementWrapStencilOp, DefaultLoadingManager, DepthFormat, DepthStencilFormat, DepthTexture, DetachedBindMode, DirectionalLight, DirectionalLightHelper, DiscreteInterpolant, DodecahedronGeometry, DoubleSide, DstAlphaFactor, DstColorFactor, DynamicCopyUsage, DynamicDrawUsage, DynamicReadUsage, EdgesGeometry, EllipseCurve, EqualCompare, EqualDepth, EqualStencilFunc, EquirectangularReflectionMapping, EquirectangularRefractionMapping, Euler, EventDispatcher, ExternalTexture, ExtrudeGeometry, FileLoader, Float16BufferAttribute, Float32BufferAttribute, FloatType, Fog, FogExp2, FramebufferTexture, FrontSide, Frustum, FrustumArray, GLBufferAttribute, GLSL1, GLSL3, GreaterCompare, GreaterDepth, GreaterEqualCompare, GreaterEqualDepth, GreaterEqualStencilFunc, GreaterStencilFunc, GridHelper, Group, HTMLTexture, HalfFloatType, HemisphereLight, HemisphereLightHelper, IcosahedronGeometry, ImageBitmapLoader, ImageLoader, ImageUtils, IncrementStencilOp, IncrementWrapStencilOp, InstancedBufferAttribute, InstancedBufferGeometry, InstancedInterleavedBuffer, InstancedMesh, Int16BufferAttribute, Int32BufferAttribute, Int8BufferAttribute, IntType, InterleavedBuffer, InterleavedBufferAttribute, Interpolant, InterpolateBezier, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolationSamplingMode, InterpolationSamplingType, InvertStencilOp, KeepStencilOp, KeyframeTrack, LOD, LatheGeometry, Layers, LessCompare, LessDepth, LessEqualCompare, LessEqualDepth, LessEqualStencilFunc, LessStencilFunc, Light, LightProbe, LightShadow, Line, Line3, LineBasicMaterial, LineCurve, LineCurve3, LineDashedMaterial, LineLoop, LineSegments, LinearFilter, LinearInterpolant, LinearMipMapLinearFilter, LinearMipMapNearestFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, LinearSRGBColorSpace, LinearToneMapping, LinearTransfer, Loader, LoaderUtils, LoadingManager, LoopOnce, LoopPingPong, LoopRepeat, MOUSE, Material, MaterialBlending, MaterialLoader, MathUtils, Matrix2, Matrix3, Matrix4, MaxEquation, Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshDistanceMaterial, MeshLambertMaterial, MeshMatcapMaterial, MeshNormalMaterial, MeshPhongMaterial, MeshPhysicalMaterial, MeshStandardMaterial, MeshToonMaterial, MinEquation, MirroredRepeatWrapping, MixOperation, MultiplyBlending, MultiplyOperation, NearestFilter, NearestMipMapLinearFilter, NearestMipMapNearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, NeutralToneMapping, NeverCompare, NeverDepth, NeverStencilFunc, NoBlending, NoColorSpace, NoNormalPacking, NoToneMapping, NormalAnimationBlendMode, NormalBlending, NormalGAPacking, NormalRGPacking, NotEqualCompare, NotEqualDepth, NotEqualStencilFunc, NumberKeyframeTrack, Object3D, ObjectLoader, ObjectSpaceNormalMap, OctahedronGeometry, OneFactor, OneMinusConstantAlphaFactor, OneMinusConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, OrthographicCamera, PCFShadowMap, PCFSoftShadowMap, Path, PerspectiveCamera, Plane, PlaneGeometry, PlaneHelper, PointLight, PointLightHelper, Points, PointsMaterial, PolarGridHelper, PolyhedronGeometry, PositionalAudio, PropertyBinding, PropertyMixer, QuadraticBezierCurve, QuadraticBezierCurve3, Quaternion, QuaternionKeyframeTrack, QuaternionLinearInterpolant, R11_EAC_Format, RAD2DEG, RED_GREEN_RGTC2_Format, RED_RGTC1_Format, REVISION, RG11_EAC_Format, RGBADepthPacking, RGBAFormat, RGBAIntegerFormat, RGBA_ASTC_10x10_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_BPTC_Format, RGBA_ETC2_EAC_Format, RGBA_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGBDepthPacking, RGBFormat, RGBIntegerFormat, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGB_PVRTC_2BPPV1_Format, RGB_PVRTC_4BPPV1_Format, RGB_S3TC_DXT1_Format, RGDepthPacking, RGFormat, RGIntegerFormat, RawShaderMaterial, Ray, Raycaster, RectAreaLight, RedFormat, RedIntegerFormat, ReinhardToneMapping, RenderObjectRefreshType, RenderTarget, RenderTarget3D, RepeatWrapping, ReplaceStencilOp, ReverseSubtractEquation, ReversedDepthFuncs, RingGeometry, SIGNED_R11_EAC_Format, SIGNED_RED_GREEN_RGTC2_Format, SIGNED_RED_RGTC1_Format, SIGNED_RG11_EAC_Format, SRGBColorSpace, SRGBTransfer, Scene, ShaderMaterial, ShadowMaterial, Shape, ShapeGeometry, ShapePath, ShapeUtils, ShortType, Skeleton, SkeletonHelper, SkinnedMesh, Source, Sphere, SphereGeometry, Spherical, SphericalHarmonics3, SplineCurve, SpotLight, SpotLightHelper, Sprite, SpriteMaterial, SrcAlphaFactor, SrcAlphaSaturateFactor, SrcColorFactor, StaticCopyUsage, StaticDrawUsage, StaticReadUsage, StereoCamera, StreamCopyUsage, StreamDrawUsage, StreamReadUsage, StringKeyframeTrack, SubtractEquation, SubtractiveBlending, TOUCH, TangentSpaceNormalMap, TetrahedronGeometry, Texture, TextureLoader, TextureSource, TextureUtils, Timer, TimestampQuery, TorusGeometry, TorusKnotGeometry, Triangle, TriangleFanDrawMode, TriangleStripDrawMode, TrianglesDrawMode, TubeGeometry, UVMapping, Uint16BufferAttribute, Uint32BufferAttribute, Uint8BufferAttribute, Uint8ClampedBufferAttribute, Uniform, UniformsGroup, UniformsUtils, UnsignedByteType, UnsignedInt101111Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedIntType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedShortType, VSMShadowMap, Vector2, Vector3, Vector4, VectorKeyframeTrack, VideoFrameTexture, VideoTexture, WebGL3DRenderTarget, WebGLArrayRenderTarget, WebGLCoordinateSystem, WebGLRenderTarget, WebGPUCoordinateSystem, WebXRController, WireframeGeometry, WrapAroundEnding, ZeroCurvatureEnding, ZeroFactor, ZeroSlopeEnding, ZeroStencilOp, assertNoFights, cloneUniforms, createCanvasElement, createElementNS, error, floorPowerOfTwo, generateUUID, getByteLength, getConsoleFunction, getUnlitUniformColorSpace, getZLayer, hasCallback, isTypedArray, log, mergeUniforms, nthDecal, probeAsync, setConsoleFunction, toNormalizedProjectionMatrix, toReversedProjectionMatrix, warn, warnOnce, yieldToMain };
+export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlendMode, AdditiveBlending, AgXToneMapping, AlphaFormat, AlwaysCompare, AlwaysDepth, AlwaysStencilFunc, AmbientLight, AnimationAction, AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, AnimationUtils, ArcCurve, ArrayCamera, ArrowHelper, AttachedBindMode, Audio, AudioAnalyser, AudioContext, AudioListener, AudioLoader, AxesHelper, BackSide, BasicDepthPacking, BasicShadowMap, BatchedMesh, BezierInterpolant, Bone, BooleanKeyframeTrack, Box2, Box3, Box3Helper, BoxGeometry, BoxHelper, BufferAttribute, BufferGeometry, BufferGeometryLoader, ByteType, Cache, Camera, CameraHelper, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CineonToneMapping, CircleGeometry, ClampToEdgeWrapping, Clock, Color, ColorKeyframeTrack, ColorManagement, Compatibility, CompressedArrayTexture, CompressedCubeTexture, CompressedTexture, CompressedTextureLoader, ConeGeometry, ConstantAlphaFactor, ConstantColorFactor, Controls, CubeCamera, CubeDepthTexture, CubeReflectionMapping, CubeRefractionMapping, CubeTexture, CubeTextureLoader, CubicBezierCurve, CubicBezierCurve3, CubicInterpolant, CullFaceBack, CullFaceFront, CullFaceFrontBack, CullFaceNone, Curve, CurvePath, CustomBlending, CustomToneMapping, CylinderGeometry, Cylindrical, Data3DTexture, DataArrayTexture, DataTexture, DataTextureLoader, DataUtils, Decal, DecrementStencilOp, DecrementWrapStencilOp, DefaultLoadingManager, DepthFormat, DepthStencilFormat, DepthTexture, DetachedBindMode, DirectionalLight, DirectionalLightHelper, DiscreteInterpolant, DodecahedronGeometry, DoubleSide, DstAlphaFactor, DstColorFactor, DynamicCopyUsage, DynamicDrawUsage, DynamicReadUsage, EdgesGeometry, EllipseCurve, EqualCompare, EqualDepth, EqualStencilFunc, EquirectangularReflectionMapping, EquirectangularRefractionMapping, Euler, EventDispatcher, ExternalTexture, ExtrudeGeometry, FightEntry, FightFinder, FileLoader, Float16BufferAttribute, Float32BufferAttribute, FloatType, Fog, FogExp2, FramebufferTexture, FrontSide, Frustum, FrustumArray, GLBufferAttribute, GLSL1, GLSL3, GreaterCompare, GreaterDepth, GreaterEqualCompare, GreaterEqualDepth, GreaterEqualStencilFunc, GreaterStencilFunc, GridHelper, Group, HTMLTexture, HalfFloatType, HemisphereLight, HemisphereLightHelper, IcosahedronGeometry, ImageBitmapLoader, ImageLoader, ImageUtils, IncrementStencilOp, IncrementWrapStencilOp, InstancedBufferAttribute, InstancedBufferGeometry, InstancedInterleavedBuffer, InstancedMesh, Int16BufferAttribute, Int32BufferAttribute, Int8BufferAttribute, IntType, InterleavedBuffer, InterleavedBufferAttribute, Interpolant, InterpolateBezier, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolationSamplingMode, InterpolationSamplingType, InvertStencilOp, KeepStencilOp, KeyframeTrack, LOD, LatheGeometry, Layers, LessCompare, LessDepth, LessEqualCompare, LessEqualDepth, LessEqualStencilFunc, LessStencilFunc, Light, LightProbe, LightShadow, Line, Line3, LineBasicMaterial, LineCurve, LineCurve3, LineDashedMaterial, LineLoop, LineSegments, LinearFilter, LinearInterpolant, LinearMipMapLinearFilter, LinearMipMapNearestFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, LinearSRGBColorSpace, LinearToneMapping, LinearTransfer, Loader, LoaderUtils, LoadingManager, LoopOnce, LoopPingPong, LoopRepeat, MOUSE, Material, MaterialBlending, MaterialLoader, MathUtils, Matrix2, Matrix3, Matrix4, MaxEquation, Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshDistanceMaterial, MeshLambertMaterial, MeshMatcapMaterial, MeshNormalMaterial, MeshPhongMaterial, MeshPhysicalMaterial, MeshStandardMaterial, MeshToonMaterial, MinEquation, MirroredRepeatWrapping, MixOperation, MultiplyBlending, MultiplyOperation, NearestFilter, NearestMipMapLinearFilter, NearestMipMapNearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, NeutralToneMapping, NeverCompare, NeverDepth, NeverStencilFunc, NoBlending, NoColorSpace, NoNormalPacking, NoToneMapping, NormalAnimationBlendMode, NormalBlending, NormalGAPacking, NormalRGPacking, NotEqualCompare, NotEqualDepth, NotEqualStencilFunc, NumberKeyframeTrack, Object3D, ObjectLoader, ObjectSpaceNormalMap, OctahedronGeometry, OneFactor, OneMinusConstantAlphaFactor, OneMinusConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, OrthographicCamera, PCFShadowMap, PCFSoftShadowMap, Path, PerspectiveCamera, Plane, PlaneGeometry, PlaneHelper, PointLight, PointLightHelper, Points, PointsMaterial, PolarGridHelper, PolyhedronGeometry, PositionalAudio, PropertyBinding, PropertyMixer, QuadraticBezierCurve, QuadraticBezierCurve3, Quaternion, QuaternionKeyframeTrack, QuaternionLinearInterpolant, R11_EAC_Format, RAD2DEG, RED_GREEN_RGTC2_Format, RED_RGTC1_Format, REVISION, RG11_EAC_Format, RGBADepthPacking, RGBAFormat, RGBAIntegerFormat, RGBA_ASTC_10x10_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_BPTC_Format, RGBA_ETC2_EAC_Format, RGBA_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGBDepthPacking, RGBFormat, RGBIntegerFormat, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGB_PVRTC_2BPPV1_Format, RGB_PVRTC_4BPPV1_Format, RGB_S3TC_DXT1_Format, RGDepthPacking, RGFormat, RGIntegerFormat, RawShaderMaterial, Ray, Raycaster, RectAreaLight, RedFormat, RedIntegerFormat, ReinhardToneMapping, RenderObjectRefreshType, RenderTarget, RenderTarget3D, RepeatWrapping, ReplaceStencilOp, ReverseSubtractEquation, ReversedDepthFuncs, RingGeometry, SIGNED_R11_EAC_Format, SIGNED_RED_GREEN_RGTC2_Format, SIGNED_RED_RGTC1_Format, SIGNED_RG11_EAC_Format, SRGBColorSpace, SRGBTransfer, Scene, ShaderMaterial, ShadowMaterial, Shape, ShapeGeometry, ShapePath, ShapeUtils, ShortType, Skeleton, SkeletonHelper, SkinnedMesh, Source, Sphere, SphereGeometry, Spherical, SphericalHarmonics3, SplineCurve, SpotLight, SpotLightHelper, Sprite, SpriteMaterial, SrcAlphaFactor, SrcAlphaSaturateFactor, SrcColorFactor, StaticCopyUsage, StaticDrawUsage, StaticReadUsage, StereoCamera, StreamCopyUsage, StreamDrawUsage, StreamReadUsage, StringKeyframeTrack, SubtractEquation, SubtractiveBlending, TOUCH, TangentSpaceNormalMap, TetrahedronGeometry, Texture, TextureLoader, TextureSource, TextureUtils, Timer, TimestampQuery, TorusGeometry, TorusKnotGeometry, Triangle, TriangleFanDrawMode, TriangleStripDrawMode, TrianglesDrawMode, TubeGeometry, UVMapping, Uint16BufferAttribute, Uint32BufferAttribute, Uint8BufferAttribute, Uint8ClampedBufferAttribute, Uniform, UniformsGroup, UniformsUtils, UnsignedByteType, UnsignedInt101111Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedIntType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedShortType, VSMShadowMap, Vector2, Vector3, Vector4, VectorKeyframeTrack, VideoFrameTexture, VideoTexture, WebGL3DRenderTarget, WebGLArrayRenderTarget, WebGLCoordinateSystem, WebGLRenderTarget, WebGPUCoordinateSystem, WebXRController, WireframeGeometry, WrapAroundEnding, ZeroCurvatureEnding, ZeroFactor, ZeroSlopeEnding, ZeroStencilOp, assertNoFights, cloneUniforms, createCanvasElement, createElementNS, describeFight, error, floorPowerOfTwo, generateUUID, getByteLength, getConsoleFunction, getUnlitUniformColorSpace, getZLayer, hasCallback, isPlainMaterial, isTypedArray, log, mergeUniforms, nthDecal, probeAsync, setConsoleFunction, toNormalizedProjectionMatrix, toReversedProjectionMatrix, warn, warnOnce, yieldToMain };

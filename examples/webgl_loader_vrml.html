@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - loaders - VRML loader</title>
+		<title>Truce webgl - loaders - VRML loader</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - loaders - VRML loader">
+		<meta property="og:title" content="Truce webgl - loaders - VRML loader">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_vrml.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_vrml.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-		<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - VRML loader
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - VRML loader
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -66,18 +64,18 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 1e10 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 1e10 );
 				camera.position.set( - 10, 5, 10 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.add( camera );
 
 				// light
 
-				const ambientLight = new THREE.AmbientLight( 0xffffff, 1.2 );
+				const ambientLight = new TRUCE.AmbientLight( 0xffffff, 1.2 );
 				scene.add( ambientLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 2.0 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 2.0 );
 				dirLight.position.set( 200, 200, 200 );
 				scene.add( dirLight );
 
@@ -86,7 +84,7 @@
 
 				// renderer
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Billboard Labels w/Sprites height adjusted</title>
+    <title>Truce - Billboard Labels w/Sprites height adjusted</title>
     <style>
     html, body {
         height: 100%;
@@ -23,40 +23,40 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 75;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 50;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( 0, 2, 5 );
 
 	const controls = new OrbitControls( camera, canvas );
 	controls.target.set( 0, 2, 0 );
 	controls.update();
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'white' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'white' );
 
 	function addLight( position ) {
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( ...position );
 		scene.add( light );
 		scene.add( light.target );
@@ -70,13 +70,13 @@ function main() {
 	const bodyRadiusBottom = .2;
 	const bodyHeight = 2;
 	const bodyRadialSegments = 6;
-	const bodyGeometry = new THREE.CylinderGeometry(
+	const bodyGeometry = new TRUCE.CylinderGeometry(
 		bodyRadiusTop, bodyRadiusBottom, bodyHeight, bodyRadialSegments );
 
 	const headRadius = bodyRadiusTop * 0.8;
 	const headLonSegments = 12;
 	const headLatSegments = 5;
-	const headGeometry = new THREE.SphereGeometry(
+	const headGeometry = new TRUCE.SphereGeometry(
 		headRadius, headLonSegments, headLatSegments );
 
 	function makeLabelCanvas( baseWidth, size, name ) {
@@ -116,37 +116,37 @@ function main() {
 	function makePerson( x, labelWidth, size, name, color ) {
 
 		const canvas = makeLabelCanvas( labelWidth, size, name );
-		const texture = new THREE.CanvasTexture( canvas );
+		const texture = new TRUCE.CanvasTexture( canvas );
 		// because our canvas is likely not a power of 2
 		// in both dimensions set the filtering appropriately.
-		texture.minFilter = THREE.LinearFilter;
-		texture.wrapS = THREE.ClampToEdgeWrapping;
-		texture.wrapT = THREE.ClampToEdgeWrapping;
+		texture.minFilter = TRUCE.LinearFilter;
+		texture.wrapS = TRUCE.ClampToEdgeWrapping;
+		texture.wrapT = TRUCE.ClampToEdgeWrapping;
 
-		const labelMaterial = new THREE.SpriteMaterial( {
+		const labelMaterial = new TRUCE.SpriteMaterial( {
 			map: texture,
 			transparent: true,
 		} );
-		const bodyMaterial = new THREE.MeshPhongMaterial( {
+		const bodyMaterial = new TRUCE.MeshPhongMaterial( {
 			color,
 			flatShading: true,
 		} );
 
-		const root = new THREE.Object3D();
+		const root = new TRUCE.Object3D();
 		root.position.x = x;
 
-		const body = new THREE.Mesh( bodyGeometry, bodyMaterial );
+		const body = new TRUCE.Mesh( bodyGeometry, bodyMaterial );
 		root.add( body );
 		body.position.y = bodyHeight / 2;
 
-		const head = new THREE.Mesh( headGeometry, bodyMaterial );
+		const head = new TRUCE.Mesh( headGeometry, bodyMaterial );
 		root.add( head );
 		head.position.y = bodyHeight + headRadius * 1.1;
 
 		// if units are meters then 0.01 here makes size
 		// of the label into centimeters.
 		const labelBaseScale = 0.01;
-		const label = new THREE.Sprite( labelMaterial );
+		const label = new TRUCE.Sprite( labelMaterial );
 		root.add( label );
 		label.position.y = head.position.y + headRadius + size * labelBaseScale;
 

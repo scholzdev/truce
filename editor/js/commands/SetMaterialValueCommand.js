@@ -4,7 +4,7 @@ class SetMaterialValueCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} [object=null]
+	 * @param {TRUCE.Object3D|null} [object=null]
 	 * @param {string} [attributeName='']
 	 * @param {number|string|boolean|Object|null} [newValue=null]
 	 * @param {number} [materialSlot=-1]

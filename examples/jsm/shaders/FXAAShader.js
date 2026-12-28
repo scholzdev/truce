@@ -4,7 +4,7 @@ import {
 
 /**
  * @module FXAAShader
- * @three_import import { FXAAShader } from 'truce/addons/shaders/FXAAShader.js';
+ * @truce_import import { FXAAShader } from 'truce/addons/shaders/FXAAShader.js';
  */
 
 /**

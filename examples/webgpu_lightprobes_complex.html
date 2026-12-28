@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - light probe volume (multi-room)</title>
+		<title>Truce webgpu - light probe volume (multi-room)</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - light probe volume (multi-room)">
+		<meta property="og:title" content="Truce webgpu - light probe volume (multi-room)">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_lightprobes_complex.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_lightprobes_complex.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Light Probe Volume (Multi-Room)</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Light Probe Volume (Multi-Room)</span>
 			</div>
 
 			<small>Two rooms with independent probe volumes showcasing the multi-volume scene.add() API.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -53,39 +51,39 @@
 
 				// Camera
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 0, 2.5, 16 );
 
 				// Scene
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x111111 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x111111 );
 
 				// Materials
 
-				const wallMaterial = new THREE.MeshStandardMaterial( { color: 0xcccccc, side: THREE.BackSide } );
-				const whiteMat = new THREE.MeshStandardMaterial( { color: 0xeeeeee } );
+				const wallMaterial = new TRUCE.MeshStandardMaterial( { color: 0xcccccc, side: TRUCE.BackSide } );
+				const whiteMat = new TRUCE.MeshStandardMaterial( { color: 0xeeeeee } );
 
 				// Room shell: x=-8 to 8, z=-4 to 4, y=0 to 5
 
-				const room = new THREE.Mesh( new THREE.BoxGeometry( 16, 5, 8 ), wallMaterial );
+				const room = new TRUCE.Mesh( new TRUCE.BoxGeometry( 16, 5, 8 ), wallMaterial );
 				room.position.set( 0, 2.5, 0 );
 				room.receiveShadow = true;
 				room.zLayer = 0;
 				scene.add( room );
 
-				const redWall = new THREE.Mesh(
-					new THREE.PlaneGeometry( 8, 5 ),
-					new THREE.MeshStandardMaterial( { color: 0xdd2200 } )
+				const redWall = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 8, 5 ),
+					new TRUCE.MeshStandardMaterial( { color: 0xdd2200 } )
 				);
 				redWall.rotation.y = Math.PI / 2;
 				redWall.position.set( - 7.99, 2.5, 0 );
 				redWall.zLayer = 0;
 				scene.add( redWall );
 
-				const blueWall = new THREE.Mesh(
-					new THREE.PlaneGeometry( 8, 5 ),
-					new THREE.MeshStandardMaterial( { color: 0x0044ff } )
+				const blueWall = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 8, 5 ),
+					new TRUCE.MeshStandardMaterial( { color: 0x0044ff } )
 				);
 				blueWall.rotation.y = - Math.PI / 2;
 				blueWall.position.set( 7.99, 2.5, 0 );
@@ -94,12 +92,12 @@
 
 				// Dividing wall at x=0 with doorway
 
-				const dividerMat = new THREE.MeshStandardMaterial( { color: 0xcccccc, shadowSide: THREE.FrontSide } );
+				const dividerMat = new TRUCE.MeshStandardMaterial( { color: 0xcccccc, shadowSide: TRUCE.FrontSide } );
 				const doorwayHalfGap = 1.25;
 
 				// Left section of divider (z = -4 to -1.25)
-				const dividerLeft = new THREE.Mesh(
-					new THREE.BoxGeometry( 0.3, 5, 4 - doorwayHalfGap ),
+				const dividerLeft = new TRUCE.Mesh(
+					new TRUCE.BoxGeometry( 0.3, 5, 4 - doorwayHalfGap ),
 					dividerMat
 				);
 				dividerLeft.position.set( 0, 2.5, - ( doorwayHalfGap + ( 4 - doorwayHalfGap ) / 2 ) );
@@ -109,8 +107,8 @@
 				scene.add( dividerLeft );
 
 				// Right section of divider (z = 1.25 to 4)
-				const dividerRight = new THREE.Mesh(
-					new THREE.BoxGeometry( 0.3, 5, 4 - doorwayHalfGap ),
+				const dividerRight = new TRUCE.Mesh(
+					new TRUCE.BoxGeometry( 0.3, 5, 4 - doorwayHalfGap ),
 					dividerMat
 				);
 				dividerRight.position.set( 0, 2.5, doorwayHalfGap + ( 4 - doorwayHalfGap ) / 2 );
@@ -120,8 +118,8 @@
 				scene.add( dividerRight );
 
 				// Lintel above doorway
-				const lintel = new THREE.Mesh(
-					new THREE.BoxGeometry( 0.3, 1.2, doorwayHalfGap * 2 ),
+				const lintel = new TRUCE.Mesh(
+					new TRUCE.BoxGeometry( 0.3, 1.2, doorwayHalfGap * 2 ),
 					dividerMat
 				);
 				lintel.position.set( 0, 4.4, 0 );
@@ -133,13 +131,13 @@
 				// Left room objects
 
 				// Columns
-				const columnGeom = new THREE.CylinderGeometry( 0.3, 0.3, 4, 16 );
+				const columnGeom = new TRUCE.CylinderGeometry( 0.3, 0.3, 4, 16 );
 
 				for ( const x of [ - 6, - 2 ] ) {
 
 					for ( const z of [ - 2.5, 2.5 ] ) {
 
-						const col = new THREE.Mesh( columnGeom, whiteMat );
+						const col = new TRUCE.Mesh( columnGeom, whiteMat );
 						col.position.set( x, 2, z );
 						col.castShadow = true;
 						col.receiveShadow = true;
@@ -151,9 +149,9 @@
 				}
 
 				// Table with golden sphere
-				const tableTop = new THREE.Mesh(
-					new THREE.BoxGeometry( 2.4, 0.12, 1.4 ),
-					new THREE.MeshStandardMaterial( { color: 0x886644 } )
+				const tableTop = new TRUCE.Mesh(
+					new TRUCE.BoxGeometry( 2.4, 0.12, 1.4 ),
+					new TRUCE.MeshStandardMaterial( { color: 0x886644 } )
 				);
 				tableTop.position.set( - 4, 1.0, 0 );
 				tableTop.castShadow = true;
@@ -161,13 +159,13 @@
 				tableTop.zLayer = 0;
 				scene.add( tableTop );
 
-				const legGeom = new THREE.BoxGeometry( 0.1, 1, 0.1 );
+				const legGeom = new TRUCE.BoxGeometry( 0.1, 1, 0.1 );
 
 				for ( const x of [ - 5.05, - 2.95 ] ) {
 
 					for ( const z of [ - 0.55, 0.55 ] ) {
 
-						const leg = new THREE.Mesh( legGeom, tableTop.material );
+						const leg = new TRUCE.Mesh( legGeom, tableTop.material );
 						leg.position.set( x, 0.5, z );
 						leg.castShadow = true;
 						leg.zLayer = 0;
@@ -177,9 +175,9 @@
 
 				}
 
-				const sphere = new THREE.Mesh(
-					new THREE.SphereGeometry( 0.35, 32, 32 ),
-					new THREE.MeshStandardMaterial( { color: 0xffd700, metalness: 0.3, roughness: 0.4, shadowSide: THREE.FrontSide } )
+				const sphere = new TRUCE.Mesh(
+					new TRUCE.SphereGeometry( 0.35, 32, 32 ),
+					new TRUCE.MeshStandardMaterial( { color: 0xffd700, metalness: 0.3, roughness: 0.4, shadowSide: TRUCE.FrontSide } )
 				);
 				sphere.position.set( - 4, 1.41, 0 );
 				sphere.castShadow = true;
@@ -188,21 +186,21 @@
 				scene.add( sphere );
 
 				// Stepped blocks near red wall
-				const step1 = new THREE.Mesh( new THREE.BoxGeometry( 1.5, 0.5, 1 ), whiteMat );
+				const step1 = new TRUCE.Mesh( new TRUCE.BoxGeometry( 1.5, 0.5, 1 ), whiteMat );
 				step1.position.set( - 7, 0.25, 0 );
 				step1.castShadow = true;
 				step1.receiveShadow = true;
 				step1.zLayer = 0;
 				scene.add( step1 );
 
-				const step2 = new THREE.Mesh( new THREE.BoxGeometry( 1.0, 1.0, 1 ), whiteMat );
+				const step2 = new TRUCE.Mesh( new TRUCE.BoxGeometry( 1.0, 1.0, 1 ), whiteMat );
 				step2.position.set( - 7, 0.5, 0 );
 				step2.castShadow = true;
 				step2.receiveShadow = true;
 				step2.zLayer = 0;
 				scene.add( step2 );
 
-				const step3 = new THREE.Mesh( new THREE.BoxGeometry( 0.5, 1.5, 1 ), whiteMat );
+				const step3 = new TRUCE.Mesh( new TRUCE.BoxGeometry( 0.5, 1.5, 1 ), whiteMat );
 				step3.position.set( - 7, 0.75, 0 );
 				step3.castShadow = true;
 				step3.receiveShadow = true;
@@ -216,7 +214,7 @@
 
 					for ( const z of [ - 2.5, 2.5 ] ) {
 
-						const col = new THREE.Mesh( columnGeom, whiteMat );
+						const col = new TRUCE.Mesh( columnGeom, whiteMat );
 						col.position.set( x, 2, z );
 						col.castShadow = true;
 						col.receiveShadow = true;
@@ -228,8 +226,8 @@
 				}
 
 				// Pedestal with torus knot
-				const pedestal = new THREE.Mesh(
-					new THREE.BoxGeometry( 0.8, 1.2, 0.8 ),
+				const pedestal = new TRUCE.Mesh(
+					new TRUCE.BoxGeometry( 0.8, 1.2, 0.8 ),
 					whiteMat
 				);
 				pedestal.position.set( 4, 0.6, 0 );
@@ -238,9 +236,9 @@
 				pedestal.zLayer = 0;
 				scene.add( pedestal );
 
-				const torusKnot = new THREE.Mesh(
-					new THREE.TorusKnotGeometry( 0.3, 0.1, 64, 16 ),
-					new THREE.MeshStandardMaterial( { color: 0xff44aa, metalness: 0.2, roughness: 0.5 } )
+				const torusKnot = new TRUCE.Mesh(
+					new TRUCE.TorusKnotGeometry( 0.3, 0.1, 64, 16 ),
+					new TRUCE.MeshStandardMaterial( { color: 0xff44aa, metalness: 0.2, roughness: 0.5 } )
 				);
 				torusKnot.position.set( 4, 1.65, 0 );
 				torusKnot.castShadow = true;
@@ -249,8 +247,8 @@
 				scene.add( torusKnot );
 
 				// Tall cone sculpture
-				const sculpture = new THREE.Mesh(
-					new THREE.ConeGeometry( 0.4, 2.5, 5 ),
+				const sculpture = new TRUCE.Mesh(
+					new TRUCE.ConeGeometry( 0.4, 2.5, 5 ),
 					whiteMat
 				);
 				sculpture.position.set( 6.5, 1.25, - 1.5 );
@@ -262,7 +260,7 @@
 				// Lights
 
 				// Warm point light in left room
-				const warmLight = new THREE.PointLight( 0xffaa44, 30 );
+				const warmLight = new TRUCE.PointLight( 0xffaa44, 30 );
 				warmLight.position.set( - 4, 4.5, 0 );
 				warmLight.castShadow = true;
 				warmLight.shadow.mapSize.setScalar( 256 );
@@ -272,7 +270,7 @@
 				scene.add( warmLight );
 
 				// Cool point light in right room
-				const coolLight = new THREE.PointLight( 0x88bbff, 30 );
+				const coolLight = new TRUCE.PointLight( 0x88bbff, 30 );
 				coolLight.position.set( 4, 4.5, 0 );
 				coolLight.castShadow = true;
 				coolLight.shadow.mapSize.setScalar( 256 );
@@ -283,12 +281,12 @@
 
 				// Renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.shadowMap.enabled = true;
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 1.0;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );

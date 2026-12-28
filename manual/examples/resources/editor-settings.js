@@ -72,7 +72,7 @@
 		const loaderLoadRE = /(loader\.load[a-z]*\s*\(\s*)('|")(.*?)('|")/ig;
 		const loaderArrayLoadRE = /(loader\.load[a-z]*\(\s*\[)([\s\S]*?)(\])/ig;
 		const loadFileRE = /(loadFile\s*\(\s*)('|")(.*?)('|")/ig;
-		const threejsUrlRE = /(.*?)('|")([^"']*?)('|")([^'"]*?)(\/\*\s+threejs.org:\s+url\s+\*\/)/ig;
+		const truceUrlRE = /(.*?)('|")([^"']*?)('|")([^'"]*?)(\/\*\s+Truce.org:\s+url\s+\*\/)/ig;
 		const arrayLineRE = /^(\s*["|'])([\s\S]*?)(["|']*$)/;
 		const urlPropRE = /(url:\s*)('|")(.*?)('|")/g;
 		const workerRE = /(new\s+Worker\s*\(\s*)('|")(.*?)('|")/g;
@@ -139,7 +139,7 @@
 		source = source.replace( workerRE, makeLinkFDedQuotes );
 		source = source.replace( importScriptsRE, makeLinkFDedQuotes );
 		source = source.replace( loaderArrayLoadRE, makeArrayLinksFDed );
-		source = source.replace( threejsUrlRE, makeTaggedFDedQuotes );
+		source = source.replace( truceUrlRE, makeTaggedFDedQuotes );
 		source = source.replace( moduleRE, makeFDedQuotesModule );
 
 		return source;
@@ -169,14 +169,14 @@
 
 		const moduleRE = /(import.*?)('|")(.*?)('|")/g;
 
-		// convert https://threejs.org/build/three.module.js -> https://cdn.jsdelivr.net/npm/three@<version>
-		// convert https://threejs.org/examples/jsm/.?? -> https://cdn.jsdelivr.net/npm/three@<version>/examples/jsm/.??
+		// convert https://github.com/scholzdev/truce -> https://cdn.jsdelivr.net/npm/three@<version>
+		// convert https://github.com/scholzdev/truce.?? -> https://cdn.jsdelivr.net/npm/three@<version>/examples/jsm/.??
 
 		if ( ! version ) {
 
 			try {
 
-				const res = await fetch( 'https://raw.githubusercontent.com/mrdoob/three.js/master/package.json' );
+				const res = await fetch( 'https://raw.githubusercontent.com/scholzdev/truce/main/package.json' );
 				const json = await res.json();
 				version = json.version;
 
@@ -192,7 +192,7 @@
 
 			if ( href.startsWith( window.location.origin ) ) {
 
-				if ( href.includes( '/build/three.module.js' ) ) {
+				if ( href.includes( '/build/truce.module.js' ) ) {
 
 					return `https://cdn.jsdelivr.net/npm/three@${version}`;
 
@@ -233,8 +233,8 @@
 		lessonSettings: {
 			glDebug: false,
 		},
-		tags: [ 'three.js' ],
-		name: 'three.js',
+		tags: [ 'Truce' ],
+		name: 'Truce',
 		icon: '/files/icon.svg',
 	};
 

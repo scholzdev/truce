@@ -10,7 +10,7 @@ import {
  * without any transitions or fading between animation changes.
  *
  * @augments Mesh
- * @three_import import { MorphAnimMesh } from 'truce/addons/misc/MorphAnimMesh.js';
+ * @truce_import import { MorphAnimMesh } from 'truce/addons/misc/MorphAnimMesh.js';
  */
 class MorphAnimMesh extends Mesh {
 
@@ -87,7 +87,7 @@ class MorphAnimMesh extends Mesh {
 
 		} else {
 
-			throw new Error( 'THREE.MorphAnimMesh: animations[' + label + '] undefined in .playAnimation()' );
+			throw new Error( 'TRUCE.MorphAnimMesh: animations[' + label + '] undefined in .playAnimation()' );
 
 		}
 

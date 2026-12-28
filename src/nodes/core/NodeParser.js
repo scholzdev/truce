@@ -13,7 +13,7 @@ class NodeParser {
 	 */
 	parseFunction( /*source*/ ) {
 
-		throw new Error( `THREE.NodeParser: "${ this.constructor.name }" does not implement parseFunction().` );
+		throw new Error( `TRUCE.NodeParser: "${ this.constructor.name }" does not implement parseFunction().` );
 
 	}
 

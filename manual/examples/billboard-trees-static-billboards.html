@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Billboard Trees Static Billboards</title>
+    <title>Truce - Billboard Trees Static Billboards</title>
     <style>
     html, body {
         height: 100%;
@@ -23,26 +23,26 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 75;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 1000;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( 0, 2, 5 );
 
 	const controls = new OrbitControls( camera, canvas );
@@ -51,13 +51,13 @@ function main() {
 	controls.maxPolarAngle = Math.PI / 2;
 	controls.update();
 
-	const scene = new THREE.Scene();
+	const scene = new TRUCE.Scene();
 
 	function addLight( position ) {
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( ...position );
 		scene.add( light );
 		scene.add( light.target );
@@ -70,26 +70,26 @@ function main() {
 	const trunkRadius = .2;
 	const trunkHeight = 1;
 	const trunkRadialSegments = 12;
-	const trunkGeometry = new THREE.CylinderGeometry(
+	const trunkGeometry = new TRUCE.CylinderGeometry(
 		trunkRadius, trunkRadius, trunkHeight, trunkRadialSegments );
 
 	const topRadius = trunkRadius * 4;
 	const topHeight = trunkHeight * 2;
 	const topSegments = 12;
-	const topGeometry = new THREE.ConeGeometry(
+	const topGeometry = new TRUCE.ConeGeometry(
 		topRadius, topHeight, topSegments );
 
-	const trunkMaterial = new THREE.MeshPhongMaterial( { color: 'brown' } );
-	const topMaterial = new THREE.MeshPhongMaterial( { color: 'green' } );
+	const trunkMaterial = new TRUCE.MeshPhongMaterial( { color: 'brown' } );
+	const topMaterial = new TRUCE.MeshPhongMaterial( { color: 'green' } );
 
 	function makeTree( x, z ) {
 
-		const root = new THREE.Object3D();
-		const trunk = new THREE.Mesh( trunkGeometry, trunkMaterial );
+		const root = new TRUCE.Object3D();
+		const trunk = new TRUCE.Mesh( trunkGeometry, trunkMaterial );
 		trunk.position.y = trunkHeight / 2;
 		root.add( trunk );
 
-		const top = new THREE.Mesh( topGeometry, topMaterial );
+		const top = new TRUCE.Mesh( topGeometry, topMaterial );
 		top.position.y = trunkHeight + topHeight / 2;
 		root.add( top );
 
@@ -103,7 +103,7 @@ function main() {
 	function frameArea( sizeToFitOnScreen, boxSize, boxCenter, camera ) {
 
 		const halfSizeToFitOnScreen = sizeToFitOnScreen * 0.5;
-		const halfFovY = THREE.MathUtils.degToRad( camera.fov * .5 );
+		const halfFovY = TRUCE.MathUtils.degToRad( camera.fov * .5 );
 		const distance = halfSizeToFitOnScreen / Math.tan( halfFovY );
 
 		camera.position.copy( boxCenter );
@@ -120,18 +120,18 @@ function main() {
 
 	function makeSpriteTexture( textureSize, obj ) {
 
-		const rt = new THREE.WebGLRenderTarget( textureSize, textureSize );
+		const rt = new TRUCE.WebGLRenderTarget( textureSize, textureSize );
 
 		const aspect = 1; // because the render target is square
-		const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+		const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 
 		scene.add( obj );
 
 		// compute the box that contains obj
-		const box = new THREE.Box3().setFromObject( obj );
+		const box = new TRUCE.Box3().setFromObject( obj );
 
-		const boxSize = box.getSize( new THREE.Vector3() );
-		const boxCenter = box.getCenter( new THREE.Vector3() );
+		const boxSize = box.getSize( new TRUCE.Vector3() );
+		const boxCenter = box.getCenter( new TRUCE.Vector3() );
 
 		// set the camera to frame the box
 		const fudge = 1.1;
@@ -162,11 +162,11 @@ function main() {
 	function makeSprite( spriteInfo, x, z ) {
 
 		const { texture, offset, scale } = spriteInfo;
-		const mat = new THREE.SpriteMaterial( {
+		const mat = new TRUCE.SpriteMaterial( {
 			map: texture,
 			transparent: true,
 		} );
-		const sprite = new THREE.Sprite( mat );
+		const sprite = new TRUCE.Sprite( mat );
 		scene.add( sprite );
 		sprite.position.set(
 			offset.x + x,
@@ -186,14 +186,14 @@ function main() {
 
 	}
 
-	scene.background = new THREE.Color( 'lightblue' );
+	scene.background = new TRUCE.Color( 'lightblue' );
 
 	{
 
 		const size = 400;
-		const geometry = new THREE.PlaneGeometry( size, size );
-		const material = new THREE.MeshPhongMaterial( { color: 'gray' } );
-		const mesh = new THREE.Mesh( geometry, material );
+		const geometry = new TRUCE.PlaneGeometry( size, size );
+		const material = new TRUCE.MeshPhongMaterial( { color: 'gray' } );
+		const mesh = new TRUCE.Mesh( geometry, material );
 		mesh.rotation.x = Math.PI * - 0.5;
 		scene.add( mesh );
 

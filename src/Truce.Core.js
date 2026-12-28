@@ -165,11 +165,11 @@ export { TextureUtils } from './extras/TextureUtils.js';
 export { assertNoFights } from './extras/FightCheck.js';
 export { createCanvasElement, setConsoleFunction, getConsoleFunction, log, warn, error, warnOnce } from './utils.js';
 export * from './constants.js';
-export * from './Three.Legacy.js';
+export * from './Truce.Legacy.js';
 
-if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
+if ( typeof __TRUCE_DEVTOOLS__ !== 'undefined' ) {
 
-	__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'register', { detail: {
+	__TRUCE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'register', { detail: {
 		revision: REVISION,
 	} } ) );
 
@@ -177,13 +177,13 @@ if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
 
 if ( typeof window !== 'undefined' ) {
 
-	if ( window.__THREE__ ) {
+	if ( window.__TRUCE__ ) {
 
-		warn( 'WARNING: Multiple instances of Three.js being imported.' );
+		warn( 'WARNING: Multiple instances of Truce being imported.' );
 
 	} else {
 
-		window.__THREE__ = REVISION;
+		window.__TRUCE__ = REVISION;
 
 	}
 

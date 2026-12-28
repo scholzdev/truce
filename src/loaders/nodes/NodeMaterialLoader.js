@@ -50,7 +50,7 @@ class NodeMaterialLoader extends MaterialLoader {
 
 			const uuid = inputNodes[ property ];
 
-			if ( nodes[ uuid ] === undefined ) throw new Error( `THREE.NodeMaterialLoader: "${ property }" of the material${ json.name ? ` "${ json.name }"` : '' } is the node ${ uuid }, but it does not exist. See setNodes().` );
+			if ( nodes[ uuid ] === undefined ) throw new Error( `TRUCE.NodeMaterialLoader: "${ property }" of the material${ json.name ? ` "${ json.name }"` : '' } is the node ${ uuid }, but it does not exist. See setNodes().` );
 
 			material[ property ] = nodes[ uuid ];
 

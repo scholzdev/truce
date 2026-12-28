@@ -1,8 +1,8 @@
-// Shared protocol constants for Three.js DevTools, assigned to the global object
+// Shared protocol constants for Truce DevTools, assigned to the global object
 // so every script that loads this file can read them
 Object.assign( globalThis, {
 
-	MESSAGE_ID: 'three-devtools',
+	MESSAGE_ID: 'truce-devtools',
 
 	// Tells the background script which tab this panel inspects
 	MESSAGE_INIT: 'init',
@@ -15,7 +15,7 @@ Object.assign( globalThis, {
 	MESSAGE_UNHIGHLIGHT_OBJECT: 'unhighlight-object',
 	MESSAGE_SELECT_OBJECTS: 'select-objects',
 
-	// Events dispatched by three.js on window.__THREE_DEVTOOLS__
+	// Events dispatched by Truce on window.__TRUCE_DEVTOOLS__
 	EVENT_REGISTER: 'register',
 	EVENT_OBSERVE: 'observe',
 

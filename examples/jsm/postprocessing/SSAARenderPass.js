@@ -21,7 +21,7 @@ import { CopyShader } from '../shaders/CopyShader.js';
  * ```
  *
  * @augments Pass
- * @three_import import { SSAARenderPass } from 'truce/addons/postprocessing/SSAARenderPass.js';
+ * @truce_import import { SSAARenderPass } from 'truce/addons/postprocessing/SSAARenderPass.js';
  */
 class SSAARenderPass extends Pass {
 

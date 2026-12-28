@@ -14,14 +14,14 @@ import {
  *
  * ```js
  * const environment = new ColorEnvironment( 0x00ff00 );
- * const pmremGenerator = new THREE.PMREMGenerator( renderer );
+ * const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
  *
  * const envMap = pmremGenerator.fromScene( environment ).texture;
  * scene.environment = envMap;
  * ```
  *
  * @augments Scene
- * @three_import import { ColorEnvironment } from 'truce/addons/environments/ColorEnvironment.js';
+ * @truce_import import { ColorEnvironment } from 'truce/addons/environments/ColorEnvironment.js';
  */
 class ColorEnvironment extends Scene {
 

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - interactive lines</title>
+		<title>Truce webgl - interactive lines</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - interactive lines">
+		<meta property="og:title" content="Truce webgl - interactive lines">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_interactive_lines.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_interactive_lines.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -20,12 +18,12 @@
 		</style>
 	</head>
 	<body>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - interactive lines</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - interactive lines</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -33,14 +31,14 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
 			let container, stats;
 			let camera, scene, raycaster, renderer, parentTransform, sphereInter;
 
-			const pointer = new THREE.Vector2();
+			const pointer = new TRUCE.Vector2();
 			const radius = 100;
 			let theta = 0;
 
@@ -51,23 +49,23 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 1, 10000 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xf0f0f0 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xf0f0f0 );
 
-				const geometry = new THREE.SphereGeometry( 5 );
-				const material = new THREE.MeshBasicMaterial( { color: 0xff0000 } );
+				const geometry = new TRUCE.SphereGeometry( 5 );
+				const material = new TRUCE.MeshBasicMaterial( { color: 0xff0000 } );
 
-				sphereInter = new THREE.Mesh( geometry, material );
+				sphereInter = new TRUCE.Mesh( geometry, material );
 				sphereInter.visible = false;
 				scene.add( sphereInter );
 
-				const lineGeometry = new THREE.BufferGeometry();
+				const lineGeometry = new TRUCE.BufferGeometry();
 				const points = [];
 
-				const point = new THREE.Vector3();
-				const direction = new THREE.Vector3();
+				const point = new TRUCE.Vector3();
+				const direction = new TRUCE.Vector3();
 
 				for ( let i = 0; i < 50; i ++ ) {
 
@@ -81,9 +79,9 @@
 
 				}
 
-				lineGeometry.setAttribute( 'position', new THREE.Float32BufferAttribute( points, 3 ) );
+				lineGeometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( points, 3 ) );
 
-				parentTransform = new THREE.Object3D();
+				parentTransform = new TRUCE.Object3D();
 				parentTransform.position.x = Math.random() * 40 - 20;
 				parentTransform.position.y = Math.random() * 40 - 20;
 				parentTransform.position.z = Math.random() * 40 - 20;
@@ -100,15 +98,15 @@
 
 					let object;
 
-					const lineMaterial = new THREE.LineBasicMaterial( { color: Math.random() * 0xffffff } );
+					const lineMaterial = new TRUCE.LineBasicMaterial( { color: Math.random() * 0xffffff } );
 
 					if ( Math.random() > 0.5 ) {
 
-						object = new THREE.Line( lineGeometry, lineMaterial );
+						object = new TRUCE.Line( lineGeometry, lineMaterial );
 
 					} else {
 
-						object = new THREE.LineSegments( lineGeometry, lineMaterial );
+						object = new TRUCE.LineSegments( lineGeometry, lineMaterial );
 
 					}
 
@@ -130,10 +128,10 @@
 
 				scene.add( parentTransform );
 
-				raycaster = new THREE.Raycaster();
+				raycaster = new TRUCE.Raycaster();
 				raycaster.params.Line.threshold = 3;
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -179,9 +177,9 @@
 
 				theta += 0.1;
 
-				camera.position.x = radius * Math.sin( THREE.MathUtils.degToRad( theta ) );
-				camera.position.y = radius * Math.sin( THREE.MathUtils.degToRad( theta ) );
-				camera.position.z = radius * Math.cos( THREE.MathUtils.degToRad( theta ) );
+				camera.position.x = radius * Math.sin( TRUCE.MathUtils.degToRad( theta ) );
+				camera.position.y = radius * Math.sin( TRUCE.MathUtils.degToRad( theta ) );
+				camera.position.z = radius * Math.cos( TRUCE.MathUtils.degToRad( theta ) );
 				camera.lookAt( scene.position );
 
 				camera.updateMatrixWorld();

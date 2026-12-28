@@ -372,7 +372,7 @@ function setQuaternionFromProperEuler( q, a, b, c, order ) {
 			break;
 
 		default:
-			throw new Error( `THREE.MathUtils: setQuaternionFromProperEuler() does not know the order "${ order }". Use XYX, YZY, ZXZ, XZX, YXY or ZYZ.` );
+			throw new Error( `TRUCE.MathUtils: setQuaternionFromProperEuler() does not know the order "${ order }". Use XYX, YZY, ZXZ, XZX, YXY or ZYZ.` );
 
 	}
 
@@ -435,7 +435,7 @@ function denormalize( value, array ) {
 
 	const scale = getNormalizationScale( array );
 
-	if ( scale === undefined ) throw new Error( 'THREE.MathUtils: Invalid component type.' );
+	if ( scale === undefined ) throw new Error( 'TRUCE.MathUtils: Invalid component type.' );
 
 	return Math.max( value / scale, - 1.0 );
 
@@ -454,7 +454,7 @@ function normalize( value, array ) {
 
 	const scale = getNormalizationScale( array );
 
-	if ( scale === undefined ) throw new Error( 'THREE.MathUtils: Invalid component type.' );
+	if ( scale === undefined ) throw new Error( 'TRUCE.MathUtils: Invalid component type.' );
 
 	return Math.round( value * scale );
 

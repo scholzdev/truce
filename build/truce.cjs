@@ -7,11 +7,11 @@
  * this entry now re-exports the ES module via require(esm) and will be removed
  * in a future release.
  * 
- * Replace `require('truce')` with `import * as THREE from 'truce'`.
+ * Replace `require('truce')` with `import * as TRUCE from 'truce'`.
  */
 process.emitWarning(
 	'`require("truce")` is deprecated and will be removed.\n' +
-	'Replace `const THREE = require("truce")` with `import * as THREE from "truce"`.',
-	{ type: 'DeprecationWarning', code: 'THREE_CJS_DEPRECATED' }
+	'Replace `const TRUCE = require("truce")` with `import * as TRUCE from "truce"`.',
+	{ type: 'DeprecationWarning', code: 'TRUCE_CJS_DEPRECATED' }
 );
-module.exports = require( './three.module.js' );
+module.exports = require( './truce.module.js' );

@@ -22,8 +22,8 @@ const _camera = /*@__PURE__*/ new Camera();
  * to call the `update()` method of the respective helper.
  *
  * ```js
- * const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
- * const helper = new THREE.CameraHelper( camera );
+ * const camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+ * const helper = new TRUCE.CameraHelper( camera );
  * scene.add( helper );
  * ```
  *
@@ -262,7 +262,7 @@ class CameraHelper extends LineSegments {
 
 			} else {
 
-				throw new Error( 'THREE.CameraHelper.update(): Invalid coordinate system: ' + this.camera.coordinateSystem );
+				throw new Error( 'TRUCE.CameraHelper.update(): Invalid coordinate system: ' + this.camera.coordinateSystem );
 
 			}
 

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - WebXR - Basic w/background</title>
+    <title>Truce - WebXR - Basic w/background</title>
     <style>
     html, body {
         height: 100%;
@@ -23,20 +23,20 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { VRButton } from 'truce/addons/webxr/VRButton.js';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 	renderer.xr.enabled = true;
 	document.body.appendChild( VRButton.createButton( renderer ) );
 
@@ -44,13 +44,13 @@ function main() {
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 50;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( 0, 1.6, 0 );
 
-	const scene = new THREE.Scene();
+	const scene = new TRUCE.Scene();
 	{
 
-		const loader = new THREE.CubeTextureLoader();
+		const loader = new TRUCE.CubeTextureLoader();
 		const texture = loader.load( [
 			'resources/images/grid-1024.png',
 			'resources/images/grid-1024.png',
@@ -67,7 +67,7 @@ function main() {
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( - 1, 2, 4 );
 		scene.add( light );
 
@@ -76,13 +76,13 @@ function main() {
 	const boxWidth = 1;
 	const boxHeight = 1;
 	const boxDepth = 1;
-	const geometry = new THREE.BoxGeometry( boxWidth, boxHeight, boxDepth );
+	const geometry = new TRUCE.BoxGeometry( boxWidth, boxHeight, boxDepth );
 
 	function makeInstance( geometry, color, x ) {
 
-		const material = new THREE.MeshPhongMaterial( { color } );
+		const material = new TRUCE.MeshPhongMaterial( { color } );
 
-		const cube = new THREE.Mesh( geometry, material );
+		const cube = new TRUCE.Mesh( geometry, material );
 		scene.add( cube );
 
 		cube.position.x = x;

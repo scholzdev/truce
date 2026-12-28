@@ -2,13 +2,11 @@
 <html lang="en">
 
 	<head>
-		<title>three.js webgpu - postprocessing - Stochastic Screen Space Reflections (SSR)</title>
+		<title>Truce webgpu - postprocessing - Stochastic Screen Space Reflections (SSR)</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - postprocessing - Stochastic Screen Space Reflections (SSR)">
+		<meta property="og:title" content="Truce webgpu - postprocessing - Stochastic Screen Space Reflections (SSR)">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_ssr_stochastic.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_ssr_stochastic.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			#compare-hint {
@@ -29,10 +27,10 @@
 	<div id="compare-hint" hidden>Hold Shift and move the mouse to scrub the comparison</div>
 
 	<div id="info">
-		<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 		<div class="title-wrapper">
-			<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Stochastic SSR</span>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Stochastic SSR</span>
 		</div>
 
 		<small>
@@ -46,9 +44,9 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"truce": "../build/three.webgpu.js",
-				"truce/webgpu": "../build/three.webgpu.js",
-				"truce/tsl": "../build/three.tsl.js",
+				"truce": "../build/truce.webgpu.js",
+				"truce/webgpu": "../build/truce.webgpu.js",
+				"truce/tsl": "../build/truce.tsl.js",
 				"truce/addons/": "./jsm/"
 			}
 		}
@@ -56,7 +54,7 @@
 
 	<script type="module">
 
-		import * as THREE from 'truce/webgpu';
+		import * as TRUCE from 'truce/webgpu';
 		import { pass, mrt, normalView, metalness, roughness, velocity, velocityViewZ, screenUV, sample, packNormalToRGB, packNormalToOctahedral, unpackOctahedralToNormal, vec2, vec3, vec4, uniform, mix, step, abs, float, renderOutput, saturation, builtinIndirectSpecularContext } from 'truce/tsl';
 		import { ssr } from 'truce/addons/tsl/display/SSRNode.js';
 		import { reprojectedBeauty } from 'truce/addons/tsl/display/ReprojectedBeautyNode.js';
@@ -74,7 +72,7 @@
 		const OUTPUT_COMPARE_SSR = 9;
 		const compareHint = document.getElementById( 'compare-hint' );
 		const compareSplit = uniform( 0.5 );
-		const compareResolution = uniform( new THREE.Vector2( window.innerWidth, window.innerHeight ) );
+		const compareResolution = uniform( new TRUCE.Vector2( window.innerWidth, window.innerHeight ) );
 
 		function isCompareMode() {
 
@@ -150,11 +148,11 @@
 
 		async function init() {
 
-			camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 8 );
+			camera = new TRUCE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 8 );
 
 			camera.position.set( 0.9210513838983053, 0.16195074025403253, 0.431687274895316 );
 
-			scene = new THREE.Scene();
+			scene = new TRUCE.Scene();
 
 			const loader = new GLTFLoader();
 			loader.load( 'models/gltf/dungeon_warkarma.glb', function ( gltf ) {
@@ -177,22 +175,22 @@
 
 			} );
 
-			renderer = new THREE.WebGPURenderer();
+			renderer = new TRUCE.WebGPURenderer();
 			renderer.inspector = new Inspector();
 			renderer.setSize( window.innerWidth, window.innerHeight );
-			renderer.toneMapping = THREE.AgXToneMapping;
+			renderer.toneMapping = TRUCE.AgXToneMapping;
 			renderer.toneMappingExposure = params.post.grading.exposure;
 			renderer.shadowMap.enabled = true;
 			document.body.appendChild( renderer.domElement );
 
 			const hdrLoader = new HDRLoader().setPath( 'textures/equirectangular/' );
 			const hdrTexture = await hdrLoader.loadAsync( 'quarry_01_1k.hdr' );
-			hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
+			hdrTexture.mapping = TRUCE.EquirectangularReflectionMapping;
 			scene.background = hdrTexture;
 			scene.environment = hdrTexture;
 			scene.environmentIntensity = params.environmentIntensity;
 
-			const directionalLight = new THREE.DirectionalLight( '#ffffff', 20 );
+			const directionalLight = new TRUCE.DirectionalLight( '#ffffff', 20 );
 			directionalLight.position.set( - 10.9, 2.2, 10.75 );
 			directionalLight.castShadow = true;
 			directionalLight.shadow.autoUpdate = false;
@@ -210,7 +208,7 @@
 
 			await renderer.init();
 
-			renderPipeline = new THREE.RenderPipeline( renderer );
+			renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 			// The execution order for this pipeline is: Pre-Pass -> SSR -> Temporal Reprojection -> Denoise -> Beauty -> TRAA
 
@@ -231,19 +229,19 @@
 			// octahedral normals can't be filtered across their folds
 
 			const normalTexture = prePass.getTexture( 'output' );
-			normalTexture.format = THREE.RGFormat;
-			normalTexture.minFilter = normalTexture.magFilter = THREE.NearestFilter;
+			normalTexture.format = TRUCE.RGFormat;
+			normalTexture.minFilter = normalTexture.magFilter = TRUCE.NearestFilter;
 
 			const normalDecode = ( value ) => unpackOctahedralToNormal( value.rg );
 			const sceneNormal = sample( ( uv ) => normalDecode( prePassNormal.sample( uv ) ) );
 			const prePassMetalRough = prePass.getTextureNode( 'metalrough' );
 
 			const metalRoughTexture = prePass.getTexture( 'metalrough' );
-			metalRoughTexture.type = THREE.UnsignedByteType; // optimize bandwidth
-			metalRoughTexture.format = THREE.RGFormat;
+			metalRoughTexture.type = TRUCE.UnsignedByteType; // optimize bandwidth
+			metalRoughTexture.format = TRUCE.RGFormat;
 
 			const velocityTexture = prePass.getTexture( 'velocity' );
-			velocityTexture.format = THREE.RGBAFormat;
+			velocityTexture.format = TRUCE.RGBAFormat;
 
 			// Beauty (defined before SSR since SSR traces the previous frame of "beautyPass")
 
@@ -426,7 +424,7 @@
 
 			let rgb = source.rgb;
 
-			rgb = renderOutput( vec4( rgb, 1 ), THREE.AgXToneMapping, THREE.SRGBColorSpace ).rgb;
+			rgb = renderOutput( vec4( rgb, 1 ), TRUCE.AgXToneMapping, TRUCE.SRGBColorSpace ).rgb;
 			rgb = rgb.sub( 0.5 ).mul( contrastUniform ).add( 0.5 );
 			rgb = saturation( rgb, saturationUniform );
 			rgb = rgb.max( 0.0 ).pow( float( 1 ).div( gammaUniform ) );
@@ -457,7 +455,7 @@
 			contrastUniform.value = g.contrast;
 			saturationUniform.value = g.saturation;
 
-			renderer.toneMapping = THREE.AgXToneMapping;
+			renderer.toneMapping = TRUCE.AgXToneMapping;
 			renderer.toneMappingExposure = g.exposure;
 
 		}

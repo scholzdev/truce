@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - particles</title>
+		<title>Truce webgpu - particles</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - particles">
+		<meta property="og:title" content="Truce webgpu - particles">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_particles.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_particles.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Particles</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Particles</span>
 			</div>
 
 			<small>Fire and smoke particles.</small>
@@ -24,9 +22,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -34,7 +32,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { range, texture, mix, uv, color, rotateUV, positionLocal, time, uniform } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -60,21 +58,21 @@
 
 				const { innerWidth, innerHeight } = window;
 
-				camera = new THREE.PerspectiveCamera( 60, innerWidth / innerHeight, 1, 5000 );
+				camera = new TRUCE.PerspectiveCamera( 60, innerWidth / innerHeight, 1, 5000 );
 				camera.position.set( 1300, 500, 0 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x333333 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x333333 );
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 				const map = textureLoader.load( 'textures/opengameart/smoke1.png' );
 
 				// create nodes
 
 				const lifeRange = range( .1, 1 );
-				const offsetRange = range( new THREE.Vector3( - 2, 3, - 2 ), new THREE.Vector3( 2, 5, 2 ) );
+				const offsetRange = range( new TRUCE.Vector3( - 2, 3, - 2 ), new TRUCE.Vector3( 2, 5, 2 ) );
 
 				const speed = uniform( .2 );
 				const scaledTime = time.add( 5 ).mul( speed );
@@ -95,14 +93,14 @@
 
 				// create particles
 
-				const smokeNodeMaterial = new THREE.SpriteNodeMaterial();
+				const smokeNodeMaterial = new TRUCE.SpriteNodeMaterial();
 				smokeNodeMaterial.colorNode = mix( color( 0xf27d0c ), smokeColor, life.mul( 2.5 ).min( 1 ) ).mul( fakeLightEffect );
 				smokeNodeMaterial.opacityNode = opacityNode;
 				smokeNodeMaterial.positionNode = offsetRange.mul( lifeTime );
 				smokeNodeMaterial.scaleNode = scaleRange.mul( lifeTime.max( 0.3 ) );
 				smokeNodeMaterial.depthWrite = false;
 
-				const smokeInstancedSprite = new THREE.Mesh( new THREE.PlaneGeometry( 1, 1 ), smokeNodeMaterial );
+				const smokeInstancedSprite = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 1, 1 ), smokeNodeMaterial );
 				smokeInstancedSprite.scale.setScalar( 400 );
 				smokeInstancedSprite.count = 2000;
 				smokeInstancedSprite.zLayer = 0;
@@ -110,19 +108,19 @@
 
 				//
 
-				const fireGeometry = new THREE.PlaneGeometry( 1, 1 );
+				const fireGeometry = new TRUCE.PlaneGeometry( 1, 1 );
 				const fireCount = 1000;
 
-				const fireNodeMaterial = new THREE.SpriteNodeMaterial();
+				const fireNodeMaterial = new TRUCE.SpriteNodeMaterial();
 				fireNodeMaterial.colorNode = mix( color( 0xb72f17 ), color( 0xb72f17 ), life );
-				fireNodeMaterial.positionNode = range( new THREE.Vector3( - 1, 1, - 1 ), new THREE.Vector3( 1, 2, 1 ) ).mul( lifeTime );
+				fireNodeMaterial.positionNode = range( new TRUCE.Vector3( - 1, 1, - 1 ), new TRUCE.Vector3( 1, 2, 1 ) ).mul( lifeTime );
 				fireNodeMaterial.scaleNode = smokeNodeMaterial.scaleNode;
 				fireNodeMaterial.opacityNode = opacityNode.mul( .5 );
-				fireNodeMaterial.blending = THREE.AdditiveBlending;
+				fireNodeMaterial.blending = TRUCE.AdditiveBlending;
 				fireNodeMaterial.transparent = true;
 				fireNodeMaterial.depthWrite = false;
 
-				const fireInstancedSprite = new THREE.Mesh( fireGeometry, fireNodeMaterial );
+				const fireInstancedSprite = new TRUCE.Mesh( fireGeometry, fireNodeMaterial );
 				fireInstancedSprite.scale.setScalar( 400 );
 				fireInstancedSprite.count = fireCount;
 				fireInstancedSprite.position.y = - 100;
@@ -142,19 +140,19 @@
 				uint32[ 3 ] = 0;			// baseVertex
 				uint32[ 4 ] = 0;			// firstInstance
 
-				const indirectAttribute = new THREE.IndirectStorageBufferAttribute( uint32, 5 );
+				const indirectAttribute = new TRUCE.IndirectStorageBufferAttribute( uint32, 5 );
 				fireGeometry.setIndirect( indirectAttribute );
 
 				//
 
-				const helper = new THREE.GridHelper( 3000, 40, 0x444444, 0x444444 );
+				const helper = new TRUCE.GridHelper( 3000, 40, 0x444444, 0x444444 );
 				helper.position.y = - 75;
 				helper.zLayer = 0;
 				scene.add( helper );
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );

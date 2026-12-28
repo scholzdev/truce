@@ -19,14 +19,14 @@ import {
  * geometry.center();
  *
  * const vertexColors = ( geometry.hasAttribute( 'color' ) === true );
- * const material = new THREE.PointsMaterial( { size: 0.1, vertexColors: vertexColors } );
+ * const material = new TRUCE.PointsMaterial( { size: 0.1, vertexColors: vertexColors } );
  *
- * const points = new THREE.Points( geometry, material );
+ * const points = new TRUCE.Points( geometry, material );
  * scene.add( points );
  * ```
  *
  * @augments Loader
- * @three_import import { XYZLoader } from 'truce/addons/loaders/XYZLoader.js';
+ * @truce_import import { XYZLoader } from 'truce/addons/loaders/XYZLoader.js';
  */
 class XYZLoader extends Loader {
 

@@ -15,7 +15,7 @@ import { bumpNormal } from './CityGeneratorUtils.js';
  * slab rimmed by a distinct granite kerbstone that stands proud of the walking surface and
  * drops to the road. Instanced across a list of placements and dressed with its own
  * procedural material ( poured concrete flags, scored expansion joints, granite curb ).
- * Returns a `THREE.Group` of two instanced meshes — the walking slab and the curb.
+ * Returns a `TRUCE.Group` of two instanced meshes — the walking slab and the curb.
  *
  * Unlike the building generator, this one owns its materials: the slab and curb
  * geometry and the TSL that shades them live together here.

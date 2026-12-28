@@ -218,7 +218,7 @@ class WebGPUBackend extends Backend {
 
 			if ( adapter === null ) {
 
-				throw new Error( 'THREE.WebGPUBackend: Unable to create WebGPU adapter.' );
+				throw new Error( 'TRUCE.WebGPUBackend: Unable to create WebGPU adapter.' );
 
 			}
 
@@ -354,7 +354,7 @@ class WebGPUBackend extends Backend {
 			}
 
 			// OffscreenCanvas does not have setAttribute, see #22811
-			if ( 'setAttribute' in canvasTarget.domElement ) canvasTarget.domElement.setAttribute( 'data-engine', `three.js r${ REVISION } webgpu` );
+			if ( 'setAttribute' in canvasTarget.domElement ) canvasTarget.domElement.setAttribute( 'data-engine', `Truce r${ REVISION } webgpu` );
 
 			const alphaMode = parameters.alpha ? 'premultiplied' : 'opaque';
 
@@ -2505,7 +2505,7 @@ class WebGPUBackend extends Backend {
 
 					if ( object.occlusionTest === true ) {
 
-						throw new Error( 'THREE.WebGPUBackend: An object with occlusionTest = true can\'t be part of a BundleGroup.' );
+						throw new Error( 'TRUCE.WebGPUBackend: An object with occlusionTest = true can\'t be part of a BundleGroup.' );
 
 					}
 
@@ -3366,7 +3366,7 @@ class WebGPUBackend extends Backend {
 
 		if ( sourceGPU.format !== destinationGPU.format ) {
 
-			throw new Error( `THREE.WebGPUBackend: copyFramebufferToTexture() needs two textures with the same format, but the framebuffer has "${ sourceGPU.format }" and the texture "${ destinationGPU.format }".` );
+			throw new Error( `TRUCE.WebGPUBackend: copyFramebufferToTexture() needs two textures with the same format, but the framebuffer has "${ sourceGPU.format }" and the texture "${ destinationGPU.format }".` );
 
 		}
 

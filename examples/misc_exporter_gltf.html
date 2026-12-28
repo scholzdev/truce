@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - exporter - gltf</title>
+		<title>Truce webgl - exporter - gltf</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - exporter - gltf">
+		<meta property="og:title" content="Truce webgl - exporter - gltf">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/misc_exporter_gltf.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/misc_exporter_gltf.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - exporter - gltf
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - exporter - gltf
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GLTFExporter } from 'truce/addons/exporters/GLTFExporter.js';
 			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
@@ -145,18 +143,18 @@
 
 				}
 
-				const gradientTexture = new THREE.DataTexture( data, 100, 100, THREE.RGBAFormat );
-				gradientTexture.minFilter = THREE.LinearFilter;
-				gradientTexture.magFilter = THREE.LinearFilter;
+				const gradientTexture = new TRUCE.DataTexture( data, 100, 100, TRUCE.RGBAFormat );
+				gradientTexture.minFilter = TRUCE.LinearFilter;
+				gradientTexture.magFilter = TRUCE.LinearFilter;
 				gradientTexture.needsUpdate = true;
 
-				scene1 = new THREE.Scene();
+				scene1 = new TRUCE.Scene();
 				scene1.name = 'Scene1';
 
 				// ---------------------------------------------------------------------
 				// Perspective Camera
 				// ---------------------------------------------------------------------
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 2000 );
 				camera.position.set( 600, 400, 0 );
 
 				camera.name = 'PerspectiveCamera';
@@ -165,14 +163,14 @@
 				// ---------------------------------------------------------------------
 				// Ambient light
 				// ---------------------------------------------------------------------
-				const ambientLight = new THREE.AmbientLight( 0xcccccc );
+				const ambientLight = new TRUCE.AmbientLight( 0xcccccc );
 				ambientLight.name = 'AmbientLight';
 				scene1.add( ambientLight );
 
 				// ---------------------------------------------------------------------
 				// DirectLight
 				// ---------------------------------------------------------------------
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.target.position.set( 0, 0, - 1 );
 				dirLight.add( dirLight.target );
 				dirLight.lookAt( - 1, - 1, 0 );
@@ -182,7 +180,7 @@
 				// ---------------------------------------------------------------------
 				// Grid
 				// ---------------------------------------------------------------------
-				gridHelper = new THREE.GridHelper( 2000, 20, 0xc1c1c1, 0x8d8d8d );
+				gridHelper = new TRUCE.GridHelper( 2000, 20, 0xc1c1c1, 0x8d8d8d );
 				gridHelper.position.y = - 50;
 				gridHelper.name = 'Grid';
 				scene1.add( gridHelper );
@@ -190,7 +188,7 @@
 				// ---------------------------------------------------------------------
 				// Axes
 				// ---------------------------------------------------------------------
-				const axes = new THREE.AxesHelper( 500 );
+				const axes = new TRUCE.AxesHelper( 500 );
 				axes.name = 'AxesHelper';
 				scene1.add( axes );
 
@@ -198,37 +196,37 @@
 				// Simple geometry with basic material
 				// ---------------------------------------------------------------------
 				// Icosahedron
-				const mapGrid = new THREE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
-				mapGrid.wrapS = mapGrid.wrapT = THREE.RepeatWrapping;
-				mapGrid.colorSpace = THREE.SRGBColorSpace;
-				material = new THREE.MeshBasicMaterial( {
+				const mapGrid = new TRUCE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
+				mapGrid.wrapS = mapGrid.wrapT = TRUCE.RepeatWrapping;
+				mapGrid.colorSpace = TRUCE.SRGBColorSpace;
+				material = new TRUCE.MeshBasicMaterial( {
 					color: 0xffffff,
 					map: mapGrid
 				} );
 
-				object = new THREE.Mesh( new THREE.IcosahedronGeometry( 75, 0 ), material );
+				object = new TRUCE.Mesh( new TRUCE.IcosahedronGeometry( 75, 0 ), material );
 				object.position.set( - 200, 0, 200 );
 				object.name = 'Icosahedron';
 				scene1.add( object );
 
 				// Octahedron
-				material = new THREE.MeshBasicMaterial( {
+				material = new TRUCE.MeshBasicMaterial( {
 					color: 0x0000ff,
 					wireframe: true
 				} );
-				object = new THREE.Mesh( new THREE.OctahedronGeometry( 75, 1 ), material );
+				object = new TRUCE.Mesh( new TRUCE.OctahedronGeometry( 75, 1 ), material );
 				object.position.set( 0, 0, 200 );
 				object.name = 'Octahedron';
 				scene1.add( object );
 
 				// Tetrahedron
-				material = new THREE.MeshBasicMaterial( {
+				material = new TRUCE.MeshBasicMaterial( {
 					color: 0xff0000,
 					transparent: true,
 					opacity: 0.5
 				} );
 
-				object = new THREE.Mesh( new THREE.TetrahedronGeometry( 75, 0 ), material );
+				object = new TRUCE.Mesh( new TRUCE.TetrahedronGeometry( 75, 0 ), material );
 				object.position.set( 200, 0, 200 );
 				object.name = 'Tetrahedron';
 				scene1.add( object );
@@ -237,7 +235,7 @@
 				// Buffered geometry primitives
 				// ---------------------------------------------------------------------
 				// Sphere
-				material = new THREE.MeshStandardMaterial( {
+				material = new TRUCE.MeshStandardMaterial( {
 					color: 0xffff00,
 					metalness: 0.5,
 					roughness: 1.0,
@@ -245,27 +243,27 @@
 				} );
 				material.map = gradientTexture;
 				material.bumpMap = mapGrid;
-				sphere = new THREE.Mesh( new THREE.SphereGeometry( 70, 10, 10 ), material );
+				sphere = new TRUCE.Mesh( new TRUCE.SphereGeometry( 70, 10, 10 ), material );
 				sphere.position.set( 0, 0, 0 );
 				sphere.name = 'Sphere';
 				scene1.add( sphere );
 
 				// Cylinder
-				material = new THREE.MeshStandardMaterial( {
+				material = new TRUCE.MeshStandardMaterial( {
 					color: 0xff00ff,
 					flatShading: true
 				} );
-				object = new THREE.Mesh( new THREE.CylinderGeometry( 10, 80, 100 ), material );
+				object = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 10, 80, 100 ), material );
 				object.position.set( 200, 0, 0 );
 				object.name = 'Cylinder';
 				scene1.add( object );
 
 				// TorusKnot
-				material = new THREE.MeshStandardMaterial( {
+				material = new TRUCE.MeshStandardMaterial( {
 					color: 0xff0000,
 					roughness: 1
 				} );
-				object = new THREE.Mesh( new THREE.TorusKnotGeometry( 50, 15, 40, 10 ), material );
+				object = new TRUCE.Mesh( new TRUCE.TorusKnotGeometry( 50, 15, 40, 10 ), material );
 				object.position.set( - 200, 0, 0 );
 				object.name = 'Cylinder';
 				scene1.add( object );
@@ -274,15 +272,15 @@
 				// ---------------------------------------------------------------------
 				// Hierarchy
 				// ---------------------------------------------------------------------
-				const mapWood = new THREE.TextureLoader().load( 'textures/hardwood2_diffuse.jpg' );
-				material = new THREE.MeshStandardMaterial( { map: mapWood, side: THREE.DoubleSide } );
+				const mapWood = new TRUCE.TextureLoader().load( 'textures/hardwood2_diffuse.jpg' );
+				material = new TRUCE.MeshStandardMaterial( { map: mapWood, side: TRUCE.DoubleSide } );
 
-				object = new THREE.Mesh( new THREE.BoxGeometry( 40, 100, 100 ), material );
+				object = new TRUCE.Mesh( new TRUCE.BoxGeometry( 40, 100, 100 ), material );
 				object.position.set( - 200, 0, 400 );
 				object.name = 'Cube';
 				scene1.add( object );
 
-				object2 = new THREE.Mesh( new THREE.BoxGeometry( 40, 40, 40, 2, 2, 2 ), material );
+				object2 = new TRUCE.Mesh( new TRUCE.BoxGeometry( 40, 40, 40, 2, 2, 2 ), material );
 				object2.position.set( 0, 0, 50 );
 				object2.rotation.set( 0, 45, 0 );
 				object2.name = 'SubCube';
@@ -292,24 +290,24 @@
 				// ---------------------------------------------------------------------
 				// Groups
 				// ---------------------------------------------------------------------
-				const group1 = new THREE.Group();
+				const group1 = new TRUCE.Group();
 				group1.name = 'Group';
 				scene1.add( group1 );
 
-				const group2 = new THREE.Group();
+				const group2 = new TRUCE.Group();
 				group2.name = 'subGroup';
 				group2.position.set( 0, 50, 0 );
 				group1.add( group2 );
 
-				object2 = new THREE.Mesh( new THREE.BoxGeometry( 30, 30, 30 ), material );
+				object2 = new TRUCE.Mesh( new TRUCE.BoxGeometry( 30, 30, 30 ), material );
 				object2.name = 'Cube in group';
 				object2.position.set( 0, 0, 400 );
 				group2.add( object2 );
 
 				// ---------------------------------------------------------------------
-				// THREE.Line Strip
+				// TRUCE.Line Strip
 				// ---------------------------------------------------------------------
-				geometry = new THREE.BufferGeometry();
+				geometry = new TRUCE.BufferGeometry();
 				let numPoints = 100;
 				let positions = new Float32Array( numPoints * 3 );
 
@@ -321,15 +319,15 @@
 
 				}
 
-				geometry.setAttribute( 'position', new THREE.BufferAttribute( positions, 3 ) );
-				object = new THREE.Line( geometry, new THREE.LineBasicMaterial( { color: 0xffff00 } ) );
+				geometry.setAttribute( 'position', new TRUCE.BufferAttribute( positions, 3 ) );
+				object = new TRUCE.Line( geometry, new TRUCE.LineBasicMaterial( { color: 0xffff00 } ) );
 				object.position.set( - 50, 0, - 200 );
 				scene1.add( object );
 
 				// ---------------------------------------------------------------------
-				// THREE.Line Loop
+				// TRUCE.Line Loop
 				// ---------------------------------------------------------------------
-				geometry = new THREE.BufferGeometry();
+				geometry = new TRUCE.BufferGeometry();
 				numPoints = 5;
 				const radius = 70;
 				positions = new Float32Array( numPoints * 3 );
@@ -343,14 +341,14 @@
 
 				}
 
-				geometry.setAttribute( 'position', new THREE.BufferAttribute( positions, 3 ) );
-				object = new THREE.LineLoop( geometry, new THREE.LineBasicMaterial( { color: 0xffff00 } ) );
+				geometry.setAttribute( 'position', new TRUCE.BufferAttribute( positions, 3 ) );
+				object = new TRUCE.LineLoop( geometry, new TRUCE.LineBasicMaterial( { color: 0xffff00 } ) );
 				object.position.set( 0, 0, - 200 );
 
 				scene1.add( object );
 
 				// ---------------------------------------------------------------------
-				// THREE.Points
+				// TRUCE.Points
 				// ---------------------------------------------------------------------
 				numPoints = 100;
 				const pointsArray = new Float32Array( numPoints * 3 );
@@ -362,11 +360,11 @@
 
 				}
 
-				const pointsGeo = new THREE.BufferGeometry();
-				pointsGeo.setAttribute( 'position', new THREE.BufferAttribute( pointsArray, 3 ) );
+				const pointsGeo = new TRUCE.BufferGeometry();
+				pointsGeo.setAttribute( 'position', new TRUCE.BufferAttribute( pointsArray, 3 ) );
 
-				const pointsMaterial = new THREE.PointsMaterial( { color: 0xffff00, size: 5 } );
-				const pointCloud = new THREE.Points( pointsGeo, pointsMaterial );
+				const pointsMaterial = new TRUCE.PointsMaterial( { color: 0xffff00, size: 5 } );
+				const pointCloud = new TRUCE.Points( pointsGeo, pointsMaterial );
 				pointCloud.name = 'Points';
 				pointCloud.position.set( - 200, 0, - 200 );
 				scene1.add( pointCloud );
@@ -378,26 +376,26 @@
 				const height = 1000; // frustum height
 				const aspect = window.innerWidth / window.innerHeight;
 
-				const cameraOrtho = new THREE.OrthographicCamera( - height * aspect, height * aspect, height, - height, 0, 2000 );
+				const cameraOrtho = new TRUCE.OrthographicCamera( - height * aspect, height * aspect, height, - height, 0, 2000 );
 				cameraOrtho.position.set( 600, 400, 0 );
 				cameraOrtho.lookAt( 0, 0, 0 );
 				scene1.add( cameraOrtho );
 				cameraOrtho.name = 'OrthographicCamera';
 
-				material = new THREE.MeshLambertMaterial( {
+				material = new TRUCE.MeshLambertMaterial( {
 					color: 0xffff00,
-					side: THREE.DoubleSide
+					side: TRUCE.DoubleSide
 				} );
 
-				object = new THREE.Mesh( new THREE.CircleGeometry( 50, 20, 0, Math.PI * 2 ), material );
+				object = new TRUCE.Mesh( new TRUCE.CircleGeometry( 50, 20, 0, Math.PI * 2 ), material );
 				object.position.set( 200, 0, - 400 );
 				scene1.add( object );
 
-				object = new THREE.Mesh( new THREE.RingGeometry( 10, 50, 20, 5, 0, Math.PI * 2 ), material );
+				object = new TRUCE.Mesh( new TRUCE.RingGeometry( 10, 50, 20, 5, 0, Math.PI * 2 ), material );
 				object.position.set( 0, 0, - 400 );
 				scene1.add( object );
 
-				object = new THREE.Mesh( new THREE.CylinderGeometry( 25, 75, 100, 40, 5 ), material );
+				object = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 25, 75, 100, 40, 5 ), material );
 				object.position.set( - 200, 0, - 400 );
 				scene1.add( object );
 
@@ -406,21 +404,21 @@
 
 				for ( let i = 0; i < 50; i ++ ) {
 
-					points.push( new THREE.Vector2( Math.sin( i * 0.2 ) * Math.sin( i * 0.1 ) * 15 + 50, ( i - 5 ) * 2 ) );
+					points.push( new TRUCE.Vector2( Math.sin( i * 0.2 ) * Math.sin( i * 0.1 ) * 15 + 50, ( i - 5 ) * 2 ) );
 
 				}
 
-				object = new THREE.Mesh( new THREE.LatheGeometry( points, 20 ), material );
+				object = new TRUCE.Mesh( new TRUCE.LatheGeometry( points, 20 ), material );
 				object.position.set( 200, 0, 400 );
 				scene1.add( object );
 
 				// ---------------------------------------------------------------------
 				// Big red box hidden just for testing `onlyVisible` option
 				// ---------------------------------------------------------------------
-				material = new THREE.MeshBasicMaterial( {
+				material = new TRUCE.MeshBasicMaterial( {
 					color: 0xff0000
 				} );
-				object = new THREE.Mesh( new THREE.BoxGeometry( 200, 200, 200 ), material );
+				object = new TRUCE.Mesh( new TRUCE.BoxGeometry( 200, 200, 200 ), material );
 				object.position.set( 0, 0, 0 );
 				object.name = 'CubeHidden';
 				object.visible = false;
@@ -443,12 +441,12 @@
 				// Model requiring KHR_mesh_quantization
 				// ---------------------------------------------------------------------
 
-				material = new THREE.MeshBasicMaterial( {
+				material = new TRUCE.MeshBasicMaterial( {
 					color: 0xffffff,
 				} );
-				object = new THREE.InstancedMesh( new THREE.BoxGeometry( 10, 10, 10, 2, 2, 2 ), material, 50 );
-				const matrix = new THREE.Matrix4();
-				const color = new THREE.Color();
+				object = new TRUCE.InstancedMesh( new TRUCE.BoxGeometry( 10, 10, 10, 2, 2, 2 ), material, 50 );
+				const matrix = new TRUCE.Matrix4();
+				const color = new TRUCE.Color();
 				for ( let i = 0; i < 50; i ++ ) {
 
 					matrix.setPosition( Math.random() * 100 - 50, Math.random() * 100 - 50, Math.random() * 100 - 50 );
@@ -461,10 +459,10 @@
 				scene1.add( object );
 
 				// ---------------------------------------------------------------------
-				// 2nd THREE.Scene
+				// 2nd TRUCE.Scene
 				// ---------------------------------------------------------------------
-				scene2 = new THREE.Scene();
-				object = new THREE.Mesh( new THREE.BoxGeometry( 100, 100, 100 ), material );
+				scene2 = new TRUCE.Scene();
+				object = new TRUCE.Mesh( new TRUCE.BoxGeometry( 100, 100, 100 ), material );
 				object.position.set( 0, 0, 0 );
 				object.name = 'Cube2ndScene';
 				scene2.name = 'Scene2';
@@ -472,11 +470,11 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 1;
 
 				container.appendChild( renderer.domElement );
@@ -517,13 +515,13 @@
 				ctx.fillStyle = '#FFD500';
 				ctx.fillRect( 16, 16, 32, 32 );
 
-				const webpTexture = new THREE.CanvasTexture( canvas );
+				const webpTexture = new TRUCE.CanvasTexture( canvas );
 				webpTexture.userData.mimeType = 'image/webp';
-				webpTexture.colorSpace = THREE.SRGBColorSpace;
+				webpTexture.colorSpace = TRUCE.SRGBColorSpace;
 
-				webpBox = new THREE.Mesh(
-					new THREE.BoxGeometry( 100, 100, 100 ),
-					new THREE.MeshBasicMaterial( { map: webpTexture } )
+				webpBox = new TRUCE.Mesh(
+					new TRUCE.BoxGeometry( 100, 100, 100 ),
+					new TRUCE.MeshBasicMaterial( { map: webpTexture } )
 				);
 				webpBox.position.set( 400, 0, 0 );
 				webpBox.name = 'WebPBox';

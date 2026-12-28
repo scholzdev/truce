@@ -1,23 +1,23 @@
-import * as THREE from 'truce';
-import { threejsLessonUtils } from './threejs-lesson-utils.js';
+import * as TRUCE from 'truce';
+import { truceLessonUtils } from './truce-lesson-utils.js';
 
 {
 
 	function addShape( color, geometry ) {
 
-		const material = new THREE.MeshPhongMaterial( { color } );
-		return new THREE.Mesh( geometry, material );
+		const material = new TRUCE.MeshPhongMaterial( { color } );
+		return new TRUCE.Mesh( geometry, material );
 
 	}
 
-	threejsLessonUtils.addDiagrams( {
+	truceLessonUtils.addDiagrams( {
 		shapeCube: {
 			create() {
 
 				const width = 8;
 				const height = 8;
 				const depth = 8;
-				return addShape( 'hsl(150,100%,40%)', new THREE.BoxGeometry( width, height, depth ) );
+				return addShape( 'hsl(150,100%,40%)', new TRUCE.BoxGeometry( width, height, depth ) );
 
 			},
 		},
@@ -27,7 +27,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const radius = 6;
 				const height = 8;
 				const segments = 24;
-				return addShape( 'hsl(160,100%,40%)', new THREE.ConeGeometry( radius, height, segments ) );
+				return addShape( 'hsl(160,100%,40%)', new TRUCE.ConeGeometry( radius, height, segments ) );
 
 			},
 		},
@@ -38,7 +38,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const radiusBottom = 4;
 				const height = 8;
 				const radialSegments = 24;
-				return addShape( 'hsl(170,100%,40%)', new THREE.CylinderGeometry( radiusTop, radiusBottom, height, radialSegments ) );
+				return addShape( 'hsl(170,100%,40%)', new TRUCE.CylinderGeometry( radiusTop, radiusBottom, height, radialSegments ) );
 
 			},
 		},
@@ -48,7 +48,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const radius = 5;
 				const widthSegments = 24;
 				const heightSegments = 16;
-				return addShape( 'hsl(180,100%,40%)', new THREE.SphereGeometry( radius, widthSegments, heightSegments ) );
+				return addShape( 'hsl(180,100%,40%)', new TRUCE.SphereGeometry( radius, widthSegments, heightSegments ) );
 
 			},
 		},
@@ -58,13 +58,13 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const width = 8;
 				const height = 8;
 				const depth = 8;
-				const geometry = new THREE.BoxGeometry( width, height, depth );
-				const perspMat = new THREE.Matrix4();
+				const geometry = new TRUCE.BoxGeometry( width, height, depth );
+				const perspMat = new TRUCE.Matrix4();
 				perspMat.makePerspective( - 3, 3, - 3, 3, 4, 12 );
-				const inMat = new THREE.Matrix4();
+				const inMat = new TRUCE.Matrix4();
 				inMat.makeTranslation( 0, 0, 8 );
 
-				const mat = new THREE.Matrix4();
+				const mat = new TRUCE.Matrix4();
 				mat.multiply( perspMat );
 				mat.multiply( inMat );
 

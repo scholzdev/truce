@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - instance path</title>
+		<title>Truce webgpu - instance path</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - instance path">
+		<meta property="og:title" content="Truce webgpu - instance path">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_instance_path.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_instance_path.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Instance Path</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Instance Path</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
@@ -53,17 +51,17 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.01, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.01, 100 );
 				camera.position.z = 15;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.backgroundNode = screenUV.distance( .5 ).remap( 0, 0.65 ).mix( color( 0x94254c ), color( 0x000000 ) );
 
 				// generate a path representing a heart shape
 
 				const x = 0, y = 0;
 
-				const path = new THREE.Path()
+				const path = new TRUCE.Path()
 					.moveTo( x - 2.5, y - 2.5 )
 					.bezierCurveTo( x - 2.5, y - 2.5, x - 2, y, x, y )
 					.bezierCurveTo( x + 3, y, x + 3, y - 3.5, x + 3, y - 3.5 )
@@ -74,10 +72,10 @@
 
 				// generate instanced ico-spheres along the path
 			
-				const geometry = new THREE.IcosahedronGeometry( 0.1 );
-				const material = new THREE.MeshStandardNodeMaterial();
+				const geometry = new TRUCE.IcosahedronGeometry( 0.1 );
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.position.set( 2.5, 5, 0 );
 				mesh.count = count;
 				mesh.frustumCulled = false;
@@ -87,8 +85,8 @@
 
 				// instance data
 
-				const v = new THREE.Vector3();
-				const c = new THREE.Color();
+				const v = new TRUCE.Vector3();
+				const c = new TRUCE.Color();
 
 				const positions = [];
 				const times = [];
@@ -114,10 +112,10 @@
 
 				}
 
-				const positionAttribute = new THREE.InstancedBufferAttribute( new Float32Array( positions ), 3 );
-				const colorAttribute = new THREE.InstancedBufferAttribute( new Float32Array( colors ), 3 );
-				const timeAttribute = new THREE.InstancedBufferAttribute( new Float32Array( times ), 1 );
-				const seedAttribute = new THREE.InstancedBufferAttribute( new Float32Array( seeds ), 1 );
+				const positionAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( positions ), 3 );
+				const colorAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( colors ), 3 );
+				const timeAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( times ), 1 );
+				const seedAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( seeds ), 1 );
 
 				// TSL
 
@@ -141,17 +139,17 @@
 			
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
 				await renderer.init();
 
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 				scene.environment = pmremGenerator.fromScene( new RoomEnvironment(), 0.04 ).texture;
 
 				controls = new OrbitControls( camera, renderer.domElement );

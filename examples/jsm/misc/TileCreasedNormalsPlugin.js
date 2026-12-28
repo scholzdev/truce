@@ -13,7 +13,7 @@ import { BufferAttribute } from 'truce';
  * tiles.registerPlugin( new TileCreasedNormalsPlugin( { creaseAngle: Math.PI / 6 } ) );
  * ```
  *
- * @three_import import { TileCreasedNormalsPlugin } from 'truce/addons/misc/TileCreasedNormalsPlugin.js';
+ * @truce_import import { TileCreasedNormalsPlugin } from 'truce/addons/misc/TileCreasedNormalsPlugin.js';
  */
 class TileCreasedNormalsPlugin {
 

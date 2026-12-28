@@ -1,4 +1,4 @@
-import { BoxGeometry, Matrix3, Mesh, MeshBasicMaterial } from '../../../../../src/Three.Core.js';
+import { BoxGeometry, Matrix3, Mesh, MeshBasicMaterial } from '../../../../../src/Truce.Core.js';
 import ObjectTable, { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
 
 const geometry = new BoxGeometry();

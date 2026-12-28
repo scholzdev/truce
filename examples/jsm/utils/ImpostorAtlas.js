@@ -92,7 +92,7 @@ const _vQuad = /*@__PURE__*/ varyingProperty( 'vec2', 'vImpostorUv' );
  *
  * This class is experimental and its interface might change.
  *
- * @three_import import { ImpostorAtlas } from 'truce/addons/utils/ImpostorAtlas.js';
+ * @truce_import import { ImpostorAtlas } from 'truce/addons/utils/ImpostorAtlas.js';
  */
 class ImpostorAtlas {
 
@@ -589,7 +589,7 @@ class ImpostorAtlas {
 		// the bake issues GPU work immediately, so the renderer must be ready
 		if ( renderer.initialized === false ) {
 
-			throw new Error( 'THREE.ImpostorAtlas: .bake() called before the renderer is initialized. Use "await renderer.init();" first.' );
+			throw new Error( 'TRUCE.ImpostorAtlas: .bake() called before the renderer is initialized. Use "await renderer.init();" first.' );
 
 		}
 

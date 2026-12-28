@@ -92,7 +92,7 @@ import { unzlibSync } from '../libs/fflate.module.js';
  * ```
  *
  * @augments DataTextureLoader
- * @three_import import { EXRLoader } from 'truce/addons/loaders/EXRLoader.js';
+ * @truce_import import { EXRLoader } from 'truce/addons/loaders/EXRLoader.js';
  */
 class EXRLoader extends DataTextureLoader {
 
@@ -277,7 +277,7 @@ class EXRLoader extends DataTextureLoader {
 
 					if ( p.value - inOffset.value > ni ) {
 
-						throw new Error( 'THREE.EXRLoader: Something wrong with hufUnpackEncTable' );
+						throw new Error( 'TRUCE.EXRLoader: Something wrong with hufUnpackEncTable' );
 
 					}
 
@@ -289,7 +289,7 @@ class EXRLoader extends DataTextureLoader {
 
 					if ( im + zerun > iM + 1 ) {
 
-						throw new Error( 'THREE.EXRLoader: Something wrong with hufUnpackEncTable' );
+						throw new Error( 'TRUCE.EXRLoader: Something wrong with hufUnpackEncTable' );
 
 					}
 
@@ -303,7 +303,7 @@ class EXRLoader extends DataTextureLoader {
 
 					if ( im + zerun > iM + 1 ) {
 
-						throw new Error( 'THREE.EXRLoader: Something wrong with hufUnpackEncTable' );
+						throw new Error( 'TRUCE.EXRLoader: Something wrong with hufUnpackEncTable' );
 
 					}
 
@@ -340,7 +340,7 @@ class EXRLoader extends DataTextureLoader {
 
 				if ( c >> l ) {
 
-					throw new Error( 'THREE.EXRLoader: Invalid table entry' );
+					throw new Error( 'TRUCE.EXRLoader: Invalid table entry' );
 
 				}
 
@@ -350,7 +350,7 @@ class EXRLoader extends DataTextureLoader {
 
 					if ( pl.len ) {
 
-						throw new Error( 'THREE.EXRLoader: Invalid table entry' );
+						throw new Error( 'TRUCE.EXRLoader: Invalid table entry' );
 
 					}
 
@@ -385,7 +385,7 @@ class EXRLoader extends DataTextureLoader {
 
 						if ( pl.len || pl.p ) {
 
-							throw new Error( 'THREE.EXRLoader: Invalid table entry' );
+							throw new Error( 'TRUCE.EXRLoader: Invalid table entry' );
 
 						}
 
@@ -674,7 +674,7 @@ class EXRLoader extends DataTextureLoader {
 
 						if ( ! pl.p ) {
 
-							throw new Error( 'THREE.EXRLoader: hufDecode issues' );
+							throw new Error( 'TRUCE.EXRLoader: hufDecode issues' );
 
 						}
 
@@ -714,7 +714,7 @@ class EXRLoader extends DataTextureLoader {
 
 						if ( j == pl.lit ) {
 
-							throw new Error( 'THREE.EXRLoader: hufDecode issues' );
+							throw new Error( 'TRUCE.EXRLoader: hufDecode issues' );
 
 						}
 
@@ -744,7 +744,7 @@ class EXRLoader extends DataTextureLoader {
 
 				} else {
 
-					throw new Error( 'THREE.EXRLoader: hufDecode issues' );
+					throw new Error( 'TRUCE.EXRLoader: hufDecode issues' );
 
 				}
 
@@ -770,7 +770,7 @@ class EXRLoader extends DataTextureLoader {
 
 			if ( im < 0 || im >= HUF_ENCSIZE || iM < 0 || iM >= HUF_ENCSIZE ) {
 
-				throw new Error( 'THREE.EXRLoader: Something wrong with HUF_ENCSIZE' );
+				throw new Error( 'TRUCE.EXRLoader: Something wrong with HUF_ENCSIZE' );
 
 			}
 
@@ -785,7 +785,7 @@ class EXRLoader extends DataTextureLoader {
 
 			if ( nBits > 8 * ( nCompressed - ( inOffset.value - initialInOffset ) ) ) {
 
-				throw new Error( 'THREE.EXRLoader: Something wrong with hufUncompress' );
+				throw new Error( 'TRUCE.EXRLoader: Something wrong with hufUncompress' );
 
 			}
 
@@ -1449,7 +1449,7 @@ class EXRLoader extends DataTextureLoader {
 
 			if ( maxNonZero >= BITMAP_SIZE ) {
 
-				throw new Error( 'THREE.EXRLoader: Something is wrong with PIZ_COMPRESSION BITMAP_SIZE' );
+				throw new Error( 'TRUCE.EXRLoader: Something is wrong with PIZ_COMPRESSION BITMAP_SIZE' );
 
 			}
 
@@ -1815,7 +1815,7 @@ class EXRLoader extends DataTextureLoader {
 			};
 
 			if ( dwaHeader.version < 2 )
-				throw new Error( 'THREE.EXRLoader: ' + EXRHeader.compression + ' version ' + dwaHeader.version + ' is unsupported' );
+				throw new Error( 'TRUCE.EXRLoader: ' + EXRHeader.compression + ' version ' + dwaHeader.version + ' is unsupported' );
 
 			// Read channel ruleset information
 			const channelRules = new Array();
@@ -2013,7 +2013,7 @@ class EXRLoader extends DataTextureLoader {
 						break;
 
 					default:
-						throw new Error( 'THREE.EXRLoader: unsupported channel compression' );
+						throw new Error( 'TRUCE.EXRLoader: unsupported channel compression' );
 
 				}
 
@@ -2400,7 +2400,7 @@ class EXRLoader extends DataTextureLoader {
 					break;
 
 				case 'RIPMAP_LEVELS':
-					throw new Error( 'THREE.EXRLoader: RIPMAP_LEVELS tiles currently unsupported.' );
+					throw new Error( 'TRUCE.EXRLoader: RIPMAP_LEVELS tiles currently unsupported.' );
 
 			}
 
@@ -2621,7 +2621,7 @@ class EXRLoader extends DataTextureLoader {
 				}
 
 				default:
-					throw new Error( 'THREE.EXRLoader: ' + compression + ' is unsupported for deep data' );
+					throw new Error( 'TRUCE.EXRLoader: ' + compression + ' is unsupported for deep data' );
 
 			}
 
@@ -2811,7 +2811,7 @@ class EXRLoader extends DataTextureLoader {
 
 				if ( attributeValue === undefined ) {
 
-					console.warn( `THREE.EXRLoader: Skipped unknown header attribute type \'${attributeType}\'.` );
+					console.warn( `TRUCE.EXRLoader: Skipped unknown header attribute type \'${attributeType}\'.` );
 
 				} else {
 
@@ -2829,7 +2829,7 @@ class EXRLoader extends DataTextureLoader {
 
 			if ( dataView.getUint32( 0, true ) != 20000630 ) { // magic
 
-				throw new Error( 'THREE.EXRLoader: Provided file doesn\'t appear to be in OpenEXR format.' );
+				throw new Error( 'TRUCE.EXRLoader: Provided file doesn\'t appear to be in OpenEXR format.' );
 
 			}
 
@@ -2869,7 +2869,7 @@ class EXRLoader extends DataTextureLoader {
 
 				if ( headers.length === 0 ) {
 
-					throw new Error( 'THREE.EXRLoader: No valid part headers found.' );
+					throw new Error( 'TRUCE.EXRLoader: No valid part headers found.' );
 
 				}
 
@@ -2960,7 +2960,7 @@ class EXRLoader extends DataTextureLoader {
 					break;
 
 				default:
-					throw new Error( 'THREE.EXRLoader: ' + EXRHeader.compression + ' is unsupported' );
+					throw new Error( 'TRUCE.EXRLoader: ' + EXRHeader.compression + ' is unsupported' );
 
 			}
 
@@ -3003,7 +3003,7 @@ class EXRLoader extends DataTextureLoader {
 
 			} else {
 
-				throw new Error( 'THREE.EXRLoader: file contains unsupported data channels.' );
+				throw new Error( 'TRUCE.EXRLoader: file contains unsupported data channels.' );
 
 			}
 
@@ -3082,7 +3082,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
-			if ( invalidOutput ) throw new Error( 'THREE.EXRLoader: invalid output format for specified file.' );
+			if ( invalidOutput ) throw new Error( 'TRUCE.EXRLoader: invalid output format for specified file.' );
 
 			// Luminance/chroma images always decode to RGBA; override whatever the output-format switch selected.
 			if ( EXRDecoder.yCbCr ) {
@@ -3125,7 +3125,7 @@ class EXRLoader extends DataTextureLoader {
 
 			} else {
 
-				throw new Error( 'THREE.EXRLoader: unsupported pixelType ' + EXRDecoder.type + ' for ' + EXRHeader.compression + '.' );
+				throw new Error( 'TRUCE.EXRLoader: unsupported pixelType ' + EXRDecoder.type + ' for ' + EXRHeader.compression + '.' );
 
 			}
 
@@ -3152,7 +3152,7 @@ class EXRLoader extends DataTextureLoader {
 					break;
 
 				default:
-					console.error( 'THREE.EXRLoader: unsupported type: ', outputType );
+					console.error( 'TRUCE.EXRLoader: unsupported type: ', outputType );
 					break;
 
 			}

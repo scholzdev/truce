@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - lights - spotlight</title>
+		<title>Truce webgl - lights - spotlight</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - lights - spotlight">
+		<meta property="og:title" content="Truce webgl - lights - spotlight">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_lights_spotlight.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_lights_spotlight.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - spotlight<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - spotlight<br />
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -44,21 +42,21 @@
 
 				// Renderer
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				document.body.appendChild( renderer.domElement );
 
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.toneMappingExposure = 1;
 
 				renderer.shadowMap.enabled = true;
-				renderer.shadowMap.type = THREE.PCFShadowMap;
+				renderer.shadowMap.type = TRUCE.PCFShadowMap;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 7, 4, 1 );
 
 				// Controls
@@ -72,7 +70,7 @@
 
 				// Textures
 
-				const loader = new THREE.TextureLoader().setPath( 'textures/' );
+				const loader = new TRUCE.TextureLoader().setPath( 'textures/' );
 				const filenames = [ 'disturb.jpg', 'colors.png', 'uv_grid_opengl.jpg' ];
 
 				const textures = { none: null };
@@ -82,10 +80,10 @@
 					const filename = filenames[ i ];
 
 					const texture = loader.load( filename );
-					texture.minFilter = THREE.LinearFilter;
-					texture.magFilter = THREE.LinearFilter;
+					texture.minFilter = TRUCE.LinearFilter;
+					texture.magFilter = TRUCE.LinearFilter;
 					texture.generateMipmaps = false;
-					texture.colorSpace = THREE.SRGBColorSpace;
+					texture.colorSpace = TRUCE.SRGBColorSpace;
 
 					textures[ filename ] = texture;
 
@@ -93,10 +91,10 @@
 
 				// Lights
 
-				const ambient = new THREE.HemisphereLight( 0xffffff, 0x8d8d8d, 0.25 );
+				const ambient = new TRUCE.HemisphereLight( 0xffffff, 0x8d8d8d, 0.25 );
 				scene.add( ambient );
 
-				spotLight = new THREE.SpotLight( 0xffffff, 100 );
+				spotLight = new TRUCE.SpotLight( 0xffffff, 100 );
 				spotLight.name = 'spotLight';
 				spotLight.map = textures[ 'disturb.jpg' ];
 				spotLight.position.set( 2.5, 5, 2.5 );
@@ -115,20 +113,20 @@
 				spotLight.shadow.intensity = 1;
 				scene.add( spotLight );
 
-				spotLight.lightHelper = new THREE.SpotLightHelper( spotLight );
+				spotLight.lightHelper = new TRUCE.SpotLightHelper( spotLight );
 				spotLight.lightHelper.visible = false;
 				scene.add( spotLight.lightHelper );
 
-				spotLight.shadowCameraHelper = new THREE.CameraHelper( spotLight.shadow.camera ); // colored lines
+				spotLight.shadowCameraHelper = new TRUCE.CameraHelper( spotLight.shadow.camera ); // colored lines
 				spotLight.shadowCameraHelper.visible = false;
 				scene.add( spotLight.shadowCameraHelper );
 
 				//
 
-				const geometry = new THREE.PlaneGeometry( 10, 10 );
-				const material = new THREE.MeshLambertMaterial( { color: 0xbcbcbc } );
+				const geometry = new TRUCE.PlaneGeometry( 10, 10 );
+				const material = new TRUCE.MeshLambertMaterial( { color: 0xbcbcbc } );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.position.set( 0, - 1, 0 );
 				mesh.rotation.x = - Math.PI / 2;
 				mesh.receiveShadow = true;
@@ -141,9 +139,9 @@
 					geometry.scale( 0.0024, 0.0024, 0.0024 );
 					geometry.computeVertexNormals();
 
-					const material = new THREE.MeshLambertMaterial();
+					const material = new TRUCE.MeshLambertMaterial();
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.rotation.y = - Math.PI / 2;
 					mesh.position.y = 0.8;
 					mesh.castShadow = true;

@@ -1,9 +1,9 @@
-import * as THREE from 'truce';
-import { threejsLessonUtils } from './threejs-lesson-utils.js';
+import * as TRUCE from 'truce';
+import { truceLessonUtils } from './truce-lesson-utils.js';
 
 {
 
-	const loader = new THREE.TextureLoader();
+	const loader = new TRUCE.TextureLoader();
 
 	function loadTextureAndPromise( url ) {
 
@@ -32,11 +32,11 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 	function filterCube( scale, texture ) {
 
 		const size = 8;
-		const geometry = new THREE.BoxGeometry( size, size, size );
-		const material = new THREE.MeshBasicMaterial( {
+		const geometry = new TRUCE.BoxGeometry( size, size, size );
+		const material = new TRUCE.MeshBasicMaterial( {
 			map: texture || filterTexture,
 		} );
-		const mesh = new THREE.Mesh( geometry, material );
+		const mesh = new TRUCE.Mesh( geometry, material );
 		mesh.scale.set( scale, scale, scale );
 		return mesh;
 
@@ -45,21 +45,21 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 	function lowResCube( scale, pixelSize = 16 ) {
 
 		const mesh = filterCube( scale );
-		const renderTarget = new THREE.WebGLRenderTarget( 1, 1, {
-			magFilter: THREE.NearestFilter,
-			minFilter: THREE.NearestFilter,
+		const renderTarget = new TRUCE.WebGLRenderTarget( 1, 1, {
+			magFilter: TRUCE.NearestFilter,
+			minFilter: TRUCE.NearestFilter,
 		} );
 
-		const planeScene = new THREE.Scene();
+		const planeScene = new TRUCE.Scene();
 
-		const plane = new THREE.PlaneGeometry( 1, 1 );
-		const planeMaterial = new THREE.MeshBasicMaterial( {
+		const plane = new TRUCE.PlaneGeometry( 1, 1 );
+		const planeMaterial = new TRUCE.MeshBasicMaterial( {
 			map: renderTarget.texture,
 		} );
-		const planeMesh = new THREE.Mesh( plane, planeMaterial );
+		const planeMesh = new TRUCE.Mesh( plane, planeMaterial );
 		planeScene.add( planeMesh );
 
-		const planeCamera = new THREE.OrthographicCamera( 0, 1, 0, 1, - 1, 1 );
+		const planeCamera = new TRUCE.OrthographicCamera( 0, 1, 0, 1, - 1, 1 );
 		planeCamera.position.z = 1;
 
 		return {
@@ -124,10 +124,10 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 	}
 
-	threejsLessonUtils.init( {
-		threejsOptions: { antialias: false },
+	truceLessonUtils.init( {
+		truceOptions: { antialias: false },
 	} );
-	threejsLessonUtils.addDiagrams( {
+	truceLessonUtils.addDiagrams( {
 		filterCube: {
 			create() {
 
@@ -154,7 +154,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 				const texture = await filterTexturePromise;
 				const newTexture = texture.clone();
-				newTexture.magFilter = THREE.NearestFilter;
+				newTexture.magFilter = TRUCE.NearestFilter;
 				newTexture.needsUpdate = true;
 				return filterCube( 1, newTexture );
 
@@ -165,7 +165,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 				const texture = await filterTexturePromise;
 				const newTexture = texture.clone();
-				newTexture.magFilter = THREE.LinearFilter;
+				newTexture.magFilter = TRUCE.LinearFilter;
 				newTexture.needsUpdate = true;
 				return filterCube( 1, newTexture );
 
@@ -175,12 +175,12 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 			async create( props ) {
 
 				const { scene, camera, renderInfo } = props;
-				scene.background = new THREE.Color( 'black' );
+				scene.background = new TRUCE.Color( 'black' );
 				camera.far = 150;
 				const texture = await filterTexturePromise;
-				const root = new THREE.Object3D();
+				const root = new TRUCE.Object3D();
 				const depth = 50;
-				const plane = new THREE.PlaneGeometry( 1, depth );
+				const plane = new TRUCE.PlaneGeometry( 1, depth );
 				const mipmap = [];
 				const numMips = 7;
 				for ( let i = 0; i < numMips; ++ i ) {
@@ -189,7 +189,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 				}
 
-				// Is this a design flaw in three.js?
+				// Is this a design flaw in Truce?
 				// AFAIK there's no way to clone a texture really
 				// Textures can share an image and I guess deep down
 				// if the image is the same they might share a WebGLTexture
@@ -200,33 +200,33 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				// PlatformTexture or something?
 
 				const meshInfos = [
-					{ x: - 1, y: 1, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter },
-					{ x: 0, y: 1, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter },
-					{ x: 1, y: 1, minFilter: THREE.NearestMipmapNearestFilter, magFilter: THREE.LinearFilter },
-					{ x: - 1, y: - 1, minFilter: THREE.NearestMipmapLinearFilter, magFilter: THREE.LinearFilter },
-					{ x: 0, y: - 1, minFilter: THREE.LinearMipmapNearestFilter, magFilter: THREE.LinearFilter },
-					{ x: 1, y: - 1, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter },
+					{ x: - 1, y: 1, minFilter: TRUCE.NearestFilter, magFilter: TRUCE.NearestFilter },
+					{ x: 0, y: 1, minFilter: TRUCE.LinearFilter, magFilter: TRUCE.LinearFilter },
+					{ x: 1, y: 1, minFilter: TRUCE.NearestMipmapNearestFilter, magFilter: TRUCE.LinearFilter },
+					{ x: - 1, y: - 1, minFilter: TRUCE.NearestMipmapLinearFilter, magFilter: TRUCE.LinearFilter },
+					{ x: 0, y: - 1, minFilter: TRUCE.LinearMipmapNearestFilter, magFilter: TRUCE.LinearFilter },
+					{ x: 1, y: - 1, minFilter: TRUCE.LinearMipmapLinearFilter, magFilter: TRUCE.LinearFilter },
 				].map( ( info ) => {
 
 					const copyTexture = texture.clone();
 					copyTexture.minFilter = info.minFilter;
 					copyTexture.magFilter = info.magFilter;
-					copyTexture.wrapT = THREE.RepeatWrapping;
+					copyTexture.wrapT = TRUCE.RepeatWrapping;
 					copyTexture.repeat.y = depth;
 					copyTexture.needsUpdate = true;
 
-					const mipTexture = new THREE.CanvasTexture( mipmap[ 0 ] );
+					const mipTexture = new TRUCE.CanvasTexture( mipmap[ 0 ] );
 					mipTexture.mipmaps = mipmap;
 					mipTexture.minFilter = info.minFilter;
 					mipTexture.magFilter = info.magFilter;
-					mipTexture.wrapT = THREE.RepeatWrapping;
+					mipTexture.wrapT = TRUCE.RepeatWrapping;
 					mipTexture.repeat.y = depth;
 
-					const material = new THREE.MeshBasicMaterial( {
+					const material = new TRUCE.MeshBasicMaterial( {
 						map: copyTexture,
 					} );
 
-					const mesh = new THREE.Mesh( plane, material );
+					const mesh = new TRUCE.Mesh( plane, material );
 					mesh.rotation.x = Math.PI * .5 * info.y;
 					mesh.position.x = info.x * 1.5;
 					mesh.position.y = info.y;

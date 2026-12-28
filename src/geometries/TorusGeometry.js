@@ -6,9 +6,9 @@ import { Vector3 } from '../math/Vector3.js';
  * A geometry class for representing an torus.
  *
  * ```js
- * const geometry = new THREE.TorusGeometry( 10, 3, 16, 100 );
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const torus = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.TorusGeometry( 10, 3, 16, 100 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const torus = new TRUCE.Mesh( geometry, material );
  * scene.add( torus );
  * ```
  *

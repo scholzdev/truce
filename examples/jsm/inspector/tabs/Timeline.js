@@ -813,7 +813,7 @@ class Timeline extends Tab {
 		const url = URL.createObjectURL( blob );
 		const a = document.createElement( 'a' );
 		a.href = url;
-		a.download = 'threejs-timeline.json';
+		a.download = 'truce-timeline.json';
 		a.click();
 		URL.revokeObjectURL( url );
 

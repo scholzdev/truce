@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js loader - 3d tiles + clouds</title>
+		<title>Truce loader - 3d tiles + clouds</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js loader - 3d tiles + clouds">
+		<meta property="og:title" content="Truce loader - 3d tiles + clouds">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_3dtiles.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_3dtiles.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -37,7 +35,7 @@
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> -
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> -
 			<a href="https://github.com/NASA-AMMOS/3DTilesRendererJS" target="_blank" rel="noopener">3d-tiles-renderer</a> +
 			<a href="https://github.com/takram-design-engineering/three-geospatial" target="_blank" rel="noopener">three-clouds</a><br/>
 			<a href="https://developers.google.com/maps/documentation/tile/3d-tiles" target="_blank" rel="noopener">Google Photorealistic Tiles</a> token courtesy of <a href="https://ion.cesium.com/" target="_blank" rel="noopener">Cesium Ion</a>.<br/>
@@ -53,10 +51,10 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/",
 
-					"three": "../build/three.module.js",
+					"three": "../build/truce.module.js",
 					"three/addons/": "./jsm/",
 					"three/examples/": "./",
 					"3d-tiles-renderer": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.4.27/build/index.js",
@@ -75,7 +73,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { DRACOLoader, DRACO_GLTF_CONFIG } from 'truce/addons/loaders/DRACOLoader.js';
 			import { TileCreasedNormalsPlugin } from 'truce/addons/misc/TileCreasedNormalsPlugin.js';
 			import { TilesRenderer, GlobeControls, CAMERA_FRAME } from '3d-tiles-renderer';
@@ -96,7 +94,7 @@
 			import { STBNLoader, DEFAULT_STBN_URL } from '@takram/three-geospatial';
 			import { DitheringEffect, LensFlareEffect } from '@takram/three-geospatial-effects';
 
-			// Ion key provided by Cesium for use on threejs.org
+			// Ion key provided by Cesium for use on Truce.org
 			// A personal Cesium Ion key can be used for development.
 			const ION_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiMTFiZTRmZS1mMWIxLTQ5YzYtYjA4Zi0xYTE0MjFmYzQ5OGYiLCJpZCI6MjY3NzgzLCJpYXQiOjE3MzY0NzQxMDh9.ppGPgpse1lq7QeNyljX7THUyK5w1x_4HksSHSlhe5sY';
 
@@ -110,16 +108,16 @@
 			async function init() {
 
 				// camera
-				camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 10, 1e6 );
+				camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 10, 1e6 );
 
 				// scene
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// renderer
-				renderer = new THREE.WebGLRenderer( { outputBufferType: THREE.HalfFloatType } );
+				renderer = new TRUCE.WebGLRenderer( { outputBufferType: TRUCE.HalfFloatType } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.AgXToneMapping;
+				renderer.toneMapping = TRUCE.AgXToneMapping;
 				renderer.toneMappingExposure = 10;
 				document.body.appendChild( renderer.domElement );
 
@@ -170,7 +168,7 @@
 				renderer.domElement.addEventListener( 'wheel', enableAdjustHeight );
 
 				// sun direction
-				const sunDirection = new THREE.Vector3();
+				const sunDirection = new TRUCE.Vector3();
 				const params = { hourUTC: 0 }; // 0:00 UTC = 9:00 AM Tokyo
 
 				function updateSunDirection() {
@@ -219,7 +217,7 @@
 					constructor( pass ) {
 
 						// pmndrs passes only know whether they need depth after initialization
-						pass.initialize( renderer, false, THREE.HalfFloatType );
+						pass.initialize( renderer, false, TRUCE.HalfFloatType );
 
 						this.pass = pass;
 						this.needsSwap = pass.needsSwap !== false;
@@ -270,17 +268,17 @@
 				Object.assign( clouds, textures );
 
 				// load cloud textures
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				function loadCloudTexture( url, property ) {
 
 					textureLoader.load( url, ( texture ) => {
 
-						texture.minFilter = THREE.LinearMipMapLinearFilter;
-						texture.magFilter = THREE.LinearFilter;
-						texture.wrapS = THREE.RepeatWrapping;
-						texture.wrapT = THREE.RepeatWrapping;
-						texture.colorSpace = THREE.NoColorSpace;
+						texture.minFilter = TRUCE.LinearMipMapLinearFilter;
+						texture.magFilter = TRUCE.LinearFilter;
+						texture.wrapS = TRUCE.RepeatWrapping;
+						texture.wrapT = TRUCE.RepeatWrapping;
+						texture.colorSpace = TRUCE.NoColorSpace;
 						texture.needsUpdate = true;
 						clouds[ property ] = texture;
 
@@ -296,14 +294,14 @@
 					fetch( url ).then( res => res.arrayBuffer() ).then( buffer => {
 
 						const data = new Uint8Array( buffer );
-						const texture = new THREE.Data3DTexture( data, size, size, size );
-						texture.format = THREE.RedFormat;
-						texture.minFilter = THREE.LinearFilter;
-						texture.magFilter = THREE.LinearFilter;
-						texture.wrapS = THREE.RepeatWrapping;
-						texture.wrapT = THREE.RepeatWrapping;
-						texture.wrapR = THREE.RepeatWrapping;
-						texture.colorSpace = THREE.NoColorSpace;
+						const texture = new TRUCE.Data3DTexture( data, size, size, size );
+						texture.format = TRUCE.RedFormat;
+						texture.minFilter = TRUCE.LinearFilter;
+						texture.magFilter = TRUCE.LinearFilter;
+						texture.wrapS = TRUCE.RepeatWrapping;
+						texture.wrapT = TRUCE.RepeatWrapping;
+						texture.wrapR = TRUCE.RepeatWrapping;
+						texture.colorSpace = TRUCE.NoColorSpace;
 						texture.needsUpdate = true;
 						clouds[ property ] = texture;
 

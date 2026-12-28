@@ -1,29 +1,29 @@
-import * as THREE from 'https://cdn.skypack.dev/three@0.136.0/build/three.module.js';
+import * as TRUCE from 'https://cdn.skypack.dev/three@0.136.0/build/three.module.js';
 import { OrbitControls } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/controls/OrbitControls.js';
 
 export function init( data ) {
 
 	const { canvas, inputElement } = data;
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 75;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 100;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 4;
 
 	const controls = new OrbitControls( camera, inputElement );
 	controls.target.set( 0, 0, 0 );
 	controls.update();
 
-	const scene = new THREE.Scene();
+	const scene = new TRUCE.Scene();
 
 	{
 
 		const color = 0xFFFFFF;
 		const intensity = 1;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( - 1, 2, 4 );
 		scene.add( light );
 
@@ -32,15 +32,15 @@ export function init( data ) {
 	const boxWidth = 1;
 	const boxHeight = 1;
 	const boxDepth = 1;
-	const geometry = new THREE.BoxGeometry( boxWidth, boxHeight, boxDepth );
+	const geometry = new TRUCE.BoxGeometry( boxWidth, boxHeight, boxDepth );
 
 	function makeInstance( geometry, color, x ) {
 
-		const material = new THREE.MeshPhongMaterial( {
+		const material = new TRUCE.MeshPhongMaterial( {
 			color,
 		} );
 
-		const cube = new THREE.Mesh( geometry, material );
+		const cube = new TRUCE.Mesh( geometry, material );
 		scene.add( cube );
 
 		cube.position.x = x;
@@ -59,7 +59,7 @@ export function init( data ) {
 
 		constructor() {
 
-			this.raycaster = new THREE.Raycaster();
+			this.raycaster = new TRUCE.Raycaster();
 			this.pickedObject = null;
 			this.pickedObjectSavedColor = 0;
 

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - async node compilation</title>
+		<title>Truce webgpu - async node compilation</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - async node compilation">
+		<meta property="og:title" content="Truce webgpu - async node compilation">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compile_async.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compile_async.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			#stats {
@@ -31,10 +29,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Async Node Compilation</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Async Node Compilation</span>
 			</div>
 
 			<small id="description">NodeMaterial shaders compile asynchronously without blocking the render loop. Animation stays smooth while <span id="materialCount">256</span> unique TSL materials build in the background.</small>
@@ -50,9 +48,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -60,7 +58,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { uv, float, vec3, hash, mx_noise_vec3, mx_worley_noise_vec3, mx_cell_noise_float, mx_fractal_noise_vec3 } from 'truce/tsl';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -115,7 +113,7 @@
 				// Orthographic camera
 				const aspect = window.innerWidth / window.innerHeight;
 				const frustumSize = 20;
-				camera = new THREE.OrthographicCamera(
+				camera = new TRUCE.OrthographicCamera(
 					frustumSize * aspect / - 2,
 					frustumSize * aspect / 2,
 					frustumSize / 2,
@@ -126,18 +124,18 @@
 				camera.position.set( 0, 0, 20 );
 				camera.lookAt( 0, 0, 0 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x111111 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x111111 );
 
 				// Create animated sphere
-				const sphereGeometry = new THREE.SphereGeometry( 0.5, 32, 32 );
-				const sphereMaterial = new THREE.MeshNormalMaterial();
-				sphere = new THREE.Mesh( sphereGeometry, sphereMaterial );
+				const sphereGeometry = new TRUCE.SphereGeometry( 0.5, 32, 32 );
+				const sphereMaterial = new TRUCE.MeshNormalMaterial();
+				sphere = new TRUCE.Mesh( sphereGeometry, sphereMaterial );
 				sphere.zLayer = 0;
 				scene.add( sphere );
 
 				// Renderer
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -172,7 +170,7 @@
 
 			function createUniqueMaterial( index ) {
 
-				const material = new THREE.MeshBasicNodeMaterial();
+				const material = new TRUCE.MeshBasicNodeMaterial();
 
 				const seed = float( index * 0.1 + 1.0 );
 				const scale = float( ( index % 5 ) + 2.0 );
@@ -216,16 +214,16 @@
 
 			async function addMeshes( mode ) {
 
-				const geometry = new THREE.PlaneGeometry( 0.9, 0.9 );
+				const geometry = new TRUCE.PlaneGeometry( 0.9, 0.9 );
 				const startX = - ( GRID_SIZE - 1 ) / 2;
 				const startY = - ( GRID_SIZE - 1 ) / 2;
 
-				meshGroup = new THREE.Group();
+				meshGroup = new TRUCE.Group();
 
 				for ( let i = 0; i < MESH_COUNT; i ++ ) {
 
 					const material = createUniqueMaterial( i );
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 
 					const col = i % GRID_SIZE;
 					const row = Math.floor( i / GRID_SIZE );

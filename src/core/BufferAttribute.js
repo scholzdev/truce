@@ -33,7 +33,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( Array.isArray( array ) ) {
 
-			throw new TypeError( 'THREE.BufferAttribute: array should be a Typed Array.' );
+			throw new TypeError( 'TRUCE.BufferAttribute: array should be a Typed Array.' );
 
 		}
 

@@ -217,7 +217,7 @@ class StandardDrawingPipeline {
 
 		if ( trees.size > 20 ) lines.push( `- and ${ trees.size - 20 } more` );
 
-		throw new Error( `THREE.WebGPURenderer: ${ count === 1 ? '1 object has' : count + ' objects have' } no zLayer, so nothing was drawn:\n${ lines.join( '\n' ) }\nSet object.zLayer = 0, once on the root of a group or loaded model (gltf.scene.zLayer = 0): children take it over, but not from the Scene. A surface that lies on another one needs a higher number, also as its child: wall.zLayer = 0, poster.zLayer = 1. This is not object.layers, which decides what a camera sees.` );
+		throw new Error( `TRUCE.WebGPURenderer: ${ count === 1 ? '1 object has' : count + ' objects have' } no zLayer, so nothing was drawn:\n${ lines.join( '\n' ) }\nSet object.zLayer = 0, once on the root of a group or loaded model (gltf.scene.zLayer = 0): children take it over, but not from the Scene. A surface that lies on another one needs a higher number, also as its child: wall.zLayer = 0, poster.zLayer = 1. This is not object.layers, which decides what a camera sees.` );
 
 	}
 
@@ -350,7 +350,7 @@ class StandardDrawingPipeline {
 
 			} else if ( object.isLineLoop ) {
 
-				throw new Error( `THREE.WebGPURenderer: A LineLoop can't be drawn: ${ describeObject( object ) }. Use a Line whose last point is the first one again, or LineSegments.` );
+				throw new Error( `TRUCE.WebGPURenderer: A LineLoop can't be drawn: ${ describeObject( object ) }. Use a Line whose last point is the first one again, or LineSegments.` );
 
 			} else if ( object.isMesh || object.isLine || object.isPoints ) {
 
@@ -386,7 +386,7 @@ class StandardDrawingPipeline {
 
 							} else if ( groupMaterial === undefined ) {
 
-								throw new RenderError( `THREE.WebGPURenderer: A group of the geometry needs the material ${ group.materialIndex }, but the object only has ${ material.length }. Use null if it must not be drawn.`, `\nObject: ${ describeObject( object ) }` );
+								throw new RenderError( `TRUCE.WebGPURenderer: A group of the geometry needs the material ${ group.materialIndex }, but the object only has ${ material.length }. Use null if it must not be drawn.`, `\nObject: ${ describeObject( object ) }` );
 
 							}
 
@@ -394,7 +394,7 @@ class StandardDrawingPipeline {
 
 						if ( groups.length === 0 ) {
 
-							throw new RenderError( 'THREE.WebGPURenderer: An object with several materials needs a geometry with groups, see geometry.addGroup().', `\nObject: ${ describeObject( object ) }` );
+							throw new RenderError( 'TRUCE.WebGPURenderer: An object with several materials needs a geometry with groups, see geometry.addGroup().', `\nObject: ${ describeObject( object ) }` );
 
 						}
 

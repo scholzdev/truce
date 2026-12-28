@@ -470,7 +470,7 @@ class Textures extends DataMap {
 
 			if ( texture.isVideoTexture && ColorManagement.enabled === true && ColorManagement.getTransfer( texture.colorSpace ) !== SRGBTransfer ) {
 
-				throw new Error( `THREE.Renderer: The video texture${ texture.name ? ` "${ texture.name }"` : '' } needs colorSpace = SRGBColorSpace, because the colors of videos are encoded like that.` );
+				throw new Error( `TRUCE.Renderer: The video texture${ texture.name ? ` "${ texture.name }"` : '' } needs colorSpace = SRGBColorSpace, because the colors of videos are encoded like that.` );
 
 			}
 
@@ -569,7 +569,7 @@ class Textures extends DataMap {
 
 		if ( image === undefined || image === null ) {
 
-			throw new Error( `THREE.Renderer: ${ name } has needsUpdate = true, but no image.` );
+			throw new Error( `TRUCE.Renderer: ${ name } has needsUpdate = true, but no image.` );
 
 		}
 
@@ -577,13 +577,13 @@ class Textures extends DataMap {
 
 			if ( part.complete === false ) {
 
-				throw new Error( `THREE.Renderer: ${ name } has needsUpdate = true, but its image is not loaded yet. Set it when the image is loaded, or use a TextureLoader.` );
+				throw new Error( `TRUCE.Renderer: ${ name } has needsUpdate = true, but its image is not loaded yet. Set it when the image is loaded, or use a TextureLoader.` );
 
 			}
 
 			if ( part.complete === true && part.naturalWidth === 0 ) {
 
-				throw new Error( `THREE.Renderer: ${ name } has an image that could not be loaded: ${ part.src }` );
+				throw new Error( `TRUCE.Renderer: ${ name } has an image that could not be loaded: ${ part.src }` );
 
 			}
 
@@ -591,7 +591,7 @@ class Textures extends DataMap {
 
 		if ( texture.isCubeTexture === true && texture.images.length !== 6 ) {
 
-			throw new Error( `THREE.Renderer: ${ name } is a cube texture, so it needs 6 images, but it has ${ texture.images.length }.` );
+			throw new Error( `TRUCE.Renderer: ${ name } is a cube texture, so it needs 6 images, but it has ${ texture.images.length }.` );
 
 		}
 

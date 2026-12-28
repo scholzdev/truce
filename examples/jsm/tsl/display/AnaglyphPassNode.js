@@ -278,7 +278,7 @@ const ANAGLYPH_MATRICES = {
  * perception with zero parallax at the plane distance.
  *
  * @augments StereoCompositePassNode
- * @three_import import { anaglyphPass, AnaglyphAlgorithm, AnaglyphColorMode } from 'truce/addons/tsl/display/AnaglyphPassNode.js';
+ * @truce_import import { anaglyphPass, AnaglyphAlgorithm, AnaglyphColorMode } from 'truce/addons/tsl/display/AnaglyphPassNode.js';
  */
 class AnaglyphPassNode extends StereoCompositePassNode {
 

@@ -235,7 +235,7 @@ function raycastScreenSpace( lineSegments, camera, intersects ) {
  * import the class from `lines/LineSegments2.js`.
  *
  * @augments Mesh
- * @three_import import { LineSegments2 } from 'truce/addons/lines/webgpu/LineSegments2.js';
+ * @truce_import import { LineSegments2 } from 'truce/addons/lines/webgpu/LineSegments2.js';
  */
 class LineSegments2 extends Mesh {
 

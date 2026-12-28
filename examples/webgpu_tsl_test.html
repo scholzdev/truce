@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - tsl test</title>
+		<title>Truce webgpu - tsl test</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - tsl test">
+		<meta property="og:title" content="Truce webgpu - tsl test">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_tsl_test.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_tsl_test.jpg">
 		<style>
 			:root {
 				--background: #111;
@@ -196,8 +194,8 @@
 
 		<script type="module">
 
-			import * as THREE from '../src/Three.WebGPU.js';
-			import * as TSL from '../src/Three.TSL.js';
+			import * as TRUCE from '../src/Truce.WebGPU.js';
+			import * as TSL from '../src/Truce.TSL.js';
 
 			import { cases } from '../test/unit/tsl/cases.js';
 			import { generateCode } from '../test/unit/tsl/code.js';
@@ -208,7 +206,7 @@
 
 			const scope = {};
 
-			for ( const module of [ THREE, TSL ] ) {
+			for ( const module of [ TRUCE, TSL ] ) {
 
 				for ( const key of Object.keys( module ) ) {
 

@@ -10,7 +10,7 @@ import { sunShadow } from './SunShadowNode.js';
  * ```
  *
  * @augments AnalyticLightNode
- * @three_import import { SunLightNode } from 'truce/addons/lights/SunLightNode.js';
+ * @truce_import import { SunLightNode } from 'truce/addons/lights/SunLightNode.js';
  */
 class SunLightNode extends AnalyticLightNode {
 

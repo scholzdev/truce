@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>three.js webgl - instancing - performance</title>
+	<title>Truce webgl - instancing - performance</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - instancing - performance">
+		<meta property="og:title" content="Truce webgl - instancing - performance">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_instancing_performance.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_instancing_performance.jpg">
 	<link type="text/css" rel="stylesheet" href="main.css">
 	<style>
 		#info {
@@ -24,7 +22,7 @@
 
 	<div id="info">
 
-		<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - instancing - performance
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - instancing - performance
 
 	</div>
 
@@ -33,14 +31,14 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"truce": "../build/three.module.js",
+				"truce": "../build/truce.module.js",
 				"truce/addons/": "./jsm/"
 			}
 		}
 	</script>
 
 	<script type="module">
-		import * as THREE from 'truce';
+		import * as TRUCE from 'truce';
 
 		import Stats from 'truce/addons/libs/stats.module.js';
 		import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -95,9 +93,9 @@
 
 		const randomizeMatrix = function () {
 
-			const position = new THREE.Vector3();
-			const quaternion = new THREE.Quaternion();
-			const scale = new THREE.Vector3();
+			const position = new TRUCE.Vector3();
+			const quaternion = new TRUCE.Quaternion();
+			const scale = new TRUCE.Vector3();
 
 			return function ( matrix ) {
 
@@ -120,11 +118,11 @@
 			clean();
 
 			// make instances
-			new THREE.BufferGeometryLoader()
+			new TRUCE.BufferGeometryLoader()
 				.setPath( 'models/json/' )
 				.load( 'suzanne_buffergeometry.json', function ( geometry ) {
 
-					material = new THREE.MeshNormalMaterial();
+					material = new TRUCE.MeshNormalMaterial();
 
 					geometry.computeVertexNormals();
 
@@ -154,8 +152,8 @@
 
 		function makeInstanced( geometry ) {
 
-			const matrix = new THREE.Matrix4();
-			const mesh = new THREE.InstancedMesh( geometry, material, api.count );
+			const matrix = new TRUCE.Matrix4();
+			const mesh = new TRUCE.InstancedMesh( geometry, material, api.count );
 
 			for ( let i = 0; i < api.count; i ++ ) {
 
@@ -182,7 +180,7 @@
 		function makeMerged( geometry ) {
 
 			const geometries = [];
-			const matrix = new THREE.Matrix4();
+			const matrix = new TRUCE.Matrix4();
 
 			for ( let i = 0; i < api.count; i ++ ) {
 
@@ -197,7 +195,7 @@
 
 			const mergedGeometry = BufferGeometryUtils.mergeGeometries( geometries );
 
-			scene.add( new THREE.Mesh( mergedGeometry, material ) );
+			scene.add( new TRUCE.Mesh( mergedGeometry, material ) );
 
 			//
 
@@ -212,13 +210,13 @@
 
 		function makeNaive( geometry ) {
 
-			const matrix = new THREE.Matrix4();
+			const matrix = new TRUCE.Matrix4();
 
 			for ( let i = 0; i < api.count; i ++ ) {
 
 				randomizeMatrix( matrix );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.applyMatrix4( matrix );
 
 				scene.add( mesh );
@@ -245,12 +243,12 @@
 
 			// camera
 
-			camera = new THREE.PerspectiveCamera( 70, width / height, 1, 100 );
+			camera = new TRUCE.PerspectiveCamera( 70, width / height, 1, 100 );
 			camera.position.z = 30;
 
 			// renderer
 
-			renderer = new THREE.WebGLRenderer( { antialias: true } );
+			renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( width, height );
 			renderer.setAnimationLoop( animate );
@@ -259,8 +257,8 @@
 
 			// scene
 
-			scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0xffffff );
+			scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0xffffff );
 
 			// controls
 

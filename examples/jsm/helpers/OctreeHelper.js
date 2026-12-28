@@ -14,7 +14,7 @@ import {
  * ```
  *
  * @augments LineSegments
- * @three_import import { OctreeHelper } from 'truce/addons/helpers/OctreeHelper.js';
+ * @truce_import import { OctreeHelper } from 'truce/addons/helpers/OctreeHelper.js';
  */
 class OctreeHelper extends LineSegments {
 

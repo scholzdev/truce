@@ -78,7 +78,7 @@ export const blendOverlay = /*@__PURE__*/ Fn( ( [ base, blend ] ) => {
 }, { base: 'vec3', blend: 'vec3', return: 'vec3' } );
 
 /**
- * This function blends two color based on their alpha values by replicating the behavior of `THREE.NormalBlending`.
+ * This function blends two color based on their alpha values by replicating the behavior of `TRUCE.NormalBlending`.
  * It assumes both input colors have non-premultiplied alpha.
  *
  * @tsl

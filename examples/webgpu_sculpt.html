@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - sculpt</title>
+		<title>Truce webgpu - sculpt</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 		<link type="text/css" rel="stylesheet" href="example.css">
@@ -12,10 +12,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Sculpt</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Sculpt</span>
 			</div>
 
 			<small>
@@ -26,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
@@ -48,12 +48,12 @@
 			let cursorGroup, cursorRing, cursorDot, cursorMaterial;
 			let releasedPointerId = null;
 
-			const _normal = new THREE.Vector3();
-			const _normalMatrix = new THREE.Matrix3();
-			const _forward = new THREE.Vector3( 0, 0, 1 );
-			const _pointer = new THREE.Vector2();
-			const _mouse = new THREE.Vector3();
-			const _mouseOffset = new THREE.Vector3();
+			const _normal = new TRUCE.Vector3();
+			const _normalMatrix = new TRUCE.Matrix3();
+			const _forward = new TRUCE.Vector3( 0, 0, 1 );
+			const _pointer = new TRUCE.Vector2();
+			const _mouse = new TRUCE.Vector3();
+			const _mouseOffset = new TRUCE.Vector3();
 			const cursorDotRadius = 2.5;
 
 			const link = document.createElement( 'a' );
@@ -95,7 +95,7 @@
 
 				// Renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -105,35 +105,35 @@
 
 				// Scene
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x222222 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x222222 );
 
 				// Camera
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 0, 0, 4 );
 
 				// Lights
 
-				scene.add( new THREE.AmbientLight( 0x404040 ) );
+				scene.add( new TRUCE.AmbientLight( 0x404040 ) );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 2.0 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 2.0 );
 				dirLight.position.set( 1, 1.5, 2 );
 				scene.add( dirLight );
 
-				const dirLight2 = new THREE.DirectionalLight( 0x88aaff, 0.5 );
+				const dirLight2 = new TRUCE.DirectionalLight( 0x88aaff, 0.5 );
 				dirLight2.position.set( - 1, - 0.5, - 1 );
 				scene.add( dirLight2 );
 
 				// Mesh
 
-				const geometry = new THREE.IcosahedronGeometry( 1, 50 );
-				const material = new THREE.MeshStandardMaterial( {
+				const geometry = new TRUCE.IcosahedronGeometry( 1, 50 );
+				const material = new TRUCE.MeshStandardMaterial( {
 					color: 0xcc6644,
 					roughness: 0.4,
 					metalness: 0.1
 				} );
-				mesh = new THREE.Mesh( geometry, material );
+				mesh = new TRUCE.Mesh( geometry, material );
 				mesh.zLayer = 0;
 				scene.add( mesh );
 
@@ -267,17 +267,17 @@
 
 				// Cursor
 
-				cursorMaterial = new THREE.MeshBasicMaterial( {
+				cursorMaterial = new TRUCE.MeshBasicMaterial( {
 					color: 0xcc0000,
-					side: THREE.DoubleSide,
+					side: TRUCE.DoubleSide,
 					depthTest: false,
 					depthWrite: false
 				} );
 
-				cursorRing = new THREE.Mesh( new THREE.RingGeometry( 0.95, 1, 48 ), cursorMaterial );
-				cursorDot = new THREE.Mesh( new THREE.CircleGeometry( 1, 16 ), cursorMaterial );
+				cursorRing = new TRUCE.Mesh( new TRUCE.RingGeometry( 0.95, 1, 48 ), cursorMaterial );
+				cursorDot = new TRUCE.Mesh( new TRUCE.CircleGeometry( 1, 16 ), cursorMaterial );
 
-				cursorGroup = new THREE.Group();
+				cursorGroup = new TRUCE.Group();
 				cursorGroup.add( cursorRing );
 				cursorGroup.add( cursorDot );
 				cursorGroup.visible = false;

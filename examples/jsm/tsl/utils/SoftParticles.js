@@ -2,7 +2,7 @@ import { Fn, float, positionView, viewportDepthTexture, depthToViewZ, cameraNear
 
 /**
  * @module SoftParticles
- * @three_import import { softParticles } from 'truce/addons/tsl/utils/SoftParticles.js';
+ * @truce_import import { softParticles } from 'truce/addons/tsl/utils/SoftParticles.js';
  */
 
 /**

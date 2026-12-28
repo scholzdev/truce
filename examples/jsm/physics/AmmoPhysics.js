@@ -2,7 +2,7 @@ const AMMO_PATH = 'https://cdn.jsdelivr.net/gh/kripken/ammo.js@79190a1f03845794b
 
 /**
  * @classdesc Can be used to include Ammo.js as a Physics engine into
- * `three.js` apps. The API can be initialized via:
+ * `Truce` apps. The API can be initialized via:
  * ```js
  * const physics = await AmmoPhysics();
  * ```
@@ -12,7 +12,7 @@ const AMMO_PATH = 'https://cdn.jsdelivr.net/gh/kripken/ammo.js@79190a1f03845794b
  * @name AmmoPhysics
  * @class
  * @hideconstructor
- * @three_import import { AmmoPhysics } from 'truce/addons/physics/AmmoPhysics.js';
+ * @truce_import import { AmmoPhysics } from 'truce/addons/physics/AmmoPhysics.js';
  */
 async function AmmoPhysics() {
 

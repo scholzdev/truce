@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - canvas texture</title>
+		<title>Truce webgl - materials - canvas texture</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - canvas texture">
+		<meta property="og:title" content="Truce webgl - materials - canvas texture">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_texture_canvas.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_texture_canvas.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			#drawing-canvas {
@@ -24,7 +22,7 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl - canvas as a texture
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl - canvas as a texture
 			<div>click and draw in the white box</div>
 		</div>
 		<canvas id="drawing-canvas" height="128" width="128"></canvas>
@@ -32,7 +30,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -40,27 +38,27 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			let camera, scene, renderer, mesh, material;
-			const drawStartPos = new THREE.Vector2();
+			const drawStartPos = new TRUCE.Vector2();
 
 			init();
 			setupCanvasDrawing();
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 2000 );
 				camera.position.z = 500;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				material = new THREE.MeshBasicMaterial();
+				material = new TRUCE.MeshBasicMaterial();
 
-				mesh = new THREE.Mesh( new THREE.BoxGeometry( 200, 200, 200 ), material );
+				mesh = new TRUCE.Mesh( new TRUCE.BoxGeometry( 200, 200, 200 ), material );
 				scene.add( mesh );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -86,7 +84,7 @@
 
 				// set canvas as material.map (this could be done to any map, bump, displacement etc.)
 
-				material.map = new THREE.CanvasTexture( drawingCanvas );
+				material.map = new TRUCE.CanvasTexture( drawingCanvas );
 
 				// set the variable to keep track of when to draw
 

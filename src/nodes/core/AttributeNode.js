@@ -16,7 +16,7 @@ const _hints = {
  * @param {string} name - The name of the attribute.
  * @return {string} The message.
  */
-export const getMissingAttributeMessage = ( name ) => `THREE.AttributeNode: The shader needs the vertex attribute "${ name }", but the geometry has no attribute "${ name }". ${ _hints[ name ] || 'Add it with geometry.setAttribute().' }`;
+export const getMissingAttributeMessage = ( name ) => `TRUCE.AttributeNode: The shader needs the vertex attribute "${ name }", but the geometry has no attribute "${ name }". ${ _hints[ name ] || 'Add it with geometry.setAttribute().' }`;
 
 /**
  * Base class for representing shader attributes as nodes.
@@ -161,7 +161,7 @@ class AttributeNode extends Node {
 
 		if ( builder.geometry === null ) {
 
-			throw new NodeError( `THREE.AttributeNode: A compute shader has no vertex attribute "${ attributeName }". Use a storage buffer, for example with storage( geometry.attributes.${ attributeName } ).`, this.stackTrace );
+			throw new NodeError( `TRUCE.AttributeNode: A compute shader has no vertex attribute "${ attributeName }". Use a storage buffer, for example with storage( geometry.attributes.${ attributeName } ).`, this.stackTrace );
 
 		}
 

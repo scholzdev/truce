@@ -1,12 +1,12 @@
-import * as THREE from 'truce';
-import { threejsLessonUtils } from './threejs-lesson-utils.js';
+import * as TRUCE from 'truce';
+import { truceLessonUtils } from './truce-lesson-utils.js';
 
 {
 
 	function makeSphere( widthDivisions, heightDivisions ) {
 
 		const radius = 7;
-		return new THREE.SphereGeometry( radius, widthDivisions, heightDivisions );
+		return new TRUCE.SphereGeometry( radius, widthDivisions, heightDivisions );
 
 	}
 
@@ -30,12 +30,12 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 		const widthDivisions = 12;
 		const heightDivisions = 9;
-		const geometry = new THREE.SphereGeometry( radius, widthDivisions, heightDivisions );
-		const material = new THREE.MeshPhongMaterial( {
+		const geometry = new TRUCE.SphereGeometry( radius, widthDivisions, heightDivisions );
+		const material = new TRUCE.MeshPhongMaterial( {
 			flatShading,
 			color: 'hsl(300,50%,50%)',
 		} );
-		return new THREE.Mesh( geometry, material );
+		return new TRUCE.Mesh( geometry, material );
 
 	}
 
@@ -47,7 +47,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 			...params,
 		} );
 		return {
-			obj3D: new THREE.Mesh( geometry, material ),
+			obj3D: new TRUCE.Mesh( geometry, material ),
 			trackball: lowPoly,
 		};
 
@@ -55,9 +55,9 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 	function sideExample( side ) {
 
-		const base = new THREE.Object3D();
+		const base = new TRUCE.Object3D();
 		const size = 6;
-		const geometry = new THREE.PlaneGeometry( size, size );
+		const geometry = new TRUCE.PlaneGeometry( size, size );
 		[
 			{ position: [ - 1, 0, 0 ], up: [ 0, 1, 0 ], },
 			{ position: [ 1, 0, 0 ], up: [ 0, - 1, 0 ], },
@@ -67,9 +67,9 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 			{ position: [ 0, 0, 1 ], up: [ - 1, 0, 0 ], },
 		].forEach( ( settings, ndx ) => {
 
-			const material = new THREE.MeshBasicMaterial( { side } );
+			const material = new TRUCE.MeshBasicMaterial( { side } );
 			material.color.setHSL( ndx / 6, .5, .5 );
-			const mesh = new THREE.Mesh( geometry, material );
+			const mesh = new TRUCE.Mesh( geometry, material );
 			mesh.up.set( ...settings.up );
 			mesh.lookAt( ...settings.position );
 			mesh.position.set( ...settings.position ).multiplyScalar( size * .75 );
@@ -85,7 +85,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		const numMetal = 5;
 		const numRough = 7;
 		const meshes = [];
-		const MatCtor = physical ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
+		const MatCtor = physical ? TRUCE.MeshPhysicalMaterial : TRUCE.MeshStandardMaterial;
 		const color = physical ? 'hsl(160,50%,50%)' : 'hsl(140,50%,50%)';
 		for ( let m = 0; m < numMetal; ++ m ) {
 
@@ -97,7 +97,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 					roughness: r / ( numRough - 1 ),
 					metalness: 1 - m / ( numMetal - 1 ),
 				} );
-				const mesh = new THREE.Mesh( highPolySphereGeometry, material );
+				const mesh = new TRUCE.Mesh( highPolySphereGeometry, material );
 				row.push( mesh );
 
 			}
@@ -154,7 +154,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 	}
 
-	threejsLessonUtils.addDiagrams( {
+	truceLessonUtils.addDiagrams( {
 		smoothShading: {
 			create() {
 
@@ -172,49 +172,49 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		MeshBasicMaterial: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshBasicMaterial );
+				return basicLambertPhongExample( TRUCE.MeshBasicMaterial );
 
 			},
 		},
 		MeshLambertMaterial: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshLambertMaterial );
+				return basicLambertPhongExample( TRUCE.MeshLambertMaterial );
 
 			},
 		},
 		MeshPhongMaterial: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshPhongMaterial );
+				return basicLambertPhongExample( TRUCE.MeshPhongMaterial );
 
 			},
 		},
 		MeshBasicMaterialLowPoly: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshBasicMaterial, true );
+				return basicLambertPhongExample( TRUCE.MeshBasicMaterial, true );
 
 			},
 		},
 		MeshLambertMaterialLowPoly: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshLambertMaterial, true );
+				return basicLambertPhongExample( TRUCE.MeshLambertMaterial, true );
 
 			},
 		},
 		MeshPhongMaterialLowPoly: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshPhongMaterial, true );
+				return basicLambertPhongExample( TRUCE.MeshPhongMaterial, true );
 
 			},
 		},
 		MeshPhongMaterialShininess0: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshPhongMaterial, false, {
+				return basicLambertPhongExample( TRUCE.MeshPhongMaterial, false, {
 					color: 'red',
 					shininess: 0,
 				} );
@@ -224,7 +224,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		MeshPhongMaterialShininess30: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshPhongMaterial, false, {
+				return basicLambertPhongExample( TRUCE.MeshPhongMaterial, false, {
 					color: 'red',
 					shininess: 30,
 				} );
@@ -234,7 +234,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		MeshPhongMaterialShininess150: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshPhongMaterial, false, {
+				return basicLambertPhongExample( TRUCE.MeshPhongMaterial, false, {
 					color: 'red',
 					shininess: 150,
 				} );
@@ -244,7 +244,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		MeshBasicMaterialCompare: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshBasicMaterial, false, {
+				return basicLambertPhongExample( TRUCE.MeshBasicMaterial, false, {
 					color: 'purple',
 				} );
 
@@ -253,7 +253,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		MeshLambertMaterialCompare: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshLambertMaterial, false, {
+				return basicLambertPhongExample( TRUCE.MeshLambertMaterial, false, {
 					color: 'black',
 					emissive: 'purple',
 				} );
@@ -263,7 +263,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		MeshPhongMaterialCompare: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshPhongMaterial, false, {
+				return basicLambertPhongExample( TRUCE.MeshPhongMaterial, false, {
 					color: 'black',
 					emissive: 'purple',
 					shininess: 0,
@@ -274,7 +274,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		MeshToonMaterial: {
 			create() {
 
-				return basicLambertPhongExample( THREE.MeshToonMaterial );
+				return basicLambertPhongExample( TRUCE.MeshToonMaterial );
 
 			},
 		},
@@ -382,11 +382,11 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const tubularSegments = 64;
 				const p = 2;
 				const q = 3;
-				const geometry = new THREE.TorusKnotGeometry( radius, tube, tubularSegments, radialSegments, p, q );
-				const material = new THREE.MeshDepthMaterial();
+				const geometry = new TRUCE.TorusKnotGeometry( radius, tube, tubularSegments, radialSegments, p, q );
+				const material = new TRUCE.MeshDepthMaterial();
 				camera.near = 7;
 				camera.far = 20;
-				return new THREE.Mesh( geometry, material );
+				return new TRUCE.Mesh( geometry, material );
 
 			},
 		},
@@ -399,23 +399,23 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const tubularSegments = 64;
 				const p = 2;
 				const q = 3;
-				const geometry = new THREE.TorusKnotGeometry( radius, tube, tubularSegments, radialSegments, p, q );
-				const material = new THREE.MeshNormalMaterial();
-				return new THREE.Mesh( geometry, material );
+				const geometry = new TRUCE.TorusKnotGeometry( radius, tube, tubularSegments, radialSegments, p, q );
+				const material = new TRUCE.MeshNormalMaterial();
+				return new TRUCE.Mesh( geometry, material );
 
 			},
 		},
 		sideDefault: {
 			create() {
 
-				return sideExample( THREE.FrontSide );
+				return sideExample( TRUCE.FrontSide );
 
 			},
 		},
 		sideDouble: {
 			create() {
 
-				return sideExample( THREE.DoubleSide );
+				return sideExample( TRUCE.DoubleSide );
 
 			},
 		},

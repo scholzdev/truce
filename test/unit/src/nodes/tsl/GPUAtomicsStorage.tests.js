@@ -8,7 +8,7 @@ import { rawComputeTest, readUintBuffer } from './gpu-raw-test-utils.js';
 
 // Coverage for every `atomicFunc()`-family op (AtomicFunctionNode.js) on a
 // *storage* buffer (`instancedArray(...).toAtomic()`) -- as opposed to
-// mrdoob/three.js#34428's `workgroupArray(...).toAtomic()`, which is scoped
+// upstream #34428's `workgroupArray(...).toAtomic()`, which is scoped
 // to a single workgroup. A storage buffer is visible to *every* invocation
 // across *every* workgroup in the dispatch, so these tests deliberately
 // spread invocations across several workgroups (`workgroupSize` far smaller

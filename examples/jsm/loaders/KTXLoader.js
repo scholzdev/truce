@@ -13,11 +13,11 @@ import {
  * const loader = new KTXLoader();
  *
  * const map = loader.load( 'textures/compressed/lensflare_ASTC8x8.ktx' )
- * map.colorSpace = THREE.SRGBColorSpace; // only for color textures
+ * map.colorSpace = TRUCE.SRGBColorSpace; // only for color textures
  * ```
  *
  * @augments CompressedTextureLoader
- * @three_import import { KTXLoader } from 'truce/addons/loaders/KTXLoader.js';
+ * @truce_import import { KTXLoader } from 'truce/addons/loaders/KTXLoader.js';
  */
 class KTXLoader extends CompressedTextureLoader {
 

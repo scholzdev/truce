@@ -513,7 +513,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		if ( filterFn === null ) {
 
-			throw new Error( 'THREE.WebGPURenderer: Shadow map type not supported yet.' );
+			throw new Error( 'TRUCE.WebGPURenderer: Shadow map type not supported yet.' );
 
 		}
 

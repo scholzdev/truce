@@ -14,7 +14,7 @@ import { Color } from '../math/Color.js';
  * Otherwise antialiasing can show the face's own color along the edge.
  *
  * ```js
- * const poster = new THREE.Decal( { map, color: 0xffffff, opacity: 1 } );
+ * const poster = new TRUCE.Decal( { map, color: 0xffffff, opacity: 1 } );
  * poster.position.set( 0, 1, 0.5 );
  * poster.scale.set( 2, 1, 0.2 );
  * wall.add( poster );
@@ -75,7 +75,7 @@ class Decal extends Object3D {
 
 			if ( this.parent.isMesh !== true ) {
 
-				throw new Error( 'THREE.Decal: A decal is painted by the shader of its parent, which must be a mesh. Add the Decal to the mesh it should appear on.' );
+				throw new Error( 'TRUCE.Decal: A decal is painted by the shader of its parent, which must be a mesh. Add the Decal to the mesh it should appear on.' );
 
 			}
 

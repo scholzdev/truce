@@ -23,7 +23,7 @@ const luminosityHighPass = Fn( ( { input, threshold, smoothWidth } ) => {
 /**
  * Post processing node for creating a bloom effect.
  * ```js
- * const renderPipeline = new THREE.RenderPipeline( renderer );
+ * const renderPipeline = new TRUCE.RenderPipeline( renderer );
  *
  * const scenePass = pass( scene, camera );
  * const scenePassColor = scenePass.getTextureNode( 'output' );
@@ -36,7 +36,7 @@ const luminosityHighPass = Fn( ( { input, threshold, smoothWidth } ) => {
  * use the `emissive` material property to control which objects should
  * contribute to bloom or not. This can be achieved via MRT.
  * ```js
- * const renderPipeline = new THREE.RenderPipeline( renderer );
+ * const renderPipeline = new TRUCE.RenderPipeline( renderer );
  *
  * const scenePass = pass( scene, camera );
  * scenePass.setMRT( mrt( {
@@ -51,7 +51,7 @@ const luminosityHighPass = Fn( ( { input, threshold, smoothWidth } ) => {
  * renderPipeline.outputNode = scenePassColor.add( bloomPass );
  * ```
  * @augments Node
- * @three_import import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
+ * @truce_import import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
  */
 class BloomNode extends Node {
 
@@ -423,7 +423,7 @@ class BloomNode extends Node {
 		// gaussian blur materials
 
 		// These sizes have been changed to account for the altered coefficients-calculation to avoid blockiness,
-		// while retaining the same blur-strength. For details see https://github.com/mrdoob/three.js/pull/31528
+		// while retaining the same blur-strength. For details see upstream #31528
 		const kernelSizeArray = [ 6, 10, 14, 18, 22 ];
 
 		for ( let i = 0; i < this._nMips; i ++ ) {

@@ -1,4 +1,4 @@
-import * as THREE from '../..';
+import * as TRUCE from '../..';
 
 let camera, scene, renderer;
 
@@ -6,11 +6,11 @@ init();
 
 function init() {
 
-	camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.01, 10 );
+	camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.01, 10 );
 
-	scene = new THREE.Scene();
+	scene = new TRUCE.Scene();
 
-	renderer = new THREE.WebGLRenderer( { antialias: true } );
+	renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 	renderer.setSize( window.innerWidth, window.innerHeight );
 	renderer.setAnimationLoop( animation );
 	document.body.appendChild( renderer.domElement );

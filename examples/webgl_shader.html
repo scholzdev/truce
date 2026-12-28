@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - shader [Monjori]</title>
+		<title>Truce webgl - shader [Monjori]</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - shader [Monjori]">
+		<meta property="og:title" content="Truce webgl - shader [Monjori]">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_shader.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_shader.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - shader demo. featuring <a href="http://www.pouet.net/prod.php?which=52761" target="_blank" rel="noopener">Monjori by Mic</a></div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - shader demo. featuring <a href="http://www.pouet.net/prod.php?which=52761" target="_blank" rel="noopener">Monjori by Mic</a></div>
 
 		<script id="vertexShader" type="x-shader/x-vertex">
 
@@ -70,7 +68,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -78,7 +76,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			let camera, scene, renderer;
 
@@ -90,17 +88,17 @@
 
 				const container = document.getElementById( 'container' );
 
-				camera = new THREE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
+				camera = new TRUCE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const geometry = new THREE.PlaneGeometry( 2, 2 );
+				const geometry = new TRUCE.PlaneGeometry( 2, 2 );
 
 				uniforms = {
 					time: { value: 1.0 }
 				};
 
-				const material = new THREE.ShaderMaterial( {
+				const material = new TRUCE.ShaderMaterial( {
 
 					uniforms: uniforms,
 					vertexShader: document.getElementById( 'vertexShader' ).textContent,
@@ -108,10 +106,10 @@
 
 				} );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				scene.add( mesh );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

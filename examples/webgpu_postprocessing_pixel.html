@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - postprocessing pixel</title>
+		<title>Truce webgpu - postprocessing pixel</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - postprocessing pixel">
+		<meta property="og:title" content="Truce webgpu - postprocessing pixel">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_pixel.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_pixel.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 <body>
 
 	<div id="info">
-		<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 		<div class="title-wrapper">
-			<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Pixelation</span>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Pixelation</span>
 		</div>
 
 		<small>Node based pixelation pass with optional single pixel outlines by <a href="https://github.com/KodyJKing" target="_blank" rel="noopener">Kody King</a>.</small>
@@ -26,9 +24,9 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-				"truce/tsl": "../build/three.tsl.js",
+				"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+				"truce/tsl": "../build/truce.tsl.js",
 				"truce/addons/": "./jsm/"
 			}
 		}
@@ -37,7 +35,7 @@
 
 	<script type="module">
 
-		import * as THREE from 'truce/webgpu';
+		import * as TRUCE from 'truce/webgpu';
 
 		import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 		import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -58,19 +56,19 @@
 
 			const aspectRatio = window.innerWidth / window.innerHeight;
 
-			camera = new THREE.OrthographicCamera( - aspectRatio, aspectRatio, 1, - 1, 0.1, 10 );
+			camera = new TRUCE.OrthographicCamera( - aspectRatio, aspectRatio, 1, - 1, 0.1, 10 );
 			camera.position.y = 2 * Math.tan( Math.PI / 6 );
 			camera.position.z = 2;
 
-			scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0x151729 );
+			scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0x151729 );
 
-			timer = new THREE.Timer();
+			timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			// textures
 
-			const loader = new THREE.TextureLoader();
+			const loader = new TRUCE.TextureLoader();
 			const texChecker = pixelTexture( loader.load( 'textures/checker.png' ) );
 			const texChecker2 = pixelTexture( loader.load( 'textures/checker.png' ) );
 			texChecker.repeat.set( 3, 3 );
@@ -78,11 +76,11 @@
 
 			// meshes
 
-			const boxMaterial = new THREE.MeshPhongMaterial( { map: texChecker2 } );
+			const boxMaterial = new TRUCE.MeshPhongMaterial( { map: texChecker2 } );
 
 			function addBox( boxSideLength, x, z, rotation ) {
 
-				const mesh = new THREE.Mesh( new THREE.BoxGeometry( boxSideLength, boxSideLength, boxSideLength ), boxMaterial );
+				const mesh = new TRUCE.Mesh( new TRUCE.BoxGeometry( boxSideLength, boxSideLength, boxSideLength ), boxMaterial );
 				mesh.castShadow = true;
 				mesh.receiveShadow = true;
 				mesh.rotation.y = rotation;
@@ -98,9 +96,9 @@
 			addBox( .5, - .5, - .5, Math.PI / 4 );
 
 			const planeSideLength = 2;
-			const planeMesh = new THREE.Mesh(
-				new THREE.PlaneGeometry( planeSideLength, planeSideLength ),
-				new THREE.MeshPhongMaterial( { map: texChecker } )
+			const planeMesh = new TRUCE.Mesh(
+				new TRUCE.PlaneGeometry( planeSideLength, planeSideLength ),
+				new TRUCE.MeshPhongMaterial( { map: texChecker } )
 			);
 			planeMesh.receiveShadow = true;
 			planeMesh.rotation.x = - Math.PI / 2;
@@ -108,10 +106,10 @@
 			scene.add( planeMesh );
 
 			const radius = .2;
-			const geometry = new THREE.IcosahedronGeometry( radius );
-			crystalMesh = new THREE.Mesh(
+			const geometry = new TRUCE.IcosahedronGeometry( radius );
+			crystalMesh = new TRUCE.Mesh(
 				geometry,
-				new THREE.MeshPhongMaterial( {
+				new TRUCE.MeshPhongMaterial( {
 					color: 0x68b7e9,
 					emissive: 0x4f7e8b,
 					shininess: 10,
@@ -125,15 +123,15 @@
 
 			// lights
 
-			scene.add( new THREE.AmbientLight( 0x757f8e, 3 ) );
+			scene.add( new TRUCE.AmbientLight( 0x757f8e, 3 ) );
 
-			const directionalLight = new THREE.DirectionalLight( 0xfffecd, 1.5 );
+			const directionalLight = new TRUCE.DirectionalLight( 0xfffecd, 1.5 );
 			directionalLight.position.set( 100, 100, 100 );
 			directionalLight.castShadow = true;
 			directionalLight.shadow.mapSize.set( 2048, 2048 );
 			scene.add( directionalLight );
 
-			const spotLight = new THREE.SpotLight( 0xffc100, 10, 10, Math.PI / 16, .02, 2 );
+			const spotLight = new TRUCE.SpotLight( 0xffc100, 10, 10, Math.PI / 16, .02, 2 );
 			spotLight.position.set( 2, 2, 0 );
 			const target = spotLight.target;
 			scene.add( target );
@@ -141,15 +139,15 @@
 			spotLight.castShadow = true;
 			scene.add( spotLight );
 
-			renderer = new THREE.WebGPURenderer();
+			renderer = new TRUCE.WebGPURenderer();
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setAnimationLoop( animate );
 			renderer.inspector = new Inspector();
 			renderer.shadowMap.enabled = true;
-			renderer.shadowMap.type = THREE.BasicShadowMap;
+			renderer.shadowMap.type = TRUCE.BasicShadowMap;
 			document.body.appendChild( renderer.domElement );
 
-			renderPipeline = new THREE.RenderPipeline( renderer );
+			renderPipeline = new TRUCE.RenderPipeline( renderer );
 			scenePass = pixelationPass( scene, camera, 6, uniform( 0.3 ), uniform( 0.4 ) );
 			renderPipeline.outputNode = scenePass;
 
@@ -189,7 +187,7 @@
 			crystalMesh.position.y = .7 + Math.sin( t * 2 ) * .05;
 			crystalMesh.rotation.y = stopGoEased( t, 2, 4 ) * 2 * Math.PI;
 
-			const rendererSize = renderer.getSize( new THREE.Vector2() );
+			const rendererSize = renderer.getSize( new TRUCE.Vector2() );
 			const aspectRatio = rendererSize.x / rendererSize.y;
 
 			if ( params.pixelAlignedPanning ) {
@@ -218,12 +216,12 @@
 
 		function pixelTexture( texture ) {
 
-			texture.minFilter = THREE.NearestFilter;
-			texture.magFilter = THREE.NearestFilter;
+			texture.minFilter = TRUCE.NearestFilter;
+			texture.magFilter = TRUCE.NearestFilter;
 			texture.generateMipmaps = false;
-			texture.wrapS = THREE.RepeatWrapping;
-			texture.wrapT = THREE.RepeatWrapping;
-			texture.colorSpace = THREE.SRGBColorSpace;
+			texture.wrapS = TRUCE.RepeatWrapping;
+			texture.wrapT = TRUCE.RepeatWrapping;
+			texture.colorSpace = TRUCE.SRGBColorSpace;
 			return texture;
 
 		}
@@ -239,7 +237,7 @@
 			const w = edge1 - edge0;
 			const m = 1 / w;
 			const y0 = - m * edge0;
-			return THREE.MathUtils.clamp( y0 + m * x, 0, 1 );
+			return TRUCE.MathUtils.clamp( y0 + m * x, 0, 1 );
 
 		}
 
@@ -261,10 +259,10 @@
 			const pixelHeight = worldScreenHeight / pixelsPerScreenHeight;
 
 			// 1. Project the current camera position along its local rotation bases
-			const camPos = new THREE.Vector3(); camera.getWorldPosition( camPos );
-			const camRot = new THREE.Quaternion(); camera.getWorldQuaternion( camRot );
-			const camRight = new THREE.Vector3( 1.0, 0.0, 0.0 ).applyQuaternion( camRot );
-			const camUp = new THREE.Vector3( 0.0, 1.0, 0.0 ).applyQuaternion( camRot );
+			const camPos = new TRUCE.Vector3(); camera.getWorldPosition( camPos );
+			const camRot = new TRUCE.Quaternion(); camera.getWorldQuaternion( camRot );
+			const camRight = new TRUCE.Vector3( 1.0, 0.0, 0.0 ).applyQuaternion( camRot );
+			const camUp = new TRUCE.Vector3( 0.0, 1.0, 0.0 ).applyQuaternion( camRot );
 			const camPosRight = camPos.dot( camRight );
 			const camPosUp = camPos.dot( camUp );
 

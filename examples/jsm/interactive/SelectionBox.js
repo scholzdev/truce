@@ -38,7 +38,7 @@ const _scale = new Vector3();
  * const selectedObjects = selectionBox.select( startPoint, endPoint );
  * ```
  *
- * @three_import import { SelectionBox } from 'truce/addons/interactive/SelectionBox.js';
+ * @truce_import import { SelectionBox } from 'truce/addons/interactive/SelectionBox.js';
  */
 class SelectionBox {
 
@@ -243,7 +243,7 @@ class SelectionBox {
 
 		} else {
 
-			console.error( 'THREE.SelectionBox: Unsupported camera type.' );
+			console.error( 'TRUCE.SelectionBox: Unsupported camera type.' );
 
 		}
 

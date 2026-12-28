@@ -1,34 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - arcball controls</title>
+		<title>Truce webgl - arcball controls</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - arcball controls">
+		<meta property="og:title" content="Truce webgl - arcball controls">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/misc_controls_arcball.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/misc_controls_arcball.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - arcball controls<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - arcball controls<br/>
 			<a href="https://www.polycount.com/forum/showthread.php?t=130641" target="_blank" rel="noopener">Cerberus(FFVII Gun) model</a> by Andrew Maximov.
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -99,43 +97,43 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true, alpha: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true, alpha: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.ReinhardToneMapping;
+				renderer.toneMapping = TRUCE.ReinhardToneMapping;
 				renderer.toneMappingExposure = 3;
 				renderer.domElement.style.background = 'linear-gradient( 180deg, rgba( 0,0,0,1 ) 0%, rgba( 128,128,255,1 ) 100% )';
 				container.appendChild( renderer.domElement );
 
 				//
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				camera = makePerspectiveCamera();
 				camera.position.set( 0, 0, perspectiveDistance );
 
-				const material = new THREE.MeshStandardMaterial();
+				const material = new TRUCE.MeshStandardMaterial();
 
 				new OBJLoader()
 					.setPath( 'models/obj/cerberus/' )
 					.load( 'Cerberus.obj', function ( group ) {
 
-						const textureLoader = new THREE.TextureLoader().setPath( 'models/obj/cerberus/' );
+						const textureLoader = new TRUCE.TextureLoader().setPath( 'models/obj/cerberus/' );
 
 						material.roughness = 1;
 						material.metalness = 1;
 
 						const diffuseMap = textureLoader.load( 'Cerberus_A.jpg', render );
-						diffuseMap.colorSpace = THREE.SRGBColorSpace;
+						diffuseMap.colorSpace = TRUCE.SRGBColorSpace;
 						material.map = diffuseMap;
 
 						material.metalnessMap = material.roughnessMap = textureLoader.load( 'Cerberus_RM.jpg', render );
 						material.normalMap = textureLoader.load( 'Cerberus_N.jpg', render );
 
-						material.map.wrapS = THREE.RepeatWrapping;
-						material.roughnessMap.wrapS = THREE.RepeatWrapping;
-						material.metalnessMap.wrapS = THREE.RepeatWrapping;
-						material.normalMap.wrapS = THREE.RepeatWrapping;
+						material.map.wrapS = TRUCE.RepeatWrapping;
+						material.roughnessMap.wrapS = TRUCE.RepeatWrapping;
+						material.metalnessMap.wrapS = TRUCE.RepeatWrapping;
+						material.normalMap.wrapS = TRUCE.RepeatWrapping;
 
 
 						group.traverse( function ( child ) {
@@ -157,7 +155,7 @@
 							.setPath( 'textures/equirectangular/' )
 							.load( 'venice_sunset_1k.hdr', function ( hdrEquirect ) {
 
-								hdrEquirect.mapping = THREE.EquirectangularReflectionMapping;
+								hdrEquirect.mapping = TRUCE.EquirectangularReflectionMapping;
 
 								scene.environment = hdrEquirect;
 
@@ -191,14 +189,14 @@
 
 			function makeOrthographicCamera() {
 
-				const halfFovV = THREE.MathUtils.DEG2RAD * 45 * 0.5;
+				const halfFovV = TRUCE.MathUtils.DEG2RAD * 45 * 0.5;
 				const halfFovH = Math.atan( ( window.innerWidth / window.innerHeight ) * Math.tan( halfFovV ) );
 
 				const halfW = perspectiveDistance * Math.tan( halfFovH );
 				const halfH = perspectiveDistance * Math.tan( halfFovV );
 				const near = 0.01;
 				const far = 2000;
-				const newCamera = new THREE.OrthographicCamera( - halfW, halfW, halfH, - halfH, near, far );
+				const newCamera = new TRUCE.OrthographicCamera( - halfW, halfW, halfH, - halfH, near, far );
 				return newCamera;
 
 			}
@@ -209,7 +207,7 @@
 				const aspect = window.innerWidth / window.innerHeight;
 				const near = 0.01;
 				const far = 2000;
-				const newCamera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+				const newCamera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 				return newCamera;
 
 			}
@@ -219,7 +217,7 @@
 
 				if ( camera.type == 'OrthographicCamera' ) {
 
-					const halfFovV = THREE.MathUtils.DEG2RAD * 45 * 0.5;
+					const halfFovV = TRUCE.MathUtils.DEG2RAD * 45 * 0.5;
 					const halfFovH = Math.atan( ( window.innerWidth / window.innerHeight ) * Math.tan( halfFovV ) );
 
 					const halfW = perspectiveDistance * Math.tan( halfFovH );

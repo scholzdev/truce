@@ -11,7 +11,7 @@ import {
 
 /**
  * @module SkeletonUtils
- * @three_import import * as SkeletonUtils from 'truce/addons/utils/SkeletonUtils.js';
+ * @truce_import import * as SkeletonUtils from 'truce/addons/utils/SkeletonUtils.js';
  */
 
 function getBoneName( bone, options ) {

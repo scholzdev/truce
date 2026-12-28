@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - SSS</title>
+		<title>Truce webgpu - SSS</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - SSS">
+		<meta property="og:title" content="Truce webgpu - SSS">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_sss.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_sss.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>SSS</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>SSS</span>
 			</div>
 
 			<small>
@@ -29,9 +27,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -39,7 +37,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, vec3, vec4, mrt, screenUV, velocity, builtinShadowContext } from 'truce/tsl';
 			import { sss } from 'truce/addons/tsl/display/SSSNode.js';
 			import { traa } from 'truce/addons/tsl/display/TRAANode.js';
@@ -55,20 +53,20 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 1, 2.5, - 3.5 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xa0a0a0 );
-				scene.fog = new THREE.Fog( 0xa0a0a0, 10, 50 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xa0a0a0 );
+				scene.fog = new TRUCE.Fog( 0xa0a0a0, 10, 50 );
 
 				// lights
 
-				const hemiLight = new THREE.HemisphereLight( 0xffffff, 0x8d8d8d, 2 );
+				const hemiLight = new TRUCE.HemisphereLight( 0xffffff, 0x8d8d8d, 2 );
 				hemiLight.position.set( 0, 20, 0 );
 				scene.add( hemiLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.position.set( - 3, 10, - 10 );
 				dirLight.castShadow = true;
 				dirLight.shadow.bias = - 0.001; // remove self-shadowing artifacts
@@ -83,11 +81,11 @@
 				dirLight.shadow.mapSize.height = 1024;
 				scene.add( dirLight );
 
-				// scene.add( new THREE.CameraHelper( dirLight.shadow.camera ) );
+				// scene.add( new TRUCE.CameraHelper( dirLight.shadow.camera ) );
 
 				// ground
 
-				const mesh = new THREE.Mesh( new THREE.PlaneGeometry( 100, 100 ), new THREE.MeshPhongMaterial( { color: 0xcbcbcb, depthWrite: false } ) );
+				const mesh = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 100, 100 ), new TRUCE.MeshPhongMaterial( { color: 0xcbcbcb, depthWrite: false } ) );
 				mesh.rotation.x = - Math.PI / 2;
 				mesh.receiveShadow = true;
 				mesh.zLayer = 0;
@@ -126,7 +124,7 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -136,11 +134,11 @@
 
 				// post-processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				// pre-pass
 
-				const prePass = pass( scene, camera, { format: THREE.RGFormat } );
+				const prePass = pass( scene, camera, { format: TRUCE.RGFormat } );
 				prePass.name = 'Pre-Pass';
 				prePass.transparent = false;
 

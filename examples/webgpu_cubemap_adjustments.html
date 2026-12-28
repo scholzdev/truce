@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - envmap adjustments</title>
+		<title>Truce webgpu - envmap adjustments</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - envmap adjustments">
+		<meta property="og:title" content="Truce webgpu - envmap adjustments">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_cubemap_adjustments.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_cubemap_adjustments.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>EnvMap Adjustments</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>EnvMap Adjustments</span>
 			</div>
 
 			<small>
@@ -29,9 +27,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -39,7 +37,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { uniform, renderGroup, mix, pmremTexture, reference, positionLocal, hue, saturation, positionWorld, normalWorld, positionWorldDirection, reflectVector } from 'truce/tsl';
 
 			import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
@@ -60,26 +58,26 @@
 
 				const initialDistance = 2;
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 20 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 20 );
 				camera.position.set( - 1.8 * initialDistance, 0.6 * initialDistance, 2.7 * initialDistance );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// HDR textures
 
 				const hdr1Texture = await new HDRLoader()
 					.loadAsync( './textures/equirectangular/pedestrian_overpass_1k.hdr' );
 
-				hdr1Texture.mapping = THREE.EquirectangularReflectionMapping;
+				hdr1Texture.mapping = TRUCE.EquirectangularReflectionMapping;
 				hdr1Texture.generateMipmaps = true;
-				hdr1Texture.minFilter = THREE.LinearMipmapLinearFilter;
+				hdr1Texture.minFilter = TRUCE.LinearMipmapLinearFilter;
 
 				const hdr2Texture = await new HDRLoader()
 					.loadAsync( './textures/equirectangular/752-hdri-skies-com_1k.hdr' );
 
-				hdr2Texture.mapping = THREE.EquirectangularReflectionMapping;
+				hdr2Texture.mapping = TRUCE.EquirectangularReflectionMapping;
 				hdr2Texture.generateMipmaps = true;
-				hdr2Texture.minFilter = THREE.LinearMipmapLinearFilter;
+				hdr2Texture.minFilter = TRUCE.LinearMipmapLinearFilter;
 
 				// nodes and environment
 
@@ -97,8 +95,8 @@
 				const hueNode = reference( 'hue', 'float', adjustments ).setGroup( renderGroup );
 				const saturationNode = reference( 'saturation', 'float', adjustments ).setGroup( renderGroup );
 
-				const rotateY1Matrix = new THREE.Matrix4();
-				const rotateY2Matrix = new THREE.Matrix4();
+				const rotateY1Matrix = new TRUCE.Matrix4();
+				const rotateY2Matrix = new TRUCE.Matrix4();
 
 				const getEnvironmentNode = ( reflectNode, positionNode ) => {
 
@@ -130,12 +128,12 @@
 				gltf.scene.zLayer = 0;
 				scene.add( gltf.scene );
 
-				const sphereGeometry = new THREE.SphereGeometry( .5, 64, 32 );
+				const sphereGeometry = new TRUCE.SphereGeometry( .5, 64, 32 );
 
-				const sphereRightView = new THREE.Mesh( sphereGeometry, new THREE.MeshStandardMaterial( { roughness: 0, metalness: 1 } ) );
+				const sphereRightView = new TRUCE.Mesh( sphereGeometry, new TRUCE.MeshStandardMaterial( { roughness: 0, metalness: 1 } ) );
 				sphereRightView.position.x += 2;
 
-				const sphereLeftView = new THREE.Mesh( sphereGeometry, new THREE.MeshStandardMaterial( { roughness: 1, metalness: 1 } ) );
+				const sphereLeftView = new TRUCE.Mesh( sphereGeometry, new TRUCE.MeshStandardMaterial( { roughness: 1, metalness: 1 } ) );
 				sphereLeftView.position.x -= 2;
 
 				sphereLeftView.zLayer = 0;
@@ -145,10 +143,10 @@
 
 				// renderer and controls
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.LinearToneMapping;
+				renderer.toneMapping = TRUCE.LinearToneMapping;
 				renderer.inspector = new Inspector();
 				renderer.setAnimationLoop( render );
 				container.appendChild( renderer.domElement );

@@ -1,4 +1,4 @@
-// Smart comparison of three.js objects.
+// Smart comparison of Truce objects.
 // Identifies significant differences between two objects.
 // Performs deep comparison.
 // Comparison stops after the first difference is found.

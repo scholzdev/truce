@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - interactive - voxel painter</title>
+		<title>Truce webgl - interactive - voxel painter</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - interactive - voxel painter">
+		<meta property="og:title" content="Truce webgl - interactive - voxel painter">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_interactive_voxelpainter.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_interactive_voxelpainter.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,14 +20,14 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - voxel painter - webgl<br>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - voxel painter - webgl<br>
 			<strong>click</strong>: add voxel, <strong>shift + click</strong>: remove voxel
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			let camera, scene, renderer;
 			let plane;
@@ -53,55 +51,55 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.set( 500, 800, 1300 );
 				camera.lookAt( 0, 0, 0 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xf0f0f0 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xf0f0f0 );
 
 				// roll-over helpers
 
-				const rollOverGeo = new THREE.BoxGeometry( 50, 50, 50 );
-				rollOverMaterial = new THREE.MeshBasicMaterial( { color: 0xff0000, opacity: 0.5, transparent: true } );
-				rollOverMesh = new THREE.Mesh( rollOverGeo, rollOverMaterial );
+				const rollOverGeo = new TRUCE.BoxGeometry( 50, 50, 50 );
+				rollOverMaterial = new TRUCE.MeshBasicMaterial( { color: 0xff0000, opacity: 0.5, transparent: true } );
+				rollOverMesh = new TRUCE.Mesh( rollOverGeo, rollOverMaterial );
 				scene.add( rollOverMesh );
 
 				// cubes
 
-				const map = new THREE.TextureLoader().load( 'textures/square-outline-textured.png' );
-				map.colorSpace = THREE.SRGBColorSpace;
-				cubeGeo = new THREE.BoxGeometry( 50, 50, 50 );
-				cubeMaterial = new THREE.MeshLambertMaterial( { color: 0xfeb74c, map: map } );
+				const map = new TRUCE.TextureLoader().load( 'textures/square-outline-textured.png' );
+				map.colorSpace = TRUCE.SRGBColorSpace;
+				cubeGeo = new TRUCE.BoxGeometry( 50, 50, 50 );
+				cubeMaterial = new TRUCE.MeshLambertMaterial( { color: 0xfeb74c, map: map } );
 
 				// grid
 
-				const gridHelper = new THREE.GridHelper( 1000, 20 );
+				const gridHelper = new TRUCE.GridHelper( 1000, 20 );
 				scene.add( gridHelper );
 
 				//
 
-				raycaster = new THREE.Raycaster();
-				pointer = new THREE.Vector2();
+				raycaster = new TRUCE.Raycaster();
+				pointer = new TRUCE.Vector2();
 
-				const geometry = new THREE.PlaneGeometry( 1000, 1000 );
+				const geometry = new TRUCE.PlaneGeometry( 1000, 1000 );
 				geometry.rotateX( - Math.PI / 2 );
 
-				plane = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { visible: false } ) );
+				plane = new TRUCE.Mesh( geometry, new TRUCE.MeshBasicMaterial( { visible: false } ) );
 				scene.add( plane );
 
 				objects.push( plane );
 
 				// lights
 
-				const ambientLight = new THREE.AmbientLight( 0x606060, 3 );
+				const ambientLight = new TRUCE.AmbientLight( 0x606060, 3 );
 				scene.add( ambientLight );
 
-				const directionalLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const directionalLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				directionalLight.position.set( 1, 0.75, 0.5 ).normalize();
 				scene.add( directionalLight );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
@@ -177,7 +175,7 @@
 
 					} else {
 
-						const voxel = new THREE.Mesh( cubeGeo, cubeMaterial );
+						const voxel = new TRUCE.Mesh( cubeGeo, cubeMaterial );
 						voxel.position.copy( intersect.point ).add( intersect.face.normal );
 						voxel.position.divideScalar( 50 ).floor().multiplyScalar( 50 ).addScalar( 25 );
 						scene.add( voxel );

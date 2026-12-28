@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - Depth Texture</title>
+		<title>Truce webgl - Depth Texture</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - Depth Texture">
+		<meta property="og:title" content="Truce webgl - Depth Texture">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_depth_texture.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_depth_texture.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			#error {
@@ -54,7 +52,7 @@
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">threejs</a> webgl - depth texture<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - depth texture<br/>
 			Stores render target depth in a texture attachment.<br/>
 			Created by <a href="https://twitter.com/mattdesl" target="_blank" rel="noopener">@mattdesl</a>.
 
@@ -67,7 +65,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -75,7 +73,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -87,19 +85,19 @@
 			let postScene, postCamera, postMaterial;
 
 			const params = {
-				format: THREE.DepthFormat,
-				type: THREE.UnsignedShortType,
+				format: TRUCE.DepthFormat,
+				type: TRUCE.UnsignedShortType,
 				samples: 0,
 			};
 
-			const formats = { DepthFormat: THREE.DepthFormat, DepthStencilFormat: THREE.DepthStencilFormat };
-			const types = { UnsignedShortType: THREE.UnsignedShortType, UnsignedIntType: THREE.UnsignedIntType, FloatType: THREE.FloatType };
+			const formats = { DepthFormat: TRUCE.DepthFormat, DepthStencilFormat: TRUCE.DepthStencilFormat };
+			const types = { UnsignedShortType: TRUCE.UnsignedShortType, UnsignedIntType: TRUCE.UnsignedIntType, FloatType: TRUCE.FloatType };
 
 			init();
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -110,7 +108,7 @@
 				stats = new Stats();
 				document.body.appendChild( stats.dom );
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.01, 50 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.01, 50 );
 				camera.position.z = 4;
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -147,14 +145,14 @@
 				const samples = parseInt( params.samples );
 
 				const dpr = renderer.getPixelRatio();
-				target = new THREE.WebGLRenderTarget( window.innerWidth * dpr, window.innerHeight * dpr );
-				target.texture.minFilter = THREE.NearestFilter;
-				target.texture.magFilter = THREE.NearestFilter;
+				target = new TRUCE.WebGLRenderTarget( window.innerWidth * dpr, window.innerHeight * dpr );
+				target.texture.minFilter = TRUCE.NearestFilter;
+				target.texture.magFilter = TRUCE.NearestFilter;
 				target.texture.generateMipmaps = false;
-				target.stencilBuffer = ( format === THREE.DepthStencilFormat ) ? true : false;
+				target.stencilBuffer = ( format === TRUCE.DepthStencilFormat ) ? true : false;
 				target.samples = samples;
 
-				target.depthTexture = new THREE.DepthTexture();
+				target.depthTexture = new TRUCE.DepthTexture();
 				target.depthTexture.format = format;
 				target.depthTexture.type = type;
 
@@ -163,8 +161,8 @@
 			function setupPost() {
 
 				// Setup post processing stage
-				postCamera = new THREE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
-				postMaterial = new THREE.ShaderMaterial( {
+				postCamera = new TRUCE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
+				postMaterial = new TRUCE.ShaderMaterial( {
 					vertexShader: document.querySelector( '#post-vert' ).textContent.trim(),
 					fragmentShader: document.querySelector( '#post-frag' ).textContent.trim(),
 					uniforms: {
@@ -174,25 +172,25 @@
 						tDepth: { value: null }
 					}
 				} );
-				const postPlane = new THREE.PlaneGeometry( 2, 2 );
-				const postQuad = new THREE.Mesh( postPlane, postMaterial );
-				postScene = new THREE.Scene();
+				const postPlane = new TRUCE.PlaneGeometry( 2, 2 );
+				const postQuad = new TRUCE.Mesh( postPlane, postMaterial );
+				postScene = new TRUCE.Scene();
 				postScene.add( postQuad );
 
 			}
 
 			function setupScene() {
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const geometry = new THREE.TorusKnotGeometry( 1, 0.3, 128, 64 );
-				const material = new THREE.MeshBasicMaterial( { color: 'blue' } );
+				const geometry = new TRUCE.TorusKnotGeometry( 1, 0.3, 128, 64 );
+				const material = new TRUCE.MeshBasicMaterial( { color: 'blue' } );
 
 				const count = 50;
 				const scale = 5;
 
-				const mesh = new THREE.InstancedMesh( geometry, material, count );
-				const dummy = new THREE.Object3D();
+				const mesh = new TRUCE.InstancedMesh( geometry, material, count );
+				const dummy = new TRUCE.Object3D();
 
 				for ( let i = 0; i < count; i ++ ) {
 

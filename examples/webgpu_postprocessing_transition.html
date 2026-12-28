@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - scenes transition</title>
+		<title>Truce webgpu - scenes transition</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - scenes transition">
+		<meta property="og:title" content="Truce webgpu - scenes transition">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_transition.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_transition.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Scene Transitions</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Scene Transitions</span>
 			</div>
 
 			<small>Original implementation by <a href="https://twitter.com/fernandojsg" target="_blank">fernandojsg</a> - <a href="https://github.com/kile/three.js-demos" target="_blank">github</a>.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import TWEEN from 'truce/addons/libs/tween.module.js';
 
@@ -47,7 +45,7 @@
 			let renderer, renderPipeline, transitionController, transitionPass;
 
 			const textures = [];
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			const effectController = {
@@ -64,10 +62,10 @@
 
 			function generateInstancedMesh( geometry, material, count ) {
 
-				const mesh = new THREE.InstancedMesh( geometry, material, count );
+				const mesh = new TRUCE.InstancedMesh( geometry, material, count );
 
-				const dummy = new THREE.Object3D();
-				const color = new THREE.Color();
+				const dummy = new TRUCE.Object3D();
+				const color = new TRUCE.Color();
 
 				for ( let i = 0; i < count; i ++ ) {
 
@@ -106,23 +104,23 @@
 
 			function FXScene( geometry, rotationSpeed, backgroundColor ) {
 
-				const camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
+				const camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.z = 20;
 
 				// Setup scene
-				const scene = new THREE.Scene();
+				const scene = new TRUCE.Scene();
 				scene.name = geometry.type === 'BoxGeometry' ? 'Transition / Boxes' : 'Transition / Icosahedra';
-				scene.background = new THREE.Color( backgroundColor );
-				scene.add( new THREE.AmbientLight( 0xaaaaaa, 3 ) );
+				scene.background = new TRUCE.Color( backgroundColor );
+				scene.add( new TRUCE.AmbientLight( 0xaaaaaa, 3 ) );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				light.position.set( 0, 1, 4 );
 				scene.add( light );
 
 				this.rotationSpeed = rotationSpeed;
 
 				const color = geometry.type === 'BoxGeometry' ? 0x0000ff : 0xff0000;
-				const material = new THREE.MeshPhongNodeMaterial( { color: color, flatShading: true } );
+				const material = new TRUCE.MeshPhongNodeMaterial( { color: color, flatShading: true } );
 				const mesh = generateInstancedMesh( geometry, material, 500 );
 				mesh.zLayer = 0;
 				scene.add( mesh );
@@ -152,14 +150,14 @@
 
 			}
 
-			const fxSceneA = new FXScene( new THREE.BoxGeometry( 2, 2, 2 ), new THREE.Vector3( 0, - 0.4, 0 ), 0xffffff );
-			const fxSceneB = new FXScene( new THREE.IcosahedronGeometry( 1, 1 ), new THREE.Vector3( 0, 0.2, 0.1 ), 0x000000 );
+			const fxSceneA = new FXScene( new TRUCE.BoxGeometry( 2, 2, 2 ), new TRUCE.Vector3( 0, - 0.4, 0 ), 0xffffff );
+			const fxSceneB = new FXScene( new TRUCE.IcosahedronGeometry( 1, 1 ), new TRUCE.Vector3( 0, 0.2, 0.1 ), 0x000000 );
 
 			function init() {
 
 				// Initialize textures
 
-				const loader = new THREE.TextureLoader();
+				const loader = new TRUCE.TextureLoader();
 
 				for ( let i = 0; i < 6; i ++ ) {
 
@@ -167,19 +165,19 @@
 
 				}
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.inspector = new Inspector();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				document.body.appendChild( renderer.domElement );
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				const scenePassA = pass( fxSceneA.scene, fxSceneA.camera );
 				const scenePassB = pass( fxSceneB.scene, fxSceneB.camera );
 
-				transitionPass = transition( scenePassA, scenePassB, new THREE.TextureNode( textures[ effectController.texture ] ), effectController._transition, effectController.threshold, effectController._useTexture );
+				transitionPass = transition( scenePassA, scenePassB, new TRUCE.TextureNode( textures[ effectController.texture ] ), effectController._transition, effectController.threshold, effectController._useTexture );
 
 				renderPipeline.outputNode = transitionPass;
 

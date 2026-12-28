@@ -12,7 +12,7 @@ import { RectAreaLightTexturesLib } from './RectAreaLightTexturesLib.js';
  * ```
  *
  * @hideconstructor
- * @three_import import { RectAreaLightUniformsLib } from 'truce/addons/lights/RectAreaLightUniformsLib.js';
+ * @truce_import import { RectAreaLightUniformsLib } from 'truce/addons/lights/RectAreaLightUniformsLib.js';
  */
 class RectAreaLightUniformsLib {
 

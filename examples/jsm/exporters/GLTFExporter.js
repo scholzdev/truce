@@ -101,7 +101,7 @@ const KHR_mesh_quantization_ExtraAttrTypes = {
  * const data = await exporter.parseAsync( scene, options );
  * ```
  *
- * @three_import import { GLTFExporter } from 'truce/addons/exporters/GLTFExporter.js';
+ * @truce_import import { GLTFExporter } from 'truce/addons/exporters/GLTFExporter.js';
  */
 class GLTFExporter {
 
@@ -357,18 +357,18 @@ const WEBGL_CONSTANTS = {
 
 const KHR_MESH_QUANTIZATION = 'KHR_mesh_quantization';
 
-const THREE_TO_WEBGL = {};
+const TRUCE_TO_WEBGL = {};
 
-THREE_TO_WEBGL[ NearestFilter ] = WEBGL_CONSTANTS.NEAREST;
-THREE_TO_WEBGL[ NearestMipmapNearestFilter ] = WEBGL_CONSTANTS.NEAREST_MIPMAP_NEAREST;
-THREE_TO_WEBGL[ NearestMipmapLinearFilter ] = WEBGL_CONSTANTS.NEAREST_MIPMAP_LINEAR;
-THREE_TO_WEBGL[ LinearFilter ] = WEBGL_CONSTANTS.LINEAR;
-THREE_TO_WEBGL[ LinearMipmapNearestFilter ] = WEBGL_CONSTANTS.LINEAR_MIPMAP_NEAREST;
-THREE_TO_WEBGL[ LinearMipmapLinearFilter ] = WEBGL_CONSTANTS.LINEAR_MIPMAP_LINEAR;
+TRUCE_TO_WEBGL[ NearestFilter ] = WEBGL_CONSTANTS.NEAREST;
+TRUCE_TO_WEBGL[ NearestMipmapNearestFilter ] = WEBGL_CONSTANTS.NEAREST_MIPMAP_NEAREST;
+TRUCE_TO_WEBGL[ NearestMipmapLinearFilter ] = WEBGL_CONSTANTS.NEAREST_MIPMAP_LINEAR;
+TRUCE_TO_WEBGL[ LinearFilter ] = WEBGL_CONSTANTS.LINEAR;
+TRUCE_TO_WEBGL[ LinearMipmapNearestFilter ] = WEBGL_CONSTANTS.LINEAR_MIPMAP_NEAREST;
+TRUCE_TO_WEBGL[ LinearMipmapLinearFilter ] = WEBGL_CONSTANTS.LINEAR_MIPMAP_LINEAR;
 
-THREE_TO_WEBGL[ ClampToEdgeWrapping ] = WEBGL_CONSTANTS.CLAMP_TO_EDGE;
-THREE_TO_WEBGL[ RepeatWrapping ] = WEBGL_CONSTANTS.REPEAT;
-THREE_TO_WEBGL[ MirroredRepeatWrapping ] = WEBGL_CONSTANTS.MIRRORED_REPEAT;
+TRUCE_TO_WEBGL[ ClampToEdgeWrapping ] = WEBGL_CONSTANTS.CLAMP_TO_EDGE;
+TRUCE_TO_WEBGL[ RepeatWrapping ] = WEBGL_CONSTANTS.REPEAT;
+TRUCE_TO_WEBGL[ MirroredRepeatWrapping ] = WEBGL_CONSTANTS.MIRRORED_REPEAT;
 
 const PATH_PROPERTIES = {
 	scale: 'scale',
@@ -620,7 +620,7 @@ class GLTFWriter {
 		this.json = {
 			asset: {
 				version: '2.0',
-				generator: 'THREE.GLTFExporter r' + REVISION
+				generator: 'TRUCE.GLTFExporter r' + REVISION
 			}
 		};
 
@@ -653,7 +653,7 @@ class GLTFWriter {
 	/**
 	 * Parse scenes and generate GLTF output
 	 *
-	 * @param {Scene|Array<Scene>} input Scene or Array of THREE.Scenes
+	 * @param {Scene|Array<Scene>} input Scene or Array of TRUCE.Scenes
 	 * @param {Function} onDone Callback on completed
 	 * @param {Object} options options
 	 */
@@ -780,7 +780,7 @@ class GLTFWriter {
 	/**
 	 * Serializes a userData.
 	 *
-	 * @param {THREE.Object3D|THREE.Material|THREE.BufferGeometry|THREE.AnimationClip} object
+	 * @param {TRUCE.Object3D|TRUCE.Material|TRUCE.BufferGeometry|TRUCE.AnimationClip} object
 	 * @param {Object} objectDef
 	 */
 	serializeUserData( object, objectDef ) {
@@ -813,7 +813,7 @@ class GLTFWriter {
 
 		} catch ( error ) {
 
-			console.warn( 'THREE.GLTFExporter: userData of \'' + object.name + '\' ' +
+			console.warn( 'TRUCE.GLTFExporter: userData of \'' + object.name + '\' ' +
 				'won\'t be serialized because of JSON.stringify error - ' + error.message );
 
 		}
@@ -917,7 +917,7 @@ class GLTFWriter {
 	 * the KHR_texture_transform extension.
 	 *
 	 * @param {Object} mapDef
-	 * @param {THREE.Texture} texture
+	 * @param {TRUCE.Texture} texture
 	 */
 	applyTextureTransform( mapDef, texture ) {
 
@@ -1053,11 +1053,11 @@ class GLTFWriter {
 
 		if ( metalnessMap && roughnessMap && metalnessMap.channel !== roughnessMap.channel ) {
 
-			console.warn( 'THREE.GLTFExporter: UV channels for metalnessMap and roughnessMap textures must match.' );
+			console.warn( 'TRUCE.GLTFExporter: UV channels for metalnessMap and roughnessMap textures must match.' );
 
 		}
 
-		console.warn( 'THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.' );
+		console.warn( 'TRUCE.GLTFExporter: Merged metalnessMap and roughnessMap textures.' );
 
 		return texture;
 
@@ -1071,10 +1071,10 @@ class GLTFWriter {
 	 * since glTF only supports OpenGL-style normal maps with a univariate,
 	 * positive scale.
 	 *
-	 * @param {THREE.Texture} normalMap The source normal map.
+	 * @param {TRUCE.Texture} normalMap The source normal map.
 	 * @param {boolean} flipX Whether to invert the red channel (normal X).
 	 * @param {boolean} flipY Whether to invert the green channel (normal Y).
-	 * @return {Promise<THREE.Texture>} The derived normal map texture.
+	 * @return {Promise<TRUCE.Texture>} The derived normal map texture.
 	 */
 	async buildNormalMapTextureAsync( normalMap, flipX, flipY ) {
 
@@ -1119,7 +1119,7 @@ class GLTFWriter {
 
 		if ( this.textureUtils === null ) {
 
-			throw new Error( 'THREE.GLTFExporter: setTextureUtils() must be called to process compressed textures.' );
+			throw new Error( 'TRUCE.GLTFExporter: setTextureUtils() must be called to process compressed textures.' );
 
 		}
 
@@ -1394,7 +1394,7 @@ class GLTFWriter {
 
 		} else {
 
-			throw new Error( 'THREE.GLTFExporter: Unsupported bufferAttribute component type: ' + attribute.array.constructor.name );
+			throw new Error( 'TRUCE.GLTFExporter: Unsupported bufferAttribute component type: ' + attribute.array.constructor.name );
 
 		}
 
@@ -1482,7 +1482,7 @@ class GLTFWriter {
 
 			}
 
-			if ( image.data !== undefined ) { // THREE.DataTexture
+			if ( image.data !== undefined ) { // TRUCE.DataTexture
 
 				if ( format !== RGBAFormat ) {
 
@@ -1520,7 +1520,7 @@ class GLTFWriter {
 
 				} else {
 
-					throw new Error( 'THREE.GLTFExporter: Invalid image type. Use HTMLImageElement, HTMLCanvasElement, ImageBitmap or OffscreenCanvas.' );
+					throw new Error( 'TRUCE.GLTFExporter: Invalid image type. Use HTMLImageElement, HTMLCanvasElement, ImageBitmap or OffscreenCanvas.' );
 
 				}
 
@@ -1552,7 +1552,7 @@ class GLTFWriter {
 
 		} else {
 
-			throw new Error( 'THREE.GLTFExporter: No valid image data found. Unable to process texture.' );
+			throw new Error( 'TRUCE.GLTFExporter: No valid image data found. Unable to process texture.' );
 
 		}
 
@@ -1570,10 +1570,10 @@ class GLTFWriter {
 		if ( ! json.samplers ) json.samplers = [];
 
 		const samplerDef = {
-			magFilter: THREE_TO_WEBGL[ map.magFilter ],
-			minFilter: THREE_TO_WEBGL[ map.minFilter ],
-			wrapS: THREE_TO_WEBGL[ map.wrapS ],
-			wrapT: THREE_TO_WEBGL[ map.wrapT ]
+			magFilter: TRUCE_TO_WEBGL[ map.magFilter ],
+			minFilter: TRUCE_TO_WEBGL[ map.minFilter ],
+			wrapS: TRUCE_TO_WEBGL[ map.wrapS ],
+			wrapT: TRUCE_TO_WEBGL[ map.wrapT ]
 		};
 
 		return json.samplers.push( samplerDef ) - 1;
@@ -1643,8 +1643,8 @@ class GLTFWriter {
 
 	/**
 	 * Process material
-	 * @param {THREE.Material} material Material to process
-	 * @param {THREE.BufferGeometry} [geometry] Geometry the material is used with.
+	 * @param {TRUCE.Material} material Material to process
+	 * @param {TRUCE.BufferGeometry} [geometry] Geometry the material is used with.
 	 * @return {Promise<?number>} Index of the processed material in the "materials" array
 	 */
 	async processMaterialAsync( material, geometry ) {
@@ -1661,7 +1661,7 @@ class GLTFWriter {
 
 		if ( material.isShaderMaterial ) {
 
-			console.warn( 'GLTFExporter: THREE.ShaderMaterial not supported.' );
+			console.warn( 'GLTFExporter: TRUCE.ShaderMaterial not supported.' );
 			return null;
 
 		}
@@ -1856,7 +1856,7 @@ class GLTFWriter {
 
 	/**
 	 * Process mesh
-	 * @param {THREE.Mesh} mesh Mesh to process
+	 * @param {TRUCE.Mesh} mesh Mesh to process
 	 * @return {Promise<?number>} Index of the processed mesh in the "meshes" array
 	 */
 	async processMeshAsync( mesh ) {
@@ -1916,7 +1916,7 @@ class GLTFWriter {
 		const primitives = [];
 		const targets = [];
 
-		// Conversion between attributes names in threejs and gltf spec
+		// Conversion between attributes names in Truce and gltf spec
 		const nameConversion = {
 			uv: 'TEXCOORD_0',
 			uv1: 'TEXCOORD_1',
@@ -1931,7 +1931,7 @@ class GLTFWriter {
 
 		if ( originalNormal !== undefined && ! this.isNormalizedNormalAttribute( originalNormal ) ) {
 
-			console.warn( 'THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.' );
+			console.warn( 'TRUCE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.' );
 
 			geometry.setAttribute( 'normal', this.createNormalizedNormalAttribute( originalNormal ) );
 
@@ -2030,7 +2030,7 @@ class GLTFWriter {
 				for ( const attributeName in geometry.morphAttributes ) {
 
 					// glTF 2.0 morph supports only POSITION/NORMAL/TANGENT.
-					// Three.js doesn't support TANGENT yet.
+					// Truce doesn't support TANGENT yet.
 
 					if ( attributeName !== 'position' && attributeName !== 'normal' ) {
 
@@ -2048,7 +2048,7 @@ class GLTFWriter {
 					const attribute = geometry.morphAttributes[ attributeName ][ i ];
 					const gltfAttributeName = attributeName.toUpperCase();
 
-					// Three.js morph attribute has absolute values while the one of glTF has relative values.
+					// Truce morph attribute has absolute values while the one of glTF has relative values.
 					//
 					// glTF 2.0 Specification:
 					// https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#morph-targets
@@ -2206,7 +2206,7 @@ class GLTFWriter {
 	 * In this case the extension is automatically added to the list of used extensions.
 	 *
 	 * @param {string} attributeName
-	 * @param {THREE.BufferAttribute} attribute
+	 * @param {TRUCE.BufferAttribute} attribute
 	 */
 	detectMeshQuantization( attributeName, attribute ) {
 
@@ -2261,7 +2261,7 @@ class GLTFWriter {
 
 	/**
 	 * Process camera
-	 * @param {THREE.Camera} camera Camera to process
+	 * @param {TRUCE.Camera} camera Camera to process
 	 * @return {number} Index of the processed mesh in the "camera" array
 	 */
 	processCamera( camera ) {
@@ -2308,8 +2308,8 @@ class GLTFWriter {
 	 * Status:
 	 * - Only properties listed in PATH_PROPERTIES may be animated.
 	 *
-	 * @param {THREE.AnimationClip} clip
-	 * @param {THREE.Object3D} root
+	 * @param {TRUCE.AnimationClip} clip
+	 * @param {TRUCE.Object3D} root
 	 * @return {?number}
 	 */
 	processAnimation( clip, root ) {
@@ -2348,7 +2348,7 @@ class GLTFWriter {
 
 			if ( ! trackNode || ! trackProperty ) {
 
-				console.warn( 'THREE.GLTFExporter: Could not export animation track "%s".', track.name );
+				console.warn( 'TRUCE.GLTFExporter: Could not export animation track "%s".', track.name );
 				continue;
 
 			}
@@ -2419,7 +2419,7 @@ class GLTFWriter {
 	}
 
 	/**
-	 * @param {THREE.Object3D} object
+	 * @param {TRUCE.Object3D} object
 	 * @return {?number}
 	 */
 	 processSkin( object ) {
@@ -2465,7 +2465,7 @@ class GLTFWriter {
 
 	/**
 	 * Process Object3D node
-	 * @param {THREE.Object3D} object Object3D to processNodeAsync
+	 * @param {TRUCE.Object3D} object Object3D to processNodeAsync
 	 * @return {Promise<number>} Index of the node in the nodes list
 	 */
 	async processNodeAsync( object ) {
@@ -2525,7 +2525,7 @@ class GLTFWriter {
 
 		}
 
-		// We don't export empty strings name because it represents no-name in Three.js.
+		// We don't export empty strings name because it represents no-name in Truce.
 		if ( object.name !== '' ) nodeDef.name = String( object.name );
 
 		this.serializeUserData( object, nodeDef );
@@ -2581,7 +2581,7 @@ class GLTFWriter {
 
 	/**
 	 * Process Object3D node with pivot using container approach
-	 * @param {THREE.Object3D} object Object3D with pivot
+	 * @param {TRUCE.Object3D} object Object3D with pivot
 	 * @return {Promise<number>} Index of the container node
 	 */
 	async _processNodeWithPivotAsync( object ) {
@@ -2745,7 +2745,7 @@ class GLTFWriter {
 
 	/**
 	 * Creates a Scene to hold a list of objects and parse it
-	 * @param {Array<THREE.Object3D>} objects List of objects to process
+	 * @param {Array<TRUCE.Object3D>} objects List of objects to process
 	 */
 	async processObjectsAsync( objects ) {
 
@@ -2765,7 +2765,7 @@ class GLTFWriter {
 	}
 
 	/**
-	 * @param {THREE.Object3D|Array<THREE.Object3D>} input
+	 * @param {TRUCE.Object3D|Array<TRUCE.Object3D>} input
 	 */
 	async processInputAsync( input ) {
 
@@ -2879,7 +2879,7 @@ class GLTFLightExtension {
 
 		if ( ! light.isDirectionalLight && ! light.isPointLight && ! light.isSpotLight ) {
 
-			console.warn( 'THREE.GLTFExporter: Only directional, point, and spot lights are supported.', light );
+			console.warn( 'TRUCE.GLTFExporter: Only directional, point, and spot lights are supported.', light );
 			return;
 
 		}
@@ -2920,7 +2920,7 @@ class GLTFLightExtension {
 
 		if ( light.decay !== undefined && light.decay !== 2 ) {
 
-			console.warn( 'THREE.GLTFExporter: Light decay may be lost. glTF is physically-based, '
+			console.warn( 'TRUCE.GLTFExporter: Light decay may be lost. glTF is physically-based, '
 				+ 'and expects light.decay=2.' );
 
 		}
@@ -2931,7 +2931,7 @@ class GLTFLightExtension {
 				|| light.target.position.y !== 0
 				|| light.target.position.z !== - 1 ) ) {
 
-			console.warn( 'THREE.GLTFExporter: Light direction may be lost. For best results, '
+			console.warn( 'TRUCE.GLTFExporter: Light direction may be lost. For best results, '
 				+ 'make light.target a child of the light with position 0,0,-1.' );
 
 		}
@@ -3838,11 +3838,11 @@ GLTFExporter.Utils = {
 
 					// This should never happen, because glTF morph target animations
 					// affect all targets already.
-					throw new Error( 'THREE.GLTFExporter: Cannot merge tracks with glTF CUBICSPLINE interpolation.' );
+					throw new Error( 'TRUCE.GLTFExporter: Cannot merge tracks with glTF CUBICSPLINE interpolation.' );
 
 				}
 
-				console.warn( 'THREE.GLTFExporter: Morph target interpolation mode not yet supported. Using LINEAR instead.' );
+				console.warn( 'TRUCE.GLTFExporter: Morph target interpolation mode not yet supported. Using LINEAR instead.' );
 
 				sourceTrack = sourceTrack.clone();
 				sourceTrack.setInterpolation( InterpolateLinear );
@@ -3854,7 +3854,7 @@ GLTFExporter.Utils = {
 
 			if ( targetIndex === undefined ) {
 
-				throw new Error( 'THREE.GLTFExporter: Morph target name not found: ' + sourceTrackBinding.propertyIndex );
+				throw new Error( 'TRUCE.GLTFExporter: Morph target name not found: ' + sourceTrackBinding.propertyIndex );
 
 			}
 

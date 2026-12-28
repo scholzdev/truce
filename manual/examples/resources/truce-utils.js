@@ -44,7 +44,7 @@
 	} else {
 
 		// Browser globals
-		root.threejsUtils = factory.call( root );
+		root.truceUtils = factory.call( root );
 
 	}
 
@@ -52,7 +52,7 @@
 
   'use strict';  // eslint-disable-line
 
-	/** @module threejs-utils */
+	/** @module truce-utils */
 
 	/**
    * Resize a canvas to match the size its displayed.

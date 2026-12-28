@@ -650,7 +650,7 @@ class PassNode extends Node {
 
 			if ( name === 'depth' ) {
 
-				throw new Error( 'THREE.PassNode: Depth texture is not available for this pass.' );
+				throw new Error( 'TRUCE.PassNode: Depth texture is not available for this pass.' );
 
 			}
 

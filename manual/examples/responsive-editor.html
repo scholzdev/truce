@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Responsive Editor</title>
+    <title>Truce - Responsive Editor</title>
     <style>
     html, body {
         height: 100%;
@@ -52,17 +52,17 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
-<script type="module" src="threejs-responsive.js"></script>
+<script type="module" src="truce-responsive.js"></script>
 <script src="../3rdparty/split.min.js"></script>
 <script type="module">
 /* global Split */
 
 // This code is only related to handling the split.
-// Our three.js code has not changed
+// Our Truce code has not changed
 Split( [ '#view', '#controls' ], {
 	sizes: [ 75, 25 ],
 	minSize: 100,

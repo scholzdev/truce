@@ -39,7 +39,7 @@ function grad( hash, x, y, z ) {
  * The code is based on [IMPROVED NOISE](https://cs.nyu.edu/~perlin/noise/)
  * by Ken Perlin, 2002.
  *
- * @three_import import { ImprovedNoise } from 'truce/addons/math/ImprovedNoise.js';
+ * @truce_import import { ImprovedNoise } from 'truce/addons/math/ImprovedNoise.js';
  */
 class ImprovedNoise {
 

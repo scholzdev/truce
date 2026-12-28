@@ -1,11 +1,9 @@
 <!DOCTYPE html><html lang="en"><head>
     <meta charset="utf-8">
-    <title>Three.js and Shadertoy</title>
+    <title>Truce and Shadertoy</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – and Shadertoy">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – and Shadertoy">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -22,12 +20,12 @@
   <body>
     <div class="container">
       <div class="lesson-title">
-        <h1>Three.js and Shadertoy</h1>
+        <h1>Truce and Shadertoy</h1>
       </div>
       <div class="lesson">
         <div class="lesson-main">
           <p><a href="https://shadertoy.com">Shadertoy</a> is a famous website hosting amazing shader
-experiments. People often ask how they can use those shaders with Three.js.</p>
+experiments. People often ask how they can use those shaders with Truce.</p>
 <p>It's important to recognize it's called Shader<strong>TOY</strong> for a reason. In general
 shadertoy shaders are not about best practices. Rather they are a fun challenge
 similar to say <a href="https://dwitter.net">dwitter</a> (write code in 140 characters) or
@@ -36,16 +34,16 @@ similar to say <a href="https://dwitter.net">dwitter</a> (write code in 140 char
 location outputs a color that draws something interesting</em>. It's a fun challenge
 and many of the result are amazing. But, it is not best practice.</p>
 <p>Compare <a href="https://www.shadertoy.com/view/XtsSWs">this amazing shadertoy shader that draws an entire city</a></p>
-<div class="threejs_center"><img src="../resources/images/shadertoy-skyline.png"></div>
+<div class="truce_center"><img src="../resources/images/shadertoy-skyline.png"></div>
 
 <p>Fullscreen on my GPU it runs at about 5 frames a second. Contrast that to
 <a href="https://store.steampowered.com/app/255710/Cities_Skylines/">a game like Cities: Skylines</a></p>
-<div class="threejs_center"><img src="../resources/images/cities-skylines.jpg" style="width: 600px;"></div>
+<div class="truce_center"><img src="../resources/images/cities-skylines.jpg" style="width: 600px;"></div>
 
 <p>This game runs 30-60 frames a second on the same machine because it uses more
 traditional techniques, drawing buildings made from triangles with textures on
 them, etc...</p>
-<p>Still, let's go over using a Shadertoy shader with three.js.</p>
+<p>Still, let's go over using a Shadertoy shader with Truce.</p>
 <p>This is the default shadertoy shader if you <a href="https://www.shadertoy.com/new">pick "New" on shadertoy.com</a>, at least as of January 2019.</p>
 <pre class="prettyprint showlinemods notranslate lang-glsl" translate="no">// By iq: https://www.shadertoy.com/user/iq
 // license: Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License.
@@ -109,10 +107,10 @@ so let's grab that example but remove the cubes. It's pretty short so here's the
 entire thing</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function main() {
   const canvas = document.querySelector('#c');
-  const renderer = new THREE.WebGLRenderer({antialias: true, canvas});
+  const renderer = new TRUCE.WebGLRenderer({antialias: true, canvas});
   renderer.autoClearColor = false;
 
-  const camera = new THREE.OrthographicCamera(
+  const camera = new TRUCE.OrthographicCamera(
     -1, // left
      1, // right
      1, // top
@@ -120,12 +118,12 @@ entire thing</p>
     -1, // near,
      1, // far
   );
-  const scene = new THREE.Scene();
-  const plane = new THREE.PlaneGeometry(2, 2);
-  const material = new THREE.MeshBasicMaterial({
+  const scene = new TRUCE.Scene();
+  const plane = new TRUCE.PlaneGeometry(2, 2);
+  const material = new TRUCE.MeshBasicMaterial({
       color: 'red',
   });
-  scene.add(new THREE.Mesh(plane, material));
+  scene.add(new TRUCE.Mesh(plane, material));
 
   function resizeRendererToDisplaySize(renderer) {
     const canvas = renderer.domElement;
@@ -155,9 +153,9 @@ main();
 <a href="/docs/#api/en/cameras/OrthographicCamera"><code class="notranslate" translate="no">OrthographicCamera</code></a> with these parameters and a 2 unit plane will fill the
 canvas. For now all we'll get is a red canvas as our plane is using a red
 <a href="/docs/#api/en/materials/MeshBasicMaterial"><code class="notranslate" translate="no">MeshBasicMaterial</code></a>.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadertoy-prep.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadertoy-prep.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadertoy-prep.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadertoy-prep.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -194,19 +192,19 @@ global variable the shader is responsible for setting to whatever color it wants
 the current pixel to be. <code class="notranslate" translate="no">gl_FragCoord</code> is another official WebGL global
 variable that tells us the coordinate of the pixel we're currently choosing a
 color for.</p>
-<p>We then need to setup three.js uniforms so we can supply values to the shader.</p>
+<p>We then need to setup Truce uniforms so we can supply values to the shader.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const uniforms = {
   iTime: { value: 0 },
-  iResolution:  { value: new THREE.Vector3() },
+  iResolution:  { value: new TRUCE.Vector3() },
 };
 </pre>
-<p>Each uniform in THREE.js has <code class="notranslate" translate="no">value</code> parameter. That value has to match the type
+<p>Each uniform in Truce has <code class="notranslate" translate="no">value</code> parameter. That value has to match the type
 of the uniform.</p>
 <p>Then we pass both the fragment shader and uniforms to a <a href="/docs/#api/en/materials/ShaderMaterial"><code class="notranslate" translate="no">ShaderMaterial</code></a>.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">-const material = new THREE.MeshBasicMaterial({
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">-const material = new TRUCE.MeshBasicMaterial({
 -    color: 'red',
 -});
-+const material = new THREE.ShaderMaterial({
++const material = new TRUCE.ShaderMaterial({
 +  fragmentShader,
 +  uniforms,
 +});
@@ -232,9 +230,9 @@ of the uniform.</p>
 <a href="https://www.shadertoy.com/howto">is not documented on shadertoy.com</a>. It's
 not used above so just setting it to 1 for now. ¯\_(ツ)_/¯</p>
 </blockquote>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadertoy-basic.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadertoy-basic.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadertoy-basic.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadertoy-basic.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -257,9 +255,9 @@ multiplying by 40.0. That should make it repeat about 6.3 times.</p>
 <p>Counting below I see about 6.3 repeats. We can see the blue between the red
 since it's offset by 4 via the <code class="notranslate" translate="no">+vec3(0,2,4)</code>. Without that the blue and red
 would overlap perfectly making purple.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadertoy-basic-x40.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadertoy-basic-x40.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadertoy-basic-x40.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadertoy-basic-x40.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -311,21 +309,21 @@ uniform float iTime;
 ...
 </pre>
 <p>Then we can load a texture like we covered <a href="textures.html">here</a> and assign the uniform's value.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const loader = new THREE.TextureLoader();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const loader = new TRUCE.TextureLoader();
 +const texture = loader.load('resources/images/bayer.png');
-+texture.minFilter = THREE.NearestFilter;
-+texture.magFilter = THREE.NearestFilter;
-+texture.wrapS = THREE.RepeatWrapping;
-+texture.wrapT = THREE.RepeatWrapping;
++texture.minFilter = TRUCE.NearestFilter;
++texture.magFilter = TRUCE.NearestFilter;
++texture.wrapS = TRUCE.RepeatWrapping;
++texture.wrapT = TRUCE.RepeatWrapping;
 const uniforms = {
   iTime: { value: 0 },
-  iResolution:  { value: new THREE.Vector3() },
+  iResolution:  { value: new TRUCE.Vector3() },
 +  iChannel0: { value: texture },
 };
 </pre>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadertoy-bleepy-blocks.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadertoy-bleepy-blocks.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadertoy-bleepy-blocks.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadertoy-bleepy-blocks.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -339,11 +337,11 @@ coordinates instead and could then use them kind of like other textures. This
 technique of using a function to generate textures is often called a
 <a href="https://www.google.com/search?q=procedural+texture"><em>procedural texture</em></a>.</p>
 <p>Let's change the shader above to do this. The simplest thing to do might be to
-take the texture coordinates that three.js normally supplies, multiply them by
+take the texture coordinates that Truce normally supplies, multiply them by
 <code class="notranslate" translate="no">iResolution</code> and pass that in for <code class="notranslate" translate="no">fragCoords</code>. </p>
 <p>To do that we add in a <em>varying</em>. A varying is a value passed from the vertex
 shader to the fragment shader that gets interpolated (or varied) between
-vertices. To use it in our fragment shader we declare it. Three.js refers to its
+vertices. To use it in our fragment shader we declare it. Truce refers to its
 texture coordinates as <code class="notranslate" translate="no">uv</code> with the <code class="notranslate" translate="no">v</code> in front meaning <em>varying</em>.</p>
 <pre class="prettyprint showlinemods notranslate lang-glsl" translate="no">...
 
@@ -355,7 +353,7 @@ void main() {
 }
 </pre>
 <p>Then we need to also provide our own vertex shader. Here is a fairly common
-minimal three.js vertex shader. Three.js declares and will provide values for
+minimal Truce vertex shader. Truce declares and will provide values for
 <code class="notranslate" translate="no">uv</code>, <code class="notranslate" translate="no">projectionMatrix</code>, <code class="notranslate" translate="no">modelViewMatrix</code>, and <code class="notranslate" translate="no">position</code>.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const vertexShader = `
   varying vec2 vUv;
@@ -366,7 +364,7 @@ minimal three.js vertex shader. Three.js declares and will provide values for
 `;
 </pre>
 <p>We need to pass the vertex shader to the <a href="/docs/#api/en/materials/ShaderMaterial"><code class="notranslate" translate="no">ShaderMaterial</code></a></p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const material = new THREE.ShaderMaterial({
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const material = new TRUCE.ShaderMaterial({
   vertexShader,
   fragmentShader,
   uniforms,
@@ -375,8 +373,8 @@ minimal three.js vertex shader. Three.js declares and will provide values for
 <p>We can set the <code class="notranslate" translate="no">iResolution</code> uniform value at init time since it will no longer change.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const uniforms = {
   iTime: { value: 0 },
--  iResolution:  { value: new THREE.Vector3() },
-+  iResolution:  { value: new THREE.Vector3(1, 1, 1) },
+-  iResolution:  { value: new TRUCE.Vector3() },
++  iResolution:  { value: new TRUCE.Vector3(1, 1, 1) },
   iChannel0: { value: texture },
 };
 </pre>
@@ -387,14 +385,14 @@ uniforms.iTime.value = time;
 </pre>
 <p>Otherwise I copied back in the original camera and code that sets up 3 rotating
 cubes from <a href="responsive.html">the article on responsiveness</a>. The result:</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadertoy-as-texture.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadertoy-as-texture.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadertoy-as-texture.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadertoy-as-texture.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>I hope this at least gets you started on how to use a shadertoy shader with
-three.js. Again, it's important to remember that most shadertoy shaders are an
+Truce. Again, it's important to remember that most shadertoy shaders are an
 interesting challenge (draw everything with a single function) rather than the
 recommended way to actually display things in a performant way. Still, they are
 amazing, impressive, beautiful, and you can learn a ton by seeing how they work.</p>

@@ -3,9 +3,7 @@
     <title>Uniform Types</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Uniform Types">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Uniform Types">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -32,7 +30,7 @@
             correspond to the type of the uniform variable in the GLSL code as
             specified for the primitive GLSL types in the table below. Uniform
             structures and arrays are also supported. GLSL arrays of primitive type
-            must either be specified as an array of the corresponding THREE objects or
+            must either be specified as an array of the corresponding TRUCE objects or
             as a flat array containing the data of all the objects. In other words;
             GLSL primitives in arrays must not be represented by arrays. This rule
             does not apply transitively. An array of `vec2` arrays, each with a length
@@ -188,7 +186,7 @@
       
           <p>
             Sometimes you want to organize uniforms as `structs` in your shader code.
-            The following style must be used so `three.js` is able to process
+            The following style must be used so `Truce` is able to process
             structured uniform data.
           </p>
 <pre class="prettyprint notranslate lang-js" translate="no">

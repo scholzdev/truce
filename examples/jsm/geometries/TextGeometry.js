@@ -16,7 +16,7 @@ import { Font } from '../loaders/FontLoader.js';
  * ```js
  * const loader = new FontLoader();
  * const font = await loader.loadAsync( 'fonts/helvetiker_regular.typeface.json' );
- * const geometry = new TextGeometry( 'Hello three.js!', {
+ * const geometry = new TextGeometry( 'Hello Truce!', {
  * 	font: font,
  * 	size: 80,
  * 	depth: 5,
@@ -25,7 +25,7 @@ import { Font } from '../loaders/FontLoader.js';
  * ```
  *
  * @augments ExtrudeGeometry
- * @three_import import { TextGeometry } from 'truce/addons/geometries/TextGeometry.js';
+ * @truce_import import { TextGeometry } from 'truce/addons/geometries/TextGeometry.js';
  */
 class TextGeometry extends ExtrudeGeometry {
 

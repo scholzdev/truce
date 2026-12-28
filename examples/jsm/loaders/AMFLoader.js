@@ -25,7 +25,7 @@ import { unzipSync } from '../libs/fflate.module.js';
  * ```
  *
  * @augments Loader
- * @three_import import { AMFLoader } from 'truce/addons/loaders/AMFLoader.js';
+ * @truce_import import { AMFLoader } from 'truce/addons/loaders/AMFLoader.js';
  */
 class AMFLoader extends Loader {
 
@@ -104,7 +104,7 @@ class AMFLoader extends Loader {
 				let zip = null;
 				let file = null;
 
-				console.log( 'THREE.AMFLoader: Loading Zip' );
+				console.log( 'TRUCE.AMFLoader: Loading Zip' );
 
 				try {
 
@@ -114,7 +114,7 @@ class AMFLoader extends Loader {
 
 					if ( e instanceof ReferenceError ) {
 
-						console.log( 'THREE.AMFLoader: fflate missing and file is compressed.' );
+						console.log( 'TRUCE.AMFLoader: fflate missing and file is compressed.' );
 						return null;
 
 					}
@@ -131,7 +131,7 @@ class AMFLoader extends Loader {
 
 				}
 
-				console.log( 'THREE.AMFLoader: Trying to load file asset: ' + file );
+				console.log( 'TRUCE.AMFLoader: Trying to load file asset: ' + file );
 				view = new DataView( zip[ file ].buffer );
 
 			}
@@ -141,7 +141,7 @@ class AMFLoader extends Loader {
 
 			if ( xmlData.documentElement.nodeName.toLowerCase() !== 'amf' ) {
 
-				console.log( 'THREE.AMFLoader: Error loading AMF - no AMF document found.' );
+				console.log( 'TRUCE.AMFLoader: Error loading AMF - no AMF document found.' );
 				return null;
 
 			}
@@ -175,7 +175,7 @@ class AMFLoader extends Loader {
 
 			}
 
-			console.log( 'THREE.AMFLoader: Unit scale: ' + scale );
+			console.log( 'TRUCE.AMFLoader: Unit scale: ' + scale );
 			return scale;
 
 		}

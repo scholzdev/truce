@@ -15,7 +15,7 @@ import { Pass, FullScreenQuad } from './Pass.js';
  * ```
  *
  * @augments Pass
- * @three_import import { ShaderPass } from 'truce/addons/postprocessing/ShaderPass.js';
+ * @truce_import import { ShaderPass } from 'truce/addons/postprocessing/ShaderPass.js';
  */
 class ShaderPass extends Pass {
 
@@ -110,7 +110,7 @@ class ShaderPass extends Pass {
 		} else {
 
 			renderer.setRenderTarget( writeBuffer );
-			// TODO: Avoid using autoClear properties, see https://github.com/mrdoob/three.js/pull/15571#issuecomment-465669600
+			// TODO: Avoid using autoClear properties, see upstream #15571
 			if ( this.clear ) renderer.clear( renderer.autoClearColor, renderer.autoClearDepth, renderer.autoClearStencil );
 			this._fsQuad.render( renderer );
 

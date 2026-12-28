@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - shadow map array tile demo</title>
+		<title>Truce webgpu - shadow map array tile demo</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - shadow map array tile demo">
+		<meta property="og:title" content="Truce webgpu - shadow map array tile demo">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_shadowmap_array.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_shadowmap_array.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Shadow Map Array</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Shadow Map Array</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { mx_fractal_noise_vec3, positionWorld, Fn, color } from 'truce/tsl';
 
 			import { TileShadowNode } from 'truce/addons/tsl/shadows/TileShadowNode.js';
@@ -57,7 +55,7 @@
 			async function init() {
 
 				// Renderer setup
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -65,26 +63,26 @@
 				renderer.inspector = new Inspector();
 
 				renderer.shadowMap.enabled = true;
-				renderer.shadowMap.type = THREE.BasicShadowMap;
+				renderer.shadowMap.type = TRUCE.BasicShadowMap;
 
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 1.2;
 				document.body.appendChild( renderer.domElement );
 			
 				await renderer.init();
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 1000 );
 				camera.position.set( 45, 60, 100 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.backgroundNode = color( 0xCCCCFF ); // Brighter blue sky
-				scene.fog = new THREE.Fog( 0xCCCCFF, 700, 1000 );
+				scene.fog = new TRUCE.Fog( 0xCCCCFF, 700, 1000 );
 
 				// Enhanced lighting for a brighter scene
-				scene.add( new THREE.AmbientLight( 0xCCCCFF, 3 ) );
+				scene.add( new TRUCE.AmbientLight( 0xCCCCFF, 3 ) );
 
 				// Main directional light (sun)
-				dirLight = new THREE.DirectionalLight( 0xFFFFAA, 5 );
+				dirLight = new TRUCE.DirectionalLight( 0xFFFFAA, 5 );
 				dirLight.position.set( 0, 80, 30 );
 				dirLight.castShadow = true;
 				dirLight.shadow.camera.near = 1;
@@ -112,14 +110,14 @@
 				scene.add( tsmHelper );
 
 
-				dirGroup = new THREE.Group();
+				dirGroup = new TRUCE.Group();
 				dirGroup.add( dirLight );
 				dirGroup.zLayer = 0;
 				scene.add( dirGroup );
 
 				// Create the ground with enhanced texture
-				const planeGeometry = new THREE.PlaneGeometry( 1500, 1500, 2, 2 );
-				const planeMaterial = new THREE.MeshPhongNodeMaterial( {
+				const planeGeometry = new TRUCE.PlaneGeometry( 1500, 1500, 2, 2 );
+				const planeMaterial = new TRUCE.MeshPhongNodeMaterial( {
 					color: 0x88AA44,
 					shininess: 5,
 					specular: 0x222222
@@ -135,7 +133,7 @@
 			
 				} )();
 
-				const ground = new THREE.Mesh( planeGeometry, planeMaterial );
+				const ground = new TRUCE.Mesh( planeGeometry, planeMaterial );
 				ground.rotation.x = - Math.PI / 2;
 				ground.receiveShadow = true;
 				ground.zLayer = 0;
@@ -152,7 +150,7 @@
 				controls.maxPolarAngle = Math.PI / 2 - 0.1; // Prevent camera from going below ground
 				controls.update();
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				window.addEventListener( 'resize', resize );
@@ -162,8 +160,8 @@
 			function createScenery() {
 
 				// 1. Columns using instanced mesh
-				const columnGeometry = new THREE.CylinderGeometry( 0.8, 1, 1, 16 );
-				const columnMaterial = new THREE.MeshPhongMaterial( {
+				const columnGeometry = new TRUCE.CylinderGeometry( 0.8, 1, 1, 16 );
+				const columnMaterial = new TRUCE.MeshPhongMaterial( {
 					color: 0xDDDDDD,
 					shininess: 20
 				} );
@@ -192,13 +190,13 @@
 				}
 
 				const columnCount = columnPositions.length / 3;
-				const columnInstancedMesh = new THREE.InstancedMesh(
+				const columnInstancedMesh = new TRUCE.InstancedMesh(
 					columnGeometry,
 					columnMaterial,
 					columnCount
 				);
 
-				const matrix = new THREE.Matrix4();
+				const matrix = new TRUCE.Matrix4();
 				for ( let i = 0; i < columnCount; i ++ ) {
 
 					const x = columnPositions[ i * 3 ];
@@ -218,13 +216,13 @@
 				scene.add( columnInstancedMesh );
 
 				// 2. Add a central feature - the torus knot (kept as regular mesh for animation)
-				const torusKnotGeometry = new THREE.TorusKnotGeometry( 25, 8, 100, 30 );
-				const torusKnotMaterial = new THREE.MeshPhongNodeMaterial( {
+				const torusKnotGeometry = new TRUCE.TorusKnotGeometry( 25, 8, 100, 30 );
+				const torusKnotMaterial = new TRUCE.MeshPhongNodeMaterial( {
 					color: 0xFF6347, // Tomato color
 					shininess: 30,
 				} );
 
-				torusKnot = new THREE.Mesh( torusKnotGeometry, torusKnotMaterial );
+				torusKnot = new TRUCE.Mesh( torusKnotGeometry, torusKnotMaterial );
 				torusKnot.scale.multiplyScalar( 1 / 18 );
 				torusKnot.position.x = 5;
 				torusKnot.position.y = 5;
@@ -234,17 +232,17 @@
 				scene.add( torusKnot );
 
 				// 3. Cubes using instanced mesh
-				const cubeGeometry = new THREE.BoxGeometry( 3, 3, 3 );
+				const cubeGeometry = new TRUCE.BoxGeometry( 3, 3, 3 );
 				const cubeMaterials = [
-					new THREE.MeshPhongMaterial( { color: 0x6699CC, shininess: 20 } ),
-					new THREE.MeshPhongMaterial( { color: 0xCC6666, shininess: 20 } ),
-					new THREE.MeshPhongMaterial( { color: 0xCCCC66, shininess: 20 } )
+					new TRUCE.MeshPhongMaterial( { color: 0x6699CC, shininess: 20 } ),
+					new TRUCE.MeshPhongMaterial( { color: 0xCC6666, shininess: 20 } ),
+					new TRUCE.MeshPhongMaterial( { color: 0xCCCC66, shininess: 20 } )
 				];
 
 				const cubeCount = 10;
 				const cubeInstances = cubeMaterials.map( material => {
 
-					return new THREE.InstancedMesh( cubeGeometry, material, cubeCount );
+					return new TRUCE.InstancedMesh( cubeGeometry, material, cubeCount );
 
 				} );
 
@@ -275,14 +273,14 @@
 				} );
 
 				// 4. Spheres using instanced mesh
-				const sphereGeometry = new THREE.SphereGeometry( 2, 32, 32 );
-				const sphereMaterial = new THREE.MeshPhongMaterial( {
+				const sphereGeometry = new TRUCE.SphereGeometry( 2, 32, 32 );
+				const sphereMaterial = new TRUCE.MeshPhongMaterial( {
 					color: 0x88CCAA,
 					shininess: 40
 				} );
 
 				const sphereCount = 25;
-				const sphereInstancedMesh = new THREE.InstancedMesh(
+				const sphereInstancedMesh = new TRUCE.InstancedMesh(
 					sphereGeometry,
 					sphereMaterial,
 					sphereCount
@@ -306,9 +304,9 @@
 				scene.add( sphereInstancedMesh );
 
 				// 5. Trees using instanced mesh for trunks and tops separately
-				const trunkGeometry = new THREE.CylinderGeometry( 0.5, 0.5, 2, 8 );
-				const topGeometry = new THREE.ConeGeometry( 2, 8, 8 );
-				const treeMaterial = new THREE.MeshPhongMaterial( {
+				const trunkGeometry = new TRUCE.CylinderGeometry( 0.5, 0.5, 2, 8 );
+				const topGeometry = new TRUCE.ConeGeometry( 2, 8, 8 );
+				const treeMaterial = new TRUCE.MeshPhongMaterial( {
 					vertexColors: true,
 					shininess: 5
 				} );
@@ -324,14 +322,14 @@
 
 				const totalVertexCount = ( trunkVertexCount + topVertexCount ) * 2; // Multiple for safety
 				const totalIndexCount = ( trunkIndexCount + topIndexCount ) * 2;
-				const treeBatchedMesh = new THREE.BatchedMesh( totalInstanceCount, totalVertexCount, totalIndexCount, treeMaterial );
+				const treeBatchedMesh = new TRUCE.BatchedMesh( totalInstanceCount, totalVertexCount, totalIndexCount, treeMaterial );
 				treeBatchedMesh.castShadow = true;
 				treeBatchedMesh.perObjectFrustumCulled = false;
 				const trunkGeometryId = treeBatchedMesh.addGeometry( trunkGeometry );
 				const topGeometryId = treeBatchedMesh.addGeometry( topGeometry );
 
-				const trunkColor = new THREE.Color( 0x8B4513 );
-				const topColor = new THREE.Color( 0x336633 );
+				const trunkColor = new TRUCE.Color( 0x8B4513 );
+				const topColor = new TRUCE.Color( 0x336633 );
 
 
 				for ( let i = 0; i < treeCount; i ++ ) {
@@ -358,14 +356,14 @@
 
 
 				// 6. Torus shapes using instanced mesh
-				const torusGeometry = new THREE.TorusGeometry( 3, 1, 16, 50 );
-				const torusMaterial = new THREE.MeshPhongMaterial( {
+				const torusGeometry = new TRUCE.TorusGeometry( 3, 1, 16, 50 );
+				const torusMaterial = new TRUCE.MeshPhongMaterial( {
 					color: 0xFF99CC,
 					shininess: 30
 				} );
 
 				const torusCount = 15;
-				const torusInstancedMesh = new THREE.InstancedMesh(
+				const torusInstancedMesh = new TRUCE.InstancedMesh(
 					torusGeometry,
 					torusMaterial,
 					torusCount
@@ -380,7 +378,7 @@
 
 					// Apply rotation (PI/2 on X-axis and random on Z-axis)
 					matrix.makeRotationX( Math.PI / 2 );
-					const rotMatrix = new THREE.Matrix4().makeRotationZ( rotZ );
+					const rotMatrix = new TRUCE.Matrix4().makeRotationZ( rotZ );
 					matrix.multiply( rotMatrix );
 					matrix.setPosition( x, y, z );
 

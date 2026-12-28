@@ -18,7 +18,7 @@ import { unzipSync } from '../libs/fflate.module.js';
  * ```
  *
  * @augments Loader
- * @three_import import { KMZLoader } from 'truce/addons/loaders/KMZLoader.js';
+ * @truce_import import { KMZLoader } from 'truce/addons/loaders/KMZLoader.js';
  */
 class KMZLoader extends Loader {
 

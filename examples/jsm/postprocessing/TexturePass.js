@@ -9,15 +9,15 @@ import { CopyShader } from '../shaders/CopyShader.js';
  * This pass can be used to render a texture over the entire screen.
  *
  * ```js
- * const texture = new THREE.TextureLoader().load( 'textures/2294472375_24a3b8ef46_o.jpg' );
- * texture.colorSpace = THREE.SRGBColorSpace;
+ * const texture = new TRUCE.TextureLoader().load( 'textures/2294472375_24a3b8ef46_o.jpg' );
+ * texture.colorSpace = TRUCE.SRGBColorSpace;
  *
  * const texturePass = new TexturePass( texture );
  * composer.addPass( texturePass );
  * ```
  *
  * @augments Pass
- * @three_import import { TexturePass } from 'truce/addons/postprocessing/TexturePass.js';
+ * @truce_import import { TexturePass } from 'truce/addons/postprocessing/TexturePass.js';
  */
 class TexturePass extends Pass {
 

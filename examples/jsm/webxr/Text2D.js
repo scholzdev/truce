@@ -2,7 +2,7 @@ import { DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry, Texture } from 'tru
 
 /**
  * @module Text2D
- * @three_import import * as Text2D from 'truce/addons/webxr/Text2D.js';
+ * @truce_import import * as Text2D from 'truce/addons/webxr/Text2D.js';
  */
 
 /**

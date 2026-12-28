@@ -7,18 +7,18 @@ import { Loader } from './Loader.js';
  * loaded via {@link ImageLoader}.
  *
  * ```js
- * const loader = new THREE.TextureLoader();
+ * const loader = new TRUCE.TextureLoader();
  * const texture = await loader.loadAsync( 'textures/land_ocean_ice_cloud_2048.jpg' );
- * texture.colorSpace = THREE.SRGBColorSpace;
+ * texture.colorSpace = TRUCE.SRGBColorSpace;
  *
- * const material = new THREE.MeshBasicMaterial( { map:texture } );
+ * const material = new TRUCE.MeshBasicMaterial( { map:texture } );
  * ```
  * The loaded texture keeps the default {@link Texture#colorSpace} `NoColorSpace`. For
  * color textures like `map` or `emissiveMap`, set it to `SRGBColorSpace`.
  *
  * Please note that `TextureLoader` has dropped support for progress
  * events in `r84`. For a `TextureLoader` that supports progress events, see
- * [this thread](https://github.com/mrdoob/three.js/issues/10439#issuecomment-293260145).
+ * upstream #10439.
  *
  * @augments Loader
  */

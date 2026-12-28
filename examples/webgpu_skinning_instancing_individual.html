@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - skinning individual instancing</title>
+		<title>Truce webgpu - skinning individual instancing</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - skinning instancing individual">
+		<meta property="og:title" content="Truce webgpu - skinning instancing individual">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_skinning_instancing_individual.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_skinning_instancing_individual.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Skinning Individual Instancing</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Skinning Individual Instancing</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, add, attributeArray, color, instanceIndex, screenUV, storage, transformNormal, transformNormalToView, uint, uniform, vec4, vertexIndex, mat3 } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -55,8 +53,8 @@
 			const skeletonStates = new Map();
 			const timeOffsets = [];
 			const variations = [];
-			const leftFoot = new THREE.Vector3();
-			const rightFoot = new THREE.Vector3();
+			const leftFoot = new TRUCE.Vector3();
+			const rightFoot = new TRUCE.Vector3();
 
 			init();
 
@@ -92,7 +90,7 @@
 
 				}
 
-				return new THREE.StorageBufferAttribute( data, 4 );
+				return new TRUCE.StorageBufferAttribute( data, 4 );
 
 			}
 
@@ -103,7 +101,7 @@
 				if ( state === undefined ) {
 
 					const boneCount = skeleton.bones.length;
-					const boneMatrices = new THREE.StorageBufferAttribute( instanceCount * boneCount, 16 );
+					const boneMatrices = new TRUCE.StorageBufferAttribute( instanceCount * boneCount, 16 );
 
 					state = {
 						skeleton,
@@ -128,8 +126,8 @@
 				const skeletonState = getSkeletonState( source.skeleton, instanceCount );
 
 				const sourceVertices = storage( createSourceVertexAttribute( geometry ), 'vec4' ).toReadOnly();
-				const skinIndices = storage( new THREE.StorageBufferAttribute( new Uint32Array( geometry.getAttribute( 'skinIndex' ).array ), 4 ), 'uvec4' ).toReadOnly();
-				const skinWeights = storage( new THREE.StorageBufferAttribute( geometry.getAttribute( 'skinWeight' ).array, 4 ), 'vec4' ).toReadOnly();
+				const skinIndices = storage( new TRUCE.StorageBufferAttribute( new Uint32Array( geometry.getAttribute( 'skinIndex' ).array ), 4 ), 'uvec4' ).toReadOnly();
+				const skinWeights = storage( new TRUCE.StorageBufferAttribute( geometry.getAttribute( 'skinWeight' ).array, 4 ), 'vec4' ).toReadOnly();
 				const bindMatrix = uniform( source.bindMatrix, 'mat4' );
 				const bindMatrixInverse = uniform( source.bindMatrixInverse, 'mat4' );
 				const vertices = attributeArray( instanceCount * vertexCount * 2, 'vec4' );
@@ -176,7 +174,7 @@
 				material.positionNode = vertices.element( meshVertex ).xyz;
 				material.normalNode = transformNormalToView( vertices.element( meshVertex.add( uint( 1 ) ) ).xyz ).toVarying();
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.count = instanceCount;
 				mesh.castShadow = true;
 				mesh.frustumCulled = false;
@@ -196,18 +194,18 @@
 
 				}
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 60 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 60 );
 				camera.position.set( 4.6, 3.3, 6.2 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.backgroundNode = screenUV.y.mix( color( 0x8f989c ), color( 0xe7eaeb ) );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				scene.add( new THREE.HemisphereLight( 0xffffff, 0x939b9e, 1.2 ) );
+				scene.add( new TRUCE.HemisphereLight( 0xffffff, 0x939b9e, 1.2 ) );
 
-				const directionalLight = new THREE.DirectionalLight( 0xfffbf4, 2.8 );
+				const directionalLight = new TRUCE.DirectionalLight( 0xfffbf4, 2.8 );
 				directionalLight.position.set( - 4, 10, 8 );
 				directionalLight.castShadow = true;
 				directionalLight.shadow.mapSize.set( 2048, 2048 );
@@ -220,13 +218,13 @@
 				directionalLight.shadow.camera.updateProjectionMatrix();
 				scene.add( directionalLight );
 
-				const rimLight = new THREE.DirectionalLight( 0xe8f4ff, 0.85 );
+				const rimLight = new TRUCE.DirectionalLight( 0xe8f4ff, 0.85 );
 				rimLight.position.set( 7, 5, - 5 );
 				scene.add( rimLight );
 
-				const ground = new THREE.Mesh(
-					new THREE.PlaneGeometry( 400, 400 ),
-					new THREE.ShadowMaterial( { color: 0x5d6568, opacity: 0.3 } )
+				const ground = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 400, 400 ),
+					new TRUCE.ShadowMaterial( { color: 0x5d6568, opacity: 0.3 } )
 				);
 
 				ground.rotation.x = - Math.PI / 2;
@@ -241,9 +239,9 @@
 					const duration = gltf.animations[ 0 ].duration;
 					const skinnedMeshes = [];
 
-					dummy = new THREE.Object3D();
+					dummy = new TRUCE.Object3D();
 					animatedObject = object;
-					mixer = new THREE.AnimationMixer( object );
+					mixer = new TRUCE.AnimationMixer( object );
 					mixer.clipAction( gltf.animations[ 0 ] ).play();
 
 					object.traverse( ( child ) => {
@@ -281,8 +279,8 @@
 						{ width: 1.2, height: 0.8, depth: 1.22, belly: 1.6, headScale: 1.12, bellyWidth: 1.24, chestWidth: 1.04, armLength: 0.72, legLength: 0.7 }
 					];
 
-					const bellyWeights = new THREE.StorageBufferAttribute( instanceCount, 1 );
-					instanceMatrices = new THREE.StorageBufferAttribute( instanceCount, 16 );
+					const bellyWeights = new TRUCE.StorageBufferAttribute( instanceCount, 1 );
+					instanceMatrices = new TRUCE.StorageBufferAttribute( instanceCount, 16 );
 					bellyWeightsNode = storage( bellyWeights, 'float' ).toReadOnly();
 					instanceMatricesNode = storage( instanceMatrices, 'mat4' ).toReadOnly();
 
@@ -320,17 +318,17 @@
 
 				} );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.shadowMap.enabled = true;
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.toneMappingExposure = 0.96;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 				await renderer.init();
-				scene.environment = new THREE.PMREMGenerator( renderer ).fromScene( new RoomEnvironment(), 0.04 ).texture;
+				scene.environment = new TRUCE.PMREMGenerator( renderer ).fromScene( new RoomEnvironment(), 0.04 ).texture;
 
 				controls = new OrbitControls( camera, renderer.domElement );
 				controls.target.set( 0, 0.75, 0 );

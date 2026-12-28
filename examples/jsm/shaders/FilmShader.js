@@ -1,6 +1,6 @@
 /**
  * @module FilmShader
- * @three_import import { FilmShader } from 'truce/addons/shaders/FilmShader.js';
+ * @truce_import import { FilmShader } from 'truce/addons/shaders/FilmShader.js';
  */
 
 /**

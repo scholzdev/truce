@@ -112,7 +112,7 @@ class ComputeBuiltinNode extends Node {
 
 		if ( builder.shaderStage !== 'compute' ) {
 
-			throw new NodeError( `THREE.TSL: "${ builtinName }" can't be used in the ${ builder.shaderStage } stage, only in a compute shader.`, this.stackTrace );
+			throw new NodeError( `TRUCE.TSL: "${ builtinName }" can't be used in the ${ builder.shaderStage } stage, only in a compute shader.`, this.stackTrace );
 
 		}
 

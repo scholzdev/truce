@@ -4,7 +4,7 @@ import {
 
 /**
  * @module SobelOperatorShader
- * @three_import import { SobelOperatorShader } from 'truce/addons/shaders/SobelOperatorShader.js';
+ * @truce_import import { SobelOperatorShader } from 'truce/addons/shaders/SobelOperatorShader.js';
  */
 
 /**

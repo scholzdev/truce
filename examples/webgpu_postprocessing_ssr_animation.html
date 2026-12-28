@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - SSR animation</title>
+		<title>Truce webgpu - SSR animation</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - SSR animation">
+		<meta property="og:title" content="Truce webgpu - SSR animation">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_ssr_animation.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_ssr_animation.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>SSR Animation</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>SSR Animation</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, mrt, normalView, metalness, roughness, color, positionLocal, screenUV, sample, packNormalToOctahedral, unpackOctahedralToNormal, vec2, vec3, vec4, uniform, mix, velocity, velocityViewZ, builtinIndirectSpecularContext } from 'truce/tsl';
 			import { ssr } from 'truce/addons/tsl/display/SSRNode.js';
 			import { reprojectedBeauty } from 'truce/addons/tsl/display/ReprojectedBeautyNode.js';
@@ -68,49 +66,49 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 60 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 60 );
 				camera.position.set( 7, 4.8, 9 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x18212c );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x18212c );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 
 				// lights
 
-				const hemiLight = new THREE.HemisphereLight( 0xddeeff, 0x3b2620, 1.5 );
+				const hemiLight = new TRUCE.HemisphereLight( 0xddeeff, 0x3b2620, 1.5 );
 				scene.add( hemiLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 4 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 4 );
 				dirLight.position.set( 4, 8, 4 );
 				scene.add( dirLight );
 
 				// floor
 
-				const floorGeometry = new THREE.PlaneGeometry( 18, 18 );
-				const floorMaterial = new THREE.MeshStandardNodeMaterial( {
+				const floorGeometry = new TRUCE.PlaneGeometry( 18, 18 );
+				const floorMaterial = new TRUCE.MeshStandardNodeMaterial( {
 					color: 0xb8c4d5,
 					metalness: 0.85,
 					roughness: params.roughness
 				} );
 
-				floor = new THREE.Mesh( floorGeometry, floorMaterial );
+				floor = new TRUCE.Mesh( floorGeometry, floorMaterial );
 				floor.rotation.x = - Math.PI / 2;
 				floor.zLayer = 0;
 				scene.add( floor );
 
 				// walls
 
-				const wallGeometry = new THREE.BoxGeometry( 1, 5, 0.25 );
+				const wallGeometry = new TRUCE.BoxGeometry( 1, 5, 0.25 );
 
 				for ( let i = 0; i < 11; i ++ ) {
 
-					const wallMaterial = new THREE.MeshStandardNodeMaterial( {
+					const wallMaterial = new TRUCE.MeshStandardNodeMaterial( {
 						color: i % 2 ? 0xdacbbb : 0x183444,
 						roughness: 0.8
 					} );
 
-					const wall = new THREE.Mesh( wallGeometry, wallMaterial );
+					const wall = new TRUCE.Mesh( wallGeometry, wallMaterial );
 					wall.position.set( i - 5, 2.5, - 4 );
 					wall.zLayer = 0;
 					scene.add( wall );
@@ -119,20 +117,20 @@
 
 				// spheres
 
-				const sphereGeometry = new THREE.SphereGeometry( 0.9, 64, 32 );
+				const sphereGeometry = new TRUCE.SphereGeometry( 0.9, 64, 32 );
 				const tints = [ 0xff4030, 0x30e0a0, 0x4080ff ];
 
 				for ( let i = 0; i < tints.length; i ++ ) {
 
 					const stripe = positionLocal.y.mul( 12 ).add( positionLocal.x.mul( 8 ) ).sin().smoothstep( - 0.1, 0.1 );
 
-					const sphereMaterial = new THREE.MeshStandardNodeMaterial( {
+					const sphereMaterial = new TRUCE.MeshStandardNodeMaterial( {
 						metalness: 0.9,
 						roughness: params.roughness
 					} );
 					sphereMaterial.colorNode = mix( color( tints[ i ] ), color( 0xffffff ), stripe.mul( 0.35 ) );
 
-					const sphere = new THREE.Mesh( sphereGeometry, sphereMaterial );
+					const sphere = new TRUCE.Mesh( sphereGeometry, sphereMaterial );
 					sphere.position.set( ( i - 1 ) * 2.5, 1.1, 0 );
 					sphere.zLayer = 0;
 					scene.add( sphere );
@@ -143,23 +141,23 @@
 
 				// torus knot
 
-				const torusKnotGeometry = new THREE.TorusKnotGeometry( 0.45, 0.16, 96, 16 );
-				const torusKnotMaterial = new THREE.MeshStandardNodeMaterial( {
+				const torusKnotGeometry = new TRUCE.TorusKnotGeometry( 0.45, 0.16, 96, 16 );
+				const torusKnotMaterial = new TRUCE.MeshStandardNodeMaterial( {
 					color: 0xffb020,
 					emissive: 0xff5000,
 					emissiveIntensity: 1.5,
 					roughness: 0.35
 				} );
 
-				torusKnot = new THREE.Mesh( torusKnotGeometry, torusKnotMaterial );
+				torusKnot = new TRUCE.Mesh( torusKnotGeometry, torusKnotMaterial );
 				torusKnot.zLayer = 0;
 				scene.add( torusKnot );
 
 				//
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.AgXToneMapping;
+				renderer.toneMapping = TRUCE.AgXToneMapping;
 				renderer.toneMappingExposure = 1.2;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
@@ -167,7 +165,7 @@
 				await renderer.init();
 
 				const environment = new RoomEnvironment();
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
 				scene.environment = pmremGenerator.fromScene( environment ).texture;
 				scene.environmentIntensity = 0.6;
@@ -185,7 +183,7 @@
 
 				// post processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				// The execution order for this pipeline is: Pre-Pass -> SSR -> Temporal Reprojection -> Denoise -> Beauty -> AA
 
@@ -200,8 +198,8 @@
 				// octahedral normals can't be filtered across their folds
 
 				const normalTexture = prePass.getTexture( 'output' );
-				normalTexture.format = THREE.RGFormat;
-				normalTexture.minFilter = normalTexture.magFilter = THREE.NearestFilter;
+				normalTexture.format = TRUCE.RGFormat;
+				normalTexture.minFilter = normalTexture.magFilter = TRUCE.NearestFilter;
 
 				const prePassNormal = prePass.getTextureNode();
 				const prePassDepth = prePass.getTextureNode( 'depth' );
@@ -212,11 +210,11 @@
 				const prePassMetalRough = prePass.getTextureNode( 'metalrough' );
 
 				const metalRoughTexture = prePass.getTexture( 'metalrough' );
-				metalRoughTexture.type = THREE.UnsignedByteType; // optimize bandwidth
-				metalRoughTexture.format = THREE.RGFormat;
+				metalRoughTexture.type = TRUCE.UnsignedByteType; // optimize bandwidth
+				metalRoughTexture.format = TRUCE.RGFormat;
 
 				const velocityTexture = prePass.getTexture( 'velocity' );
-				velocityTexture.format = THREE.RGBAFormat;
+				velocityTexture.format = TRUCE.RGBAFormat;
 
 				// beauty (defined before SSR since SSR traces the previous frame of "beautyPass")
 

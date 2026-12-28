@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - shadowmap + opacity</title>
+		<title>Truce webgpu - shadowmap + opacity</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - shadowmap + opacity">
+		<meta property="og:title" content="Truce webgpu - shadowmap + opacity">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_shadowmap_opacity.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_shadowmap_opacity.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Opacity Shadow Map</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Opacity Shadow Map</span>
 			</div>
 
 			<small>Shadow Map with custom color and opacity by material.</small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, mix } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -53,29 +51,29 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 40 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 40 );
 				camera.position.set( - 4, 2, 6 );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );
-				renderer.toneMapping = THREE.AgXToneMapping;
+				renderer.toneMapping = TRUCE.AgXToneMapping;
 				renderer.toneMappingExposure = 1.5;
 				renderer.shadowMap.enabled = true;
 				renderer.shadowMap.transmitted = true;
 				renderer.inspector = new Inspector();
 				container.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x9e9eff );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x9e9eff );
 
 				// light + shadow
 
-				const hemi = new THREE.AmbientLight( 0xffffff, .5 );
+				const hemi = new TRUCE.AmbientLight( 0xffffff, .5 );
 				scene.add( hemi );
 
-				const dirLight = new THREE.DirectionalLight( 0x6666ff, 10 );
+				const dirLight = new TRUCE.DirectionalLight( 0x6666ff, 10 );
 				dirLight.position.set( 3, 5, 17 );
 				dirLight.castShadow = true;
 				dirLight.shadow.camera.near = 0.1;
@@ -108,7 +106,7 @@
 
 				const dragon2 = dragon.clone();
 				dragon2.material = dragon.material.clone();
-				dragon2.material.attenuationColor = new THREE.Color( 0xff0000 );
+				dragon2.material.attenuationColor = new TRUCE.Color( 0xff0000 );
 				dragon2.position.x += 4;
 				gltf.scene.add( dragon2 );
 

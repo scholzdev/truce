@@ -1076,7 +1076,7 @@ class Node extends EventDispatcher {
 	 */
 	updateBefore( /*frame*/ ) {
 
-		throw new Error( `THREE.Node: "${ this.type }" wants an update, but it does not implement updateBefore().` );
+		throw new Error( `TRUCE.Node: "${ this.type }" wants an update, but it does not implement updateBefore().` );
 
 	}
 
@@ -1090,7 +1090,7 @@ class Node extends EventDispatcher {
 	 */
 	updateAfter( /*frame*/ ) {
 
-		throw new Error( `THREE.Node: "${ this.type }" wants an update, but it does not implement updateAfter().` );
+		throw new Error( `TRUCE.Node: "${ this.type }" wants an update, but it does not implement updateAfter().` );
 
 	}
 
@@ -1104,7 +1104,7 @@ class Node extends EventDispatcher {
 	 */
 	update( /*frame*/ ) {
 
-		throw new Error( `THREE.Node: "${ this.type }" wants an update, but it does not implement update().` );
+		throw new Error( `TRUCE.Node: "${ this.type }" wants an update, but it does not implement update().` );
 
 	}
 
@@ -1274,7 +1274,7 @@ class Node extends EventDispatcher {
 
 					if ( result === undefined ) {
 
-						if ( nodeData.generated === true ) throw new NodeError( `THREE.TSL: A node of the type "${ this.type }" depends on itself.`, this.stackTrace );
+						if ( nodeData.generated === true ) throw new NodeError( `TRUCE.TSL: A node of the type "${ this.type }" depends on itself.`, this.stackTrace );
 
 						nodeData.generated = true;
 
@@ -1294,7 +1294,7 @@ class Node extends EventDispatcher {
 
 				if ( result === '' && needsValue === true ) {
 
-					throw new NodeError( `THREE.TSL: A value of the type "${ generateOutput }" is needed, but this node of the type "${ this.type }" has none. Does a Fn() return nothing?`, this.stackTrace );
+					throw new NodeError( `TRUCE.TSL: A value of the type "${ generateOutput }" is needed, but this node of the type "${ this.type }" has none. Does a Fn() return nothing?`, this.stackTrace );
 
 				}
 
@@ -1385,7 +1385,7 @@ class Node extends EventDispatcher {
 
 			const getNode = ( uuid ) => {
 
-				if ( nodes[ uuid ] === undefined ) throw new Error( `THREE.Node: A ${ this.type } uses the node ${ uuid }, but it does not exist.` );
+				if ( nodes[ uuid ] === undefined ) throw new Error( `TRUCE.Node: A ${ this.type } uses the node ${ uuid }, but it does not exist.` );
 
 				return nodes[ uuid ];
 
@@ -1434,7 +1434,7 @@ class Node extends EventDispatcher {
 	}
 
 	/**
-	 * Serializes the node into the three.js JSON Object/Scene format.
+	 * Serializes the node into the Truce JSON Object/Scene format.
 	 *
 	 * @param {?Object} meta - An optional JSON object that already holds serialized data from other scene objects.
 	 * @return {Object} The serialized node.

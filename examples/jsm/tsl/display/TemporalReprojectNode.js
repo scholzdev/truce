@@ -451,7 +451,7 @@ const VARIANCE_GAMMA_MAX = 1;
  * - {@link https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/}
  *
  * @augments Node
- * @three_import import { temporalReproject } from 'truce/addons/tsl/display/TemporalReprojectNode.js';
+ * @truce_import import { temporalReproject } from 'truce/addons/tsl/display/TemporalReprojectNode.js';
  */
 class TemporalReprojectNode extends Node {
 

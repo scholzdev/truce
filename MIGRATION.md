@@ -84,7 +84,9 @@ git grep -lE "['\"]three['\"/]" -- '*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.mts'
 git diff
 ```
 
-Read the diff. Undo it where `'three'` is not the name of the package, for example a list like `[ 'three', 'four' ]`. `three/addons/...` and `three/examples/jsm/...` become `truce/addons/...` and `truce/examples/jsm/...`, both exist.
+You do not have to change the name `THREE` in `import * as THREE from 'truce/webgpu'`. Only the messages of Truce start with `TRUCE.` now.
+
+Read the diff. Undo it where `'three'` is not the name of the package, for example a list like `[ 'three', 'four' ]`. `three/addons/...` and `three/examples/jsm/...` become `truce/addons/...` and `truce/examples/jsm/...`, both exist. Replace paths to single files by hand: `three/build/three.module.js` is `truce/build/truce.module.js` now, and `three/src/Three.js` is `truce/src/Truce.js`.
 
 - **`import * as THREE from 'truce'` together with `WebGPURenderer`:** import from `truce/webgpu` in the whole project, and node functions from `truce/tsl`.
 - **Vite**, only if you installed `three@file:../truce` too: the development server would load Truce twice. Add this to `vite.config.js`, or create the file:
@@ -104,14 +106,14 @@ Read the diff. Undo it where `'three'` is not the name of the package, for examp
 git grep -nE "['\"]three['\"/]" -- ':!package-lock.json'
 ```
 
-When the app runs, the console does not contain `Multiple instances of Three.js being imported`. With `WebGPURenderer`, it is normal that nothing is drawn yet and that every frame throws an error about `zLayer`. The next step fixes that.
+When the app runs, the console does not contain `Multiple instances of Truce being imported`. With `WebGPURenderer`, it is normal that nothing is drawn yet and that every frame throws an error about `zLayer`. The next step fixes that.
 
 ## 3. Give every object a layer
 
 `WebGPURenderer` draws nothing and throws an error if a visible object has no `zLayer`. The error names the objects:
 
 ```
-THREE.WebGPURenderer: 2 objects have no zLayer, so nothing was drawn: ...
+TRUCE.WebGPURenderer: 2 objects have no zLayer, so nothing was drawn: ...
 ```
 
 Find the places where something is added to a scene:
@@ -152,7 +154,7 @@ git grep -nE "polygonOffset|logarithmicDepthBuffer|reversedDepthBuffer"
 Two surfaces on the same plane with the same layer would flicker. `WebGPURenderer` finds them on its own, throws an error and draws nothing:
 
 ```
-THREE.WebGPURenderer: 1 pair of meshes flickers, because both are on the same plane and in the same zLayer, so nothing was drawn:
+TRUCE.WebGPURenderer: 1 pair of meshes flickers, because both are on the same plane and in the same zLayer, so nothing was drawn:
 - Mesh "door frame" in Group "house 0" in Scene and Mesh "wall" in ...: gap 0 at point (-1.5, 1.3, 2.5), normal (0, 0, 1)
 ```
 
@@ -239,7 +241,7 @@ Tell the user:
 | `... objects have no zLayer, so nothing was drawn` | Step 3. The message names the objects, or the root of a group. |
 | `... on the same plane and in the same zLayer` | Step 4. Give the one that should be visible a higher layer. |
 | `Failed to resolve import "three"` | An import was missed, or a library needs `npm install three@file:../truce`. |
-| `Multiple instances of Three.js being imported` | Two versions are loaded. Check `npm ls three truce` and the setting for Vite in step 2. |
+| `Multiple instances of Truce being imported` | Two versions are loaded. Check `npm ls three truce` and the setting for Vite in step 2. |
 | The app still behaves like the old version after `git -C ../truce pull` | Restart the development server. Vite keeps a copy of packages in `optimizeDeps`, so start it once with `npx vite --force`. |
 | A surface shows through another one | It has a higher layer and lies close behind it, see "How far does a layer reach?" in step 3. Give the one in front the higher layer. |
 | Another error that names an object and a material | A mistake that three.js would have ignored, see "Mistakes throw" in step 5. |

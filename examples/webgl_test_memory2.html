@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js - webgl memory test II</title>
+		<title>Truce - webgl memory test II</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js - webgl memory test II">
+		<meta property="og:title" content="Truce - webgl memory test II">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_test_memory2.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_test_memory2.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,7 +20,7 @@
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - memory test II
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - memory test II
 		</div>
 
 		<script type="x-shader/x-fragment" id="fragmentShader">
@@ -55,7 +53,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -63,7 +61,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			const N = 100;
 
@@ -88,19 +86,19 @@
 				vertexShader = document.getElementById( 'vertexShader' ).textContent;
 				fragmentShader = document.getElementById( 'fragmentShader' ).textContent;
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 2000;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xffffff );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xffffff );
 
-				geometry = new THREE.SphereGeometry( 15, 64, 32 );
+				geometry = new TRUCE.SphereGeometry( 15, 64, 32 );
 
 				for ( let i = 0; i < N; i ++ ) {
 
-					const material = new THREE.ShaderMaterial( { vertexShader: vertexShader, fragmentShader: generateFragmentShader() } );
+					const material = new TRUCE.ShaderMaterial( { vertexShader: vertexShader, fragmentShader: generateFragmentShader() } );
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 
 					mesh.position.x = ( 0.5 - Math.random() ) * 1000;
 					mesh.position.y = ( 0.5 - Math.random() ) * 1000;
@@ -112,7 +110,7 @@
 
 				}
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				container.appendChild( renderer.domElement );
@@ -132,7 +130,7 @@
 				for ( let i = 0; i < N; i ++ ) {
 
 					const mesh = meshes[ i ];
-					mesh.material = new THREE.ShaderMaterial( { vertexShader: vertexShader, fragmentShader: generateFragmentShader() } );
+					mesh.material = new TRUCE.ShaderMaterial( { vertexShader: vertexShader, fragmentShader: generateFragmentShader() } );
 
 				}
 

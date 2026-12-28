@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 
@@ -60,7 +60,7 @@ function GeometryParametersPanel( editor, object ) {
 
 	function update() {
 
-		editor.execute( new SetGeometryCommand( editor, object, new THREE.OctahedronGeometry(
+		editor.execute( new SetGeometryCommand( editor, object, new TRUCE.OctahedronGeometry(
 			radius.getValue(),
 			detail.getValue()
 		) ) );

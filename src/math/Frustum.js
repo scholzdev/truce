@@ -127,7 +127,7 @@ class Frustum {
 
 			} else {
 
-				throw new Error( 'THREE.Frustum.setFromProjectionMatrix(): Invalid coordinate system: ' + coordinateSystem );
+				throw new Error( 'TRUCE.Frustum.setFromProjectionMatrix(): Invalid coordinate system: ' + coordinateSystem );
 
 			}
 

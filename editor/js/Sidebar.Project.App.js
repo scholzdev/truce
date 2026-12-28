@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { zipSync, strToU8 } from 'truce/addons/libs/fflate.module.js';
 
@@ -102,7 +102,7 @@ function SidebarProjectApp( editor ) {
 
 		const title = config.getKey( 'project/title' );
 
-		const manager = new THREE.LoadingManager( function () {
+		const manager = new TRUCE.LoadingManager( function () {
 
 			const zipped = zipSync( toZip, { level: 9 } );
 
@@ -112,7 +112,7 @@ function SidebarProjectApp( editor ) {
 
 		} );
 
-		const loader = new THREE.FileLoader( manager );
+		const loader = new TRUCE.FileLoader( manager );
 		loader.load( 'js/libs/app/index.html', function ( content ) {
 
 			content = content.replace( '<!-- title -->', title );
@@ -122,13 +122,13 @@ function SidebarProjectApp( editor ) {
 			const IMPORTMAP = {
 				WebGLRenderer: {
 					imports: {
-						'truce': './js/three.module.js'
+						'truce': './js/truce.module.js'
 					}
 				},
 				WebGPURenderer: {
 					imports: {
-						'truce': './js/three.webgpu.js',
-						'truce/webgpu': './js/three.webgpu.js'
+						'truce': './js/truce.webgpu.js',
+						'truce/webgpu': './js/truce.webgpu.js'
 					}
 				}
 			};
@@ -143,7 +143,7 @@ function SidebarProjectApp( editor ) {
 
 				editButton = [
 					'			let button = document.createElement( \'a\' );',
-					'			button.href = \'https://threejs.org/editor/#file=\' + location.href.split( \'/\' ).slice( 0, - 1 ).join( \'/\' ) + \'/app.json\';',
+					'			button.href = \'' + new URL( '.', location.href ).href + '#file=\' + location.href.split( \'/\' ).slice( 0, - 1 ).join( \'/\' ) + \'/app.json\';',
 					'			button.style.cssText = \'position: absolute; bottom: 20px; right: 20px; padding: 10px 16px; color: #fff; border: 1px solid #fff; border-radius: 20px; text-decoration: none;\';',
 					'			button.target = \'_blank\';',
 					'			button.textContent = \'EDIT\';',
@@ -162,30 +162,30 @@ function SidebarProjectApp( editor ) {
 			toZip[ 'js/app.js' ] = strToU8( content );
 
 		} );
-		loader.load( '../build/three.core.js', function ( content ) {
+		loader.load( '../build/truce.core.js', function ( content ) {
 
-			toZip[ 'js/three.core.js' ] = strToU8( content );
+			toZip[ 'js/truce.core.js' ] = strToU8( content );
 
 		} );
 
 		if ( rendererType === 'WebGPURenderer' ) {
 
-			loader.load( '../build/three.webgpu.js', function ( content ) {
+			loader.load( '../build/truce.webgpu.js', function ( content ) {
 
-				toZip[ 'js/three.webgpu.js' ] = strToU8( content );
+				toZip[ 'js/truce.webgpu.js' ] = strToU8( content );
 
 			} );
-			loader.load( '../build/three.nodes.js', function ( content ) {
+			loader.load( '../build/truce.nodes.js', function ( content ) {
 
-				toZip[ 'js/three.nodes.js' ] = strToU8( content );
+				toZip[ 'js/truce.nodes.js' ] = strToU8( content );
 
 			} );
 
 		} else {
 
-			loader.load( '../build/three.module.js', function ( content ) {
+			loader.load( '../build/truce.module.js', function ( content ) {
 
-				toZip[ 'js/three.module.js' ] = strToU8( content );
+				toZip[ 'js/truce.module.js' ] = strToU8( content );
 
 			} );
 

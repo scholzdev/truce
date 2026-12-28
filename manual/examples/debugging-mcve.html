@@ -4,36 +4,36 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 45;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 10000;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( 0, 1000, 2000 );
 
 	const controls = new OrbitControls( camera, canvas );
 	controls.target.set( 0, 5, 0 );
 	controls.update();
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'black' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'black' );
 
-	scene.add( new THREE.GridHelper( 5000, 10 ) );
+	scene.add( new TRUCE.GridHelper( 5000, 10 ) );
 
 	let curve;
 	let curveObject;
@@ -62,17 +62,17 @@ function main() {
 			[ - 5.373599, 5.115846, - 3.704133 ],
 			[ 1.004861, 5.115846, - 3.641834 ],
 		];
-		const p0 = new THREE.Vector3();
-		const p1 = new THREE.Vector3();
-		curve = new THREE.CatmullRomCurve3(
+		const p0 = new TRUCE.Vector3();
+		const p1 = new TRUCE.Vector3();
+		curve = new TRUCE.CatmullRomCurve3(
 			controlPoints.map( ( p, ndx ) => {
 
 				p0.set( ...p );
 				p1.set( ...controlPoints[ ( ndx + 1 ) % controlPoints.length ] );
 				return [
-					( new THREE.Vector3() ).copy( p0 ),
-					( new THREE.Vector3() ).lerpVectors( p0, p1, 0.1 ),
-					( new THREE.Vector3() ).lerpVectors( p0, p1, 0.9 ),
+					( new TRUCE.Vector3() ).copy( p0 ),
+					( new TRUCE.Vector3() ).lerpVectors( p0, p1, 0.1 ),
+					( new TRUCE.Vector3() ).lerpVectors( p0, p1, 0.9 ),
 				];
 
 			} ).flat(),
@@ -81,9 +81,9 @@ function main() {
 		{
 
 			const points = curve.getPoints( 250 );
-			const geometry = new THREE.BufferGeometry().setFromPoints( points );
-			const material = new THREE.LineBasicMaterial( { color: 0xff0000 } );
-			curveObject = new THREE.Line( geometry, material );
+			const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
+			const material = new TRUCE.LineBasicMaterial( { color: 0xff0000 } );
+			curveObject = new TRUCE.Line( geometry, material );
 			curveObject.scale.set( 100, 100, 100 );
 			curveObject.position.y = - 621;
 			material.depthTest = false;
@@ -94,20 +94,20 @@ function main() {
 
 	}
 
-	const geometry = new THREE.BoxGeometry( 100, 100, 300 );
-	const material = new THREE.MeshBasicMaterial( { color: 'cyan' } );
+	const geometry = new TRUCE.BoxGeometry( 100, 100, 300 );
+	const material = new TRUCE.MeshBasicMaterial( { color: 'cyan' } );
 	const cars = [];
 	for ( let i = 0; i < 10; ++ i ) {
 
-		const mesh = new THREE.Mesh( geometry, material );
+		const mesh = new TRUCE.Mesh( geometry, material );
 		scene.add( mesh );
 		cars.push( mesh );
 
 	}
 
 	// create 2 Vector3s we can use for path calculations
-	const carPosition = new THREE.Vector3();
-	const carTarget = new THREE.Vector3();
+	const carPosition = new TRUCE.Vector3();
+	const carTarget = new TRUCE.Vector3();
 
 	function render( time ) {
 

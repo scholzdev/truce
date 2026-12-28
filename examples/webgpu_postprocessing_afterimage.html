@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - postprocessing afterimage</title>
+		<title>Truce webgpu - postprocessing afterimage</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - postprocessing afterimage">
+		<meta property="og:title" content="Truce webgpu - postprocessing afterimage">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_afterimage.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_afterimage.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>After Image</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>After Image</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { instancedBufferAttribute, uniform, mod, pass, texture, float, time, vec2, vec3, vec4, sin, cos } from 'truce/tsl';
 			import { afterImage } from 'truce/addons/tsl/display/AfterImageNode.js';
 
@@ -58,28 +56,28 @@
 
 			function init() {
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 1000;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
 
-				const sprite = new THREE.TextureLoader().load( 'textures/sprites/circle.png' );
+				const sprite = new TRUCE.TextureLoader().load( 'textures/sprites/circle.png' );
 
 				// geometry
 
 				const radius = 600;
 				const count = 50000;
 
-				const vertex = new THREE.Vector3();
-				const color = new THREE.Color();
+				const vertex = new TRUCE.Vector3();
+				const color = new TRUCE.Color();
 
 				const colors = [];
 				const vertices = [];
@@ -90,20 +88,20 @@
 					getRandomPointOnSphere( radius, vertex );
 					vertices.push( vertex.x, vertex.y, vertex.z );
 
-					color.setHSL( i / count, 0.7, 0.7, THREE.SRGBColorSpace );
+					color.setHSL( i / count, 0.7, 0.7, TRUCE.SRGBColorSpace );
 					colors.push( color.r, color.g, color.b );
 
 					timeOffsets.push( i / count );
 
 				}
 
-				const positionAttribute = new THREE.InstancedBufferAttribute( new Float32Array( vertices ), 3 );
-				const colorAttribute = new THREE.InstancedBufferAttribute( new Float32Array( colors ), 3 );
-				const timeAttribute = new THREE.InstancedBufferAttribute( new Float32Array( timeOffsets ), 1 );
+				const positionAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( vertices ), 3 );
+				const colorAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( colors ), 3 );
+				const timeAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( timeOffsets ), 1 );
 
 				// material and TSL
 
-				const material = new THREE.SpriteNodeMaterial( { blending: THREE.AdditiveBlending, depthWrite: false } );
+				const material = new TRUCE.SpriteNodeMaterial( { blending: TRUCE.AdditiveBlending, depthWrite: false } );
 
 				const localTime = instancedBufferAttribute( timeAttribute ).add( time.mul( 0.1 ) );
 				const modTime = mod( localTime, 1.0 );
@@ -120,14 +118,14 @@
 				material.positionNode = animated;
 				material.scaleNode = float( 2 );
 
-				particles = new THREE.Sprite( material );
+				particles = new TRUCE.Sprite( material );
 				particles.count = count;
 				particles.zLayer = 0;
 				scene.add( particles );
 
 				// postprocessing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				scenePass = pass( scene, camera );
 

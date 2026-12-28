@@ -60,7 +60,7 @@ const HIT_DISTANCE_PHI = 8;
  * - {@link https://github.com/NVIDIA-RTX/NRD}
  *
  * @augments Node
- * @three_import import { denoise, temporalDenoise } from 'truce/addons/tsl/display/DenoiseNode.js';
+ * @truce_import import { denoise, temporalDenoise } from 'truce/addons/tsl/display/DenoiseNode.js';
  */
 class DenoiseNode extends Node {
 
@@ -99,9 +99,9 @@ class DenoiseNode extends Node {
 
 		const screenSpace = position === null;
 
-		if ( screenSpace && ( depth === null || camera === null || variance !== null ) ) throw new Error( 'THREE.DenoiseNode: Screen space needs depth and camera, and supports no variance.' );
-		if ( ! screenSpace && ( normal === null || alpha || temporal ) ) throw new Error( 'THREE.DenoiseNode: Texture space needs normals, and supports neither alpha nor temporal.' );
-		if ( temporal && velocity === null ) throw new Error( 'THREE.DenoiseNode: Temporal needs velocity.' );
+		if ( screenSpace && ( depth === null || camera === null || variance !== null ) ) throw new Error( 'TRUCE.DenoiseNode: Screen space needs depth and camera, and supports no variance.' );
+		if ( ! screenSpace && ( normal === null || alpha || temporal ) ) throw new Error( 'TRUCE.DenoiseNode: Texture space needs normals, and supports neither alpha nor temporal.' );
+		if ( temporal && velocity === null ) throw new Error( 'TRUCE.DenoiseNode: Temporal needs velocity.' );
 
 		/**
 		 * This flag can be used for type testing.

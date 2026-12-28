@@ -303,7 +303,7 @@ class Material extends EventDispatcher {
 		this.stencilWrite = false;
 
 		/**
-		 * User-defined clipping planes specified as THREE.Plane objects in world
+		 * User-defined clipping planes specified as TRUCE.Plane objects in world
 		 * space. These planes apply to the objects this material is attached to.
 		 * Points in space whose signed distance to the plane is negative are clipped
 		 * (not rendered). This requires {@link WebGLRenderer#localClippingEnabled} to
@@ -532,7 +532,7 @@ class Material extends EventDispatcher {
 	 *
 	 * This method can only be used when rendering with {@link WebGLRenderer}. The
 	 * recommended approach when customizing materials is to use `WebGPURenderer` with the new
-	 * Node Material system and [TSL](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language).
+	 * Node Material system and [TSL](https://github.com/scholzdev/truce/blob/main/tsl/content/Guide.md).
 	 *
 	 * @param {{vertexShader:string,fragmentShader:string,uniforms:Object}} shaderobject - The object holds the uniforms and the vertex and fragment shader source.
 	 * @param {WebGLRenderer} renderer - A reference to the renderer.
@@ -541,7 +541,7 @@ class Material extends EventDispatcher {
 
 	/**
 	 * In case {@link Material#onBeforeCompile} is used, this callback can be used to identify
-	 * values of settings used in `onBeforeCompile()`, so three.js can reuse a cached
+	 * values of settings used in `onBeforeCompile()`, so Truce can reuse a cached
 	 * shader or recompile the shader for this material as needed.
 	 *
 	 * This method can only be used when rendering with {@link WebGLRenderer}.
@@ -572,7 +572,7 @@ class Material extends EventDispatcher {
 
 			if ( newValue === undefined ) {
 
-				throw new Error( `THREE.Material: The value of "${ key }" for a ${ this.type } is undefined. Leave it out, or set it to null.` );
+				throw new Error( `TRUCE.Material: The value of "${ key }" for a ${ this.type } is undefined. Leave it out, or set it to null.` );
 
 			}
 
@@ -580,7 +580,7 @@ class Material extends EventDispatcher {
 
 			if ( currentValue === undefined ) {
 
-				throw new Error( `THREE.Material: A ${ this.type } has no property "${ key }".` );
+				throw new Error( `TRUCE.Material: A ${ this.type } has no property "${ key }".` );
 
 			}
 
@@ -935,7 +935,7 @@ class Material extends EventDispatcher {
 
 			if ( uuid === null ) return null;
 
-			if ( textures[ uuid ] === undefined ) throw new Error( `THREE.Material: The material${ json.name ? ` "${ json.name }"` : '' } uses the texture ${ uuid }, but it does not exist. See MaterialLoader.setTextures().` );
+			if ( textures[ uuid ] === undefined ) throw new Error( `TRUCE.Material: The material${ json.name ? ` "${ json.name }"` : '' } uses the texture ${ uuid }, but it does not exist. See MaterialLoader.setTextures().` );
 
 			return textures[ uuid ];
 

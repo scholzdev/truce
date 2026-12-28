@@ -3,7 +3,7 @@ export class Style {
 	static init( container, nonce = null ) {
 
 		const css = /* css */`
-@scope (.three-inspector) {
+@scope (.truce-inspector) {
 
 	:scope {
 		--profiler-background: #1e1e24f5;

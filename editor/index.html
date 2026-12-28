@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js editor</title>
+		<title>Truce editor</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 		<link rel="apple-touch-icon" href="images/icon.png">
@@ -15,12 +15,12 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
-					"truce/webgpu": "../build/three.webgpu.js",
+					"truce": "../build/truce.module.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
 					"truce/addons/": "../examples/jsm/",
 
-					"three": "../build/three.module.js",
-					"three/webgpu": "../build/three.webgpu.js",
+					"three": "../build/truce.module.js",
+					"three/webgpu": "../build/truce.webgpu.js",
 					"three/addons/": "../examples/jsm/",
 
 					"three/examples/": "../examples/",
@@ -62,7 +62,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { Editor } from './js/Editor.js';
 			import { Viewport } from './js/Viewport.js';
@@ -85,9 +85,9 @@
 			const editor = new Editor();
 
 			window.editor = editor; // Expose editor to Console
-			window.THREE = THREE; // Expose THREE to APP Scripts and Console
+			window.TRUCE = TRUCE; // Expose TRUCE to APP Scripts and Console
 
-			THREE.ObjectLoader.registerGeometry( 'TextGeometry', TextGeometry );
+			TRUCE.ObjectLoader.registerGeometry( 'TextGeometry', TextGeometry );
 
 			const viewport = new Viewport( editor );
 			document.body.appendChild( viewport.dom );
@@ -264,7 +264,7 @@
 
 				if ( confirm( editor.strings.getKey( 'prompt/file/open' ) ) ) {
 
-					const loader = new THREE.FileLoader();
+					const loader = new TRUCE.FileLoader();
 					loader.crossOrigin = '';
 					loader.load( file, function ( text ) {
 

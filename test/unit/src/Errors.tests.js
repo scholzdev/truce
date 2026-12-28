@@ -2,7 +2,7 @@ import {
 	AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, Audio, BoxGeometry, BufferAttribute, BufferGeometry, BufferGeometryLoader, Camera, Color, CompressedTextureLoader, Curve, DataTexture, DataTextureLoader, Euler, FileLoader, Fog,
 	GLBufferAttribute, Group, ImageBitmapLoader, ImageLoader, ImageUtils, InterpolateSmooth, LOD, Line, LineSegments, Material, MaterialLoader, Mesh, MeshBasicMaterial, MeshStandardMaterial, NumberKeyframeTrack, Object3D, ObjectLoader,
 	OrthographicCamera, Quaternion, QuaternionKeyframeTrack, Raycaster, Scene, ShaderMaterial, ShapePath, Skeleton, SkinnedMesh, Sphere, Sprite, Texture, TextureLoader, Vector2, Vector3, VectorKeyframeTrack
-} from '../../../src/Three.Core.js';
+} from '../../../src/Truce.Core.js';
 import { NodeLoader, NodeMaterialLoader, NodeObjectLoader } from 'truce/webgpu';
 
 // Everything that is wrong has to throw an error that says what it is, see "Mistakes throw" in the README.
@@ -75,7 +75,7 @@ export default QUnit.module( 'Mistakes throw', () => {
 
 		for ( const value of [ 'rouge', '#12345', '#', '', 'rgb( 1 2 3 )', 'rgb( a, b, c )', 'cmyk( 1, 2, 3, 4 )', 'hsl( 1, 2, 3 )', null, undefined, {}, true ] ) {
 
-			assert.throws( () => color.set( value ), /THREE\.Color/, String( value ) );
+			assert.throws( () => color.set( value ), /TRUCE\.Color/, String( value ) );
 
 		}
 

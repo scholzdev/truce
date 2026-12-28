@@ -2,7 +2,7 @@ import { varying, vec4, modelWorldMatrixInverse, cameraPosition, positionGeometr
 
 /**
  * @module Raymarching
- * @three_import import { RaymarchingBox } from 'truce/addons/tsl/utils/Raymarching.js';
+ * @truce_import import { RaymarchingBox } from 'truce/addons/tsl/utils/Raymarching.js';
  */
 
 const hitBox = /*@__PURE__*/ Fn( ( { orig, dir } ) => {

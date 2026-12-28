@@ -1,12 +1,10 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - compute reduction</title>
+		<title>Truce webgpu - compute reduction</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - compute reduction">
+		<meta property="og:title" content="Truce webgpu - compute reduction">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compute_reduce.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compute_reduce.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
@@ -159,7 +157,7 @@
 	</style>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a>
 			<br /> This example demonstrates the performance of various simple parallel reduction kernels.
 			<br /> Reference implementations are translated from the CUDA/WGSL code present in the following books/repos:
 			<br /> Impl. 0 - 2: <a href="https://www.cambridge.org/core/books/programming-in-parallel-with-cuda/C43652A69033C25AD6933368CDBE084C"><i>Programming in Parallel with CUDA</i></a> by <a href="https://github.com/RichardAns">Richard Ansorge</a>
@@ -183,9 +181,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -193,7 +191,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { instancedArray, Loop, If, vec3, dot, clamp, storage, uvec4, subgroupAdd, uniform, uv, uint, float, Fn, vec2, invocationLocalIndex, invocationSubgroupIndex, uvec2, floor, instanceIndex, workgroupId, workgroupBarrier, workgroupArray, subgroupSize, select, countTrailingZeros } from 'truce/tsl';
 
 			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
@@ -407,8 +405,8 @@
 				numThreadsDispatched: uniform( size / 2 )
 			};
 
-			const leftMaterial = new THREE.MeshBasicNodeMaterial( { color: 0x00ff00 } );
-			const rightMaterial = new THREE.MeshBasicNodeMaterial( { color: 0x00ff00 } );
+			const leftMaterial = new TRUCE.MeshBasicNodeMaterial( { color: 0x00ff00 } );
+			const rightMaterial = new TRUCE.MeshBasicNodeMaterial( { color: 0x00ff00 } );
 			const leftDisplayColorNodes = {};
 			const rightDisplayColorNodes = {};
 
@@ -921,10 +919,10 @@
 				const effectController = leftSideDisplay ? leftEffectController : rightEffectController;
 
 				const aspect = ( window.innerWidth / 2 ) / window.innerHeight;
-				const camera = new THREE.OrthographicCamera( - aspect, aspect, 1, - 1, 0, 2 );
+				const camera = new TRUCE.OrthographicCamera( - aspect, aspect, 1, - 1, 0, 2 );
 				camera.position.z = 1;
 
-				const scene = new THREE.Scene();
+				const scene = new TRUCE.Scene();
 
 				const array = new Uint32Array( Array.from( { length: size }, () => {
 
@@ -935,7 +933,7 @@
 				// Represents array of data as uints in compute shader.
 				const inputStorage = instancedArray( array, 'uint' ).setPBO( true ).setName( `Current_${leftSideDisplay ? 'Left' : 'Right'}` );
 				// Represents array of data as vec4s in compute shader;
-				const inputVec4BufferAttribute = new THREE.StorageInstancedBufferAttribute( array, 4 );
+				const inputVec4BufferAttribute = new TRUCE.StorageInstancedBufferAttribute( array, 4 );
 				const inputVectorizedStorage = storage( inputVec4BufferAttribute, 'uvec4' ).setPBO( true ).setName( `CurrentVectorized_${leftSideDisplay ? 'Left' : 'Right'}` );
 
 				// Reduce 3 Calculations
@@ -966,7 +964,7 @@
 
 				}
 
-				const readbackBuffer = new THREE.ReadbackBuffer( readbackBufferSize );
+				const readbackBuffer = new TRUCE.ReadbackBuffer( readbackBufferSize );
 
 				const logFunctionName = `Log ${leftSideDisplay ? 'Left' : 'Right'} Side`;
 				const functionObj = {};
@@ -1004,7 +1002,7 @@
 				const computeResetBuffer = computeResetBufferFn().compute( size ).setName( 'Reduction / Reset Buffer' );
 				const computeResetWorkgroupSums = computeResetWorkgroupSumsFn().compute( 256 ).setName( 'Reduction / Reset Workgroup Sums' );
 
-				const renderer = new THREE.WebGPURenderer( { antialias: false } );
+				const renderer = new TRUCE.WebGPURenderer( { antialias: false } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth / 2, window.innerHeight );
 
@@ -1234,7 +1232,7 @@
 				( leftSideDisplay ? leftMaterial : rightMaterial ).colorNode = displayNodes[ effectController.displayMode ];
 				( leftSideDisplay ? leftMaterial : rightMaterial ).needsUpdate = true;
 
-				const plane = new THREE.Mesh( new THREE.PlaneGeometry( 1, 1 ), ( leftSideDisplay ? leftMaterial : rightMaterial ) );
+				const plane = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 1, 1 ), ( leftSideDisplay ? leftMaterial : rightMaterial ) );
 				plane.zLayer = 0;
 				scene.add( plane );
 
@@ -1257,17 +1255,17 @@
 
 					renderer.domElement.style.left = '50%';
 
-					scene.background = new THREE.Color( 0x212121 );
+					scene.background = new TRUCE.Color( 0x212121 );
 
 				} else {
 
-					scene.background = new THREE.Color( 0x313131 );
+					scene.background = new TRUCE.Color( 0x313131 );
 
 				}
 
 				renderer.info.autoReset = false;
 
-				const computeTimer = new THREE.GPUTimer( renderer );
+				const computeTimer = new TRUCE.GPUTimer( renderer );
 
 				const stepAnimation = async function () {
 

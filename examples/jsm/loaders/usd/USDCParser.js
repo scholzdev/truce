@@ -505,7 +505,7 @@ class ValueRep {
 class USDCParser {
 
 	/**
-	 * Parse USDC file and return raw spec data without building Three.js scene.
+	 * Parse USDC file and return raw spec data without building Truce scene.
 	 * Used by USDComposer for unified scene composition.
 	 */
 	parseData( buffer ) {
@@ -552,7 +552,7 @@ class USDCParser {
 		const magic = reader.readString( 8 );
 		if ( magic !== 'PXR-USDC' ) {
 
-			throw new Error( 'THREE.USDCParser: Not a valid USDC file.' );
+			throw new Error( 'TRUCE.USDCParser: Not a valid USDC file.' );
 
 		}
 

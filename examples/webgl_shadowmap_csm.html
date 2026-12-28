@@ -1,27 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - cascaded shadow maps</title>
+		<title>Truce webgl - cascaded shadow maps</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - cascaded shadow maps">
+		<meta property="og:title" content="Truce webgl - cascaded shadow maps">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_shadowmap_csm.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_shadowmap_csm.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - cascaded shadow maps<br>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - cascaded shadow maps<br>
 			by <a href="https://github.com/strandedkitty/" target="_blank" rel="noopener">StrandedKitty</a> (<a href="https://github.com/strandedkitty/three-csm" target="_blank" rel="noopener">original repository</a>)
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -29,7 +27,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -78,28 +76,28 @@
 
 			function init() {
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( '#454e61' );
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 5000 );
-				orthoCamera = new THREE.OrthographicCamera();
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( '#454e61' );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 5000 );
+				orthoCamera = new TRUCE.OrthographicCamera();
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				document.body.appendChild( renderer.domElement );
 				renderer.shadowMap.enabled = params.shadows;
-				renderer.shadowMap.type = THREE.PCFShadowMap;
+				renderer.shadowMap.type = TRUCE.PCFShadowMap;
 
 				controls = new OrbitControls( camera, renderer.domElement );
 				controls.maxPolarAngle = Math.PI / 2;
 				camera.position.set( 60, 60, 0 );
-				controls.target = new THREE.Vector3( - 100, 10, 0 );
+				controls.target = new TRUCE.Vector3( - 100, 10, 0 );
 				controls.update();
 
-				const ambientLight = new THREE.AmbientLight( 0xffffff, 1.5 );
+				const ambientLight = new TRUCE.AmbientLight( 0xffffff, 1.5 );
 				scene.add( ambientLight );
 
-				const additionalDirectionalLight = new THREE.DirectionalLight( 0x000020, 1.5 );
+				const additionalDirectionalLight = new TRUCE.DirectionalLight( 0x000020, 1.5 );
 				additionalDirectionalLight.position.set( params.lightX, params.lightY, params.lightZ ).normalize().multiplyScalar( - 200 );
 				scene.add( additionalDirectionalLight );
 
@@ -109,7 +107,7 @@
 					mode: params.mode,
 					parent: scene,
 					shadowMapSize: 1024,
-					lightDirection: new THREE.Vector3( params.lightX, params.lightY, params.lightZ ).normalize(),
+					lightDirection: new TRUCE.Vector3( params.lightX, params.lightY, params.lightZ ).normalize(),
 					camera: camera
 				} );
 
@@ -117,33 +115,33 @@
 				csmHelper.visible = false;
 				scene.add( csmHelper );
 
-				const floorMaterial = new THREE.MeshPhongMaterial( { color: '#252a34' } );
+				const floorMaterial = new TRUCE.MeshPhongMaterial( { color: '#252a34' } );
 				csm.setupMaterial( floorMaterial );
 
-				const floor = new THREE.Mesh( new THREE.PlaneGeometry( 10000, 10000, 8, 8 ), floorMaterial );
+				const floor = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 10000, 10000, 8, 8 ), floorMaterial );
 				floor.rotation.x = - Math.PI / 2;
 				floor.castShadow = true;
 				floor.receiveShadow = true;
 				scene.add( floor );
 
-				const material1 = new THREE.MeshPhongMaterial( { color: '#08d9d6' } );
+				const material1 = new TRUCE.MeshPhongMaterial( { color: '#08d9d6' } );
 				csm.setupMaterial( material1 );
 
-				const material2 = new THREE.MeshPhongMaterial( { color: '#ff2e63' } );
+				const material2 = new TRUCE.MeshPhongMaterial( { color: '#ff2e63' } );
 				csm.setupMaterial( material2 );
 
-				const geometry = new THREE.BoxGeometry( 10, 10, 10 );
+				const geometry = new TRUCE.BoxGeometry( 10, 10, 10 );
 
 				for ( let i = 0; i < 40; i ++ ) {
 
-					const cube1 = new THREE.Mesh( geometry, i % 2 === 0 ? material1 : material2 );
+					const cube1 = new TRUCE.Mesh( geometry, i % 2 === 0 ? material1 : material2 );
 					cube1.castShadow = true;
 					cube1.receiveShadow = true;
 					scene.add( cube1 );
 					cube1.position.set( - i * 25, 20, 30 );
 					cube1.scale.y = Math.random() * 2 + 6;
 
-					const cube2 = new THREE.Mesh( geometry, i % 2 === 0 ? material2 : material1 );
+					const cube2 = new TRUCE.Mesh( geometry, i % 2 === 0 ? material2 : material1 );
 					cube2.castShadow = true;
 					cube2.receiveShadow = true;
 					scene.add( cube2 );

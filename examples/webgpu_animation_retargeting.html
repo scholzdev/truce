@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - animation retargeting</title>
+		<title>Truce webgpu - animation retargeting</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - animation retargeting">
+		<meta property="og:title" content="Truce webgpu - animation retargeting">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_animation_retargeting.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_animation_retargeting.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Animation Retargeting</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Animation Retargeting</span>
 			</div>
 
 			<small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { color, screenUV, hue, reflector, time, Fn, vec2, length, atan, float, sin, cos, vec3, sub, mul, pow, blendDodge, normalWorldGeometry } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -63,7 +61,7 @@
 
 			//
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			export const lightSpeed = /*#__PURE__*/ Fn( ( [ suv_immutable, time ] ) => {
@@ -81,7 +79,7 @@
 
 			// scene
 
-			const scene = new THREE.Scene();
+			const scene = new TRUCE.Scene();
 
 			// background
 
@@ -94,19 +92,19 @@
 
 			//
 
-			const helpers = new THREE.Group();
+			const helpers = new TRUCE.Group();
 			helpers.visible = false;
 			helpers.zLayer = 0;
 			scene.add( helpers );
 
-			const light = new THREE.HemisphereLight( 0xe9c0a5, 0x0175ad, 5 );
+			const light = new TRUCE.HemisphereLight( 0xe9c0a5, 0x0175ad, 5 );
 			scene.add( light );
 
-			const dirLight = new THREE.DirectionalLight( 0xfff9ea, 4 );
+			const dirLight = new TRUCE.DirectionalLight( 0xfff9ea, 4 );
 			dirLight.position.set( 2, 5, 2 );
 			scene.add( dirLight );
 
-			const camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, .25, 50 );
+			const camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, .25, 50 );
 			camera.position.set( 0, 1, 4 );
 
 			// add models to scene
@@ -137,12 +135,12 @@
 			reflection.target.rotateX( - Math.PI / 2 );
 			scene.add( reflection.target );
 
-			const floorMaterial = new THREE.NodeMaterial();
+			const floorMaterial = new TRUCE.NodeMaterial();
 			floorMaterial.colorNode = reflection;
 			floorMaterial.opacity = .2;
 			floorMaterial.transparent = true;
 
-			const floor = new THREE.Mesh( new THREE.BoxGeometry( 50, .001, 50 ), floorMaterial );
+			const floor = new TRUCE.Mesh( new TRUCE.BoxGeometry( 50, .001, 50 ), floorMaterial );
 			floor.receiveShadow = true;
 
 			floor.position.set( 0, 0, 0 );
@@ -150,11 +148,11 @@
 			scene.add( floor );
 
 			// renderer
-			const renderer = new THREE.WebGPURenderer( { antialias: true } );
+			const renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setAnimationLoop( animate );
-			renderer.toneMapping = THREE.NeutralToneMapping;
+			renderer.toneMapping = TRUCE.NeutralToneMapping;
 			renderer.inspector = new Inspector();
 			document.body.appendChild( renderer.domElement );
 
@@ -173,12 +171,12 @@
 
 				const clip = sourceModel.animations[ 0 ];
 
-				const helper = new THREE.SkeletonHelper( sourceModel.scene );
+				const helper = new TRUCE.SkeletonHelper( sourceModel.scene );
 				helpers.add( helper );
 
-				const skeleton = new THREE.Skeleton( helper.bones );
+				const skeleton = new TRUCE.Skeleton( helper.bones );
 
-				const mixer = new THREE.AnimationMixer( sourceModel.scene );
+				const mixer = new TRUCE.AnimationMixer( sourceModel.scene );
 				mixer.clipAction( sourceModel.animations[ 0 ] ).play();
 
 				return { clip, skeleton, mixer };
@@ -189,13 +187,13 @@
 
 				const targetSkin = targetModel.scene.children[ 0 ].children[ 0 ];
 
-				const targetSkelHelper = new THREE.SkeletonHelper( targetModel.scene );
+				const targetSkelHelper = new TRUCE.SkeletonHelper( targetModel.scene );
 				helpers.add( targetSkelHelper );
 
-				const rotateCW45 = new THREE.Matrix4().makeRotationY( THREE.MathUtils.degToRad( 45 ) );
-				const rotateCCW180 = new THREE.Matrix4().makeRotationY( THREE.MathUtils.degToRad( - 180 ) );
-				const rotateCW180 = new THREE.Matrix4().makeRotationY( THREE.MathUtils.degToRad( 180 ) );
-				const rotateFoot = new THREE.Matrix4().makeRotationFromEuler( new THREE.Euler( THREE.MathUtils.degToRad( 45 ), THREE.MathUtils.degToRad( 180 ), THREE.MathUtils.degToRad( 0 ) ) );
+				const rotateCW45 = new TRUCE.Matrix4().makeRotationY( TRUCE.MathUtils.degToRad( 45 ) );
+				const rotateCCW180 = new TRUCE.Matrix4().makeRotationY( TRUCE.MathUtils.degToRad( - 180 ) );
+				const rotateCW180 = new TRUCE.Matrix4().makeRotationY( TRUCE.MathUtils.degToRad( 180 ) );
+				const rotateFoot = new TRUCE.Matrix4().makeRotationFromEuler( new TRUCE.Euler( TRUCE.MathUtils.degToRad( 45 ), TRUCE.MathUtils.degToRad( 180 ), TRUCE.MathUtils.degToRad( 0 ) ) );
 
 				const retargetOptions = {
 
@@ -204,7 +202,7 @@
 
 					// specify the influence of the source's hip bone.
 					// use ( 0, 1, 0 ) to ignore xz hip movement.
-					//hipInfluence: new THREE.Vector3( 0, 1, 0 ),
+					//hipInfluence: new TRUCE.Vector3( 0, 1, 0 ),
 
 					// specify an animation range in seconds.
 					//trim: [ 3.0, 4.0 ],
@@ -272,7 +270,7 @@
 				// ancestor node, because that's what
 				// SkeletonUtils.retargetClip outputs the clip to be
 				// compatible with.
-				const mixer = new THREE.AnimationMixer( targetSkin );
+				const mixer = new TRUCE.AnimationMixer( targetSkin );
 				mixer.clipAction( retargetedClip ).play();
 
 				return mixer;

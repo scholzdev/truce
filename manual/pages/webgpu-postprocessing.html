@@ -3,9 +3,7 @@
     <title>Post-Processing with WebGPURenderer</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Post-Processing with WebGPURenderer">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Post-Processing with WebGPURenderer">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
     <script type="importmap">
     {
       "imports": {
-        "truce": "../../build/three.module.js"
+        "truce": "../../build/truce.module.js"
       }
     }
     </script>
@@ -55,7 +53,7 @@
               </li>
             </ul>
             <p>
-               Let's find out how to integrate post-processing in three.js applications.
+               Let's find out how to integrate post-processing in Truce applications.
             </p>
 
             <h2 id="basics">Basics</h2>
@@ -66,7 +64,7 @@
             </p>
 
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
-const renderPipeline = new THREE.RenderPipeline( renderer );
+const renderPipeline = new TRUCE.RenderPipeline( renderer );
 </pre>
 
             <p>
@@ -130,7 +128,7 @@ import { fxaa } from 'truce/addons/tsl/display/FXAANode.js';
 
 // in your init routine
 
-const renderPipeline = new THREE.RenderPipeline( renderer );
+const renderPipeline = new TRUCE.RenderPipeline( renderer );
 renderPipeline.outputColorTransform = false; // disable default output color transform
 
 const scenePass = pass( scene, camera );
@@ -196,7 +194,7 @@ renderPipeline.outputNode = traaPass;
 
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
 const diffuseTexture = scenePass.getTexture( 'diffuseColor' );
-diffuseTexture.type = THREE.UnsignedByteType;
+diffuseTexture.type = TRUCE.UnsignedByteType;
 </pre> 
 
           <p>
@@ -215,10 +213,10 @@ scenePass.setMRT( mrt( {
 // use RGBA8 instead of RGBA16
 
 const normalTexture = scenePass.getTexture( 'normal' );
-normalTexture.type = THREE.UnsignedByteType;
+normalTexture.type = TRUCE.UnsignedByteType;
 
 const metalRoughTexture = scenePass.getTexture( 'metalrough' );
-metalRoughTexture.type = THREE.UnsignedByteType;
+metalRoughTexture.type = TRUCE.UnsignedByteType;
 
 // custom unpacking. use the resulting "sceneNormal" instead of "scenePassNormal"
 // in subsequent effects
@@ -232,7 +230,7 @@ const sceneNormal = sample( ( uv ) => {
 
           <p>
             We want to further improve the packing/unpacking features in the future to offer more ways to pack/unpack MRT data. In the meanwhile,
-            please have a look at the <a href="https://threejs.org/examples/?q=webgpu%20postprocessing" target="_blank">official examples</a> to
+            please have a look at the <a href="https://github.com/scholzdev/truce" target="_blank">official examples</a> to
             get an overview about the existing effects and setups.
           </p>
           </div>

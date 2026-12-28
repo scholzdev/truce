@@ -139,7 +139,7 @@ const parse = ( source ) => {
 
 	} else {
 
-		throw new Error( 'THREE.WGSLNodeFunction: Function is not a WGSL code.' );
+		throw new Error( 'TRUCE.WGSLNodeFunction: Function is not a WGSL code.' );
 
 	}
 

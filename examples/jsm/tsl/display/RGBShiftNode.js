@@ -6,7 +6,7 @@ import { nodeObject, Fn, uv, vec2, sin, cos, vec4, convertToTexture } from 'truc
  * separates color channels and offsets them from each other.
  *
  * @augments Node
- * @three_import import { rgbShift } from 'truce/addons/tsl/display/RGBShiftNode.js';
+ * @truce_import import { rgbShift } from 'truce/addons/tsl/display/RGBShiftNode.js';
  */
 class RGBShiftNode extends Node {
 

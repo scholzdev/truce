@@ -1,7 +1,7 @@
 import {
 	AmbientLight, DataTexture, Decal, DirectionalLight, FrontSide, Group, InstancedMesh, LinearSRGBColorSpace, Matrix4, Mesh,
 	MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PlaneGeometry, RenderTarget, Scene
-} from '../../../../src/Three.Core.js';
+} from '../../../../src/Truce.Core.js';
 import { MeshBasicNodeMaterial } from 'truce/webgpu';
 import { vec4 } from 'truce/tsl';
 import { getSharedRenderer } from '../nodes/tsl/gpu-test-utils.js';

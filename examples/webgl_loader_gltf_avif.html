@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - GLTFloader + EXT_texture_avif</title>
+		<title>Truce webgl - GLTFloader + EXT_texture_avif</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"/>
-		<meta property="og:title" content="three.js webgl - GLTFloader + EXT_texture_avif">
+		<meta property="og:title" content="Truce webgl - GLTFloader + EXT_texture_avif">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_gltf_avif.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_gltf_avif.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css" />
 		<style>
 			body {
@@ -23,7 +21,7 @@
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - GLTFLoader +
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - GLTFLoader +
 			EXT_texture_avif<br />
 			Forest House by <a href="https://sketchfab.com/peachyroyalty" target="_blank" rel="noopener">peachyroyalty</a><br />
 		</div>
@@ -31,14 +29,14 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
@@ -51,11 +49,11 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 1.5, 4, 9 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xf6eedc );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xf6eedc );
 
 				//
 
@@ -75,7 +73,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );

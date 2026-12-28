@@ -157,7 +157,7 @@ Shares the same state across any page within the current origin.` );
 		storageGroup.add( {
 			clear: () => {
 
-				localStorage.removeItem( 'threejs-inspector' );
+				localStorage.removeItem( 'truce-inspector' );
 
 				location.reload();
 

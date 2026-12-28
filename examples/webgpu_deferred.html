@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - deferred rendering</title>
+		<title>Truce webgpu - deferred rendering</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - deferred rendering">
+		<meta property="og:title" content="Truce webgpu - deferred rendering">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_deferred.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_deferred.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Deferred Rendering</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Deferred Rendering</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { vec4, normalView, pass, diffuseColor, positionGeometry, positionView, positionViewDirection, roughness, metalness, mrt, Fn, overrideNodes, isBackgroundDepth } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -54,7 +52,7 @@
 			let lightGroup, planesGroup;
 			let params;
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 
 			init();
 
@@ -65,24 +63,24 @@
 
 				// scene
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 20 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 20 );
 				camera.position.set( - 1.8, 0.6, 2.7 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				new UltraHDRLoader()
 					.setPath( 'textures/equirectangular/' )
 					.load( 'royal_esplanade_2k.hdr.jpg', function ( texture ) {
 
-						texture.mapping = THREE.EquirectangularReflectionMapping;
+						texture.mapping = TRUCE.EquirectangularReflectionMapping;
 
 						scene.background = texture;
 						scene.environment = texture;
 
 						// teapot model
 						const teapotGeometry = new TeapotGeometry( 0.4, 18 );
-						const teapotMaterial = new THREE.MeshStandardMaterial( { color: 0x333333, roughness: 0.2, metalness: 0.8 } );
-						const teapot = new THREE.Mesh( teapotGeometry, teapotMaterial );
+						const teapotMaterial = new TRUCE.MeshStandardMaterial( { color: 0x333333, roughness: 0.2, metalness: 0.8 } );
+						const teapot = new TRUCE.Mesh( teapotGeometry, teapotMaterial );
 						teapot.position.y = - 0.15;
 						teapot.zLayer = 0;
 						scene.add( teapot );
@@ -90,14 +88,14 @@
 					} );
 
 				// light group
-				lightGroup = new THREE.Group();
+				lightGroup = new TRUCE.Group();
 				lightGroup.position.y = - 0.15;
 				lightGroup.zLayer = 0;
 				scene.add( lightGroup );
 
 				const numLights = 8;
 				const radius = 1.2;
-				const sphereGeometry = new THREE.SphereGeometry( 0.03, 16, 8 );
+				const sphereGeometry = new TRUCE.SphereGeometry( 0.03, 16, 8 );
 
 				for ( let i = 0; i < numLights; i ++ ) {
 
@@ -105,12 +103,12 @@
 					const x = Math.cos( angle ) * radius;
 					const z = Math.sin( angle ) * radius;
 
-					const colorHex = new THREE.Color().setHSL( i / numLights, 1.0, 0.5 );
+					const colorHex = new TRUCE.Color().setHSL( i / numLights, 1.0, 0.5 );
 
-					const lightMat = new THREE.MeshStandardMaterial( { color: colorHex } );
-					const lightMesh = new THREE.Mesh( sphereGeometry, lightMat );
+					const lightMat = new TRUCE.MeshStandardMaterial( { color: colorHex } );
+					const lightMesh = new TRUCE.Mesh( sphereGeometry, lightMat );
 
-					const light = new THREE.PointLight( colorHex, 5, 5 );
+					const light = new TRUCE.PointLight( colorHex, 5, 5 );
 					light.layers.enable( RESOLVE_LAYER );
 					light.position.set( x, 0, z );
 					light.add( lightMesh );
@@ -120,13 +118,13 @@
 				}
 
 				// planes group
-				planesGroup = new THREE.Group();
+				planesGroup = new TRUCE.Group();
 				planesGroup.position.y = - 0.15;
 				planesGroup.zLayer = 0;
 				scene.add( planesGroup );
 
-				const planeGeometry = new THREE.PlaneGeometry( 0.4, 0.4 );
-				const planeMaterial = new THREE.MeshStandardMaterial( { color: 0x999999, roughness: 0.5, metalness: 0.5, side: THREE.DoubleSide, transparent: true, opacity: 0.5 } );
+				const planeGeometry = new TRUCE.PlaneGeometry( 0.4, 0.4 );
+				const planeMaterial = new TRUCE.MeshStandardMaterial( { color: 0x999999, roughness: 0.5, metalness: 0.5, side: TRUCE.DoubleSide, transparent: true, opacity: 0.5 } );
 
 				const numPlanes = 6;
 				const planesRadius = 1.5;
@@ -135,11 +133,11 @@
 
 					const angle = ( i / numPlanes ) * Math.PI * 2;
 
-					const pivot = new THREE.Group();
+					const pivot = new TRUCE.Group();
 					pivot.rotation.y = angle;
 					planesGroup.add( pivot );
 
-					const plane = new THREE.Mesh( planeGeometry, planeMaterial );
+					const plane = new TRUCE.Mesh( planeGeometry, planeMaterial );
 					plane.position.z = planesRadius;
 					pivot.add( plane );
 
@@ -147,11 +145,11 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.inspector = new Inspector();
 				container.appendChild( renderer.domElement );
 
@@ -160,14 +158,14 @@
 				const opaquePass = pass( scene, camera );
 				opaquePass.name = 'opaque pass';
 				opaquePass.transparent = false;
-				opaquePass.setLayers( new THREE.Layers() ); // default layer 0 is used by the renderer
+				opaquePass.setLayers( new TRUCE.Layers() ); // default layer 0 is used by the renderer
 				opaquePass.setMRT( mrt( {
 					output: diffuseColor,
 					position: vec4( positionView, metalness ),
 					normal: vec4( normalView, roughness )
 				} ) );
 
-				opaquePass.lighting = new THREE.Lighting();
+				opaquePass.lighting = new TRUCE.Lighting();
 				opaquePass.lighting.enabled = false;
 
 				// opaque nodes
@@ -181,14 +179,14 @@
 
 				// resolve opaque pass - deferred lighting
 
-				const resolveLayers = new THREE.Layers();
+				const resolveLayers = new TRUCE.Layers();
 				resolveLayers.disableAll();
 				resolveLayers.enable( RESOLVE_LAYER );
 
 				// the resolve material must be compatible with the other materials in the scene;
 				// in common deferred rendering scenarios, a standardized material is used.
 
-				const resolveMaterial = new THREE.MeshStandardNodeMaterial();
+				const resolveMaterial = new TRUCE.MeshStandardNodeMaterial();
 				resolveMaterial.colorNode = Fn( () => {
 
 					isBackgroundDepth( opaqueDepthNode ).discard();
@@ -207,14 +205,14 @@
 						[ normalView, opaqueNormalView ]
 					] );
 
-				const resolveMesh = new THREE.QuadMesh( resolveMaterial );
+				const resolveMesh = new TRUCE.QuadMesh( resolveMaterial );
 				resolveMesh.layers.set( RESOLVE_LAYER );
 				resolveMesh.zLayer = 0;
 				scene.add( resolveMesh );
 
 				const resolvedPass = pass( scene, camera );
 				resolvedPass.setLayers( resolveLayers );
-				resolvedPass.lighting = new THREE.Lighting();
+				resolvedPass.lighting = new TRUCE.Lighting();
 
 				// transparent pass
 
@@ -222,7 +220,7 @@
 
 				const transparentPass = pass( scene, camera, { depthTexture: opaqueDepthTexture, autoClearDepth: false } );
 				transparentPass.name = 'transparent pass';
-				transparentPass.setLayers( new THREE.Layers() ); // default layer 0 is used by the renderer
+				transparentPass.setLayers( new TRUCE.Layers() ); // default layer 0 is used by the renderer
 				transparentPass.opaque = false;
 
 				// forward pass
@@ -236,7 +234,7 @@
 
 				const deferredNode = vec4( opaqueNode.rgb.mul( transparentNode.a.oneMinus() ).add( transparentNode.rgb ), 1.0 );
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputNode = deferredNode;
 
 				// gui

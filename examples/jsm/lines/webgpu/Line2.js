@@ -14,7 +14,7 @@ import { LineGeometry } from '../LineGeometry.js';
  * import the class from `lines/Line2.js`.
  *
  * @augments LineSegments2
- * @three_import import { Line2 } from 'truce/addons/lines/webgpu/Line2.js';
+ * @truce_import import { Line2 } from 'truce/addons/lines/webgpu/Line2.js';
  */
 class Line2 extends LineSegments2 {
 

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>three.js css3d - periodic table</title>
+		<title>Truce css3d - periodic table</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js css3d - periodic table">
+		<meta property="og:title" content="Truce css3d - periodic table">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/css3d_periodictable.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/css3d_periodictable.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			a {
@@ -86,7 +84,7 @@
 	</head>
 	<body>
 
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> css3d - periodic table.</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> css3d - periodic table.</div>
 		<div id="container"></div>
 		<div id="menu">
 			<button id="table">TABLE</button>
@@ -98,7 +96,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -106,7 +104,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import TWEEN from 'truce/addons/libs/tween.module.js';
 			import { TrackballControls } from 'truce/addons/controls/TrackballControls.js';
@@ -244,10 +242,10 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 3000;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// table
 
@@ -282,7 +280,7 @@
 
 					//
 
-					const object = new THREE.Object3D();
+					const object = new TRUCE.Object3D();
 					object.position.x = ( table[ i + 3 ] * 140 ) - 1330;
 					object.position.y = - ( table[ i + 4 ] * 180 ) + 990;
 
@@ -292,14 +290,14 @@
 
 				// sphere
 
-				const vector = new THREE.Vector3();
+				const vector = new TRUCE.Vector3();
 
 				for ( let i = 0, l = objects.length; i < l; i ++ ) {
 
 					const phi = Math.acos( - 1 + ( 2 * i ) / l );
 					const theta = Math.sqrt( l * Math.PI ) * phi;
 
-					const object = new THREE.Object3D();
+					const object = new TRUCE.Object3D();
 
 					object.position.setFromSphericalCoords( 800, phi, theta );
 
@@ -318,7 +316,7 @@
 					const theta = i * 0.175 + Math.PI;
 					const y = - ( i * 8 ) + 450;
 
-					const object = new THREE.Object3D();
+					const object = new TRUCE.Object3D();
 
 					object.position.setFromCylindricalCoords( 900, theta, y );
 
@@ -336,7 +334,7 @@
 
 				for ( let i = 0; i < objects.length; i ++ ) {
 
-					const object = new THREE.Object3D();
+					const object = new TRUCE.Object3D();
 
 					object.position.x = ( ( i % 5 ) * 400 ) - 800;
 					object.position.y = ( - ( Math.floor( i / 5 ) % 5 ) * 400 ) + 800;

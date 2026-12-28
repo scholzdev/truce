@@ -9,7 +9,7 @@ import { VolumeSlice } from '../misc/VolumeSlice.js';
  * This class had been written to handle the output of the {@link NRRDLoader}.
  * It contains a volume of data and information about it. For now it only handles 3 dimensional data.
  *
- * @three_import import { Volume } from 'truce/addons/misc/Volume.js';
+ * @truce_import import { Volume } from 'truce/addons/misc/Volume.js';
  */
 class Volume {
 
@@ -122,7 +122,7 @@ class Volume {
 				case 'unsigned long long int' :
 				case 'uint64' :
 				case 'uint64_t' :
-					throw new Error( 'THREE.Volume: type is not supported in JavaScript.' );
+					throw new Error( 'TRUCE.Volume: type is not supported in JavaScript.' );
 				case 'Float32' :
 				case 'float32' :
 				case 'float' :
@@ -140,7 +140,7 @@ class Volume {
 
 			if ( this.data.length !== this.xLength * this.yLength * this.zLength ) {
 
-				throw new Error( 'THREE.Volume: lengths are not matching arrayBuffer size.' );
+				throw new Error( 'TRUCE.Volume: lengths are not matching arrayBuffer size.' );
 
 			}
 

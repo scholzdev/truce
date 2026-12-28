@@ -52,7 +52,7 @@ function check( property, values, known, example ) {
  */
 function createError( property, value, example ) {
 
-	return new Error( `THREE.WebGPURenderer: Unsupported ${ property }: ${ value }. Use one of the constants like ${ example }.` );
+	return new Error( `TRUCE.WebGPURenderer: Unsupported ${ property }: ${ value }. Use one of the constants like ${ example }.` );
 
 }
 
@@ -351,7 +351,7 @@ class WebGLState {
 
 				if ( blending !== MaterialBlending && ( blending !== NoBlending || this.currentBlendingEnabled === true ) ) {
 
-					throw new Error( `THREE.WebGPURenderer: This device can't blend the textures of a render target (MRT) in different ways, but "${ name }" does not use the blending of the material. Set material.transparent = false, or a BlendMode( MaterialBlending ) for "${ name }".` );
+					throw new Error( `TRUCE.WebGPURenderer: This device can't blend the textures of a render target (MRT) in different ways, but "${ name }" does not use the blending of the material. Set material.transparent = false, or a BlendMode( MaterialBlending ) for "${ name }".` );
 
 				}
 
@@ -484,10 +484,10 @@ class WebGLState {
 						break;
 
 					case SubtractiveBlending:
-						throw new Error( 'THREE.WebGPURenderer: SubtractiveBlending needs premultiplyAlpha = true in the BlendMode, or material.premultipliedAlpha = true.' );
+						throw new Error( 'TRUCE.WebGPURenderer: SubtractiveBlending needs premultiplyAlpha = true in the BlendMode, or material.premultipliedAlpha = true.' );
 
 					case MultiplyBlending:
-						throw new Error( 'THREE.WebGPURenderer: MultiplyBlending needs premultiplyAlpha = true in the BlendMode, or material.premultipliedAlpha = true.' );
+						throw new Error( 'TRUCE.WebGPURenderer: MultiplyBlending needs premultiplyAlpha = true in the BlendMode, or material.premultipliedAlpha = true.' );
 
 					default:
 						throw createError( 'blending', blendingType, 'NormalBlending' );
@@ -592,10 +592,10 @@ class WebGLState {
 							break;
 
 						case SubtractiveBlending:
-							throw new Error( 'THREE.WebGPURenderer: SubtractiveBlending needs material.premultipliedAlpha = true.' );
+							throw new Error( 'TRUCE.WebGPURenderer: SubtractiveBlending needs material.premultipliedAlpha = true.' );
 
 						case MultiplyBlending:
-							throw new Error( 'THREE.WebGPURenderer: MultiplyBlending needs material.premultipliedAlpha = true.' );
+							throw new Error( 'TRUCE.WebGPURenderer: MultiplyBlending needs material.premultipliedAlpha = true.' );
 
 						default:
 							throw createError( 'blending', blending, 'NormalBlending' );

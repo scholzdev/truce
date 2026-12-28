@@ -12,7 +12,7 @@ export default QUnit.module( 'Loaders', () => {
 		QUnit.test( 'Extending', ( assert ) => {
 
 			// suppress the following console message when testing
-			// THREE.ImageBitmapLoader: createImageBitmap() not supported.
+			// TRUCE.ImageBitmapLoader: createImageBitmap() not supported.
 
 			console.level = CONSOLE_LEVEL.OFF;
 			const object = new ImageBitmapLoader();
@@ -29,7 +29,7 @@ export default QUnit.module( 'Loaders', () => {
 		QUnit.test( 'Instancing', ( assert ) => {
 
 			// suppress the following console message when testing
-			// THREE.ImageBitmapLoader: createImageBitmap() not supported.
+			// TRUCE.ImageBitmapLoader: createImageBitmap() not supported.
 
 			console.level = CONSOLE_LEVEL.OFF;
 			const object = new ImageBitmapLoader();
@@ -43,7 +43,7 @@ export default QUnit.module( 'Loaders', () => {
 		QUnit.test( 'options', ( assert ) => {
 
 			// suppress the following console message when testing in node
-			// THREE.ImageBitmapLoader: createImageBitmap() not supported.
+			// TRUCE.ImageBitmapLoader: createImageBitmap() not supported.
 
 			console.level = CONSOLE_LEVEL.OFF;
 			const actual = new ImageBitmapLoader().options;
@@ -58,7 +58,7 @@ export default QUnit.module( 'Loaders', () => {
 		QUnit.test( 'isImageBitmapLoader', ( assert ) => {
 
 			// suppress the following console message when testing in node
-			// THREE.ImageBitmapLoader: createImageBitmap() not supported.
+			// TRUCE.ImageBitmapLoader: createImageBitmap() not supported.
 
 			console.level = CONSOLE_LEVEL.OFF;
 			const object = new ImageBitmapLoader();

@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import * as TSL from 'truce/tsl';
 
 import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -340,11 +340,11 @@ class Guide {
 
 
 
-		// Set Three.js release badge with prefix and dev suffix wrapped in spans
-		const releaseEl = document.getElementById( 'threejs-release' );
+		// Set Truce release badge with prefix and dev suffix wrapped in spans
+		const releaseEl = document.getElementById( 'truce-release' );
 		if ( releaseEl ) {
 
-			const revision = THREE.REVISION;
+			const revision = TRUCE.REVISION;
 			const isDev = revision.endsWith( 'dev' );
 			const num = isDev ? revision.slice( 0, - 3 ) : revision;
 
@@ -405,7 +405,7 @@ class Guide {
 		this.toggleSidebar( this.isSidebarOpen );
 
 		// capture stack traces for nodes
-		//THREE.Node.captureStackTrace = true;
+		//TRUCE.Node.captureStackTrace = true;
 
 		// Setup 3D Preview
 		this.createRenderer();
@@ -427,11 +427,11 @@ class Guide {
 		const layoutObserver = new MutationObserver( updateInspectorVisibility );
 		layoutObserver.observe( document.body, { attributes: true, attributeFilter: [ 'class' ] } );
 
-		this.webGLRenderer = new THREE.WebGPURenderer( { forceWebGL: true } );
+		this.webGLRenderer = new TRUCE.WebGPURenderer( { forceWebGL: true } );
 		this.webGLRenderer.debug.diagnostics.keywords = true;
 
 		this.runner.setValue( 'renderer', this.renderer );
-		this.runner.setImport( 'truce', THREE );
+		this.runner.setImport( 'truce', TRUCE );
 		this.runner.setImport( 'truce/tsl', TSL );
 
 		let resizeTimeout;
@@ -769,7 +769,7 @@ class Guide {
 			const encoded = await compressString( JSON.stringify( {
 				tabs: this.playgroundManager.playgroundTabs
 			} ) );
-			const release = THREE.RELEASE || THREE.REVISION;
+			const release = TRUCE.RELEASE || TRUCE.REVISION;
 			const newHash = 'playground=' + encoded + ( release ? '&release=' + release : '' );
 			this.lastHandledHash = newHash;
 			history.replaceState( null, '', '#' + newHash );
@@ -1543,7 +1543,7 @@ class Guide {
 
 					const currentVal = inlineEditor.getValue();
 					const encoded = await compressString( currentVal );
-					const release = THREE.RELEASE || THREE.REVISION;
+					const release = TRUCE.RELEASE || TRUCE.REVISION;
 					const newHash = 'playground=' + encoded + ( release ? '&release=' + release : '' );
 					window.location.hash = newHash;
 
@@ -2487,7 +2487,7 @@ class Guide {
 
 	async createRenderer() {
 
-		this.renderer = new THREE.WebGPURenderer( { antialias: false, alpha: true } );
+		this.renderer = new TRUCE.WebGPURenderer( { antialias: false, alpha: true } );
 		this.renderer.setPixelRatio( window.devicePixelRatio );
 		this.renderer.setSize( Math.max( this.dom.previewContainer.clientWidth, 1 ), Math.max( this.dom.previewContainer.clientHeight, 1 ) );
 		this.renderer.setAnimationLoop( this.animate );
@@ -2495,8 +2495,8 @@ class Guide {
 		this.renderer.inspector.setHorizontalAlign( 'left' );
 		this.renderer.inspector.setVerticalAlign( 'top' );
 		this.renderer.shadowMap.enabled = true;
-		this.renderer.shadowMap.type = THREE.PCFShadowMap;
-		this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+		this.renderer.shadowMap.type = TRUCE.PCFShadowMap;
+		this.renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 		this.dom.previewContainer.appendChild( this.renderer.domElement );
 
 		try {

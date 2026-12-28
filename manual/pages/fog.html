@@ -3,9 +3,7 @@
     <title>Fog</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Fog">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Fog">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,13 +24,13 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>This article is part of a series of articles about three.js. The
-first article is <a href="fundamentals.html">three.js fundamentals</a>. If
-you haven't read that yet and you're new to three.js you might want to
+          <p>This article is part of a series of articles about Truce. The
+first article is <a href="fundamentals.html">Truce fundamentals</a>. If
+you haven't read that yet and you're new to Truce you might want to
 consider starting there. If you haven't read about cameras you might
 want to start with <a href="cameras.html">this article</a>.</p>
 <p>Fog in a 3D engine is generally a way of fading to a specific color
-based on the distance from the camera. In three.js you add fog by
+based on the distance from the camera. In Truce you add fog by
 creating <a href="/docs/#api/en/scenes/Fog"><code class="notranslate" translate="no">Fog</code></a> or <a href="/docs/#api/en/scenes/FogExp2"><code class="notranslate" translate="no">FogExp2</code></a> object and setting it on the scene's
 <a href="/docs/#api/en/scenes/Scene#fog"><code class="notranslate" translate="no">fog</code></a> property.</p>
 <p><a href="/docs/#api/en/scenes/Fog"><code class="notranslate" translate="no">Fog</code></a> lets you choose <code class="notranslate" translate="no">near</code> and <code class="notranslate" translate="no">far</code> settings which are distances
@@ -41,20 +39,20 @@ Anything further than <code class="notranslate" translate="no">far</code> is com
 <code class="notranslate" translate="no">near</code> and <code class="notranslate" translate="no">far</code> fade from their material color to the fog color.</p>
 <p>There's also <a href="/docs/#api/en/scenes/FogExp2"><code class="notranslate" translate="no">FogExp2</code></a> which grows exponentially with distance from the camera.</p>
 <p>To use either type of fog you create one and and assign it to the scene as in</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new THREE.Scene();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new TRUCE.Scene();
 {
   const color = 0xFFFFFF;  // white
   const near = 10;
   const far = 100;
-  scene.fog = new THREE.Fog(color, near, far);
+  scene.fog = new TRUCE.Fog(color, near, far);
 }
 </pre>
 <p>or for <a href="/docs/#api/en/scenes/FogExp2"><code class="notranslate" translate="no">FogExp2</code></a> it would be</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new THREE.Scene();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new TRUCE.Scene();
 {
   const color = 0xFFFFFF;
   const density = 0.1;
-  scene.fog = new THREE.FogExp2(color, density);
+  scene.fog = new TRUCE.FogExp2(color, density);
 }
 </pre>
 <p><a href="/docs/#api/en/scenes/FogExp2"><code class="notranslate" translate="no">FogExp2</code></a> is closer to reality but <a href="/docs/#api/en/scenes/Fog"><code class="notranslate" translate="no">Fog</code></a> is used
@@ -65,11 +63,11 @@ past that distance.</p>
 <div class="spread">
   <div>
     <div data-diagram="fog" style="height: 300px;"></div>
-    <div class="code">THREE.Fog</div>
+    <div class="code">TRUCE.Fog</div>
   </div>
   <div>
     <div data-diagram="fogExp2" style="height: 300px;"></div>
-    <div class="code">THREE.FogExp2</div>
+    <div class="code">TRUCE.FogExp2</div>
   </div>
 </div>
 
@@ -79,8 +77,8 @@ What that means is if you want your scene to fade to a certain color you
 need to set the fog <strong>and</strong> the background color to the same color.
 The background color is set using the
 <a href="/docs/#api/en/scenes/Scene#background"><code class="notranslate" translate="no">scene.background</code></a>
-property. To pick a background color you attach a <a href="/docs/#api/en/math/Color"><code class="notranslate" translate="no">THREE.Color</code></a> to it. For example</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">scene.background = new THREE.Color('#F00');  // red
+property. To pick a background color you attach a <a href="/docs/#api/en/math/Color"><code class="notranslate" translate="no">TRUCE.Color</code></a> to it. For example</p>
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">scene.background = new TRUCE.Color('#F00');  // red
 </pre>
 <div class="spread">
   <div>
@@ -96,23 +94,23 @@ property. To pick a background color you attach a <a href="/docs/#api/en/math/Co
 <p>Here is one of our previous examples with fog added. The only addition
 is right after setting up the scene we add the fog and set the scene's
 background color</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new THREE.Scene();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new TRUCE.Scene();
 
 +{
 +  const near = 1;
 +  const far = 2;
 +  const color = 'lightblue';
-+  scene.fog = new THREE.Fog(color, near, far);
-+  scene.background = new THREE.Color(color);
++  scene.fog = new TRUCE.Fog(color, near, far);
++  scene.background = new TRUCE.Color(color);
 +}
 </pre>
 <p>In the example below the camera's <code class="notranslate" translate="no">near</code> is 0.1 and its <code class="notranslate" translate="no">far</code> is 5.
 The camera is at <code class="notranslate" translate="no">z = 2</code>. The cubes are 1 unit large and at Z = 0.
 This means with a fog setting of <code class="notranslate" translate="no">near = 1</code> and <code class="notranslate" translate="no">far = 2</code> the cubes
 will fade out right around their center.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/fog.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/fog.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/fog.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/fog.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -152,8 +150,8 @@ class FogGUIHelper {
   const near = 1;
   const far = 2;
   const color = 'lightblue';
-  scene.fog = new THREE.Fog(color, near, far);
-  scene.background = new THREE.Color(color);
+  scene.fog = new TRUCE.Fog(color, near, far);
+  scene.background = new TRUCE.Color(color);
 +
 +  const fogGUIHelper = new FogGUIHelper(scene.fog);
 +  gui.add(fogGUIHelper, 'near', near, far).listen();
@@ -173,7 +171,7 @@ that will set both colors when lil-gui manipulates it.</p>
 <p>lil-gui can manipulate colors in 4 ways, as a CSS 6 digit hex string (eg: <code class="notranslate" translate="no">#112233</code>). As an hue, saturation, value, object (eg: <code class="notranslate" translate="no">{h: 60, s: 1, v: }</code>).
 As an RGB array (eg: <code class="notranslate" translate="no">[255, 128, 64]</code>). Or, as an RGBA array (eg: <code class="notranslate" translate="no">[127, 200, 75, 0.3]</code>).</p>
 <p>It's easiest for our purpose to use the hex string version since that way
-lil-gui is only manipulating a single value. Fortunately <a href="/docs/#api/en/math/Color"><code class="notranslate" translate="no">THREE.Color</code></a>
+lil-gui is only manipulating a single value. Fortunately <a href="/docs/#api/en/math/Color"><code class="notranslate" translate="no">TRUCE.Color</code></a>
 as a <a href="/docs/#api/en/math/Color#getHexString"><code class="notranslate" translate="no">getHexString</code></a> method
 we get use to easily get such a string, we just have to prepend a '#' to the front.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">// We use this class to pass to lil-gui
@@ -214,8 +212,8 @@ class FogGUIHelper {
   const near = 1;
   const far = 2;
   const color = 'lightblue';
-  scene.fog = new THREE.Fog(color, near, far);
-  scene.background = new THREE.Color(color);
+  scene.fog = new TRUCE.Fog(color, near, far);
+  scene.background = new TRUCE.Color(color);
 
 *  const fogGUIHelper = new FogGUIHelper(scene.fog, scene.background);
   gui.add(fogGUIHelper, 'near', near, far).listen();
@@ -223,9 +221,9 @@ class FogGUIHelper {
 +  gui.addColor(fogGUIHelper, 'color');
 }
 </pre>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/fog-gui.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/fog-gui.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/fog-gui.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/fog-gui.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -266,7 +264,7 @@ By turning fog off on the materials for the house we can fix that issue.</p>
 </div>
 
 <p><canvas id="c"></canvas></p>
-<script type="module" src="../resources/threejs-fog.js"></script>
+<script type="module" src="../resources/truce-fog.js"></script>
 
         </div>
       </div>

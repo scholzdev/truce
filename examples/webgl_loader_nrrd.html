@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - loaders - NRRD loader</title>
+		<title>Truce webgl - loaders - NRRD loader</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - loaders - NRRD loader">
+		<meta property="og:title" content="Truce webgl - loaders - NRRD loader">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_nrrd.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_nrrd.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> -
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> -
 			NRRD format loader test
 		</div>
 		<div id="inset"></div>
@@ -21,7 +19,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -29,7 +27,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -47,19 +45,19 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.01, 1e10 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.01, 1e10 );
 				camera.position.z = 300;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				scene.add( camera );
 
 				// light
 
-				const hemiLight = new THREE.HemisphereLight( 0xffffff, 0x000000, 3 );
+				const hemiLight = new TRUCE.HemisphereLight( 0xffffff, 0x000000, 3 );
 				scene.add( hemiLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 1.5 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 1.5 );
 				dirLight.position.set( 200, 200, 200 );
 				scene.add( dirLight );
 
@@ -67,11 +65,11 @@
 				loader.load( 'models/nrrd/I.nrrd', function ( volume ) {
 
 					//box helper to see the extend of the volume
-					const geometry = new THREE.BoxGeometry( volume.xLength, volume.yLength, volume.zLength );
-					const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
-					const cube = new THREE.Mesh( geometry, material );
+					const geometry = new TRUCE.BoxGeometry( volume.xLength, volume.yLength, volume.zLength );
+					const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+					const cube = new TRUCE.Mesh( geometry, material );
 					cube.visible = false;
-					const box = new THREE.BoxHelper( cube );
+					const box = new TRUCE.BoxHelper( cube );
 					scene.add( box );
 					box.applyMatrix4( volume.matrix );
 					scene.add( cube );
@@ -129,7 +127,7 @@
 
 				// renderer
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

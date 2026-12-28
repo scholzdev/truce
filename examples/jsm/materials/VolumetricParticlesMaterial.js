@@ -41,7 +41,7 @@ const phaseHG = /*@__PURE__*/ Fn( ( [ cosTheta, g ] ) => {
  * `needsUpdate` must be set to `true`.
  *
  * @augments NodeMaterial
- * @three_import import { VolumetricParticlesMaterial } from 'truce/addons/materials/VolumetricParticlesMaterial.js';
+ * @truce_import import { VolumetricParticlesMaterial } from 'truce/addons/materials/VolumetricParticlesMaterial.js';
  */
 class VolumetricParticlesMaterial extends NodeMaterial {
 

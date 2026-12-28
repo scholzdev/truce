@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - node material instance</title>
+		<title>Truce webgpu - node material instance</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - node material instance">
+		<meta property="og:title" content="Truce webgpu - node material instance">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_materials_node_instance.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_materials_node_instance.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Node Material Instance</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Node Material Instance</span>
 			</div>
 
 			<small id="stats">Compiling...</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { uniform, time, sin, vec3, positionLocal, materialReference } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -64,15 +62,15 @@
 
 				stats = document.getElementById( 'stats' );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 200 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 200 );
 				camera.position.set( 0, 30, 42 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x111111 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x111111 );
 
 				// one mesh and one material per sphere, each with its own color and wave phase
 
-				geometry = new THREE.IcosahedronGeometry( 0.4, 3 );
+				geometry = new TRUCE.IcosahedronGeometry( 0.4, 3 );
 
 				const offset = ( amount - 1 ) / 2;
 
@@ -80,13 +78,13 @@
 
 					for ( let z = 0; z < amount; z ++ ) {
 
-						const mesh = new THREE.Mesh( geometry );
+						const mesh = new TRUCE.Mesh( geometry );
 						mesh.position.set( x - offset, 0, z - offset );
 						mesh.zLayer = 0;
 						scene.add( mesh );
 
 						meshes.push( mesh );
-						colors.push( new THREE.Color() );
+						colors.push( new TRUCE.Color() );
 						phases.push( Math.hypot( x - offset, z - offset ) * - 0.5 );
 
 					}
@@ -97,7 +95,7 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -114,7 +112,7 @@
 
 				await renderer.init();
 
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 				scene.environment = pmremGenerator.fromScene( new RoomEnvironment(), 0.04 ).texture;
 
 				//
@@ -173,7 +171,7 @@
 
 					for ( let i = 0; i < meshes.length; i ++ ) {
 
-						meshes[ i ].material = new THREE.MeshStandardNodeMaterial( createNodes( uniform( colors[ i ] ), uniform( phases[ i ] ) ) );
+						meshes[ i ].material = new TRUCE.MeshStandardNodeMaterial( createNodes( uniform( colors[ i ] ), uniform( phases[ i ] ) ) );
 
 					}
 
@@ -181,13 +179,13 @@
 
 					// one node material defines the shader, each instance only stores its values
 
-					const nodeMaterial = new THREE.MeshStandardNodeMaterial( createNodes( materialReference( 'myColor' ), materialReference( 'userData.phase' ) ) );
+					const nodeMaterial = new TRUCE.MeshStandardNodeMaterial( createNodes( materialReference( 'myColor' ), materialReference( 'userData.phase' ) ) );
 
 					for ( let i = 0; i < meshes.length; i ++ ) {
 
 						// values read by materialReference(), userData is independent for each instance
 
-						const material = new THREE.NodeMaterialInstance( nodeMaterial );
+						const material = new TRUCE.NodeMaterialInstance( nodeMaterial );
 						material.myColor = colors[ i ];
 						material.userData.phase = phases[ i ];
 

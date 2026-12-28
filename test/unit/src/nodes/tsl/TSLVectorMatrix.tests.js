@@ -83,9 +83,9 @@ export default QUnit.module( 'Nodes', () => {
 				// Verified empirically (see tsl-unit-test-findings.md): TSL's
 				// ConvertType machinery routes a plain 9-number call like
 				// mat3(1,2,3,4,5,6,7,8,9) through `getValueFromType('mat3', ...)`,
-				// which builds a real THREE.Matrix3 via `.set(...)` -- and
+				// which builds a real TRUCE.Matrix3 via `.set(...)` -- and
 				// Matrix3.set(n11,n12,n13, n21,n22,n23, n31,n32,n33) takes
-				// ROW-major arguments (matching the rest of three.js's Matrix
+				// ROW-major arguments (matching the rest of Truce's Matrix
 				// API) while storing them column-major internally. The constant
 				// is then re-emitted from that internal (column-major) array.
 				// Net effect: mat3(1,2,3,4,5,6,7,8,9) constructs the matrix whose

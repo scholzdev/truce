@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>three.js css3d - mixed</title>
+		<title>Truce css3d - mixed</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js css3d - mixed">
+		<meta property="og:title" content="Truce css3d - mixed">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/css3d_mixed.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/css3d_mixed.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -19,7 +17,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { CSS3DRenderer, CSS3DObject } from 'truce/addons/renderers/CSS3DRenderer.js';
@@ -50,42 +48,42 @@
 				rendererCSS3D.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( rendererCSS3D.domElement );
 
-				rendererWebGL = new THREE.WebGLRenderer( { antialias: true, alpha: true } );
+				rendererWebGL = new TRUCE.WebGLRenderer( { antialias: true, alpha: true } );
 				rendererWebGL.domElement.style.position = 'absolute';
 				rendererWebGL.domElement.style.top = '0';
 				rendererWebGL.domElement.style.pointerEvents = 'none';
 				rendererWebGL.setPixelRatio( window.devicePixelRatio );
 				rendererWebGL.setSize( window.innerWidth, window.innerHeight );
-				rendererWebGL.toneMapping = THREE.NeutralToneMapping;
+				rendererWebGL.toneMapping = TRUCE.NeutralToneMapping;
 				rendererWebGL.setAnimationLoop( animate );
 				document.body.appendChild( rendererWebGL.domElement );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.set( - 1000, 500, 1500 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xf0f0f0 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xf0f0f0 );
 
 				// Add room
-				const roomGeometry = new THREE.EdgesGeometry( new THREE.BoxGeometry( 4000, 2000, 4000, 10, 5, 10 ) );
-				const roomMaterial = new THREE.LineBasicMaterial( { color: 0x000000, opacity: 0.2, transparent: true } );
-				const room = new THREE.LineSegments( roomGeometry, roomMaterial );
+				const roomGeometry = new TRUCE.EdgesGeometry( new TRUCE.BoxGeometry( 4000, 2000, 4000, 10, 5, 10 ) );
+				const roomMaterial = new TRUCE.LineBasicMaterial( { color: 0x000000, opacity: 0.2, transparent: true } );
+				const room = new TRUCE.LineSegments( roomGeometry, roomMaterial );
 				scene.add( room );
 
 				// Add light
-				const hemisphereLight = new THREE.HemisphereLight( 0xffffff, 0x444444, 4 );
+				const hemisphereLight = new TRUCE.HemisphereLight( 0xffffff, 0x444444, 4 );
 				hemisphereLight.position.set( - 25, 100, 50 );
 				scene.add( hemisphereLight );
 
 				// Add cutout mesh
-				const geometry = new THREE.PlaneGeometry( 1024, 768 );
-				const material = new THREE.MeshBasicMaterial( {
+				const geometry = new TRUCE.PlaneGeometry( 1024, 768 );
+				const material = new TRUCE.MeshBasicMaterial( {
 					color: 0xff0000,
-					blending: THREE.NoBlending,
+					blending: TRUCE.NoBlending,
 					opacity: 0,
 					premultipliedAlpha: true
 				} );
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				scene.add( mesh );
 
 				// Add frame
@@ -114,11 +112,11 @@
 
 			function buildFrame( width, height, thickness ) {
 
-				const group = new THREE.Group();
-				const material = new THREE.MeshStandardMaterial( { color: 0x2200ff } );
+				const group = new TRUCE.Group();
+				const material = new TRUCE.MeshStandardMaterial( { color: 0x2200ff } );
 
 				// Create the frame border
-				const outerShape = new THREE.Shape();
+				const outerShape = new TRUCE.Shape();
 				outerShape.moveTo( - ( width / 2 + thickness ), - ( height / 2 + thickness ) );
 				outerShape.lineTo( width / 2 + thickness, - ( height / 2 + thickness ) );
 				outerShape.lineTo( width / 2 + thickness, height / 2 + thickness );
@@ -126,7 +124,7 @@
 				outerShape.lineTo( - ( width / 2 + thickness ), - ( height / 2 + thickness ) );
 
 				// Create inner rectangle (hole)
-				const innerHole = new THREE.Path();
+				const innerHole = new TRUCE.Path();
 				innerHole.moveTo( - width / 2, - height / 2 );
 				innerHole.lineTo( width / 2, - height / 2 );
 				innerHole.lineTo( width / 2, height / 2 );
@@ -135,18 +133,18 @@
 
 				outerShape.holes.push( innerHole );
 
-				const frameGeometry = new THREE.ExtrudeGeometry( outerShape, {
+				const frameGeometry = new TRUCE.ExtrudeGeometry( outerShape, {
 					depth: thickness,
 					bevelEnabled: false
 				} );
 
-				const frameMesh = new THREE.Mesh( frameGeometry, material );
+				const frameMesh = new TRUCE.Mesh( frameGeometry, material );
 				frameMesh.position.z = - thickness / 2;
 				group.add( frameMesh );
 
 				// Add back plane
-				const backGeometry = new THREE.PlaneGeometry( width + ( thickness * 2 ), height + ( thickness * 2 ) );
-				const backMesh = new THREE.Mesh( backGeometry, material );
+				const backGeometry = new TRUCE.PlaneGeometry( width + ( thickness * 2 ), height + ( thickness * 2 ) );
+				const backMesh = new TRUCE.Mesh( backGeometry, material );
 				backMesh.position.set( 0, 0, - thickness / 2 );
 				backMesh.rotation.y = Math.PI;
 				group.add( backMesh );

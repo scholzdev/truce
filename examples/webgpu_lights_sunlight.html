@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - lights - sunlight</title>
+		<title>Truce webgpu - lights - sunlight</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - lights - sunlight">
+		<meta property="og:title" content="Truce webgpu - lights - sunlight">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_lights_sunlight.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_lights_sunlight.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Sun Light</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Sun Light</span>
 			</div>
 
 			<small>WASD to move, mouse to look around.</small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { cos, float, output, positionView, rangeFogFactor, reference, renderGroup, step, vec3, vec4 } from 'truce/tsl';
 
 			import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
@@ -55,8 +53,8 @@
 				elevation: 10
 			};
 
-			const _sunDay = new THREE.Color( 0xfff2e3 ), _sunDusk = new THREE.Color( 0xff8a3d );
-			const _fogDay = new THREE.Color( 0xd8e2ea ), _fogDusk = new THREE.Color( 0xd9a273 );
+			const _sunDay = new TRUCE.Color( 0xfff2e3 ), _sunDusk = new TRUCE.Color( 0xff8a3d );
+			const _fogDay = new TRUCE.Color( 0xd8e2ea ), _fogDusk = new TRUCE.Color( 0xd9a273 );
 
 			// tints each fragment by its cascade, using the data of the built-in sun shadow node
 
@@ -90,7 +88,7 @@
 
 			function updateSun() {
 
-				sunLight.position.setFromSphericalCoords( 1, THREE.MathUtils.degToRad( 90 - params.elevation ), THREE.MathUtils.degToRad( params.azimuth ) );
+				sunLight.position.setFromSphericalCoords( 1, TRUCE.MathUtils.degToRad( 90 - params.elevation ), TRUCE.MathUtils.degToRad( params.azimuth ) );
 
 				// the sun light warms up and fades towards the horizon
 
@@ -118,21 +116,21 @@
 
 			function init() {
 
-				scene = new THREE.Scene();
-				scene.fog = new THREE.Fog( 0x000000, 500, 4000 );
+				scene = new TRUCE.Scene();
+				scene.fog = new TRUCE.Fog( 0x000000, 500, 4000 );
 				scene.environmentIntensity = 0.5;
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.5, 5000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.5, 5000 );
 				camera.position.set( 60, 8, 0 );
 				camera.lookAt( - 60, 8, 0 );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				SunLight.registerNode( SunLightNode );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.shadowMap.enabled = true;
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 0.6;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
@@ -141,9 +139,9 @@
 				controls.movementSpeed = 40;
 				controls.lookSpeed = 0.2;
 
-				timer = new THREE.Timer();
-				pmremGenerator = new THREE.PMREMGenerator( renderer );
-				sceneEnv = new THREE.Scene();
+				timer = new TRUCE.Timer();
+				pmremGenerator = new TRUCE.PMREMGenerator( renderer );
+				sceneEnv = new TRUCE.Scene();
 
 				// sky and sun
 
@@ -168,18 +166,18 @@
 
 				// ground
 
-				const ground = new THREE.Mesh( new THREE.PlaneGeometry( 10000, 10000 ), new THREE.MeshStandardMaterial( { color: 0xa39f8e } ) );
+				const ground = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 10000, 10000 ), new TRUCE.MeshStandardMaterial( { color: 0xa39f8e } ) );
 				ground.rotation.x = - Math.PI / 2;
 				ground.receiveShadow = true;
 				ground.zLayer = 0;
 				scene.add( ground );
 
-				const dummy = new THREE.Object3D();
+				const dummy = new TRUCE.Object3D();
 
 				// an avenue of thin posts shows the shadow resolution from up close
 				// all the way down to the shadow distance
 
-				const posts = new THREE.InstancedMesh( new THREE.BoxGeometry( 1, 10, 1 ), new THREE.MeshStandardMaterial( { color: 0x475161 } ), 120 );
+				const posts = new TRUCE.InstancedMesh( new TRUCE.BoxGeometry( 1, 10, 1 ), new TRUCE.MeshStandardMaterial( { color: 0x475161 } ), 120 );
 				posts.castShadow = true;
 				posts.receiveShadow = true;
 				posts.zLayer = 0;
@@ -199,23 +197,23 @@
 
 				// towers for large shadows in the distance
 
-				const towers = new THREE.InstancedMesh( new THREE.BoxGeometry( 10, 1, 10 ), new THREE.MeshStandardMaterial(), 60 );
+				const towers = new TRUCE.InstancedMesh( new TRUCE.BoxGeometry( 10, 1, 10 ), new TRUCE.MeshStandardMaterial(), 60 );
 				towers.castShadow = true;
 				towers.receiveShadow = true;
 				towers.zLayer = 0;
 				scene.add( towers );
 
-				const towerColors = [ new THREE.Color( 0x08d9d6 ), new THREE.Color( 0xff2e63 ) ];
+				const towerColors = [ new TRUCE.Color( 0x08d9d6 ), new TRUCE.Color( 0xff2e63 ) ];
 
-				THREE.MathUtils.seededRandom( 6 );
+				TRUCE.MathUtils.seededRandom( 6 );
 
 				for ( let i = 0; i < 30; i ++ ) {
 
 					for ( const side of [ - 1, 1 ] ) {
 
-						const height = 20 + THREE.MathUtils.seededRandom() * 40;
+						const height = 20 + TRUCE.MathUtils.seededRandom() * 40;
 
-						dummy.position.set( - 40 - i * 32 - THREE.MathUtils.seededRandom() * 10, height / 2, side * ( 38 + THREE.MathUtils.seededRandom() * 55 ) );
+						dummy.position.set( - 40 - i * 32 - TRUCE.MathUtils.seededRandom() * 10, height / 2, side * ( 38 + TRUCE.MathUtils.seededRandom() * 55 ) );
 						dummy.scale.y = height;
 						dummy.updateMatrix();
 

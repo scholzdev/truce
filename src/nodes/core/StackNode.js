@@ -219,7 +219,7 @@ class StackNode extends Node {
 	 */
 	addToStack( node, index = - 1 ) {
 
-		if ( node.isNode !== true ) throw new NodeError( 'THREE.TSL: A Fn() contains a statement that is not a node.', new StackTrace() );
+		if ( node.isNode !== true ) throw new NodeError( 'TRUCE.TSL: A Fn() contains a statement that is not a node.', new StackTrace() );
 
 		if ( index === - 1 ) {
 
@@ -399,7 +399,7 @@ class StackNode extends Node {
 
 		// extract case nodes from the parameter list
 
-		if ( params.length < 2 ) throw new NodeError( 'THREE.TSL: "Case()" needs at least one value and a function.', new StackTrace() );
+		if ( params.length < 2 ) throw new NodeError( 'TRUCE.TSL: "Case()" needs at least one value and a function.', new StackTrace() );
 
 		for ( let i = 0; i < params.length - 1; i ++ ) {
 

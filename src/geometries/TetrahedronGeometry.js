@@ -4,9 +4,9 @@ import { PolyhedronGeometry } from './PolyhedronGeometry.js';
  * A geometry class for representing an tetrahedron.
  *
  * ```js
- * const geometry = new THREE.TetrahedronGeometry();
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const tetrahedron = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.TetrahedronGeometry();
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const tetrahedron = new TRUCE.Mesh( geometry, material );
  * scene.add( tetrahedron );
  * ```
  *

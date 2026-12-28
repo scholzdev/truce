@@ -3,9 +3,7 @@
     <title>Prerequisites</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Prerequisites">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Prerequisites">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,7 +24,7 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>These articles are meant to help you learn how to use three.js.
+          <p>These articles are meant to help you learn how to use Truce.
 They assume you know how to program in JavaScript. They assume
 you know what the DOM is, how to write HTML as well as create DOM elements
 in JavaScript. They assume you know how to use
@@ -45,14 +43,14 @@ or inline via a <code class="notranslate" translate="no">&lt;script type="module
 &lt;script type="importmap"&gt;
 {
   "imports": {
-    "truce": "./path/to/three.module.js",
+    "truce": "./path/to/truce.module.js",
     "truce/addons/": "./different/path/to/examples/jsm/"
   }
 }
 &lt;/script&gt;
 
 &lt;script type="module"&gt;
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 
 ...
@@ -288,14 +286,14 @@ bugs in your JavaScript.</p>
 <p>Some examples</p>
 <p>If you enable <a href="https://eslint.org/docs/rules/no-undef">the <code class="notranslate" translate="no">no-undef</code> rule</a> then
 VSCode via ESLint will warn you of many undefined variables. </p>
-<div class="threejs_center"><img style="width: 615px;" src="../resources/images/vscode-eslint-not-defined.png"></div>
+<div class="truce_center"><img style="width: 615px;" src="../resources/images/vscode-eslint-not-defined.png"></div>
 
 <p>Above you can see I mis-spelled <code class="notranslate" translate="no">doTheThing</code> as <code class="notranslate" translate="no">doThing</code>. There's a red squiggle
 under <code class="notranslate" translate="no">doThing</code> and hovering over it it tells me it's undefined. One error
 avoided.</p>
-<p>If you're using <code class="notranslate" translate="no">&lt;script&gt;</code> tags to include three.js you'll get warnings using <code class="notranslate" translate="no">THREE</code> so add <code class="notranslate" translate="no">/* global THREE */</code> at the top of your
-JavaScript files to tell eslint that <code class="notranslate" translate="no">THREE</code> exists. (or better, use <code class="notranslate" translate="no">import</code> 😉)</p>
-<div class="threejs_center"><img style="width: 615px;" src="../resources/images/vscode-eslint-not-a-constructor.png"></div>
+<p>If you're using <code class="notranslate" translate="no">&lt;script&gt;</code> tags to include Truce you'll get warnings using <code class="notranslate" translate="no">TRUCE</code> so add <code class="notranslate" translate="no">/* global TRUCE */</code> at the top of your
+JavaScript files to tell eslint that <code class="notranslate" translate="no">TRUCE</code> exists. (or better, use <code class="notranslate" translate="no">import</code> 😉)</p>
+<div class="truce_center"><img style="width: 615px;" src="../resources/images/vscode-eslint-not-a-constructor.png"></div>
 
 <p>Above you can see eslint knows the rule that <code class="notranslate" translate="no">UpperCaseNames</code> are constructors
 and so you should be using <code class="notranslate" translate="no">new</code>. Another error caught and avoided. This is <a href="https://eslint.org/docs/rules/new-cap">the
@@ -304,10 +302,10 @@ and so you should be using <code class="notranslate" translate="no">new</code>. 
 customize</a>. For example above I mentioned you
 should use <code class="notranslate" translate="no">const</code> and <code class="notranslate" translate="no">let</code> over <code class="notranslate" translate="no">var</code>.</p>
 <p>Here I used <code class="notranslate" translate="no">var</code> and it warned me I should use <code class="notranslate" translate="no">let</code> or <code class="notranslate" translate="no">const</code></p>
-<div class="threejs_center"><img style="width: 615px;" src="../resources/images/vscode-eslint-var.png"></div>
+<div class="truce_center"><img style="width: 615px;" src="../resources/images/vscode-eslint-var.png"></div>
 
 <p>Here I used <code class="notranslate" translate="no">let</code> but it saw I never change the value so it suggested I use <code class="notranslate" translate="no">const</code>.</p>
-<div class="threejs_center"><img style="width: 615px;" src="../resources/images/vscode-eslint-let.png"></div>
+<div class="truce_center"><img style="width: 615px;" src="../resources/images/vscode-eslint-let.png"></div>
 
 <p>Of course if you'd prefer to keep using <code class="notranslate" translate="no">var</code> you can just turn off that rule.
 As I said above though I prefer to use <code class="notranslate" translate="no">const</code> and <code class="notranslate" translate="no">let</code> over <code class="notranslate" translate="no">var</code> as they just

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Voxel Geometry - Separate Cubes</title>
+    <title>Truce - Voxel Geometry - Separate Cubes</title>
     <style>
     html, body {
         height: 100%;
@@ -23,20 +23,20 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const cellSize = 256;
 
@@ -44,21 +44,21 @@ function main() {
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 1000;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( - cellSize * .3, cellSize * .8, - cellSize * .3 );
 
 	const controls = new OrbitControls( camera, canvas );
 	controls.target.set( cellSize / 2, cellSize / 3, cellSize / 2 );
 	controls.update();
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'lightblue' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'lightblue' );
 
 	{
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( - 1, 2, 4 );
 		scene.add( light );
 
@@ -87,8 +87,8 @@ function main() {
 
 	}
 
-	const geometry = new THREE.BoxGeometry( 1, 1, 1 );
-	const material = new THREE.MeshPhongMaterial( { color: 'green' } );
+	const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+	const material = new TRUCE.MeshPhongMaterial( { color: 'green' } );
 
 	for ( let y = 0; y < cellSize; ++ y ) {
 
@@ -102,7 +102,7 @@ function main() {
 				const block = cell[ offset ];
 				if ( block ) {
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.position.set( x, y, z );
 					scene.add( mesh );
 

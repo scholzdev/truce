@@ -7,7 +7,7 @@ import { Fn, uv, uniform, convertToTexture, vec2, vec3, vec4, mat3, luminance, a
  * space conversion.
  *
  * @augments Node
- * @three_import import { sobel } from 'truce/addons/tsl/display/SobelOperatorNode.js';
+ * @truce_import import { sobel } from 'truce/addons/tsl/display/SobelOperatorNode.js';
  */
 class SobelOperatorNode extends Node {
 

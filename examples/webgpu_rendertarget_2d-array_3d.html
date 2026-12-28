@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - RenderTargetArray and RenderTarget3D</title>
+		<title>Truce webgpu - RenderTargetArray and RenderTarget3D</title>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - RenderTargetArray and RenderTarget3D">
+		<meta property="og:title" content="Truce webgpu - RenderTargetArray and RenderTarget3D">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_rendertarget_2d-array_3d.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_rendertarget_2d-array_3d.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			.viewport-label {
@@ -27,10 +25,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>RenderTarget Array/3D</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>RenderTarget Array/3D</span>
 			</div>
 
 			<small>
@@ -48,9 +46,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -58,7 +56,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { vec2, uniform, screenUV, color, texture, diffuseColor, attribute, vec3, vec4 } from 'truce/tsl';
 
 			import { TextureHelper } from 'truce/addons/helpers/TextureHelperGPU.js';
@@ -80,12 +78,12 @@
 					const aspect = ( window.innerWidth * width ) / ( window.innerHeight * height );
 
 					// Set up perspective camera
-					this.camera = new THREE.PerspectiveCamera( 50, aspect, 0.1, 100 );
+					this.camera = new TRUCE.PerspectiveCamera( 50, aspect, 0.1, 100 );
 					this.camera.position.set( - 7, 0, 10 );
 					this.camera.lookAt( 0, 0, 0 );
 					this.camera.updateProjectionMatrix();
 
-					this.scene = new THREE.Scene();
+					this.scene = new TRUCE.Scene();
 					this.scene.name = name;
 
 
@@ -126,7 +124,7 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.autoClear = false;
@@ -163,18 +161,18 @@
 					depth: 109
 				};
 
-				new THREE.FileLoader()
+				new TRUCE.FileLoader()
 					.setResponseType( 'arraybuffer' )
 					.load( 'textures/3d/head256x256x109.zip', function ( data ) {
 
 						const zip = unzipSync( new Uint8Array( data ) );
 						const array = new Uint8Array( zip[ 'head256x256x109' ].buffer );
 
-						const map3D = new THREE.Data3DTexture( array, size.width, size.height, size.depth );
+						const map3D = new TRUCE.Data3DTexture( array, size.width, size.height, size.depth );
 						map3D.name = 'Data3DTexture';
-						map3D.format = THREE.RedFormat;
-						map3D.minFilter = THREE.LinearFilter;
-						map3D.magFilter = THREE.LinearFilter;
+						map3D.format = TRUCE.RedFormat;
+						map3D.minFilter = TRUCE.LinearFilter;
+						map3D.magFilter = TRUCE.LinearFilter;
 						map3D.unpackAlignment = 1;
 						map3D.needsUpdate = true;
 
@@ -190,7 +188,7 @@
 						helper3D.zLayer = 0;
 						views[ 1 ].scene.add( helper3D );
 
-						const fbo3D = new THREE.RenderTarget3D( size.width, size.height, size.depth, {
+						const fbo3D = new TRUCE.RenderTarget3D( size.width, size.height, size.depth, {
 							depthBuffer: false,
 						} );
 						fbo3D.texture.name = 'RenderTarget3D';
@@ -209,11 +207,11 @@
 
 						// 2D Array
 
-						const mapArray = new THREE.DataArrayTexture( array, size.width, size.height, size.depth );
+						const mapArray = new TRUCE.DataArrayTexture( array, size.width, size.height, size.depth );
 						mapArray.name = 'DataArrayTexture';
-						mapArray.format = THREE.RedFormat;
-						mapArray.minFilter = THREE.LinearFilter;
-						mapArray.magFilter = THREE.LinearFilter;
+						mapArray.format = TRUCE.RedFormat;
+						mapArray.minFilter = TRUCE.LinearFilter;
+						mapArray.magFilter = TRUCE.LinearFilter;
 						mapArray.unpackAlignment = 1;
 						mapArray.needsUpdate = true;
 
@@ -226,12 +224,12 @@
 						views[ 0 ].scene.add( helperArray );
 
 						// Setup render targets
-						const materialQuad = new THREE.NodeMaterial();
+						const materialQuad = new TRUCE.NodeMaterial();
 						const uZCoord = uniform( 0 );
 						materialQuad.depthTest = false;
 						materialQuad.outputNode = vec4( texture( mapArray ).depth( uZCoord ).rgb, 1 );
 
-						const fboArray = new THREE.RenderTarget( size.width, size.height, {
+						const fboArray = new TRUCE.RenderTarget( size.width, size.height, {
 							depthBuffer: false,
 							depth: size.depth
 						} );
@@ -246,16 +244,16 @@
 						views[ 2 ].scene.add( fboArrayHelper );
 
 
-						const quadMesh = new THREE.QuadMesh( materialQuad );
+						const quadMesh = new TRUCE.QuadMesh( materialQuad );
 
 
 
 						// In WebGPU we need to clear all the layers of the 3D render target before rendering to it (WebGPU limitation?)
 						if ( renderer.backend.isWebGPUBackend ) {
 
-							const materialClear = new THREE.NodeMaterial();
+							const materialClear = new TRUCE.NodeMaterial();
 							materialClear.outputNode = vec4( 0 );
-							const clearQuadMesh = new THREE.QuadMesh( materialClear );
+							const clearQuadMesh = new TRUCE.QuadMesh( materialClear );
 							clearQuadMesh.name = 'Texture Update / Clear 3D Target';
 							for ( let i = 0; i < size.depth; i ++ ) {
 			

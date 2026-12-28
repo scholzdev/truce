@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - pmrem scene</title>
+		<title>Truce webgpu - pmrem scene</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - pmrem scene">
+		<meta property="og:title" content="Truce webgpu - pmrem scene">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_pmrem_scene.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_pmrem_scene.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>PMREM Scene</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>PMREM Scene</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { normalWorld, uniform, pmremTexture } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -53,14 +51,14 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 20 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 20 );
 				camera.position.set( - 1.8, 0.6, 2.7 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				const forceWebGL = false;
 
-				renderer = new THREE.WebGPURenderer( { antialias: true, forceWebGL } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true, forceWebGL } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );
@@ -76,45 +74,45 @@
 				controls.update();
 
 				//
-				const loader = new THREE.CubeTextureLoader().setPath( './textures/cube/Park3Med/' );
+				const loader = new TRUCE.CubeTextureLoader().setPath( './textures/cube/Park3Med/' );
 
 				scene.background = await loader.loadAsync( [ 'px.jpg', 'nx.jpg', 'py.jpg', 'ny.jpg', 'pz.jpg', 'nz.jpg' ] );
 
 				let model;
 
-				model = new THREE.Mesh( new THREE.SphereGeometry( .2, 64, 64 ), new THREE.MeshBasicMaterial( { color: 0x0000ff } ) );
+				model = new TRUCE.Mesh( new TRUCE.SphereGeometry( .2, 64, 64 ), new TRUCE.MeshBasicMaterial( { color: 0x0000ff } ) );
 				model.position.z -= 1;
 				model.zLayer = 0;
 				scene.add( model );
 
-				model = new THREE.Mesh( new THREE.SphereGeometry( .2, 64, 64 ), new THREE.MeshBasicMaterial( { color: 0xff0000 } ) );
+				model = new TRUCE.Mesh( new TRUCE.SphereGeometry( .2, 64, 64 ), new TRUCE.MeshBasicMaterial( { color: 0xff0000 } ) );
 				model.position.z += 1;
 				model.zLayer = 0;
 				scene.add( model );
 
-				model = new THREE.Mesh( new THREE.SphereGeometry( .2, 64, 64 ), new THREE.MeshBasicMaterial( { color: 0xff00ff } ) );
+				model = new TRUCE.Mesh( new TRUCE.SphereGeometry( .2, 64, 64 ), new TRUCE.MeshBasicMaterial( { color: 0xff00ff } ) );
 				model.position.x += 1;
 				model.zLayer = 0;
 				scene.add( model );
 
-				model = new THREE.Mesh( new THREE.SphereGeometry( .2, 64, 64 ), new THREE.MeshBasicMaterial( { color: 0x00ffff } ) );
+				model = new TRUCE.Mesh( new TRUCE.SphereGeometry( .2, 64, 64 ), new TRUCE.MeshBasicMaterial( { color: 0x00ffff } ) );
 				model.position.x -= 1;
 				model.zLayer = 0;
 				scene.add( model );
 
-				model = new THREE.Mesh( new THREE.SphereGeometry( .2, 64, 64 ), new THREE.MeshBasicMaterial( { color: 0xffff00 } ) );
+				model = new TRUCE.Mesh( new TRUCE.SphereGeometry( .2, 64, 64 ), new TRUCE.MeshBasicMaterial( { color: 0xffff00 } ) );
 				model.position.y -= 1;
 				model.zLayer = 0;
 				scene.add( model );
 
-				model = new THREE.Mesh( new THREE.SphereGeometry( .2, 64, 64 ), new THREE.MeshBasicMaterial( { color: 0x00ff00 } ) );
+				model = new TRUCE.Mesh( new TRUCE.SphereGeometry( .2, 64, 64 ), new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } ) );
 				model.position.y += 1;
 				model.zLayer = 0;
 				scene.add( model );
 
 				//while ( scene.children.length > 0 ) scene.remove( scene.children[ 0 ] );
 
-				const sceneRT = new THREE.PMREMGenerator( renderer ).fromScene( scene );
+				const sceneRT = new TRUCE.PMREMGenerator( renderer ).fromScene( scene );
 
 
 				//
@@ -122,7 +120,7 @@
 				const pmremRoughness = uniform( .5 );
 				const pmremNode = pmremTexture( sceneRT.texture, normalWorld, pmremRoughness );
 
-				const mesh = new THREE.Mesh( new THREE.SphereGeometry( .5, 64, 64 ), new THREE.MeshBasicNodeMaterial( { colorNode: pmremNode } ) );
+				const mesh = new TRUCE.Mesh( new TRUCE.SphereGeometry( .5, 64, 64 ), new TRUCE.MeshBasicNodeMaterial( { colorNode: pmremNode } ) );
 				mesh.zLayer = 0;
 				scene.add( mesh );
 

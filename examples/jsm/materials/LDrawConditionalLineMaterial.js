@@ -12,7 +12,7 @@ import {
  * import the class from `LDrawConditionalLineNodeMaterial.js`.
  *
  * @augments ShaderMaterial
- * @three_import import { LDrawConditionalLineMaterial } from 'truce/addons/materials/LDrawConditionalLineMaterial.js';
+ * @truce_import import { LDrawConditionalLineMaterial } from 'truce/addons/materials/LDrawConditionalLineMaterial.js';
  */
 class LDrawConditionalLineMaterial extends ShaderMaterial {
 

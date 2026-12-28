@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - vsm shadows example</title>
+		<title>Truce webgpu - vsm shadows example</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - vsm shadows example">
+		<meta property="og:title" content="Truce webgpu - vsm shadows example">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_shadowmap_vsm.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_shadowmap_vsm.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>VSM Shadows</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>VSM Shadows</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
@@ -100,18 +98,18 @@
 
 			function initScene() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 1000 );
 				camera.position.set( 0, 10, 30 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x222244 );
-				scene.fog = new THREE.Fog( 0x222244, 50, 100 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x222244 );
+				scene.fog = new TRUCE.Fog( 0x222244, 50, 100 );
 
 				// Lights
 
-				scene.add( new THREE.AmbientLight( 0x444444 ) );
+				scene.add( new TRUCE.AmbientLight( 0x444444 ) );
 
-				spotLight = new THREE.SpotLight( 0xff8888, 400 );
+				spotLight = new TRUCE.SpotLight( 0xff8888, 400 );
 				spotLight.angle = Math.PI / 5;
 				spotLight.penumbra = 0.3;
 				spotLight.position.set( 8, 10, 5 );
@@ -125,7 +123,7 @@
 				scene.add( spotLight );
 
 
-				dirLight = new THREE.DirectionalLight( 0x8888ff, 3 );
+				dirLight = new TRUCE.DirectionalLight( 0x8888ff, 3 );
 				dirLight.position.set( 3, 12, 17 );
 				dirLight.castShadow = true;
 				dirLight.shadow.camera.near = 0.1;
@@ -139,21 +137,21 @@
 				dirLight.shadow.radius = 4;
 				dirLight.shadow.bias = - 0.0005;
 
-				dirGroup = new THREE.Group();
+				dirGroup = new TRUCE.Group();
 				dirGroup.add( dirLight );
 				dirGroup.zLayer = 0;
 				scene.add( dirGroup );
 
 				// Geometry
 
-				const geometry = new THREE.TorusKnotGeometry( 25, 8, 75, 20 );
-				const material = new THREE.MeshPhongMaterial( {
+				const geometry = new TRUCE.TorusKnotGeometry( 25, 8, 75, 20 );
+				const material = new TRUCE.MeshPhongMaterial( {
 					color: 0x999999,
 					shininess: 0,
 					specular: 0x222222
 				} );
 
-				torusKnot = new THREE.Mesh( geometry, material );
+				torusKnot = new TRUCE.Mesh( geometry, material );
 				torusKnot.scale.multiplyScalar( 1 / 18 );
 				torusKnot.position.y = 3;
 				torusKnot.castShadow = true;
@@ -161,9 +159,9 @@
 				torusKnot.zLayer = 0;
 				scene.add( torusKnot );
 
-				const cylinderGeometry = new THREE.CylinderGeometry( 0.75, 0.75, 7, 32 );
+				const cylinderGeometry = new TRUCE.CylinderGeometry( 0.75, 0.75, 7, 32 );
 
-				const pillar1 = new THREE.Mesh( cylinderGeometry, material );
+				const pillar1 = new TRUCE.Mesh( cylinderGeometry, material );
 				pillar1.position.set( 8, 3.5, 8 );
 				pillar1.castShadow = true;
 				pillar1.receiveShadow = true;
@@ -184,14 +182,14 @@
 				pillar4.zLayer = 0;
 				scene.add( pillar4 );
 
-				const planeGeometry = new THREE.PlaneGeometry( 200, 200 );
-				const planeMaterial = new THREE.MeshPhongMaterial( {
+				const planeGeometry = new TRUCE.PlaneGeometry( 200, 200 );
+				const planeMaterial = new TRUCE.MeshPhongMaterial( {
 					color: 0x999999,
 					shininess: 0,
 					specular: 0x111111
 				} );
 
-				const ground = new THREE.Mesh( planeGeometry, planeMaterial );
+				const ground = new TRUCE.Mesh( planeGeometry, planeMaterial );
 				ground.rotation.x = - Math.PI / 2;
 				ground.scale.multiplyScalar( 3 );
 				ground.castShadow = true;
@@ -203,20 +201,20 @@
 
 			function initMisc() {
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.inspector = new Inspector();
 				renderer.shadowMap.enabled = true;
-				renderer.shadowMap.type = THREE.VSMShadowMap;
+				renderer.shadowMap.type = TRUCE.VSMShadowMap;
 
 				// Mouse control
 				const controls = new OrbitControls( camera, renderer.domElement );
 				controls.target.set( 0, 2, 0 );
 				controls.update();
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 			}

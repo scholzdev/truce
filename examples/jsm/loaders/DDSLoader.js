@@ -16,11 +16,11 @@ import {
  * const loader = new DDSLoader();
  *
  * const map = loader.load( 'textures/compressed/disturb_dxt1_nomip.dds' );
- * map.colorSpace = THREE.SRGBColorSpace; // only for color textures
+ * map.colorSpace = TRUCE.SRGBColorSpace; // only for color textures
  * ```
  *
  * @augments CompressedTextureLoader
- * @three_import import { DDSLoader } from 'truce/addons/loaders/DDSLoader.js';
+ * @truce_import import { DDSLoader } from 'truce/addons/loaders/DDSLoader.js';
  */
 class DDSLoader extends CompressedTextureLoader {
 
@@ -203,7 +203,7 @@ class DDSLoader extends CompressedTextureLoader {
 
 		if ( header[ off_magic ] !== DDS_MAGIC ) {
 
-			console.error( 'THREE.DDSLoader.parse: Invalid magic number in DDS header.' );
+			console.error( 'TRUCE.DDSLoader.parse: Invalid magic number in DDS header.' );
 			return dds;
 
 		}
@@ -268,7 +268,7 @@ class DDSLoader extends CompressedTextureLoader {
 
 					default: {
 
-						console.error( 'THREE.DDSLoader.parse: Unsupported DXGI_FORMAT code ', dxgiFormat );
+						console.error( 'TRUCE.DDSLoader.parse: Unsupported DXGI_FORMAT code ', dxgiFormat );
 						return dds;
 
 					}
@@ -300,7 +300,7 @@ class DDSLoader extends CompressedTextureLoader {
 
 				} else {
 
-					console.error( 'THREE.DDSLoader.parse: Unsupported FourCC code ', int32ToFourCC( fourCC ) );
+					console.error( 'TRUCE.DDSLoader.parse: Unsupported FourCC code ', int32ToFourCC( fourCC ) );
 					return dds;
 
 				}
@@ -326,7 +326,7 @@ class DDSLoader extends CompressedTextureLoader {
 			! ( caps2 & DDSCAPS2_CUBEMAP_NEGATIVEZ )
 		) ) {
 
-			console.error( 'THREE.DDSLoader.parse: Incomplete cubemap faces' );
+			console.error( 'TRUCE.DDSLoader.parse: Incomplete cubemap faces' );
 			return dds;
 
 		}

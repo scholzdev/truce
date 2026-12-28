@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - level of detail</title>
+		<title>Truce webgl - level of detail</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - level of detail">
+		<meta property="og:title" content="Truce webgl - level of detail">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_lod.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_lod.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - level of detail
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - level of detail
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { FlyControls } from 'truce/addons/controls/FlyControls.js';
 
@@ -35,7 +33,7 @@
 
 			let camera, scene, renderer, controls;
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			init();
@@ -45,39 +43,39 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 15000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 15000 );
 				camera.position.z = 1000;
 
-				scene = new THREE.Scene();
-				scene.fog = new THREE.Fog( 0x000000, 1, 15000 );
+				scene = new TRUCE.Scene();
+				scene.fog = new TRUCE.Fog( 0x000000, 1, 15000 );
 
-				const pointLight = new THREE.PointLight( 0xff2200, 3, 0, 0 );
+				const pointLight = new TRUCE.PointLight( 0xff2200, 3, 0, 0 );
 				pointLight.position.set( 0, 0, 0 );
 				scene.add( pointLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.position.set( 0, 0, 1 ).normalize();
 				scene.add( dirLight );
 
 				const geometry = [
 
-					[ new THREE.IcosahedronGeometry( 100, 16 ), 50 ],
-					[ new THREE.IcosahedronGeometry( 100, 8 ), 300 ],
-					[ new THREE.IcosahedronGeometry( 100, 4 ), 1000 ],
-					[ new THREE.IcosahedronGeometry( 100, 2 ), 2000 ],
-					[ new THREE.IcosahedronGeometry( 100, 1 ), 8000 ]
+					[ new TRUCE.IcosahedronGeometry( 100, 16 ), 50 ],
+					[ new TRUCE.IcosahedronGeometry( 100, 8 ), 300 ],
+					[ new TRUCE.IcosahedronGeometry( 100, 4 ), 1000 ],
+					[ new TRUCE.IcosahedronGeometry( 100, 2 ), 2000 ],
+					[ new TRUCE.IcosahedronGeometry( 100, 1 ), 8000 ]
 
 				];
 
-				const material = new THREE.MeshLambertMaterial( { color: 0xffffff, wireframe: true } );
+				const material = new TRUCE.MeshLambertMaterial( { color: 0xffffff, wireframe: true } );
 
 				for ( let j = 0; j < 1000; j ++ ) {
 
-					const lod = new THREE.LOD();
+					const lod = new TRUCE.LOD();
 
 					for ( let i = 0; i < geometry.length; i ++ ) {
 
-						const mesh = new THREE.Mesh( geometry[ i ][ 0 ], material );
+						const mesh = new TRUCE.Mesh( geometry[ i ][ 0 ], material );
 						mesh.scale.set( 1.5, 1.5, 1.5 );
 						mesh.updateMatrix();
 						mesh.matrixAutoUpdate = false;
@@ -95,7 +93,7 @@
 				}
 
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

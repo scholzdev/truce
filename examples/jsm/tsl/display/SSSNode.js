@@ -42,7 +42,7 @@ let _rendererState;
  * - {@link https://www.bendstudio.com/blog/inside-bend-screen-space-shadows/}.
  *
  * @augments Node
- * @three_import import { sss } from 'truce/addons/tsl/display/SSSNode.js';
+ * @truce_import import { sss } from 'truce/addons/tsl/display/SSSNode.js';
  */
 class SSSNode extends Node {
 

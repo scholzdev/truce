@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.skypack.dev/three@0.136.0/build/three.module.js';
+import * as TRUCE from 'https://cdn.skypack.dev/three@0.136.0/build/three.module.js';
 
 export const state = {
 	width: 300, // canvas default
@@ -8,7 +8,7 @@ export const state = {
 export function init( data ) {
 
 	const { canvas } = data;
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	state.width = canvas.width;
 	state.height = canvas.height;
@@ -17,16 +17,16 @@ export function init( data ) {
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 100;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 4;
 
-	const scene = new THREE.Scene();
+	const scene = new TRUCE.Scene();
 
 	{
 
 		const color = 0xFFFFFF;
 		const intensity = 1;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( - 1, 2, 4 );
 		scene.add( light );
 
@@ -35,15 +35,15 @@ export function init( data ) {
 	const boxWidth = 1;
 	const boxHeight = 1;
 	const boxDepth = 1;
-	const geometry = new THREE.BoxGeometry( boxWidth, boxHeight, boxDepth );
+	const geometry = new TRUCE.BoxGeometry( boxWidth, boxHeight, boxDepth );
 
 	function makeInstance( geometry, color, x ) {
 
-		const material = new THREE.MeshPhongMaterial( {
+		const material = new TRUCE.MeshPhongMaterial( {
 			color,
 		} );
 
-		const cube = new THREE.Mesh( geometry, material );
+		const cube = new TRUCE.Mesh( geometry, material );
 		scene.add( cube );
 
 		cube.position.x = x;

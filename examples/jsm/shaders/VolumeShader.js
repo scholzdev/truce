@@ -5,7 +5,7 @@ import {
 
 /**
  * @module VolumeShader
- * @three_import import { VolumeRenderShader1 } from 'truce/addons/shaders/VolumeShader.js';
+ * @truce_import import { VolumeRenderShader1 } from 'truce/addons/shaders/VolumeShader.js';
  */
 
 /**

@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js ar - plane detection</title>
+		<title>Truce ar - plane detection</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js ar - plane detection">
+		<meta property="og:title" content="Truce ar - plane detection">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webxr_ar_plane_detection.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webxr_ar_plane_detection.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> ar - plane detection<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> ar - plane detection<br/>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,13 +25,13 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { ARButton } from 'truce/addons/webxr/ARButton.js';
 			import { XRPlanes } from 'truce/addons/webxr/XRPlanes.js';
 
 			//
 
-			const renderer = new THREE.WebGLRenderer( { antialias: true, alpha: true } );
+			const renderer = new TRUCE.WebGLRenderer( { antialias: true, alpha: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setAnimationLoop( animate );
@@ -48,14 +46,14 @@
 
 			//
 
-			const scene = new THREE.Scene();
+			const scene = new TRUCE.Scene();
 
 			const planes = new XRPlanes( renderer );
 			scene.add( planes );
 
-			const camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.01, 20 );
+			const camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.01, 20 );
 
-			const light = new THREE.HemisphereLight( 0xffffff, 0xbbbbff, 3 );
+			const light = new TRUCE.HemisphereLight( 0xffffff, 0xbbbbff, 3 );
 			light.position.set( 0.5, 1, 0.25 );
 			scene.add( light );
 

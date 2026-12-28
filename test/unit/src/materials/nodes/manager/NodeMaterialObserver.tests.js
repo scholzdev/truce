@@ -1,4 +1,4 @@
-import { BoxGeometry, DirectionalLight, Mesh, MeshBasicMaterial, Scene, Texture } from '../../../../../../src/Three.Core.js';
+import { BoxGeometry, DirectionalLight, Mesh, MeshBasicMaterial, Scene, Texture } from '../../../../../../src/Truce.Core.js';
 import { RenderObjectRefreshType } from '../../../../../../src/constants.js';
 import NodeMaterialObserver from '../../../../../../src/materials/nodes/manager/NodeMaterialObserver.js';
 

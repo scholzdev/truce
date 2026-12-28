@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - volumetric fire simulation</title>
+		<title>Truce webgpu - volumetric fire simulation</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - volumetric fire simulation">
+		<meta property="og:title" content="Truce webgpu - volumetric fire simulation">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_volume_fire.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_volume_fire.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Volumetric Fire Simulation</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Volumetric Fire Simulation</span>
 			</div>
 
 			<small>3D fluid simulation (semi-Lagrangian advection + curlNoise, buoyancy, Jacobi projection) on the GPU.</br>Drag the teapot to add turbulence.</small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "../examples/jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import {
 				vec3, vec4, uvec3, float, Fn, uniform, renderGroup,
 				texture3D, textureStore, instanceIndex,
@@ -83,7 +81,7 @@
 			const VOLUME_WORLD_SIZE_Y = 12;
 			const VOLUME_WORLD_SIZE_Z = 24;
 			const VOLUME_WORLD_SIZE_DIAGONAL = Math.sqrt( VOLUME_WORLD_SIZE_X ** 2 + VOLUME_WORLD_SIZE_Y ** 2 + VOLUME_WORLD_SIZE_Z ** 2 );
-			const uVolumeWorldSize = uniform( new THREE.Vector3( VOLUME_WORLD_SIZE_X, VOLUME_WORLD_SIZE_Y, VOLUME_WORLD_SIZE_Z ) );
+			const uVolumeWorldSize = uniform( new TRUCE.Vector3( VOLUME_WORLD_SIZE_X, VOLUME_WORLD_SIZE_Y, VOLUME_WORLD_SIZE_Z ) );
 			const TEXEL_X = 1 / GRID_SIZE_X;
 			const TEXEL_Y = 1 / GRID_SIZE_Y;
 			const TEXEL_Z = 1 / GRID_SIZE_Z;
@@ -96,7 +94,7 @@
 			let uKeyLightPos;
 
 			let teapotVerticesBuffer, vertexCount;
-			const prevTeapotPos = new THREE.Vector3();
+			const prevTeapotPos = new TRUCE.Vector3();
 
 			// sim textures
 			let velTexA, velTexB; // velocity field (xyz)
@@ -125,12 +123,12 @@
 			const uEmitDensity = uniform( 7.0 ).setGroup( renderGroup );
 			const uEmitTemperature = uniform( 5.5 ).setGroup( renderGroup );
 
-			const uTeapotMatrix = uniform( new THREE.Matrix4() );
+			const uTeapotMatrix = uniform( new TRUCE.Matrix4() );
 			const uTeapotSpeed = uniform( 0.0 );
 			const uMotionBoost = uniform( 0.25 ); // scales fire and smoke emission when moving
-			const uTeapotVelocity = uniform( new THREE.Vector3() );
+			const uTeapotVelocity = uniform( new TRUCE.Vector3() );
 			const uWindStrength = uniform( 6.5 ); // strength of the wind effect when moving
-			const uTeapotPosition = uniform( new THREE.Vector3() ).setGroup( renderGroup );
+			const uTeapotPosition = uniform( new TRUCE.Vector3() ).setGroup( renderGroup );
 
 			// render uniforms
 			const uFireIntensity = uniform( 40.0 ).setGroup( renderGroup );
@@ -138,9 +136,9 @@
 			const uFireGlowSpread = uniform( 5.0 );
 			const uShadowAbsorption = uniform( 2.0 );
 			const uShadowAmbient = uniform( 0.5 );
-			const uFireStartColor = uniform( new THREE.Color( 0xffe68c ) ).setGroup( renderGroup );
-			const uFireMidColor = uniform( new THREE.Color( 0xff7305 ) ).setGroup( renderGroup );
-			const uFireEndColor = uniform( new THREE.Color( 0xff0000 ) ).setGroup( renderGroup );
+			const uFireStartColor = uniform( new TRUCE.Color( 0xffe68c ) ).setGroup( renderGroup );
+			const uFireMidColor = uniform( new TRUCE.Color( 0xff7305 ) ).setGroup( renderGroup );
+			const uFireEndColor = uniform( new TRUCE.Color( 0xff0000 ) ).setGroup( renderGroup );
 			const uFireHue = uniform( 0.0 ).setGroup( renderGroup );
 			const uAsymmetry = uniform( 0.0 );
 			const uPowderStrength = uniform( 0.59 );
@@ -156,7 +154,7 @@
 			const uPointLightProjectionCenterFade = uniform( 3.25 ).setGroup( renderGroup );
 
 			const uFlameHeight = uniform( 3.5 ).setGroup( renderGroup );
-			const uSway = uniform( new THREE.Vector3() ).setGroup( renderGroup );
+			const uSway = uniform( new TRUCE.Vector3() ).setGroup( renderGroup );
 			const uFlicker = uniform( 1.0 ).setGroup( renderGroup );
 			const uColorNoise = uniform( 0.0 ).setGroup( renderGroup );
 			const cpuNoise = new ImprovedNoise();
@@ -169,15 +167,15 @@
 
 			function createStorage3D( name ) {
 
-				const texture = new THREE.Storage3DTexture( GRID_SIZE_X, GRID_SIZE_Y, GRID_SIZE_Z );
+				const texture = new TRUCE.Storage3DTexture( GRID_SIZE_X, GRID_SIZE_Y, GRID_SIZE_Z );
 				texture.name = name;
-				texture.format = THREE.RGBAFormat;
-				texture.type = THREE.HalfFloatType; // rgba16float -> storage-writable + linearly filterable
-				texture.minFilter = THREE.LinearFilter;
-				texture.magFilter = THREE.LinearFilter;
-				texture.wrapS = THREE.ClampToEdgeWrapping;
-				texture.wrapT = THREE.ClampToEdgeWrapping;
-				texture.wrapR = THREE.ClampToEdgeWrapping;
+				texture.format = TRUCE.RGBAFormat;
+				texture.type = TRUCE.HalfFloatType; // rgba16float -> storage-writable + linearly filterable
+				texture.minFilter = TRUCE.LinearFilter;
+				texture.magFilter = TRUCE.LinearFilter;
+				texture.wrapS = TRUCE.ClampToEdgeWrapping;
+				texture.wrapT = TRUCE.ClampToEdgeWrapping;
+				texture.wrapR = TRUCE.ClampToEdgeWrapping;
 
 				return texture;
 
@@ -471,20 +469,20 @@
 
 			function init() {
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 2;
 				renderer.shadowMap.enabled = true;
 				renderer.shadowMap.transmitted = true;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 14, 5.5, 4.4 );
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -503,9 +501,9 @@
 				pressTexA = createStorage3D( 'pressure A' );
 				pressTexB = createStorage3D( 'pressure B' );
 				curlNoiseTex = createStorage3D( 'curlNoise' );
-				curlNoiseTex.wrapS = THREE.RepeatWrapping;
-				curlNoiseTex.wrapT = THREE.RepeatWrapping;
-				curlNoiseTex.wrapR = THREE.RepeatWrapping;
+				curlNoiseTex.wrapS = TRUCE.RepeatWrapping;
+				curlNoiseTex.wrapT = TRUCE.RepeatWrapping;
+				curlNoiseTex.wrapR = TRUCE.RepeatWrapping;
 
 				dyeTexNode = texture3D( dyeTexA );
 				dyeTexWriteNode = storageTexture( dyeTexB ).toWriteOnly();
@@ -525,10 +523,10 @@
 
 				// Volumetric material - ray marches the simulated 3D texture
 
-				const volumetricMaterial = new THREE.VolumeNodeMaterial();
+				const volumetricMaterial = new TRUCE.VolumeNodeMaterial();
 				volumetricMaterial.steps = 16;
 				volumetricMaterial.transparent = true;
-				volumetricMaterial.blending = THREE.AdditiveBlending;
+				volumetricMaterial.blending = TRUCE.AdditiveBlending;
 				volumetricMaterial.depthWrite = false;
 
 				// Dithering to reduce banding
@@ -694,28 +692,28 @@
 
 				} );
 
-				volumetricMesh = new THREE.Mesh( new THREE.BoxGeometry( VOLUME_WORLD_SIZE_X, VOLUME_WORLD_SIZE_Y, VOLUME_WORLD_SIZE_Z ), volumetricMaterial );
+				volumetricMesh = new TRUCE.Mesh( new TRUCE.BoxGeometry( VOLUME_WORLD_SIZE_X, VOLUME_WORLD_SIZE_Y, VOLUME_WORLD_SIZE_Z ), volumetricMaterial );
 				volumetricMesh.position.y = VOLUME_WORLD_SIZE_Y / 2 + 0.4;
 				volumetricMesh.receiveShadow = true;
 				volumetricMesh.zLayer = 0;
 				scene.add( volumetricMesh );
 
-				const shadowMaterial = new THREE.VolumeNodeMaterial();
+				const shadowMaterial = new TRUCE.VolumeNodeMaterial();
 				shadowMaterial.steps = volumetricMaterial.steps;
 				shadowMaterial.offsetNode = volumetricMaterial.offsetNode;
 				shadowMaterial.castShadowNode = volumeCastShadow();
-				shadowMaterial.shadowSide = THREE.FrontSide;
+				shadowMaterial.shadowSide = TRUCE.FrontSide;
 				shadowMaterial.colorWrite = false;
 				shadowMaterial.depthWrite = false;
-				shadowMaterial.blending = THREE.CustomBlending;
-				shadowMaterial.blendEquation = THREE.AddEquation;
-				shadowMaterial.blendSrc = THREE.ZeroFactor;
-				shadowMaterial.blendDst = THREE.OneMinusSrcAlphaFactor;
-				shadowMaterial.blendEquationAlpha = THREE.AddEquation;
-				shadowMaterial.blendSrcAlpha = THREE.OneFactor;
-				shadowMaterial.blendDstAlpha = THREE.OneMinusSrcAlphaFactor;
+				shadowMaterial.blending = TRUCE.CustomBlending;
+				shadowMaterial.blendEquation = TRUCE.AddEquation;
+				shadowMaterial.blendSrc = TRUCE.ZeroFactor;
+				shadowMaterial.blendDst = TRUCE.OneMinusSrcAlphaFactor;
+				shadowMaterial.blendEquationAlpha = TRUCE.AddEquation;
+				shadowMaterial.blendSrcAlpha = TRUCE.OneFactor;
+				shadowMaterial.blendDstAlpha = TRUCE.OneMinusSrcAlphaFactor;
 
-				const volumetricShadowMesh = new THREE.Mesh( new THREE.BoxGeometry( VOLUME_WORLD_SIZE_X, VOLUME_WORLD_SIZE_Y, VOLUME_WORLD_SIZE_Z ), shadowMaterial );
+				const volumetricShadowMesh = new TRUCE.Mesh( new TRUCE.BoxGeometry( VOLUME_WORLD_SIZE_X, VOLUME_WORLD_SIZE_Y, VOLUME_WORLD_SIZE_Z ), shadowMaterial );
 				volumetricShadowMesh.position.y = VOLUME_WORLD_SIZE_Y / 2 + 0.4;
 				volumetricShadowMesh.castShadow = true;
 				volumetricShadowMesh.zLayer = 0;
@@ -723,7 +721,7 @@
 
 				// Floor
 
-				const floorPlane = new THREE.Mesh( new THREE.PlaneGeometry( 80, 80 ), new THREE.MeshStandardMaterial( { color: 0x111115, roughness: 0.8 } ) );
+				const floorPlane = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 80, 80 ), new TRUCE.MeshStandardMaterial( { color: 0x111115, roughness: 0.8 } ) );
 				floorPlane.rotation.x = - Math.PI / 2;
 				floorPlane.position.y = - VOLUME_WORLD_SIZE_Y / 2 + 0.4 + VOLUME_WORLD_SIZE_Y / 2 + 0.4;
 				floorPlane.receiveShadow = true;
@@ -732,9 +730,9 @@
 
 				// Teapot - opaque object inside the smoke, to visualize volumetric transparency / occlusion
 
-				teapot = new THREE.Mesh(
+				teapot = new TRUCE.Mesh(
 					teapotGeometry,
-					new THREE.MeshStandardNodeMaterial( { color: 0x000000, roughness: 1.0, metalness: 1.0 } )
+					new TRUCE.MeshStandardNodeMaterial( { color: 0x000000, roughness: 1.0, metalness: 1.0 } )
 				);
 				//teapot.castShadow = true;
 				teapot.receiveShadow = true;
@@ -863,7 +861,7 @@
 
 				} )();
 
-				pointLight = new THREE.PointLight( 0xffffff, 1, 100, 2 );
+				pointLight = new TRUCE.PointLight( 0xffffff, 1, 100, 2 );
 				pointLight.colorNode = pointLightColor;
 				pointLight.position.set( 0, 0, 0 );
 				pointLight.castShadow = false;
@@ -899,7 +897,7 @@
 
 				// Key light - white spot with shadow, so the smoke receives/shows shadows clearly
 
-				keyLight = new THREE.SpotLight( 0xffffff, 1000 );
+				keyLight = new TRUCE.SpotLight( 0xffffff, 1000 );
 				keyLight.position.set( - 3 * ( VOLUME_WORLD_SIZE_X / 8 ), 6 * ( VOLUME_WORLD_SIZE_Y / 8 ) + VOLUME_WORLD_SIZE_Y / 2 + 0.4, 3 * ( VOLUME_WORLD_SIZE_Z / 8 ) );
 				keyLight.angle = Math.PI / 5;
 				keyLight.penumbra = 1;
@@ -922,13 +920,13 @@
 
 				// Render Pipeline (same structure as the volumetric example)
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				// Layers
 
 				const LAYER_VOLUMETRIC_LIGHTING = 10;
 
-				const volumetricLayer = new THREE.Layers();
+				const volumetricLayer = new TRUCE.Layers();
 				volumetricLayer.disableAll();
 				volumetricLayer.enable( LAYER_VOLUMETRIC_LIGHTING );
 
@@ -1146,13 +1144,13 @@
 
 				// Tone Mapping & Exposure Folder
 				const toneMappingOptions = {
-					None: THREE.NoToneMapping,
-					Linear: THREE.LinearToneMapping,
-					Reinhard: THREE.ReinhardToneMapping,
-					Cineon: THREE.CineonToneMapping,
-					ACESFilmic: THREE.ACESFilmicToneMapping,
-					AgX: THREE.AgXToneMapping,
-					Neutral: THREE.NeutralToneMapping
+					None: TRUCE.NoToneMapping,
+					Linear: TRUCE.LinearToneMapping,
+					Reinhard: TRUCE.ReinhardToneMapping,
+					Cineon: TRUCE.CineonToneMapping,
+					ACESFilmic: TRUCE.ACESFilmicToneMapping,
+					AgX: TRUCE.AgXToneMapping,
+					Neutral: TRUCE.NeutralToneMapping
 				};
 
 				const toneMappingFolder = gui.addFolder( 'Tone Mapping & Exposure' );
@@ -1223,7 +1221,7 @@
 				const dist = currentPos.distanceTo( prevTeapotPos );
 				const speed = delta > 0 ? dist / delta : 0;
 
-				const teapotVel = new THREE.Vector3();
+				const teapotVel = new TRUCE.Vector3();
 				if ( delta > 0 ) {
 
 					teapotVel.subVectors( currentPos, prevTeapotPos ).multiplyScalar( 1 / delta );
@@ -1316,7 +1314,7 @@
 				uFireStartColor.value.set( params.fireStartColor );
 				uFireMidColor.value.set( params.fireMidColor );
 				uFireEndColor.value.set( params.fireEndColor );
-				uFireHue.value = THREE.MathUtils.degToRad( params.fireHue );
+				uFireHue.value = TRUCE.MathUtils.degToRad( params.fireHue );
 
 				renderPipeline.render();
 

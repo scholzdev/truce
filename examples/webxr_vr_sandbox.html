@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js vr - sandbox</title>
+		<title>Truce vr - sandbox</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js vr - sandbox">
+		<meta property="og:title" content="Truce vr - sandbox">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webxr_vr_sandbox.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webxr_vr_sandbox.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -22,7 +20,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
 			import { Reflector } from 'truce/addons/objects/Reflector.js';
@@ -53,43 +51,43 @@
 
 			function init() {
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				new HDRLoader()
 					.setPath( 'textures/equirectangular/' )
 					.load( 'moonless_golf_1k.hdr', function ( texture ) {
 
-						texture.mapping = THREE.EquirectangularReflectionMapping;
+						texture.mapping = TRUCE.EquirectangularReflectionMapping;
 
 						scene.background = texture;
 						scene.environment = texture;
 
 					} );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 10 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 10 );
 				camera.position.set( 0, 1.6, 1.5 );
 
 				//
 
-				const torusGeometry = new THREE.TorusKnotGeometry( ...Object.values( parameters ) );
-				const torusMaterial = new THREE.MeshPhysicalMaterial( {
-					transmission: 1.0, roughness: 0, metalness: 0.25, thickness: 0.5, side: THREE.DoubleSide
+				const torusGeometry = new TRUCE.TorusKnotGeometry( ...Object.values( parameters ) );
+				const torusMaterial = new TRUCE.MeshPhysicalMaterial( {
+					transmission: 1.0, roughness: 0, metalness: 0.25, thickness: 0.5, side: TRUCE.DoubleSide
 				} );
-				const torus = new THREE.Mesh( torusGeometry, torusMaterial );
+				const torus = new TRUCE.Mesh( torusGeometry, torusMaterial );
 				torus.name = 'torus';
 				torus.position.y = 1.5;
 				torus.position.z = - 2;
 				scene.add( torus );
 
-				const cylinderGeometry = new THREE.CylinderGeometry( 1, 1, 0.1, 50 );
-				const cylinderMaterial = new THREE.MeshLambertMaterial();
-				const cylinder = new THREE.Mesh( cylinderGeometry, cylinderMaterial );
+				const cylinderGeometry = new TRUCE.CylinderGeometry( 1, 1, 0.1, 50 );
+				const cylinderMaterial = new TRUCE.MeshLambertMaterial();
+				const cylinder = new TRUCE.Mesh( cylinderGeometry, cylinderMaterial );
 				cylinder.position.z = - 2;
 				scene.add( cylinder );
 
 				//
 
-				reflector = new Reflector( new THREE.PlaneGeometry( 2, 2 ), {
+				reflector = new Reflector( new TRUCE.PlaneGeometry( 2, 2 ), {
 					textureWidth: window.innerWidth,
 					textureHeight: window.innerHeight
 				} );
@@ -99,21 +97,21 @@
 				reflector.rotation.y = - Math.PI / 4;
 				scene.add( reflector );
 
-				const frameGeometry = new THREE.BoxGeometry( 2.1, 2.1, 0.1 );
-				const frameMaterial = new THREE.MeshLambertMaterial( { color: 0x888888 } );
-				const frame = new THREE.Mesh( frameGeometry, frameMaterial );
+				const frameGeometry = new TRUCE.BoxGeometry( 2.1, 2.1, 0.1 );
+				const frameMaterial = new TRUCE.MeshLambertMaterial( { color: 0x888888 } );
+				const frame = new TRUCE.Mesh( frameGeometry, frameMaterial );
 				frame.position.z = - 0.07;
 				reflector.add( frame );
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.autoClear = false;
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.xr.enabled = true;
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 1;
 				document.body.appendChild( renderer.domElement );
 
@@ -123,15 +121,15 @@
 
 				//
 
-				const geometry = new THREE.BufferGeometry();
-				geometry.setFromPoints( [ new THREE.Vector3( 0, 0, 0 ), new THREE.Vector3( 0, 0, - 5 ) ] );
+				const geometry = new TRUCE.BufferGeometry();
+				geometry.setFromPoints( [ new TRUCE.Vector3( 0, 0, 0 ), new TRUCE.Vector3( 0, 0, - 5 ) ] );
 
 				const controller1 = renderer.xr.getController( 0 );
-				controller1.add( new THREE.Line( geometry ) );
+				controller1.add( new TRUCE.Line( geometry ) );
 				scene.add( controller1 );
 
 				const controller2 = renderer.xr.getController( 1 );
-				controller2.add( new THREE.Line( geometry ) );
+				controller2.add( new TRUCE.Line( geometry ) );
 				scene.add( controller2 );
 
 				//
@@ -151,7 +149,7 @@
 				function onChange() {
 
 					torus.geometry.dispose();
-					torus.geometry = new THREE.TorusKnotGeometry( ...Object.values( parameters ) );
+					torus.geometry = new TRUCE.TorusKnotGeometry( ...Object.values( parameters ) );
 
 				}
 

@@ -342,7 +342,7 @@ export default QUnit.module( 'Nodes', () => {
 			// -> T` -- no lane id, unlike subgroupBroadcast) is rejected by this
 			// codebase with "parameter length is less than minimum required" --
 			// it's declared with `setParameterLength(2)` in
-			// SubgroupFunctionNode.js, so three.js auto-pads a bogus second
+			// SubgroupFunctionNode.js, so Truce auto-pads a bogus second
 			// argument, producing invalid WGSL. See the sibling branch with the
 			// fix + the (now-passing) test for this.
 

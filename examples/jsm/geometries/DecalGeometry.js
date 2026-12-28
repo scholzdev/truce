@@ -13,19 +13,19 @@ import {
  * adding unique details to models, performing dynamic visual environmental changes or covering seams.
  *
  * Please not that decal projections can be distorted when used around corners. More information at
- * this GitHub issue: [Decal projections without distortions](https://github.com/mrdoob/three.js/issues/21187).
+ * upstream #21187, "Decal projections without distortions".
  *
  * Reference: [How to project decals](http://blog.wolfire.com/2009/06/how-to-project-decals/)
  *
  * ```js
  * const geometry = new DecalGeometry( mesh, position, orientation, size );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const mesh = new THREE.Mesh( geometry, material );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * scene.add( mesh );
  * ```
  *
  * @augments BufferGeometry
- * @three_import import { DecalGeometry } from 'truce/addons/geometries/DecalGeometry.js';
+ * @truce_import import { DecalGeometry } from 'truce/addons/geometries/DecalGeometry.js';
  */
 class DecalGeometry extends BufferGeometry {
 

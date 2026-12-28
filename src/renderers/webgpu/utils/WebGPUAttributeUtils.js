@@ -513,7 +513,7 @@ class WebGPUAttributeUtils {
 
 			if ( target._mapped === true ) {
 
-				throw new Error( 'THREE.WebGPUAttributeUtils: ReadbackBuffer must be released before being used again.' );
+				throw new Error( 'TRUCE.WebGPUAttributeUtils: ReadbackBuffer must be released before being used again.' );
 
 			}
 
@@ -636,7 +636,7 @@ class WebGPUAttributeUtils {
 		const { itemSize, normalized } = geometryAttribute;
 		const ArrayType = geometryAttribute.array.constructor;
 
-		const createFormatError = () => new Error( `THREE.WebGPURenderer: WebGPU can't read an attribute with ${ itemSize } values of a ${ ArrayType.name }${ normalized ? ' with normalized = true' : '' } per vertex.` );
+		const createFormatError = () => new Error( `TRUCE.WebGPURenderer: WebGPU can't read an attribute with ${ itemSize } values of a ${ ArrayType.name }${ normalized ? ' with normalized = true' : '' } per vertex.` );
 
 		let format;
 

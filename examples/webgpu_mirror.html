@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - mirror</title>
+		<title>Truce webgpu - mirror</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - mirror">
+		<meta property="og:title" content="Truce webgpu - mirror">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_mirror.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_mirror.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Mirror</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Mirror</span>
 			</div>
 
 			<small>Mirror reflections using procedural effects.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { reflector, uv, texture, color } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -53,11 +51,11 @@
 			function init() {
 
 				// scene
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
 
 				// camera
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 500 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 500 );
 				camera.position.set( 0, 75, 160 );
 
 				//
@@ -66,18 +64,18 @@
 
 				//
 
-				sphereGroup = new THREE.Object3D();
+				sphereGroup = new TRUCE.Object3D();
 				sphereGroup.zLayer = 0;
 				scene.add( sphereGroup );
 
-				geometry = new THREE.CylinderGeometry( 0.1, 15 * Math.cos( Math.PI / 180 * 30 ), 0.1, 24, 1 );
-				material = new THREE.MeshPhongMaterial( { color: 0xffffff, emissive: 0x8d8d8d } );
-				const sphereCap = new THREE.Mesh( geometry, material );
+				geometry = new TRUCE.CylinderGeometry( 0.1, 15 * Math.cos( Math.PI / 180 * 30 ), 0.1, 24, 1 );
+				material = new TRUCE.MeshPhongMaterial( { color: 0xffffff, emissive: 0x8d8d8d } );
+				const sphereCap = new TRUCE.Mesh( geometry, material );
 				sphereCap.position.y = - 15 * Math.sin( Math.PI / 180 * 30 ) - 0.05;
 				sphereCap.rotateX( - Math.PI );
 
-				geometry = new THREE.SphereGeometry( 15, 24, 24, Math.PI / 2, Math.PI * 2, 0, Math.PI / 180 * 120 );
-				const halfSphere = new THREE.Mesh( geometry, material );
+				geometry = new TRUCE.SphereGeometry( 15, 24, 24, Math.PI / 2, Math.PI * 2, 0, Math.PI / 180 * 120 );
+				const halfSphere = new TRUCE.Mesh( geometry, material );
 				halfSphere.add( sphereCap );
 				halfSphere.rotateX( - Math.PI / 180 * 135 );
 				halfSphere.rotateZ( - Math.PI / 180 * 20 );
@@ -85,22 +83,22 @@
 
 				sphereGroup.add( halfSphere );
 
-				geometry = new THREE.IcosahedronGeometry( 5, 0 );
-				material = new THREE.MeshPhongMaterial( { color: 0xffffff, emissive: 0x7b7b7b, flatShading: true } );
-				smallSphere = new THREE.Mesh( geometry, material );
+				geometry = new TRUCE.IcosahedronGeometry( 5, 0 );
+				material = new TRUCE.MeshPhongMaterial( { color: 0xffffff, emissive: 0x7b7b7b, flatShading: true } );
+				smallSphere = new TRUCE.Mesh( geometry, material );
 				smallSphere.zLayer = 0;
 				scene.add( smallSphere );
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				const floorNormal = textureLoader.load( 'textures/floors/FloorsCheckerboard_S_Normal.jpg' );
-				floorNormal.wrapS = THREE.RepeatWrapping;
-				floorNormal.wrapT = THREE.RepeatWrapping;
+				floorNormal.wrapS = TRUCE.RepeatWrapping;
+				floorNormal.wrapT = TRUCE.RepeatWrapping;
 
 				const decalDiffuse = textureLoader.load( 'textures/decal/decal-diffuse.png' );
-				decalDiffuse.colorSpace = THREE.SRGBColorSpace;
+				decalDiffuse.colorSpace = TRUCE.SRGBColorSpace;
 
 				const decalNormal = textureLoader.load( 'textures/decal/decal-normal.jpg' );
 
@@ -123,11 +121,11 @@
 
 				// walls
 
-				const planeGeo = new THREE.PlaneGeometry( 100.1, 100.1 );
+				const planeGeo = new TRUCE.PlaneGeometry( 100.1, 100.1 );
 
 				//
 
-				const planeBottom = new THREE.Mesh( planeGeo, new THREE.MeshPhongNodeMaterial( {
+				const planeBottom = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongNodeMaterial( {
 					colorNode: groundNode
 				} ) );
 				planeBottom.rotateX( - Math.PI / 2 );
@@ -135,7 +133,7 @@
 				planeBottom.zLayer = 0;
 				scene.add( planeBottom );
 
-				const planeBack = new THREE.Mesh( planeGeo, new THREE.MeshPhongNodeMaterial( {
+				const planeBack = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongNodeMaterial( {
 					colorNode: verticalNode
 				} ) );
 				planeBack.position.z = - 50;
@@ -146,27 +144,27 @@
 
 				//
 
-				const planeTop = new THREE.Mesh( planeGeo, new THREE.MeshPhongMaterial( { color: 0xffffff } ) );
+				const planeTop = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongMaterial( { color: 0xffffff } ) );
 				planeTop.position.y = 100;
 				planeTop.rotateX( Math.PI / 2 );
 				planeTop.zLayer = 0;
 				scene.add( planeTop );
 
-				const planeFront = new THREE.Mesh( planeGeo, new THREE.MeshPhongMaterial( { color: 0x7f7fff } ) );
+				const planeFront = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongMaterial( { color: 0x7f7fff } ) );
 				planeFront.position.z = 50;
 				planeFront.position.y = 50;
 				planeFront.rotateY( Math.PI );
 				planeFront.zLayer = 0;
 				scene.add( planeFront );
 
-				const planeRight = new THREE.Mesh( planeGeo, new THREE.MeshPhongMaterial( { color: 0x00ff00 } ) );
+				const planeRight = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongMaterial( { color: 0x00ff00 } ) );
 				planeRight.position.x = 50;
 				planeRight.position.y = 50;
 				planeRight.rotateY( - Math.PI / 2 );
 				planeRight.zLayer = 0;
 				scene.add( planeRight );
 
-				const planeLeft = new THREE.Mesh( planeGeo, new THREE.MeshPhongMaterial( { color: 0xff0000 } ) );
+				const planeLeft = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongMaterial( { color: 0xff0000 } ) );
 				planeLeft.position.x = - 50;
 				planeLeft.position.y = 50;
 				planeLeft.rotateY( Math.PI / 2 );
@@ -175,25 +173,25 @@
 
 				// lights
 
-				const mainLight = new THREE.PointLight( 0xe7e7e7, 2.5, 250, 0 );
+				const mainLight = new TRUCE.PointLight( 0xe7e7e7, 2.5, 250, 0 );
 				mainLight.position.y = 60;
 				scene.add( mainLight );
 
-				const greenLight = new THREE.PointLight( 0x00ff00, 0.5, 1000, 0 );
+				const greenLight = new TRUCE.PointLight( 0x00ff00, 0.5, 1000, 0 );
 				greenLight.position.set( 550, 50, 0 );
 				scene.add( greenLight );
 
-				const redLight = new THREE.PointLight( 0xff0000, 0.5, 1000, 0 );
+				const redLight = new TRUCE.PointLight( 0xff0000, 0.5, 1000, 0 );
 				redLight.position.set( - 550, 50, 0 );
 				scene.add( redLight );
 
-				const blueLight = new THREE.PointLight( 0xbbbbfe, 0.5, 1000, 0 );
+				const blueLight = new TRUCE.PointLight( 0xbbbbfe, 0.5, 1000, 0 );
 				blueLight.position.set( 0, 50, 550 );
 				scene.add( blueLight );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - compute</title>
+		<title>Truce webgpu - compute</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - compute">
+		<meta property="og:title" content="Truce webgpu - compute">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compute_points.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compute_points.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a>
 				<span>Compute</span>
 			</div>
 
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
@@ -46,17 +44,17 @@
 			let camera, scene, renderer;
 			let computeNode;
 
-			const pointerVector = new THREE.Vector2( - 10.0, - 10.0 ); // Out of bounds first
-			const scaleVector = new THREE.Vector2( 1, 1 );
+			const pointerVector = new TRUCE.Vector2( - 10.0, - 10.0 ); // Out of bounds first
+			const scaleVector = new TRUCE.Vector2( 1, 1 );
 
 			init();
 
 			async function init() {
 
-				camera = new THREE.OrthographicCamera( - 1.0, 1.0, 1.0, - 1.0, 0, 1 );
+				camera = new TRUCE.OrthographicCamera( - 1.0, 1.0, 1.0, - 1.0, 0, 1 );
 				camera.position.z = 1;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// initialize particles
 
@@ -116,20 +114,20 @@
 
 				// use a compute shader to animate the point cloud's vertex data.
 
-				const pointsGeometry = new THREE.BufferGeometry();
-				pointsGeometry.setAttribute( 'position', new THREE.BufferAttribute( new Float32Array( 3 ), 3 ) ); // single vertex ( not triangle )
+				const pointsGeometry = new TRUCE.BufferGeometry();
+				pointsGeometry.setAttribute( 'position', new TRUCE.BufferAttribute( new Float32Array( 3 ), 3 ) ); // single vertex ( not triangle )
 				pointsGeometry.drawRange.count = 1; // force render points as instances ( not triangle )
 
-				const pointsMaterial = new THREE.PointsNodeMaterial();
+				const pointsMaterial = new TRUCE.PointsNodeMaterial();
 				pointsMaterial.colorNode = particleArray.element( instanceIndex ).add( color( 0xFFFFFF ) );
 				pointsMaterial.positionNode = particleArray.element( instanceIndex );
 
-				const mesh = new THREE.Points( pointsGeometry, pointsMaterial );
+				const mesh = new TRUCE.Points( pointsGeometry, pointsMaterial );
 				mesh.count = particlesCount;
 				mesh.zLayer = 0;
 				scene.add( mesh );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true, requiredLimits: { maxStorageBuffersInVertexStage: 1 } } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true, requiredLimits: { maxStorageBuffersInVertexStage: 1 } } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

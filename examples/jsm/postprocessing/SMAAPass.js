@@ -20,7 +20,7 @@ import { SMAABlendShader, SMAAEdgesShader, SMAAWeightsShader } from '../shaders/
  * ```
  *
  * @augments Pass
- * @three_import import { SMAAPass } from 'truce/addons/postprocessing/SMAAPass.js';
+ * @truce_import import { SMAAPass } from 'truce/addons/postprocessing/SMAAPass.js';
  */
 class SMAAPass extends Pass {
 

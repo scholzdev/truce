@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - mrt mask</title>
+		<title>Truce webgpu - mrt mask</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - mrt mask">
+		<meta property="og:title" content="Truce webgpu - mrt mask">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_mrt_mask.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_mrt_mask.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>MRT Mask</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>MRT Mask</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { color, screenUV, mrt, output, pass, vec4 } from 'truce/tsl';
 			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
 
@@ -54,19 +52,19 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 100 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 100 );
 				camera.position.set( 1, 2, 3 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.backgroundNode = screenUV.y.mix( color( 0x66bbff ), color( 0x4466ff ) ).mul( .05 );
 				camera.lookAt( 0, 1, 0 );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				// lights
 
-				const light = new THREE.SpotLight( 0xffffff, 1 );
+				const light = new TRUCE.SpotLight( 0xffffff, 1 );
 				light.power = 2000;
 				camera.add( light );
 				scene.add( camera );
@@ -75,7 +73,7 @@
 				loader.load( 'models/gltf/Michelle.glb', function ( gltf ) {
 
 					const object = gltf.scene;
-					mixer = new THREE.AnimationMixer( object );
+					mixer = new TRUCE.AnimationMixer( object );
 
 					const material = object.children[ 0 ].children[ 0 ].material;
 
@@ -92,9 +90,9 @@
 
 				// spheres
 
-				const geometry = new THREE.SphereGeometry( .3, 32, 16 );
+				const geometry = new TRUCE.SphereGeometry( .3, 32, 16 );
 
-				spheres = new THREE.Group();
+				spheres = new TRUCE.Group();
 				spheres.zLayer = 0;
 				scene.add( spheres );
 
@@ -102,12 +100,12 @@
 
 					const distance = 1;
 					const id = spheres.children.length;
-					const rotation = THREE.MathUtils.degToRad( id * 90 );
+					const rotation = TRUCE.MathUtils.degToRad( id * 90 );
 
-					const material = new THREE.MeshStandardNodeMaterial( { color } );
+					const material = new TRUCE.MeshStandardNodeMaterial( { color } );
 					material.mrtNode = mrtNode;
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.position.set(
 						Math.cos( rotation ) * distance,
 						1,
@@ -125,11 +123,11 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.toneMappingExposure = 0.4;
 				document.body.appendChild( renderer.domElement );
 
@@ -144,7 +142,7 @@
 				const colorPass = scenePass.getTextureNode();
 				const maskPass = scenePass.getTextureNode( 'mask' );
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputColorTransform = false;
 				renderPipeline.outputNode = colorPass.add( gaussianBlur( maskPass, 1, 20 ).mul( .3 ) ).renderOutput();
 

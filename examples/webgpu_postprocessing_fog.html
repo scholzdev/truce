@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - post-processing fog</title>
+		<title>Truce webgpu - post-processing fog</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - post-processing fog">
+		<meta property="og:title" content="Truce webgpu - post-processing fog">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_fog.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_fog.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Volumetric Fog</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Volumetric Fog</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import {
 				color,
 				exp,
@@ -74,15 +72,15 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 10, 4, 1 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xffffff );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xffffff );
 
 				// Granite-like MeshStandardMaterial for the Lucy model
 
-				const material = new THREE.MeshStandardMaterial( {
+				const material = new TRUCE.MeshStandardMaterial( {
 					color: 0xffffff,
 					roughness: 0.3,
 					metalness: 0.05
@@ -90,8 +88,8 @@
 
 				// Prototype Developer Grid Floor with Screen-Space Derivative Anti-Aliasing (fwidth)
 
-				const groundGeometry = new THREE.PlaneGeometry( 200, 200 );
-				const groundMaterial = new THREE.MeshStandardNodeMaterial( {
+				const groundGeometry = new TRUCE.PlaneGeometry( 200, 200 );
+				const groundMaterial = new TRUCE.MeshStandardNodeMaterial( {
 					roughness: 1.0,
 					metalness: 0.0
 				} );
@@ -143,7 +141,7 @@
 
 				groundMaterial.colorNode = solidColorNode;
 
-				const ground = new THREE.Mesh( groundGeometry, groundMaterial );
+				const ground = new TRUCE.Mesh( groundGeometry, groundMaterial );
 				ground.position.set( 0, - 1, 0 );
 				ground.rotation.x = - Math.PI / 2;
 				ground.receiveShadow = true;
@@ -157,7 +155,7 @@
 					geometry.scale( 0.0024, 0.0024, 0.0024 );
 					geometry.computeVertexNormals();
 
-					lucyMesh = new THREE.Mesh( geometry, material );
+					lucyMesh = new TRUCE.Mesh( geometry, material );
 					lucyMesh.rotation.y = - Math.PI / 2;
 					lucyMesh.position.y = 0.8;
 					lucyMesh.castShadow = true;
@@ -169,10 +167,10 @@
 
 				// Lights
 
-				const ambient = new THREE.HemisphereLight( 0xffffff, 0x8d8d8d, 0.5 );
+				const ambient = new TRUCE.HemisphereLight( 0xffffff, 0x8d8d8d, 0.5 );
 				scene.add( ambient );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 2.5 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 2.5 );
 				dirLight.position.set( 5, 10, 5 );
 				dirLight.castShadow = true;
 				dirLight.shadow.mapSize.width = 1024;
@@ -187,12 +185,12 @@
 
 				// Renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.shadowMap.enabled = true;
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 1.0;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
@@ -268,14 +266,14 @@
 
 					}
 
-					const texture = new THREE.Data3DTexture( data, size, size, size );
-					texture.format = THREE.RedFormat;
-					texture.type = THREE.UnsignedByteType;
-					texture.minFilter = THREE.LinearFilter;
-					texture.magFilter = THREE.LinearFilter;
-					texture.wrapS = THREE.RepeatWrapping;
-					texture.wrapT = THREE.RepeatWrapping;
-					texture.wrapR = THREE.RepeatWrapping;
+					const texture = new TRUCE.Data3DTexture( data, size, size, size );
+					texture.format = TRUCE.RedFormat;
+					texture.type = TRUCE.UnsignedByteType;
+					texture.minFilter = TRUCE.LinearFilter;
+					texture.magFilter = TRUCE.LinearFilter;
+					texture.wrapS = TRUCE.RepeatWrapping;
+					texture.wrapT = TRUCE.RepeatWrapping;
+					texture.wrapR = TRUCE.RepeatWrapping;
 					texture.unpackAlignment = 1;
 					texture.needsUpdate = true;
 
@@ -287,7 +285,7 @@
 
 				// Post-Processing RenderPipeline
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				const scenePass = pass( scene, camera );
 				const sceneColor = scenePass.getTextureNode( 'output' ).toInspector( 'scene' );
@@ -314,7 +312,7 @@
 				const blurRadius = uniform( 0.5 );
 				cloudSpeed = uniform( 0.04 );
 				cloudTimeUniform = uniform( 0.0 );
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 
 				const rangeFogNear = uniform( 62.5 );
 				const rangeFogFar = uniform( 100.0 );
@@ -460,8 +458,8 @@
 				// Low-Resolution Volumetric Fog Pass RTT
 
 				const lowResFogPass = rtt( volumetricFogPass(), null, null, {
-					type: THREE.UnsignedByteType,
-					format: THREE.RedFormat,
+					type: TRUCE.UnsignedByteType,
+					format: TRUCE.RedFormat,
 					resolutionScale: resolutionScale.value
 				} ).setName( 'Fog Raymarch' ).toInspector( 'Volumetric Fog' );
 

@@ -18,7 +18,7 @@ function CubicPoly() {
 	- http://ideone.com/NoEbVM
 
 	This CubicPoly class could be used for reusing some variables and calculations,
-	but for three.js curve use, it could be possible inlined and flatten into a single function call
+	but for Truce curve use, it could be possible inlined and flatten into a single function call
 	which can be placed in CurveUtils.
 	*/
 
@@ -88,21 +88,21 @@ const pz = /*@__PURE__*/ new CubicPoly();
  *
  * ```js
  * //Create a wavey curve
- * const curve = new THREE.CatmullRomCurve3( [
- * 	new THREE.Vector3( -10, 0, 10 ),
- * 	new THREE.Vector3( -5, 5, 5 ),
- * 	new THREE.Vector3( 0, 0, 0 ),
- * 	new THREE.Vector3( 5, -5, 5 ),
- * 	new THREE.Vector3( 10, 0, 10 )
+ * const curve = new TRUCE.CatmullRomCurve3( [
+ * 	new TRUCE.Vector3( -10, 0, 10 ),
+ * 	new TRUCE.Vector3( -5, 5, 5 ),
+ * 	new TRUCE.Vector3( 0, 0, 0 ),
+ * 	new TRUCE.Vector3( 5, -5, 5 ),
+ * 	new TRUCE.Vector3( 10, 0, 10 )
  * ] );
  *
  * const points = curve.getPoints( 50 );
- * const geometry = new THREE.BufferGeometry().setFromPoints( points );
+ * const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
  *
- * const material = new THREE.LineBasicMaterial( { color: 0xff0000 } );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0xff0000 } );
  *
  * // Create the final object to add to the scene
- * const curveObject = new THREE.Line( geometry, material );
+ * const curveObject = new TRUCE.Line( geometry, material );
  * ```
  *
  * @augments Curve

@@ -39,7 +39,7 @@ let _rendererState;
  * Note: This node can only be used with `WebGPURenderer` and a WebGPU backend.
  *
  * @augments Node
- * @three_import import { vxgi } from 'truce/addons/lighting/vxgi/VXGINode.js';
+ * @truce_import import { vxgi } from 'truce/addons/lighting/vxgi/VXGINode.js';
  */
 class VXGINode extends Node {
 

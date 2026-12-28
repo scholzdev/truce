@@ -10,7 +10,7 @@ import { Object3D } from '../core/Object3D.js';
  * all light rays coming from it are parallel.
  *
  * A common point of confusion for directional lights is that setting the
- * rotation has no effect. This is because three.js's DirectionalLight is the
+ * rotation has no effect. This is because Truce's DirectionalLight is the
  * equivalent to what is often called a 'Target Direct Light' in other
  * applications.
  *
@@ -23,7 +23,7 @@ import { Object3D } from '../core/Object3D.js';
  *
  * ```js
  * // White directional light at half intensity shining from the top.
- * const directionalLight = new THREE.DirectionalLight( 0xffffff, 0.5 );
+ * const directionalLight = new TRUCE.DirectionalLight( 0xffffff, 0.5 );
  * scene.add( directionalLight );
  * ```
  *

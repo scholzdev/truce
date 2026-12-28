@@ -126,7 +126,7 @@ import { clone } from '../utils/SkeletonUtils.js';
  * ```
  *
  * @augments Loader
- * @three_import import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+ * @truce_import import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
  */
 class GLTFLoader extends Loader {
 
@@ -487,7 +487,7 @@ class GLTFLoader extends Loader {
 
 		if ( json.asset === undefined || json.asset.version[ 0 ] < 2 ) {
 
-			if ( onError ) onError( new Error( 'THREE.GLTFLoader: Unsupported asset. glTF versions >=2.0 are supported.' ) );
+			if ( onError ) onError( new Error( 'TRUCE.GLTFLoader: Unsupported asset. glTF versions >=2.0 are supported.' ) );
 			return;
 
 		}
@@ -512,7 +512,7 @@ class GLTFLoader extends Loader {
 
 			const plugin = this.pluginCallbacks[ i ]( parser );
 
-			if ( ! plugin.name ) console.error( 'THREE.GLTFLoader: Invalid plugin found: missing name' );
+			if ( ! plugin.name ) console.error( 'TRUCE.GLTFLoader: Invalid plugin found: missing name' );
 
 			plugins[ plugin.name ] = plugin;
 
@@ -553,7 +553,7 @@ class GLTFLoader extends Loader {
 
 						if ( extensionsRequired.indexOf( extensionName ) >= 0 && plugins[ extensionName ] === undefined ) {
 
-							console.warn( 'THREE.GLTFLoader: Unknown extension "' + extensionName + '".' );
+							console.warn( 'TRUCE.GLTFLoader: Unknown extension "' + extensionName + '".' );
 
 						}
 
@@ -760,7 +760,7 @@ class GLTFLightsExtension {
 				break;
 
 			default:
-				throw new Error( 'THREE.GLTFLoader: Unexpected light type: ' + lightDef.type );
+				throw new Error( 'TRUCE.GLTFLoader: Unexpected light type: ' + lightDef.type );
 
 		}
 
@@ -1583,7 +1583,7 @@ class GLTFTextureBasisUExtension {
 
 			if ( json.extensionsRequired && json.extensionsRequired.indexOf( this.name ) >= 0 ) {
 
-				throw new Error( 'THREE.GLTFLoader: setKTX2Loader must be called before loading KTX2 textures' );
+				throw new Error( 'TRUCE.GLTFLoader: setKTX2Loader must be called before loading KTX2 textures' );
 
 			} else {
 
@@ -1726,7 +1726,7 @@ class GLTFMeshoptCompression {
 
 				if ( json.extensionsRequired && json.extensionsRequired.indexOf( this.name ) >= 0 ) {
 
-					throw new Error( 'THREE.GLTFLoader: setMeshoptDecoder must be called before loading compressed files' );
+					throw new Error( 'TRUCE.GLTFLoader: setMeshoptDecoder must be called before loading compressed files' );
 
 				} else {
 
@@ -1994,11 +1994,11 @@ class GLTFBinaryExtension {
 
 		if ( this.header.magic !== BINARY_EXTENSION_HEADER_MAGIC ) {
 
-			throw new Error( 'THREE.GLTFLoader: Unsupported glTF-Binary header.' );
+			throw new Error( 'TRUCE.GLTFLoader: Unsupported glTF-Binary header.' );
 
 		} else if ( this.header.version < 2.0 ) {
 
-			throw new Error( 'THREE.GLTFLoader: Legacy binary file detected.' );
+			throw new Error( 'TRUCE.GLTFLoader: Legacy binary file detected.' );
 
 		}
 
@@ -2034,7 +2034,7 @@ class GLTFBinaryExtension {
 
 		if ( this.content === null ) {
 
-			throw new Error( 'THREE.GLTFLoader: JSON content not found.' );
+			throw new Error( 'TRUCE.GLTFLoader: JSON content not found.' );
 
 		}
 
@@ -2055,7 +2055,7 @@ class GLTFDracoMeshCompressionExtension {
 
 		if ( ! dracoLoader ) {
 
-			throw new Error( 'THREE.GLTFLoader: No DRACOLoader instance provided.' );
+			throw new Error( 'TRUCE.GLTFLoader: No DRACOLoader instance provided.' );
 
 		}
 
@@ -2072,29 +2072,29 @@ class GLTFDracoMeshCompressionExtension {
 		const dracoLoader = this.dracoLoader;
 		const bufferViewIndex = primitive.extensions[ this.name ].bufferView;
 		const gltfAttributeMap = primitive.extensions[ this.name ].attributes;
-		const threeAttributeMap = {};
+		const truceAttributeMap = {};
 		const attributeNormalizedMap = {};
 		const attributeTypeMap = {};
 
 		for ( const attributeName in gltfAttributeMap ) {
 
-			const threeAttributeName = ATTRIBUTES[ attributeName ] || attributeName.toLowerCase();
+			const truceAttributeName = ATTRIBUTES[ attributeName ] || attributeName.toLowerCase();
 
-			threeAttributeMap[ threeAttributeName ] = gltfAttributeMap[ attributeName ];
+			truceAttributeMap[ truceAttributeName ] = gltfAttributeMap[ attributeName ];
 
 		}
 
 		for ( const attributeName in primitive.attributes ) {
 
-			const threeAttributeName = ATTRIBUTES[ attributeName ] || attributeName.toLowerCase();
+			const truceAttributeName = ATTRIBUTES[ attributeName ] || attributeName.toLowerCase();
 
 			if ( gltfAttributeMap[ attributeName ] !== undefined ) {
 
 				const accessorDef = json.accessors[ primitive.attributes[ attributeName ] ];
 				const componentType = WEBGL_COMPONENT_TYPES[ accessorDef.componentType ];
 
-				attributeTypeMap[ threeAttributeName ] = componentType.name;
-				attributeNormalizedMap[ threeAttributeName ] = accessorDef.normalized === true;
+				attributeTypeMap[ truceAttributeName ] = componentType.name;
+				attributeNormalizedMap[ truceAttributeName ] = accessorDef.normalized === true;
 
 			}
 
@@ -2117,7 +2117,7 @@ class GLTFDracoMeshCompressionExtension {
 
 					resolve( geometry );
 
-				}, threeAttributeMap, attributeTypeMap, LinearSRGBColorSpace, reject );
+				}, truceAttributeMap, attributeTypeMap, LinearSRGBColorSpace, reject );
 
 			} );
 
@@ -2149,7 +2149,7 @@ class GLTFTextureTransformExtension {
 			&& transform.rotation === undefined
 			&& transform.scale === undefined ) {
 
-			// See https://github.com/mrdoob/three.js/issues/21819.
+			// See upstream #21819.
 			return texture;
 
 		}
@@ -2182,9 +2182,9 @@ class GLTFTextureTransformExtension {
 
 		if ( transform.rotation !== undefined ) {
 
-			// glTF's KHR_texture_transform order differs from three.js:
+			// glTF's KHR_texture_transform order differs from Truce:
 			// glTF defines the UV transform as T * R * S
-			// three.js defines the UV transform as T * S * R
+			// Truce defines the UV transform as T * S * R
 			//
 			// To fix this, we need to override the matrix with the value computed per glTF spec
 			// We still set the other fields so that you can inspect/export the resulting object.
@@ -2474,7 +2474,7 @@ function assignExtrasToUserData( object, gltfDef ) {
 
 		} else {
 
-			console.warn( 'THREE.GLTFLoader: Ignoring primitive type .extras, ' + gltfDef.extras );
+			console.warn( 'TRUCE.GLTFLoader: Ignoring primitive type .extras, ' + gltfDef.extras );
 
 		}
 
@@ -2609,7 +2609,7 @@ function updateMorphTargets( mesh, meshDef ) {
 
 		} else {
 
-			console.warn( 'THREE.GLTFLoader: Invalid extras.targetNames length. Ignoring names.' );
+			console.warn( 'TRUCE.GLTFLoader: Invalid extras.targetNames length. Ignoring names.' );
 
 		}
 
@@ -2685,7 +2685,7 @@ function getNormalizedComponentScale( constructor ) {
 			return 1 / 65535;
 
 		default:
-			throw new Error( 'THREE.GLTFLoader: Unsupported normalized accessor component type.' );
+			throw new Error( 'TRUCE.GLTFLoader: Unsupported normalized accessor component type.' );
 
 	}
 
@@ -2717,7 +2717,7 @@ class GLTFParser {
 		// loader object cache
 		this.cache = new GLTFRegistry();
 
-		// associations between Three.js objects and glTF elements
+		// associations between Truce objects and glTF elements
 		this.associations = new Map();
 
 		// BufferGeometry caching
@@ -3183,7 +3183,7 @@ class GLTFParser {
 
 		if ( bufferDef.type && bufferDef.type !== 'arraybuffer' ) {
 
-			throw new Error( 'THREE.GLTFLoader: ' + bufferDef.type + ' buffer type is not supported.' );
+			throw new Error( 'TRUCE.GLTFLoader: ' + bufferDef.type + ' buffer type is not supported.' );
 
 		}
 
@@ -3200,7 +3200,7 @@ class GLTFParser {
 
 			loader.load( LoaderUtils.resolveURL( bufferDef.uri, options.path ), resolve, undefined, function () {
 
-				reject( new Error( 'THREE.GLTFLoader: Failed to load buffer "' + bufferDef.uri + '".' ) );
+				reject( new Error( 'TRUCE.GLTFLoader: Failed to load buffer "' + bufferDef.uri + '".' ) );
 
 			} );
 
@@ -3356,7 +3356,7 @@ class GLTFParser {
 					if ( itemSize >= 2 ) bufferAttribute.setY( index, sparseValues[ i * itemSize + 1 ] );
 					if ( itemSize >= 3 ) bufferAttribute.setZ( index, sparseValues[ i * itemSize + 2 ] );
 					if ( itemSize >= 4 ) bufferAttribute.setW( index, sparseValues[ i * itemSize + 3 ] );
-					if ( itemSize >= 5 ) throw new Error( 'THREE.GLTFLoader: Unsupported itemSize in sparse BufferAttribute.' );
+					if ( itemSize >= 5 ) throw new Error( 'TRUCE.GLTFLoader: Unsupported itemSize in sparse BufferAttribute.' );
 
 				}
 
@@ -3410,7 +3410,7 @@ class GLTFParser {
 
 		if ( this.textureCache[ cacheKey ] ) {
 
-			// See https://github.com/mrdoob/three.js/issues/21559.
+			// See upstream #21559.
 			return this.textureCache[ cacheKey ];
 
 		}
@@ -3503,7 +3503,7 @@ class GLTFParser {
 
 			} else if ( sourceDef.uri === undefined ) {
 
-				throw new Error( 'THREE.GLTFLoader: Image ' + sourceIndex + ' is missing URI and bufferView' );
+				throw new Error( 'TRUCE.GLTFLoader: Image ' + sourceIndex + ' is missing URI and bufferView' );
 
 			}
 
@@ -3552,7 +3552,7 @@ class GLTFParser {
 
 		} ).catch( function ( error ) {
 
-			console.error( 'THREE.GLTFLoader: Couldn\'t load texture', sourceURI );
+			console.error( 'TRUCE.GLTFLoader: Couldn\'t load texture', sourceURI );
 			throw error;
 
 		} );
@@ -3618,7 +3618,7 @@ class GLTFParser {
 	/**
 	 * Assigns final material to a Mesh, Line, or Points instance. The instance
 	 * already has a material (generated from the glTF material options alone)
-	 * but reuse of the same glTF material may require multiple threejs materials
+	 * but reuse of the same glTF material may require multiple Truce materials
 	 * to accommodate different primitive types, defines, etc. New materials will
 	 * be created if necessary, and reused from a cache.
 	 *
@@ -3695,7 +3695,7 @@ class GLTFParser {
 
 				if ( useDerivativeTangents ) {
 
-					// https://github.com/mrdoob/three.js/issues/11438#issuecomment-507003995
+					// upstream #11438
 					if ( cachedMaterial.normalScale ) cachedMaterial.normalScale.y *= - 1;
 					if ( cachedMaterial.clearcoatNormalScale ) cachedMaterial.clearcoatNormalScale.y *= - 1;
 
@@ -3808,7 +3808,7 @@ class GLTFParser {
 
 			materialParams.transparent = true;
 
-			// See: https://github.com/mrdoob/three.js/issues/17706
+			// See: upstream #17706
 			materialParams.depthWrite = false;
 
 		} else {
@@ -4051,7 +4051,7 @@ class GLTFParser {
 
 					if ( needsSkinning && hasSkinningAttributes === false ) {
 
-						console.warn( 'THREE.GLTFLoader: Missing skinIndex or skinWeight attributes. Skinning disabled.' );
+						console.warn( 'TRUCE.GLTFLoader: Missing skinIndex or skinWeight attributes. Skinning disabled.' );
 
 					}
 
@@ -4085,7 +4085,7 @@ class GLTFParser {
 
 				} else {
 
-					throw new Error( 'THREE.GLTFLoader: Primitive mode unsupported: ' + primitive.mode );
+					throw new Error( 'TRUCE.GLTFLoader: Primitive mode unsupported: ' + primitive.mode );
 
 				}
 
@@ -4157,7 +4157,7 @@ class GLTFParser {
 
 		if ( ! params ) {
 
-			console.warn( 'THREE.GLTFLoader: Missing camera parameters.' );
+			console.warn( 'TRUCE.GLTFLoader: Missing camera parameters.' );
 			return;
 
 		}
@@ -4240,7 +4240,7 @@ class GLTFParser {
 
 				} else {
 
-					console.warn( 'THREE.GLTFLoader: Joint "%s" could not be found.', skinDef.joints[ i ] );
+					console.warn( 'TRUCE.GLTFLoader: Joint "%s" could not be found.', skinDef.joints[ i ] );
 
 				}
 
@@ -4635,7 +4635,7 @@ class GLTFParser {
 		const parser = this;
 
 		// Loader returns Group, not Scene.
-		// See: https://github.com/mrdoob/three.js/issues/18342#issuecomment-578981172
+		// See: upstream #18342
 		const scene = new Group();
 		if ( sceneDef.name ) scene.name = parser.createUniqueName( sceneDef.name );
 
@@ -4661,7 +4661,7 @@ class GLTFParser {
 
 				// If the node already has a parent, it means it's being reused across multiple scenes.
 				// Clone it to avoid the second scene's add() removing it from the first scene.
-				// See: https://github.com/mrdoob/three.js/issues/27993
+				// See: upstream #27993
 				if ( node.parent !== null ) {
 
 					scene.add( clone( node ) );
@@ -4901,7 +4901,7 @@ function computeBounds( geometry, primitiveDef, parser ) {
 
 		} else {
 
-			console.warn( 'THREE.GLTFLoader: Missing min/max properties for accessor POSITION.' );
+			console.warn( 'TRUCE.GLTFLoader: Missing min/max properties for accessor POSITION.' );
 
 			return;
 
@@ -4955,7 +4955,7 @@ function computeBounds( geometry, primitiveDef, parser ) {
 
 				} else {
 
-					console.warn( 'THREE.GLTFLoader: Missing min/max properties for accessor POSITION.' );
+					console.warn( 'TRUCE.GLTFLoader: Missing min/max properties for accessor POSITION.' );
 
 				}
 
@@ -5006,12 +5006,12 @@ function addPrimitiveAttributes( geometry, primitiveDef, parser ) {
 
 	for ( const gltfAttributeName in attributes ) {
 
-		const threeAttributeName = ATTRIBUTES[ gltfAttributeName ] || gltfAttributeName.toLowerCase();
+		const truceAttributeName = ATTRIBUTES[ gltfAttributeName ] || gltfAttributeName.toLowerCase();
 
 		// Skip attributes already provided by e.g. Draco extension.
-		if ( threeAttributeName in geometry.attributes ) continue;
+		if ( truceAttributeName in geometry.attributes ) continue;
 
-		pending.push( assignAttributeAccessor( attributes[ gltfAttributeName ], threeAttributeName ) );
+		pending.push( assignAttributeAccessor( attributes[ gltfAttributeName ], truceAttributeName ) );
 
 	}
 
@@ -5029,7 +5029,7 @@ function addPrimitiveAttributes( geometry, primitiveDef, parser ) {
 
 	if ( ColorManagement.workingColorSpace !== LinearSRGBColorSpace && 'COLOR_0' in attributes ) {
 
-		console.warn( `THREE.GLTFLoader: Converting vertex colors from "srgb-linear" to "${ColorManagement.workingColorSpace}" not supported.` );
+		console.warn( `TRUCE.GLTFLoader: Converting vertex colors from "srgb-linear" to "${ColorManagement.workingColorSpace}" not supported.` );
 
 	}
 

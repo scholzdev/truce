@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - compute particles rain</title>
+		<title>Truce webgpu - compute particles rain</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - compute particles rain">
+		<meta property="og:title" content="Truce webgpu - compute particles rain">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compute_particles_rain.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compute_particles_rain.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Compute Rain</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Compute Rain</span>
 			</div>
 
 			<small>Compute-driven rain particles represented by an instanced mesh of merged billboards.</small>
@@ -24,9 +22,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -34,7 +32,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, texture, uv, uint, instancedArray, positionWorld, billboarding, time, hash, deltaTime, vec2, instanceIndex, positionGeometry, If } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -61,34 +59,34 @@
 
 				const { innerWidth, innerHeight } = window;
 
-				camera = new THREE.PerspectiveCamera( 60, innerWidth / innerHeight, .1, 110 );
+				camera = new TRUCE.PerspectiveCamera( 60, innerWidth / innerHeight, .1, 110 );
 				camera.position.set( 40, 8, 0 );
 				camera.lookAt( 0, 0, 0 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, .5 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, .5 );
 				dirLight.position.set( 3, 17, 17 );
 				scene.add( dirLight );
 			
-				scene.add( new THREE.AmbientLight( 0x111111 ) );
+				scene.add( new TRUCE.AmbientLight( 0x111111 ) );
 
 				//
 
-				collisionCamera = new THREE.OrthographicCamera( - 50, 50, 50, - 50, .1, 50 );
+				collisionCamera = new TRUCE.OrthographicCamera( - 50, 50, 50, - 50, .1, 50 );
 				collisionCamera.position.y = 50;
 				collisionCamera.lookAt( 0, 0, 0 );
 				collisionCamera.layers.disableAll();
 				collisionCamera.layers.enable( 1 );
 
-				collisionPosRT = new THREE.RenderTarget( 1024, 1024 );
-				collisionPosRT.texture.type = THREE.HalfFloatType;
-				collisionPosRT.texture.magFilter = THREE.NearestFilter;
-				collisionPosRT.texture.minFilter = THREE.NearestFilter;
+				collisionPosRT = new TRUCE.RenderTarget( 1024, 1024 );
+				collisionPosRT.texture.type = TRUCE.HalfFloatType;
+				collisionPosRT.texture.magFilter = TRUCE.NearestFilter;
+				collisionPosRT.texture.minFilter = TRUCE.NearestFilter;
 				collisionPosRT.texture.generateMipmaps = false;
 
-				collisionPosMaterial = new THREE.MeshBasicNodeMaterial();
+				collisionPosMaterial = new TRUCE.MeshBasicNodeMaterial();
 				collisionPosMaterial.colorNode = positionWorld;
 
 				//
@@ -188,7 +186,7 @@
 
 				// rain
 
-				const rainMaterial = new THREE.MeshBasicNodeMaterial();
+				const rainMaterial = new TRUCE.MeshBasicNodeMaterial();
 				rainMaterial.colorNode = uv().distance( vec2( .5, 0 ) ).oneMinus().mul( 3 ).exp().mul( .1 );
 				rainMaterial.positionNode = positionGeometry.add( positionBuffer.toAttribute() );
 				rainMaterial.vertexNode = billboarding( { horizontalRotation: true } );
@@ -197,7 +195,7 @@
 				rainMaterial.depthTest = true;
 				rainMaterial.transparent = true;
 
-				const rainParticles = new THREE.Mesh( new THREE.PlaneGeometry( .1, 2 ), rainMaterial );
+				const rainParticles = new TRUCE.Mesh( new TRUCE.PlaneGeometry( .1, 2 ), rainMaterial );
 				rainParticles.count = instanceCount;
 				rainParticles.zLayer = 0;
 				scene.add( rainParticles );
@@ -215,11 +213,11 @@
 
 				} );
 
-				const rippleMaterial = new THREE.MeshBasicNodeMaterial();
+				const rippleMaterial = new TRUCE.MeshBasicNodeMaterial();
 				rippleMaterial.colorNode = rippleEffect();
 				rippleMaterial.positionNode = positionGeometry.add( ripplePositionBuffer.toAttribute() );
 				rippleMaterial.opacityNode = rippleTime.mul( .3 ).oneMinus().max( 0 ).mul( .5 );
-				rippleMaterial.side = THREE.DoubleSide;
+				rippleMaterial.side = TRUCE.DoubleSide;
 				rippleMaterial.forceSinglePass = true;
 				rippleMaterial.depthWrite = false;
 				rippleMaterial.depthTest = true;
@@ -227,33 +225,33 @@
 
 				// ripple geometry
 
-				const surfaceRippleGeometry = new THREE.PlaneGeometry( 2.5, 2.5 );
+				const surfaceRippleGeometry = new TRUCE.PlaneGeometry( 2.5, 2.5 );
 				surfaceRippleGeometry.rotateX( - Math.PI / 2 );
 
-				const xRippleGeometry = new THREE.PlaneGeometry( 1, 2 );
+				const xRippleGeometry = new TRUCE.PlaneGeometry( 1, 2 );
 				xRippleGeometry.rotateY( - Math.PI / 2 );
 
-				const zRippleGeometry = new THREE.PlaneGeometry( 1, 2 );
+				const zRippleGeometry = new TRUCE.PlaneGeometry( 1, 2 );
 
 				const rippleGeometry = BufferGeometryUtils.mergeGeometries( [ surfaceRippleGeometry, xRippleGeometry, zRippleGeometry ] );
 
-				const rippleParticles = new THREE.Mesh( rippleGeometry, rippleMaterial );
+				const rippleParticles = new TRUCE.Mesh( rippleGeometry, rippleMaterial );
 				rippleParticles.count = instanceCount;
 				rippleParticles.zLayer = 0;
 				scene.add( rippleParticles );
 
 				// floor geometry
 
-				const floorGeometry = new THREE.PlaneGeometry( 1000, 1000 );
+				const floorGeometry = new TRUCE.PlaneGeometry( 1000, 1000 );
 				floorGeometry.rotateX( - Math.PI / 2 );
 
-				const plane = new THREE.Mesh( floorGeometry, new THREE.MeshBasicMaterial( { color: 0x050505 } ) );
+				const plane = new TRUCE.Mesh( floorGeometry, new TRUCE.MeshBasicMaterial( { color: 0x050505 } ) );
 				plane.zLayer = 0;
 				scene.add( plane );
 
 				//
 
-				collisionBox = new THREE.Mesh( new THREE.BoxGeometry( 30, 1, 15 ), new THREE.MeshStandardMaterial() );
+				collisionBox = new TRUCE.Mesh( new TRUCE.BoxGeometry( 30, 1, 15 ), new TRUCE.MeshStandardMaterial() );
 				collisionBox.material.color.set( 0x333333 );
 				collisionBox.position.y = 12;
 				collisionBox.scale.x = 3.5;
@@ -263,12 +261,12 @@
 
 				//
 
-				const loader = new THREE.BufferGeometryLoader();
+				const loader = new TRUCE.BufferGeometryLoader();
 				loader.load( 'models/json/suzanne_buffergeometry.json', function ( geometry ) {
 
 					geometry.computeVertexNormals();
 
-					monkey = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial( { roughness: 1, metalness: 0 } ) );
+					monkey = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial( { roughness: 1, metalness: 0 } ) );
 					monkey.scale.setScalar( 5 );
 					monkey.rotation.y = Math.PI / 2;
 					monkey.position.y = 4.5;
@@ -281,12 +279,12 @@
 
 				//
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -315,8 +313,8 @@
 				const gui = renderer.inspector.createParameters( 'Settings' );
 
 				// use lerp to smooth the movement
-				collisionBoxPosUI = new THREE.Vector3().copy( collisionBox.position );
-				collisionBoxPos = new THREE.Vector3();
+				collisionBoxPosUI = new TRUCE.Vector3().copy( collisionBox.position );
+				collisionBoxPos = new TRUCE.Vector3();
 
 				gui.add( collisionBoxPosUI, 'z', - 50, 50, .001 ).name( 'position' );
 				gui.add( collisionBox.scale, 'x', .1, 3.5, 0.01 ).name( 'scale' );

@@ -8,10 +8,10 @@ import { throwAsync } from '../utils.js';
  * loaded via {@link FileLoader}.
  *
  * ```js
- * const audioListener = new THREE.AudioListener();
- * const ambientSound = new THREE.Audio( audioListener );
+ * const audioListener = new TRUCE.AudioListener();
+ * const ambientSound = new TRUCE.Audio( audioListener );
  *
- * const loader = new THREE.AudioLoader();
+ * const loader = new TRUCE.AudioLoader();
  * const audioBuffer = await loader.loadAsync( 'audio/ambient_ocean.ogg' );
  *
  * ambientSound.setBuffer( audioBuffer );

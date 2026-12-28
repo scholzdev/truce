@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - video material</title>
+		<title>Truce webgpu - video material</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - video material">
+		<meta property="og:title" content="Truce webgpu - video material">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_materials_video.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_materials_video.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
@@ -15,10 +13,10 @@
 		<div id="container"></div>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Video Material</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Video Material</span>
 			</div>
 
 			<small>
@@ -34,9 +32,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -44,7 +42,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			let container;
 
@@ -73,16 +71,16 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 500;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const light = new THREE.DirectionalLight( 0xffffff, 7 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 7 );
 				light.position.set( 0.5, 1, 1 ).normalize();
 				scene.add( light );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );
@@ -96,8 +94,8 @@
 
 				} );
 
-				texture = new THREE.VideoTexture( video );
-				texture.colorSpace = THREE.SRGBColorSpace;
+				texture = new TRUCE.VideoTexture( video );
+				texture.colorSpace = TRUCE.SRGBColorSpace;
 
 				//
 
@@ -120,11 +118,11 @@
 						ox = i;
 						oy = j;
 
-						geometry = new THREE.BoxGeometry( xsize, ysize, xsize );
+						geometry = new TRUCE.BoxGeometry( xsize, ysize, xsize );
 
 						change_uvs( geometry, ux, uy, ox, oy );
 
-						materials[ cube_count ] = new THREE.MeshPhongMaterial( parameters );
+						materials[ cube_count ] = new TRUCE.MeshPhongMaterial( parameters );
 
 						material = materials[ cube_count ];
 
@@ -133,7 +131,7 @@
 
 						material.color.setHSL( material.hue, material.saturation, 0.5 );
 
-						mesh = new THREE.Mesh( geometry, material );
+						mesh = new TRUCE.Mesh( geometry, material );
 
 						mesh.position.x = ( i - xgrid / 2 ) * xsize;
 						mesh.position.y = ( j - ygrid / 2 ) * ysize;

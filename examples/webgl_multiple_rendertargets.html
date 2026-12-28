@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - Multiple Render Targets</title>
+		<title>Truce webgl - Multiple Render Targets</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - Multiple Render Targets">
+		<meta property="og:title" content="Truce webgl - Multiple Render Targets">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_multiple_rendertargets.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_multiple_rendertargets.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 
 		<!-- Write to G-Buffer -->
@@ -109,13 +107,13 @@
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank">threejs</a> webgl - Multiple RenderTargets
+			<a href="https://github.com/scholzdev/truce" target="_blank">Truce</a> webgl - Multiple RenderTargets
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -123,7 +121,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -146,20 +144,20 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
 
 				// Create a multi render target with Float buffers
 
-				renderTarget = new THREE.WebGLRenderTarget(
+				renderTarget = new TRUCE.WebGLRenderTarget(
 					window.innerWidth * window.devicePixelRatio,
 					window.innerHeight * window.devicePixelRatio,
 					{
 						count: 2,
-						minFilter: THREE.NearestFilter,
-						magFilter: THREE.NearestFilter
+						minFilter: TRUCE.NearestFilter,
+						magFilter: TRUCE.NearestFilter
 					}
 				);
 
@@ -170,41 +168,41 @@
 
 				// Scene setup
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x222222 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x222222 );
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 50 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 50 );
 				camera.position.z = 4;
 
-				const loader = new THREE.TextureLoader();
+				const loader = new TRUCE.TextureLoader();
 
 				const diffuse = loader.load( 'textures/hardwood2_diffuse.jpg', render );
-				diffuse.wrapS = THREE.RepeatWrapping;
-				diffuse.wrapT = THREE.RepeatWrapping;
-				diffuse.colorSpace = THREE.SRGBColorSpace;
+				diffuse.wrapS = TRUCE.RepeatWrapping;
+				diffuse.wrapT = TRUCE.RepeatWrapping;
+				diffuse.colorSpace = TRUCE.SRGBColorSpace;
 
-				scene.add( new THREE.Mesh(
-					new THREE.TorusKnotGeometry( 1, 0.3, 128, 32 ),
-					new THREE.RawShaderMaterial( {
+				scene.add( new TRUCE.Mesh(
+					new TRUCE.TorusKnotGeometry( 1, 0.3, 128, 32 ),
+					new TRUCE.RawShaderMaterial( {
 						name: 'G-Buffer Shader',
 						vertexShader: document.querySelector( '#gbuffer-vert' ).textContent.trim(),
 						fragmentShader: document.querySelector( '#gbuffer-frag' ).textContent.trim(),
 						uniforms: {
 							tDiffuse: { value: diffuse },
-							repeat: { value: new THREE.Vector2( 5, 0.5 ) }
+							repeat: { value: new TRUCE.Vector2( 5, 0.5 ) }
 						},
-						glslVersion: THREE.GLSL3
+						glslVersion: TRUCE.GLSL3
 					} )
 				) );
 
 				// PostProcessing setup
 
-				postScene = new THREE.Scene();
-				postCamera = new THREE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
+				postScene = new TRUCE.Scene();
+				postCamera = new TRUCE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
 
-				postScene.add( new THREE.Mesh(
-					new THREE.PlaneGeometry( 2, 2 ),
-					new THREE.RawShaderMaterial( {
+				postScene.add( new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 2, 2 ),
+					new TRUCE.RawShaderMaterial( {
 						name: 'Post-FX Shader',
 						vertexShader: document.querySelector( '#render-vert' ).textContent.trim(),
 						fragmentShader: document.querySelector( '#render-frag' ).textContent.trim(),
@@ -212,7 +210,7 @@
 							tDiffuse: { value: renderTarget.textures[ 0 ] },
 							tNormal: { value: renderTarget.textures[ 1 ] },
 						},
-						glslVersion: THREE.GLSL3
+						glslVersion: TRUCE.GLSL3
 					} )
 				) );
 

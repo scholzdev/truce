@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>three.js css3d - orthographic</title>
+		<title>Truce css3d - orthographic</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js css3d - orthographic">
+		<meta property="og:title" content="Truce css3d - orthographic">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/css3d_orthographic.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/css3d_orthographic.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,12 +20,12 @@
 		</style>
 	</head>
 	<body>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> css3d - orthographic</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> css3d - orthographic</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { CSS3DRenderer, CSS3DObject } from 'truce/addons/renderers/CSS3DRenderer.js';
@@ -53,49 +51,49 @@
 			function init() {
 
 				const aspect = window.innerWidth / window.innerHeight;
-				camera = new THREE.OrthographicCamera( frustumSize * aspect / - 2, frustumSize * aspect / 2, frustumSize / 2, frustumSize / - 2, 1, 1000 );
+				camera = new TRUCE.OrthographicCamera( frustumSize * aspect / - 2, frustumSize * aspect / 2, frustumSize / 2, frustumSize / - 2, 1, 1000 );
 
 				camera.position.set( - 200, 200, 200 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xf0f0f0 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xf0f0f0 );
 
-				scene2 = new THREE.Scene();
+				scene2 = new TRUCE.Scene();
 
-				const material = new THREE.MeshBasicMaterial( { color: 0x000000, wireframe: true, wireframeLinewidth: 1, side: THREE.DoubleSide } );
+				const material = new TRUCE.MeshBasicMaterial( { color: 0x000000, wireframe: true, wireframeLinewidth: 1, side: TRUCE.DoubleSide } );
 
 				// left
 				createPlane(
 					100, 100,
 					'chocolate',
-					new THREE.Vector3( - 50, 0, 0 ),
-					new THREE.Euler( 0, - 90 * THREE.MathUtils.DEG2RAD, 0 )
+					new TRUCE.Vector3( - 50, 0, 0 ),
+					new TRUCE.Euler( 0, - 90 * TRUCE.MathUtils.DEG2RAD, 0 )
 				);
 				// right
 				createPlane(
 					100, 100,
 					'saddlebrown',
-					new THREE.Vector3( 0, 0, 50 ),
-					new THREE.Euler( 0, 0, 0 )
+					new TRUCE.Vector3( 0, 0, 50 ),
+					new TRUCE.Euler( 0, 0, 0 )
 				);
 				// top
 				createPlane(
 					100, 100,
 					'yellowgreen',
-					new THREE.Vector3( 0, 50, 0 ),
-					new THREE.Euler( - 90 * THREE.MathUtils.DEG2RAD, 0, 0 )
+					new TRUCE.Vector3( 0, 50, 0 ),
+					new TRUCE.Euler( - 90 * TRUCE.MathUtils.DEG2RAD, 0, 0 )
 				);
 				// bottom
 				createPlane(
 					300, 300,
 					'seagreen',
-					new THREE.Vector3( 0, - 50, 0 ),
-					new THREE.Euler( - 90 * THREE.MathUtils.DEG2RAD, 0, 0 )
+					new TRUCE.Vector3( 0, - 50, 0 ),
+					new TRUCE.Euler( - 90 * TRUCE.MathUtils.DEG2RAD, 0, 0 )
 				);
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
@@ -123,8 +121,8 @@
 					object.rotation.copy( rot );
 					scene2.add( object );
 
-					const geometry = new THREE.PlaneGeometry( width, height );
-					const mesh = new THREE.Mesh( geometry, material );
+					const geometry = new TRUCE.PlaneGeometry( width, height );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.position.copy( object.position );
 					mesh.rotation.copy( object.rotation );
 					scene.add( mesh );

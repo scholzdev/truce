@@ -39,11 +39,11 @@ function _getBufferAttribute( value, itemSize ) {
 }
 
 /**
- * In earlier `three.js` versions it was only possible to define attribute data
+ * In earlier `Truce` versions it was only possible to define attribute data
  * on geometry level. With `BufferAttributeNode`, it is also possible to do this
  * on the node level.
  * ```js
- * const geometry = new THREE.PlaneGeometry();
+ * const geometry = new TRUCE.PlaneGeometry();
  * const positionAttribute = geometry.getAttribute( 'position' );
  *
  * const colors = [];
@@ -51,7 +51,7 @@ function _getBufferAttribute( value, itemSize ) {
  * 	colors.push( 1, 0, 0 );
  * }
  *
- * material.colorNode = bufferAttribute( new THREE.Float32BufferAttribute( colors, 3 ) );
+ * material.colorNode = bufferAttribute( new TRUCE.Float32BufferAttribute( colors, 3 ) );
  * ```
  * This new approach is especially interesting when geometry data are generated via
  * compute shaders. The below line converts a storage buffer into an attribute node.
@@ -114,7 +114,7 @@ class BufferAttributeNode extends InputNode {
 		this.bufferOffset = bufferOffset;
 
 		/**
-		 * The usage property. Set this to `THREE.DynamicDrawUsage` via `.setUsage()`,
+		 * The usage property. Set this to `TRUCE.DynamicDrawUsage` via `.setUsage()`,
 		 * if you are planning to update the attribute data per frame.
 		 *
 		 * @type {number}

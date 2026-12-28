@@ -3,9 +3,7 @@
     <title>FAQ</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – FAQ">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – FAQ">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -33,7 +31,7 @@
               The recommended format for importing and exporting assets is glTF (GL Transmission Format). Because glTF is focused on runtime asset delivery, it is compact to transmit and fast to load.
             </p>
             <p>
-              three.js provides loaders for many other popular formats like FBX, Collada or OBJ as well. Nevertheless, you should always try to establish a glTF based workflow in your projects first. 
+              Truce provides loaders for many other popular formats like FBX, Collada or OBJ as well. Nevertheless, you should always try to establish a glTF based workflow in your projects first. 
             </p>
           </div>
       
@@ -65,18 +63,18 @@
           <h2 id="why-is-part-of-my-object-invisible">Why is part of my object invisible?</h2>
           <p>
             This could be because of face culling. Faces have an orientation that decides which side is which. And the culling removes the backside in normal circumstances. 
-            To see if this is your problem, change the material side to THREE.DoubleSide.
-            <pre class="prettyprint notranslate lang-js" translate="no">material.side = THREE.DoubleSide</pre>
+            To see if this is your problem, change the material side to TRUCE.DoubleSide.
+            <pre class="prettyprint notranslate lang-js" translate="no">material.side = TRUCE.DoubleSide</pre>
           </p>
       
-          <h2 id="why-does-threejs-sometimes-return-strange-results-for-invalid-inputs">Why does three.js sometimes return strange results for invalid inputs?</h2>
+          <h2 id="why-does-truce-sometimes-return-strange-results-for-invalid-inputs">Why does Truce sometimes return strange results for invalid inputs?</h2>
           <p>
-            For performance reasons, three.js doesn't validate inputs in most cases. It's your app's responsibility to make sure that all inputs are valid.
+            For performance reasons, Truce doesn't validate inputs in most cases. It's your app's responsibility to make sure that all inputs are valid.
           </p>
       
-          <h2 id="can-i-use-threejs-in-nodejs">Can I use three.js in Node.js?</h2>
+          <h2 id="can-i-use-truce-in-nodejs">Can I use Truce in Node.js?</h2>
           <p>
-            Because three.js is built for the web, it depends on browser and DOM APIs that don't always exist in Node.js. Some of these issues can be avoided by using shims like 
+            Because Truce is built for the web, it depends on browser and DOM APIs that don't always exist in Node.js. Some of these issues can be avoided by using shims like 
             [link:https://github.com/stackgl/headless-gl headless-gl] and [link:https://github.com/rstacruz/jsdom-global jsdom-global], or by replacing components like `TextureLoader` 
             with custom alternatives. Other DOM APIs may be deeply intertwined with the code that uses them, and will be harder to work around. We welcome simple and maintainable pull 
             requests to improve Node.js support, but recommend opening an issue to discuss your improvements first.

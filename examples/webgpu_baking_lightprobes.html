@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - light probe baking</title>
+		<title>Truce webgpu - light probe baking</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - light probe baking">
+		<meta property="og:title" content="Truce webgpu - light probe baking">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_baking_lightprobes.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_baking_lightprobes.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 
@@ -34,10 +32,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Light Probe Baking</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Light Probe Baking</span>
 			</div>
 
 			<small>Light baked into a light probe grid with voxel ray tracing.</small>
@@ -51,9 +49,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -61,7 +59,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { LightProbeGrid } from 'truce/addons/lighting/LightProbeGrid.js';
@@ -89,14 +87,14 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.z = 4.5;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// torus knot
 
-				torusKnot = new THREE.Mesh( new THREE.BufferGeometry(), new THREE.MeshLambertMaterial() );
+				torusKnot = new TRUCE.Mesh( new TRUCE.BufferGeometry(), new TRUCE.MeshLambertMaterial() );
 				torusKnot.zLayer = 0;
 				scene.add( torusKnot );
 
@@ -105,14 +103,14 @@
 				for ( let i = 0; i < 6; i ++ ) {
 
 					const material = i === 2
-						? new THREE.MeshBasicMaterial( { side: THREE.BackSide } )
-						: new THREE.MeshLambertMaterial( { side: THREE.BackSide } );
+						? new TRUCE.MeshBasicMaterial( { side: TRUCE.BackSide } )
+						: new TRUCE.MeshLambertMaterial( { side: TRUCE.BackSide } );
 
 					materials.push( material );
 
 				}
 
-				const box = new THREE.Mesh( new THREE.BoxGeometry( 3, 3, 3 ), materials );
+				const box = new TRUCE.Mesh( new TRUCE.BoxGeometry( 3, 3, 3 ), materials );
 				box.zLayer = 0;
 				scene.add( box );
 
@@ -131,8 +129,8 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
@@ -159,7 +157,7 @@
 				knots.push( knot );
 
 				torusKnot.geometry.dispose();
-				torusKnot.geometry = new THREE.TorusKnotGeometry( 0.75, ...knot );
+				torusKnot.geometry = new TRUCE.TorusKnotGeometry( 0.75, ...knot );
 
 				for ( const material of materials ) {
 

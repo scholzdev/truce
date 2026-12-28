@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js - webgl memory test I</title>
+		<title>Truce - webgl memory test I</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js - webgl memory test I">
+		<meta property="og:title" content="Truce - webgl memory test I">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_test_memory.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_test_memory.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,13 +20,13 @@
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - memory test I
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - memory test I
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			let camera, scene, renderer;
 
@@ -47,13 +45,13 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 200;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xffffff );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xffffff );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -79,13 +77,13 @@
 
 			function animate() {
 
-				const geometry = new THREE.SphereGeometry( 50, Math.random() * 64, Math.random() * 32 );
+				const geometry = new TRUCE.SphereGeometry( 50, Math.random() * 64, Math.random() * 32 );
 
-				const texture = new THREE.CanvasTexture( createImage() );
+				const texture = new TRUCE.CanvasTexture( createImage() );
 
-				const material = new THREE.MeshBasicMaterial( { map: texture, wireframe: true } );
+				const material = new TRUCE.MeshBasicMaterial( { map: texture, wireframe: true } );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 
 				scene.add( mesh );
 

@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - compute cloth</title>
+		<title>Truce webgpu - compute cloth</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - compute cloth">
+		<meta property="og:title" content="Truce webgpu - compute cloth">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compute_cloth.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compute_cloth.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Compute Cloth</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Compute Cloth</span>
 			</div>
 
 			<small>Simple cloth simulation with a verlet system running in compute shaders.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Fn, If, Return, instancedArray, instanceIndex, uniform, select, attribute, Loop, float, transformNormalToView, cross, triNoise3D, time, EPSILON } from 'truce/tsl';
 
@@ -66,7 +64,7 @@
 			const verletSprings = [];
 			const verletVertexColumns = [];
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			const params = {
@@ -94,17 +92,17 @@
 
 			async function init() {
 
-				renderer = new THREE.WebGPURenderer( { antialias: true, requiredLimits: { maxStorageBuffersInVertexStage: 1 } } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true, requiredLimits: { maxStorageBuffersInVertexStage: 1 } } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.toneMappingExposure = 1;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.01, 10 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.01, 10 );
 				camera.position.set( - 1.6, - 0.1, - 1.6 );
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -116,7 +114,7 @@
 				const hdrLoader = new UltraHDRLoader().setPath( 'textures/equirectangular/' );
 
 				const hdrTexture = await hdrLoader.loadAsync( 'royal_esplanade_2k.hdr.jpg' );
-				hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
+				hdrTexture.mapping = TRUCE.EquirectangularReflectionMapping;
 				scene.background = hdrTexture;
 				scene.backgroundBlurriness = 0.5;
 				scene.environment = hdrTexture;
@@ -159,7 +157,7 @@
 					const id = verletVertices.length;
 					const vertex = {
 						id,
-						position: new THREE.Vector3( x, y, z ),
+						position: new TRUCE.Vector3( x, y, z ),
 						isFixed,
 						springIds: [],
 					};
@@ -292,7 +290,7 @@
 			function setupUniforms() {
 
 				dampeningUniform = uniform( 0.99 );
-				spherePositionUniform = uniform( new THREE.Vector3( 0, 0, 0 ) );
+				spherePositionUniform = uniform( new TRUCE.Vector3( 0, 0, 0 ) );
 				sphereUniform = uniform( 1.0 );
 				windUniform = uniform( 1.0 );
 				stiffnessUniform = uniform( 0.2 );
@@ -387,9 +385,9 @@
 				// adds helpers to visualize the verlet system
 
 				// verlet vertex visualizer
-				const vertexWireframeMaterial = new THREE.SpriteNodeMaterial();
+				const vertexWireframeMaterial = new TRUCE.SpriteNodeMaterial();
 				vertexWireframeMaterial.positionNode = vertexPositionBuffer.element( instanceIndex );
-				vertexWireframeObject = new THREE.Mesh( new THREE.PlaneGeometry( 0.01, 0.01 ), vertexWireframeMaterial );
+				vertexWireframeObject = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 0.01, 0.01 ), vertexWireframeMaterial );
 				vertexWireframeObject.frustumCulled = false;
 				vertexWireframeObject.count = verletVertices.length;
 				vertexWireframeObject.zLayer = 0;
@@ -397,9 +395,9 @@
 
 
 				// verlet spring visualizer
-				const springWireframePositionBuffer = new THREE.BufferAttribute( new Float32Array( 6 ), 3, false );
-				const springWireframeIndexBuffer = new THREE.BufferAttribute( new Uint32Array( [ 0, 1 ] ), 1, false );
-				const springWireframeMaterial = new THREE.LineBasicNodeMaterial();
+				const springWireframePositionBuffer = new TRUCE.BufferAttribute( new Float32Array( 6 ), 3, false );
+				const springWireframeIndexBuffer = new TRUCE.BufferAttribute( new Uint32Array( [ 0, 1 ] ), 1, false );
+				const springWireframeMaterial = new TRUCE.LineBasicNodeMaterial();
 				springWireframeMaterial.positionNode = Fn( () => {
 
 					const vertexIds = springVertexIdBuffer.element( instanceIndex );
@@ -408,12 +406,12 @@
 
 				} )();
 
-				const springWireframeGeometry = new THREE.InstancedBufferGeometry();
+				const springWireframeGeometry = new TRUCE.InstancedBufferGeometry();
 				springWireframeGeometry.setAttribute( 'position', springWireframePositionBuffer );
 				springWireframeGeometry.setAttribute( 'vertexIndex', springWireframeIndexBuffer );
 				springWireframeGeometry.instanceCount = verletSprings.length;
 
-				springWireframeObject = new THREE.Line( springWireframeGeometry, springWireframeMaterial );
+				springWireframeObject = new TRUCE.Line( springWireframeGeometry, springWireframeMaterial );
 				springWireframeObject.frustumCulled = false;
 				springWireframeObject.count = verletSprings.length;
 				springWireframeObject.zLayer = 0;
@@ -423,9 +421,9 @@
 
 			function setupSphere() {
 
-				const geometry = new THREE.IcosahedronGeometry( sphereRadius * 0.95, 4 );
-				const material = new THREE.MeshStandardNodeMaterial();
-				sphere = new THREE.Mesh( geometry, material );
+				const geometry = new TRUCE.IcosahedronGeometry( sphereRadius * 0.95, 4 );
+				const material = new TRUCE.MeshStandardNodeMaterial();
+				sphere = new TRUCE.Mesh( geometry, material );
 				sphere.zLayer = 0;
 				scene.add( sphere );
 
@@ -433,11 +431,11 @@
 
 			function setupClothMesh() {
 
-				// This function generates a three Geometry and Mesh to render the cloth based on the verlet systems position data.
+				// This function generates a Truce Geometry and Mesh to render the cloth based on the verlet systems position data.
 				// Therefore it creates a plane mesh, in which each vertex will be centered in the center of 4 verlet vertices.
 
 				const vertexCount = clothNumSegmentsX * clothNumSegmentsY;
-				const geometry = new THREE.BufferGeometry();
+				const geometry = new TRUCE.BufferGeometry();
 
 				// verletVertexIdArray will hold the 4 verlet vertex ids that contribute to each geometry vertex's position
 				const verletVertexIdArray = new Uint32Array( vertexCount * 4 );
@@ -470,20 +468,20 @@
 
 				}
 
-				const verletVertexIdBuffer = new THREE.BufferAttribute( verletVertexIdArray, 4, false );
-				const positionBuffer = new THREE.BufferAttribute( new Float32Array( vertexCount * 3 ), 3, false );
+				const verletVertexIdBuffer = new TRUCE.BufferAttribute( verletVertexIdArray, 4, false );
+				const positionBuffer = new TRUCE.BufferAttribute( new Float32Array( vertexCount * 3 ), 3, false );
 				geometry.setAttribute( 'position', positionBuffer );
 				geometry.setAttribute( 'vertexIds', verletVertexIdBuffer );
 				geometry.setIndex( indices );
 
-				clothMaterial = new THREE.MeshPhysicalNodeMaterial( {
-					color: new THREE.Color().setHex( API.color ),
-					side: THREE.DoubleSide,
+				clothMaterial = new TRUCE.MeshPhysicalNodeMaterial( {
+					color: new TRUCE.Color().setHex( API.color ),
+					side: TRUCE.DoubleSide,
 					transparent: true,
 					opacity: 0.85,
 					sheen: 1.0,
 					sheenRoughness: 0.5,
-					sheenColor: new THREE.Color().setHex( API.sheenColor ),
+					sheenColor: new TRUCE.Color().setHex( API.sheenColor ),
 				} );
 
 				clothMaterial.positionNode = Fn( ( { material } ) => {
@@ -512,7 +510,7 @@
 
 				} )();
 
-				clothMesh = new THREE.Mesh( geometry, clothMaterial );
+				clothMesh = new TRUCE.Mesh( geometry, clothMaterial );
 				clothMesh.frustumCulled = false;
 				clothMesh.zLayer = 0;
 				scene.add( clothMesh );

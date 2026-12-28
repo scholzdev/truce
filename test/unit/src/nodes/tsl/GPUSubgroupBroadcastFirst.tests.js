@@ -10,7 +10,7 @@ import { rawComputeTest, readUintBuffer } from './gpu-raw-test-utils.js';
 // was declared with `setParameterLength(2)` in SubgroupFunctionNode.js, but
 // per the WGSL spec it takes exactly one argument
 // (`subgroupBroadcastFirst(e: T) -> T` -- no lane id, unlike
-// subgroupBroadcast). Calling it correctly (one argument) made three.js
+// subgroupBroadcast). Calling it correctly (one argument) made Truce
 // auto-pad a bogus second argument, producing invalid WGSL ("no matching
 // call to 'subgroupBroadcastFirst(f32, abstract-float)'"). See
 // GPUSubgroup.tests.js for the rest of this codebase's subgroup coverage and

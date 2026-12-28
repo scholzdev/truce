@@ -11,13 +11,13 @@ import {
  *
  * ```js
  * const geometry = new ParametricGeometry( klein, 25, 25 );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const klein = new THREE.Mesh( geometry, material );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const klein = new TRUCE.Mesh( geometry, material );
  * scene.add( klein );
  * ```
  *
  * @augments BufferGeometry
- * @three_import import { ParametricGeometry } from 'truce/addons/geometries/ParametricGeometry.js';
+ * @truce_import import { ParametricGeometry } from 'truce/addons/geometries/ParametricGeometry.js';
  */
 class ParametricGeometry extends BufferGeometry {
 

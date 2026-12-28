@@ -54,7 +54,7 @@ const canBatchLight = ( light ) => {
  * lights keep the default per-light path.
  *
  * @augments LightsNode
- * @three_import import { DynamicLightsNode } from 'truce/addons/tsl/lighting/DynamicLightsNode.js';
+ * @truce_import import { DynamicLightsNode } from 'truce/addons/tsl/lighting/DynamicLightsNode.js';
  */
 class DynamicLightsNode extends LightsNode {
 

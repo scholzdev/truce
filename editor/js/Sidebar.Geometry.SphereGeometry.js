@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 
@@ -47,7 +47,7 @@ function GeometryParametersPanel( editor, object ) {
 	// phiStart
 
 	const phiStartRow = new UIRow();
-	const phiStart = new UINumber( parameters.phiStart * THREE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
+	const phiStart = new UINumber( parameters.phiStart * TRUCE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
 
 	phiStartRow.add( new UIText( strings.getKey( 'sidebar/geometry/sphere_geometry/phistart' ) ).setClass( 'Label' ) );
 	phiStartRow.add( phiStart );
@@ -57,7 +57,7 @@ function GeometryParametersPanel( editor, object ) {
 	// phiLength
 
 	const phiLengthRow = new UIRow();
-	const phiLength = new UINumber( parameters.phiLength * THREE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
+	const phiLength = new UINumber( parameters.phiLength * TRUCE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
 
 	phiLengthRow.add( new UIText( strings.getKey( 'sidebar/geometry/sphere_geometry/philength' ) ).setClass( 'Label' ) );
 	phiLengthRow.add( phiLength );
@@ -67,7 +67,7 @@ function GeometryParametersPanel( editor, object ) {
 	// thetaStart
 
 	const thetaStartRow = new UIRow();
-	const thetaStart = new UINumber( parameters.thetaStart * THREE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
+	const thetaStart = new UINumber( parameters.thetaStart * TRUCE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
 
 	thetaStartRow.add( new UIText( strings.getKey( 'sidebar/geometry/sphere_geometry/thetastart' ) ).setClass( 'Label' ) );
 	thetaStartRow.add( thetaStart );
@@ -77,7 +77,7 @@ function GeometryParametersPanel( editor, object ) {
 	// thetaLength
 
 	const thetaLengthRow = new UIRow();
-	const thetaLength = new UINumber( parameters.thetaLength * THREE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
+	const thetaLength = new UINumber( parameters.thetaLength * TRUCE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
 
 	thetaLengthRow.add( new UIText( strings.getKey( 'sidebar/geometry/sphere_geometry/thetalength' ) ).setClass( 'Label' ) );
 	thetaLengthRow.add( thetaLength );
@@ -93,10 +93,10 @@ function GeometryParametersPanel( editor, object ) {
 		radius.setValue( parameters.radius );
 		widthSegments.setValue( parameters.widthSegments );
 		heightSegments.setValue( parameters.heightSegments );
-		phiStart.setValue( parameters.phiStart * THREE.MathUtils.RAD2DEG );
-		phiLength.setValue( parameters.phiLength * THREE.MathUtils.RAD2DEG );
-		thetaStart.setValue( parameters.thetaStart * THREE.MathUtils.RAD2DEG );
-		thetaLength.setValue( parameters.thetaLength * THREE.MathUtils.RAD2DEG );
+		phiStart.setValue( parameters.phiStart * TRUCE.MathUtils.RAD2DEG );
+		phiLength.setValue( parameters.phiLength * TRUCE.MathUtils.RAD2DEG );
+		thetaStart.setValue( parameters.thetaStart * TRUCE.MathUtils.RAD2DEG );
+		thetaLength.setValue( parameters.thetaLength * TRUCE.MathUtils.RAD2DEG );
 
 	}
 
@@ -114,14 +114,14 @@ function GeometryParametersPanel( editor, object ) {
 
 	function update() {
 
-		editor.execute( new SetGeometryCommand( editor, object, new THREE.SphereGeometry(
+		editor.execute( new SetGeometryCommand( editor, object, new TRUCE.SphereGeometry(
 			radius.getValue(),
 			widthSegments.getValue(),
 			heightSegments.getValue(),
-			phiStart.getValue() * THREE.MathUtils.DEG2RAD,
-			phiLength.getValue() * THREE.MathUtils.DEG2RAD,
-			thetaStart.getValue() * THREE.MathUtils.DEG2RAD,
-			thetaLength.getValue() * THREE.MathUtils.DEG2RAD
+			phiStart.getValue() * TRUCE.MathUtils.DEG2RAD,
+			phiLength.getValue() * TRUCE.MathUtils.DEG2RAD,
+			thetaStart.getValue() * TRUCE.MathUtils.DEG2RAD,
+			thetaLength.getValue() * TRUCE.MathUtils.DEG2RAD
 		) ) );
 
 	}

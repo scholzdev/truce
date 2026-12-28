@@ -21,7 +21,7 @@ import { ConvolutionShader } from '../shaders/ConvolutionShader.js';
  * ```
  *
  * @augments Pass
- * @three_import import { BloomPass } from 'truce/addons/postprocessing/BloomPass.js';
+ * @truce_import import { BloomPass } from 'truce/addons/postprocessing/BloomPass.js';
  */
 class BloomPass extends Pass {
 

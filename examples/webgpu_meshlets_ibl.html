@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - meshlets ibl</title>
+		<title>Truce webgpu - meshlets ibl</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - meshlets ibl">
+		<meta property="og:title" content="Truce webgpu - meshlets ibl">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_meshlets_ibl.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_meshlets_ibl.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Meshlets IBL</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Meshlets IBL</span>
 			</div>
 
 			<small>Rendering <span id="triangleCount"></span> triangles with meshlet drawing pipelines.<br/>Battle Damaged Sci-fi Helmet by theblueturtle_</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, vec3, vec4, float, uniform, uv, texture, normalMap, normalWorldGeometry, cameraWorldMatrix, colorSpaceToWorking, instanceIndex, positionLocal, positionGeometry, normalLocal, rotate } from 'truce/tsl';
 
 			import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
@@ -64,7 +62,7 @@
 
 			const options = { Output: 'Default', Rasterizer: 'Meshlet', Grid: 'XZ', 'LOD Threshold': 1, 'Occlusion Culling': false, 'Animation Speed': 1 };
 
-			const matrix = new THREE.Matrix4();
+			const matrix = new TRUCE.Matrix4();
 
 			const animationTime = uniform( 0 );
 
@@ -72,8 +70,8 @@
 
 			async function init() {
 
-				renderer = new THREE.WebGPURenderer();
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer = new TRUCE.WebGPURenderer();
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -102,9 +100,9 @@
 
 				await renderer.init();
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, .25, 1000000 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, .25, 1000000 );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 
 				controls = new FirstPersonControls( camera, renderer.domElement );
 				controls.movementSpeed = 10;
@@ -116,7 +114,7 @@
 					new UltraHDRLoader().loadAsync( 'textures/equirectangular/royal_esplanade_2k.hdr.jpg' )
 				] );
 
-				envTexture.mapping = THREE.EquirectangularReflectionMapping;
+				envTexture.mapping = TRUCE.EquirectangularReflectionMapping;
 
 				let sourceMesh;
 				gltf.scene.traverse( ( child ) => {
@@ -132,7 +130,7 @@
 				const geometry = sourceMesh.geometry;
 				const sourceMaterial = sourceMesh.material;
 
-				shadedMaterial = new THREE.MeshStandardNodeMaterial( {
+				shadedMaterial = new TRUCE.MeshStandardNodeMaterial( {
 					map: sourceMaterial.map,
 					normalMap: sourceMaterial.normalMap,
 					normalScale: sourceMaterial.normalScale,
@@ -173,15 +171,15 @@
 					'Emissive': vec4( sampleMap( shadedMaterial.emissiveMap ).rgb, 1.0 )
 				};
 
-				visMaterial = new THREE.NodeMaterial();
+				visMaterial = new TRUCE.NodeMaterial();
 				visMaterial.positionNode = shadedMaterial.positionNode;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.background = envTexture;
 				scene.backgroundBlurriness = 0.5;
 				scene.environment = envTexture;
 
-				helmets = new THREE.InstancedMesh( geometry, shadedMaterial, instanceCount );
+				helmets = new TRUCE.InstancedMesh( geometry, shadedMaterial, instanceCount );
 				helmets.frustumCulled = false; // culled per instance by the pipeline
 				helmets.zLayer = 0;
 				scene.add( helmets );
@@ -252,13 +250,13 @@
 
 				for ( const pipeline of Object.values( pipelines ) ) pipeline.debug = output === 'Meshlet Debug';
 
-				renderer.toneMapping = output === 'Default' ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+				renderer.toneMapping = output === 'Default' ? TRUCE.ACESFilmicToneMapping : TRUCE.NoToneMapping;
 
 				if ( visNodes[ output ] !== undefined ) {
 
 					// the values are shown as they are, without the conversion to the output color space
 
-					visMaterial.colorNode = colorSpaceToWorking( visNodes[ output ], THREE.SRGBColorSpace );
+					visMaterial.colorNode = colorSpaceToWorking( visNodes[ output ], TRUCE.SRGBColorSpace );
 					visMaterial.needsUpdate = true;
 
 					helmets.material = visMaterial;

@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - panorama</title>
+		<title>Truce webgl - panorama</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js webgl - panorama">
+		<meta property="og:title" content="Truce webgl - panorama">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_panorama_cube.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_panorama_cube.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - cube panorama demo
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - cube panorama demo
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
@@ -41,15 +39,15 @@
 
 				const container = document.getElementById( 'container' );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				container.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 90, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 90, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.z = 0.01;
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -64,11 +62,11 @@
 
 				for ( let i = 0; i < 6; i ++ ) {
 
-					materials.push( new THREE.MeshBasicMaterial( { map: textures[ i ] } ) );
+					materials.push( new TRUCE.MeshBasicMaterial( { map: textures[ i ] } ) );
 
 				}
 
-				const skyBox = new THREE.Mesh( new THREE.BoxGeometry( 1, 1, 1 ), materials );
+				const skyBox = new TRUCE.Mesh( new TRUCE.BoxGeometry( 1, 1, 1 ), materials );
 				skyBox.geometry.scale( 1, 1, - 1 );
 				scene.add( skyBox );
 
@@ -82,11 +80,11 @@
 
 				for ( let i = 0; i < tilesNum; i ++ ) {
 
-					textures[ i ] = new THREE.Texture();
+					textures[ i ] = new TRUCE.Texture();
 
 				}
 
-				new THREE.ImageLoader()
+				new TRUCE.ImageLoader()
 					.load( atlasImgUrl, ( image ) => {
 
 						let canvas, context;
@@ -99,7 +97,7 @@
 							canvas.height = tileWidth;
 							canvas.width = tileWidth;
 							context.drawImage( image, tileWidth * i, 0, tileWidth, tileWidth, 0, 0, tileWidth, tileWidth );
-							textures[ i ].colorSpace = THREE.SRGBColorSpace;
+							textures[ i ].colorSpace = TRUCE.SRGBColorSpace;
 							textures[ i ].image = canvas;
 							textures[ i ].needsUpdate = true;
 

@@ -2,7 +2,7 @@ import { Vector3 } from 'truce';
 
 /**
  * @module GeometryUtils
- * @three_import import * as GeometryUtils from 'truce/addons/utils/GeometryUtils.js';
+ * @truce_import import * as GeometryUtils from 'truce/addons/utils/GeometryUtils.js';
  */
 
 /**

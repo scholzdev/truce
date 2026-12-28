@@ -1,4 +1,4 @@
-export * from './Three.Core.js';
+export * from './Truce.Core.js';
 
 export { WebGLRenderer } from './renderers/WebGLRenderer.js';
 export { WebGLCubeRenderTarget } from './renderers/WebGLCubeRenderTarget.js';

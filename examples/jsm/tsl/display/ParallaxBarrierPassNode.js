@@ -6,7 +6,7 @@ import StereoCompositePassNode from './StereoCompositePassNode.js';
  * A render pass node that creates a parallax barrier effect.
  *
  * @augments StereoCompositePassNode
- * @three_import import { parallaxBarrierPass } from 'truce/addons/tsl/display/ParallaxBarrierPassNode.js';
+ * @truce_import import { parallaxBarrierPass } from 'truce/addons/tsl/display/ParallaxBarrierPassNode.js';
  */
 class ParallaxBarrierPassNode extends StereoCompositePassNode {
 

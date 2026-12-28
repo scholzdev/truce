@@ -447,7 +447,7 @@ function getTrackTypeForValueTypeName( typeName ) {
 
 	}
 
-	throw new Error( 'THREE.KeyframeTrack: Unsupported typeName: ' + typeName );
+	throw new Error( 'TRUCE.KeyframeTrack: Unsupported typeName: ' + typeName );
 
 }
 
@@ -455,7 +455,7 @@ function parseKeyframeTrack( json ) {
 
 	if ( json.type === undefined ) {
 
-		throw new Error( 'THREE.KeyframeTrack: track type undefined, can not parse' );
+		throw new Error( 'TRUCE.KeyframeTrack: track type undefined, can not parse' );
 
 	}
 

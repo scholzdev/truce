@@ -34,10 +34,10 @@ const _uvC = /*@__PURE__*/ new Vector2();
  * have no effect.
  *
  * ```js
- * const map = new THREE.TextureLoader().load( 'sprite.png' );
- * const material = new THREE.SpriteMaterial( { map: map } );
+ * const map = new TRUCE.TextureLoader().load( 'sprite.png' );
+ * const material = new TRUCE.SpriteMaterial( { map: map } );
  *
- * const sprite = new THREE.Sprite( material );
+ * const sprite = new TRUCE.Sprite( material );
  * scene.add( sprite );
  * ```
  *
@@ -141,7 +141,7 @@ class Sprite extends Object3D {
 
 		if ( raycaster.camera === null ) {
 
-			throw new Error( 'THREE.Sprite: Sprites face the camera, so raycaster.camera is needed to find them. Set it, or call raycaster.setFromCamera().' );
+			throw new Error( 'TRUCE.Sprite: Sprites face the camera, so raycaster.camera is needed to find them. Set it, or call raycaster.setFromCamera().' );
 
 		}
 

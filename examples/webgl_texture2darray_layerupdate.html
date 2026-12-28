@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - texture array layer update</title>
+		<title>Truce webgl - texture array layer update</title>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - texture array layer update">
+		<meta property="og:title" content="Truce webgl - texture array layer update">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_texture2darray_layerupdate.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_texture2darray_layerupdate.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<script id="vs" type="x-shader/x-vertex">
@@ -50,7 +48,7 @@
 	</script>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - 2D Compressed Texture Array Layer Updates<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - 2D Compressed Texture Array Layer Updates<br />
 			Loop from the movie Spirited away
 			by the <a href="https://www.ghibli.jp/" target="_blank" rel="noopener">Studio Ghibli</a><br />
 		</div>
@@ -58,7 +56,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -66,7 +64,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 			import { KTX2Loader } from 'truce/addons/loaders/KTX2Loader.js';
@@ -83,14 +81,14 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 2000 );
 				camera.position.z = 70;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// Configure the renderer.
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				container.appendChild( renderer.domElement );
@@ -107,14 +105,14 @@
 
 				// Create a texture array for rendering.
 
-				const layerByteLength = THREE.TextureUtils.getByteLength(
+				const layerByteLength = TRUCE.TextureUtils.getByteLength(
 					spiritedaway.image.width,
 					spiritedaway.image.height,
 					spiritedaway.format,
 					spiritedaway.type,
 				);
 
-				const textureArray = new THREE.CompressedArrayTexture( [
+				const textureArray = new TRUCE.CompressedArrayTexture( [
 					{
 						data: new Uint8Array( layerByteLength * 3 ),
 						width: spiritedaway.image.width,
@@ -152,27 +150,27 @@
 
 				/// Setup the scene.
 
-				const material = new THREE.ShaderMaterial( {
+				const material = new TRUCE.ShaderMaterial( {
 					uniforms: {
 						diffuse: { value: textureArray },
-						size: { value: new THREE.Vector2( planeWidth, planeHeight ) }
+						size: { value: new TRUCE.Vector2( planeWidth, planeHeight ) }
 					},
 					vertexShader: document.getElementById( 'vs' ).textContent.trim(),
 					fragmentShader: document.getElementById( 'fs' ).textContent.trim(),
-					glslVersion: THREE.GLSL3
+					glslVersion: TRUCE.GLSL3
 				} );
 
-				const geometry = new THREE.InstancedBufferGeometry();
-				geometry.copy( new THREE.PlaneGeometry( planeWidth, planeHeight ) );
+				const geometry = new TRUCE.InstancedBufferGeometry();
+				geometry.copy( new TRUCE.PlaneGeometry( planeWidth, planeHeight ) );
 				geometry.instanceCount = 3;
 
-				const instancedIndexAttribute = new THREE.InstancedBufferAttribute(
+				const instancedIndexAttribute = new TRUCE.InstancedBufferAttribute(
 					new Uint16Array( [ 0, 1, 2 ] ), 1, false, 1
 				);
-				instancedIndexAttribute.gpuType = THREE.IntType;
+				instancedIndexAttribute.gpuType = TRUCE.IntType;
 				geometry.setAttribute( 'instancedIndex', instancedIndexAttribute );
 
-				mesh = new THREE.InstancedMesh( geometry, material, 3 );
+				mesh = new TRUCE.InstancedMesh( geometry, material, 3 );
 
 				scene.add( mesh );
 

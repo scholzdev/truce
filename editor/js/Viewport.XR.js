@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { HTMLMesh } from 'truce/addons/interactive/HTMLMesh.js';
 import { InteractiveGroup } from 'truce/addons/interactive/InteractiveGroup.js';
@@ -16,7 +16,7 @@ class XR {
 		let group = null;
 		let renderer = null;
 
-		const camera = new THREE.PerspectiveCamera();
+		const camera = new TRUCE.PerspectiveCamera();
 
 		const onSessionStarted = async ( session ) => {
 
@@ -41,12 +41,12 @@ class XR {
 
 			if ( controllers === null ) {
 
-				const geometry = new THREE.BufferGeometry();
-				geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( [ 0, 0, 0, 0, 0, - 5 ], 3 ) );
+				const geometry = new TRUCE.BufferGeometry();
+				geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( [ 0, 0, 0, 0, 0, - 5 ], 3 ) );
 
-				const line = new THREE.Line( geometry );
+				const line = new TRUCE.Line( geometry );
 
-				const raycaster = new THREE.Raycaster();
+				const raycaster = new TRUCE.Raycaster();
 
 				function onSelect( event ) {
 
@@ -113,7 +113,7 @@ class XR {
 
 				}
 
-				controllers = new THREE.Group();
+				controllers = new TRUCE.Group();
 
 				const controller1 = renderer.xr.getController( 0 );
 				controller1.addEventListener( 'select', onSelect );

@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>three.js webgl - instancing test (single triangle)</title>
+	<title>Truce webgl - instancing test (single triangle)</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - instancing test (single triangle)">
+		<meta property="og:title" content="Truce webgl - instancing test (single triangle)">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_buffergeometry_instancing.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_buffergeometry_instancing.jpg">
 	<link type="text/css" rel="stylesheet" href="main.css">
 </head>
 <body>
 
 	<div id="container"></div>
 	<div id="info">
-		<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - instancing demo (single triangle)
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - instancing demo (single triangle)
 		<div id="notSupported" style="display:none">Sorry your graphics card + browser does not support hardware instancing</div>
 	</div>
 
@@ -73,14 +71,14 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"truce": "../build/three.module.js",
+				"truce": "../build/truce.module.js",
 				"truce/addons/": "./jsm/"
 			}
 		}
 	</script>
 
 	<script type="module">
-		import * as THREE from 'truce';
+		import * as TRUCE from 'truce';
 
 		import Stats from 'truce/addons/libs/stats.module.js';
 		import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -95,14 +93,14 @@
 
 			container = document.getElementById( 'container' );
 
-			camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 10 );
+			camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 10 );
 			camera.position.z = 2;
 
-			scene = new THREE.Scene();
+			scene = new TRUCE.Scene();
 
 			// geometry
 
-			const vector = new THREE.Vector4();
+			const vector = new TRUCE.Vector4();
 
 			const instances = 50000;
 
@@ -144,19 +142,19 @@
 
 			}
 
-			const geometry = new THREE.InstancedBufferGeometry();
+			const geometry = new TRUCE.InstancedBufferGeometry();
 			geometry.instanceCount = instances; // set so its initialized for dat.GUI, will be set in first draw otherwise
 
-			geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
+			geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
 
-			geometry.setAttribute( 'offset', new THREE.InstancedBufferAttribute( new Float32Array( offsets ), 3 ) );
-			geometry.setAttribute( 'color', new THREE.InstancedBufferAttribute( new Float32Array( colors ), 4 ) );
-			geometry.setAttribute( 'orientationStart', new THREE.InstancedBufferAttribute( new Float32Array( orientationsStart ), 4 ) );
-			geometry.setAttribute( 'orientationEnd', new THREE.InstancedBufferAttribute( new Float32Array( orientationsEnd ), 4 ) );
+			geometry.setAttribute( 'offset', new TRUCE.InstancedBufferAttribute( new Float32Array( offsets ), 3 ) );
+			geometry.setAttribute( 'color', new TRUCE.InstancedBufferAttribute( new Float32Array( colors ), 4 ) );
+			geometry.setAttribute( 'orientationStart', new TRUCE.InstancedBufferAttribute( new Float32Array( orientationsStart ), 4 ) );
+			geometry.setAttribute( 'orientationEnd', new TRUCE.InstancedBufferAttribute( new Float32Array( orientationsEnd ), 4 ) );
 
 			// material
 
-			const material = new THREE.RawShaderMaterial( {
+			const material = new TRUCE.RawShaderMaterial( {
 
 				uniforms: {
 					'time': { value: 1.0 },
@@ -164,7 +162,7 @@
 				},
 				vertexShader: document.getElementById( 'vertexShader' ).textContent,
 				fragmentShader: document.getElementById( 'fragmentShader' ).textContent,
-				side: THREE.DoubleSide,
+				side: TRUCE.DoubleSide,
 				forceSinglePass: true,
 				transparent: true
 
@@ -172,12 +170,12 @@
 
 			//
 
-			const mesh = new THREE.Mesh( geometry, material );
+			const mesh = new TRUCE.Mesh( geometry, material );
 			scene.add( mesh );
 
 			//
 
-			renderer = new THREE.WebGLRenderer();
+			renderer = new TRUCE.WebGLRenderer();
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setAnimationLoop( animate );

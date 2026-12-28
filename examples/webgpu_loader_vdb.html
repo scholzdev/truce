@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - loaders - VDB loader</title>
+		<title>Truce webgpu - loaders - VDB loader</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - loaders - VDB loader">
+		<meta property="og:title" content="Truce webgpu - loaders - VDB loader">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_loader_vdb.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_loader_vdb.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>OpenVDB / NanoVDB Loader</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>OpenVDB / NanoVDB Loader</span>
 			</div>
 
 			<small>
@@ -29,14 +27,14 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/",
 
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
+					"three": "../build/truce.webgpu.js",
+					"three/webgpu": "../build/truce.webgpu.js",
+					"three/tsl": "../build/truce.tsl.js",
 					"three/addons/": "./jsm/",
 					"three-vdb-loader": "https://cdn.jsdelivr.net/npm/three-vdb-loader@0.4.2/VDBLoader.js",
 					"three-vdb-loader/sequence": "https://cdn.jsdelivr.net/npm/three-vdb-loader@0.4.2/VDBSequenceLoader.js"
@@ -46,7 +44,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import {
 				Fn, If, Loop, Break, float, vec2, vec3, vec4, uniform, texture, texture3D,
 				agxToneMapping, saturation, hash, screenCoordinate, screenSize, cameraPosition, modelWorldMatrixInverse,
@@ -95,22 +93,22 @@
 
 			async function init() {
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x2b3a4a );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x2b3a4a );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 1000 );
 
 				controls = new OrbitControls( camera, renderer.domElement );
 				controls.autoRotate = true;
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 
 				gui = renderer.inspector.createParameters( 'Parameters' );
 				gui.add( parameters, 'model', Object.keys( models ) ).onChange( load );
@@ -149,7 +147,7 @@
 
 					const loaded = await new VDBSequenceLoader()
 						.setGridNames( [ 'density', 'temperature' ] )
-						.setTextureType( THREE.UnsignedByteType )
+						.setTextureType( TRUCE.UnsignedByteType )
 						.loadAsync( model.url, ( loaded, total ) => {
 
 							if ( id === generation ) status.textContent = loaded < total ? 'fetching frame ' + loaded + ' / ' + total : '';
@@ -192,21 +190,21 @@
 
 				extinction.value = model.extinction;
 
-				const center = density.bbox.getCenter( new THREE.Vector3() );
-				const size = density.bbox.getSize( new THREE.Vector3() ).addScalar( 1 );
+				const center = density.bbox.getCenter( new TRUCE.Vector3() );
+				const size = density.bbox.getSize( new TRUCE.Vector3() ).addScalar( 1 );
 
-				mesh = new THREE.Mesh( new THREE.BoxGeometry( 1, 1, 1 ), createMaterial( density, temperature, model ) );
+				mesh = new TRUCE.Mesh( new TRUCE.BoxGeometry( 1, 1, 1 ), createMaterial( density, temperature, model ) );
 				mesh.matrixAutoUpdate = false;
-				mesh.matrix.copy( density.transform ).multiply( new THREE.Matrix4().makeTranslation( center ).scale( size ) );
+				mesh.matrix.copy( density.transform ).multiply( new TRUCE.Matrix4().makeTranslation( center ).scale( size ) );
 				mesh.updateMatrixWorld( true );
 				mesh.zLayer = 0;
 				scene.add( mesh );
 
-				const box = new THREE.Box3().setFromObject( mesh );
-				const radius = box.getSize( new THREE.Vector3() ).length() / 2;
+				const box = new TRUCE.Box3().setFromObject( mesh );
+				const radius = box.getSize( new TRUCE.Vector3() ).length() / 2;
 
 				box.getCenter( controls.target );
-				camera.position.copy( controls.target ).add( new THREE.Vector3( 0, 0, radius / Math.sin( THREE.MathUtils.degToRad( camera.fov / 2 ) ) ) );
+				camera.position.copy( controls.target ).add( new TRUCE.Vector3( 0, 0, radius / Math.sin( TRUCE.MathUtils.degToRad( camera.fov / 2 ) ) ) );
 				camera.near = radius / 100;
 				camera.far = radius * 10;
 				camera.updateProjectionMatrix();
@@ -264,10 +262,10 @@
 
 					}
 
-					data[ i * 4 ] = THREE.DataUtils.toHalfFloat( Math.max( 0, 3.2406 * X - 1.5372 * Y - 0.4986 * Z ) );
-					data[ i * 4 + 1 ] = THREE.DataUtils.toHalfFloat( Math.max( 0, - 0.9689 * X + 1.8758 * Y + 0.0415 * Z ) );
-					data[ i * 4 + 2 ] = THREE.DataUtils.toHalfFloat( Math.max( 0, 0.0557 * X - 0.2040 * Y + 1.0570 * Z ) );
-					data[ i * 4 + 3 ] = THREE.DataUtils.toHalfFloat( 1 );
+					data[ i * 4 ] = TRUCE.DataUtils.toHalfFloat( Math.max( 0, 3.2406 * X - 1.5372 * Y - 0.4986 * Z ) );
+					data[ i * 4 + 1 ] = TRUCE.DataUtils.toHalfFloat( Math.max( 0, - 0.9689 * X + 1.8758 * Y + 0.0415 * Z ) );
+					data[ i * 4 + 2 ] = TRUCE.DataUtils.toHalfFloat( Math.max( 0, 0.0557 * X - 0.2040 * Y + 1.0570 * Z ) );
+					data[ i * 4 + 3 ] = TRUCE.DataUtils.toHalfFloat( 1 );
 
 				}
 
@@ -277,8 +275,8 @@
 
 			const BLACKBODY_MIN_K = 300, BLACKBODY_MAX_K = 2500;
 
-			const blackbodyMap = new THREE.DataTexture( blackbodyTable( BLACKBODY_MIN_K, BLACKBODY_MAX_K, 1024 ), 1024, 1, THREE.RGBAFormat, THREE.HalfFloatType );
-			blackbodyMap.minFilter = blackbodyMap.magFilter = THREE.LinearFilter;
+			const blackbodyMap = new TRUCE.DataTexture( blackbodyTable( BLACKBODY_MIN_K, BLACKBODY_MAX_K, 1024 ), 1024, 1, TRUCE.RGBAFormat, TRUCE.HalfFloatType );
+			blackbodyMap.minFilter = blackbodyMap.magFilter = TRUCE.LinearFilter;
 			blackbodyMap.needsUpdate = true;
 
 			// Emission and absorption through the soot, as a fluid simulator's volume renderer does it:
@@ -294,7 +292,7 @@
 				const ambientLight = vec3( 0.4, 0.42, 0.46 );
 
 				// Byte textures hold the grids normalized to their value ranges; the temperature also goes to kelvin.
-				const range = ( grid, scale = 1 ) => grid.texture.type === THREE.UnsignedByteType
+				const range = ( grid, scale = 1 ) => grid.texture.type === TRUCE.UnsignedByteType
 					? vec2( ( grid.valueRange.y - grid.valueRange.x ) * scale, grid.valueRange.x * scale )
 					: vec2( scale, 0 );
 
@@ -390,16 +388,16 @@
 
 				} );
 
-				const material = new THREE.NodeMaterial();
+				const material = new TRUCE.NodeMaterial();
 				material.colorNode = fire();
-				material.side = THREE.BackSide;
+				material.side = TRUCE.BackSide;
 				material.transparent = true;
 				material.depthWrite = false;
-				material.blending = THREE.CustomBlending;
-				material.blendSrc = THREE.OneFactor;
-				material.blendDst = THREE.OneMinusSrcAlphaFactor;
-				material.blendSrcAlpha = THREE.OneFactor;
-				material.blendDstAlpha = THREE.OneMinusSrcAlphaFactor;
+				material.blending = TRUCE.CustomBlending;
+				material.blendSrc = TRUCE.OneFactor;
+				material.blendDst = TRUCE.OneMinusSrcAlphaFactor;
+				material.blendSrcAlpha = TRUCE.OneFactor;
+				material.blendDstAlpha = TRUCE.OneMinusSrcAlphaFactor;
 
 				material.userData.textures = [ density.texture, temperature.texture ];
 

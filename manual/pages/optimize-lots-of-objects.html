@@ -3,9 +3,7 @@
     <title>Optimize Lots of Objects</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Optimize Lots of Objects">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Optimize Lots of Objects">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,11 +24,11 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>This article is part of a series of articles about three.js. The first article
-is <a href="fundamentals.html">three.js fundamentals</a>. If you haven't read that
-yet and you're new to three.js you might want to consider starting there. </p>
-<p>There are many ways to optimize things for three.js. One way is often referred
-to as <em>merging geometry</em>. Every <a href="/docs/#api/en/objects/Mesh"><code class="notranslate" translate="no">Mesh</code></a> you create and three.js represents 1 or
+          <p>This article is part of a series of articles about Truce. The first article
+is <a href="fundamentals.html">Truce fundamentals</a>. If you haven't read that
+yet and you're new to Truce you might want to consider starting there. </p>
+<p>There are many ways to optimize things for Truce. One way is often referred
+to as <em>merging geometry</em>. Every <a href="/docs/#api/en/objects/Mesh"><code class="notranslate" translate="no">Mesh</code></a> you create and Truce represents 1 or
 more requests by the system to draw something. Drawing 2 things has more
 overhead than drawing 1 even if the results are the same so one way to optimize
 is to merge meshes.</p>
@@ -152,9 +150,9 @@ function hsl(h, s, l) {
   .then(drawData);
 </pre>
 <p>Gives us this result</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/gpw-data-viewer.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/gpw-data-viewer.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/gpw-data-viewer.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/gpw-data-viewer.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -163,15 +161,15 @@ function hsl(h, s, l) {
 demand</a> We'll make one box per data in the
 file.</p>
 <p>First let's make a simple sphere with a texture of the world. Here's the texture</p>
-<div class="threejs_center"><img src="../examples/resources/images/world.jpg" style="width: 600px"></div>
+<div class="truce_center"><img src="../examples/resources/images/world.jpg" style="width: 600px"></div>
 
 <p>And the code to set it up.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">{
-  const loader = new THREE.TextureLoader();
+  const loader = new TRUCE.TextureLoader();
   const texture = loader.load('resources/images/world.jpg', render);
-  const geometry = new THREE.SphereGeometry(1, 64, 32);
-  const material = new THREE.MeshBasicMaterial({map: texture});
-  scene.add(new THREE.Mesh(geometry, material));
+  const geometry = new TRUCE.SphereGeometry(1, 64, 32);
+  const material = new TRUCE.MeshBasicMaterial({map: texture});
+  scene.add(new TRUCE.Mesh(geometry, material));
 }
 </pre>
 <p>Notice the call to <code class="notranslate" translate="no">render</code> when the texture has finished loading. We need this
@@ -187,19 +185,19 @@ make a box per data point.</p>
   const boxWidth = 1;
   const boxHeight = 1;
   const boxDepth = 1;
-  const geometry = new THREE.BoxGeometry(boxWidth, boxHeight, boxDepth);
+  const geometry = new TRUCE.BoxGeometry(boxWidth, boxHeight, boxDepth);
   // make it so it scales away from the positive Z axis
-  geometry.applyMatrix4(new THREE.Matrix4().makeTranslation(0, 0, 0.5));
+  geometry.applyMatrix4(new TRUCE.Matrix4().makeTranslation(0, 0, 0.5));
 
   // these helpers will make it easy to position the boxes
   // We can rotate the lon helper on its Y axis to the longitude
-  const lonHelper = new THREE.Object3D();
+  const lonHelper = new TRUCE.Object3D();
   scene.add(lonHelper);
   // We rotate the latHelper on its X axis to the latitude
-  const latHelper = new THREE.Object3D();
+  const latHelper = new TRUCE.Object3D();
   lonHelper.add(latHelper);
   // The position helper moves the object to the edge of the sphere
-  const positionHelper = new THREE.Object3D();
+  const positionHelper = new TRUCE.Object3D();
   positionHelper.position.z = 1;
   latHelper.add(positionHelper);
 
@@ -211,24 +209,24 @@ make a box per data point.</p>
         return;
       }
       const amount = (value - min) / range;
-      const material = new THREE.MeshBasicMaterial();
-      const hue = THREE.MathUtils.lerp(0.7, 0.3, amount);
+      const material = new TRUCE.MeshBasicMaterial();
+      const hue = TRUCE.MathUtils.lerp(0.7, 0.3, amount);
       const saturation = 1;
-      const lightness = THREE.MathUtils.lerp(0.1, 1.0, amount);
+      const lightness = TRUCE.MathUtils.lerp(0.1, 1.0, amount);
       material.color.setHSL(hue, saturation, lightness);
-      const mesh = new THREE.Mesh(geometry, material);
+      const mesh = new TRUCE.Mesh(geometry, material);
       scene.add(mesh);
 
       // adjust the helpers to point to the latitude and longitude
-      lonHelper.rotation.y = THREE.MathUtils.degToRad(lonNdx + file.xllcorner) + lonFudge;
-      latHelper.rotation.x = THREE.MathUtils.degToRad(latNdx + file.yllcorner) + latFudge;
+      lonHelper.rotation.y = TRUCE.MathUtils.degToRad(lonNdx + file.xllcorner) + lonFudge;
+      latHelper.rotation.x = TRUCE.MathUtils.degToRad(latNdx + file.yllcorner) + latFudge;
 
       // use the world matrix of the position helper to
       // position this mesh.
       positionHelper.updateWorldMatrix(true, false);
       mesh.applyMatrix4(positionHelper.matrixWorld);
 
-      mesh.scale.set(0.005, 0.005, THREE.MathUtils.lerp(0.01, 0.5, amount));
+      mesh.scale.set(0.005, 0.005, TRUCE.MathUtils.lerp(0.01, 0.5, amount));
     });
   });
 }
@@ -247,7 +245,7 @@ didn't do this it would scale from the center but we want them to grow away from
   </div>
 </div>
 
-<p>Of course we could also solve that by parenting the box to more <a href="/docs/#api/en/core/Object3D"><code class="notranslate" translate="no">THREE.Object3D</code></a>
+<p>Of course we could also solve that by parenting the box to more <a href="/docs/#api/en/core/Object3D"><code class="notranslate" translate="no">TRUCE.Object3D</code></a>
 objects like we covered in <a href="scenegraph.html">scene graphs</a> but the more
 nodes we add to a scene graph the slower it gets.</p>
 <p>We also setup this small hierarchy of nodes of <code class="notranslate" translate="no">lonHelper</code>, <code class="notranslate" translate="no">latHelper</code>, and
@@ -273,7 +271,7 @@ Finally we scale the mesh at its new position.</p>
 <p>There are up to 360x145 boxes we're going to create. That's up to 52000 boxes.
 Because some data points are marked as "NO_DATA" the actual number of boxes
 we're going to create is around 19000. If we added 3 extra helper objects per
-box that would be nearly 80000 scene graph nodes that THREE.js would have to
+box that would be nearly 80000 scene graph nodes that Truce would have to
 compute positions for. By instead using one set of helpers to just position the
 meshes we save around 60000 operations.</p>
 <p>A note about <code class="notranslate" translate="no">lonFudge</code> and <code class="notranslate" translate="no">latFudge</code>. <code class="notranslate" translate="no">lonFudge</code> is π/2 which is a quarter of a turn.
@@ -289,9 +287,9 @@ with the texture.</p>
 +  .then(render);
 </pre><p>Once the data has finished loading and parsing then we need to render at least
 once since we're <a href="rendering-on-demand.html">rendering on demand</a>.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lots-of-objects-slow.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lots-of-objects-slow.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lots-of-objects-slow.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lots-of-objects-slow.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -300,10 +298,10 @@ notice it's slow.</p>
 <p>We can check the framerate by <a href="debugging-javascript.html">opening the
 devtools</a> and turning on the browser's frame
 rate meter.</p>
-<div class="threejs_center"><img src="../resources/images/bring-up-fps-meter.gif"></div>
+<div class="truce_center"><img src="../resources/images/bring-up-fps-meter.gif"></div>
 
 <p>On my machine I see a framerate under 20fps.</p>
-<div class="threejs_center"><img src="../resources/images/fps-meter.gif"></div>
+<div class="truce_center"><img src="../resources/images/fps-meter.gif"></div>
 
 <p>That doesn't feel very good to me and I suspect many people have slower machines
 which would make it even worse. We'd better look into optimizing.</p>
@@ -319,23 +317,23 @@ geometry we'd remove 18999 operations.</p>
 -  const boxWidth = 1;
 -  const boxHeight = 1;
 -  const boxDepth = 1;
--  const geometry = new THREE.BoxGeometry(boxWidth, boxHeight, boxDepth);
+-  const geometry = new TRUCE.BoxGeometry(boxWidth, boxHeight, boxDepth);
 -  // make it so it scales away from the positive Z axis
--  geometry.applyMatrix4(new THREE.Matrix4().makeTranslation(0, 0, 0.5));
+-  geometry.applyMatrix4(new TRUCE.Matrix4().makeTranslation(0, 0, 0.5));
 
   // these helpers will make it easy to position the boxes
   // We can rotate the lon helper on its Y axis to the longitude
-  const lonHelper = new THREE.Object3D();
+  const lonHelper = new TRUCE.Object3D();
   scene.add(lonHelper);
   // We rotate the latHelper on its X axis to the latitude
-  const latHelper = new THREE.Object3D();
+  const latHelper = new TRUCE.Object3D();
   lonHelper.add(latHelper);
   // The position helper moves the object to the edge of the sphere
-  const positionHelper = new THREE.Object3D();
+  const positionHelper = new TRUCE.Object3D();
   positionHelper.position.z = 1;
   latHelper.add(positionHelper);
 +  // Used to move the center of the box so it scales from the position Z axis
-+  const originHelper = new THREE.Object3D();
++  const originHelper = new TRUCE.Object3D();
 +  originHelper.position.z = 0.5;
 +  positionHelper.add(originHelper);
 
@@ -349,33 +347,33 @@ geometry we'd remove 18999 operations.</p>
       }
       const amount = (value - min) / range;
 
--      const material = new THREE.MeshBasicMaterial();
--      const hue = THREE.MathUtils.lerp(0.7, 0.3, amount);
+-      const material = new TRUCE.MeshBasicMaterial();
+-      const hue = TRUCE.MathUtils.lerp(0.7, 0.3, amount);
 -      const saturation = 1;
--      const lightness = THREE.MathUtils.lerp(0.1, 1.0, amount);
+-      const lightness = TRUCE.MathUtils.lerp(0.1, 1.0, amount);
 -      material.color.setHSL(hue, saturation, lightness);
--      const mesh = new THREE.Mesh(geometry, material);
+-      const mesh = new TRUCE.Mesh(geometry, material);
 -      scene.add(mesh);
 
 +      const boxWidth = 1;
 +      const boxHeight = 1;
 +      const boxDepth = 1;
-+      const geometry = new THREE.BoxGeometry(boxWidth, boxHeight, boxDepth);
++      const geometry = new TRUCE.BoxGeometry(boxWidth, boxHeight, boxDepth);
 
       // adjust the helpers to point to the latitude and longitude
-      lonHelper.rotation.y = THREE.MathUtils.degToRad(lonNdx + file.xllcorner) + lonFudge;
-      latHelper.rotation.x = THREE.MathUtils.degToRad(latNdx + file.yllcorner) + latFudge;
+      lonHelper.rotation.y = TRUCE.MathUtils.degToRad(lonNdx + file.xllcorner) + lonFudge;
+      latHelper.rotation.x = TRUCE.MathUtils.degToRad(latNdx + file.yllcorner) + latFudge;
 
 -      // use the world matrix of the position helper to
 -      // position this mesh.
 -      positionHelper.updateWorldMatrix(true, false);
 -      mesh.applyMatrix4(positionHelper.matrixWorld);
 -
--      mesh.scale.set(0.005, 0.005, THREE.MathUtils.lerp(0.01, 0.5, amount));
+-      mesh.scale.set(0.005, 0.005, TRUCE.MathUtils.lerp(0.01, 0.5, amount));
 
 +      // use the world matrix of the origin helper to
 +      // position this geometry
-+      positionHelper.scale.set(0.005, 0.005, THREE.MathUtils.lerp(0.01, 0.5, amount));
++      positionHelper.scale.set(0.005, 0.005, TRUCE.MathUtils.lerp(0.01, 0.5, amount));
 +      originHelper.updateWorldMatrix(true, false);
 +      geometry.applyMatrix4(originHelper.matrixWorld);
 +
@@ -385,8 +383,8 @@ geometry we'd remove 18999 operations.</p>
 
 +  const mergedGeometry = BufferGeometryUtils.mergeGeometries(
 +      geometries, false);
-+  const material = new THREE.MeshBasicMaterial({color:'red'});
-+  const mesh = new THREE.Mesh(mergedGeometry, material);
++  const material = new TRUCE.MeshBasicMaterial({color:'red'});
++  const mesh = new TRUCE.Mesh(mergedGeometry, material);
 +  scene.add(mesh);
 
 }
@@ -403,9 +401,9 @@ them into a single mesh.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as BufferGeometryUtils from 'truce/addons/utils/BufferGeometryUtils.js';
 </pre>
 <p>And now, at least on my machine, I get 60 frames per second</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lots-of-objects-merged.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lots-of-objects-merged.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lots-of-objects-merged.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lots-of-objects-merged.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -414,7 +412,7 @@ only get one color where as before we had a different color on each box. We can
 fix that by using vertex colors.</p>
 <p>Vertex colors add a color per vertex. By setting all the colors of each vertex
 of each box to specific colors every box will have a different color.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const color = new THREE.Color();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const color = new TRUCE.Color();
 
 const lonFudge = Math.PI * .5;
 const latFudge = Math.PI * -0.135;
@@ -429,22 +427,22 @@ data.forEach((row, latNdx) =&gt; {
     const boxWidth = 1;
     const boxHeight = 1;
     const boxDepth = 1;
-    const geometry = new THREE.BoxGeometry(boxWidth, boxHeight, boxDepth);
+    const geometry = new TRUCE.BoxGeometry(boxWidth, boxHeight, boxDepth);
 
     // adjust the helpers to point to the latitude and longitude
-    lonHelper.rotation.y = THREE.MathUtils.degToRad(lonNdx + file.xllcorner) + lonFudge;
-    latHelper.rotation.x = THREE.MathUtils.degToRad(latNdx + file.yllcorner) + latFudge;
+    lonHelper.rotation.y = TRUCE.MathUtils.degToRad(lonNdx + file.xllcorner) + lonFudge;
+    latHelper.rotation.x = TRUCE.MathUtils.degToRad(latNdx + file.yllcorner) + latFudge;
 
     // use the world matrix of the origin helper to
     // position this geometry
-    positionHelper.scale.set(0.005, 0.005, THREE.MathUtils.lerp(0.01, 0.5, amount));
+    positionHelper.scale.set(0.005, 0.005, TRUCE.MathUtils.lerp(0.01, 0.5, amount));
     originHelper.updateWorldMatrix(true, false);
     geometry.applyMatrix4(originHelper.matrixWorld);
 
 +    // compute a color
-+    const hue = THREE.MathUtils.lerp(0.7, 0.3, amount);
++    const hue = TRUCE.MathUtils.lerp(0.7, 0.3, amount);
 +    const saturation = 1;
-+    const lightness = THREE.MathUtils.lerp(0.4, 1.0, amount);
++    const lightness = TRUCE.MathUtils.lerp(0.4, 1.0, amount);
 +    color.setHSL(hue, saturation, lightness);
 +    // get the colors as an array of values from 0 to 255
 +    const rgb = color.toArray().map(v =&gt; v * 255);
@@ -460,7 +458,7 @@ data.forEach((row, latNdx) =&gt; {
 +    });
 +
 +    const normalized = true;
-+    const colorAttrib = new THREE.BufferAttribute(colors, itemSize, normalized);
++    const colorAttrib = new TRUCE.BufferAttribute(colors, itemSize, normalized);
 +    geometry.setAttribute('color', colorAttrib);
 
     geometries.push(geometry);
@@ -470,20 +468,20 @@ data.forEach((row, latNdx) =&gt; {
 <p>The code above looks up the number or vertices needed by getting the <code class="notranslate" translate="no">position</code>
 attribute from the geometry. We then create a <code class="notranslate" translate="no">Uint8Array</code> to put the colors in.
 It then adds that as an attribute by calling <code class="notranslate" translate="no">geometry.setAttribute</code>.</p>
-<p>Lastly we need to tell three.js to use the vertex colors. </p>
+<p>Lastly we need to tell Truce to use the vertex colors. </p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const mergedGeometry = BufferGeometryUtils.mergeGeometries(
     geometries, false);
--const material = new THREE.MeshBasicMaterial({color:'red'});
-+const material = new THREE.MeshBasicMaterial({
+-const material = new TRUCE.MeshBasicMaterial({color:'red'});
++const material = new TRUCE.MeshBasicMaterial({
 +  vertexColors: true,
 +});
-const mesh = new THREE.Mesh(mergedGeometry, material);
+const mesh = new TRUCE.Mesh(mergedGeometry, material);
 scene.add(mesh);
 </pre>
 <p>And with that we get our colors back</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lots-of-objects-merged-vertexcolors.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lots-of-objects-merged-vertexcolors.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lots-of-objects-merged-vertexcolors.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lots-of-objects-merged-vertexcolors.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -498,7 +496,7 @@ to move any part that was previously separate. Depending on our use case
 though there are creative solutions. We'll explore one in
 <a href="optimize-lots-of-objects-animated.html">another article</a>.</p>
 <p><canvas id="c"></canvas></p>
-<script type="module" src="../resources/threejs-lots-of-objects.js"></script>
+<script type="module" src="../resources/truce-lots-of-objects.js"></script>
         </div>
       </div>
     </div>

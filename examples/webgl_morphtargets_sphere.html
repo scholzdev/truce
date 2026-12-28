@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - morph targets - sphere</title>
+		<title>Truce webgl - morph targets - sphere</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - morph targets - sphere">
+		<meta property="og:title" content="Truce webgl - morph targets - sphere">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_morphtargets_sphere.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_morphtargets_sphere.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - WebGL morph target example
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - WebGL morph target example
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
@@ -46,23 +44,23 @@
 
 				const container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.2, 100 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.2, 100 );
 				camera.position.set( 0, 5, 5 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				const light1 = new THREE.PointLight( 0xff2200, 50000 );
+				const light1 = new TRUCE.PointLight( 0xff2200, 50000 );
 				light1.position.set( 100, 100, 100 );
 				scene.add( light1 );
 
-				const light2 = new THREE.PointLight( 0x22ff00, 10000 );
+				const light2 = new TRUCE.PointLight( 0x22ff00, 10000 );
 				light2.position.set( - 100, - 100, - 100 );
 				scene.add( light2 );
 
-				scene.add( new THREE.AmbientLight( 0x111111 ) );
+				scene.add( new TRUCE.AmbientLight( 0x111111 ) );
 
 				const loader = new GLTFLoader();
 				loader.load( 'models/gltf/AnimatedMorphSphere/glTF/AnimatedMorphSphere.gltf', function ( gltf ) {
@@ -73,14 +71,14 @@
 
 					//
 
-					const pointsMaterial = new THREE.PointsMaterial( {
+					const pointsMaterial = new TRUCE.PointsMaterial( {
 						size: 10,
 						sizeAttenuation: false,
-						map: new THREE.TextureLoader().load( 'textures/sprites/disc.png' ),
+						map: new TRUCE.TextureLoader().load( 'textures/sprites/disc.png' ),
 						alphaTest: 0.5
 					} );
 
-					const points = new THREE.Points( mesh.geometry, pointsMaterial );
+					const points = new TRUCE.Points( mesh.geometry, pointsMaterial );
 					points.morphTargetInfluences = mesh.morphTargetInfluences;
 					points.morphTargetDictionary = mesh.morphTargetDictionary;
 					mesh.add( points );
@@ -89,7 +87,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

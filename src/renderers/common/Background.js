@@ -162,7 +162,7 @@ class Background extends DataMap {
 
 		} else {
 
-			throw new Error( 'THREE.Renderer: Unsupported background of the scene. scene.background must be a Color, a Texture or a CubeTexture, scene.backgroundNode a node.' );
+			throw new Error( 'TRUCE.Renderer: Unsupported background of the scene. scene.background must be a Color, a Texture or a CubeTexture, scene.backgroundNode a node.' );
 
 		}
 

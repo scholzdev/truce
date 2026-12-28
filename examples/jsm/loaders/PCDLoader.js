@@ -30,7 +30,7 @@ import {
  * ```
  *
  * @augments Loader
- * @three_import import { PCDLoader } from 'truce/addons/loaders/PCDLoader.js';
+ * @truce_import import { PCDLoader } from 'truce/addons/loaders/PCDLoader.js';
  */
 class PCDLoader extends Loader {
 
@@ -190,8 +190,8 @@ class PCDLoader extends Loader {
 				if ( ctrl < ( 1 << 5 ) ) {
 
 					ctrl ++;
-					if ( outPtr + ctrl > outLength ) throw new Error( 'THREE.PCDLoader: Output buffer is not large enough' );
-					if ( inPtr + ctrl > inLength ) throw new Error( 'THREE.PCDLoader: Invalid compressed data' );
+					if ( outPtr + ctrl > outLength ) throw new Error( 'TRUCE.PCDLoader: Output buffer is not large enough' );
+					if ( inPtr + ctrl > inLength ) throw new Error( 'TRUCE.PCDLoader: Invalid compressed data' );
 					do {
 
 						outData[ outPtr ++ ] = inData[ inPtr ++ ];
@@ -202,18 +202,18 @@ class PCDLoader extends Loader {
 
 					len = ctrl >> 5;
 					ref = outPtr - ( ( ctrl & 0x1f ) << 8 ) - 1;
-					if ( inPtr >= inLength ) throw new Error( 'THREE.PCDLoader: Invalid compressed data' );
+					if ( inPtr >= inLength ) throw new Error( 'TRUCE.PCDLoader: Invalid compressed data' );
 					if ( len === 7 ) {
 
 						len += inData[ inPtr ++ ];
-						if ( inPtr >= inLength ) throw new Error( 'THREE.PCDLoader: Invalid compressed data' );
+						if ( inPtr >= inLength ) throw new Error( 'TRUCE.PCDLoader: Invalid compressed data' );
 
 					}
 
 					ref -= inData[ inPtr ++ ];
-					if ( outPtr + len + 2 > outLength ) throw new Error( 'THREE.PCDLoader: Output buffer is not large enough' );
-					if ( ref < 0 ) throw new Error( 'THREE.PCDLoader: Invalid compressed data' );
-					if ( ref >= outPtr ) throw new Error( 'THREE.PCDLoader: Invalid compressed data' );
+					if ( outPtr + len + 2 > outLength ) throw new Error( 'TRUCE.PCDLoader: Output buffer is not large enough' );
+					if ( ref < 0 ) throw new Error( 'TRUCE.PCDLoader: Invalid compressed data' );
+					if ( ref >= outPtr ) throw new Error( 'TRUCE.PCDLoader: Invalid compressed data' );
 					do {
 
 						outData[ outPtr ++ ] = outData[ ref ++ ];

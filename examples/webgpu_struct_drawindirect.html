@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - struct drawIndirect</title>
+		<title>Truce webgpu - struct drawIndirect</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - struct drawIndirect">
+		<meta property="og:title" content="Truce webgpu - struct drawIndirect">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_struct_drawindirect.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_struct_drawindirect.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Draw Indirect</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Draw Indirect</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { struct, storageStruct, sin, cross, normalize, abs, mix, Fn, vec4, max, pow, time, varyingProperty, attribute, uint, atomicStore } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -53,8 +51,8 @@
 			}
 
 
-			const renderer = new THREE.WebGPURenderer( { antialias: true } );
-			renderer.outputColorSpace = THREE.SRGBColorSpace;
+			const renderer = new TRUCE.WebGPURenderer( { antialias: true } );
+			renderer.outputColorSpace = TRUCE.SRGBColorSpace;
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setClearColor( 0x000000 );
@@ -63,10 +61,10 @@
 
 			const aspect = window.innerWidth / window.innerHeight;
 
-			const camera = new THREE.PerspectiveCamera( 50.0, aspect, 0.1, 10000 );
-			const scene = new THREE.Scene();
+			const camera = new TRUCE.PerspectiveCamera( 50.0, aspect, 0.1, 10000 );
+			const scene = new TRUCE.Scene();
 
-			scene.background = new THREE.Color( 0x00001f );
+			scene.background = new TRUCE.Color( 0x00001f );
 			camera.position.set( 1, 1, 1 );
 			const controls = new OrbitControls( camera, renderer.domElement );
 
@@ -80,7 +78,7 @@
 
 				// geometry
 
-				const vector = new THREE.Vector4();
+				const vector = new TRUCE.Vector4();
 
 				const instances = 100000;
 
@@ -122,16 +120,16 @@
 
 				}
 
-				const geometry = new THREE.InstancedBufferGeometry();
+				const geometry = new TRUCE.InstancedBufferGeometry();
 				geometry.instanceCount = instances;
 
-				geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'offset', new THREE.InstancedBufferAttribute( new Float32Array( offsets ), 3 ) );
-				geometry.setAttribute( 'color', new THREE.InstancedBufferAttribute( new Float32Array( colors ), 4 ) );
-				geometry.setAttribute( 'orientationStart', new THREE.InstancedBufferAttribute( new Float32Array( orientationsStart ), 4 ) );
-				geometry.setAttribute( 'orientationEnd', new THREE.InstancedBufferAttribute( new Float32Array( orientationsEnd ), 4 ) );
+				geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'offset', new TRUCE.InstancedBufferAttribute( new Float32Array( offsets ), 3 ) );
+				geometry.setAttribute( 'color', new TRUCE.InstancedBufferAttribute( new Float32Array( colors ), 4 ) );
+				geometry.setAttribute( 'orientationStart', new TRUCE.InstancedBufferAttribute( new Float32Array( orientationsStart ), 4 ) );
+				geometry.setAttribute( 'orientationEnd', new TRUCE.InstancedBufferAttribute( new Float32Array( orientationsEnd ), 4 ) );
 
-				const drawBuffer = new THREE.IndirectStorageBufferAttribute( new Uint32Array( 5 ), 5 );
+				const drawBuffer = new TRUCE.IndirectStorageBufferAttribute( new Uint32Array( 5 ), 5 );
 				geometry.setIndirect( drawBuffer );
 
 				const drawBufferStruct = struct( {
@@ -209,8 +207,8 @@
 
 				} )();
 
-				const material = new THREE.MeshBasicNodeMaterial( {
-					side: THREE.DoubleSide,
+				const material = new TRUCE.MeshBasicNodeMaterial( {
+					side: TRUCE.DoubleSide,
 					forceSinglePass: true,
 					transparent: true
 				} );
@@ -218,7 +216,7 @@
 				material.positionNode = positionFn;
 				material.fragmentNode = fragmentFn;
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.zLayer = 0;
 				scene.add( mesh );
 

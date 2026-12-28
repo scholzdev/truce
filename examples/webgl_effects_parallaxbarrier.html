@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - effects - parallax barrier</title>
+		<title>Truce webgl - effects - parallax barrier</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - effects - parallax barrier">
+		<meta property="og:title" content="Truce webgl - effects - parallax barrier">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_effects_parallaxbarrier.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_effects_parallaxbarrier.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - effects - parallax barrier<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - effects - parallax barrier<br/>
 			skybox by <a href="https://www.pauldebevec.com/" target="_blank" rel="noopener">Paul Debevec</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { ParallaxBarrierEffect } from 'truce/addons/effects/ParallaxBarrierEffect.js';
 
@@ -51,7 +49,7 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.01, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.01, 100 );
 				camera.position.z = 3;
 
 				const path = 'textures/cube/pisa/';
@@ -62,17 +60,17 @@
 					path + 'pz' + format, path + 'nz' + format
 				];
 
-				const textureCube = new THREE.CubeTextureLoader().load( urls );
+				const textureCube = new TRUCE.CubeTextureLoader().load( urls );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.background = textureCube;
 
-				const geometry = new THREE.SphereGeometry( 0.1, 32, 16 );
-				const material = new THREE.MeshBasicMaterial( { color: 0xffffff, envMap: textureCube } );
+				const geometry = new TRUCE.SphereGeometry( 0.1, 32, 16 );
+				const material = new TRUCE.MeshBasicMaterial( { color: 0xffffff, envMap: textureCube } );
 
 				for ( let i = 0; i < 500; i ++ ) {
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 
 					mesh.position.x = Math.random() * 10 - 5;
 					mesh.position.y = Math.random() * 10 - 5;
@@ -88,7 +86,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setAnimationLoop( animate );
 				container.appendChild( renderer.domElement );

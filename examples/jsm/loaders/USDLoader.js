@@ -22,7 +22,7 @@ import { USDComposer } from './usd/USDComposer.js';
  * ```
  *
  * @augments Loader
- * @three_import import { USDLoader } from 'truce/addons/loaders/USDLoader.js';
+ * @truce_import import { USDLoader } from 'truce/addons/loaders/USDLoader.js';
  */
 class USDLoader extends Loader {
 
@@ -281,7 +281,7 @@ class USDLoader extends Loader {
 
 			if ( ! file ) {
 
-				throw new Error( 'THREE.USDLoader: Invalid USDZ package. The first ZIP entry must be a USD layer (.usd/.usda/.usdc).' );
+				throw new Error( 'TRUCE.USDLoader: Invalid USDZ package. The first ZIP entry must be a USD layer (.usd/.usda/.usdc).' );
 
 			}
 
@@ -292,7 +292,7 @@ class USDLoader extends Loader {
 			const data = assets[ filename ];
 			if ( ! data ) {
 
-				throw new Error( 'THREE.USDLoader: Failed to parse root layer "' + filename + '".' );
+				throw new Error( 'TRUCE.USDLoader: Failed to parse root layer "' + filename + '".' );
 
 			}
 

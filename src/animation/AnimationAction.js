@@ -16,7 +16,7 @@ function checkTrack( track ) {
 
 	const mistake = track._findMistake();
 
-	if ( mistake !== null ) throw new Error( `THREE.KeyframeTrack: ${ mistake }` );
+	if ( mistake !== null ) throw new Error( `TRUCE.KeyframeTrack: ${ mistake }` );
 
 	_checkedTracks.add( track );
 
@@ -133,7 +133,7 @@ class AnimationAction {
 		 * Can be set via {@link AnimationAction#setLoop}.
 		 *
 		 * Setting this number has no effect if {@link AnimationAction#loop} is set to
-		 * `THREE:LoopOnce`.
+		 * `TRUCE:LoopOnce`.
 		 *
 		 * @type {number}
 		 * @default Infinity

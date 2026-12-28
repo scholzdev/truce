@@ -118,7 +118,7 @@ function checkNode( scene, property ) {
 
 	if ( node.isNode === true ) return node;
 
-	throw new Error( `THREE.Renderer: scene.${ property } must be a node.` );
+	throw new Error( `TRUCE.Renderer: scene.${ property } must be a node.` );
 
 }
 
@@ -728,7 +728,7 @@ class NodeManager extends DataMap {
 
 						} else if ( background.isColor !== true ) {
 
-							throw new Error( 'THREE.Renderer: Unsupported scene.background. It must be a Color, a Texture or a CubeTexture. A node belongs to scene.backgroundNode.' );
+							throw new Error( 'TRUCE.Renderer: Unsupported scene.background. It must be a Color, a Texture or a CubeTexture. A node belongs to scene.backgroundNode.' );
 
 						}
 
@@ -832,7 +832,7 @@ class NodeManager extends DataMap {
 
 					} else {
 
-						throw new Error( 'THREE.Renderer: Unsupported scene.fog. It must be a Fog or a FogExp2. A node belongs to scene.fogNode.' );
+						throw new Error( 'TRUCE.Renderer: Unsupported scene.fog. It must be a Fog or a FogExp2. A node belongs to scene.fogNode.' );
 
 					}
 
@@ -879,7 +879,7 @@ class NodeManager extends DataMap {
 
 					} else {
 
-						throw new Error( 'THREE.Renderer: Unsupported scene.environment. It must be a Texture or a CubeTexture. A node belongs to scene.environmentNode.' );
+						throw new Error( 'TRUCE.Renderer: Unsupported scene.environment. It must be a Texture or a CubeTexture. A node belongs to scene.environmentNode.' );
 
 					}
 

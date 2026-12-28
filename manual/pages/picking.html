@@ -3,9 +3,7 @@
     <title>Picking</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Picking">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Picking">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -30,7 +28,7 @@
 <p>Probably the most common way of <em>picking</em> is by doing raycasting which means to <em>cast</em> a ray from the mouse through the frustum of the scene and computing which objects that ray intersects. Conceptually it's very simple.</p>
 <p>First we'd take the position of the mouse. We'd convert that into world space by applying the camera's projection and orientation. We'd compute a ray from the near plane of the camera's frustum to the far plane. Then, for every triangle of every object in the scene we'd check if that ray intersects that triangle. If your scene has 1000 objects and each object has 1000 triangles then 1 million triangles will need to be checked.</p>
 <p>A few optimizations would include first checking if the ray intersects with an object's bounding sphere or bounding box, the sphere or box that contains the entire object. If the ray doesn't intersect one of those then we don't have to check the triangles of that object.</p>
-<p>THREE.js provides a <code class="notranslate" translate="no">RayCaster</code> class that does exactly this.</p>
+<p>Truce provides a <code class="notranslate" translate="no">RayCaster</code> class that does exactly this.</p>
 <p>Let's make a scene with a 100 objects and try picking them. We'll
 start with an example from <a href="responsive.html">the article on responsive pages</a></p>
 <p>A few changes</p>
@@ -39,15 +37,15 @@ start with an example from <a href="responsive.html">the article on responsive p
 const aspect = 2;  // the canvas default
 const near = 0.1;
 *const far = 200;
-const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+const camera = new TRUCE.PerspectiveCamera(fov, aspect, near, far);
 *camera.position.z = 30;
 
-const scene = new THREE.Scene();
-+scene.background = new THREE.Color('white');
+const scene = new TRUCE.Scene();
++scene.background = new TRUCE.Color('white');
 
 +// put the camera on a pole (parent it to an object)
 +// so we can spin the pole to move the camera around the scene
-+const cameraPole = new THREE.Object3D();
++const cameraPole = new TRUCE.Object3D();
 +scene.add(cameraPole);
 +cameraPole.add(camera);
 </pre>
@@ -63,7 +61,7 @@ and scales.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const boxWidth = 1;
 const boxHeight = 1;
 const boxDepth = 1;
-const geometry = new THREE.BoxGeometry(boxWidth, boxHeight, boxDepth);
+const geometry = new TRUCE.BoxGeometry(boxWidth, boxHeight, boxDepth);
 
 function rand(min, max) {
   if (max === undefined) {
@@ -79,11 +77,11 @@ function randomColor() {
 
 const numObjects = 100;
 for (let i = 0; i &lt; numObjects; ++i) {
-  const material = new THREE.MeshPhongMaterial({
+  const material = new TRUCE.MeshPhongMaterial({
     color: randomColor(),
   });
 
-  const cube = new THREE.Mesh(geometry, material);
+  const cube = new TRUCE.Mesh(geometry, material);
   scene.add(cube);
 
   cube.position.set(rand(-20, 20), rand(-20, 20), rand(-20, 20));
@@ -95,7 +93,7 @@ for (let i = 0; i &lt; numObjects; ++i) {
 <p>Let's make a simple class to manage the picking</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">class PickHelper {
   constructor() {
-    this.raycaster = new THREE.Raycaster();
+    this.raycaster = new TRUCE.Raycaster();
     this.pickedObject = null;
     this.pickedObjectSavedColor = 0;
   }
@@ -185,9 +183,9 @@ function render(time) {
   ...
 </pre>
 <p>and here's the result</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/picking-raycaster.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/picking-raycaster.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/picking-raycaster.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/picking-raycaster.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -214,63 +212,63 @@ For example AFAIK you can't use this method with skinned objects.</p>
 </li>
 </ol>
 <p>As an example let's apply this texture to the cubes.</p>
-<div class="threejs_center"><img class="checkerboard" src="../examples/resources/images/frame.png"></div>
+<div class="truce_center"><img class="checkerboard" src="../examples/resources/images/frame.png"></div>
 
 <p>We'll just make these changes</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const loader = new THREE.TextureLoader();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const loader = new TRUCE.TextureLoader();
 +const texture = loader.load('resources/images/frame.png');
 
 const numObjects = 100;
 for (let i = 0; i &lt; numObjects; ++i) {
-  const material = new THREE.MeshPhongMaterial({
+  const material = new TRUCE.MeshPhongMaterial({
     color: randomColor(),
     +map: texture,
     +transparent: true,
-    +side: THREE.DoubleSide,
+    +side: TRUCE.DoubleSide,
     +alphaTest: 0.1,
   });
 
-  const cube = new THREE.Mesh(geometry, material);
+  const cube = new TRUCE.Mesh(geometry, material);
   scene.add(cube);
 
   ...
 </pre>
 <p>And running that you should quickly see the issue</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/picking-raycaster-transparency.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/picking-raycaster-transparency.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/picking-raycaster-transparency.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/picking-raycaster-transparency.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>Try to pick something through a box and you can't</p>
-<div class="threejs_center"><img src="../resources/images/picking-transparent-issue.jpg" style="width: 635px;"></div>
+<div class="truce_center"><img src="../resources/images/picking-transparent-issue.jpg" style="width: 635px;"></div>
 
 <p>This is because JavaScript can't easily look into the textures and materials and figure out if part of your object is really transparent or not.</p>
 <p>A solution all of these issues is to use GPU based picking. Unfortunately while it is conceptually simple it is more complicated to use than the ray casting method above.</p>
 <p>To do GPU picking we render each object in a unique color offscreen. We then look up the color of the pixel corresponding to the mouse position. The color tells us which object was picked.</p>
 <p>This can solve issue 2 and 3 above. As for issue 1, speed, it really depends. Every object has to be drawn twice. Once to draw it for viewing and again to draw it for picking. It's possible with fancier solutions maybe both of those could be done at the same time but we're not going to try that.</p>
-<p>One thing we can do though is since we're only going to be reading one pixel we can just setup the camera so only that one pixel is drawn. We can do this using <a href="/docs/#api/en/cameras/PerspectiveCamera.setViewOffset"><code class="notranslate" translate="no">PerspectiveCamera.setViewOffset</code></a> which lets us tell THREE.js to compute a camera that just renders a smaller part of a larger rectangle. This should save some time.</p>
-<p>To do this type of picking in THREE.js at the moment requires we create 2 scenes. One we will fill with our normal meshes. The other we'll fill with meshes that use our picking material.</p>
+<p>One thing we can do though is since we're only going to be reading one pixel we can just setup the camera so only that one pixel is drawn. We can do this using <a href="/docs/#api/en/cameras/PerspectiveCamera.setViewOffset"><code class="notranslate" translate="no">PerspectiveCamera.setViewOffset</code></a> which lets us tell Truce to compute a camera that just renders a smaller part of a larger rectangle. This should save some time.</p>
+<p>To do this type of picking in Truce at the moment requires we create 2 scenes. One we will fill with our normal meshes. The other we'll fill with meshes that use our picking material.</p>
 <p>So, first create a second scene and make sure it clears to black.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new THREE.Scene();
-scene.background = new THREE.Color('white');
-const pickingScene = new THREE.Scene();
-pickingScene.background = new THREE.Color(0);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new TRUCE.Scene();
+scene.background = new TRUCE.Color('white');
+const pickingScene = new TRUCE.Scene();
+pickingScene.background = new TRUCE.Color(0);
 </pre>
 <p>Then, for each cube we place in the main scene we make a corresponding "picking cube" at the same position as the original cube, put it in the <code class="notranslate" translate="no">pickingScene</code>, and set its material to something that will draw the object's id as its color. Also we keep a map of ids to objects so when we look up an id later we can map it back to its corresponding object.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const idToObject = {};
 +const numObjects = 100;
 for (let i = 0; i &lt; numObjects; ++i) {
 +  const id = i + 1;
-  const material = new THREE.MeshPhongMaterial({
+  const material = new TRUCE.MeshPhongMaterial({
     color: randomColor(),
     map: texture,
     transparent: true,
-    side: THREE.DoubleSide,
+    side: TRUCE.DoubleSide,
     alphaTest: 0.1,
   });
 
-  const cube = new THREE.Mesh(geometry, material);
+  const cube = new TRUCE.Mesh(geometry, material);
   scene.add(cube);
 +  idToObject[id] = cube;
 
@@ -278,17 +276,17 @@ for (let i = 0; i &lt; numObjects; ++i) {
   cube.rotation.set(rand(Math.PI), rand(Math.PI), 0);
   cube.scale.set(rand(3, 6), rand(3, 6), rand(3, 6));
 
-+  const pickingMaterial = new THREE.MeshPhongMaterial({
-+    emissive: new THREE.Color().setHex(id, THREE.NoColorSpace),
-+    color: new THREE.Color(0, 0, 0),
-+    specular: new THREE.Color(0, 0, 0),
++  const pickingMaterial = new TRUCE.MeshPhongMaterial({
++    emissive: new TRUCE.Color().setHex(id, TRUCE.NoColorSpace),
++    color: new TRUCE.Color(0, 0, 0),
++    specular: new TRUCE.Color(0, 0, 0),
 +    map: texture,
 +    transparent: true,
-+    side: THREE.DoubleSide,
++    side: TRUCE.DoubleSide,
 +    alphaTest: 0.5,
-+    blending: THREE.NoBlending,
++    blending: TRUCE.NoBlending,
 +  });
-+  const pickingCube = new THREE.Mesh(geometry, pickingMaterial);
++  const pickingCube = new TRUCE.Mesh(geometry, pickingMaterial);
 +  pickingScene.add(pickingCube);
 +  pickingCube.position.copy(cube.position);
 +  pickingCube.rotation.copy(cube.rotation);
@@ -310,9 +308,9 @@ for (let i = 0; i &lt; numObjects; ++i) {
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">-class PickHelper {
 +class GPUPickHelper {
   constructor() {
--    this.raycaster = new THREE.Raycaster();
+-    this.raycaster = new TRUCE.Raycaster();
 +    // create a 1x1 pixel render target
-+    this.pickingTexture = new THREE.WebGLRenderTarget(1, 1);
++    this.pickingTexture = new TRUCE.WebGLRenderTarget(1, 1);
 +    this.pixelBuffer = new Uint8Array(4);
     this.pickedObject = null;
     this.pickedObjectSavedColor = 0;
@@ -386,9 +384,9 @@ for (let i = 0; i &lt; numObjects; ++i) {
 +  pickHelper.pick(pickPosition, pickScene, camera, time);
 </pre>
 <p>And now it should let you pick through the transparent parts</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/picking-gpu.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/picking-gpu.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/picking-gpu.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/picking-gpu.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>

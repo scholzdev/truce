@@ -35,7 +35,7 @@ class NodeMaterialInstance extends Material {
 
 		if ( nodeMaterial?.isNodeMaterial !== true ) {
 
-			throw new TypeError( 'THREE.NodeMaterialInstance: The parameter must be a NodeMaterial.' );
+			throw new TypeError( 'TRUCE.NodeMaterialInstance: The parameter must be a NodeMaterial.' );
 
 		}
 

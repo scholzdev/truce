@@ -6,7 +6,7 @@ import { Fn, uniformArray, select, float, NodeUpdateType, uv, dot, clamp, unifor
  * so tone mapping and color space conversion must happen before the anti-aliasing.
  *
  * @augments Node
- * @three_import import { fxaa } from 'truce/addons/tsl/display/FXAANode.js';
+ * @truce_import import { fxaa } from 'truce/addons/tsl/display/FXAANode.js';
  */
 class FXAANode extends Node {
 

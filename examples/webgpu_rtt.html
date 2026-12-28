@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - rtt</title>
+		<title>Truce webgpu - rtt</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - rtt">
+		<meta property="og:title" content="Truce webgpu - rtt">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_rtt.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_rtt.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 	<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>WebGPU RTT</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>WebGPU RTT</span>
 			</div>
 
 			<small>Basic Render-to-Texture demo.</small>
@@ -24,9 +22,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -34,13 +32,13 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { texture, uniform, saturation, hue } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			let camera, scene, renderer;
-			const mouse = new THREE.Vector2();
+			const mouse = new TRUCE.Vector2();
 
 			let quadMesh, renderTarget;
 
@@ -52,30 +50,30 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 10 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 10 );
 				camera.position.z = 3;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x0066FF );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x0066FF );
 
 				// textured mesh
 
-				const loader = new THREE.TextureLoader();
+				const loader = new TRUCE.TextureLoader();
 				const uvTexture = loader.load( './textures/uv_grid_opengl.jpg' );
 
-				const geometryBox = new THREE.BoxGeometry();
-				const materialBox = new THREE.MeshBasicNodeMaterial();
+				const geometryBox = new TRUCE.BoxGeometry();
+				const materialBox = new TRUCE.MeshBasicNodeMaterial();
 				materialBox.colorNode = texture( uvTexture );
 
 				//
 
-				box = new THREE.Mesh( geometryBox, materialBox );
+				box = new TRUCE.Mesh( geometryBox, materialBox );
 				box.zLayer = 0;
 				scene.add( box );
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( dpr );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -83,7 +81,7 @@
 
 				renderer.inspector = new Inspector();
 
-				renderTarget = new THREE.RenderTarget( window.innerWidth * dpr, window.innerHeight * dpr );
+				renderTarget = new TRUCE.RenderTarget( window.innerWidth * dpr, window.innerHeight * dpr );
 
 				window.addEventListener( 'mousemove', onWindowMouseMove );
 				window.addEventListener( 'resize', onWindowResize );
@@ -94,12 +92,12 @@
 
 				const screenFXNode = uniform( mouse );
 
-				const materialFX = new THREE.MeshBasicNodeMaterial();
+				const materialFX = new TRUCE.MeshBasicNodeMaterial();
 
 				const scenePassTexture = texture( renderTarget.texture ).toInspector( 'Scene Pass' );
 				materialFX.colorNode = hue( saturation( scenePassTexture.rgb, screenFXNode.x.oneMinus() ), screenFXNode.y );
 
-				quadMesh = new THREE.QuadMesh( materialFX );
+				quadMesh = new TRUCE.QuadMesh( materialFX );
 				quadMesh.name = 'Post-Processing';
 
 			}

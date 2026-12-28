@@ -1,4 +1,4 @@
-export * from './Three.Core.js';
+export * from './Truce.Core.js';
 
 export * from './materials/nodes/NodeMaterials.js';
 export { default as WebGPURenderer } from './renderers/webgpu/WebGPURenderer.js';
@@ -39,4 +39,4 @@ export { default as StandardNodeLibrary } from './renderers/webgpu/nodes/Standar
 export { default as WGSLNodeBuilder } from './renderers/webgpu/nodes/WGSLNodeBuilder.js';
 export { ClippingGroup } from './objects/ClippingGroup.js';
 export * from './nodes/Nodes.js';
-export * as TSL from './Three.Nodes.js';
+export * as TSL from './Truce.Nodes.js';

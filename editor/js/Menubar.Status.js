@@ -1,7 +1,7 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIPanel, UIText } from './libs/ui.js';
-import { UIBoolean } from './libs/ui.three.js';
+import { UIBoolean } from './libs/ui.truce.js';
 
 function MenubarStatus( editor ) {
 
@@ -39,7 +39,7 @@ function MenubarStatus( editor ) {
 
 	} );
 
-	const version = new UIText( 'r' + THREE.REVISION );
+	const version = new UIText( 'r' + TRUCE.REVISION );
 	version.setClass( 'title' );
 	version.setOpacity( 0.5 );
 	container.add( version );

@@ -3,9 +3,7 @@
     <title>Installation</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Installation">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Installation">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -30,7 +28,7 @@
           <h2 id="project-structure">Project structure</h2>
 
           <p>
-            Every three.js project needs at least one HTML file to define the webpage, and a JavaScript file to run your three.js code. The structure and naming choices below aren't required, but will be used throughout this guide for consistency.
+            Every Truce project needs at least one HTML file to define the webpage, and a JavaScript file to run your Truce code. The structure and naming choices below aren't required, but will be used throughout this guide for consistency.
           </p>
 
           <ul>
@@ -41,7 +39,7 @@
 &lt;html lang="en"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
-    &lt;title&gt;My first three.js app&lt;/title&gt;
+    &lt;title&gt;My first Truce app&lt;/title&gt;
     &lt;style&gt;
       body { margin: 0; }
     &lt;/style&gt;
@@ -55,7 +53,7 @@
   <li>
     <i>main.js</i>
 <pre class="prettyprint notranslate lang-js" translate="no">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 ...
 </pre>
@@ -111,13 +109,13 @@ npm install --save-dev vite
                     npm uses <i>package.json</i> to describe which versions of each dependency you've installed. If you have other people working on the project with you, they can install the original versions of each dependency simply by running <i>npm install</i>. If you're using version history, commit <i>package.json</i>.
                   </p>
                   <p>
-                    npm installs the code for each dependency in a new <i>node_modules/</i> folder. When Vite builds your application, it sees imports for 'truce' and pulls three.js files automatically from this folder. The <i>node_modules/</i> folder is used only during development, and shouldn't be uploaded to your web hosting provider or committed to version history.
+                    npm installs the code for each dependency in a new <i>node_modules/</i> folder. When Vite builds your application, it sees imports for 'truce' and pulls Truce files automatically from this folder. The <i>node_modules/</i> folder is used only during development, and shouldn't be uploaded to your web hosting provider or committed to version history.
                   </p>
                 </details>
                 <details>
-                  <summary>Using three.js with TypeScript</summary>
+                  <summary>Using Truce with TypeScript</summary>
                   <p>
-                    Community-maintained TypeScript type definitions for three.js are available at [link:https://github.com/three-types/three-ts-types three-types/three-ts-types].
+                    Community-maintained TypeScript type definitions for Truce are available at [link:https://github.com/three-types/three-ts-types three-types/three-ts-types].
                   </p>
                 </details>
               </aside>
@@ -149,7 +147,7 @@ npm install --save-dev vite
 
           <ul>
             <li>
-              [link:https://threejs-journey.com/lessons/local-server three.js journey: Local Server]
+              [link:https://threejs-journey.com/lessons/local-server Truce journey: Local Server]
             </li>
             <li>
               [link:https://vitejs.dev/guide/cli.html Vite: Command Line Interface]
@@ -189,7 +187,7 @@ git -C truce sparse-checkout set build src examples/jsm
 &lt;script type="importmap">
 {
   "imports": {
-    "truce": "./truce/build/three.module.js",
+    "truce": "./truce/build/truce.module.js",
     "truce/addons/": "./truce/examples/jsm/"
   }
 }
@@ -262,21 +260,21 @@ git -C truce sparse-checkout set build src examples/jsm
           </p>
 
           <p>
-            <i><b>IMPORTANT:</b> Import all dependencies from the same version of three.js, and from the same CDN. Mixing files from different sources may cause duplicate code to be included, or even break the application in unexpected ways.</i>
+            <i><b>IMPORTANT:</b> Import all dependencies from the same version of Truce, and from the same CDN. Mixing files from different sources may cause duplicate code to be included, or even break the application in unexpected ways.</i>
           </p>
 
           <h2 id="addons">Addons</h2>
 
           <p>
-            Out of the box, three.js includes the fundamentals of a 3D engine. Other three.js components — such as controls, loaders, and post-processing effects — are part of the [link:https://github.com/mrdoob/three.js/tree/dev/examples/jsm addons/] directory. Addons do not need to be <i>installed</i> separately, but do need to be <i>imported</i> separately.
+            Out of the box, Truce includes the fundamentals of a 3D engine. Other Truce components — such as controls, loaders, and post-processing effects — are part of the [link:https://github.com/scholzdev/truce/tree/main/examples/jsm addons/] directory. Addons do not need to be <i>installed</i> separately, but do need to be <i>imported</i> separately.
           </p>
 
           <p>
-            The example below shows how to import three.js with the `OrbitControls` and `GLTFLoader` addons. Where necessary, this will also be mentioned in each addon's documentation or examples.
+            The example below shows how to import Truce with the `OrbitControls` and `GLTFLoader` addons. Where necessary, this will also be mentioned in each addon's documentation or examples.
           </p>
 
 <pre class="prettyprint notranslate lang-js" translate="no">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 
@@ -285,7 +283,7 @@ const loader = new GLTFLoader();
 </pre>
 
           <p>
-            Some excellent third-party projects are available for three.js, too. These need to be installed separately — see <a href="libraries-and-plugins">Libraries and Plugins</a>.
+            Some excellent third-party projects are available for Truce, too. These need to be installed separately — see <a href="libraries-and-plugins">Libraries and Plugins</a>.
           </p>
 
           <h2 id="next-steps">Next Steps</h2>

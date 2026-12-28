@@ -54,7 +54,7 @@ function checkMaterial( material ) {
 
 	if ( side !== FrontSide && side !== BackSide && side !== DoubleSide ) {
 
-		throw new Error( `THREE.NodeBuilder: Unsupported side: ${ side }. Use FrontSide, BackSide or DoubleSide.` );
+		throw new Error( `TRUCE.NodeBuilder: Unsupported side: ${ side }. Use FrontSide, BackSide or DoubleSide.` );
 
 	}
 
@@ -66,7 +66,7 @@ function checkMaterial( material ) {
 
 		if ( value === null ) continue;
 
-		if ( value === undefined ) throw new Error( `THREE.NodeBuilder: material.${ property } is undefined. Set it to a node, or to null.` );
+		if ( value === undefined ) throw new Error( `TRUCE.NodeBuilder: material.${ property } is undefined. Set it to a node, or to null.` );
 
 		// Numbers, colors, vectors and matrices are converted. Some properties are functions, like VolumeNodeMaterial#scatteringNode.
 
@@ -74,7 +74,7 @@ function checkMaterial( material ) {
 
 		if ( type === null || type === 'string' || type === 'ArrayBuffer' ) {
 
-			throw new Error( `THREE.NodeBuilder: material.${ property } must be a node, for example color( 'red' ), texture( map ) or Fn( () => { ... } )().` );
+			throw new Error( `TRUCE.NodeBuilder: material.${ property } must be a node, for example color( 'red' ), texture( map ) or Fn( () => { ... } )().` );
 
 		}
 
@@ -89,7 +89,7 @@ function checkMaterial( material ) {
  * @param {string} method - The name of the method.
  * @return {Error} The error.
  */
-const getAbstractError = ( method ) => new Error( `THREE.NodeBuilder: This backend does not implement ${ method }().` );
+const getAbstractError = ( method ) => new Error( `TRUCE.NodeBuilder: This backend does not implement ${ method }().` );
 
 const _functionNodeCache = new WeakMap();
 const _functionShaderNodes = new WeakMap();
@@ -1146,7 +1146,7 @@ class NodeBuilder {
 		/*
 		if ( this.chaining.indexOf( node ) !== - 1 ) {
 
-			throw new Error( 'THREE.NodeBuilder: Recursive node.' );
+			throw new Error( 'TRUCE.NodeBuilder: Recursive node.' );
 
 		}
 		*/
@@ -1166,7 +1166,7 @@ class NodeBuilder {
 
 		if ( lastChain !== node ) {
 
-			throw new Error( 'THREE.NodeBuilder: Invalid node chaining!' );
+			throw new Error( 'TRUCE.NodeBuilder: Invalid node chaining!' );
 
 		}
 
@@ -1794,7 +1794,7 @@ class NodeBuilder {
 
 		}
 
-		throw new Error( `THREE.NodeBuilder: Type '${type}' not found in generate constant attempt.` );
+		throw new Error( `TRUCE.NodeBuilder: Type '${type}' not found in generate constant attempt.` );
 
 	}
 
@@ -2265,7 +2265,7 @@ class NodeBuilder {
 
 		} else {
 
-			throw new Error( 'THREE.NodeBuilder: Invalid active stack removal.' );
+			throw new Error( 'TRUCE.NodeBuilder: Invalid active stack removal.' );
 
 		}
 
@@ -3278,7 +3278,7 @@ class NodeBuilder {
 
 			} else {
 
-				throw new NodeError( `THREE.TSL: The input "${ input.name }" of "${ layout.name }()" must be a node of the type "${ input.type }".` );
+				throw new NodeError( `TRUCE.TSL: The input "${ input.name }" of "${ layout.name }()" must be a node of the type "${ input.type }".` );
 
 			}
 
@@ -4073,7 +4073,7 @@ class NodeBuilder {
 
 		if ( ! renderer.contextNode || renderer.contextNode.isContextNode !== true ) {
 
-			throw new Error( 'THREE.NodeBuilder: "renderer.contextNode" must be created with context().' );
+			throw new Error( 'TRUCE.NodeBuilder: "renderer.contextNode" must be created with context().' );
 
 		}
 
@@ -4083,7 +4083,7 @@ class NodeBuilder {
 
 		if ( material && material.contextNode ) {
 
-			if ( material.contextNode.isContextNode !== true ) throw new Error( 'THREE.NodeBuilder: "material.contextNode" must be created with context().' );
+			if ( material.contextNode.isContextNode !== true ) throw new Error( 'TRUCE.NodeBuilder: "material.contextNode" must be created with context().' );
 
 			this.addContext( material.contextNode.getFlowContextData() );
 
@@ -4099,7 +4099,7 @@ class NodeBuilder {
 
 			if ( nodeMaterial === null ) {
 
-				throw new Error( `THREE.NodeBuilder: ${ material.isShaderMaterial === true ? `A ${ material.type } only works with WebGLRenderer. Use a node material and TSL instead.` : `The renderer does not know the material type "${ material.type }". Use a node material, or add it with renderer.library.addMaterial().` }` );
+				throw new Error( `TRUCE.NodeBuilder: ${ material.isShaderMaterial === true ? `A ${ material.type } only works with WebGLRenderer. Use a node material and TSL instead.` : `The renderer does not know the material type "${ material.type }". Use a node material, or add it with renderer.library.addMaterial().` }` );
 
 			}
 
@@ -4194,7 +4194,7 @@ class NodeBuilder {
 		if ( type === 'mat3' ) return new Matrix3NodeUniform( uniformNode );
 		if ( type === 'mat4' ) return new Matrix4NodeUniform( uniformNode );
 
-		throw new Error( `THREE.NodeBuilder: Uniform "${ type }" not implemented.` );
+		throw new Error( `TRUCE.NodeBuilder: Uniform "${ type }" not implemented.` );
 
 	}
 
@@ -4303,7 +4303,7 @@ class NodeBuilder {
 	 */
 	getSignature() {
 
-		return `// Three.js r${ REVISION } - Node System\n`;
+		return `// Truce r${ REVISION } - Node System\n`;
 
 	}
 

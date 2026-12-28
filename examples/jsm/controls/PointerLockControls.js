@@ -56,7 +56,7 @@ const _PI_2 = Math.PI / 2;
  * ```
  *
  * @augments Controls
- * @three_import import { PointerLockControls } from 'truce/addons/controls/PointerLockControls.js';
+ * @truce_import import { PointerLockControls } from 'truce/addons/controls/PointerLockControls.js';
  */
 class PointerLockControls extends Controls {
 
@@ -257,7 +257,7 @@ function onPointerlockChange() {
 
 function onPointerlockError() {
 
-	console.error( 'THREE.PointerLockControls: Unable to use Pointer Lock API' );
+	console.error( 'TRUCE.PointerLockControls: Unable to use Pointer Lock API' );
 
 }
 

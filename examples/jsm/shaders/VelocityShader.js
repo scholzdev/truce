@@ -6,7 +6,7 @@ import {
 
 /**
  * @module VelocityShader
- * @three_import import { VelocityShader } from 'truce/addons/shaders/VelocityShader.js';
+ * @truce_import import { VelocityShader } from 'truce/addons/shaders/VelocityShader.js';
  */
 
 /**

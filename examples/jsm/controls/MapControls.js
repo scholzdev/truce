@@ -17,7 +17,7 @@ const _panCurrent = new Vector3();
  * - Pan: Left mouse, or arrow keys / touch: one-finger move.
  *
  * @augments OrbitControls
- * @three_import import { MapControls } from 'truce/addons/controls/MapControls.js';
+ * @truce_import import { MapControls } from 'truce/addons/controls/MapControls.js';
  */
 class MapControls extends OrbitControls {
 
@@ -38,9 +38,9 @@ class MapControls extends OrbitControls {
 		 *
 		 * ```js
 		 * controls.mouseButtons = {
-		 * 	LEFT: THREE.MOUSE.PAN,
-		 * 	MIDDLE: THREE.MOUSE.DOLLY,
-		 * 	RIGHT: THREE.MOUSE.ROTATE
+		 * 	LEFT: TRUCE.MOUSE.PAN,
+		 * 	MIDDLE: TRUCE.MOUSE.DOLLY,
+		 * 	RIGHT: TRUCE.MOUSE.ROTATE
 		 * }
 		 * ```
 		 * @type {Object}
@@ -52,8 +52,8 @@ class MapControls extends OrbitControls {
 		 *
 		 * ```js
 		 * controls.mouseButtons = {
-		 * 	ONE: THREE.TOUCH.PAN,
-		 * 	TWO: THREE.TOUCH.DOLLY_ROTATE
+		 * 	ONE: TRUCE.TOUCH.PAN,
+		 * 	TWO: TRUCE.TOUCH.DOLLY_ROTATE
 		 * }
 		 * ```
 		 * @type {Object}

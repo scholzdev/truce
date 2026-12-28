@@ -3,9 +3,7 @@
     <title>Backgrounds and Skyboxes</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Backgrounds and Skyboxes">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Backgrounds and Skyboxes">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -28,7 +26,7 @@
         <div class="lesson-main">
           <p>Most of the articles here use a solid color for a background.</p>
 <p>Adding as static background can be as simple as setting some CSS. Taking
-an example from <a href="responsive.html">the article on making THREE.js responsive</a>
+an example from <a href="responsive.html">the article on making Truce responsive</a>
 we only need to change 2 things.</p>
 <p>We need to add some CSS to our canvas to set its background to an image</p>
 <pre class="prettyprint showlinemods notranslate lang-html" translate="no">&lt;style&gt;
@@ -48,34 +46,34 @@ body {
 drawing anything are transparent.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function main() {
   const canvas = document.querySelector('#c');
--  const renderer = new THREE.WebGLRenderer({antialias: true, canvas});
-+  const renderer = new THREE.WebGLRenderer({
+-  const renderer = new TRUCE.WebGLRenderer({antialias: true, canvas});
++  const renderer = new TRUCE.WebGLRenderer({
 +    antialias: true,
 +    canvas,
 +    alpha: true,
 +  });
 </pre>
 <p>And we get a background.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/background-css.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/background-css.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/background-css.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/background-css.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>If we want the background to be able to be affected by <a href="post-processing.html">post processing
 effects</a> then we need to draw the background using
-THREE.js.</p>
-<p>THREE.js makes this some what simple. We can just set the background of the scene to
+Truce.</p>
+<p>Truce makes this some what simple. We can just set the background of the scene to
 a texture.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const loader = new THREE.TextureLoader();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const loader = new TRUCE.TextureLoader();
 const bgTexture = loader.load('resources/images/daikanyama.jpg');
-bgTexture.colorSpace = THREE.SRGBColorSpace;
+bgTexture.colorSpace = TRUCE.SRGBColorSpace;
 scene.background = bgTexture;
 </pre>
 <p>which gives us</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/background-scene-background.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/background-scene-background.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/background-scene-background.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/background-scene-background.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -106,12 +104,12 @@ the texture to show only a portion of image.</p>
   requestAnimationFrame(render);
 }
 </pre>
-<p>and now THREE.js drawing the background. There is no visible difference from
+<p>and now Truce drawing the background. There is no visible difference from
 the CSS version at the top but now if we used a <a href="post-processing.html">post processing
 effect</a> the background would be affected too.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/background-scene-background-fixed-aspect.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/background-scene-background-fixed-aspect.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/background-scene-background-fixed-aspect.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/background-scene-background-fixed-aspect.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -124,7 +122,7 @@ it, draw it from the inside. On each side of the cube put a texture (using
 texture coordinates) that looks like some image of the horizon. It's also often
 common to use a sky sphere or a sky dome with a texture drawn on it. You can
 probably figure that one out on your own. Just make a cube or sphere,
-<a href="textures.html">apply a texture</a>, mark it as <code class="notranslate" translate="no">THREE.BackSide</code> so we
+<a href="textures.html">apply a texture</a>, mark it as <code class="notranslate" translate="no">TRUCE.BackSide</code> so we
 render the inside instead of the outside, and either put it in your scene directly
 or like above, or, make 2 scenes, a special one to draw the skybox/sphere/dome and the
 normal one to draw everything else. You'd use your normal <a href="/docs/#api/en/cameras/PerspectiveCamera"><code class="notranslate" translate="no">PerspectiveCamera</code></a> to
@@ -135,12 +133,12 @@ coordinates it uses a direction from the center pointing outward to decide where
 to get a color.</p>
 <p>Here are the 6 images of a cubemap from the computer history museum in Mountain
 View, California.</p>
-<div class="threejs_center">
+<div class="truce_center">
   <img src="../examples/resources/images/cubemaps/computer-history-museum/pos-x.jpg" style="width: 200px" class="border">
   <img src="../examples/resources/images/cubemaps/computer-history-museum/neg-x.jpg" style="width: 200px" class="border">
   <img src="../examples/resources/images/cubemaps/computer-history-museum/pos-y.jpg" style="width: 200px" class="border">
 </div>
-<div class="threejs_center">
+<div class="truce_center">
   <img src="../examples/resources/images/cubemaps/computer-history-museum/neg-y.jpg" style="width: 200px" class="border">
   <img src="../examples/resources/images/cubemaps/computer-history-museum/pos-z.jpg" style="width: 200px" class="border">
   <img src="../examples/resources/images/cubemaps/computer-history-museum/neg-z.jpg" style="width: 200px" class="border">
@@ -149,7 +147,7 @@ View, California.</p>
 <p>To use them we use <a href="/docs/#api/en/loaders/CubeTextureLoader"><code class="notranslate" translate="no">CubeTextureLoader</code></a> to load them and then use that as a the
 scene's background.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">{
-  const loader = new THREE.CubeTextureLoader();
+  const loader = new TRUCE.CubeTextureLoader();
   const texture = loader.load([
     'resources/images/cubemaps/computer-history-museum/pos-x.jpg',
     'resources/images/cubemaps/computer-history-museum/neg-x.jpg',
@@ -194,7 +192,7 @@ const aspect = 2;  // the canvas default
 const near = 0.1;
 -const far = 5;
 +const far = 100;
-const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+const camera = new TRUCE.PerspectiveCamera(fov, aspect, near, far);
 -camera.position.z = 2;
 +camera.position.z = 3;
 
@@ -204,9 +202,9 @@ const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
 </pre>
 <p>and try it out. Drag on the example to rotate the camera and see the cubemap
 surrounds us.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/background-cubemap.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/background-cubemap.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/background-cubemap.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/background-cubemap.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -214,10 +212,10 @@ surrounds us.</p>
 <a href="https://google.com/search?q=360+camera">360 camera</a> takes.</p>
 <p><a href="https://hdrihaven.com/hdri/?h=tears_of_steel_bridge">Here's one</a> I found from
 <a href="https://hdrihaven.com">this site</a>.</p>
-<div class="threejs_center"><img src="../examples/resources/images/equirectangularmaps/tears_of_steel_bridge_2k.jpg" style="width: 600px"></div>
+<div class="truce_center"><img src="../examples/resources/images/equirectangularmaps/tears_of_steel_bridge_2k.jpg" style="width: 600px"></div>
 
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">{
--  const loader = new THREE.CubeTextureLoader();
+-  const loader = new TRUCE.CubeTextureLoader();
 -  const texture = loader.load([
 -    'resources/images/cubemaps/computer-history-museum/pos-x.jpg',
 -    'resources/images/cubemaps/computer-history-museum/neg-x.jpg',
@@ -227,20 +225,20 @@ surrounds us.</p>
 -    'resources/images/cubemaps/computer-history-museum/neg-z.jpg',
 -  ]);
 -  scene.background = texture;
-+  const loader = new THREE.TextureLoader();
++  const loader = new TRUCE.TextureLoader();
 +  const texture = loader.load(
 +    'resources/images/equirectangularmaps/tears_of_steel_bridge_2k.jpg',
 +    () =&gt; {
-+      texture.mapping = THREE.EquirectangularReflectionMapping;
-+      texture.colorSpace = THREE.SRGBColorSpace;
++      texture.mapping = TRUCE.EquirectangularReflectionMapping;
++      texture.colorSpace = TRUCE.SRGBColorSpace;
 +      scene.background = texture;
 +    });
 }
 </pre>
 <p>And that's all there is to it.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/background-equirectangularmap.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/background-equirectangularmap.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/background-equirectangularmap.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/background-equirectangularmap.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>

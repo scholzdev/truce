@@ -22,7 +22,7 @@ import {
  * }
  * ```
  *
- * @three_import import { OutlineEffect } from 'truce/addons/effects/OutlineEffect.js';
+ * @truce_import import { OutlineEffect } from 'truce/addons/effects/OutlineEffect.js';
  */
 class OutlineEffect {
 

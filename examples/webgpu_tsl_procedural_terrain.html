@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - procedural terrain</title>
+		<title>Truce webgpu - procedural terrain</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - procedural terrain">
+		<meta property="og:title" content="Truce webgpu - procedural terrain">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_tsl_procedural_terrain.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_tsl_procedural_terrain.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Procedural Terrain</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Procedural Terrain</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { mx_noise_float, color, cross, dot, float, transformNormalToView, positionLocal, sign, step, Fn, uniform, varying, vec2, vec3, Loop } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -51,18 +49,18 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( - 10, 8, - 2.2 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x201919 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x201919 );
 
 				// environment
 
 				const hdrLoader = new HDRLoader();
 				hdrLoader.load( './textures/equirectangular/pedestrian_overpass_1k.hdr', ( environmentMap ) => {
 
-					environmentMap.mapping = THREE.EquirectangularReflectionMapping;
+					environmentMap.mapping = TRUCE.EquirectangularReflectionMapping;
 
 					scene.background = environmentMap;
 					scene.backgroundBlurriness = 0.5;
@@ -72,7 +70,7 @@
 
 				// lights
 			
-				const directionalLight = new THREE.DirectionalLight( '#ffffff', 2 );
+				const directionalLight = new TRUCE.DirectionalLight( '#ffffff', 2 );
 				directionalLight.position.set( 6.25, 3, 4 );
 				directionalLight.castShadow = true;
 				directionalLight.shadow.mapSize.set( 1024, 1024 );
@@ -87,7 +85,7 @@
 
 				// terrain
 
-				const material = new THREE.MeshStandardNodeMaterial( {
+				const material = new TRUCE.MeshStandardNodeMaterial( {
 					metalness: 0,
 					roughness: 0.5,
 					color: '#85d534'
@@ -185,12 +183,12 @@
 			
 				} )();
 
-				const geometry = new THREE.PlaneGeometry( 10, 10, 500, 500 );
+				const geometry = new TRUCE.PlaneGeometry( 10, 10, 500, 500 );
 				geometry.deleteAttribute( 'uv' );
 				geometry.deleteAttribute( 'normal' );
 				geometry.rotateX( - Math.PI * 0.5 );
 
-				const terrain = new THREE.Mesh( geometry, material );
+				const terrain = new TRUCE.Mesh( geometry, material );
 				terrain.receiveShadow = true;
 				terrain.castShadow = true;
 				terrain.zLayer = 0;
@@ -198,9 +196,9 @@
 
 				// water
 			
-				const water = new THREE.Mesh(
-					new THREE.PlaneGeometry( 10, 10, 1, 1 ),
-					new THREE.MeshPhysicalMaterial( {
+				const water = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 10, 10, 1, 1 ),
+					new TRUCE.MeshPhysicalMaterial( {
 						transmission: 1,
 						roughness: 0.5,
 						ior: 1.333,
@@ -215,14 +213,14 @@
 				// drag
 
 				drag = {};
-				drag.screenCoords = new THREE.Vector2();
-				drag.prevWorldCoords = new THREE.Vector3();
-				drag.worldCoords = new THREE.Vector3();
-				drag.raycaster = new THREE.Raycaster();
+				drag.screenCoords = new TRUCE.Vector2();
+				drag.prevWorldCoords = new TRUCE.Vector3();
+				drag.worldCoords = new TRUCE.Vector3();
+				drag.raycaster = new TRUCE.Raycaster();
 				drag.down = false;
 				drag.hover = false;
 
-				drag.object = new THREE.Mesh( new THREE.PlaneGeometry( 10, 10, 1, 1 ), new THREE.MeshBasicMaterial() );
+				drag.object = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 10, 10, 1, 1 ), new TRUCE.MeshBasicMaterial() );
 				drag.object.rotation.x = - Math.PI * 0.5;
 				drag.object.visible = false;
 				drag.object.zLayer = 0;
@@ -273,8 +271,8 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.shadowMap.enabled = true;
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );

@@ -3,9 +3,7 @@
     <title>Aligning HTML Elements to 3D</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Aligning HTML Elements to 3D">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Aligning HTML Elements to 3D">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,9 +24,9 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>This article is part of a series of articles about three.js. The first article
-is <a href="fundamentals.html">three.js fundamentals</a>. If you haven't read that
-yet and you're new to three.js you might want to consider starting there. </p>
+          <p>This article is part of a series of articles about Truce. The first article
+is <a href="fundamentals.html">Truce fundamentals</a>. If you haven't read that
+yet and you're new to Truce you might want to consider starting there. </p>
 <p>Sometimes you'd like to display some text in your 3D scene. You have many options
 each with pluses and minuses.</p>
 <ul>
@@ -52,7 +50,7 @@ by styled with CSS. It can also be selected by the user as it is actual text. </
 <p>Let's start simple. We'll make a 3D scene with a few primitives and then add a label to each primitive. We'll start
 with an example from <a href="responsive.html">the article on responsive pages</a> </p>
 <p>We'll add some <a href="/docs/#examples/controls/OrbitControls"><code class="notranslate" translate="no">OrbitControls</code></a> like we did in <a href="lights.html">the article on lighting</a>.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 +import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 </pre>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const controls = new OrbitControls(camera, canvas);
@@ -119,9 +117,9 @@ so it also adds a label element.</p>
 
 -function makeInstance(geometry, color, x) {
 +function makeInstance(geometry, color, x, name) {
-  const material = new THREE.MeshPhongMaterial({color});
+  const material = new TRUCE.MeshPhongMaterial({color});
 
-  const cube = new THREE.Mesh(geometry, material);
+  const cube = new TRUCE.Mesh(geometry, material);
   scene.add(cube);
 
   cube.position.x = x;
@@ -147,7 +145,7 @@ also returning an object with both the <code class="notranslate" translate="no">
 ];
 </pre>
 <p>What remains is positioning the label elements at render time</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const tempV = new THREE.Vector3();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const tempV = new TRUCE.Vector3();
 
 ...
 
@@ -177,16 +175,16 @@ also returning an object with both the <code class="notranslate" translate="no">
 });
 </pre>
 <p>And with that we have labels aligned to their corresponding objects.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/align-html-to-3d.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/align-html-to-3d.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/align-html-to-3d.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/align-html-to-3d.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>There are a couple of issues we probably want to deal with.</p>
 <p>One is that if we rotate the objects so they overlap all the labels
 overlap as well.</p>
-<div class="threejs_center"><img src="../resources/images/overlapping-labels.png" style="width: 307px;"></div>
+<div class="truce_center"><img src="../resources/images/overlapping-labels.png" style="width: 307px;"></div>
 
 <p>Another is that if we zoom way out so that the objects go outside
 the frustum the labels will still appear.</p>
@@ -195,8 +193,8 @@ the <a href="picking.html">picking code from the article on picking</a>.
 We'll pass in the position of the object on the screen and then
 ask the <code class="notranslate" translate="no">RayCaster</code> to tell us which objects were intersected.
 If our object is not the first one then we are not in the front.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const tempV = new THREE.Vector3();
-+const raycaster = new THREE.Raycaster();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const tempV = new TRUCE.Vector3();
++const raycaster = new TRUCE.Raycaster();
 
 ...
 
@@ -250,9 +248,9 @@ the object is outside the frustum by checking <code class="notranslate" translat
 <p>This <em>kind of</em> works because the normalized coordinates we computed include a <code class="notranslate" translate="no">z</code>
 value that goes from -1 when at the <code class="notranslate" translate="no">near</code> part of our camera frustum to +1 when
 at the <code class="notranslate" translate="no">far</code> part of our camera frustum.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/align-html-to-3d-w-hiding.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/align-html-to-3d-w-hiding.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/align-html-to-3d-w-hiding.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/align-html-to-3d-w-hiding.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -261,11 +259,11 @@ object. That origin might go outside the frustum but half of the object might st
 <p>A more correct solution would be to check if the object itself is in the frustum
 or not. Unfortunate that check is slow. For 3 cubes it will not be a problem
 but for many objects it might be.</p>
-<p>Three.js provides some functions to check if an object's bounding sphere is
+<p>Truce provides some functions to check if an object's bounding sphere is
 in a frustum</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">// at init time
-const frustum = new THREE.Frustum();
-const viewProjection = new THREE.Matrix4();
+const frustum = new TRUCE.Frustum();
+const viewProjection = new TRUCE.Matrix4();
 
 ...
 
@@ -305,7 +303,7 @@ longer labels</p>
 +  white-space: nowrap;
 </pre>
 <p>Then we can run into this issue</p>
-<div class="threejs_center"><img src="../resources/images/label-sorting-issue.png" style="width: 401px;"></div>
+<div class="truce_center"><img src="../resources/images/label-sorting-issue.png" style="width: 401px;"></div>
 
 <p>You can see above the purple box is in the back but its label is in front of the aqua box.</p>
 <p>We can fix this by setting the <code class="notranslate" translate="no">zIndex</code> of each element. The projected position has a <code class="notranslate" translate="no">z</code> value
@@ -335,9 +333,9 @@ by setting the <code class="notranslate" translate="no">z-index</code> of the co
 }
 </pre>
 <p>and now the labels should always be in the correct order.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/align-html-to-3d-w-sorting.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/align-html-to-3d-w-sorting.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/align-html-to-3d-w-sorting.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/align-html-to-3d-w-sorting.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -346,10 +344,10 @@ Let's draw a globe like Google Maps and label the countries.</p>
 <p>I found <a href="http://thematicmapping.org/downloads/world_borders.php">this data</a>
 which contains the borders of countries. It's licensed as
 <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>.</p>
-<p>I <a href="https://github.com/mrdoob/three.js/blob/master/manual/resources/tools/geo-picking/">wrote some code</a>
+<p>I <a href="https://github.com/scholzdev/truce/blob/main/manual/resources/tools/geo-picking/">wrote some code</a>
 to load the data, and generate country outlines and some JSON data with the names
 of the countries and their locations.</p>
-<div class="threejs_center"><img src="../examples/resources/data/world/country-outlines-4k.png" style="background: black; width: 700px"></div>
+<div class="truce_center"><img src="../examples/resources/data/world/country-outlines-4k.png" style="background: black; width: 700px"></div>
 
 <p>The JSON data is an array of entries something like this</p>
 <pre class="prettyprint showlinemods notranslate lang-json" translate="no">[
@@ -379,11 +377,11 @@ of objects we'll be using the same solutions for <a href="rendering-on-demand.ht
 demand</a>.</p>
 <p>The first thing is to make a sphere and use the outline texture.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">{
-  const loader = new THREE.TextureLoader();
+  const loader = new TRUCE.TextureLoader();
   const texture = loader.load('resources/data/world/country-outlines-4k.png', render);
-  const geometry = new THREE.SphereGeometry(1, 64, 32);
-  const material = new THREE.MeshBasicMaterial({map: texture});
-  scene.add(new THREE.Mesh(geometry, material));
+  const geometry = new TRUCE.SphereGeometry(1, 64, 32);
+  const material = new TRUCE.MeshBasicMaterial({map: texture});
+  scene.add(new TRUCE.Mesh(geometry, material));
 }
 </pre>
 <p>Then let's load the JSON file by first making a loader</p>
@@ -411,12 +409,12 @@ for an explanation of how they work.</p>
 const latFudge = Math.PI;
 // these helpers will make it easy to position the boxes
 // We can rotate the lon helper on its Y axis to the longitude
-const lonHelper = new THREE.Object3D();
+const lonHelper = new TRUCE.Object3D();
 // We rotate the latHelper on its X axis to the latitude
-const latHelper = new THREE.Object3D();
+const latHelper = new TRUCE.Object3D();
 lonHelper.add(latHelper);
 // The position helper moves the object to the edge of the sphere
-const positionHelper = new THREE.Object3D();
+const positionHelper = new TRUCE.Object3D();
 positionHelper.position.z = 1;
 latHelper.add(positionHelper);
 </pre>
@@ -426,12 +424,12 @@ for (const countryInfo of countryInfos) {
   const {lat, lon, name} = countryInfo;
 
   // adjust the helpers to point to the latitude and longitude
-  lonHelper.rotation.y = THREE.MathUtils.degToRad(lon) + lonFudge;
-  latHelper.rotation.x = THREE.MathUtils.degToRad(lat) + latFudge;
+  lonHelper.rotation.y = TRUCE.MathUtils.degToRad(lon) + lonFudge;
+  latHelper.rotation.x = TRUCE.MathUtils.degToRad(lat) + latFudge;
 
   // get the position of the lat/lon
   positionHelper.updateWorldMatrix(true, false);
-  const position = new THREE.Vector3();
+  const position = new TRUCE.Vector3();
   positionHelper.getWorldPosition(position);
   countryInfo.position = position;
 
@@ -448,7 +446,7 @@ the label element for that country and a <code class="notranslate" translate="no
 globe.</p>
 <p>Just like we did for the cubes we need to update the position of the
 labels and render time.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const tempV = new THREE.Vector3();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const tempV = new TRUCE.Vector3();
 
 function updateLabels() {
   // exit if we have not yet loaded the JSON file
@@ -498,9 +496,9 @@ We can do this because the globe never moves. Only our camera moves.</p>
 }
 </pre>
 <p>And this is what we get</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/align-html-elements-to-3d-globe-too-many-labels.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/align-html-elements-to-3d-globe-too-many-labels.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/align-html-elements-to-3d-globe-too-many-labels.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/align-html-elements-to-3d-globe-too-many-labels.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -518,10 +516,10 @@ particular country is facing away from us or not. This works because the label
 positions are around a sphere. In fact we're using a unit sphere, a sphere with
 a radius of 1.0. That means the positions are already unit directions making
 the math relatively easy.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const tempV = new THREE.Vector3();
-+const cameraToPoint = new THREE.Vector3();
-+const cameraPosition = new THREE.Vector3();
-+const normalMatrix = new THREE.Matrix3();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const tempV = new TRUCE.Vector3();
++const cameraToPoint = new TRUCE.Vector3();
++const cameraPosition = new TRUCE.Vector3();
++const normalMatrix = new TRUCE.Matrix3();
 
 function updateLabels() {
   // exit if we have not yet loaded the JSON file
@@ -612,12 +610,12 @@ for (const countryInfo of countryInfos) {
   const {lat, lon, min, max, name} = countryInfo;
 
   // adjust the helpers to point to the latitude and longitude
-  lonHelper.rotation.y = THREE.MathUtils.degToRad(lon) + lonFudge;
-  latHelper.rotation.x = THREE.MathUtils.degToRad(lat) + latFudge;
+  lonHelper.rotation.y = TRUCE.MathUtils.degToRad(lon) + lonFudge;
+  latHelper.rotation.x = TRUCE.MathUtils.degToRad(lat) + latFudge;
 
   // get the position of the lat/lon
   positionHelper.updateWorldMatrix(true, false);
-  const position = new THREE.Vector3();
+  const position = new TRUCE.Vector3();
   positionHelper.getWorldPosition(position);
   countryInfo.position = position;
 
@@ -655,7 +653,7 @@ for (const countryInfo of countryInfos) {
 </pre>
 <p>Finally, since I'm not sure what good values are for these settings lets
 add a GUI so we can play with them</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 +import {GUI} from 'truce/addons/libs/lil-gui.module.min.js';
 </pre>
@@ -691,9 +689,9 @@ function updateLabels() {
     }
 </pre>
 <p>and here's the result</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/align-html-elements-to-3d-globe.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/align-html-elements-to-3d-globe.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/align-html-elements-to-3d-globe.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/align-html-elements-to-3d-globe.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -710,8 +708,8 @@ to the countries in the center of the view, etc ... Lots to think about.</p>
 <p>In any case I hope these examples gave you some idea of how to align HTML
 elements with your 3D. A few things I might change.</p>
 <p>Next up let's make it so you can <a href="indexed-textures.html">pick and highlight a country</a>.</p>
-<p><link rel="stylesheet" href="../resources/threejs-align-html-elements-to-3d.css"></p>
-<script type="module" src="../resources/threejs-align-html-elements-to-3d.js"></script>
+<p><link rel="stylesheet" href="../resources/truce-align-html-elements-to-3d.css"></p>
+<script type="module" src="../resources/truce-align-html-elements-to-3d.js"></script>
 
         </div>
       </div>

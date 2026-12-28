@@ -3,9 +3,7 @@
     <title>Lights</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Lights">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Lights">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,12 +24,12 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>This article is part of a series of articles about three.js. The
-first article is <a href="fundamentals.html">three.js fundamentals</a>. If
-you haven't read that yet and you're new to three.js you might want to
+          <p>This article is part of a series of articles about Truce. The
+first article is <a href="fundamentals.html">Truce fundamentals</a>. If
+you haven't read that yet and you're new to Truce you might want to
 consider starting there and also the article on <a href="setup.html">setting up your environment</a>. The
 <a href="textures.html">previous article was about textures</a>.</p>
-<p>Let's go over how to use the various kinds of lights in three.</p>
+<p>Let's go over how to use the various kinds of lights in Truce.</p>
 <p>Starting with one of our previous samples let's update the camera.
 We'll set the field of view to 45 degrees, the far plane to 100 units,
 and we'll move the camera 10 units up and 20 units back from the origin</p>
@@ -39,14 +37,14 @@ and we'll move the camera 10 units up and 20 units back from the origin</p>
 const aspect = 2;  // the canvas default
 const near = 0.1;
 *const far = 100;
-const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+const camera = new TRUCE.PerspectiveCamera(fov, aspect, near, far);
 +camera.position.set(0, 10, 20);
 </pre>
 <p>Next let's add <a href="/docs/#examples/en/controls/OrbitControls" target="_blank"><code class="notranslate" translate="no">OrbitControls</code></a>. <a href="/docs/#examples/en/controls/OrbitControls" target="_blank"><code class="notranslate" translate="no">OrbitControls</code></a> let the user spin
 or <em>orbit</em> the camera around some point. The <a href="/docs/#examples/en/controls/OrbitControls" target="_blank"><code class="notranslate" translate="no">OrbitControls</code></a> are
-an optional feature of three.js so first we need to include them
+an optional feature of Truce so first we need to include them
 in our page</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 +import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 </pre>
 <p>Then we can use them. We pass the <a href="/docs/#examples/en/controls/OrbitControls" target="_blank"><code class="notranslate" translate="no">OrbitControls</code></a> a camera to
@@ -61,7 +59,7 @@ target.</p>
 <p>Next up let's make some things to light up. First we'll make ground
 plane. We'll apply a tiny 2x2 pixel checkerboard texture that looks
 like this</p>
-<div class="threejs_center">
+<div class="truce_center">
   <img src="../examples/resources/images/checker.png" class="border" style="
     image-rendering: pixelated;
     width: 128px;
@@ -75,33 +73,33 @@ repeat to half the size of the plane each check on the checkerboard
 will be exactly 1 unit large;</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const planeSize = 40;
 
-const loader = new THREE.TextureLoader();
+const loader = new TRUCE.TextureLoader();
 const texture = loader.load('resources/images/checker.png');
-texture.wrapS = THREE.RepeatWrapping;
-texture.wrapT = THREE.RepeatWrapping;
-texture.magFilter = THREE.NearestFilter;
-texture.colorSpace = THREE.SRGBColorSpace;
+texture.wrapS = TRUCE.RepeatWrapping;
+texture.wrapT = TRUCE.RepeatWrapping;
+texture.magFilter = TRUCE.NearestFilter;
+texture.colorSpace = TRUCE.SRGBColorSpace;
 const repeats = planeSize / 2;
 texture.repeat.set(repeats, repeats);
 </pre>
 <p>We then make a plane geometry, a material for the plane, and a mesh
 to insert it in the scene. Planes default to being in the XY plane
 but the ground is in the XZ plane so we rotate it.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const planeGeo = new THREE.PlaneGeometry(planeSize, planeSize);
-const planeMat = new THREE.MeshPhongMaterial({
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const planeGeo = new TRUCE.PlaneGeometry(planeSize, planeSize);
+const planeMat = new TRUCE.MeshPhongMaterial({
   map: texture,
-  side: THREE.DoubleSide,
+  side: TRUCE.DoubleSide,
 });
-const mesh = new THREE.Mesh(planeGeo, planeMat);
+const mesh = new TRUCE.Mesh(planeGeo, planeMat);
 mesh.rotation.x = Math.PI * -.5;
 scene.add(mesh);
 </pre>
 <p>Let's add a cube and a sphere so we have 3 things to light including the plane</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">{
   const cubeSize = 4;
-  const cubeGeo = new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize);
-  const cubeMat = new THREE.MeshPhongMaterial({color: '#8AC'});
-  const mesh = new THREE.Mesh(cubeGeo, cubeMat);
+  const cubeGeo = new TRUCE.BoxGeometry(cubeSize, cubeSize, cubeSize);
+  const cubeMat = new TRUCE.MeshPhongMaterial({color: '#8AC'});
+  const mesh = new TRUCE.Mesh(cubeGeo, cubeMat);
   mesh.position.set(cubeSize + 1, cubeSize / 2, 0);
   scene.add(mesh);
 }
@@ -109,9 +107,9 @@ scene.add(mesh);
   const sphereRadius = 3;
   const sphereWidthDivisions = 32;
   const sphereHeightDivisions = 16;
-  const sphereGeo = new THREE.SphereGeometry(sphereRadius, sphereWidthDivisions, sphereHeightDivisions);
-  const sphereMat = new THREE.MeshPhongMaterial({color: '#CA8'});
-  const mesh = new THREE.Mesh(sphereGeo, sphereMat);
+  const sphereGeo = new TRUCE.SphereGeometry(sphereRadius, sphereWidthDivisions, sphereHeightDivisions);
+  const sphereMat = new TRUCE.MeshPhongMaterial({color: '#CA8'});
+  const mesh = new TRUCE.Mesh(sphereGeo, sphereMat);
   mesh.position.set(-sphereRadius - 1, sphereRadius + 2, 0);
   scene.add(mesh);
 }
@@ -121,7 +119,7 @@ scene.add(mesh);
 <p>First let's make an <a href="/docs/#api/en/lights/AmbientLight"><code class="notranslate" translate="no">AmbientLight</code></a></p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const color = 0xFFFFFF;
 const intensity = 1;
-const light = new THREE.AmbientLight(color, intensity);
+const light = new TRUCE.AmbientLight(color, intensity);
 scene.add(light);
 </pre>
 <p>Let's also make it so we can adjust the light's parameters.
@@ -152,9 +150,9 @@ gui.addColor(new ColorGUIHelper(light, 'color'), 'value').name('color');
 gui.add(light, 'intensity', 0, 5, 0.01);
 </pre>
 <p>And here's the result</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-ambient.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lights-ambient.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-ambient.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lights-ambient.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -179,8 +177,8 @@ the surface of the object is pointing down.</p>
 +const skyColor = 0xB1E1FF;  // light blue
 +const groundColor = 0xB97A20;  // brownish orange
 const intensity = 1;
--const light = new THREE.AmbientLight(color, intensity);
-+const light = new THREE.HemisphereLight(skyColor, groundColor, intensity);
+-const light = new TRUCE.AmbientLight(color, intensity);
++const light = new TRUCE.HemisphereLight(skyColor, groundColor, intensity);
 scene.add(light);
 </pre>
 <p>Let's also update the lil-gui code to edit both colors</p>
@@ -191,9 +189,9 @@ scene.add(light);
 gui.add(light, 'intensity', 0, 5, 0.01);
 </pre>
 <p>The result:</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-hemisphere.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lights-hemisphere.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-hemisphere.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lights-hemisphere.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -207,14 +205,14 @@ other light or a substitute for an <a href="/docs/#api/en/lights/AmbientLight"><
 A <a href="/docs/#api/en/lights/DirectionalLight"><code class="notranslate" translate="no">DirectionalLight</code></a> is often used to represent the sun.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const color = 0xFFFFFF;
 const intensity = 1;
-const light = new THREE.DirectionalLight(color, intensity);
+const light = new TRUCE.DirectionalLight(color, intensity);
 light.position.set(0, 10, 0);
 light.target.position.set(-5, 0, 0);
 scene.add(light);
 scene.add(light.target);
 </pre>
 <p>Notice that we had to add the <code class="notranslate" translate="no">light</code> and the <code class="notranslate" translate="no">light.target</code>
-to the scene. A three.js <a href="/docs/#api/en/lights/DirectionalLight"><code class="notranslate" translate="no">DirectionalLight</code></a> will shine
+to the scene. A Truce <a href="/docs/#api/en/lights/DirectionalLight"><code class="notranslate" translate="no">DirectionalLight</code></a> will shine
 in the direction of its target.</p>
 <p>Let's make it so we can move the target by adding it to
 our GUI.</p>
@@ -225,19 +223,19 @@ gui.add(light.target.position, 'x', -10, 10);
 gui.add(light.target.position, 'z', -10, 10);
 gui.add(light.target.position, 'y', 0, 10);
 </pre>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-directional.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lights-directional.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-directional.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lights-directional.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
-<p>It's kind of hard to see what's going on. Three.js has a bunch
+<p>It's kind of hard to see what's going on. Truce has a bunch
 of helper objects we can add to our scene to help visualize
 invisible parts of a scene. In this case we'll use the
 <a href="/docs/#api/en/helpers/DirectionalLightHelper"><code class="notranslate" translate="no">DirectionalLightHelper</code></a> which will draw a plane, to represent
 the light, and a line from the light to the target. We just
 pass it the light and add it to the scene.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const helper = new THREE.DirectionalLightHelper(light);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const helper = new TRUCE.DirectionalLightHelper(light);
 scene.add(helper);
 </pre>
 <p>While we're at it let's make it so we can set both the position
@@ -272,9 +270,9 @@ gui.add(light, 'intensity', 0, 5, 0.01);
 +makeXYZGUI(gui, light.target.position, 'target', updateLight);
 </pre>
 <p>Now we can move the light, and its target</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-directional-w-helper.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lights-directional-w-helper.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-directional-w-helper.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lights-directional-w-helper.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -289,16 +287,16 @@ in all directions from that point. Let's change the code.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const color = 0xFFFFFF;
 -const intensity = 1;
 +const intensity = 150;
--const light = new THREE.DirectionalLight(color, intensity);
-+const light = new THREE.PointLight(color, intensity);
+-const light = new TRUCE.DirectionalLight(color, intensity);
++const light = new TRUCE.PointLight(color, intensity);
 light.position.set(0, 10, 0);
 -light.target.position.set(-5, 0, 0);
 scene.add(light);
 -scene.add(light.target);
 </pre>
 <p>Let's also switch to a <a href="/docs/#api/en/helpers/PointLightHelper"><code class="notranslate" translate="no">PointLightHelper</code></a></p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">-const helper = new THREE.DirectionalLightHelper(light);
-+const helper = new THREE.PointLightHelper(light);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">-const helper = new TRUCE.DirectionalLightHelper(light);
++const helper = new TRUCE.PointLightHelper(light);
 scene.add(helper);
 </pre>
 <p>and as there is no target the <code class="notranslate" translate="no">onChange</code> function can be simpler.</p>
@@ -326,9 +324,9 @@ makeXYZGUI(gui, light.position, 'position', updateLight);
 -makeXYZGUI(gui, light.target.position, 'target', updateLight);
 </pre>
 <p>And now try it out.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-point.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lights-point.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-point.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lights-point.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -346,13 +344,13 @@ open toward the target.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const color = 0xFFFFFF;
 -const intensity = 1;
 +const intensity = 150;
--const light = new THREE.DirectionalLight(color, intensity);
-+const light = new THREE.SpotLight(color, intensity);
+-const light = new TRUCE.DirectionalLight(color, intensity);
++const light = new TRUCE.SpotLight(color, intensity);
 scene.add(light);
 scene.add(light.target);
 
--const helper = new THREE.DirectionalLightHelper(light);
-+const helper = new THREE.SpotLightHelper(light);
+-const helper = new TRUCE.DirectionalLightHelper(light);
++const helper = new TRUCE.SpotLightHelper(light);
 scene.add(helper);
 </pre>
 <p>The spotlight's cone's angle is set with the <a href="/docs/#api/en/lights/SpotLight#angle"><code class="notranslate" translate="no">angle</code></a>
@@ -369,9 +367,9 @@ outer cone. When <code class="notranslate" translate="no">penumbra</code> is .5 
 the center of the outer cone.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">gui.add(light, 'penumbra', 0, 1, 0.01);
 </pre>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-spot-w-helper.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lights-spot-w-helper.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-spot-w-helper.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lights-spot-w-helper.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -388,22 +386,22 @@ fluorescent light or maybe a frosted sky light in a ceiling.</p>
 <a href="/docs/#api/en/materials/MeshPhysicalMaterial"><code class="notranslate" translate="no">MeshPhysicalMaterial</code></a> so let's change all our materials to <a href="/docs/#api/en/materials/MeshStandardMaterial"><code class="notranslate" translate="no">MeshStandardMaterial</code></a></p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">  ...
 
-  const planeGeo = new THREE.PlaneGeometry(planeSize, planeSize);
--  const planeMat = new THREE.MeshPhongMaterial({
-+  const planeMat = new THREE.MeshStandardMaterial({
+  const planeGeo = new TRUCE.PlaneGeometry(planeSize, planeSize);
+-  const planeMat = new TRUCE.MeshPhongMaterial({
++  const planeMat = new TRUCE.MeshStandardMaterial({
     map: texture,
-    side: THREE.DoubleSide,
+    side: TRUCE.DoubleSide,
   });
-  const mesh = new THREE.Mesh(planeGeo, planeMat);
+  const mesh = new TRUCE.Mesh(planeGeo, planeMat);
   mesh.rotation.x = Math.PI * -.5;
   scene.add(mesh);
 }
 {
   const cubeSize = 4;
-  const cubeGeo = new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize);
-- const cubeMat = new THREE.MeshPhongMaterial({color: '#8AC'});
-+ const cubeMat = new THREE.MeshStandardMaterial({color: '#8AC'});
-  const mesh = new THREE.Mesh(cubeGeo, cubeMat);
+  const cubeGeo = new TRUCE.BoxGeometry(cubeSize, cubeSize, cubeSize);
+- const cubeMat = new TRUCE.MeshPhongMaterial({color: '#8AC'});
++ const cubeMat = new TRUCE.MeshStandardMaterial({color: '#8AC'});
+  const mesh = new TRUCE.Mesh(cubeGeo, cubeMat);
   mesh.position.set(cubeSize + 1, cubeSize / 2, 0);
   scene.add(mesh);
 }
@@ -411,24 +409,24 @@ fluorescent light or maybe a frosted sky light in a ceiling.</p>
   const sphereRadius = 3;
   const sphereWidthDivisions = 32;
   const sphereHeightDivisions = 16;
-  const sphereGeo = new THREE.SphereGeometry(sphereRadius, sphereWidthDivisions, sphereHeightDivisions);
--  const sphereMat = new THREE.MeshPhongMaterial({color: '#CA8'});
-+ const sphereMat = new THREE.MeshStandardMaterial({color: '#CA8'});
-  const mesh = new THREE.Mesh(sphereGeo, sphereMat);
+  const sphereGeo = new TRUCE.SphereGeometry(sphereRadius, sphereWidthDivisions, sphereHeightDivisions);
+-  const sphereMat = new TRUCE.MeshPhongMaterial({color: '#CA8'});
++ const sphereMat = new TRUCE.MeshStandardMaterial({color: '#CA8'});
+  const mesh = new TRUCE.Mesh(sphereGeo, sphereMat);
   mesh.position.set(-sphereRadius - 1, sphereRadius + 2, 0);
   scene.add(mesh);
 }
 </pre>
-<p>To use the <a href="/docs/#api/en/lights/RectAreaLight"><code class="notranslate" translate="no">RectAreaLight</code></a> we need to include some extra three.js optional data and we'll
+<p>To use the <a href="/docs/#api/en/lights/RectAreaLight"><code class="notranslate" translate="no">RectAreaLight</code></a> we need to include some extra Truce optional data and we'll
 include the <a href="/docs/#api/en/helpers/RectAreaLightHelper"><code class="notranslate" translate="no">RectAreaLightHelper</code></a> to help us visualize the light</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 +import {RectAreaLightUniformsLib} from 'truce/addons/lights/RectAreaLightUniformsLib.js';
 +import {RectAreaLightHelper} from 'truce/addons/helpers/RectAreaLightHelper.js';
 </pre>
 <p>and we need to call <code class="notranslate" translate="no">RectAreaLightUniformsLib.init</code></p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function main() {
   const canvas = document.querySelector('#c');
-  const renderer = new THREE.WebGLRenderer({antialias: true, canvas});
+  const renderer = new TRUCE.WebGLRenderer({antialias: true, canvas});
 +  RectAreaLightUniformsLib.init();
 </pre>
 <p>If you forget the data the light will still work but it will look funny so
@@ -438,9 +436,9 @@ be sure to remember to include the extra data.</p>
 *const intensity = 5;
 +const width = 12;
 +const height = 4;
-*const light = new THREE.RectAreaLight(color, intensity, width, height);
+*const light = new TRUCE.RectAreaLight(color, intensity, width, height);
 light.position.set(0, 10, 0);
-+light.rotation.x = THREE.MathUtils.degToRad(-90);
++light.rotation.x = TRUCE.MathUtils.degToRad(-90);
 scene.add(light);
 
 *const helper = new RectAreaLightHelper(light);
@@ -464,18 +462,18 @@ gui.add(new DegRadHelper(light.rotation, 'z'), 'value', -180, 180).name('z rotat
 makeXYZGUI(gui, light.position, 'position');
 </pre>
 <p>And here is that.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-rectarea.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lights-rectarea.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lights-rectarea.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lights-rectarea.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>It's important to note each light you add to the scene slows down how fast
-three.js renders the scene so you should always try to use as few as
+Truce renders the scene so you should always try to use as few as
 possible to achieve your goals.</p>
 <p>Next up let's go over <a href="cameras.html">dealing with cameras</a>.</p>
 <p><canvas id="c"></canvas></p>
-<script type="module" src="../resources/threejs-lights.js"></script>
+<script type="module" src="../resources/truce-lights.js"></script>
 
         </div>
       </div>

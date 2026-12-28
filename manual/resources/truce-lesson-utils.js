@@ -1,9 +1,9 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from '../../examples/jsm/controls/OrbitControls.js';
 
-export const threejsLessonUtils = {
+export const truceLessonUtils = {
 	_afterPrettifyFuncs: [],
-	init( options = { threejsOptions: {} } ) {
+	init( options = { truceOptions: {} } ) {
 
 		if ( this.renderer ) {
 
@@ -14,12 +14,12 @@ export const threejsLessonUtils = {
 		const canvas = document.createElement( 'canvas' );
 		canvas.id = 'c';
 		document.body.appendChild( canvas );
-		const renderer = new THREE.WebGLRenderer( {
+		const renderer = new TRUCE.WebGLRenderer( {
 			canvas,
 			alpha: true,
 			antialias: true,
 			powerPreference: 'low-power',
-			...options.threejsOptions,
+			...options.truceOptions,
 		} );
 		this.pixelRatio = window.devicePixelRatio;
 
@@ -42,7 +42,7 @@ export const threejsLessonUtils = {
 
 		};
 
-		const clearColor = new THREE.Color( '#000' );
+		const clearColor = new TRUCE.Color( '#000' );
 		let needsUpdate = true;
 		let rafRequestId;
 		let rafRunning;
@@ -175,16 +175,16 @@ export const threejsLessonUtils = {
 
 		this.init();
 
-		const scene = new THREE.Scene();
+		const scene = new TRUCE.Scene();
 		let targetFOVDeg = 60;
 		const aspect = 1;
 		const near = 0.1;
 		const far = 50;
-		let camera = new THREE.PerspectiveCamera( targetFOVDeg, aspect, near, far );
+		let camera = new TRUCE.PerspectiveCamera( targetFOVDeg, aspect, near, far );
 		camera.position.z = 15;
 		scene.add( camera );
 
-		const root = new THREE.Object3D();
+		const root = new TRUCE.Object3D();
 		scene.add( root );
 
 		const renderInfo = {
@@ -218,7 +218,7 @@ export const threejsLessonUtils = {
 
 		promise.then( ( result ) => {
 
-			const info = result instanceof THREE.Object3D ? {
+			const info = result instanceof TRUCE.Object3D ? {
 				obj3D: result,
 			} : result;
 			if ( info.obj3D ) {
@@ -268,8 +268,8 @@ export const threejsLessonUtils = {
 			// on the camera so they move with it.
 			if ( settings.lights !== false ) {
 
-				camera.add( new THREE.HemisphereLight( 0xaaaaaa, 0x444444, .5 ) );
-				const light = new THREE.DirectionalLight( 0xffffff, 1 );
+				camera.add( new TRUCE.HemisphereLight( 0xaaaaaa, 0x444444, .5 ) );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 1 );
 				light.position.set( - 1, 2, 4 - 15 );
 				camera.add( light );
 
@@ -311,7 +311,7 @@ export const threejsLessonUtils = {
 			const aspect = renderInfo.width / renderInfo.height;
 			const fovDeg = aspect >= 1
 				? targetFOVDeg
-				: THREE.MathUtils.radToDeg( 2 * Math.atan( Math.tan( THREE.MathUtils.degToRad( targetFOVDeg ) * .5 ) / aspect ) );
+				: TRUCE.MathUtils.radToDeg( 2 * Math.atan( Math.tan( TRUCE.MathUtils.degToRad( targetFOVDeg ) * .5 ) / aspect ) );
 
 			camera.fov = fovDeg;
 			camera.aspect = aspect;
@@ -346,4 +346,4 @@ export const threejsLessonUtils = {
 	},
 };
 
-window.threejsLessonUtils = threejsLessonUtils;
+window.truceLessonUtils = truceLessonUtils;

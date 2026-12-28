@@ -5,9 +5,9 @@ class SetPositionCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} object
-	 * @param {THREE.Vector3|null} newPosition
-	 * @param {THREE.Vector3|null} optionalOldPosition
+	 * @param {TRUCE.Object3D|null} object
+	 * @param {TRUCE.Vector3|null} newPosition
+	 * @param {TRUCE.Vector3|null} optionalOldPosition
 	 * @constructor
 	 */
 	constructor( editor, object = null, newPosition = null, optionalOldPosition = null ) {

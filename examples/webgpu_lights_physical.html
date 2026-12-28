@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - physical lights</title>
+		<title>Truce webgpu - physical lights</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - physical lights">
+		<meta property="og:title" content="Truce webgpu - physical lights">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_lights_physical.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_lights_physical.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
@@ -15,10 +13,10 @@
 		<div id="container"></div>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Physical Lighting Model</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Physical Lighting Model</span>
 			</div>
 
 			<small>
@@ -31,9 +29,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
-					"truce/webgpu": "../build/three.webgpu.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -41,7 +39,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
@@ -94,52 +92,52 @@
 
 				//
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.x = - 4;
 				camera.position.z = 4;
 				camera.position.y = 2;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const bulbGeometry = new THREE.SphereGeometry( 0.02, 16, 8 );
-				bulbLight = new THREE.PointLight( 0xffee88, 1, 100, 2 );
+				const bulbGeometry = new TRUCE.SphereGeometry( 0.02, 16, 8 );
+				bulbLight = new TRUCE.PointLight( 0xffee88, 1, 100, 2 );
 
-				bulbMat = new THREE.MeshStandardMaterial( {
+				bulbMat = new TRUCE.MeshStandardMaterial( {
 					emissive: 0xffffee,
 					emissiveIntensity: 1,
 					color: 0x000000
 				} );
-				bulbLight.add( new THREE.Mesh( bulbGeometry, bulbMat ) );
+				bulbLight.add( new TRUCE.Mesh( bulbGeometry, bulbMat ) );
 				bulbLight.position.set( 0, 2, 0 );
 				bulbLight.castShadow = true;
 				bulbLight.zLayer = 0;
 				scene.add( bulbLight );
 
-				hemiLight = new THREE.HemisphereLight( 0xddeeff, 0x0f0e0d, 0.02 );
+				hemiLight = new TRUCE.HemisphereLight( 0xddeeff, 0x0f0e0d, 0.02 );
 				scene.add( hemiLight );
 
-				floorMat = new THREE.MeshStandardMaterial( {
+				floorMat = new TRUCE.MeshStandardMaterial( {
 					roughness: 0.8,
 					color: 0xffffff,
 					metalness: 0.2,
 					bumpScale: 1
 				} );
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 				textureLoader.load( 'textures/hardwood2_diffuse.jpg', function ( map ) {
 
-					map.wrapS = THREE.RepeatWrapping;
-					map.wrapT = THREE.RepeatWrapping;
+					map.wrapS = TRUCE.RepeatWrapping;
+					map.wrapT = TRUCE.RepeatWrapping;
 					map.anisotropy = 4;
 					map.repeat.set( 10, 24 );
-					map.colorSpace = THREE.SRGBColorSpace;
+					map.colorSpace = TRUCE.SRGBColorSpace;
 					floorMat.map = map;
 					floorMat.needsUpdate = true;
 
 				} );
 				textureLoader.load( 'textures/hardwood2_bump.jpg', function ( map ) {
 
-					map.wrapS = THREE.RepeatWrapping;
-					map.wrapT = THREE.RepeatWrapping;
+					map.wrapS = TRUCE.RepeatWrapping;
+					map.wrapT = TRUCE.RepeatWrapping;
 					map.anisotropy = 4;
 					map.repeat.set( 10, 24 );
 					floorMat.bumpMap = map;
@@ -148,8 +146,8 @@
 				} );
 				textureLoader.load( 'textures/hardwood2_roughness.jpg', function ( map ) {
 
-					map.wrapS = THREE.RepeatWrapping;
-					map.wrapT = THREE.RepeatWrapping;
+					map.wrapS = TRUCE.RepeatWrapping;
+					map.wrapT = TRUCE.RepeatWrapping;
 					map.anisotropy = 4;
 					map.repeat.set( 10, 24 );
 					floorMat.roughnessMap = map;
@@ -157,7 +155,7 @@
 
 				} );
 
-				cubeMat = new THREE.MeshStandardMaterial( {
+				cubeMat = new TRUCE.MeshStandardMaterial( {
 					roughness: 0.7,
 					color: 0xffffff,
 					bumpScale: 1,
@@ -165,19 +163,19 @@
 				} );
 				textureLoader.load( 'textures/brick_diffuse.jpg', function ( map ) {
 
-					map.wrapS = THREE.RepeatWrapping;
-					map.wrapT = THREE.RepeatWrapping;
+					map.wrapS = TRUCE.RepeatWrapping;
+					map.wrapT = TRUCE.RepeatWrapping;
 					map.anisotropy = 4;
 					map.repeat.set( 1, 1 );
-					map.colorSpace = THREE.SRGBColorSpace;
+					map.colorSpace = TRUCE.SRGBColorSpace;
 					cubeMat.map = map;
 					cubeMat.needsUpdate = true;
 
 				} );
 				textureLoader.load( 'textures/brick_bump.jpg', function ( map ) {
 
-					map.wrapS = THREE.RepeatWrapping;
-					map.wrapT = THREE.RepeatWrapping;
+					map.wrapS = TRUCE.RepeatWrapping;
+					map.wrapT = TRUCE.RepeatWrapping;
 					map.anisotropy = 4;
 					map.repeat.set( 1, 1 );
 					cubeMat.bumpMap = map;
@@ -185,7 +183,7 @@
 
 				} );
 
-				ballMat = new THREE.MeshStandardMaterial( {
+				ballMat = new TRUCE.MeshStandardMaterial( {
 					color: 0xffffff,
 					roughness: 0.5,
 					metalness: 1.0
@@ -193,7 +191,7 @@
 				textureLoader.load( 'textures/planets/earth_atmos_2048.jpg', function ( map ) {
 
 					map.anisotropy = 4;
-					map.colorSpace = THREE.SRGBColorSpace;
+					map.colorSpace = TRUCE.SRGBColorSpace;
 					ballMat.map = map;
 					ballMat.needsUpdate = true;
 
@@ -201,41 +199,41 @@
 				textureLoader.load( 'textures/planets/earth_specular_2048.jpg', function ( map ) {
 
 					map.anisotropy = 4;
-					map.colorSpace = THREE.SRGBColorSpace;
+					map.colorSpace = TRUCE.SRGBColorSpace;
 					ballMat.metalnessMap = map;
 					ballMat.needsUpdate = true;
 
 				} );
 
-				const floorGeometry = new THREE.PlaneGeometry( 20, 20 );
-				const floorMesh = new THREE.Mesh( floorGeometry, floorMat );
+				const floorGeometry = new TRUCE.PlaneGeometry( 20, 20 );
+				const floorMesh = new TRUCE.Mesh( floorGeometry, floorMat );
 				floorMesh.receiveShadow = true;
 				floorMesh.rotation.x = - Math.PI / 2.0;
 				floorMesh.zLayer = 0;
 				scene.add( floorMesh );
 
-				const ballGeometry = new THREE.SphereGeometry( 0.25, 32, 32 );
-				const ballMesh = new THREE.Mesh( ballGeometry, ballMat );
+				const ballGeometry = new TRUCE.SphereGeometry( 0.25, 32, 32 );
+				const ballMesh = new TRUCE.Mesh( ballGeometry, ballMat );
 				ballMesh.position.set( 1, 0.25, 1 );
 				ballMesh.rotation.y = Math.PI;
 				ballMesh.castShadow = true;
 				ballMesh.zLayer = 0;
 				scene.add( ballMesh );
 
-				const boxGeometry = new THREE.BoxGeometry( 0.5, 0.5, 0.5 );
-				const boxMesh = new THREE.Mesh( boxGeometry, cubeMat );
+				const boxGeometry = new TRUCE.BoxGeometry( 0.5, 0.5, 0.5 );
+				const boxMesh = new TRUCE.Mesh( boxGeometry, cubeMat );
 				boxMesh.position.set( - 0.5, 0.25, - 1 );
 				boxMesh.castShadow = true;
 				boxMesh.zLayer = 0;
 				scene.add( boxMesh );
 
-				const boxMesh2 = new THREE.Mesh( boxGeometry, cubeMat );
+				const boxMesh2 = new TRUCE.Mesh( boxGeometry, cubeMat );
 				boxMesh2.position.set( 0, 0.25, - 5 );
 				boxMesh2.castShadow = true;
 				boxMesh2.zLayer = 0;
 				scene.add( boxMesh2 );
 
-				const boxMesh3 = new THREE.Mesh( boxGeometry, cubeMat );
+				const boxMesh3 = new TRUCE.Mesh( boxGeometry, cubeMat );
 				boxMesh3.position.set( 7, 0.25, 0 );
 				boxMesh3.castShadow = true;
 				boxMesh3.zLayer = 0;
@@ -243,12 +241,12 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.shadowMap.enabled = true;
-				renderer.toneMapping = THREE.ReinhardToneMapping;
+				renderer.toneMapping = TRUCE.ReinhardToneMapping;
 				renderer.inspector = new Inspector();
 				container.appendChild( renderer.domElement );
 

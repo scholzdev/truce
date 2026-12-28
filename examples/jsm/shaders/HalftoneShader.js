@@ -1,6 +1,6 @@
 /**
  * @module HalftoneShader
- * @three_import import { HalftoneShader } from 'truce/addons/shaders/HalftoneShader.js';
+ * @truce_import import { HalftoneShader } from 'truce/addons/shaders/HalftoneShader.js';
  */
 
 /**

@@ -21,17 +21,17 @@ import {
  * const result = await loader.loadAsync( 'models/bvh/pirouette.bvh' );
  *
  * // visualize skeleton
- * const skeletonHelper = new THREE.SkeletonHelper( result.skeleton.bones[ 0 ] );
+ * const skeletonHelper = new TRUCE.SkeletonHelper( result.skeleton.bones[ 0 ] );
  * scene.add( result.skeleton.bones[ 0 ] );
  * scene.add( skeletonHelper );
  *
  * // play animation clip
- * mixer = new THREE.AnimationMixer( result.skeleton.bones[ 0 ] );
+ * mixer = new TRUCE.AnimationMixer( result.skeleton.bones[ 0 ] );
  * mixer.clipAction( result.clip ).play();
  * ```
  *
  * @augments Loader
- * @three_import import { BVHLoader } from 'truce/addons/loaders/BVHLoader.js';
+ * @truce_import import { BVHLoader } from 'truce/addons/loaders/BVHLoader.js';
  */
 class BVHLoader extends Loader {
 
@@ -126,7 +126,7 @@ class BVHLoader extends Loader {
 
 			if ( nextLine( lines ) !== 'HIERARCHY' ) {
 
-				console.error( 'THREE.BVHLoader: HIERARCHY expected.' );
+				console.error( 'TRUCE.BVHLoader: HIERARCHY expected.' );
 
 			}
 
@@ -137,7 +137,7 @@ class BVHLoader extends Loader {
 
 			if ( nextLine( lines ) !== 'MOTION' ) {
 
-				console.error( 'THREE.BVHLoader: MOTION expected.' );
+				console.error( 'TRUCE.BVHLoader: MOTION expected.' );
 
 			}
 
@@ -148,7 +148,7 @@ class BVHLoader extends Loader {
 
 			if ( isNaN( numFrames ) ) {
 
-				console.error( 'THREE.BVHLoader: Failed to read number of frames.' );
+				console.error( 'TRUCE.BVHLoader: Failed to read number of frames.' );
 
 			}
 
@@ -159,7 +159,7 @@ class BVHLoader extends Loader {
 
 			if ( isNaN( frameTime ) ) {
 
-				console.error( 'THREE.BVHLoader: Failed to read frame time.' );
+				console.error( 'TRUCE.BVHLoader: Failed to read frame time.' );
 
 			}
 
@@ -236,7 +236,7 @@ class BVHLoader extends Loader {
 						keyframe.rotation.multiply( quat );
 						break;
 					default:
-						console.warn( 'THREE.BVHLoader: Invalid channel type.' );
+						console.warn( 'TRUCE.BVHLoader: Invalid channel type.' );
 
 				}
 
@@ -284,7 +284,7 @@ class BVHLoader extends Loader {
 
 			if ( nextLine( lines ) !== '{' ) {
 
-				console.error( 'THREE.BVHLoader: Expected opening { after type & name' );
+				console.error( 'TRUCE.BVHLoader: Expected opening { after type & name' );
 
 			}
 
@@ -294,13 +294,13 @@ class BVHLoader extends Loader {
 
 			if ( tokens[ 0 ] !== 'OFFSET' ) {
 
-				console.error( 'THREE.BVHLoader: Expected OFFSET but got: ' + tokens[ 0 ] );
+				console.error( 'TRUCE.BVHLoader: Expected OFFSET but got: ' + tokens[ 0 ] );
 
 			}
 
 			if ( tokens.length !== 4 ) {
 
-				console.error( 'THREE.BVHLoader: Invalid number of values for OFFSET.' );
+				console.error( 'TRUCE.BVHLoader: Invalid number of values for OFFSET.' );
 
 			}
 
@@ -312,7 +312,7 @@ class BVHLoader extends Loader {
 
 			if ( isNaN( offset.x ) || isNaN( offset.y ) || isNaN( offset.z ) ) {
 
-				console.error( 'THREE.BVHLoader: Invalid values of OFFSET.' );
+				console.error( 'TRUCE.BVHLoader: Invalid values of OFFSET.' );
 
 			}
 
@@ -326,7 +326,7 @@ class BVHLoader extends Loader {
 
 				if ( tokens[ 0 ] !== 'CHANNELS' ) {
 
-					console.error( 'THREE.BVHLoader: Expected CHANNELS definition.' );
+					console.error( 'TRUCE.BVHLoader: Expected CHANNELS definition.' );
 
 				}
 
@@ -360,11 +360,11 @@ class BVHLoader extends Loader {
 			recursively converts the internal bvh node structure to a Bone hierarchy
 
 			source: the bvh root node
-			list: pass an empty array, collects a flat list of all converted THREE.Bones
+			list: pass an empty array, collects a flat list of all converted TRUCE.Bones
 
 			returns the root Bone
 		*/
-		function toTHREEBone( source, list ) {
+		function toTRUCEBone( source, list ) {
 
 			const bone = new Bone();
 			list.push( bone );
@@ -376,7 +376,7 @@ class BVHLoader extends Loader {
 
 				for ( let i = 0; i < source.children.length; i ++ ) {
 
-					bone.add( toTHREEBone( source.children[ i ], list ) );
+					bone.add( toTRUCEBone( source.children[ i ], list ) );
 
 				}
 
@@ -393,7 +393,7 @@ class BVHLoader extends Loader {
 
 			returns: an AnimationClip containing position and quaternion tracks
 		*/
-		function toTHREEAnimation( bones ) {
+		function toTRUCEAnimation( bones ) {
 
 			const tracks = [];
 
@@ -469,14 +469,14 @@ class BVHLoader extends Loader {
 
 		const bones = readBvh( lines );
 
-		const threeBones = [];
-		toTHREEBone( bones[ 0 ], threeBones );
+		const truceBones = [];
+		toTRUCEBone( bones[ 0 ], truceBones );
 
-		const threeClip = toTHREEAnimation( bones );
+		const truceClip = toTRUCEAnimation( bones );
 
 		return {
-			skeleton: new Skeleton( threeBones ),
-			clip: threeClip
+			skeleton: new Skeleton( truceBones ),
+			clip: truceClip
 		};
 
 	}

@@ -57,7 +57,7 @@ class NodeFunction {
 	 */
 	getCode( /*name = this.name*/ ) {
 
-		throw new Error( `THREE.NodeFunction: "${ this.constructor.name }" does not implement getCode().` );
+		throw new Error( `TRUCE.NodeFunction: "${ this.constructor.name }" does not implement getCode().` );
 
 	}
 

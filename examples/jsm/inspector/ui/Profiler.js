@@ -259,7 +259,7 @@ export class Profiler extends EventDispatcher {
 
 		this.domElement = document.createElement( 'div' );
 
-		this.domElement.classList.add( 'three-inspector' );
+		this.domElement.classList.add( 'truce-inspector' );
 
 		this.domElement.addEventListener( 'keydown', ( e ) => e.stopPropagation() );
 		this.domElement.addEventListener( 'keyup', ( e ) => e.stopPropagation() );

@@ -866,7 +866,7 @@ exports.publish = ( taffyData, opts, tutorials ) => {
 
 			if ( Array.isArray( tags ) ) {
 
-				const importTag = tags.find( tag => tag.title === 'three_import' );
+				const importTag = tags.find( tag => tag.title === 'truce_import' );
 				doclet.import = ( importTag !== undefined ) ? importTag.text : null;
 
 				const demoTag = tags.find( tag => tag.title === 'demo' );

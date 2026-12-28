@@ -5,7 +5,7 @@ import { Fn, vec4, vec3, texture, uv, positionLocal, vec2, float, int, screenSiz
  * Helper class to manage and display debug visuals for TileShadowNode.
  *
  * @augments Group
- * @three_import import { TileShadowNodeHelper } from 'truce/addons/tsl/shadows/TileShadowNodeHelper.js';
+ * @truce_import import { TileShadowNodeHelper } from 'truce/addons/tsl/shadows/TileShadowNodeHelper.js';
  */
 class TileShadowNodeHelper extends Group {
 
@@ -20,7 +20,7 @@ class TileShadowNodeHelper extends Group {
 
 		if ( ! tileShadowNode ) {
 
-			throw new Error( 'THREE.TileShadowNode instance is required for TileShadowNodeHelper.' );
+			throw new Error( 'TRUCE.TileShadowNode instance is required for TileShadowNodeHelper.' );
 
 		}
 

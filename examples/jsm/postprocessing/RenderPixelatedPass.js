@@ -19,7 +19,7 @@ import { Pass, FullScreenQuad } from './Pass.js';
  * ```
  *
  * @augments Pass
- * @three_import import { RenderPixelatedPass } from 'truce/addons/postprocessing/RenderPixelatedPass.js';
+ * @truce_import import { RenderPixelatedPass } from 'truce/addons/postprocessing/RenderPixelatedPass.js';
  */
 class RenderPixelatedPass extends Pass {
 

@@ -84,7 +84,7 @@ function smoothNormals( faces, lineSegments, checkSubSegments = false ) {
 	// point errors on vertices along quantization boundaries. Ie after matrix multiplication
 	// vertices that should be merged might be set to "1.7" and "1.6999..." meaning they won't
 	// get merged. This added epsilon attempts to push these error values to the same quantized
-	// value for the sake of hashing. See "AT-ST mini" dishes. See mrdoob/three#23169.
+	// value for the sake of hashing. See "AT-ST mini" dishes. See upstream #23169.
 
 	const hashMultiplier = ( 1 + 1e-10 ) * 1e2;
 	function hashVertex( v ) {
@@ -632,7 +632,7 @@ class LDrawParsedCache {
 
 		}
 
-		throw new Error( 'THREE.LDrawLoader: Subobject "' + fileName + '" could not be loaded.' );
+		throw new Error( 'TRUCE.LDrawLoader: Subobject "' + fileName + '" could not be loaded.' );
 
 	}
 
@@ -842,7 +842,7 @@ class LDrawParsedCache {
 
 										default:
 
-											console.warn( 'THREE.LDrawLoader: BFC directive "' + token + '" is unknown.' );
+											console.warn( 'TRUCE.LDrawLoader: BFC directive "' + token + '" is unknown.' );
 
 											break;
 
@@ -1048,7 +1048,7 @@ class LDrawParsedCache {
 					break;
 
 				default:
-					throw new Error( 'THREE.LDrawLoader: Unknown line type "' + lineType + '"' + lp.getLineNumberString() + '.' );
+					throw new Error( 'TRUCE.LDrawLoader: Unknown line type "' + lineType + '"' + lp.getLineNumberString() + '.' );
 
 			}
 
@@ -1148,7 +1148,7 @@ function getMaterialFromCode( colorCode, parentColorCode, materialHierarchy, for
 
 }
 
-// Class used to parse and build LDraw parts as three.js objects and cache them if they're a "Part" type.
+// Class used to parse and build LDraw parts as Truce objects and cache them if they're a "Part" type.
 class LDrawPartsGeometryCache {
 
 	constructor( loader ) {
@@ -1756,7 +1756,7 @@ function createObject( loader, elements, elementSize, isConditionalSegments = fa
  * ```
  *
  * @augments Loader
- * @three_import import { LDrawLoader } from 'truce/addons/loaders/LDrawLoader.js';
+ * @truce_import import { LDrawLoader } from 'truce/addons/loaders/LDrawLoader.js';
  */
 class LDrawLoader extends Loader {
 
@@ -1769,7 +1769,7 @@ class LDrawLoader extends Loader {
 
 		super( manager );
 
-		// Array of THREE.Material
+		// Array of TRUCE.Material
 		this.materials = [];
 		this.materialLibrary = {};
 		this.edgeMaterialCache = new WeakMap();
@@ -2189,7 +2189,7 @@ class LDrawLoader extends Loader {
 
 	parseColorMetaDirective( lineParser ) {
 
-		// Parses a color definition and returns a THREE.Material
+		// Parses a color definition and returns a TRUCE.Material
 
 		let code = null;
 
@@ -2210,7 +2210,7 @@ class LDrawLoader extends Loader {
 		const name = lineParser.getToken();
 		if ( ! name ) {
 
-			throw new Error( 'THREE.LDrawLoader: Material name was expected after "!COLOUR tag' + lineParser.getLineNumberString() + '.' );
+			throw new Error( 'TRUCE.LDrawLoader: Material name was expected after "!COLOUR tag' + lineParser.getLineNumberString() + '.' );
 
 		}
 
@@ -2244,7 +2244,7 @@ class LDrawLoader extends Loader {
 
 						} else if ( ! fillColor.startsWith( '#' ) ) {
 
-							throw new Error( 'THREE.LDrawLoader: Invalid color while parsing material' + lineParser.getLineNumberString() + '.' );
+							throw new Error( 'TRUCE.LDrawLoader: Invalid color while parsing material' + lineParser.getLineNumberString() + '.' );
 
 						}
 
@@ -2263,7 +2263,7 @@ class LDrawLoader extends Loader {
 							edgeMaterial = this.getMaterial( edgeColor );
 							if ( ! edgeMaterial ) {
 
-								throw new Error( 'THREE.LDrawLoader: Invalid edge color while parsing material' + lineParser.getLineNumberString() + '.' );
+								throw new Error( 'TRUCE.LDrawLoader: Invalid edge color while parsing material' + lineParser.getLineNumberString() + '.' );
 
 							}
 
@@ -2280,7 +2280,7 @@ class LDrawLoader extends Loader {
 
 						if ( isNaN( alpha ) ) {
 
-							throw new Error( 'THREE.LDrawLoader: Invalid alpha value in material definition' + lineParser.getLineNumberString() + '.' );
+							throw new Error( 'TRUCE.LDrawLoader: Invalid alpha value in material definition' + lineParser.getLineNumberString() + '.' );
 
 						}
 
@@ -2298,7 +2298,7 @@ class LDrawLoader extends Loader {
 
 						if ( ! parseLuminance( lineParser.getToken() ) ) {
 
-							throw new Error( 'THREE.LDrawLoader: Invalid luminance value in material definition' + lineParser.getLineNumberString() + '.' );
+							throw new Error( 'TRUCE.LDrawLoader: Invalid luminance value in material definition' + lineParser.getLineNumberString() + '.' );
 
 						}
 
@@ -2330,7 +2330,7 @@ class LDrawLoader extends Loader {
 						break;
 
 					default:
-						throw new Error( 'THREE.LDrawLoader: Unknown token "' + token + '" while parsing material' + lineParser.getLineNumberString() + '.' );
+						throw new Error( 'TRUCE.LDrawLoader: Unknown token "' + token + '" while parsing material' + lineParser.getLineNumberString() + '.' );
 
 				}
 
@@ -2412,7 +2412,7 @@ class LDrawLoader extends Loader {
 
 			if ( this.ConditionalLineMaterial === null ) {
 
-				throw new Error( 'THREE.LDrawLoader: ConditionalLineMaterial type must be specified via .setConditionalLineMaterial().' );
+				throw new Error( 'TRUCE.LDrawLoader: ConditionalLineMaterial type must be specified via .setConditionalLineMaterial().' );
 
 			}
 

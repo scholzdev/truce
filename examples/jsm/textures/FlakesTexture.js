@@ -2,7 +2,7 @@
  * Utility class for generating a flakes texture image. This image might be used
  * as a normal map to produce a car paint like effect.
  *
- * @three_import import { FlakesTexture } from 'truce/addons/textures/FlakesTexture.js';
+ * @truce_import import { FlakesTexture } from 'truce/addons/textures/FlakesTexture.js';
  */
 class FlakesTexture {
 

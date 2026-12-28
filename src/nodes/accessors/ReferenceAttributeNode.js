@@ -236,7 +236,7 @@ class ReferenceAttributeNode extends Node {
 
 		const attribute = this.getAttribute( builder.object );
 
-		if ( ! attribute ) throw new Error( `THREE.ReferenceAttributeNode: Attribute "${ this.property }" not found.` );
+		if ( ! attribute ) throw new Error( `TRUCE.ReferenceAttributeNode: Attribute "${ this.property }" not found.` );
 
 		const type = this.getNodeType( builder );
 

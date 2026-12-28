@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - PreserveDrawingBuffer</title>
+    <title>Truce - PreserveDrawingBuffer</title>
     <style>
     html, body {
         height: 100%;
@@ -23,18 +23,18 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( {
+	const renderer = new TRUCE.WebGLRenderer( {
 		canvas,
 		preserveDrawingBuffer: true,
 		alpha: true,
@@ -42,15 +42,15 @@ function main() {
 	} );
 	renderer.autoClearColor = false;
 
-	const camera = new THREE.OrthographicCamera( - 2, 2, 1, - 1, - 1, 1 );
+	const camera = new TRUCE.OrthographicCamera( - 2, 2, 1, - 1, - 1, 1 );
 
-	const scene = new THREE.Scene();
+	const scene = new TRUCE.Scene();
 
 	{
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( - 1, 2, 4 );
 		scene.add( light );
 
@@ -59,17 +59,17 @@ function main() {
 	const boxWidth = 1;
 	const boxHeight = 1;
 	const boxDepth = 1;
-	const geometry = new THREE.BoxGeometry( boxWidth, boxHeight, boxDepth );
+	const geometry = new TRUCE.BoxGeometry( boxWidth, boxHeight, boxDepth );
 
-	const base = new THREE.Object3D();
+	const base = new TRUCE.Object3D();
 	scene.add( base );
 	base.scale.set( 0.1, 0.1, 0.1 );
 
 	function makeInstance( geometry, color, x, y, z ) {
 
-		const material = new THREE.MeshPhongMaterial( { color } );
+		const material = new TRUCE.MeshPhongMaterial( { color } );
 
-		const cube = new THREE.Mesh( geometry, material );
+		const cube = new TRUCE.Mesh( geometry, material );
 		base.add( cube );
 
 		cube.position.set( x, y, z );
@@ -138,7 +138,7 @@ function main() {
 
 	}
 
-	const temp = new THREE.Vector3();
+	const temp = new TRUCE.Vector3();
 	function setPosition( e ) {
 
 		const pos = getCanvasRelativePosition( e );

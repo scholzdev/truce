@@ -140,7 +140,7 @@ class ReflectorNode extends TextureNode {
 
 			if ( this._reflectorBaseNode.depth !== true ) {
 
-				throw new Error( 'THREE.ReflectorNode: Depth node can only be requested when the reflector is created with { depth: true }. ' );
+				throw new Error( 'TRUCE.ReflectorNode: Depth node can only be requested when the reflector is created with { depth: true }. ' );
 
 			}
 

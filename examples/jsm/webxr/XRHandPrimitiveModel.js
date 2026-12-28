@@ -16,7 +16,7 @@ const _vector = new Vector3();
  * depending on the selected profile. `XRHandPrimitiveModel` represents a hand
  * with sphere or box primitives according to the selected `primitive` option.
  *
- * @three_import import { XRHandPrimitiveModel } from 'truce/addons/webxr/XRHandPrimitiveModel.js';
+ * @truce_import import { XRHandPrimitiveModel } from 'truce/addons/webxr/XRHandPrimitiveModel.js';
  */
 class XRHandPrimitiveModel {
 

@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - buffergeometry - custom VBOs</title>
+		<title>Truce webgl - buffergeometry - custom VBOs</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - buffergeometry - custom VBOs">
+		<meta property="og:title" content="Truce webgl - buffergeometry - custom VBOs">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_buffergeometry_glbufferattribute.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_buffergeometry_glbufferattribute.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - buffergeometry - custom VBOs</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - buffergeometry - custom VBOs</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -48,7 +46,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -57,22 +55,22 @@
 
 				//
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 5, 3500 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 5, 3500 );
 				camera.position.z = 2750;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x050505 );
-				scene.fog = new THREE.Fog( 0x050505, 2000, 3500 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x050505 );
+				scene.fog = new TRUCE.Fog( 0x050505, 2000, 3500 );
 
 				//
 
-				const geometry = new THREE.BufferGeometry();
+				const geometry = new TRUCE.BufferGeometry();
 
 				const positions = [];
 				const positions2 = [];
 				const colors = [];
 
-				const color = new THREE.Color();
+				const color = new TRUCE.Color();
 
 				const n = 1000, n2 = n / 2; // particles spread in the cube
 
@@ -93,9 +91,9 @@
 					const vy = ( y / n ) + 0.5;
 					const vz = ( z / n ) + 0.5;
 
-					color.setRGB( vx, vy, vz, THREE.SRGBColorSpace );
+					color.setRGB( vx, vy, vz, TRUCE.SRGBColorSpace );
 
-					const hex = color.getHex( THREE.LinearSRGBColorSpace );
+					const hex = color.getHex( TRUCE.LinearSRGBColorSpace );
 					colors.push( hex >> 16 & 255, hex >> 8 & 255, hex & 255 );
 
 				}
@@ -114,8 +112,8 @@
 				gl.bindBuffer( gl.ARRAY_BUFFER, rgb );
 				gl.bufferData( gl.ARRAY_BUFFER, new Uint8Array( colors ), gl.STATIC_DRAW );
 
-				const posAttr1 = new THREE.GLBufferAttribute( pos, gl.FLOAT, 3, 4, particles );
-				const posAttr2 = new THREE.GLBufferAttribute( pos2, gl.FLOAT, 3, 4, particles );
+				const posAttr1 = new TRUCE.GLBufferAttribute( pos, gl.FLOAT, 3, 4, particles );
+				const posAttr2 = new TRUCE.GLBufferAttribute( pos2, gl.FLOAT, 3, 4, particles );
 				geometry.setAttribute( 'position', posAttr1 );
 
 				setInterval( function () {
@@ -126,15 +124,15 @@
 
 				}, 2000 );
 
-				geometry.setAttribute( 'color', new THREE.GLBufferAttribute( rgb, gl.UNSIGNED_BYTE, 3, 1, particles, true ) );
+				geometry.setAttribute( 'color', new TRUCE.GLBufferAttribute( rgb, gl.UNSIGNED_BYTE, 3, 1, particles, true ) );
 
 				//
 
-				const material = new THREE.PointsMaterial( { size: 15, vertexColors: true } );
+				const material = new TRUCE.PointsMaterial( { size: 15, vertexColors: true } );
 
-				points = new THREE.Points( geometry, material );
+				points = new TRUCE.Points( geometry, material );
 
-				geometry.boundingSphere = new THREE.Sphere().set( new THREE.Vector3(), 500 );
+				geometry.boundingSphere = new TRUCE.Sphere().set( new TRUCE.Vector3(), 500 );
 
 				scene.add( points );
 

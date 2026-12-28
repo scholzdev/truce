@@ -663,7 +663,7 @@ class Viewer extends Tab {
 			if ( ! this.splitOverlay ) {
 
 				const overlay = document.createElement( 'div' );
-				overlay.className = 'split-screen-overlay three-inspector';
+				overlay.className = 'split-screen-overlay truce-inspector';
 
 				const line = document.createElement( 'div' );
 				line.className = 'split-screen-line';

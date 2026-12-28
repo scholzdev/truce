@@ -317,7 +317,7 @@ class UniformsGroup extends UniformBuffer {
 		if ( uniform.isMatrix3Uniform ) return this.updateMatrix3( uniform );
 		if ( uniform.isMatrix4Uniform ) return this.updateMatrix4( uniform );
 
-		throw new Error( `THREE.WebGPURenderer: Unsupported type of the uniform "${ uniform.name }".` );
+		throw new Error( `TRUCE.WebGPURenderer: Unsupported type of the uniform "${ uniform.name }".` );
 
 	}
 

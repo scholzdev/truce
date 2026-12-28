@@ -1,58 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - lights - spot light</title>
+		<title>Truce webgl - lights - spot light</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - lights - spot light">
+		<meta property="og:title" content="Truce webgl - lights - spot light">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_lights_spotlights.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_lights_spotlights.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - SpotLights<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - SpotLights<br/>
 			by <a href="http://master-domain.com" target="_blank" rel="noopener">Master James</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import TWEEN from 'truce/addons/libs/tween.module.js';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
-			const renderer = new THREE.WebGLRenderer( { antialias: true } );
+			const renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setAnimationLoop( animate );
 
-			const camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 100 );
+			const camera = new TRUCE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 100 );
 
 			const controls = new OrbitControls( camera, renderer.domElement );
 
-			const scene = new THREE.Scene();
+			const scene = new TRUCE.Scene();
 
-			const matFloor = new THREE.MeshPhongMaterial( { color: 0x808080 } );
-			const matBox = new THREE.MeshPhongMaterial( { color: 0xaaaaaa } );
+			const matFloor = new TRUCE.MeshPhongMaterial( { color: 0x808080 } );
+			const matBox = new TRUCE.MeshPhongMaterial( { color: 0xaaaaaa } );
 
-			const geoFloor = new THREE.PlaneGeometry( 100, 100 );
-			const geoBox = new THREE.BoxGeometry( 0.3, 0.1, 0.2 );
+			const geoFloor = new TRUCE.PlaneGeometry( 100, 100 );
+			const geoBox = new TRUCE.BoxGeometry( 0.3, 0.1, 0.2 );
 
-			const mshFloor = new THREE.Mesh( geoFloor, matFloor );
+			const mshFloor = new TRUCE.Mesh( geoFloor, matFloor );
 			mshFloor.rotation.x = - Math.PI * 0.5;
-			const mshBox = new THREE.Mesh( geoBox, matBox );
+			const mshBox = new TRUCE.Mesh( geoBox, matBox );
 
-			const ambient = new THREE.AmbientLight( 0x444444 );
+			const ambient = new TRUCE.AmbientLight( 0x444444 );
 
 			const spotLight1 = createSpotlight( 0xFF7F00 );
 			const spotLight2 = createSpotlight( 0x00FF7F );
@@ -63,7 +61,7 @@
 			function init() {
 
 				renderer.shadowMap.enabled = true;
-				renderer.shadowMap.type = THREE.PCFShadowMap;
+				renderer.shadowMap.type = TRUCE.PCFShadowMap;
 
 				camera.position.set( 4.6, 2.2, - 2.1 );
 
@@ -71,9 +69,9 @@
 				spotLight2.position.set( 0, 4, 3.5 );
 				spotLight3.position.set( - 1.5, 4, 4.5 );
 
-				lightHelper1 = new THREE.SpotLightHelper( spotLight1 );
-				lightHelper2 = new THREE.SpotLightHelper( spotLight2 );
-				lightHelper3 = new THREE.SpotLightHelper( spotLight3 );
+				lightHelper1 = new TRUCE.SpotLightHelper( spotLight1 );
+				lightHelper2 = new TRUCE.SpotLightHelper( spotLight2 );
+				lightHelper3 = new TRUCE.SpotLightHelper( spotLight3 );
 
 				mshFloor.receiveShadow = true;
 				mshFloor.position.set( 0, - 0.05, 0 );
@@ -101,7 +99,7 @@
 
 			function createSpotlight( color ) {
 
-				const newObj = new THREE.SpotLight( color, 10 );
+				const newObj = new TRUCE.SpotLight( color, 10 );
 
 				newObj.castShadow = true;
 				newObj.angle = 0.3;

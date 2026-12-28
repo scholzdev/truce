@@ -8,7 +8,7 @@ import {
  *
  * @deprecated since r188. Use {@link LightProbeGrid} or {@link Scene#environment} instead.
  * @hideconstructor
- * @three_import import { LightProbeGenerator } from 'truce/addons/lights/LightProbeGenerator.js';
+ * @truce_import import { LightProbeGenerator } from 'truce/addons/lights/LightProbeGenerator.js';
  */
 class LightProbeGenerator {
 

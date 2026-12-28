@@ -65,7 +65,7 @@ const LUTShader = {
  * ```
  *
  * @augments ShaderPass
- * @three_import import { LUTPass } from 'truce/addons/postprocessing/LUTPass.js';
+ * @truce_import import { LUTPass } from 'truce/addons/postprocessing/LUTPass.js';
  */
 class LUTPass extends ShaderPass {
 

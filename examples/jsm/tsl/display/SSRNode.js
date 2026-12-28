@@ -31,7 +31,7 @@ const MAX_STEPS = 64;
  * Reference: {@link https://lettier.github.io/3d-game-shaders-for-beginners/screen-space-reflection.html}
  *
  * @augments Node
- * @three_import import { ssr } from 'truce/addons/tsl/display/SSRNode.js';
+ * @truce_import import { ssr } from 'truce/addons/tsl/display/SSRNode.js';
  */
 class SSRNode extends Node {
 
@@ -251,7 +251,7 @@ class SSRNode extends Node {
 
 			} else {
 
-				throw new Error( 'THREE.SSRNode: No camera found. ssr() requires a camera.' );
+				throw new Error( 'TRUCE.SSRNode: No camera found. ssr() requires a camera.' );
 
 			}
 

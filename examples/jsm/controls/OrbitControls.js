@@ -83,7 +83,7 @@ const _EPS = 0.000001;
  * ```
  *
  * @augments Controls
- * @three_import import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+ * @truce_import import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
  */
 class OrbitControls extends Controls {
 
@@ -348,9 +348,9 @@ class OrbitControls extends Controls {
 		 *
 		 * ```js
 		 * controls.mouseButtons = {
-		 * 	LEFT: THREE.MOUSE.ROTATE,
-		 * 	MIDDLE: THREE.MOUSE.DOLLY,
-		 * 	RIGHT: THREE.MOUSE.PAN
+		 * 	LEFT: TRUCE.MOUSE.ROTATE,
+		 * 	MIDDLE: TRUCE.MOUSE.DOLLY,
+		 * 	RIGHT: TRUCE.MOUSE.PAN
 		 * }
 		 * ```
 		 * @type {Object}
@@ -362,8 +362,8 @@ class OrbitControls extends Controls {
 		 *
 		 * ```js
 		 * controls.mouseButtons = {
-		 * 	ONE: THREE.TOUCH.ROTATE,
-		 * 	TWO: THREE.TOUCH.DOLLY_PAN
+		 * 	ONE: TRUCE.TOUCH.ROTATE,
+		 * 	TWO: TRUCE.TOUCH.DOLLY_PAN
 		 * }
 		 * ```
 		 * @type {Object}

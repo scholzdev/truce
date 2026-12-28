@@ -22,7 +22,7 @@ import {
  * When using {@link WebGPURenderer}, use {@link LensflareMesh}.
  *
  * ```js
- * const light = new THREE.PointLight( 0xffffff, 1.5, 2000 );
+ * const light = new TRUCE.PointLight( 0xffffff, 1.5, 2000 );
  *
  * const lensflare = new Lensflare();
  * lensflare.addElement( new LensflareElement( textureFlare0, 512, 0 ) );
@@ -33,7 +33,7 @@ import {
  * ```
  *
  * @augments Mesh
- * @three_import import { Lensflare } from 'truce/addons/objects/Lensflare.js';
+ * @truce_import import { Lensflare } from 'truce/addons/objects/Lensflare.js';
  */
 class Lensflare extends Mesh {
 
@@ -342,7 +342,7 @@ class Lensflare extends Mesh {
 /**
  * Represents a single flare that can be added to a {@link Lensflare} container.
  *
- * @three_import import { LensflareElement } from 'truce/addons/objects/Lensflare.js';
+ * @truce_import import { LensflareElement } from 'truce/addons/objects/Lensflare.js';
  */
 class LensflareElement {
 

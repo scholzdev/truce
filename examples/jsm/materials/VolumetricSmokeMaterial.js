@@ -8,7 +8,7 @@ import { VolumetricParticlesMaterial } from './VolumetricParticlesMaterial.js';
  * softens it, by default this is their age.
  *
  * @augments VolumetricParticlesMaterial
- * @three_import import { VolumetricSmokeMaterial } from 'truce/addons/materials/VolumetricSmokeMaterial.js';
+ * @truce_import import { VolumetricSmokeMaterial } from 'truce/addons/materials/VolumetricSmokeMaterial.js';
  */
 class VolumetricSmokeMaterial extends VolumetricParticlesMaterial {
 

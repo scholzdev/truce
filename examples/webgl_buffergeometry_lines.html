@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - buffergeometry - lines</title>
+		<title>Truce webgl - buffergeometry - lines</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - buffergeometry - lines">
+		<meta property="og:title" content="Truce webgl - buffergeometry - lines">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_buffergeometry_lines.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_buffergeometry_lines.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - buffergeometry - lines</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - buffergeometry - lines</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -48,16 +46,16 @@
 
 				//
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 4000 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 4000 );
 				camera.position.z = 2750;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				const geometry = new THREE.BufferGeometry();
-				const material = new THREE.LineBasicMaterial( { vertexColors: true } );
+				const geometry = new TRUCE.BufferGeometry();
+				const material = new TRUCE.LineBasicMaterial( { vertexColors: true } );
 
 				const positions = [];
 				const colors = [];
@@ -80,18 +78,18 @@
 
 				}
 
-				geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'color', new THREE.Float32BufferAttribute( colors, 3 ) );
+				geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors, 3 ) );
 				generateMorphTargets( geometry );
 
 				geometry.computeBoundingSphere();
 
-				line = new THREE.Line( geometry, material );
+				line = new TRUCE.Line( geometry, material );
 				scene.add( line );
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -153,7 +151,7 @@
 
 				}
 
-				const morphTarget = new THREE.Float32BufferAttribute( data, 3 );
+				const morphTarget = new TRUCE.Float32BufferAttribute( data, 3 );
 				morphTarget.name = 'target1';
 
 				geometry.morphAttributes.position = [ morphTarget ];

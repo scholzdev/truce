@@ -1,6 +1,6 @@
 /**
  * @module RGBShiftShader
- * @three_import import { RGBShiftShader } from 'truce/addons/shaders/RGBShiftShader.js';
+ * @truce_import import { RGBShiftShader } from 'truce/addons/shaders/RGBShiftShader.js';
  */
 
 /**

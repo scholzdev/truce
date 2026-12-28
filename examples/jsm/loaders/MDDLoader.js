@@ -27,20 +27,20 @@ import {
  * const clip = result.clip;
  * // clip.optimize(); // optional
  *
- * const geometry = new THREE.BoxGeometry();
+ * const geometry = new TRUCE.BoxGeometry();
  * geometry.morphAttributes.position = morphTargets; // apply morph targets (vertex data must match)
  *
- * const material = new THREE.MeshBasicMaterial();
+ * const material = new TRUCE.MeshBasicMaterial();
  *
- * const mesh = new THREE.Mesh( geometry, material );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * scene.add( mesh );
  *
- * const mixer = new THREE.AnimationMixer( mesh );
+ * const mixer = new TRUCE.AnimationMixer( mesh );
  * mixer.clipAction( clip ).play();
  * ```
  *
  * @augments Loader
- * @three_import import { MDDLoader } from 'truce/addons/loaders/MDDLoader.js';
+ * @truce_import import { MDDLoader } from 'truce/addons/loaders/MDDLoader.js';
  */
 class MDDLoader extends Loader {
 

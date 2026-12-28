@@ -7,7 +7,7 @@ import {
 
 /**
  * @module GeometryCompressionUtils
- * @three_import import * as GeometryCompressionUtils from 'truce/addons/utils/GeometryCompressionUtils.js';
+ * @truce_import import * as GeometryCompressionUtils from 'truce/addons/utils/GeometryCompressionUtils.js';
  */
 
 // Octahedron and Quantization encodings based on work by: https://github.com/tsherif/mesh-quantization-example
@@ -24,7 +24,7 @@ function compressNormals( geometry, encodeMethod ) {
 
 	if ( ! normal ) {
 
-		console.error( 'THREE.GeometryCompressionUtils.compressNormals(): Geometry must contain normal attribute.' );
+		console.error( 'TRUCE.GeometryCompressionUtils.compressNormals(): Geometry must contain normal attribute.' );
 
 	}
 
@@ -32,7 +32,7 @@ function compressNormals( geometry, encodeMethod ) {
 
 	if ( normal.itemSize != 3 ) {
 
-		console.error( 'THREE.GeometryCompressionUtils.compressNormals(): normal.itemSize is not 3, which cannot be encoded.' );
+		console.error( 'TRUCE.GeometryCompressionUtils.compressNormals(): normal.itemSize is not 3, which cannot be encoded.' );
 
 	}
 
@@ -63,7 +63,7 @@ function compressNormals( geometry, encodeMethod ) {
 
 		// It is not recommended to use 1-byte octahedron normals encoding unless you want to extremely reduce the memory usage
 		// As it makes vertex data not aligned to a 4 byte boundary which may harm some WebGL implementations and sometimes the normal distortion is visible
-		// Please refer to @zeux 's comments in https://github.com/mrdoob/three.js/pull/18208
+		// Please refer to @zeux 's comments in upstream #18208
 
 		result = new Int8Array( count * 2 );
 
@@ -134,7 +134,7 @@ function compressPositions( geometry ) {
 
 	if ( ! position ) {
 
-		console.error( 'THREE.GeometryCompressionUtils.compressPositions(): Geometry must contain position attribute.' );
+		console.error( 'TRUCE.GeometryCompressionUtils.compressPositions(): Geometry must contain position attribute.' );
 
 	}
 
@@ -142,7 +142,7 @@ function compressPositions( geometry ) {
 
 	if ( position.itemSize != 3 ) {
 
-		console.error( 'THREE.GeometryCompressionUtils.compressPositions(): position.itemSize is not 3, which cannot be packed.' );
+		console.error( 'TRUCE.GeometryCompressionUtils.compressPositions(): position.itemSize is not 3, which cannot be packed.' );
 
 	}
 
@@ -175,7 +175,7 @@ function compressUvs( geometry ) {
 
 	if ( ! uvs ) {
 
-		console.error( 'THREE.GeometryCompressionUtils.compressUvs(): Geometry must contain uv attribute.' );
+		console.error( 'TRUCE.GeometryCompressionUtils.compressUvs(): Geometry must contain uv attribute.' );
 
 	}
 

@@ -20,7 +20,7 @@ import {
  * Can be used to wrap SVG elements into a 3D object.
  *
  * @augments Object3D
- * @three_import import { SVGObject } from 'truce/addons/renderers/SVGRenderer.js';
+ * @truce_import import { SVGObject } from 'truce/addons/renderers/SVGRenderer.js';
  */
 class SVGObject extends Object3D {
 
@@ -72,7 +72,7 @@ class SVGObject extends Object3D {
  * - No texture support.
  * - No shadow support.
  *
- * @three_import import { SVGRenderer } from 'truce/addons/renderers/SVGRenderer.js';
+ * @truce_import import { SVGRenderer } from 'truce/addons/renderers/SVGRenderer.js';
  */
 class SVGRenderer {
 
@@ -321,7 +321,7 @@ class SVGRenderer {
 
 			if ( camera instanceof Camera === false ) {
 
-				console.error( 'THREE.SVGRenderer.render: camera is not an instance of Camera.' );
+				console.error( 'TRUCE.SVGRenderer.render: camera is not an instance of Camera.' );
 				return;
 
 			}

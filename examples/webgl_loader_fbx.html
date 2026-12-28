@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - FBX loader</title>
+		<title>Truce webgl - FBX loader</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - FBX loader">
+		<meta property="og:title" content="Truce webgl - FBX loader">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_fbx.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_fbx.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - FBXLoader<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - FBXLoader<br />
 			Character and animation from <a href="https://www.mixamo.com/" target="_blank" rel="noopener">Mixamo</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -36,12 +34,12 @@
 			import { FBXLoader } from 'truce/addons/loaders/FBXLoader.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
-			const manager = new THREE.LoadingManager();
+			const manager = new TRUCE.LoadingManager();
 
 			let camera, scene, renderer, controls, stats, object, loader, guiMorphsFolder, guiAnimationsFolder;
 			let mixer;
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			const params = {
@@ -79,18 +77,18 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 2000 );
 				camera.position.set( 100, 200, 300 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xa0a0a0 );
-				scene.fog = new THREE.Fog( 0xa0a0a0, 200, 1000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xa0a0a0 );
+				scene.fog = new TRUCE.Fog( 0xa0a0a0, 200, 1000 );
 
-				const hemiLight = new THREE.HemisphereLight( 0xffffff, 0x444444, 5 );
+				const hemiLight = new TRUCE.HemisphereLight( 0xffffff, 0x444444, 5 );
 				hemiLight.position.set( 0, 200, 0 );
 				scene.add( hemiLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 5 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 5 );
 				dirLight.position.set( 0, 200, 100 );
 				dirLight.castShadow = true;
 				dirLight.shadow.camera.top = 180;
@@ -99,15 +97,15 @@
 				dirLight.shadow.camera.right = 120;
 				scene.add( dirLight );
 
-				// scene.add( new THREE.CameraHelper( dirLight.shadow.camera ) );
+				// scene.add( new TRUCE.CameraHelper( dirLight.shadow.camera ) );
 
 				// ground
-				const mesh = new THREE.Mesh( new THREE.PlaneGeometry( 2000, 2000 ), new THREE.MeshPhongMaterial( { color: 0x999999, depthWrite: false } ) );
+				const mesh = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 2000, 2000 ), new TRUCE.MeshPhongMaterial( { color: 0x999999, depthWrite: false } ) );
 				mesh.rotation.x = - Math.PI / 2;
 				mesh.receiveShadow = true;
 				scene.add( mesh );
 
-				const grid = new THREE.GridHelper( 2000, 20, 0x000000, 0x000000 );
+				const grid = new TRUCE.GridHelper( 2000, 20, 0x000000, 0x000000 );
 				grid.material.opacity = 0.2;
 				grid.material.transparent = true;
 				scene.add( grid );
@@ -115,7 +113,7 @@
 				loader = new FBXLoader( manager );
 				loadAsset( params.asset );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -195,7 +193,7 @@
 
 					if ( object.animations && object.animations.length ) {
 
-						mixer = new THREE.AnimationMixer( object );
+						mixer = new TRUCE.AnimationMixer( object );
 
 						const action = mixer.clipAction( object.animations[ 0 ] );
 						action.play();
@@ -208,7 +206,7 @@
 
 							mixer.stopAllAction();
 
-							const clip = THREE.AnimationClip.findByName( clips, name );
+							const clip = TRUCE.AnimationClip.findByName( clips, name );
 							mixer.clipAction( clip ).play();
 
 						} );

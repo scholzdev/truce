@@ -73,7 +73,7 @@ let sceneGraph;
  * ```
  *
  * @augments Loader
- * @three_import import { FBXLoader } from 'truce/addons/loaders/FBXLoader.js';
+ * @truce_import import { FBXLoader } from 'truce/addons/loaders/FBXLoader.js';
  */
 class FBXLoader extends Loader {
 
@@ -166,13 +166,13 @@ class FBXLoader extends Loader {
 
 			if ( ! isFbxFormatASCII( FBXText ) ) {
 
-				throw new Error( 'THREE.FBXLoader: Unknown format.' );
+				throw new Error( 'TRUCE.FBXLoader: Unknown format.' );
 
 			}
 
 			if ( getFbxVersion( FBXText ) < 7000 ) {
 
-				throw new Error( 'THREE.FBXLoader: FBX version not supported, FileVersion: ' + getFbxVersion( FBXText ) );
+				throw new Error( 'TRUCE.FBXLoader: FBX version not supported, FileVersion: ' + getFbxVersion( FBXText ) );
 
 			}
 
@@ -557,7 +557,7 @@ class FBXTreeParser {
 				material = new MeshLambertMaterial();
 				break;
 			default:
-				console.warn( 'THREE.FBXLoader: unknown material type "%s". Defaulting to MeshPhongMaterial.', type );
+				console.warn( 'TRUCE.FBXLoader: unknown material type "%s". Defaulting to MeshPhongMaterial.', type );
 				material = new MeshPhongMaterial();
 				break;
 
@@ -570,7 +570,7 @@ class FBXTreeParser {
 
 	}
 
-	// Parse FBX material and return parameters suitable for a three.js material
+	// Parse FBX material and return parameters suitable for a Truce material
 	// Also parse the texture map and return any textures associated with the material
 	parseParameters( materialNode, textureMap, ID ) {
 
@@ -742,7 +742,7 @@ class FBXTreeParser {
 				case 'SpecularFactor': // AKA specularLevel
 				case 'VectorDisplacementColor': // NOTE: Seems to be a copy of DisplacementColor
 				default:
-					console.warn( 'THREE.FBXLoader: %s map is not supported in three.js, skipping texture.', type );
+					console.warn( 'TRUCE.FBXLoader: %s map is not supported in Truce, skipping texture.', type );
 					break;
 
 			}
@@ -759,7 +759,7 @@ class FBXTreeParser {
 		// if the texture is a layered texture, just use the first layer and issue a warning
 		if ( 'LayeredTexture' in fbxTree.Objects && id in fbxTree.Objects.LayeredTexture ) {
 
-			console.warn( 'THREE.FBXLoader: layered textures are not supported in three.js. Discarding all but first layer.' );
+			console.warn( 'TRUCE.FBXLoader: layered textures are not supported in Truce. Discarding all but first layer.' );
 			id = connections.get( id ).children[ 0 ].ID;
 
 		}
@@ -791,7 +791,7 @@ class FBXTreeParser {
 					const skeleton = this.parseSkeleton( relationships, DeformerNodes );
 					skeleton.ID = nodeID;
 
-					if ( relationships.parents.length > 1 ) console.warn( 'THREE.FBXLoader: skeleton attached to more than one geometry is not supported.' );
+					if ( relationships.parents.length > 1 ) console.warn( 'TRUCE.FBXLoader: skeleton attached to more than one geometry is not supported.' );
 					skeleton.geometryID = relationships.parents[ 0 ].ID;
 
 					skeletons[ nodeID ] = skeleton;
@@ -805,7 +805,7 @@ class FBXTreeParser {
 					morphTarget.rawTargets = this.parseMorphTargets( relationships, DeformerNodes );
 					morphTarget.id = nodeID;
 
-					if ( relationships.parents.length > 1 ) console.warn( 'THREE.FBXLoader: morph target attached to more than one geometry is not supported.' );
+					if ( relationships.parents.length > 1 ) console.warn( 'TRUCE.FBXLoader: morph target attached to more than one geometry is not supported.' );
 
 					morphTargets[ nodeID ] = morphTarget;
 
@@ -1029,7 +1029,7 @@ class FBXTreeParser {
 		sceneGraph.animations = animations;
 
 		// Apply coordinate system correction. FBX files can use different
-		// up-axis conventions (Y-up or Z-up). Three.js uses Y-up, so rotate
+		// up-axis conventions (Y-up or Z-up). Truce uses Y-up, so rotate
 		// the scene when the file uses Z-up (UpAxis === 2).
 
 		if ( 'GlobalSettings' in fbxTree && 'UpAxis' in fbxTree.GlobalSettings ) {
@@ -1038,7 +1038,7 @@ class FBXTreeParser {
 
 			if ( upAxis === 2 ) {
 
-				console.warn( 'THREE.FBXLoader: You are loading an asset with a Z-UP coordinate system. The loader just rotates the asset to transform it into Y-UP. The vertex data are not converted.' );
+				console.warn( 'TRUCE.FBXLoader: You are loading an asset with a Z-UP coordinate system. The loader just rotates the asset to transform it into Y-UP. The vertex data are not converted.' );
 
 				sceneGraph.rotation.set( - Math.PI / 2, 0, 0 );
 
@@ -1227,12 +1227,12 @@ class FBXTreeParser {
 					break;
 
 				case 1: // Orthographic
-					console.warn( 'THREE.FBXLoader: Orthographic cameras not supported yet.' );
+					console.warn( 'TRUCE.FBXLoader: Orthographic cameras not supported yet.' );
 					model = new Object3D();
 					break;
 
 				default:
-					console.warn( 'THREE.FBXLoader: Unknown camera type ' + type + '.' );
+					console.warn( 'TRUCE.FBXLoader: Unknown camera type ' + type + '.' );
 					model = new Object3D();
 					break;
 
@@ -1353,7 +1353,7 @@ class FBXTreeParser {
 					break;
 
 				default:
-					console.warn( 'THREE.FBXLoader: Unknown light type ' + lightAttribute.LightType.value + ', defaulting to a PointLight.' );
+					console.warn( 'TRUCE.FBXLoader: Unknown light type ' + lightAttribute.LightType.value + ', defaulting to a PointLight.' );
 					model = new PointLight( color, intensity );
 					break;
 
@@ -1723,7 +1723,7 @@ class GeometryParser {
 
 		if ( this.negativeMaterialIndices === true ) {
 
-			console.warn( 'THREE.FBXLoader: The FBX file contains invalid (negative) material indices. The asset might not render as expected.' );
+			console.warn( 'TRUCE.FBXLoader: The FBX file contains invalid (negative) material indices. The asset might not render as expected.' );
 
 		}
 
@@ -2047,7 +2047,7 @@ class GeometryParser {
 
 					if ( ! displayedWeightsWarning ) {
 
-						console.warn( 'THREE.FBXLoader: Vertex has more than 4 skinning weights assigned to vertex. Deleting additional weights.' );
+						console.warn( 'TRUCE.FBXLoader: Vertex has more than 4 skinning weights assigned to vertex. Deleting additional weights.' );
 						displayedWeightsWarning = true;
 
 					}
@@ -2582,7 +2582,7 @@ class GeometryParser {
 
 		if ( isNaN( order ) ) {
 
-			console.error( 'THREE.FBXLoader: Invalid Order %s given for geometry ID: %s', geoNode.Order, geoNode.id );
+			console.error( 'TRUCE.FBXLoader: Invalid Order %s given for geometry ID: %s', geoNode.Order, geoNode.id );
 			return new BufferGeometry();
 
 		}
@@ -2636,7 +2636,7 @@ class AnimationParser {
 
 	}
 
-	// take raw animation clips and turn them into three.js animation clips
+	// take raw animation clips and turn them into Truce animation clips
 	parse() {
 
 		const animationClips = [];
@@ -2815,7 +2815,7 @@ class AnimationParser {
 
 									if ( rawModel === undefined ) {
 
-										console.warn( 'THREE.FBXLoader: Encountered a unused curve.', child );
+										console.warn( 'TRUCE.FBXLoader: Encountered a unused curve.', child );
 										return;
 
 									}
@@ -2931,7 +2931,7 @@ class AnimationParser {
 
 				// it seems like stacks will always be associated with a single layer. But just in case there are files
 				// where there are multiple layers per stack, we'll display a warning
-				console.warn( 'THREE.FBXLoader: Encountered an animation stack with multiple layers, this is currently not supported. Ignoring subsequent layers.' );
+				console.warn( 'TRUCE.FBXLoader: Encountered an animation stack with multiple layers, this is currently not supported. Ignoring subsequent layers.' );
 
 			}
 
@@ -3802,7 +3802,7 @@ class BinaryParser {
 
 		if ( version < 6400 ) {
 
-			throw new Error( 'THREE.FBXLoader: FBX version not supported, FileVersion: ' + version );
+			throw new Error( 'TRUCE.FBXLoader: FBX version not supported, FileVersion: ' + version );
 
 		}
 
@@ -4112,7 +4112,7 @@ class BinaryParser {
 				break; // cannot happen but is required by the DeepScan
 
 			default:
-				throw new Error( 'THREE.FBXLoader: Unknown property type ' + type );
+				throw new Error( 'TRUCE.FBXLoader: Unknown property type ' + type );
 
 		}
 
@@ -4412,7 +4412,7 @@ function getFbxVersion( text ) {
 
 	}
 
-	throw new Error( 'THREE.FBXLoader: Cannot find the version number for the file given.' );
+	throw new Error( 'TRUCE.FBXLoader: Cannot find the version number for the file given.' );
 
 }
 
@@ -4445,7 +4445,7 @@ function getData( polygonVertexIndex, polygonIndex, vertexIndex, infoObject ) {
 			index = infoObject.indices[ 0 ];
 			break;
 		default :
-			console.warn( 'THREE.FBXLoader: unknown attribute mapping type ' + infoObject.mappingType );
+			console.warn( 'TRUCE.FBXLoader: unknown attribute mapping type ' + infoObject.mappingType );
 
 	}
 
@@ -4581,7 +4581,7 @@ function generateTransform( transformData ) {
 
 }
 
-// Returns the three.js intrinsic Euler order corresponding to FBX extrinsic Euler order
+// Returns the Truce intrinsic Euler order corresponding to FBX extrinsic Euler order
 // ref: http://help.autodesk.com/view/FBX/2017/ENU/?guid=__cpp_ref_class_fbx_euler_html
 function getEulerOrder( order ) {
 
@@ -4599,7 +4599,7 @@ function getEulerOrder( order ) {
 
 	if ( order === 6 ) {
 
-		console.warn( 'THREE.FBXLoader: unsupported Euler Order: Spherical XYZ. Animations and rotations may be incorrect.' );
+		console.warn( 'TRUCE.FBXLoader: unsupported Euler Order: Spherical XYZ. Animations and rotations may be incorrect.' );
 		return enums[ 0 ];
 
 	}

@@ -278,7 +278,7 @@ function floodFillAir( voxels, dims, lo, voxelSize, seeds ) {
 
 	if ( tail === 0 ) {
 
-		console.warn( 'THREE.LightProbeGridVoxelBaker: No seed is in open air, so no probe will be lit.' );
+		console.warn( 'TRUCE.LightProbeGridVoxelBaker: No seed is in open air, so no probe will be lit.' );
 
 	}
 
@@ -328,7 +328,7 @@ function floodFillAir( voxels, dims, lo, voxelSize, seeds ) {
  * The sky capture, emissive voxels, the rays' radiance and the SH coefficients are kept in
  * half floats, so values beyond 65504 cannot be stored.
  *
- * @three_import import { LightProbeGridVoxelBaker } from 'truce/addons/lighting/LightProbeGridVoxelBaker.js';
+ * @truce_import import { LightProbeGridVoxelBaker } from 'truce/addons/lighting/LightProbeGridVoxelBaker.js';
  */
 class LightProbeGridVoxelBaker {
 

@@ -66,7 +66,7 @@ class SubgroupFunctionNode extends Node {
 
 		// Subgroup operations must be called from subgroup uniform control flow, so the
 		// compute bounds check cannot be injected as an early return before them.
-		// See https://github.com/mrdoob/three.js/pull/33319
+		// See upstream #33319
 		builder.allowEarlyReturns = false;
 		builder.enableSubGroups();
 
@@ -100,7 +100,7 @@ class SubgroupFunctionNode extends Node {
 
 		if ( builder.shaderStage === 'vertex' ) {
 
-			throw new NodeError( `THREE.TSL: "${ this.method }()" can't be used in the vertex stage.`, this.stackTrace );
+			throw new NodeError( `TRUCE.TSL: "${ this.method }()" can't be used in the vertex stage.`, this.stackTrace );
 
 		}
 

@@ -12,7 +12,7 @@ import { Pass } from './Pass.js';
  * ```
  *
  * @augments Pass
- * @three_import import { MaskPass } from 'truce/addons/postprocessing/MaskPass.js';
+ * @truce_import import { MaskPass } from 'truce/addons/postprocessing/MaskPass.js';
  */
 class MaskPass extends Pass {
 

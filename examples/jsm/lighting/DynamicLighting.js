@@ -13,7 +13,7 @@ const _defaultLights = /*@__PURE__*/ new LightsNode();
  * ```
  *
  * @augments Lighting
- * @three_import import { DynamicLighting } from 'truce/addons/lighting/DynamicLighting.js';
+ * @truce_import import { DynamicLighting } from 'truce/addons/lighting/DynamicLighting.js';
  */
 export class DynamicLighting extends Lighting {
 

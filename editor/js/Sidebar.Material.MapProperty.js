@@ -1,7 +1,7 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIButton, UICheckbox, UIDiv, UINumber, UIRow, UIText } from './libs/ui.js';
-import { UITexture } from './libs/ui.three.js';
+import { UITexture } from './libs/ui.truce.js';
 import { SetMaterialMapCommand } from './commands/SetMaterialMapCommand.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 import { SetMaterialVectorCommand } from './commands/SetMaterialVectorCommand.js';
@@ -105,7 +105,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 				if ( geometry.hasAttribute( 'uv' ) === false ) console.warn( 'Geometry doesn\'t have uvs:', geometry );
 
-				if ( property === 'envMap' ) newMap.mapping = THREE.EquirectangularReflectionMapping;
+				if ( property === 'envMap' ) newMap.mapping = TRUCE.EquirectangularReflectionMapping;
 
 			}
 
@@ -139,9 +139,9 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		if ( texture !== null ) {
 
-			if ( colorMaps.includes( property ) && texture.isDataTexture !== true && texture.colorSpace !== THREE.SRGBColorSpace ) {
+			if ( colorMaps.includes( property ) && texture.isDataTexture !== true && texture.colorSpace !== TRUCE.SRGBColorSpace ) {
 
-				texture.colorSpace = THREE.SRGBColorSpace;
+				texture.colorSpace = TRUCE.SRGBColorSpace;
 				material.needsUpdate = true;
 
 			}

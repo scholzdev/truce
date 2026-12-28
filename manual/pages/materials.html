@@ -3,9 +3,7 @@
     <title>Materials</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Materials">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Materials">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,43 +24,43 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>This article is part of a series of articles about three.js. The
-first article is <a href="fundamentals.html">three.js fundamentals</a>. If
-you haven't read that yet and you're new to three.js you might want to
+          <p>This article is part of a series of articles about Truce. The
+first article is <a href="fundamentals.html">Truce fundamentals</a>. If
+you haven't read that yet and you're new to Truce you might want to
 consider starting there.</p>
-<p>Three.js provides several types of materials.
+<p>Truce provides several types of materials.
 They define how objects will appear in the scene.
 Which materials you use really depends on what you're trying to
 accomplish.</p>
 <p>There are 2 ways to set most material properties. One at creation time which
 we've seen before.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const material = new THREE.MeshPhongMaterial({
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const material = new TRUCE.MeshPhongMaterial({
   color: 0xFF0000,    // red (can also use a CSS color string here)
   flatShading: true,
 });
 </pre>
 <p>The other is after creation</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const material = new THREE.MeshPhongMaterial();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const material = new TRUCE.MeshPhongMaterial();
 material.color.setHSL(0, 1, .5);  // red
 material.flatShading = true;
 </pre>
-<p>note that properties of type <a href="/docs/#api/en/math/Color"><code class="notranslate" translate="no">THREE.Color</code></a> have multiple ways to be set.</p>
+<p>note that properties of type <a href="/docs/#api/en/math/Color"><code class="notranslate" translate="no">TRUCE.Color</code></a> have multiple ways to be set.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">material.color.set(0x00FFFF);    // same as CSS's #RRGGBB style
 material.color.set(cssString);   // any CSS color, eg 'purple', '#F32',
                                  // 'rgb(255, 127, 64)',
                                  // 'hsl(180, 50%, 25%)'
-material.color.set(someColor)    // some other THREE.Color
+material.color.set(someColor)    // some other TRUCE.Color
 material.color.setHSL(h, s, l)   // where h, s, and l are 0 to 1
 material.color.setRGB(r, g, b)   // where r, g, and b are 0 to 1
 </pre>
 <p>And at creation time you can pass either a hex number or a CSS string</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const m1 = new THREE.MeshBasicMaterial({color: 0xFF0000});         // red
-const m2 = new THREE.MeshBasicMaterial({color: 'red'});            // red
-const m3 = new THREE.MeshBasicMaterial({color: '#F00'});           // red
-const m4 = new THREE.MeshBasicMaterial({color: 'rgb(255,0,0)'});   // red
-const m5 = new THREE.MeshBasicMaterial({color: 'hsl(0,100%,50%)'}); // red
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const m1 = new TRUCE.MeshBasicMaterial({color: 0xFF0000});         // red
+const m2 = new TRUCE.MeshBasicMaterial({color: 'red'});            // red
+const m3 = new TRUCE.MeshBasicMaterial({color: '#F00'});           // red
+const m4 = new TRUCE.MeshBasicMaterial({color: 'rgb(255,0,0)'});   // red
+const m5 = new TRUCE.MeshBasicMaterial({color: 'hsl(0,100%,50%)'}); // red
 </pre>
-<p>So let's go over three.js's set of materials.</p>
+<p>So let's go over Truce's set of materials.</p>
 <p>The <a href="/docs/#api/en/materials/MeshBasicMaterial"><code class="notranslate" translate="no">MeshBasicMaterial</code></a> is not affected by lights.
 The <a href="/docs/#api/en/materials/MeshLambertMaterial"><code class="notranslate" translate="no">MeshLambertMaterial</code></a> computes lighting only at the vertices vs the <a href="/docs/#api/en/materials/MeshPhongMaterial"><code class="notranslate" translate="no">MeshPhongMaterial</code></a> which computes lighting at every pixel. The <a href="/docs/#api/en/materials/MeshPhongMaterial"><code class="notranslate" translate="no">MeshPhongMaterial</code></a>
 also supports specular highlights.</p>
@@ -91,7 +89,7 @@ also supports specular highlights.</p>
     <div data-diagram="MeshPhongMaterialLowPoly"></div>
   </div>
 </div>
-<div class="threejs_center code">low-poly models with same materials</div>
+<div class="truce_center code">low-poly models with same materials</div>
 
 <p>The <code class="notranslate" translate="no">shininess</code> setting of the <a href="/docs/#api/en/materials/MeshPhongMaterial"><code class="notranslate" translate="no">MeshPhongMaterial</code></a> determines the <em>shininess</em> of the specular highlight. It defaults to 30.</p>
 <div class="spread">
@@ -218,9 +216,9 @@ and toward the screen will be <span style="background: #7F7FFF;" class="color">l
   </div>
 </div>
 
-<p><a href="/docs/#api/en/materials/ShaderMaterial"><code class="notranslate" translate="no">ShaderMaterial</code></a> is for making custom materials using the three.js shader
+<p><a href="/docs/#api/en/materials/ShaderMaterial"><code class="notranslate" translate="no">ShaderMaterial</code></a> is for making custom materials using the Truce shader
 system. <a href="/docs/#api/en/materials/RawShaderMaterial"><code class="notranslate" translate="no">RawShaderMaterial</code></a> is for making entirely custom shaders with
-no help from three.js. Both of these topics are large and will be
+no help from Truce. Both of these topics are large and will be
 covered later.</p>
 <p>Most materials share a bunch of settings all defined by <a href="/docs/#api/en/materials/Material"><code class="notranslate" translate="no">Material</code></a>.
 <a href="/docs/#api/en/materials/Material">See the docs</a>
@@ -239,21 +237,21 @@ whether or not the object looks faceted or smooth. default = <code class="notran
   </div>
 </div>
 
-<p><a href="/docs/#api/en/materials/Material#side"><code class="notranslate" translate="no">side</code></a>: which sides of triangles to show. The default is <code class="notranslate" translate="no">THREE.FrontSide</code>.
-Other options are <code class="notranslate" translate="no">THREE.BackSide</code> and <code class="notranslate" translate="no">THREE.DoubleSide</code> (both sides).
-Most 3D objects drawn in three are probably opaque solids so the back sides
+<p><a href="/docs/#api/en/materials/Material#side"><code class="notranslate" translate="no">side</code></a>: which sides of triangles to show. The default is <code class="notranslate" translate="no">TRUCE.FrontSide</code>.
+Other options are <code class="notranslate" translate="no">TRUCE.BackSide</code> and <code class="notranslate" translate="no">TRUCE.DoubleSide</code> (both sides).
+Most 3D objects drawn in Truce are probably opaque solids so the back sides
 (the sides facing inside the solid) do not need to be drawn. The most common
 reason to set <code class="notranslate" translate="no">side</code> is for planes or other non-solid objects where it is
 common to see the back sides of triangles.</p>
-<p>Here are 6 planes drawn with <code class="notranslate" translate="no">THREE.FrontSide</code> and <code class="notranslate" translate="no">THREE.DoubleSide</code>.</p>
+<p>Here are 6 planes drawn with <code class="notranslate" translate="no">TRUCE.FrontSide</code> and <code class="notranslate" translate="no">TRUCE.DoubleSide</code>.</p>
 <div class="spread">
   <div>
     <div data-diagram="sideDefault" style="height: 250px;"></div>
-    <div class="code">side: THREE.FrontSide</div>
+    <div class="code">side: TRUCE.FrontSide</div>
   </div>
   <div>
     <div data-diagram="sideDouble" style="height: 250px;"></div>
-    <div class="code">side: THREE.DoubleSide</div>
+    <div class="code">side: TRUCE.DoubleSide</div>
   </div>
 </div>
 
@@ -262,15 +260,15 @@ have a bunch more to go. In particular we've mostly ignored textures
 which open up a whole slew of options. Before we cover textures though
 we need to take a break and cover
 <a href="setup.html">setting up your development environment</a></p>
-<div class="threejs_bottombar">
+<div class="truce_bottombar">
 <h3 id="material-needsupdate">material.needsUpdate</h3>
 <p>
-This topic rarely affects most three.js apps but just as an FYI...
-Three.js applies material settings when a material is used where "used"
+This topic rarely affects most Truce apps but just as an FYI...
+Truce applies material settings when a material is used where "used"
 means "something is rendered that uses the material". Some material settings are
-only applied once as changing them requires lots of work by three.js.
+only applied once as changing them requires lots of work by Truce.
 In those cases you need to set <code class="notranslate" translate="no">material.needsUpdate = true</code> to tell
-three.js to apply your material changes. The most common settings
+Truce to apply your material changes. The most common settings
 that require you to set <code class="notranslate" translate="no">needsUpdate</code> if you change the settings after
 using the material are:
 </p>
@@ -294,7 +292,7 @@ switch from using one to using the other.
 </div>
 
 <p><canvas id="c"></canvas></p>
-<script type="module" src="../resources/threejs-materials.js"></script>
+<script type="module" src="../resources/truce-materials.js"></script>
 
 
         </div>

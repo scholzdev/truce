@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - geometry - spline extrusion</title>
+		<title>Truce webgl - geometry - spline extrusion</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - geometry - spline extrusion">
+		<meta property="og:title" content="Truce webgl - geometry - spline extrusion">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_geometry_extrude_splines.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_geometry_extrude_splines.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -23,13 +21,13 @@
 
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - spline extrusion examples
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - spline extrusion examples
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -49,35 +47,35 @@
 
 			let camera, scene, renderer, splineCamera, cameraHelper, cameraEye;
 
-			const direction = new THREE.Vector3();
-			const binormal = new THREE.Vector3();
-			const normal = new THREE.Vector3();
-			const position = new THREE.Vector3();
-			const lookAt = new THREE.Vector3();
+			const direction = new TRUCE.Vector3();
+			const binormal = new TRUCE.Vector3();
+			const normal = new TRUCE.Vector3();
+			const position = new TRUCE.Vector3();
+			const lookAt = new TRUCE.Vector3();
 
-			const pipeSpline = new THREE.CatmullRomCurve3( [
-				new THREE.Vector3( 0, 10, - 10 ), new THREE.Vector3( 10, 0, - 10 ),
-				new THREE.Vector3( 20, 0, 0 ), new THREE.Vector3( 30, 0, 10 ),
-				new THREE.Vector3( 30, 0, 20 ), new THREE.Vector3( 20, 0, 30 ),
-				new THREE.Vector3( 10, 0, 30 ), new THREE.Vector3( 0, 0, 30 ),
-				new THREE.Vector3( - 10, 10, 30 ), new THREE.Vector3( - 10, 20, 30 ),
-				new THREE.Vector3( 0, 30, 30 ), new THREE.Vector3( 10, 30, 30 ),
-				new THREE.Vector3( 20, 30, 15 ), new THREE.Vector3( 10, 30, 10 ),
-				new THREE.Vector3( 0, 30, 10 ), new THREE.Vector3( - 10, 20, 10 ),
-				new THREE.Vector3( - 10, 10, 10 ), new THREE.Vector3( 0, 0, 10 ),
-				new THREE.Vector3( 10, - 10, 10 ), new THREE.Vector3( 20, - 15, 10 ),
-				new THREE.Vector3( 30, - 15, 10 ), new THREE.Vector3( 40, - 15, 10 ),
-				new THREE.Vector3( 50, - 15, 10 ), new THREE.Vector3( 60, 0, 10 ),
-				new THREE.Vector3( 70, 0, 0 ), new THREE.Vector3( 80, 0, 0 ),
-				new THREE.Vector3( 90, 0, 0 ), new THREE.Vector3( 100, 0, 0 )
+			const pipeSpline = new TRUCE.CatmullRomCurve3( [
+				new TRUCE.Vector3( 0, 10, - 10 ), new TRUCE.Vector3( 10, 0, - 10 ),
+				new TRUCE.Vector3( 20, 0, 0 ), new TRUCE.Vector3( 30, 0, 10 ),
+				new TRUCE.Vector3( 30, 0, 20 ), new TRUCE.Vector3( 20, 0, 30 ),
+				new TRUCE.Vector3( 10, 0, 30 ), new TRUCE.Vector3( 0, 0, 30 ),
+				new TRUCE.Vector3( - 10, 10, 30 ), new TRUCE.Vector3( - 10, 20, 30 ),
+				new TRUCE.Vector3( 0, 30, 30 ), new TRUCE.Vector3( 10, 30, 30 ),
+				new TRUCE.Vector3( 20, 30, 15 ), new TRUCE.Vector3( 10, 30, 10 ),
+				new TRUCE.Vector3( 0, 30, 10 ), new TRUCE.Vector3( - 10, 20, 10 ),
+				new TRUCE.Vector3( - 10, 10, 10 ), new TRUCE.Vector3( 0, 0, 10 ),
+				new TRUCE.Vector3( 10, - 10, 10 ), new TRUCE.Vector3( 20, - 15, 10 ),
+				new TRUCE.Vector3( 30, - 15, 10 ), new TRUCE.Vector3( 40, - 15, 10 ),
+				new TRUCE.Vector3( 50, - 15, 10 ), new TRUCE.Vector3( 60, 0, 10 ),
+				new TRUCE.Vector3( 70, 0, 0 ), new TRUCE.Vector3( 80, 0, 0 ),
+				new TRUCE.Vector3( 90, 0, 0 ), new TRUCE.Vector3( 100, 0, 0 )
 			] );
 
-			const sampleClosedSpline = new THREE.CatmullRomCurve3( [
-				new THREE.Vector3( 0, - 40, - 40 ),
-				new THREE.Vector3( 0, 40, - 40 ),
-				new THREE.Vector3( 0, 140, - 40 ),
-				new THREE.Vector3( 0, 40, 40 ),
-				new THREE.Vector3( 0, - 40, 40 )
+			const sampleClosedSpline = new TRUCE.CatmullRomCurve3( [
+				new TRUCE.Vector3( 0, - 40, - 40 ),
+				new TRUCE.Vector3( 0, 40, - 40 ),
+				new TRUCE.Vector3( 0, 140, - 40 ),
+				new TRUCE.Vector3( 0, 40, 40 ),
+				new TRUCE.Vector3( 0, - 40, 40 )
 			] );
 
 			sampleClosedSpline.curveType = 'catmullrom';
@@ -116,9 +114,9 @@
 				cameraHelper: false,
 			};
 
-			const material = new THREE.MeshLambertMaterial( { color: 0xff00ff } );
+			const material = new TRUCE.MeshLambertMaterial( { color: 0xff00ff } );
 
-			const wireframeMaterial = new THREE.MeshBasicMaterial( { color: 0x000000, opacity: 0.3, wireframe: true, transparent: true } );
+			const wireframeMaterial = new TRUCE.MeshBasicMaterial( { color: 0x000000, opacity: 0.3, wireframe: true, transparent: true } );
 
 			function addTube() {
 
@@ -131,7 +129,7 @@
 
 				const extrudePath = splines[ params.spline ];
 
-				tubeGeometry = new THREE.TubeGeometry( extrudePath, params.extrusionSegments, 2, params.radiusSegments, params.closed );
+				tubeGeometry = new TRUCE.TubeGeometry( extrudePath, params.extrusionSegments, 2, params.radiusSegments, params.closed );
 
 				addGeometry( tubeGeometry );
 
@@ -150,8 +148,8 @@
 
 				// 3D shape
 
-				mesh = new THREE.Mesh( geometry, material );
-				const wireframe = new THREE.Mesh( geometry, wireframeMaterial );
+				mesh = new TRUCE.Mesh( geometry, material );
+				const wireframe = new TRUCE.Mesh( geometry, wireframeMaterial );
 				mesh.add( wireframe );
 
 				parent.add( mesh );
@@ -173,38 +171,38 @@
 
 				// camera
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 10000 );
 				camera.position.set( 0, 50, 500 );
 
 				// scene
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xf0f0f0 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xf0f0f0 );
 
 				// light
 
-				scene.add( new THREE.AmbientLight( 0xffffff ) );
+				scene.add( new TRUCE.AmbientLight( 0xffffff ) );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 1.5 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 1.5 );
 				light.position.set( 0, 0, 1 );
 				scene.add( light );
 
 				// tube
 
-				parent = new THREE.Object3D();
+				parent = new TRUCE.Object3D();
 				scene.add( parent );
 
-				splineCamera = new THREE.PerspectiveCamera( 84, window.innerWidth / window.innerHeight, 0.01, 1000 );
+				splineCamera = new TRUCE.PerspectiveCamera( 84, window.innerWidth / window.innerHeight, 0.01, 1000 );
 				parent.add( splineCamera );
 
-				cameraHelper = new THREE.CameraHelper( splineCamera );
+				cameraHelper = new TRUCE.CameraHelper( splineCamera );
 				scene.add( cameraHelper );
 
 				addTube();
 
 				// debug camera
 
-				cameraEye = new THREE.Mesh( new THREE.SphereGeometry( 5 ), new THREE.MeshBasicMaterial( { color: 0xdddddd } ) );
+				cameraEye = new TRUCE.Mesh( new TRUCE.SphereGeometry( 5 ), new TRUCE.MeshBasicMaterial( { color: 0xdddddd } ) );
 				parent.add( cameraEye );
 
 				cameraHelper.visible = params.cameraHelper;
@@ -212,7 +210,7 @@
 
 				// renderer
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

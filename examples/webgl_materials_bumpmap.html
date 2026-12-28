@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - bump map [Lee Perry-Smith]</title>
+		<title>Truce webgl - materials - bump map [Lee Perry-Smith]</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - bump map [Lee Perry-Smith]">
+		<meta property="og:title" content="Truce webgl - materials - bump map [Lee Perry-Smith]">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_bumpmap.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_bumpmap.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - bump mapping without tangents<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - bump mapping without tangents<br/>
 			<a href="https://casual-effects.com/data/" target="_blank" rel="noopener">Lee Perry-Smith</a> head
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -56,17 +54,17 @@
 
 				//
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.z = 12;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x060708 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x060708 );
 
 				// LIGHTS
 
-				scene.add( new THREE.HemisphereLight( 0x8d7c7c, 0x494966, 3 ) );
+				scene.add( new TRUCE.HemisphereLight( 0x8d7c7c, 0x494966, 3 ) );
 
-				spotLight = new THREE.SpotLight( 0xffffde, 200 );
+				spotLight = new TRUCE.SpotLight( 0xffffde, 200 );
 				spotLight.position.set( 3.5, 0, 7 );
 				scene.add( spotLight );
 
@@ -84,9 +82,9 @@
 
 				//
 
-				const mapHeight = new THREE.TextureLoader().load( 'models/gltf/LeePerrySmith/Infinite-Level_02_Disp_NoSmoothUV-4096.jpg' );
+				const mapHeight = new TRUCE.TextureLoader().load( 'models/gltf/LeePerrySmith/Infinite-Level_02_Disp_NoSmoothUV-4096.jpg' );
 
-				const material = new THREE.MeshPhongMaterial( {
+				const material = new TRUCE.MeshPhongMaterial( {
 					color: 0x9c6e49,
 					specular: 0x666666,
 					shininess: 25,
@@ -101,7 +99,7 @@
 
 				} );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -138,7 +136,7 @@
 
 			function createScene( geometry, scale, material ) {
 
-				mesh = new THREE.Mesh( geometry, material );
+				mesh = new TRUCE.Mesh( geometry, material );
 
 				mesh.position.y = - 0.5;
 				mesh.scale.set( scale, scale, scale );

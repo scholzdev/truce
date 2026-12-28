@@ -8,13 +8,13 @@ import {
  *
  * ```js
  * const geometry = new BoxLineGeometry();
- * const material = new THREE.LineBasicMaterial( { color: 0x00ff00 } );
- * const lines = new THREE.LineSegments( geometry, material );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0x00ff00 } );
+ * const lines = new TRUCE.LineSegments( geometry, material );
  * scene.add( lines );
  * ```
  *
  * @augments BufferGeometry
- * @three_import import { BoxLineGeometry } from 'truce/addons/geometries/BoxLineGeometry.js';
+ * @truce_import import { BoxLineGeometry } from 'truce/addons/geometries/BoxLineGeometry.js';
  */
 class BoxLineGeometry extends BufferGeometry {
 

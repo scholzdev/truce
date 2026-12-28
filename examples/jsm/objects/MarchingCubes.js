@@ -115,7 +115,7 @@ function packWord32( field, b, isol ) {
  * Based on: {@link http://webglsamples.org/blob/blob.html}
  *
  * @augments Mesh
- * @three_import import { MarchingCubes } from 'truce/addons/objects/MarchingCubes.js';
+ * @truce_import import { MarchingCubes } from 'truce/addons/objects/MarchingCubes.js';
  */
 class MarchingCubes extends Mesh {
 
@@ -923,7 +923,7 @@ class MarchingCubes extends Mesh {
 
 		if ( this._overflow ) {
 
-			console.warn( 'THREE.MarchingCubes: Geometry buffers too small for rendering. Please create an instance with a higher poly count.' );
+			console.warn( 'TRUCE.MarchingCubes: Geometry buffers too small for rendering. Please create an instance with a higher poly count.' );
 
 		}
 

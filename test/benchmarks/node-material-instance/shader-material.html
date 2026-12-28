@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - material initialization benchmark</title>
+		<title>Truce webgl - material initialization benchmark</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<style>
@@ -25,14 +25,14 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../../../src/Three.js"
+					"truce": "../../../src/Truce.js"
 				}
 			}
 		</script>
 		<script type="module">
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
-			class IDMaterial extends THREE.MeshBasicMaterial {
+			class IDMaterial extends TRUCE.MeshBasicMaterial {
 
 				constructor( color ) {
 
@@ -56,15 +56,15 @@
 
 			const results = document.getElementById( 'results' );
 			const button = document.getElementById( 'update' );
-			const renderer = new THREE.WebGLRenderer( { alpha: true } );
+			const renderer = new TRUCE.WebGLRenderer( { alpha: true } );
 			renderer.setPixelRatio( 1 );
 			renderer.setSize( 800, 600 );
 			document.body.appendChild( renderer.domElement );
 
-			const scene = new THREE.Scene();
-			const camera = new THREE.OrthographicCamera( - 68, 68, 51, - 51, 0.1, 100 );
+			const scene = new TRUCE.Scene();
+			const camera = new TRUCE.OrthographicCamera( - 68, 68, 51, - 51, 0.1, 100 );
 			camera.position.z = 20;
-			const geometry = new THREE.SphereGeometry( 0.45, 8, 4 );
+			const geometry = new TRUCE.SphereGeometry( 0.45, 8, 4 );
 
 			const materials = [];
 			const start = performance.now();
@@ -73,7 +73,7 @@
 			for ( let i = 0; i < 10000; i ++ ) {
 
 				// Use identical, deterministic values in all examples.
-				const color = new THREE.Vector3( ( i % 251 ) / 250, ( i % 127 ) / 126, ( i % 61 ) / 60 );
+				const color = new TRUCE.Vector3( ( i % 251 ) / 250, ( i % 127 ) / 126, ( i % 61 ) / 60 );
 				const material = new IDMaterial( color );
 				materials.push( material );
 
@@ -83,7 +83,7 @@
 
 			for ( let i = 0; i < materials.length; i ++ ) {
 
-				const mesh = new THREE.Mesh( geometry, materials[ i ] );
+				const mesh = new TRUCE.Mesh( geometry, materials[ i ] );
 				mesh.position.set( i % 100 - 49.5, Math.floor( i / 100 ) - 49.5, 0 );
 				scene.add( mesh );
 

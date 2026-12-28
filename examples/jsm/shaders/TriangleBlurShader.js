@@ -4,7 +4,7 @@ import {
 
 /**
  * @module TriangleBlurShader
- * @three_import import { TriangleBlurShader } from 'truce/addons/shaders/TriangleBlurShader.js';
+ * @truce_import import { TriangleBlurShader } from 'truce/addons/shaders/TriangleBlurShader.js';
  */
 
 /**

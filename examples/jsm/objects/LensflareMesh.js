@@ -30,7 +30,7 @@ const _viewport = /*@__PURE__*/ new Vector4();
  * When using {@link WebGLRenderer}, use {@link Lensflare}.
  *
  * ```js
- * const light = new THREE.PointLight( 0xffffff, 1.5, 2000 );
+ * const light = new TRUCE.PointLight( 0xffffff, 1.5, 2000 );
  *
  * const lensflare = new LensflareMesh();
  * lensflare.addElement( new LensflareElement( textureFlare0, 512, 0 ) );
@@ -41,7 +41,7 @@ const _viewport = /*@__PURE__*/ new Vector4();
  * ```
  *
  * @augments Mesh
- * @three_import import { LensflareMesh } from 'truce/addons/objects/LensflareMesh.js';
+ * @truce_import import { LensflareMesh } from 'truce/addons/objects/LensflareMesh.js';
  */
 class LensflareMesh extends Mesh {
 

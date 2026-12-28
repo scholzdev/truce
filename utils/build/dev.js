@@ -5,11 +5,11 @@ await rm( './build', { recursive: true, force: true } );
 await mkdir( './build' );
 
 const contents = {
-    'three.core.js': `export * from '../src/Three.Core.js';`,
-    'three.module.js': `export * from '../src/Three.js';`,
-    'three.nodes.js': `export * from '../src/Three.Nodes.js';`,
-    'three.tsl.js': `export * from '../src/Three.TSL.js';`,
-    'three.webgpu.js': `export * from '../src/Three.WebGPU.js';`,
+    'truce.core.js': `export * from '../src/Truce.Core.js';`,
+    'truce.module.js': `export * from '../src/Truce.js';`,
+    'truce.nodes.js': `export * from '../src/Truce.Nodes.js';`,
+    'truce.tsl.js': `export * from '../src/Truce.TSL.js';`,
+    'truce.webgpu.js': `export * from '../src/Truce.WebGPU.js';`,
 }
 
 await Promise.all( Object.entries( contents ).map( ( [ filename, content ] ) => 

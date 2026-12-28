@@ -5,7 +5,7 @@ const _position = /*@__PURE__*/ new Vector3();
 
 const warn = ( message ) => {
 
-	console.warn( `THREE.PointLightDataNode: ${ message }` );
+	console.warn( `TRUCE.PointLightDataNode: ${ message }` );
 
 };
 

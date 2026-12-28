@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - memory test I</title>
+		<title>Truce webgpu - memory test I</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - memory test I">
+		<meta property="og:title" content="Truce webgpu - memory test I">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_test_memory.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_test_memory.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>WebGPU Memory Test I</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>WebGPU Memory Test I</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
-					"truce/webgpu": "../build/three.webgpu.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, mrt, packNormalToRGB, normalView, screenUV, context, sample, unpackRGBToNormal } from 'truce/tsl';
 			import { outline } from 'truce/addons/tsl/display/OutlineNode.js';
 			import { ao } from 'truce/addons/tsl/display/GTAONode.js';
@@ -69,7 +67,7 @@
 					}
 
 					// Create new directional light
-					light = new THREE.DirectionalLight( 0xffffff, 1 );
+					light = new TRUCE.DirectionalLight( 0xffffff, 1 );
 					light.position.set( Math.random() * 200 - 100, 100, Math.random() * 200 - 100 );
 					light.castShadow = params.castShadow;
 					scene.add( light );
@@ -94,13 +92,13 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 200;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xffffff );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xffffff );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.shadowMap.enabled = true;
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
@@ -110,14 +108,14 @@
 
 				await renderer.init();
 
-				light = new THREE.DirectionalLight( 0xffffff, 1 );
+				light = new TRUCE.DirectionalLight( 0xffffff, 1 );
 				light.position.set( 0, 100, 0 );
 				light.castShadow = true;
 				scene.add( light );
 
-				const planeGeometry = new THREE.PlaneGeometry( 1000, 1000 );
-				const planeMaterial = new THREE.MeshLambertMaterial( { color: 0xcccccc } );
-				const plane = new THREE.Mesh( planeGeometry, planeMaterial );
+				const planeGeometry = new TRUCE.PlaneGeometry( 1000, 1000 );
+				const planeMaterial = new TRUCE.MeshLambertMaterial( { color: 0xcccccc } );
+				const plane = new TRUCE.Mesh( planeGeometry, planeMaterial );
 				plane.rotation.x = - Math.PI / 2;
 				plane.position.y = - 100;
 				plane.receiveShadow = true;
@@ -185,7 +183,7 @@
 
 				if ( params.enablePP ) {
 
-					renderPipeline = new THREE.RenderPipeline( renderer );
+					renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 					scenePass = pass( scene, camera );
 					let colorNode = scenePass;
@@ -269,13 +267,13 @@
 
 					}
 
-					const geometry = new THREE.SphereGeometry( 50, Math.random() * 64, Math.random() * 32 );
+					const geometry = new TRUCE.SphereGeometry( 50, Math.random() * 64, Math.random() * 32 );
 
-					const texture = new THREE.CanvasTexture( createImage() );
+					const texture = new TRUCE.CanvasTexture( createImage() );
 
-					const material = new THREE.MeshLambertMaterial( { map: texture } );
+					const material = new TRUCE.MeshLambertMaterial( { map: texture } );
 
-					mesh = new THREE.Mesh( geometry, material );
+					mesh = new TRUCE.Mesh( geometry, material );
 					mesh.castShadow = true;
 
 					mesh.zLayer = 0;

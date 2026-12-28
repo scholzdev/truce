@@ -4,15 +4,15 @@
 <script type="module">
 const { build } = Object.fromEntries( new URLSearchParams( location.search ) );
 
-const files = { '': 'three.webgpu.js', '/webgpu': 'three.webgpu.js', '/tsl': 'three.tsl.js' };
-const imports = Object.fromEntries( [ 'three', 'truce' ].flatMap( ( name ) => Object.entries( files ).map( ( [ path, file ] ) => [ name + path, `/${ build }/build/${ file }` ] ) ) );
+const files = { '': 'truce.webgpu.js', '/webgpu': 'truce.webgpu.js', '/tsl': 'truce.tsl.js' };
+const imports = Object.fromEntries( [ 'truce', 'three' ].flatMap( ( name ) => Object.entries( files ).map( ( [ path, file ] ) => [ name + path, `/${ build }/build/${ file }` ] ) ) );
 const map = document.createElement( 'script' );
 map.type = 'importmap';
 map.textContent = JSON.stringify( { imports } );
 document.head.append( map );
 
 const SIZE = 512;
-const THREE = await import( 'three/webgpu' );
+const THREE = await import( 'truce/webgpu' );
 const addon = ( path ) => import( `/${ build }/examples/jsm/${ path }` );
 
 async function setup( { forceWebGL = false, highPrecision = false, shadowType = 'PCFShadowMap' } ) {

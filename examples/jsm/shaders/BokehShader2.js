@@ -4,7 +4,7 @@ import {
 
 /**
  * @module BokehShader2
- * @three_import import { BokehShader, BokehDepthShader } from 'truce/addons/shaders/BokehShader2.js';
+ * @truce_import import { BokehShader, BokehDepthShader } from 'truce/addons/shaders/BokehShader2.js';
  */
 
 /**

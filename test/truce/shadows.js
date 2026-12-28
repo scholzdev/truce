@@ -15,7 +15,8 @@ if ( other ) roots.other = resolve( other );
 const server = http.createServer( async ( request, response ) => {
 
 	const [ , root, file ] = request.url.match( /^\/(truce|other)\/((?:build|examples\/jsm)\/[\w./-]+)$/ ) ?? [];
-	const body = await readFile( root && ! file.includes( '..' ) ? join( roots[ root ], file ) : join( here, 'shadows.html' ) ).catch( () => null );
+	const read = ( name ) => readFile( root && ! file.includes( '..' ) ? join( roots[ root ], name ) : join( here, 'shadows.html' ) );
+	const body = await read( file ).catch( () => read( file.replace( 'build/truce.', 'build/three.' ) ) ).catch( () => null ); // the files of three.js have other names
 	response.writeHead( body ? 200 : 404, { 'content-type': root ? 'text/javascript' : 'text/html' } ).end( body );
 
 } );

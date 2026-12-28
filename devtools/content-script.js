@@ -2,7 +2,7 @@
 
 // Chrome injects each file only once per frame, so constants.js (already
 // injected into the MAIN world for bridge.js) can't be reused here
-const MESSAGE_ID = 'three-devtools';
+const MESSAGE_ID = 'truce-devtools';
 
 // Relay bridge messages to the background script
 window.addEventListener( 'message', ( event ) => {

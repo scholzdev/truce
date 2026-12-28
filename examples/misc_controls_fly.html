@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - fly controls - earth</title>
+		<title>Truce webgpu - fly controls - earth</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - fly controls - earth">
+		<meta property="og:title" content="Truce webgpu - fly controls - earth">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/misc_controls_fly.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/misc_controls_fly.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -27,16 +25,16 @@
 
 	<body>
 
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - earth [fly controls]<br/>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - earth [fly controls]<br/>
 		<b>WASD</b> move, <b>R|F</b> up | down, <b>Q|E</b> roll, <b>up|down</b> pitch, <b>left|right</b> yaw
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -44,7 +42,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass } from 'truce/tsl';
 			import { film } from 'truce/addons/tsl/display/FilmNode.js';
 
@@ -68,30 +66,30 @@
 
 			let renderPipeline;
 
-			const textureLoader = new THREE.TextureLoader();
+			const textureLoader = new TRUCE.TextureLoader();
 
 			let d, dPlanet, dMoon;
-			const dMoonVec = new THREE.Vector3();
+			const dMoonVec = new TRUCE.Vector3();
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			init();
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 25, SCREEN_WIDTH / SCREEN_HEIGHT, 50, 1e7 );
+				camera = new TRUCE.PerspectiveCamera( 25, SCREEN_WIDTH / SCREEN_HEIGHT, 50, 1e7 );
 				camera.position.z = radius * 5;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
-				scene.fog = new THREE.FogExp2( 0x000000, 0.00000025 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
+				scene.fog = new TRUCE.FogExp2( 0x000000, 0.00000025 );
 
-				dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.position.set( - 1, 0, 1 ).normalize();
 				scene.add( dirLight );
 
-				const materialNormalMap = new THREE.MeshPhongMaterial( {
+				const materialNormalMap = new TRUCE.MeshPhongMaterial( {
 
 					specular: 0x7c7c7c,
 					shininess: 15,
@@ -100,16 +98,16 @@
 					normalMap: textureLoader.load( 'textures/planets/earth_normal_2048.jpg' ),
 
 					// y scale is negated to compensate for normal map handedness.
-					normalScale: new THREE.Vector2( 0.85, - 0.85 )
+					normalScale: new TRUCE.Vector2( 0.85, - 0.85 )
 
 				} );
-				materialNormalMap.map.colorSpace = THREE.SRGBColorSpace;
+				materialNormalMap.map.colorSpace = TRUCE.SRGBColorSpace;
 
 				// planet
 
-				geometry = new THREE.SphereGeometry( radius, 100, 50 );
+				geometry = new TRUCE.SphereGeometry( radius, 100, 50 );
 
-				meshPlanet = new THREE.Mesh( geometry, materialNormalMap );
+				meshPlanet = new TRUCE.Mesh( geometry, materialNormalMap );
 				meshPlanet.rotation.y = 0;
 				meshPlanet.rotation.z = tilt;
 				meshPlanet.zLayer = 0;
@@ -117,15 +115,15 @@
 
 				// clouds
 
-				const materialClouds = new THREE.MeshLambertMaterial( {
+				const materialClouds = new TRUCE.MeshLambertMaterial( {
 
 					map: textureLoader.load( 'textures/planets/earth_clouds_1024.png' ),
 					transparent: true
 
 				} );
-				materialClouds.map.colorSpace = THREE.SRGBColorSpace;
+				materialClouds.map.colorSpace = TRUCE.SRGBColorSpace;
 
-				meshClouds = new THREE.Mesh( geometry, materialClouds );
+				meshClouds = new TRUCE.Mesh( geometry, materialClouds );
 				meshClouds.scale.set( cloudsScale, cloudsScale, cloudsScale );
 				meshClouds.rotation.z = tilt;
 				meshClouds.zLayer = 0;
@@ -133,14 +131,14 @@
 
 				// moon
 
-				const materialMoon = new THREE.MeshPhongMaterial( {
+				const materialMoon = new TRUCE.MeshPhongMaterial( {
 
 					map: textureLoader.load( 'textures/planets/moon_1024.jpg' )
 
 				} );
-				materialMoon.map.colorSpace = THREE.SRGBColorSpace;
+				materialMoon.map.colorSpace = TRUCE.SRGBColorSpace;
 
-				meshMoon = new THREE.Mesh( geometry, materialMoon );
+				meshMoon = new TRUCE.Mesh( geometry, materialMoon );
 				meshMoon.position.set( radius * 5, 0, 0 );
 				meshMoon.scale.set( moonScale, moonScale, moonScale );
 				meshMoon.zLayer = 0;
@@ -148,12 +146,12 @@
 
 				// stars
 
-				const r = radius, starsGeometry = [ new THREE.BufferGeometry(), new THREE.BufferGeometry() ];
+				const r = radius, starsGeometry = [ new TRUCE.BufferGeometry(), new TRUCE.BufferGeometry() ];
 
 				const vertices1 = [];
 				const vertices2 = [];
 
-				const vertex = new THREE.Vector3();
+				const vertex = new TRUCE.Vector3();
 
 				for ( let i = 0; i < 250; i ++ ) {
 
@@ -177,18 +175,18 @@
 
 				}
 
-				starsGeometry[ 0 ].setAttribute( 'position', new THREE.Float32BufferAttribute( vertices1, 3 ) );
-				starsGeometry[ 1 ].setAttribute( 'position', new THREE.Float32BufferAttribute( vertices2, 3 ) );
+				starsGeometry[ 0 ].setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices1, 3 ) );
+				starsGeometry[ 1 ].setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices2, 3 ) );
 
 				const starsMaterials = [
-					new THREE.PointsMaterial( { color: 0x9c9c9c } ),
-					new THREE.PointsMaterial( { color: 0x838383 } ),
-					new THREE.PointsMaterial( { color: 0x5a5a5a } )
+					new TRUCE.PointsMaterial( { color: 0x9c9c9c } ),
+					new TRUCE.PointsMaterial( { color: 0x838383 } ),
+					new TRUCE.PointsMaterial( { color: 0x5a5a5a } )
 				];
 
 				for ( let i = 10; i < 30; i ++ ) {
 
-					const stars = new THREE.Points( starsGeometry[ i % 2 ], starsMaterials[ i % 3 ] );
+					const stars = new TRUCE.Points( starsGeometry[ i % 2 ], starsMaterials[ i % 3 ] );
 
 					stars.rotation.x = Math.random() * 6;
 					stars.rotation.y = Math.random() * 6;
@@ -203,7 +201,7 @@
 
 				}
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( SCREEN_WIDTH, SCREEN_HEIGHT );
 				renderer.setAnimationLoop( animate );
@@ -228,7 +226,7 @@
 
 				// postprocessing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				const scenePass = pass( scene, camera );
 				const scenePassColor = scenePass.getTextureNode();

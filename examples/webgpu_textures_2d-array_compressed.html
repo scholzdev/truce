@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - 2D compressed texture array</title>
+		<title>Truce webgpu - 2D compressed texture array</title>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - 2D compressed texture array">
+		<meta property="og:title" content="Truce webgpu - 2D compressed texture array">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_textures_2d-array_compressed.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_textures_2d-array_compressed.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Texture Gradient</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Texture Gradient</span>
 			</div>
 
 			<small>
@@ -29,9 +27,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -39,7 +37,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { texture, uniform, uv } from 'truce/tsl';
 
@@ -63,16 +61,16 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 2000 );
 				camera.position.z = 70;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				//
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -87,12 +85,12 @@
 
 				ktx2Loader.load( 'textures/spiritedaway.ktx2', function ( texturearray ) {
 
-					const material = new THREE.NodeMaterial();
+					const material = new TRUCE.NodeMaterial();
 
 					material.colorNode = texture( texturearray, uv().flipY() ).depth( depth );
-					const geometry = new THREE.PlaneGeometry( planeWidth, planeHeight );
+					const geometry = new TRUCE.PlaneGeometry( planeWidth, planeHeight );
 
-					mesh = new THREE.Mesh( geometry, material );
+					mesh = new TRUCE.Mesh( geometry, material );
 
 					mesh.zLayer = 0;
 					scene.add( mesh );

@@ -1,6 +1,6 @@
 /**
  * @module KaleidoShader
- * @three_import import { KaleidoShader } from 'truce/addons/shaders/KaleidoShader.js';
+ * @truce_import import { KaleidoShader } from 'truce/addons/shaders/KaleidoShader.js';
  */
 
 /**

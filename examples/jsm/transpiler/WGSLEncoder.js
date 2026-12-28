@@ -352,7 +352,7 @@ class WGSLEncoder {
 
 		} else {
 
-			throw new Error( 'THREE.WGSLEncoder: Unknown AST node type "' + node.constructor.name + '"' );
+			throw new Error( 'TRUCE.WGSLEncoder: Unknown AST node type "' + node.constructor.name + '"' );
 
 		}
 
@@ -751,7 +751,7 @@ class WGSLEncoder {
 
 	emit( ast ) {
 
-		const header = '// Three.js Transpiler r' + REVISION + '\n\n';
+		const header = '// Truce Transpiler r' + REVISION + '\n\n';
 
 		let globals = '';
 		let functions = '';

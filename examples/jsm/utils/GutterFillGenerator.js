@@ -29,7 +29,7 @@ let _rendererState;
  * ```js
  * const gutterFill = new GutterFillGenerator( renderer );
  *
- * const renderTarget = new THREE.RenderTarget( size, size, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter } );
+ * const renderTarget = new TRUCE.RenderTarget( size, size, { type: TRUCE.HalfFloatType, generateMipmaps: true, minFilter: TRUCE.LinearMipmapLinearFilter } );
  * gutterFill.generate( lightMapper.texture, renderTarget );
  *
  * material.lightMap = renderTarget.texture;
@@ -37,7 +37,7 @@ let _rendererState;
  *
  * This class can only be used with {@link WebGPURenderer} and a WebGPU backend.
  *
- * @three_import import { GutterFillGenerator } from 'truce/addons/utils/GutterFillGenerator.js';
+ * @truce_import import { GutterFillGenerator } from 'truce/addons/utils/GutterFillGenerator.js';
  */
 class GutterFillGenerator {
 

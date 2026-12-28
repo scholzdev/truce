@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - postprocessing - unreal bloom selective</title>
+		<title>Truce webgl - postprocessing - unreal bloom selective</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - postprocessing - unreal bloom selective">
+		<meta property="og:title" content="Truce webgl - postprocessing - unreal bloom selective">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_postprocessing_unreal_bloom_selective.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_postprocessing_unreal_bloom_selective.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> Click on a sphere to toggle bloom<br>By <a href="https://github.com/Temdog007" target="_blank" rel="noopener">Temdog007</a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> Click on a sphere to toggle bloom<br>By <a href="https://github.com/Temdog007" target="_blank" rel="noopener">Temdog007</a>
 		</div>
 
 		<script type="x-shader/x-vertex" id="vertexshader">
@@ -49,7 +47,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -57,7 +55,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -71,7 +69,7 @@
 
 			const BLOOM_SCENE = 1;
 
-			const bloomLayer = new THREE.Layers();
+			const bloomLayer = new TRUCE.Layers();
 			bloomLayer.set( BLOOM_SCENE );
 
 			const params = {
@@ -81,20 +79,20 @@
 				exposure: 1
 			};
 
-			const darkMaterial = new THREE.MeshBasicMaterial( { color: 'black' } );
+			const darkMaterial = new TRUCE.MeshBasicMaterial( { color: 'black' } );
 			const materials = {};
 
-			const renderer = new THREE.WebGLRenderer( { antialias: false } );
+			const renderer = new TRUCE.WebGLRenderer( { antialias: false } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
-			renderer.toneMapping = THREE.NeutralToneMapping;
+			renderer.toneMapping = TRUCE.NeutralToneMapping;
 			document.body.appendChild( renderer.domElement );
 
-			const scene = new THREE.Scene();
-			const pmremGenerator = new THREE.PMREMGenerator( renderer );
+			const scene = new TRUCE.Scene();
+			const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 			scene.environment = pmremGenerator.fromScene( new RoomEnvironment(), 0.04 ).texture;
 
-			const camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 200 );
+			const camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 200 );
 			camera.position.set( 0, 0, 20 );
 			camera.lookAt( 0, 0, 0 );
 
@@ -106,19 +104,19 @@
 
 			const renderScene = new RenderPass( scene, camera );
 
-			const bloomPass = new UnrealBloomPass( new THREE.Vector2( window.innerWidth, window.innerHeight ), 1.5, 0.4, 0.85 );
+			const bloomPass = new UnrealBloomPass( new TRUCE.Vector2( window.innerWidth, window.innerHeight ), 1.5, 0.4, 0.85 );
 			bloomPass.threshold = params.threshold;
 			bloomPass.strength = params.strength;
 			bloomPass.radius = params.radius;
 
-			const bloomRenderTarget = new THREE.WebGLRenderTarget( window.innerWidth, window.innerHeight, { type: THREE.HalfFloatType } );
+			const bloomRenderTarget = new TRUCE.WebGLRenderTarget( window.innerWidth, window.innerHeight, { type: TRUCE.HalfFloatType } );
 			const bloomComposer = new EffectComposer( renderer, bloomRenderTarget );
 			bloomComposer.renderToScreen = false;
 			bloomComposer.addPass( renderScene );
 			bloomComposer.addPass( bloomPass );
 
 			const mixPass = new ShaderPass(
-				new THREE.ShaderMaterial( {
+				new TRUCE.ShaderMaterial( {
 					uniforms: {
 						baseTexture: { value: null },
 						bloomTexture: { value: bloomComposer.renderTarget2.texture },
@@ -133,15 +131,15 @@
 
 			const outputPass = new OutputPass();
 
-			const finalRenderTarget = new THREE.WebGLRenderTarget( window.innerWidth, window.innerHeight, { type: THREE.HalfFloatType, samples: 4 } );
+			const finalRenderTarget = new TRUCE.WebGLRenderTarget( window.innerWidth, window.innerHeight, { type: TRUCE.HalfFloatType, samples: 4 } );
 			const finalComposer = new EffectComposer( renderer, finalRenderTarget );
 			finalComposer.addPass( renderScene );
 			finalComposer.addPass( mixPass );
 			finalComposer.addPass( outputPass );
 
-			const raycaster = new THREE.Raycaster();
+			const raycaster = new TRUCE.Raycaster();
 
-			const mouse = new THREE.Vector2();
+			const mouse = new TRUCE.Vector2();
 
 			window.addEventListener( 'pointerdown', onPointerDown );
 
@@ -222,15 +220,15 @@
 				scene.traverse( disposeMaterial );
 				scene.children.length = 0;
 
-				const geometry = new THREE.IcosahedronGeometry( 1, 15 );
+				const geometry = new TRUCE.IcosahedronGeometry( 1, 15 );
 
 				for ( let i = 0; i < 50; i ++ ) {
 
-					const color = new THREE.Color();
+					const color = new TRUCE.Color();
 					color.setHSL( Math.random(), 0.7, Math.random() * 0.2 + 0.05 );
 
-					const material = new THREE.MeshStandardMaterial( { color: color, roughness: 1, metalness: 1 } );
-					const sphere = new THREE.Mesh( geometry, material );
+					const material = new TRUCE.MeshStandardMaterial( { color: color, roughness: 1, metalness: 1 } );
+					const sphere = new TRUCE.Mesh( geometry, material );
 					sphere.position.x = Math.random() * 10 - 5;
 					sphere.position.y = Math.random() * 10 - 5;
 					sphere.position.z = Math.random() * 10 - 5;

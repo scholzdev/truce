@@ -130,7 +130,7 @@ function flattenJSON( jsonKeys, times, values, valuePropertyName ) {
 
 	} else if ( value.toArray !== undefined ) {
 
-		// ...assume THREE.Math-ish
+		// ...assume TRUCE.Math-ish
 
 		do {
 

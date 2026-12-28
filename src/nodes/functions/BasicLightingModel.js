@@ -98,7 +98,7 @@ class BasicLightingModel extends LightingModel {
 					break;
 
 				default:
-					throw new Error( `THREE.BasicLightingModel: Unsupported value of material.combine: ${ material.combine }. Use MultiplyOperation, MixOperation or AddOperation.` );
+					throw new Error( `TRUCE.BasicLightingModel: Unsupported value of material.combine: ${ material.combine }. Use MultiplyOperation, MixOperation or AddOperation.` );
 
 			}
 

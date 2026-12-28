@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
@@ -29,16 +29,16 @@ const gridTexture = Fn( ( [ coord, lineWidth = float( 0.01 ), dotSize = float( 0
 
 export async function init() {
 
-	scene = new THREE.Scene();
+	scene = new TRUCE.Scene();
 
-	camera = new THREE.PerspectiveCamera( 45, renderer.domElement.clientWidth / renderer.domElement.clientHeight, 0.1, 100 ); // eslint-disable-line no-undef
+	camera = new TRUCE.PerspectiveCamera( 45, renderer.domElement.clientWidth / renderer.domElement.clientHeight, 0.1, 100 ); // eslint-disable-line no-undef
 	camera.position.set( 2, 3, 4 );
 	camera.lookAt( 0, 1, 0 );
 
 	defaultPass = pass( scene, camera );
 	defaultAA = smaa( defaultPass );
 
-	renderPipeline = new THREE.RenderPipeline( renderer ); // eslint-disable-line no-undef
+	renderPipeline = new TRUCE.RenderPipeline( renderer ); // eslint-disable-line no-undef
 
 	controls = new OrbitControls( camera, renderer.domElement ); // eslint-disable-line no-undef
 	controls.enableDamping = true;
@@ -50,7 +50,7 @@ export async function init() {
 	controls.update();
 
 	// Ground plane with procedural grid (glossy reflective showroom floor)
-	const floorMaterial = new THREE.MeshStandardNodeMaterial( { roughness: 0.6, metalness: 0.8 } );
+	const floorMaterial = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.6, metalness: 0.8 } );
 
 	const fade = Fn( ( [ radius = float( 10.0 ), falloff = float( 1.0 ) ] ) => {
 
@@ -72,7 +72,7 @@ export async function init() {
 	floorMaterial.transparent = true;
 	floorMaterial.opacityNode = fade( 25.0, 15.0 );
 
-	floor = new THREE.Mesh( new THREE.CircleGeometry( 40 ), floorMaterial );
+	floor = new TRUCE.Mesh( new TRUCE.CircleGeometry( 40 ), floorMaterial );
 	floor.rotation.x = - Math.PI / 2;
 	floor.renderOrder = - 1;
 	floor.receiveShadow = true;
@@ -80,7 +80,7 @@ export async function init() {
 	scene.add( floor );
 
 	// Key SpotLight with Shadows (placed front/left to cast shadow to back/right)
-	const spotLight = new THREE.SpotLight( 0xffffff, 250, 30, Math.PI / 4, 0.5, 2.0 );
+	const spotLight = new TRUCE.SpotLight( 0xffffff, 250, 30, Math.PI / 4, 0.5, 2.0 );
 	spotLight.position.set( - 4, 6, 4 );
 	spotLight.target.position.set( 0, 1, 0 );
 	spotLight.castShadow = true;
@@ -93,12 +93,12 @@ export async function init() {
 	scene.add( spotLight.target );
 
 	// Neutral White Rim/Fill Light (placed back/right)
-	const rimLight = new THREE.DirectionalLight( 0xffffff, 1.2 );
+	const rimLight = new TRUCE.DirectionalLight( 0xffffff, 1.2 );
 	rimLight.position.set( 4, 6, - 4 );
 	scene.add( rimLight );
 
 	// Soft Ambient Light to fill deep shadows
-	const ambientLight = new THREE.AmbientLight( 0xffffff, 0.15 );
+	const ambientLight = new TRUCE.AmbientLight( 0xffffff, 0.15 );
 	scene.add( ambientLight );
 
 	// Load environment map and model
@@ -106,7 +106,7 @@ export async function init() {
 		.setPath( '../examples/textures/equirectangular/' )
 		.loadAsync( 'ferndale_studio_04_1k.hdr' );
 
-	texture.mapping = THREE.EquirectangularReflectionMapping;
+	texture.mapping = TRUCE.EquirectangularReflectionMapping;
 	scene.environment = texture;
 	scene.environmentIntensity = 0.25; // Soft HDR reflections
 
@@ -172,10 +172,10 @@ export function refresh() {
 	previewMesh.material.dispose();
 	calibrationMesh.material.dispose();
 
-	previewMesh.material = new THREE.MeshStandardNodeMaterial( { roughness: 0.8, metalness: 0.2 } );
+	previewMesh.material = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.8, metalness: 0.2 } );
 
 	// White checker calibration board material
-	const calibMaterial = new THREE.MeshStandardNodeMaterial( { roughness: 0.5, metalness: 0.0 } );
+	const calibMaterial = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.5, metalness: 0.0 } );
 	const calibGridColor = vec4( 0.25, 0.25, 0.25, 1.0 ); // Darker crisp grey lines
 	const calibBaseColor = vec4( 0.95, 0.95, 0.95, 1.0 ); // Clean off-white squares
 	calibMaterial.colorNode = gridTexture( positionLocal.xy.mul( 10.0 ), 0.02, 0.0 ).mix( calibBaseColor, calibGridColor );

@@ -8,12 +8,12 @@ const _loading = new WeakMap();
  * A loader for loading images. The class loads images with the HTML `Image` API.
  *
  * ```js
- * const loader = new THREE.ImageLoader();
+ * const loader = new TRUCE.ImageLoader();
  * const image = await loader.loadAsync( 'image.png' );
  * ```
  * Please note that `ImageLoader` has dropped support for progress
  * events in `r84`. For an `ImageLoader` that supports progress events, see
- * [this thread](https://github.com/mrdoob/three.js/issues/10439#issuecomment-275785639).
+ * upstream #10439.
  *
  * @augments Loader
  */
@@ -137,7 +137,7 @@ class ImageLoader extends Loader {
 
 			// nobody else notices it
 
-			if ( ! onError || callbacks.some( ( { onError } ) => ! onError ) ) throwAsync( new Error( `THREE.ImageLoader: The image "${ url }" can't be loaded.` ) );
+			if ( ! onError || callbacks.some( ( { onError } ) => ! onError ) ) throwAsync( new Error( `TRUCE.ImageLoader: The image "${ url }" can't be loaded.` ) );
 
 		}
 

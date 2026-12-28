@@ -64,13 +64,13 @@ export function formatBytes( bytes, decimals = 2 ) {
 
 function getTooltip( element ) {
 
-	const container = element.closest( '.three-inspector' ) || document.body;
-	let tooltip = container.querySelector( '.three-inspector-info-tooltip' );
+	const container = element.closest( '.truce-inspector' ) || document.body;
+	let tooltip = container.querySelector( '.truce-inspector-info-tooltip' );
 
 	if ( ! tooltip ) {
 
 		tooltip = document.createElement( 'div' );
-		tooltip.className = 'info-tooltip three-inspector-info-tooltip';
+		tooltip.className = 'info-tooltip truce-inspector-info-tooltip';
 		container.appendChild( tooltip );
 
 	}

@@ -33,13 +33,13 @@ const _dummy = /*@__PURE__*/ new Object3D();
 /**
  * A special type of helper that visualizes the camera's transformation
  * in a small viewport area as an axes helper. Such a helper is often wanted
- * in 3D modeling tools or scene editors like the [three.js editor](https://threejs.org/editor).
+ * in 3D modeling tools or scene editors like the [Truce editor](https://github.com/scholzdev/truce).
  *
  * The helper allows to click on the X, Y and Z axes which animates the camera
  * so it looks along the selected axis.
  *
  * @augments Object3D
- * @three_import import { ViewHelper } from 'truce/addons/helpers/ViewHelper.js';
+ * @truce_import import { ViewHelper } from 'truce/addons/helpers/ViewHelper.js';
  */
 class ViewHelper extends Object3D {
 

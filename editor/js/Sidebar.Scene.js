@@ -1,7 +1,7 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIPanel, UIBreak, UIRow, UIColor, UISelect, UIText, UINumber } from './libs/ui.js';
-import { UIOutliner, UITexture } from './libs/ui.three.js';
+import { UIOutliner, UITexture } from './libs/ui.truce.js';
 
 function SidebarScene( editor ) {
 
@@ -205,12 +205,12 @@ function SidebarScene( editor ) {
 
 	const backgroundColorSpace = new UISelect().setOptions( {
 
-		[ THREE.NoColorSpace ]: 'No Color Space',
-		[ THREE.LinearSRGBColorSpace ]: 'srgb-linear',
-		[ THREE.SRGBColorSpace ]: 'srgb',
+		[ TRUCE.NoColorSpace ]: 'No Color Space',
+		[ TRUCE.LinearSRGBColorSpace ]: 'srgb-linear',
+		[ TRUCE.SRGBColorSpace ]: 'srgb',
 
 	} ).setWidth( '150px' );
-	backgroundColorSpace.setValue( THREE.NoColorSpace );
+	backgroundColorSpace.setValue( TRUCE.NoColorSpace );
 	backgroundColorSpace.onChange( onBackgroundChanged );
 	backgroundColorSpaceRow.add( backgroundColorSpace );
 
@@ -468,7 +468,7 @@ function SidebarScene( editor ) {
 			default:
 				backgroundTexture.setValue( null );
 				backgroundEquirectangularTexture.setValue( null );
-				backgroundColorSpace.setValue( THREE.NoColorSpace );
+				backgroundColorSpace.setValue( TRUCE.NoColorSpace );
 
 		}
 

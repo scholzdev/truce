@@ -8,7 +8,7 @@
 //   c.setStyle( 'rgba(255,0,0,0.5)' );
 //   console.level = CONSOLE_LEVEL.DEFAULT;
 //
-// See https://github.com/mrdoob/three.js/issues/20760#issuecomment-735190998
+// See upstream #20760
 
 export const CONSOLE_LEVEL = {
 	OFF: 0,

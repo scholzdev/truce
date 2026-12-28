@@ -825,7 +825,7 @@ ${ flowData.code }
 
 		} else {
 
-			throw new NodeError( `THREE.TSL: "compare()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
+			throw new NodeError( `TRUCE.TSL: "compare()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -1366,7 +1366,7 @@ ${ flowData.code }
 	 */
 	getSubgroupSize() {
 
-		throw new NodeError( 'THREE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
+		throw new NodeError( 'TRUCE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -1375,7 +1375,7 @@ ${ flowData.code }
 	 */
 	getInvocationSubgroupIndex() {
 
-		throw new NodeError( 'THREE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
+		throw new NodeError( 'TRUCE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -1384,7 +1384,7 @@ ${ flowData.code }
 	 */
 	getSubgroupIndex() {
 
-		throw new NodeError( 'THREE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
+		throw new NodeError( 'TRUCE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -1393,7 +1393,7 @@ ${ flowData.code }
 	 */
 	enableSubGroups() {
 
-		throw new NodeError( 'THREE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
+		throw new NodeError( 'TRUCE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -1402,7 +1402,7 @@ ${ flowData.code }
 	 */
 	enableShaderF16() {
 
-		throw new NodeError( 'THREE.TSL: 16 bit floats only work with WebGPU, but this renderer uses WebGL 2.' );
+		throw new NodeError( 'TRUCE.TSL: 16 bit floats only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -1414,7 +1414,7 @@ ${ flowData.code }
 	 */
 	enableDualSourceBlending() {
 
-		throw new NodeError( 'THREE.TSL: Dual source blending only works with WebGPU, but this renderer uses WebGL 2.' );
+		throw new NodeError( 'TRUCE.TSL: Dual source blending only works with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 

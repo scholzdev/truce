@@ -19,7 +19,7 @@ import {
  * ```
  *
  * @augments InstancedMesh
- * @three_import import { LightProbeGridHelperWebGL } from 'truce/addons/helpers/LightProbeGridHelperWebGL.js';
+ * @truce_import import { LightProbeGridHelperWebGL } from 'truce/addons/helpers/LightProbeGridHelperWebGL.js';
  */
 class LightProbeGridHelperWebGL extends InstancedMesh {
 

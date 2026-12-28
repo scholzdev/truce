@@ -39,7 +39,7 @@ class LineSegments extends Line {
 
 		const geometry = this.geometry;
 
-		if ( geometry.index !== null ) throw new Error( 'THREE.LineSegments: computeLineDistances() needs a geometry without an index. Use geometry.toNonIndexed().' );
+		if ( geometry.index !== null ) throw new Error( 'TRUCE.LineSegments: computeLineDistances() needs a geometry without an index. Use geometry.toNonIndexed().' );
 
 		const positionAttribute = geometry.attributes.position;
 		const lineDistances = [];

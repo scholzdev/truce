@@ -81,7 +81,7 @@ function getShape( geometry ) {
 
 /**
  * @classdesc Can be used to include Rapier as a Physics engine into
- * `three.js` apps. The API can be initialized via:
+ * `Truce` apps. The API can be initialized via:
  * ```js
  * const physics = await RapierPhysics();
  * ```
@@ -91,7 +91,7 @@ function getShape( geometry ) {
  * @name RapierPhysics
  * @class
  * @hideconstructor
- * @three_import import { RapierPhysics } from 'truce/addons/physics/RapierPhysics.js';
+ * @truce_import import { RapierPhysics } from 'truce/addons/physics/RapierPhysics.js';
  */
 async function RapierPhysics() {
 
@@ -438,7 +438,7 @@ async function RapierPhysics() {
 		 *
 		 * @method
 		 * @name RapierPhysics#addHeightfield
-		 * @param {Mesh} mesh - The Three.js mesh representing the terrain.
+		 * @param {Mesh} mesh - The Truce mesh representing the terrain.
 		 * @param {number} width - The number of vertices along the width (x-axis) of the heightfield.
 		 * @param {number} depth - The number of vertices along the depth (z-axis) of the heightfield.
 		 * @param {Float32Array} heights - Array of height values for each vertex in the heightfield.

@@ -82,7 +82,7 @@ const START_TIME = 4; // seconds that are always simulated, so the particles can
  * The volumes share the simulation and the render passes of all these steps.
  *
  * @augments PassNode
- * @three_import import {  } from 'truce/addons/tsl/display/VolumetricParticlesPassNode.js';
+ * @truce_import import {  } from 'truce/addons/tsl/display/VolumetricParticlesPassNode.js';
  */
 class VolumetricParticlesPassNode extends PassNode {
 

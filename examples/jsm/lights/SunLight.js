@@ -30,7 +30,7 @@ import { SunLightShadow } from './SunLightShadow.js';
  * ```
  *
  * @augments Light
- * @three_import import { SunLight } from 'truce/addons/lights/SunLight.js';
+ * @truce_import import { SunLight } from 'truce/addons/lights/SunLight.js';
  */
 class SunLight extends Light {
 

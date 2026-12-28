@@ -59,14 +59,14 @@ for ( let i = 0; i < 1024; i ++ ) {
  * ```js
  * const loader = new UltraHDRLoader();
  * const texture = await loader.loadAsync( 'textures/equirectangular/ice_planet_close.jpg' );
- * texture.mapping = THREE.EquirectangularReflectionMapping;
+ * texture.mapping = TRUCE.EquirectangularReflectionMapping;
  *
  * scene.background = texture;
  * scene.environment = texture;
  * ```
  *
  * @augments Loader
- * @three_import import { UltraHDRLoader } from 'truce/addons/loaders/UltraHDRLoader.js';
+ * @truce_import import { UltraHDRLoader } from 'truce/addons/loaders/UltraHDRLoader.js';
  */
 class UltraHDRLoader extends Loader {
 
@@ -311,7 +311,7 @@ class UltraHDRLoader extends Loader {
 		// Version can come from either XMP or ISO metadata
 		if ( ! metadata.version ) {
 
-			throw new Error( 'THREE.UltraHDRLoader: Not a valid UltraHDR image' );
+			throw new Error( 'TRUCE.UltraHDRLoader: Not a valid UltraHDR image' );
 
 		}
 
@@ -341,7 +341,7 @@ class UltraHDRLoader extends Loader {
 
 		} else {
 
-			throw new Error( 'THREE.UltraHDRLoader: Could not parse UltraHDR images' );
+			throw new Error( 'TRUCE.UltraHDRLoader: Could not parse UltraHDR images' );
 
 		}
 
@@ -633,7 +633,7 @@ class UltraHDRLoader extends Loader {
 				if ( sdrImageAspect !== gainmapImageAspect ) {
 
 					onError(
-						'THREE.UltraHDRLoader Error: Aspect ratio mismatch between SDR and Gainmap images'
+						'TRUCE.UltraHDRLoader Error: Aspect ratio mismatch between SDR and Gainmap images'
 					);
 
 					return;

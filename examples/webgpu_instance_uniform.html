@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - instance uniform</title>
+		<title>Truce webgpu - instance uniform</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - instance uniform">
+		<meta property="og:title" content="Truce webgpu - instance uniform">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_instance_uniform.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_instance_uniform.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Instanced Uniform</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Instanced Uniform</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { uniform, cubeTexture } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -46,15 +44,15 @@
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			class InstanceUniformNode extends THREE.Node {
+			class InstanceUniformNode extends TRUCE.Node {
 
 				constructor() {
 
 					super( 'vec3' );
 
-					this.updateType = THREE.NodeUpdateType.OBJECT;
+					this.updateType = TRUCE.NodeUpdateType.OBJECT;
 
-					this.uniformNode = uniform( new THREE.Color() );
+					this.uniformNode = uniform( new TRUCE.Color() );
 
 				}
 
@@ -88,14 +86,14 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 4000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 4000 );
 				camera.position.set( 0, 200, 1200 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// Grid
 
-				const helper = new THREE.GridHelper( 1000, 40, 0x303030, 0x303030 );
+				const helper = new TRUCE.GridHelper( 1000, 40, 0x303030, 0x303030 );
 				helper.position.y = - 75;
 				helper.zLayer = 0;
 				scene.add( helper );
@@ -110,14 +108,14 @@
 					path + 'pz' + format, path + 'nz' + format
 				];
 
-				const cTexture = new THREE.CubeTextureLoader().load( urls );
+				const cTexture = new TRUCE.CubeTextureLoader().load( urls );
 
 				// Materials
 
 				const instanceUniform = new InstanceUniformNode();
 				const cubeTextureNode = cubeTexture( cTexture );
 
-				const material = new THREE.MeshBasicNodeMaterial();
+				const material = new TRUCE.MeshBasicNodeMaterial();
 				material.colorNode = instanceUniform.add( cubeTextureNode );
 				material.emissiveNode = instanceUniform.mul( cubeTextureNode );
 
@@ -133,7 +131,7 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -154,9 +152,9 @@
 
 			function addMesh( geometry, material ) {
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 
-				mesh.color = new THREE.Color( Math.random() * 0xffffff );
+				mesh.color = new TRUCE.Color( Math.random() * 0xffffff );
 
 				mesh.position.x = ( objects.length % 4 ) * 200 - 300;
 				mesh.position.z = Math.floor( objects.length / 4 ) * 200 - 200;

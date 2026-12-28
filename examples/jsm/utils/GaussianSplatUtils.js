@@ -100,13 +100,13 @@ function createSphericalHarmonicsAttribute( values, count, degree ) {
 
 	if ( values instanceof Uint32Array === false ) {
 
-		throw new Error( `THREE.createGaussianSplatGeometry: sphericalHarmonics${ degree } must use packed uint32 words.` );
+		throw new Error( `TRUCE.createGaussianSplatGeometry: sphericalHarmonics${ degree } must use packed uint32 words.` );
 
 	}
 
 	if ( values.length !== count * words ) {
 
-		throw new Error( `THREE.createGaussianSplatGeometry: Invalid sphericalHarmonics${ degree } packed length.` );
+		throw new Error( `TRUCE.createGaussianSplatGeometry: Invalid sphericalHarmonics${ degree } packed length.` );
 
 	}
 
@@ -128,13 +128,13 @@ function getSphericalHarmonicsDegree( geometry ) {
 
 		if ( attribute.itemSize !== SH_BAND_WORDS[ i ] ) {
 
-			throw new Error( `THREE.getSphericalHarmonicsDegree: Invalid sphericalHarmonics${ i } itemSize.` );
+			throw new Error( `TRUCE.getSphericalHarmonicsDegree: Invalid sphericalHarmonics${ i } itemSize.` );
 
 		}
 
 		if ( attribute.array instanceof Uint32Array === false ) {
 
-			throw new Error( `THREE.getSphericalHarmonicsDegree: sphericalHarmonics${ i } must use packed uint32 words.` );
+			throw new Error( `TRUCE.getSphericalHarmonicsDegree: sphericalHarmonics${ i } must use packed uint32 words.` );
 
 		}
 
@@ -146,7 +146,7 @@ function getSphericalHarmonicsDegree( geometry ) {
 
 		if ( geometry.getAttribute( `sphericalHarmonics${ i }` ) !== undefined ) {
 
-			throw new Error( 'THREE.getSphericalHarmonicsDegree: Spherical harmonics attributes must be contiguous.' );
+			throw new Error( 'TRUCE.getSphericalHarmonicsDegree: Spherical harmonics attributes must be contiguous.' );
 
 		}
 
@@ -160,7 +160,7 @@ function getSphericalHarmonicsDegree( geometry ) {
 
 			if ( geometry.getAttribute( `sphericalHarmonics${ i }` ).count !== position.count ) {
 
-				throw new Error( 'THREE.getSphericalHarmonicsDegree: Spherical harmonics attribute counts must match position.' );
+				throw new Error( 'TRUCE.getSphericalHarmonicsDegree: Spherical harmonics attribute counts must match position.' );
 
 			}
 

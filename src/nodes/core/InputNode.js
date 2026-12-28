@@ -17,7 +17,7 @@ class InputNode extends Node {
 	/**
 	 * Constructs a new input node.
 	 *
-	 * @param {any} value - The value of this node. This can be any JS primitive, functions, array buffers or even three.js objects (vector, matrices, colors).
+	 * @param {any} value - The value of this node. This can be any JS primitive, functions, array buffers or even Truce objects (vector, matrices, colors).
 	 * @param {?string} nodeType - The node type. If no explicit type is defined, the node tries to derive the type from its value.
 	 */
 	constructor( value, nodeType = null ) {
@@ -34,7 +34,7 @@ class InputNode extends Node {
 		this.isInputNode = true;
 
 		/**
-		 * The value of this node. This can be any JS primitive, functions, array buffers or even three.js objects (vector, matrices, colors).
+		 * The value of this node. This can be any JS primitive, functions, array buffers or even Truce objects (vector, matrices, colors).
 		 *
 		 * @type {any}
 		 */
@@ -132,7 +132,7 @@ class InputNode extends Node {
 
 	generate( /*builder, output*/ ) {
 
-		throw new Error( `THREE.InputNode: "${ this.type }" does not implement generate().` );
+		throw new Error( `TRUCE.InputNode: "${ this.type }" does not implement generate().` );
 
 	}
 

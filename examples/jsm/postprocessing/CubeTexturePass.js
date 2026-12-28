@@ -14,14 +14,14 @@ import { Pass } from './Pass.js';
  * This pass can be used to render a cube texture over the entire screen.
  *
  * ```js
- * const cubeMap = new THREE.CubeTextureLoader().load( urls );
+ * const cubeMap = new TRUCE.CubeTextureLoader().load( urls );
  *
  * const cubeTexturePass = new CubeTexturePass( camera, cubemap );
  * composer.addPass( cubeTexturePass );
  * ```
  *
  * @augments Pass
- * @three_import import { CubeTexturePass } from 'truce/addons/postprocessing/CubeTexturePass.js';
+ * @truce_import import { CubeTexturePass } from 'truce/addons/postprocessing/CubeTexturePass.js';
  */
 class CubeTexturePass extends Pass {
 

@@ -518,7 +518,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 				} else {
 
-					throw new Error( `THREE.WebGPURenderer: Unsupported wrapS, wrapT or wrapR of a texture: ${ wrap }. Use RepeatWrapping, ClampToEdgeWrapping or MirroredRepeatWrapping.` );
+					throw new Error( `TRUCE.WebGPURenderer: Unsupported wrapS, wrapT or wrapR of a texture: ${ wrap }. Use RepeatWrapping, ClampToEdgeWrapping or MirroredRepeatWrapping.` );
 
 				}
 
@@ -970,7 +970,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		} else {
 
-			throw new NodeError( `THREE.TSL: "grad()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
+			throw new NodeError( `TRUCE.TSL: "grad()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -1015,7 +1015,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		} else {
 
-			throw new NodeError( `THREE.TSL: "compare()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
+			throw new NodeError( `TRUCE.TSL: "compare()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -1218,7 +1218,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		} else {
 
-			throw new NodeError( `THREE.TSL: "bias()" and "blur()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
+			throw new NodeError( `TRUCE.TSL: "bias()" and "blur()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -1361,7 +1361,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 				if ( shaderStage === 'vertex' ) {
 
-					throw new NodeError( 'THREE.TSL: An atomic buffer can\'t be used in the vertex stage, only in the fragment stage and in compute shaders.', node.stackTrace );
+					throw new NodeError( 'TRUCE.TSL: An atomic buffer can\'t be used in the vertex stage, only in the fragment stage and in compute shaders.', node.stackTrace );
 
 				}
 
@@ -1611,7 +1611,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		if ( this.isUnfilterableFormat( textureNode.value ) ) {
 
-			throw new NodeError( `THREE.TSL: The texture for the input "${ name }" can't be filtered, because it contains integers or several samples per pixel.`, textureNode.stackTrace );
+			throw new NodeError( `TRUCE.TSL: The texture for the input "${ name }" can't be filtered, because it contains integers or several samples per pixel.`, textureNode.stackTrace );
 
 		}
 
@@ -1896,7 +1896,7 @@ ${ flowData.code }
 
 		if ( this.renderer.hasFeature( name ) === false ) {
 
-			throw new NodeError( `THREE.TSL: The shader uses the feature "${ name }", but this device does not have it. Check it before with renderer.hasFeature( '${ name }' ).` );
+			throw new NodeError( `TRUCE.TSL: The shader uses the feature "${ name }", but this device does not have it. Check it before with renderer.hasFeature( '${ name }' ).` );
 
 		}
 

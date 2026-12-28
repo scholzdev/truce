@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - parallax occlusion mapping</title>
+		<title>Truce webgpu - parallax occlusion mapping</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - parallax occlusion mapping">
+		<meta property="og:title" content="Truce webgpu - parallax occlusion mapping">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_parallax_occlusion_mapping.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_parallax_occlusion_mapping.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Parallax Occlusion Mapping</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Parallax Occlusion Mapping</span>
 			</div>
 
 			<small>Parallax occlusion mapping renders deep surface detail from a height map on low-poly meshes, by <a href="https://ben3d.ca" target="_blank" rel="noopener">Ben Houston</a>.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,23 +33,23 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, cameraFar, cameraNear, cos, mix, normalMap, normalViewGeometry, parallaxUV, positionView, positionViewDirection, rtt, select, sin, subBuild, uniform, uv, vec2, vec3, vec4, viewZToReversedPerspectiveDepth } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 			import { parallaxOcclusionMapping } from 'truce/addons/tsl/utils/parallaxOcclusionMapping.js';
 
-			const renderer = new THREE.WebGPURenderer( { antialias: true } );
+			const renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.inspector = new Inspector();
 			document.body.appendChild( renderer.domElement );
 
-			const scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0x0b0d1a );
+			const scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0x0b0d1a );
 
-			const camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.01, 50 );
+			const camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.01, 50 );
 			camera.position.set( 0.7, - 1.5, 1.0 );
 
 			const controls = new OrbitControls( camera, renderer.domElement );
@@ -62,9 +60,9 @@
 			controls.enablePan = false;
 			controls.update();
 
-			const light = new THREE.DirectionalLight( 0xffffff, 3 );
+			const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 			light.position.set( - 2, 3, 2 );
-			scene.add( light, new THREE.HemisphereLight( 0xddeeff, 0x8866cc, 1.5 ) );
+			scene.add( light, new TRUCE.HemisphereLight( 0xddeeff, 0x8866cc, 1.5 ) );
 
 			// Bake a hexagonal grid of domes, raised by moving ripples: height in red, ripple in green.
 
@@ -87,11 +85,11 @@
 			} );
 
 			const heightMap = rtt( heightField(), 1024, 1024, {
-				type: THREE.HalfFloatType,
-				format: THREE.RGFormat,
-				wrapS: THREE.MirroredRepeatWrapping,
-				wrapT: THREE.MirroredRepeatWrapping,
-				minFilter: THREE.LinearMipmapLinearFilter,
+				type: TRUCE.HalfFloatType,
+				format: TRUCE.RGFormat,
+				wrapS: TRUCE.MirroredRepeatWrapping,
+				wrapT: TRUCE.MirroredRepeatWrapping,
+				minFilter: TRUCE.LinearMipmapLinearFilter,
 				generateMipmaps: true,
 				depthBuffer: false
 			} );
@@ -106,7 +104,7 @@
 
 			function createMaterial( p ) {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 				const sample = ( point ) => heightMap.sample( point ).grad( coords.dFdx(), coords.dFdy() );
 
 				const surface = sample( p );
@@ -162,19 +160,19 @@
 
 			let grid;
 
-			const plane = new THREE.PlaneGeometry( size, size );
-			const wall = new THREE.Mesh( plane );
+			const plane = new TRUCE.PlaneGeometry( size, size );
+			const wall = new TRUCE.Mesh( plane );
 			wall.zLayer = 0;
 			scene.add( wall );
 
 			// Rings wobble through the relief to show how each technique intersects other objects.
 
-			const rings = new THREE.Group();
-			const ringMaterial = new THREE.MeshStandardNodeMaterial( { color: 0xff7a1a, emissive: 0xc83200, roughness: 0.3 } );
+			const rings = new TRUCE.Group();
+			const ringMaterial = new TRUCE.MeshStandardNodeMaterial( { color: 0xff7a1a, emissive: 0xc83200, roughness: 0.3 } );
 
 			for ( const radius of [ 0.25, 0.5, 0.75 ] ) {
 
-				rings.add( new THREE.Mesh( new THREE.TorusGeometry( radius, 0.02, 16, 128 ), ringMaterial ) );
+				rings.add( new TRUCE.Mesh( new TRUCE.TorusGeometry( radius, 0.02, 16, 128 ), ringMaterial ) );
 
 			}
 
@@ -197,7 +195,7 @@
 
 				if ( wall.material === displacement && grid === undefined ) {
 
-					grid = new THREE.PlaneGeometry( size, size, 512, 512 );
+					grid = new TRUCE.PlaneGeometry( size, size, 512, 512 );
 
 				}
 
@@ -224,7 +222,7 @@
 
 			} );
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 
 			renderer.setAnimationLoop( function () {
 

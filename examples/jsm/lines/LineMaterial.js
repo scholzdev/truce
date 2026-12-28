@@ -451,7 +451,7 @@ ShaderLib[ 'line' ] = {
  * use {@link Line2NodeMaterial}.
  *
  * @augments ShaderMaterial
- * @three_import import { LineMaterial } from 'truce/addons/lines/LineMaterial.js';
+ * @truce_import import { LineMaterial } from 'truce/addons/lines/LineMaterial.js';
  */
 class LineMaterial extends ShaderMaterial {
 

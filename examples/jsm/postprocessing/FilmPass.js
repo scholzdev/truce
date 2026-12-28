@@ -14,7 +14,7 @@ import { FilmShader } from '../shaders/FilmShader.js';
  * ```
  *
  * @augments Pass
- * @three_import import { FilmPass } from 'truce/addons/postprocessing/FilmPass.js';
+ * @truce_import import { FilmPass } from 'truce/addons/postprocessing/FilmPass.js';
  */
 class FilmPass extends Pass {
 

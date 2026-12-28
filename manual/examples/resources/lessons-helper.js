@@ -238,16 +238,16 @@
 
 		}
 
-		const threePukeRE = /WebGLRenderer.*?extension not supported/;
+		const trucePukeRE = /WebGLRenderer.*?extension not supported/;
 		function wrapFunc( obj, funcName, prefix ) {
 
 			const oldFn = obj[ funcName ];
 			origConsole[ funcName ] = oldFn.bind( obj );
 			return function ( ...args ) {
 
-				// three.js pukes all over so filter here
+				// Truce pukes all over so filter here
 				const src = [ ...args ].join( ' ' );
-				if ( ! threePukeRE.test( src ) ) {
+				if ( ! trucePukeRE.test( src ) ) {
 
 					addLines( funcName, src, prefix );
 
@@ -738,7 +738,7 @@
 
 					if ( isWebGL2 ) {
 
-						// three tries webgl2 then webgl1
+						// Truce tries webgl2 then webgl1
 						// so wait 1/2 a second before showing the failure
 						// message. If we get success on the same canvas
 						// we'll cancel this.

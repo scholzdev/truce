@@ -27,7 +27,7 @@ import { ColladaComposer } from './collada/ColladaComposer.js';
  * ```
  *
  * @augments Loader
- * @three_import import { ColladaLoader } from 'truce/addons/loaders/ColladaLoader.js';
+ * @truce_import import { ColladaLoader } from 'truce/addons/loaders/ColladaLoader.js';
  */
 class ColladaLoader extends Loader {
 
@@ -125,7 +125,7 @@ class ColladaLoader extends Loader {
 
 		}
 
-		// Compose Three.js objects from library data
+		// Compose Truce objects from library data
 		const composer = new ColladaComposer( library, collada, textureLoader, tgaLoader );
 		const { scene, animations, kinematics } = composer.compose();
 
@@ -134,7 +134,7 @@ class ColladaLoader extends Loader {
 		// Handle coordinate system conversion
 		if ( asset.upAxis === 'Z_UP' ) {
 
-			console.warn( 'THREE.ColladaLoader: You are loading an asset with a Z-UP coordinate system. The loader just rotates the asset to transform it into Y-UP. The vertex data are not converted, see #24289.' );
+			console.warn( 'TRUCE.ColladaLoader: You are loading an asset with a Z-UP coordinate system. The loader just rotates the asset to transform it into Y-UP. The vertex data are not converted, see #24289.' );
 			scene.rotation.set( - Math.PI / 2, 0, 0 );
 
 		}
@@ -145,7 +145,7 @@ class ColladaLoader extends Loader {
 		return {
 			get animations() {
 
-				console.warn( 'THREE.ColladaLoader: Please access animations over scene.animations now.' );
+				console.warn( 'TRUCE.ColladaLoader: Please access animations over scene.animations now.' );
 				return animations;
 
 			},

@@ -3,9 +3,7 @@
     <title>VR - Look to Select</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – VR - Look to Select">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – VR - Look to Select">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -30,7 +28,7 @@
 device. Without one they won't work. See <a href="webxr-basics.html">previous article</a>
 as to why</strong></p>
 <p>In the <a href="webxr-basics.html">previous article</a> we went over
-a very simple VR example using three.js and we discussed
+a very simple VR example using Truce and we discussed
 the various kinds of VR systems.</p>
 <p>The simplest and possibly most common is the Google Cardboard style of VR which
 is basically a phone put into a $5 - $50 face mask. This kind of VR has no
@@ -45,7 +43,7 @@ and to do it we'll add the <code class="notranslate" translate="no">PickHelper</
 <a href="picking.html">the article on picking</a>. Here it is.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">class PickHelper {
   constructor() {
-    this.raycaster = new THREE.Raycaster();
+    this.raycaster = new TRUCE.Raycaster();
     this.pickedObject = null;
     this.pickedObjectSavedColor = 0;
   }
@@ -91,9 +89,9 @@ across the canvas.</p>
 facing which is the center of the screen so we pass in <code class="notranslate" translate="no">0</code> for
 both <code class="notranslate" translate="no">x</code> and <code class="notranslate" translate="no">y</code> which is the center in normalized coordinates.</p>
 <p>And with that objects will flash when we look at them</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/webxr-look-to-select.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/webxr-look-to-select.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/webxr-look-to-select.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/webxr-look-to-select.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -113,7 +111,7 @@ const top = 1;      // that match the default
 const bottom = -1;  // canvas size.
 const near = -1;
 const far = 1;
-const camera = new THREE.OrthographicCamera(left, right, top, bottom, near, far);
+const camera = new TRUCE.OrthographicCamera(left, right, top, bottom, near, far);
 </pre>
 <p>And of course update it if the canvas changes size</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function render(time) {
@@ -134,9 +132,9 @@ left and right.</p>
 which we've used a few <a href="indexed-textures.html">other</a>
 places.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function makeDataTexture(data, width, height) {
-  const texture = new THREE.DataTexture(data, width, height, THREE.RGBAFormat);
-  texture.minFilter = THREE.NearestFilter;
-  texture.magFilter = THREE.NearestFilter;
+  const texture = new TRUCE.DataTexture(data, width, height, TRUCE.RGBAFormat);
+  texture.minFilter = TRUCE.NearestFilter;
+  texture.magFilter = TRUCE.NearestFilter;
   texture.needsUpdate = true;
   return texture;
 }
@@ -152,18 +150,18 @@ const cursorTexture = makeDataTexture(cursorColors, 2, 1);
 const tubeRadius = 0.1;
 const tubeSegments = 4;
 const ringSegments = 64;
-const cursorGeometry = new THREE.TorusGeometry(
+const cursorGeometry = new TRUCE.TorusGeometry(
     ringRadius, tubeRadius, tubeSegments, ringSegments);
 
-const cursorMaterial = new THREE.MeshBasicMaterial({
+const cursorMaterial = new TRUCE.MeshBasicMaterial({
   color: 'white',
   map: cursorTexture,
   transparent: true,
-  blending: THREE.CustomBlending,
-  blendSrc: THREE.OneMinusDstColorFactor,
-  blendDst: THREE.OneMinusSrcColorFactor,
+  blending: TRUCE.CustomBlending,
+  blendSrc: TRUCE.OneMinusDstColorFactor,
+  blendDst: TRUCE.OneMinusSrcColorFactor,
 });
-const cursor = new THREE.Mesh(cursorGeometry, cursorMaterial);
+const cursor = new TRUCE.Mesh(cursorGeometry, cursorMaterial);
 scene.add(cursor);
 </pre>
 <p>and then in <code class="notranslate" translate="no">render</code> lets adjust the texture's offset</p>
@@ -182,7 +180,7 @@ scene.add(cursor);
 +  const fromEnd = 2;
 +  const toStart = -0.5;
 +  const toEnd = 0.5;
-+  cursorTexture.offset.x = THREE.MathUtils.mapLinear(
++  cursorTexture.offset.x = TRUCE.MathUtils.mapLinear(
 +      time % 2,
 +      fromStart, fromEnd,
 +      toStart, toEnd);
@@ -190,16 +188,16 @@ scene.add(cursor);
   renderer.render(scene, camera);
 }
 </pre>
-<p><code class="notranslate" translate="no">THREE.MathUtils.mapLinear</code> takes a value that goes between <code class="notranslate" translate="no">fromStart</code> and <code class="notranslate" translate="no">fromEnd</code>
+<p><code class="notranslate" translate="no">TRUCE.MathUtils.mapLinear</code> takes a value that goes between <code class="notranslate" translate="no">fromStart</code> and <code class="notranslate" translate="no">fromEnd</code>
 and maps it to a value between <code class="notranslate" translate="no">toStart</code> and <code class="notranslate" translate="no">toEnd</code>. In the case above we're
 taking <code class="notranslate" translate="no">time % 2</code> which means a value that goes from 0 to 2 and maps
 that to a value that goes from -0.5 to 0.5</p>
 <p><a href="textures.html">Textures</a> are mapped to geometry using normalized texture coordinates
 that go from 0 to 1. That means our 2x1 pixel image, set to the default
-wrapping mode of <code class="notranslate" translate="no">THREE.ClampToEdge</code>, if we adjust the
+wrapping mode of <code class="notranslate" translate="no">TRUCE.ClampToEdge</code>, if we adjust the
 texture coordinates by -0.5 then the entire mesh will be the first color
 and if we adjust the texture coordinates by +0.5 the entire mesh will
-be the second color. In between with the filtering set to <code class="notranslate" translate="no">THREE.NearestFilter</code>
+be the second color. In between with the filtering set to <code class="notranslate" translate="no">TRUCE.NearestFilter</code>
 we'll be able to move the transition between the 2 colors through the geometry.</p>
 <p>Let's add a background texture while we're at it just like we
 covered in <a href="backgrounds.html">the article on backgrounds</a>.
@@ -213,18 +211,18 @@ to be rendered over so we can check it against different colors.</p>
 +  255, 239, 151, 255,  // light yellow
 +]);
 +const backgroundTexture = makeDataTexture(backgroundColors, 2, 2);
-+backgroundTexture.wrapS = THREE.RepeatWrapping;
-+backgroundTexture.wrapT = THREE.RepeatWrapping;
++backgroundTexture.wrapS = TRUCE.RepeatWrapping;
++backgroundTexture.wrapT = TRUCE.RepeatWrapping;
 +backgroundTexture.repeat.set(4, 4);
 
-const scene = new THREE.Scene();
+const scene = new TRUCE.Scene();
 +scene.background = backgroundTexture;
 </pre>
 <p>Now if we run that you'll see we get a circle like gauge
 and that we can set where the gauge is.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/webxr-look-to-select-selector.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/webxr-look-to-select-selector.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/webxr-look-to-select-selector.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/webxr-look-to-select-selector.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -232,9 +230,9 @@ and that we can set where the gauge is.</p>
 <ul>
 <li><p>We set the <code class="notranslate" translate="no">cursorMaterial</code>'s <code class="notranslate" translate="no">blending</code>, <code class="notranslate" translate="no">blendSrc</code> and <code class="notranslate" translate="no">blendDst</code>
 properties as follows</p>
-<pre class="prettyprint showlinemods notranslate notranslate" translate="no">  blending: THREE.CustomBlending,
-  blendSrc: THREE.OneMinusDstColorFactor,
-  blendDst: THREE.OneMinusSrcColorFactor,
+<pre class="prettyprint showlinemods notranslate notranslate" translate="no">  blending: TRUCE.CustomBlending,
+  blendSrc: TRUCE.OneMinusDstColorFactor,
+  blendDst: TRUCE.OneMinusSrcColorFactor,
 </pre><p>This gives as an <em>inverse</em> type of effect. Comment out
 those 3 lines and you'll see the difference. I'm just guessing
 the inverse effect is best here as that way we can hopefully
@@ -260,7 +258,7 @@ texture coordinates go around the ring so it works for our needs.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">class PickHelper {
 -  constructor() {
 +  constructor(camera) {
-    this.raycaster = new THREE.Raycaster();
+    this.raycaster = new TRUCE.Raycaster();
     this.pickedObject = null;
 -    this.pickedObjectSavedColor = 0;
 
@@ -274,18 +272,18 @@ texture coordinates go around the ring so it works for our needs.</p>
 +    const tubeRadius = 0.1;
 +    const tubeSegments = 4;
 +    const ringSegments = 64;
-+    const cursorGeometry = new THREE.TorusGeometry(
++    const cursorGeometry = new TRUCE.TorusGeometry(
 +        ringRadius, tubeRadius, tubeSegments, ringSegments);
 +
-+    const cursorMaterial = new THREE.MeshBasicMaterial({
++    const cursorMaterial = new TRUCE.MeshBasicMaterial({
 +      color: 'white',
 +      map: this.cursorTexture,
 +      transparent: true,
-+      blending: THREE.CustomBlending,
-+      blendSrc: THREE.OneMinusDstColorFactor,
-+      blendDst: THREE.OneMinusSrcColorFactor,
++      blending: TRUCE.CustomBlending,
++      blendSrc: TRUCE.OneMinusDstColorFactor,
++      blendDst: TRUCE.OneMinusSrcColorFactor,
 +    });
-+    const cursor = new THREE.Mesh(cursorGeometry, cursorMaterial);
++    const cursor = new TRUCE.Mesh(cursorGeometry, cursorMaterial);
 +    // add the cursor as a child of the camera
 +    camera.add(cursor);
 +    // and move it in front of the camera
@@ -346,7 +344,7 @@ texture coordinates go around the ring so it works for our needs.</p>
 +    const fromEnd = this.selectDuration;
 +    const toStart = -0.5;
 +    const toEnd = 0.5;
-+    this.cursorTexture.offset.x = THREE.MathUtils.mapLinear(
++    this.cursorTexture.offset.x = TRUCE.MathUtils.mapLinear(
 +        this.selectTimer,
 +        fromStart, fromEnd,
 +        toStart, toEnd);
@@ -372,11 +370,11 @@ the cube and un-hide the corresponding sphere.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const boxWidth = 1;
 const boxHeight = 1;
 const boxDepth = 1;
--const geometry = new THREE.BoxGeometry(boxWidth, boxHeight, boxDepth);
-+const boxGeometry = new THREE.BoxGeometry(boxWidth, boxHeight, boxDepth);
+-const geometry = new TRUCE.BoxGeometry(boxWidth, boxHeight, boxDepth);
++const boxGeometry = new TRUCE.BoxGeometry(boxWidth, boxHeight, boxDepth);
 +
 +const sphereRadius = 0.5;
-+const sphereGeometry = new THREE.SphereGeometry(sphereRadius);
++const sphereGeometry = new TRUCE.SphereGeometry(sphereRadius);
 </pre>
 <p>Then let's create 3 pairs of box and sphere meshes. We'll
 use a <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map"><code class="notranslate" translate="no">Map</code></a>
@@ -431,9 +429,9 @@ that object and un-hide its partner.</p>
 +}
 </pre>
 <p>And with that we should have a pretty decent <em>look to select</em> implementation.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/webxr-look-to-select-w-cursor.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/webxr-look-to-select-w-cursor.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/webxr-look-to-select-w-cursor.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/webxr-look-to-select-w-cursor.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>

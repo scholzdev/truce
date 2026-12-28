@@ -43,7 +43,7 @@ import {
 import { getElementsByTagName, parseFloats } from './ColladaParser.js';
 
 /**
- * ColladaComposer converts parsed library data into Three.js objects.
+ * ColladaComposer converts parsed library data into Truce objects.
  */
 class ColladaComposer {
 
@@ -1113,7 +1113,7 @@ class ColladaComposer {
 
 		}
 
-		console.warn( 'THREE.ColladaLoader: Couldn\'t find image with ID:', id );
+		console.warn( 'TRUCE.ColladaLoader: Couldn\'t find image with ID:', id );
 
 		return null;
 
@@ -1197,7 +1197,7 @@ class ColladaComposer {
 
 			} else {
 
-				console.warn( 'THREE.ColladaLoader: Undefined sampler. Access image directly (see #12530).' );
+				console.warn( 'TRUCE.ColladaLoader: Undefined sampler. Access image directly (see #12530).' );
 				image = self.getImage( textureObject.id );
 
 			}
@@ -1241,7 +1241,7 @@ class ColladaComposer {
 
 				} else {
 
-					console.warn( 'THREE.ColladaLoader: Loader for texture %s not found.', image );
+					console.warn( 'TRUCE.ColladaLoader: Loader for texture %s not found.', image );
 
 					return null;
 
@@ -1249,7 +1249,7 @@ class ColladaComposer {
 
 			} else {
 
-				console.warn( 'THREE.ColladaLoader: Couldn\'t create texture with ID:', textureObject.id );
+				console.warn( 'TRUCE.ColladaLoader: Couldn\'t create texture with ID:', textureObject.id );
 
 				return null;
 
@@ -1351,7 +1351,7 @@ class ColladaComposer {
 						material.opacity = color[ 0 ] * transparency.float;
 						break;
 					default:
-						console.warn( 'THREE.ColladaLoader: Invalid opaque type "%s" of transparent tag.', transparent.opaque );
+						console.warn( 'TRUCE.ColladaLoader: Invalid opaque type "%s" of transparent tag.', transparent.opaque );
 
 				}
 
@@ -1465,7 +1465,7 @@ class ColladaComposer {
 
 		}
 
-		console.warn( 'THREE.ColladaLoader: Couldn\'t find camera with ID:', id );
+		console.warn( 'TRUCE.ColladaLoader: Couldn\'t find camera with ID:', id );
 
 		return null;
 
@@ -1514,7 +1514,7 @@ class ColladaComposer {
 
 		}
 
-		console.warn( 'THREE.ColladaLoader: Couldn\'t find light with ID:', id );
+		console.warn( 'TRUCE.ColladaLoader: Couldn\'t find light with ID:', id );
 
 		return null;
 
@@ -1663,7 +1663,7 @@ class ColladaComposer {
 					break;
 
 				default:
-					console.warn( 'THREE.ColladaLoader: Unknown primitive type:', primitive.type );
+					console.warn( 'TRUCE.ColladaLoader: Unknown primitive type:', primitive.type );
 
 			}
 
@@ -1747,7 +1747,7 @@ class ColladaComposer {
 									break;
 
 								default:
-									console.warn( 'THREE.ColladaLoader: Semantic "%s" not handled in geometry build process.', key );
+									console.warn( 'TRUCE.ColladaLoader: Semantic "%s" not handled in geometry build process.', key );
 
 							}
 
@@ -2106,7 +2106,7 @@ class ColladaComposer {
 
 				} else {
 
-					console.warn( 'THREE.ColladaLoader: Joint ' + jointIndex + ' doesn\'t exist.' );
+					console.warn( 'TRUCE.ColladaLoader: Joint ' + jointIndex + ' doesn\'t exist.' );
 
 				}
 
@@ -2122,11 +2122,11 @@ class ColladaComposer {
 
 					if ( value > joint.limits.max || value < joint.limits.min ) {
 
-						console.warn( 'THREE.ColladaLoader: Joint ' + jointIndex + ' value ' + value + ' outside of limits (min: ' + joint.limits.min + ', max: ' + joint.limits.max + ').' );
+						console.warn( 'TRUCE.ColladaLoader: Joint ' + jointIndex + ' value ' + value + ' outside of limits (min: ' + joint.limits.min + ', max: ' + joint.limits.max + ').' );
 
 					} else if ( joint.static ) {
 
-						console.warn( 'THREE.ColladaLoader: Joint ' + jointIndex + ' is static.' );
+						console.warn( 'TRUCE.ColladaLoader: Joint ' + jointIndex + ' is static.' );
 
 					} else {
 
@@ -2157,7 +2157,7 @@ class ColladaComposer {
 										break;
 
 									default:
-										console.warn( 'THREE.ColladaLoader: Unknown joint type: ' + joint.type );
+										console.warn( 'TRUCE.ColladaLoader: Unknown joint type: ' + joint.type );
 										break;
 
 								}
@@ -2197,7 +2197,7 @@ class ColladaComposer {
 
 				} else {
 
-					console.warn( 'THREE.ColladaLoader: Joint ' + jointIndex + ' does not exist.' );
+					console.warn( 'TRUCE.ColladaLoader: Joint ' + jointIndex + ' does not exist.' );
 
 				}
 
@@ -2308,7 +2308,7 @@ class ColladaComposer {
 
 			} else {
 
-				console.error( 'THREE.ColladaLoader: Unable to find root bone of skeleton with ID:', skeleton );
+				console.error( 'TRUCE.ColladaLoader: Unable to find root bone of skeleton with ID:', skeleton );
 
 			}
 
@@ -2629,7 +2629,7 @@ class ColladaComposer {
 
 			if ( id === undefined ) {
 
-				console.warn( 'THREE.ColladaLoader: Material with key %s not found. Apply fallback material.', keys[ i ] );
+				console.warn( 'TRUCE.ColladaLoader: Material with key %s not found. Apply fallback material.', keys[ i ] );
 				materials.push( this.fallbackMaterial );
 
 			} else {
@@ -2879,7 +2879,7 @@ class ColladaComposer {
 
 		if ( transformNodes === undefined ) {
 
-			console.warn( 'THREE.ColladaLoader: Transform hierarchy not found for node:', nodeId );
+			console.warn( 'TRUCE.ColladaLoader: Transform hierarchy not found for node:', nodeId );
 			return;
 
 		}

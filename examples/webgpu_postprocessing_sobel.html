@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - postprocessing sobel</title>
+		<title>Truce webgpu - postprocessing sobel</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - postprocessing sobel">
+		<meta property="og:title" content="Truce webgpu - postprocessing sobel">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_sobel.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_sobel.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span> Sobel</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span> Sobel</span>
 			</div>
 
 			<small>Edge Detection with a Sobel operator.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, renderOutput } from 'truce/tsl';
 			import { sobel } from 'truce/addons/tsl/display/SobelOperatorNode.js';
 
@@ -55,10 +53,10 @@
 
 			async function init() {
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 0, 1, 3 );
 
 				//
@@ -66,25 +64,25 @@
 				const loader = new GLTFLoader();
 				const gltf = await loader.loadAsync( 'models/gltf/DragonAttenuation.glb' );
 				const model = gltf.scene.children[ 1 ];
-				model.material = new THREE.MeshStandardNodeMaterial();
+				model.material = new TRUCE.MeshStandardNodeMaterial();
 
 				model.zLayer = 0;
 				scene.add( model );
 			
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.inspector = new Inspector();
-				renderer.toneMapping = THREE.LinearToneMapping;
+				renderer.toneMapping = TRUCE.LinearToneMapping;
 				document.body.appendChild( renderer.domElement );
 
 				await renderer.init();
 
 				const environment = new RoomEnvironment();
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
 				scene.environment = pmremGenerator.fromScene( environment, 0.04 ).texture;
 				pmremGenerator.dispose();
@@ -100,7 +98,7 @@
 
 				// postprocessing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputColorTransform = false;
 
 				const scenePass = pass( scene, camera );

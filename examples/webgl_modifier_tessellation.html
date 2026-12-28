@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - modifier - tessellation</title>
+		<title>Truce webgl - modifier - tessellation</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - modifier - tessellation">
+		<meta property="og:title" content="Truce webgl - modifier - tessellation">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_modifier_tessellation.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_modifier_tessellation.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - modifier tessellation</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - modifier tessellation</div>
 		<div id="container"></div>
 
 		<script type="x-shader/x-vertex" id="vertexshader">
@@ -60,7 +58,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -68,7 +66,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -95,15 +93,15 @@
 
 			function init( font ) {
 
-				camera = new THREE.PerspectiveCamera( 40, WIDTH / HEIGHT, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 40, WIDTH / HEIGHT, 1, 10000 );
 				camera.position.set( - 100, 100, 200 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x050505 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x050505 );
 
 				//
 
-				let geometry = new TextGeometry( 'THREE.JS', {
+				let geometry = new TextGeometry( 'TRUCE.JS', {
 
 					font: font,
 
@@ -130,7 +128,7 @@
 				const colors = new Float32Array( numFaces * 3 * 3 );
 				const displacement = new Float32Array( numFaces * 3 * 3 );
 
-				const color = new THREE.Color();
+				const color = new TRUCE.Color();
 
 				for ( let f = 0; f < numFaces; f ++ ) {
 
@@ -158,8 +156,8 @@
 
 				}
 
-				geometry.setAttribute( 'customColor', new THREE.BufferAttribute( colors, 3 ) );
-				geometry.setAttribute( 'displacement', new THREE.BufferAttribute( displacement, 3 ) );
+				geometry.setAttribute( 'customColor', new TRUCE.BufferAttribute( colors, 3 ) );
+				geometry.setAttribute( 'displacement', new TRUCE.BufferAttribute( displacement, 3 ) );
 
 				//
 
@@ -169,7 +167,7 @@
 
 				};
 
-				const shaderMaterial = new THREE.ShaderMaterial( {
+				const shaderMaterial = new TRUCE.ShaderMaterial( {
 
 					uniforms: uniforms,
 					vertexShader: document.getElementById( 'vertexshader' ).textContent,
@@ -179,11 +177,11 @@
 
 				//
 
-				mesh = new THREE.Mesh( geometry, shaderMaterial );
+				mesh = new TRUCE.Mesh( geometry, shaderMaterial );
 
 				scene.add( mesh );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( WIDTH, HEIGHT );
 				renderer.setAnimationLoop( animate );

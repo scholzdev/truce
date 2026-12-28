@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - vfx tornado</title>
+		<title>Truce webgpu - vfx tornado</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - vfx tornado">
+		<meta property="og:title" content="Truce webgpu - vfx tornado">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_tsl_vfx_tornado.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_tsl_vfx_tornado.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>VFX Tornado</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>VFX Tornado</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { luminance, cos, min, time, atan, uniform, pass, PI, TWO_PI, color, positionLocal, sin, texture, Fn, uv, vec2, vec3, vec4 } from 'truce/tsl';
 			import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
 
@@ -51,17 +49,17 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 25, window.innerWidth / window.innerHeight, 0.1, 50 );
+				camera = new TRUCE.PerspectiveCamera( 25, window.innerWidth / window.innerHeight, 0.1, 50 );
 				camera.position.set( 1, 1, 3 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 				const perlinTexture = textureLoader.load( './textures/noises/perlin/rgb-256x256.png' );
-				perlinTexture.wrapS = THREE.RepeatWrapping;
-				perlinTexture.wrapT = THREE.RepeatWrapping;
+				perlinTexture.wrapS = TRUCE.RepeatWrapping;
+				perlinTexture.wrapT = TRUCE.RepeatWrapping;
 
 				// TSL functions
 
@@ -119,7 +117,7 @@
 
 				// tornado floor
 
-				const floorMaterial = new THREE.MeshBasicNodeMaterial( { transparent: true, wireframe: false } );
+				const floorMaterial = new TRUCE.MeshBasicNodeMaterial( { transparent: true, wireframe: false } );
 
 				floorMaterial.outputNode = Fn( () => {
 
@@ -171,19 +169,19 @@
 
 				} )();
 
-				const floor = new THREE.Mesh( new THREE.PlaneGeometry( 2, 2 ), floorMaterial );
+				const floor = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 2, 2 ), floorMaterial );
 				floor.rotation.x = - Math.PI * 0.5;
 				floor.zLayer = 0;
 				scene.add( floor );
 
 				// tornado cylinder geometry
 
-				const cylinderGeometry = new THREE.CylinderGeometry( 1, 1, 1, 20, 20, true );
+				const cylinderGeometry = new TRUCE.CylinderGeometry( 1, 1, 1, 20, 20, true );
 				cylinderGeometry.translate( 0, 0.5, 0 );
 
 				// tornado emissive cylinder
 
-				const emissiveMaterial = new THREE.MeshBasicNodeMaterial( { transparent: true, side: THREE.DoubleSide, wireframe: false } );
+				const emissiveMaterial = new TRUCE.MeshBasicNodeMaterial( { transparent: true, side: TRUCE.DoubleSide, wireframe: false } );
 
 				emissiveMaterial.positionNode = twistedCylinder( positionLocal, parabolStrength, parabolOffset, parabolAmplitude.sub( 0.05 ), time.mul( timeScale ) );
 
@@ -228,14 +226,14 @@
 
 				} )();
 
-				const emissive = new THREE.Mesh( cylinderGeometry, emissiveMaterial );
+				const emissive = new TRUCE.Mesh( cylinderGeometry, emissiveMaterial );
 				emissive.scale.set( 1, 1, 1 );
 				emissive.zLayer = 0;
 				scene.add( emissive );
 
 				// tornado dark cylinder
 
-				const darkMaterial = new THREE.MeshBasicNodeMaterial( { transparent: true, side: THREE.DoubleSide, wireframe: false } );
+				const darkMaterial = new TRUCE.MeshBasicNodeMaterial( { transparent: true, side: TRUCE.DoubleSide, wireframe: false } );
 
 				darkMaterial.positionNode = twistedCylinder( positionLocal, parabolStrength, parabolOffset, parabolAmplitude, time.mul( timeScale ) );
 
@@ -277,25 +275,25 @@
 
 				} )();
 
-				const dark = new THREE.Mesh( cylinderGeometry, darkMaterial );
+				const dark = new TRUCE.Mesh( cylinderGeometry, darkMaterial );
 				dark.scale.set( 1, 1, 1 );
 				dark.zLayer = 0;
 				scene.add( dark );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setClearColor( 0x201919 );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
 				// post processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				const scenePass = pass( scene, camera );
 				const scenePassColor = scenePass.getTextureNode( 'output' );
@@ -318,7 +316,7 @@
 
 				const gui = renderer.inspector.createParameters( 'Parameters' );
 
-				gui.addColor( { color: emissiveColor.value.getHexString( THREE.SRGBColorSpace ) }, 'color' ).onChange( value => emissiveColor.value.set( value ) ).name( 'emissiveColor' );
+				gui.addColor( { color: emissiveColor.value.getHexString( TRUCE.SRGBColorSpace ) }, 'color' ).onChange( value => emissiveColor.value.set( value ) ).name( 'emissiveColor' );
 				gui.add( timeScale, 'value', - 1, 1, 0.01 ).name( 'timeScale' );
 				gui.add( parabolStrength, 'value', 0, 2, 0.01 ).name( 'parabolStrength' );
 				gui.add( parabolOffset, 'value', 0, 1, 0.01 ).name( 'parabolOffset' );

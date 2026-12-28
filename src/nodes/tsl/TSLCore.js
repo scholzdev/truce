@@ -30,9 +30,9 @@ export function addMethodChaining( name, nodeElement ) {
 
 	// No require StackTrace because this is internal API
 
-	if ( typeof nodeElement !== 'function' ) throw new Error( `THREE.TSL: Node element ${ name } is not a function` );
+	if ( typeof nodeElement !== 'function' ) throw new Error( `TRUCE.TSL: Node element ${ name } is not a function` );
 
-	if ( NodeElements.has( name ) ) throw new Error( `THREE.TSL: The method "${ name }()" of the nodes already exists. Use another name.` );
+	if ( NodeElements.has( name ) ) throw new Error( `TRUCE.TSL: The method "${ name }()" of the nodes already exists. Use another name.` );
 
 	NodeElements.set( name, nodeElement );
 
@@ -71,7 +71,7 @@ NodeChaining.assign = function ( ...params ) {
 
 		} else {
 
-			throw new NodeError( 'THREE.TSL: A value can only be assigned inside of a Fn().', new StackTrace() );
+			throw new NodeError( 'TRUCE.TSL: A value can only be assigned inside of a Fn().', new StackTrace() );
 
 		}
 
@@ -393,17 +393,17 @@ const ShaderNodeProxy = function ( NodeClass, scope = null, factor = null, setti
 
 		if ( minParams !== undefined && params.length < minParams ) {
 
-			throw new NodeError( `THREE.TSL: "${ tslName }" needs at least ${ minParams } parameters, but it got ${ params.length }.`, new StackTrace() );
+			throw new NodeError( `TRUCE.TSL: "${ tslName }" needs at least ${ minParams } parameters, but it got ${ params.length }.`, new StackTrace() );
 
 		} else if ( maxParams !== undefined && params.length > maxParams ) {
 
-			throw new NodeError( `THREE.TSL: "${ tslName }" takes at most ${ maxParams } parameters, but it got ${ params.length }.`, new StackTrace() );
+			throw new NodeError( `TRUCE.TSL: "${ tslName }" takes at most ${ maxParams } parameters, but it got ${ params.length }.`, new StackTrace() );
 
 		}
 
 		for ( let i = 0; i < params.length && ( i < minParams || maxParams === Infinity ); i ++ ) {
 
-			if ( params[ i ] === undefined ) throw new NodeError( `THREE.TSL: Parameter ${ i + 1 } of "${ tslName }" is undefined. Is it a property or a swizzle that does not exist?`, new StackTrace() );
+			if ( params[ i ] === undefined ) throw new NodeError( `TRUCE.TSL: Parameter ${ i + 1 } of "${ tslName }" is undefined. Is it a property or a swizzle that does not exist?`, new StackTrace() );
 
 		}
 
@@ -1058,7 +1058,7 @@ const ConvertType = function ( type, cacheMap = null ) {
 
 			if ( param === undefined || param === null ) {
 
-				throw new NodeError( `THREE.TSL: A parameter of "${ type }()" is ${ param }. Is it a property or a swizzle that does not exist?`, new StackTrace() );
+				throw new NodeError( `TRUCE.TSL: A parameter of "${ type }()" is ${ param }. Is it a property or a swizzle that does not exist?`, new StackTrace() );
 
 			}
 
@@ -1068,7 +1068,7 @@ const ConvertType = function ( type, cacheMap = null ) {
 
 				const description = paramType === 'function' ? 'a function. Call it like "Fn( () => { ... } )()"' : Array.isArray( param ) || ArrayBuffer.isView( param ) ? `an array. Use "${ type }( ...array )"` : 'neither a node nor a number, a vector, a color or a matrix';
 
-				throw new NodeError( `THREE.TSL: A parameter of "${ type }()" is ${ description }.`, new StackTrace() );
+				throw new NodeError( `TRUCE.TSL: A parameter of "${ type }()" is ${ description }.`, new StackTrace() );
 
 			}
 
@@ -1222,7 +1222,7 @@ class FnNode extends Node {
 
 				} else {
 
-					throw new NodeError( 'THREE.TSL: Invalid layout of a Fn(). It must be a type like "vec3", or an object with the types of the inputs and of the return value.', new StackTrace() );
+					throw new NodeError( 'TRUCE.TSL: Invalid layout of a Fn(). It must be a type like "vec3", or an object with the types of the inputs and of the return value.', new StackTrace() );
 
 				}
 
@@ -1311,7 +1311,7 @@ class FnNode extends Node {
 
 	generate( /*builder*/ ) {
 
-		throw new NodeError( 'THREE.TSL: A Fn() is used as a value, but it was not called. Call it like "Fn( () => { ... } )()".', this.stackTrace );
+		throw new NodeError( 'TRUCE.TSL: A Fn() is used as a value, but it was not called. Call it like "Fn( () => { ... } )()".', this.stackTrace );
 
 	}
 
@@ -1382,7 +1382,7 @@ export const getCurrentStack = () => currentStack;
  */
 export const getStatementStack = ( name ) => {
 
-	if ( currentStack === null ) throw new NodeError( `THREE.TSL: "${ name }()" can only be used inside of a Fn().`, new StackTrace() );
+	if ( currentStack === null ) throw new NodeError( `TRUCE.TSL: "${ name }()" can only be used inside of a Fn().`, new StackTrace() );
 
 	return currentStack;
 

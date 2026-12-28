@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - html texture</title>
+		<title>Truce webgl - materials - html texture</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - html texture">
+		<meta property="og:title" content="Truce webgl - materials - html texture">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_texture_html.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_texture_html.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -57,13 +55,13 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl - HTMLTexture
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl - HTMLTexture
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/",
 					"three-html-render/polyfill": "https://cdn.jsdelivr.net/npm/three-html-render@0.2.1/dist/polyfill.mjs"
 				}
@@ -72,7 +70,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { installHtmlInCanvasPolyfill } from 'three-html-render/polyfill';
 			import { RoundedBoxGeometry } from 'truce/addons/geometries/RoundedBoxGeometry.js';
 			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
@@ -91,20 +89,20 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				document.body.appendChild( renderer.domElement );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 2000 );
 				camera.position.z = 500;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xaaaaaa );
-				scene.environment = new THREE.PMREMGenerator( renderer ).fromScene( new RoomEnvironment(), 0.02 ).texture;
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xaaaaaa );
+				scene.environment = new TRUCE.PMREMGenerator( renderer ).fromScene( new RoomEnvironment(), 0.02 ).texture;
 
 				// HTML element
 
@@ -132,10 +130,10 @@
 
 				const geometry = new RoundedBoxGeometry( 200, 200, 200, 10, 10 );
 
-				const material = new THREE.MeshStandardMaterial( { roughness: 0, metalness: 0.5 } );
-				material.map = new THREE.HTMLTexture( element );
+				const material = new TRUCE.MeshStandardMaterial( { roughness: 0, metalness: 0.5 } );
+				material.map = new TRUCE.HTMLTexture( element );
 
-				mesh = new THREE.Mesh( geometry, material );
+				mesh = new TRUCE.Mesh( geometry, material );
 				scene.add( mesh );
 
 				// Interaction

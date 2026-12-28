@@ -5,9 +5,9 @@ class SetRotationCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} object
-	 * @param {THREE.Euler|null} newRotation
-	 * @param {THREE.Euler|null} optionalOldRotation
+	 * @param {TRUCE.Object3D|null} object
+	 * @param {TRUCE.Euler|null} newRotation
+	 * @param {TRUCE.Euler|null} optionalOldRotation
 	 * @constructor
 	 */
 	constructor( editor, object = null, newRotation = null, optionalOldRotation = null ) {

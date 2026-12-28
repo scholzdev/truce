@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Primitives</title>
+    <title>Truce - Primitives</title>
     <style>
     html, body {
         height: 100%;
@@ -23,14 +23,14 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { FontLoader } from 'truce/addons/loaders/FontLoader.js';
 import { ParametricGeometry } from 'truce/addons/geometries/ParametricGeometry.js';
 import { TextGeometry } from 'truce/addons/geometries/TextGeometry.js';
@@ -38,23 +38,23 @@ import { TextGeometry } from 'truce/addons/geometries/TextGeometry.js';
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 40;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 1000;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 120;
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 0xAAAAAA );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 0xAAAAAA );
 
 	{
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( - 1, 2, 4 );
 		scene.add( light );
 
@@ -64,7 +64,7 @@ function main() {
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( 1, - 2, - 4 );
 		scene.add( light );
 
@@ -85,8 +85,8 @@ function main() {
 
 	function createMaterial() {
 
-		const material = new THREE.MeshPhongMaterial( {
-			side: THREE.DoubleSide,
+		const material = new TRUCE.MeshPhongMaterial( {
+			side: TRUCE.DoubleSide,
 		} );
 
 		const hue = Math.random();
@@ -100,15 +100,15 @@ function main() {
 
 	function addSolidGeometry( x, y, geometry ) {
 
-		const mesh = new THREE.Mesh( geometry, createMaterial() );
+		const mesh = new TRUCE.Mesh( geometry, createMaterial() );
 		addObject( x, y, mesh );
 
 	}
 
 	function addLineGeometry( x, y, geometry ) {
 
-		const material = new THREE.LineBasicMaterial( { color: 0x000000 } );
-		const mesh = new THREE.LineSegments( geometry, material );
+		const material = new TRUCE.LineBasicMaterial( { color: 0x000000 } );
+		const mesh = new TRUCE.LineSegments( geometry, material );
 		addObject( x, y, mesh );
 
 	}
@@ -118,7 +118,7 @@ function main() {
 		const width = 8;
 		const height = 8;
 		const depth = 8;
-		addSolidGeometry( - 2, 2, new THREE.BoxGeometry( width, height, depth ) );
+		addSolidGeometry( - 2, 2, new TRUCE.BoxGeometry( width, height, depth ) );
 
 	}
 
@@ -126,7 +126,7 @@ function main() {
 
 		const radius = 7;
 		const segments = 24;
-		addSolidGeometry( - 1, 2, new THREE.CircleGeometry( radius, segments ) );
+		addSolidGeometry( - 1, 2, new TRUCE.CircleGeometry( radius, segments ) );
 
 	}
 
@@ -135,7 +135,7 @@ function main() {
 		const radius = 6;
 		const height = 8;
 		const segments = 16;
-		addSolidGeometry( 0, 2, new THREE.ConeGeometry( radius, height, segments ) );
+		addSolidGeometry( 0, 2, new TRUCE.ConeGeometry( radius, height, segments ) );
 
 	}
 
@@ -145,20 +145,20 @@ function main() {
 		const radiusBottom = 4;
 		const height = 8;
 		const radialSegments = 12;
-		addSolidGeometry( 1, 2, new THREE.CylinderGeometry( radiusTop, radiusBottom, height, radialSegments ) );
+		addSolidGeometry( 1, 2, new TRUCE.CylinderGeometry( radiusTop, radiusBottom, height, radialSegments ) );
 
 	}
 
 	{
 
 		const radius = 7;
-		addSolidGeometry( 2, 2, new THREE.DodecahedronGeometry( radius ) );
+		addSolidGeometry( 2, 2, new TRUCE.DodecahedronGeometry( radius ) );
 
 	}
 
 	{
 
-		const shape = new THREE.Shape();
+		const shape = new TRUCE.Shape();
 		const x = - 2.5;
 		const y = - 5;
 		shape.moveTo( x + 2.5, y + 2.5 );
@@ -178,14 +178,14 @@ function main() {
 			bevelSegments: 2,
 		};
 
-		addSolidGeometry( - 2, 1, new THREE.ExtrudeGeometry( shape, extrudeSettings ) );
+		addSolidGeometry( - 2, 1, new TRUCE.ExtrudeGeometry( shape, extrudeSettings ) );
 
 	}
 
 	{
 
 		const radius = 7;
-		addSolidGeometry( - 1, 1, new THREE.IcosahedronGeometry( radius ) );
+		addSolidGeometry( - 1, 1, new TRUCE.IcosahedronGeometry( radius ) );
 
 	}
 
@@ -194,29 +194,29 @@ function main() {
 		const points = [];
 		for ( let i = 0; i < 10; ++ i ) {
 
-			points.push( new THREE.Vector2( Math.sin( i * 0.2 ) * 3 + 3, ( i - 5 ) * .8 ) );
+			points.push( new TRUCE.Vector2( Math.sin( i * 0.2 ) * 3 + 3, ( i - 5 ) * .8 ) );
 
 		}
 
-		addSolidGeometry( 0, 1, new THREE.LatheGeometry( points ) );
+		addSolidGeometry( 0, 1, new TRUCE.LatheGeometry( points ) );
 
 	}
 
 	{
 
 		const radius = 7;
-		addSolidGeometry( 1, 1, new THREE.OctahedronGeometry( radius ) );
+		addSolidGeometry( 1, 1, new TRUCE.OctahedronGeometry( radius ) );
 
 	}
 
 	{
 
 		/*
-    from: https://github.com/mrdoob/three.js/blob/b8d8a8625465bd634aa68e5846354d69f34d2ff5/examples/js/ParametricGeometries.js
+    from: https://github.com/scholzdev/truce/blob/b8d8a8625465bd634aa68e5846354d69f34d2ff5/examples/js/ParametricGeometries.js
 
     The MIT License
 
-    Copyright © 2010-2018 three.js authors
+    Copyright © 2010-2018 Truce authors
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -276,7 +276,7 @@ function main() {
 		const height = 9;
 		const widthSegments = 2;
 		const heightSegments = 2;
-		addSolidGeometry( - 2, 0, new THREE.PlaneGeometry( width, height, widthSegments, heightSegments ) );
+		addSolidGeometry( - 2, 0, new TRUCE.PlaneGeometry( width, height, widthSegments, heightSegments ) );
 
 	}
 
@@ -296,7 +296,7 @@ function main() {
 		];
 		const radius = 7;
 		const detail = 2;
-		addSolidGeometry( - 1, 0, new THREE.PolyhedronGeometry( verticesOfCube, indicesOfFaces, radius, detail ) );
+		addSolidGeometry( - 1, 0, new TRUCE.PolyhedronGeometry( verticesOfCube, indicesOfFaces, radius, detail ) );
 
 	}
 
@@ -305,13 +305,13 @@ function main() {
 		const innerRadius = 2;
 		const outerRadius = 7;
 		const segments = 18;
-		addSolidGeometry( 0, 0, new THREE.RingGeometry( innerRadius, outerRadius, segments ) );
+		addSolidGeometry( 0, 0, new TRUCE.RingGeometry( innerRadius, outerRadius, segments ) );
 
 	}
 
 	{
 
-		const shape = new THREE.Shape();
+		const shape = new TRUCE.Shape();
 		const x = - 2.5;
 		const y = - 5;
 		shape.moveTo( x + 2.5, y + 2.5 );
@@ -321,7 +321,7 @@ function main() {
 		shape.bezierCurveTo( x + 6, y + 7.7, x + 8, y + 4.5, x + 8, y + 3.5 );
 		shape.bezierCurveTo( x + 8, y + 3.5, x + 8, y, x + 5, y );
 		shape.bezierCurveTo( x + 3.5, y, x + 2.5, y + 2.5, x + 2.5, y + 2.5 );
-		addSolidGeometry( 1, 0, new THREE.ShapeGeometry( shape ) );
+		addSolidGeometry( 1, 0, new TRUCE.ShapeGeometry( shape ) );
 
 	}
 
@@ -330,14 +330,14 @@ function main() {
 		const radius = 7;
 		const widthSegments = 12;
 		const heightSegments = 8;
-		addSolidGeometry( 2, 0, new THREE.SphereGeometry( radius, widthSegments, heightSegments ) );
+		addSolidGeometry( 2, 0, new TRUCE.SphereGeometry( radius, widthSegments, heightSegments ) );
 
 	}
 
 	{
 
 		const radius = 7;
-		addSolidGeometry( - 2, - 1, new THREE.TetrahedronGeometry( radius ) );
+		addSolidGeometry( - 2, - 1, new TRUCE.TetrahedronGeometry( radius ) );
 
 	}
 
@@ -357,8 +357,8 @@ function main() {
 
 		async function doit() {
 
-			const font = await loadFont( '/examples/fonts/helvetiker_regular.typeface.json' ); /* threejs.org: url */
-			const geometry = new TextGeometry( 'three.js', {
+			const font = await loadFont( '/examples/fonts/helvetiker_regular.typeface.json' ); /* Truce.org: url */
+			const geometry = new TextGeometry( 'Truce', {
 				font: font,
 				size: 3.0,
 				depth: .2,
@@ -368,11 +368,11 @@ function main() {
 				bevelSize: .3,
 				bevelSegments: 5,
 			} );
-			const mesh = new THREE.Mesh( geometry, createMaterial() );
+			const mesh = new TRUCE.Mesh( geometry, createMaterial() );
 			geometry.computeBoundingBox();
 			geometry.boundingBox.getCenter( mesh.position ).multiplyScalar( - 1 );
 
-			const parent = new THREE.Object3D();
+			const parent = new TRUCE.Object3D();
 			parent.add( mesh );
 
 			addObject( - 1, - 1, parent );
@@ -389,7 +389,7 @@ function main() {
 		const tubeRadius = 2;
 		const radialSegments = 8;
 		const tubularSegments = 24;
-		addSolidGeometry( 0, - 1, new THREE.TorusGeometry( radius, tubeRadius, radialSegments, tubularSegments ) );
+		addSolidGeometry( 0, - 1, new TRUCE.TorusGeometry( radius, tubeRadius, radialSegments, tubularSegments ) );
 
 	}
 
@@ -401,13 +401,13 @@ function main() {
 		const tubularSegments = 64;
 		const p = 2;
 		const q = 3;
-		addSolidGeometry( 1, - 1, new THREE.TorusKnotGeometry( radius, tube, tubularSegments, radialSegments, p, q ) );
+		addSolidGeometry( 1, - 1, new TRUCE.TorusKnotGeometry( radius, tube, tubularSegments, radialSegments, p, q ) );
 
 	}
 
 	{
 
-		class CustomSinCurve extends THREE.Curve {
+		class CustomSinCurve extends TRUCE.Curve {
 
 			constructor( scale ) {
 
@@ -420,7 +420,7 @@ function main() {
 				const tx = t * 3 - 1.5;
 				const ty = Math.sin( 2 * Math.PI * t );
 				const tz = 0;
-				return new THREE.Vector3( tx, ty, tz ).multiplyScalar( this.scale );
+				return new TRUCE.Vector3( tx, ty, tz ).multiplyScalar( this.scale );
 
 			}
 
@@ -431,7 +431,7 @@ function main() {
 		const radius = 1;
 		const radialSegments = 8;
 		const closed = false;
-		addSolidGeometry( 2, - 1, new THREE.TubeGeometry( path, tubularSegments, radius, radialSegments, closed ) );
+		addSolidGeometry( 2, - 1, new TRUCE.TubeGeometry( path, tubularSegments, radius, radialSegments, closed ) );
 
 	}
 
@@ -441,8 +441,8 @@ function main() {
 		const height = 8;
 		const depth = 8;
 		const thresholdAngle = 15;
-		addLineGeometry( - 1, - 2, new THREE.EdgesGeometry(
-			new THREE.BoxGeometry( width, height, depth ),
+		addLineGeometry( - 1, - 2, new TRUCE.EdgesGeometry(
+			new TRUCE.BoxGeometry( width, height, depth ),
 			thresholdAngle ) );
 
 	}
@@ -452,7 +452,7 @@ function main() {
 		const width = 8;
 		const height = 8;
 		const depth = 8;
-		addLineGeometry( 1, - 2, new THREE.WireframeGeometry( new THREE.BoxGeometry( width, height, depth ) ) );
+		addLineGeometry( 1, - 2, new TRUCE.WireframeGeometry( new TRUCE.BoxGeometry( width, height, depth ) ) );
 
 	}
 

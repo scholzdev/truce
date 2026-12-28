@@ -53,7 +53,7 @@ try {
 			return request.respond( {
 				status: 200,
 				contentType: 'text/html',
-				body: '<link rel="icon" href="data:,"><script type="importmap">{"imports":{"truce":"/src/Three.js"}}</script>'
+				body: '<link rel="icon" href="data:,"><script type="importmap">{"imports":{"truce":"/src/Truce.js"}}</script>'
 			} );
 
 		}
@@ -93,13 +93,13 @@ try {
 
 	const result = await page.evaluate( async () => {
 
-		const THREE = await import( '/src/Three.js' );
+		const TRUCE = await import( '/src/Truce.js' );
 		const { HDRLoader } = await import( '/examples/jsm/loaders/HDRLoader.js' );
-		const renderer = new THREE.WebGLRenderer();
+		const renderer = new TRUCE.WebGLRenderer();
 		renderer.setSize( 16, 16 );
 
-		const texture = await new HDRLoader().setDataType( THREE.FloatType ).loadAsync( '/input.hdr' );
-		const generator = new THREE.PMREMGenerator( renderer );
+		const texture = await new HDRLoader().setDataType( TRUCE.FloatType ).loadAsync( '/input.hdr' );
+		const generator = new TRUCE.PMREMGenerator( renderer );
 		const target = generator.fromEquirectangular( texture );
 		const size = target.width;
 		const levels = target.texture.mipmaps.length;

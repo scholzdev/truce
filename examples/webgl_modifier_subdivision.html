@@ -1,29 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - modifier - subdivision</title>
+		<title>Truce webgl - modifier - subdivision</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - modifier - subdivision">
+		<meta property="og:title" content="Truce webgl - modifier - subdivision">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_modifier_subdivision.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_modifier_subdivision.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - modifier - <a href="https://github.com/stevinz/three-subdivide" target="_blank" rel="noopener">subdivision</a><br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - modifier - <a href="https://github.com/stevinz/three-subdivide" target="_blank" rel="noopener">subdivision</a><br/>
 			See external <a href="https://github.com/stevinz/three-subdivide" target="_blank" rel="noopener">three-subdivide</a> for more information on subdivision surfaces.
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/",
 
-					"three": "../build/three.module.js",
+					"three": "../build/truce.module.js",
 					"three/addons/": "./jsm/",
 					"three-subdivide": "https://cdn.jsdelivr.net/npm/three-subdivide@1.1.5/build/index.module.js"
 				}
@@ -32,7 +30,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { LoopSubdivision } from 'three-subdivide';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -60,14 +58,14 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight );
+				camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight );
 				camera.position.set( 0, 0.7, 2.1 );
 
 				const controls = new OrbitControls( camera, renderer.domElement );
@@ -77,33 +75,33 @@
 				controls.target.set( 0, 0, 0 );
 				controls.update();
 
-				scene.add( new THREE.HemisphereLight( 0xffffff, 0x737373, 3 ) );
+				scene.add( new TRUCE.HemisphereLight( 0xffffff, 0x737373, 3 ) );
 
-				const frontLight = new THREE.DirectionalLight( 0xffffff, 1.5 );
-				const backLight = new THREE.DirectionalLight( 0xffffff, 1.5 );
+				const frontLight = new TRUCE.DirectionalLight( 0xffffff, 1.5 );
+				const backLight = new TRUCE.DirectionalLight( 0xffffff, 1.5 );
 				frontLight.position.set( 0, 1, 1 );
 				backLight.position.set( 0, 1, - 1 );
 				scene.add( frontLight, backLight );
 
-				texture = new THREE.TextureLoader().load( './textures/uv_grid_opengl.jpg', () => {
+				texture = new TRUCE.TextureLoader().load( './textures/uv_grid_opengl.jpg', () => {
 
-					texture.wrapS = THREE.RepeatWrapping;
-					texture.wrapT = THREE.RepeatWrapping;
-					texture.colorSpace = THREE.SRGBColorSpace;
+					texture.wrapS = TRUCE.RepeatWrapping;
+					texture.wrapT = TRUCE.RepeatWrapping;
+					texture.colorSpace = TRUCE.SRGBColorSpace;
 
 					render();
 
 				} );
 
-				meshNormal = new THREE.Mesh( new THREE.BufferGeometry(), new THREE.MeshBasicMaterial() );
-				meshSmooth = new THREE.Mesh( new THREE.BufferGeometry(), new THREE.MeshBasicMaterial() );
+				meshNormal = new TRUCE.Mesh( new TRUCE.BufferGeometry(), new TRUCE.MeshBasicMaterial() );
+				meshSmooth = new TRUCE.Mesh( new TRUCE.BufferGeometry(), new TRUCE.MeshBasicMaterial() );
 				meshNormal.position.set( - 0.7, 0, 0 );
 				meshSmooth.position.set( 0.7, 0, 0 );
 				scene.add( meshNormal, meshSmooth );
 
-				wireMaterial = new THREE.MeshBasicMaterial( { color: 0xffffff, depthTest: true, wireframe: true } );
-				wireNormal = new THREE.Mesh( new THREE.BufferGeometry(), wireMaterial );
-				wireSmooth = new THREE.Mesh( new THREE.BufferGeometry(), wireMaterial );
+				wireMaterial = new TRUCE.MeshBasicMaterial( { color: 0xffffff, depthTest: true, wireframe: true } );
+				wireNormal = new TRUCE.Mesh( new TRUCE.BufferGeometry(), wireMaterial );
+				wireSmooth = new TRUCE.Mesh( new TRUCE.BufferGeometry(), wireMaterial );
 				wireNormal.visible = false;
 				wireSmooth.visible = false;
 				wireNormal.position.copy( meshNormal.position );
@@ -160,25 +158,25 @@
 				switch ( params.geometry.toLowerCase() ) {
 
 					case 'box':
-						return new THREE.BoxGeometry();
+						return new TRUCE.BoxGeometry();
 
 					case 'capsule':
-						return new THREE.CapsuleGeometry( 0.5, 0.5, 3, 5 );
+						return new TRUCE.CapsuleGeometry( 0.5, 0.5, 3, 5 );
 
 					case 'circle':
-						return new THREE.CircleGeometry( 0.6, 10 );
+						return new TRUCE.CircleGeometry( 0.6, 10 );
 
 					case 'cone':
-						return new THREE.ConeGeometry( 0.6, 1.5, 5, 3 );
+						return new TRUCE.ConeGeometry( 0.6, 1.5, 5, 3 );
 
 					case 'cylinder':
-						return new THREE.CylinderGeometry( 0.5, 0.5, 1, 5, 4 );
+						return new TRUCE.CylinderGeometry( 0.5, 0.5, 1, 5, 4 );
 
 					case 'dodecahedron':
-						return new THREE.DodecahedronGeometry( 0.6 );
+						return new TRUCE.DodecahedronGeometry( 0.6 );
 
 					case 'icosahedron':
-						return new THREE.IcosahedronGeometry( 0.6 );
+						return new TRUCE.IcosahedronGeometry( 0.6 );
 
 					case 'lathe':
 
@@ -190,35 +188,35 @@
 
 							const x = ( Math.sin( i * 0.2 ) * Math.sin( i * 0.1 ) * 15 + 50 ) * 1.2;
 							const y = ( i - 5 ) * 3;
-							points.push( new THREE.Vector2( x * 0.0075, y * 0.005 ) );
+							points.push( new TRUCE.Vector2( x * 0.0075, y * 0.005 ) );
 
 						}
 
-						const latheGeometry = new THREE.LatheGeometry( points, 4 );
+						const latheGeometry = new TRUCE.LatheGeometry( points, 4 );
 						latheGeometry.center();
 
 						return latheGeometry;
 
 					case 'octahedron':
-						return new THREE.OctahedronGeometry( 0.7 );
+						return new TRUCE.OctahedronGeometry( 0.7 );
 
 					case 'plane':
-						return new THREE.PlaneGeometry();
+						return new TRUCE.PlaneGeometry();
 
 					case 'ring':
-						return new THREE.RingGeometry( 0.3, 0.6, 10 );
+						return new TRUCE.RingGeometry( 0.3, 0.6, 10 );
 
 					case 'sphere':
-						return new THREE.SphereGeometry( 0.6, 8, 4 );
+						return new TRUCE.SphereGeometry( 0.6, 8, 4 );
 
 					case 'tetrahedron':
-						return new THREE.TetrahedronGeometry( 0.8 );
+						return new TRUCE.TetrahedronGeometry( 0.8 );
 
 					case 'torus':
-						return new THREE.TorusGeometry( 0.48, 0.24, 4, 6 );
+						return new TRUCE.TorusGeometry( 0.48, 0.24, 4, 6 );
 
 					case 'torusknot':
-						return new THREE.TorusKnotGeometry( 0.38, 0.18, 20, 4 );
+						return new TRUCE.TorusKnotGeometry( 0.38, 0.18, 20, 4 );
 
 				}
 
@@ -277,7 +275,7 @@
 					case 'plane':
 					case 'ring':
 
-						materialParams.side = THREE.DoubleSide;
+						materialParams.side = TRUCE.DoubleSide;
 						break;
 
 					case 'box':
@@ -292,12 +290,12 @@
 					case 'torus':
 					case 'torusknot':
 
-						materialParams.side = THREE.FrontSide;
+						materialParams.side = TRUCE.FrontSide;
 						break;
 
 				}
 
-				meshNormal.material = meshSmooth.material = new THREE.MeshStandardMaterial( materialParams );
+				meshNormal.material = meshSmooth.material = new TRUCE.MeshStandardMaterial( materialParams );
 
 				render();
 

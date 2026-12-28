@@ -13,7 +13,7 @@ import {
  * This class has been made to hold a slice of a volume data.
  *
  * @see {@link Volume}
- * @three_import import { VolumeSlice } from 'truce/addons/misc/VolumeSlice.js';
+ * @truce_import import { VolumeSlice } from 'truce/addons/misc/VolumeSlice.js';
  */
 class VolumeSlice {
 
@@ -179,7 +179,7 @@ class VolumeSlice {
 
 		if ( volume.dataType === 'label' ) {
 
-			console.error( 'THREE.VolumeSlice.repaint: label are not supported yet' );
+			console.error( 'TRUCE.VolumeSlice.repaint: label are not supported yet' );
 
 			// This part is currently useless but will be used when colortables will be handled
 

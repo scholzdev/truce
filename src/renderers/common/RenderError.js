@@ -120,7 +120,7 @@ class RenderError extends Error {
 
 		let message = error instanceof Error ? error.message : String( error );
 
-		if ( message.startsWith( 'THREE.' ) === false ) message = `THREE.Renderer: ${ message }`;
+		if ( message.startsWith( 'TRUCE.' ) === false ) message = `TRUCE.Renderer: ${ message }`;
 
 		message += place;
 
@@ -168,7 +168,7 @@ class RenderError extends Error {
 			if ( ! object.material ) {
 
 				faulty = object;
-				error = new Error( `THREE.Renderer: The material of an object is ${ object.material }.` );
+				error = new Error( `TRUCE.Renderer: The material of an object is ${ object.material }.` );
 				return;
 
 			}

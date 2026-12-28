@@ -1,4 +1,4 @@
-import { Break, Continue, Fn, If, Loop, Switch, array, atomicAdd, atomicCompareExchangeWeak, bool, clamp, color, context, cubeTexture, determinant, float, grayscale, hue, int, inverse, ivec3, mat2, mat3, mat4, mix, mul, overloadingFn, overrideNode, reference, saturation, select, storage, texture, texture3D, time, transpose, uint, uniform, uniformArray, uv, vec2, vec3, vec4, vibrance } from '../../../src/Three.TSL.js';
+import { Break, Continue, Fn, If, Loop, Switch, array, atomicAdd, atomicCompareExchangeWeak, bool, clamp, color, context, cubeTexture, determinant, float, grayscale, hue, int, inverse, ivec3, mat2, mat3, mat4, mix, mul, overloadingFn, overrideNode, reference, saturation, select, storage, texture, texture3D, time, transpose, uint, uniform, uniformArray, uv, vec2, vec3, vec4, vibrance } from '../../../src/Truce.TSL.js';
 import { Texture } from '../../../src/textures/Texture.js';
 import { CubeTexture } from '../../../src/textures/CubeTexture.js';
 import { Data3DTexture } from '../../../src/textures/Data3DTexture.js';

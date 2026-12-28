@@ -6,9 +6,9 @@ import { Vector3 } from '../math/Vector3.js';
  * A geometry class for representing a capsule.
  *
  * ```js
- * const geometry = new THREE.CapsuleGeometry( 1, 1, 4, 8, 1 );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const capsule = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.CapsuleGeometry( 1, 1, 4, 8, 1 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const capsule = new TRUCE.Mesh( geometry, material );
  * scene.add( capsule );
  * ```
  *

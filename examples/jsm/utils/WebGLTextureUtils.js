@@ -12,7 +12,7 @@ import {
 
 /**
  * @module WebGLTextureUtils
- * @three_import import * as WebGLTextureUtils from 'truce/addons/utils/WebGLTextureUtils.js';
+ * @truce_import import * as WebGLTextureUtils from 'truce/addons/utils/WebGLTextureUtils.js';
  */
 
 let _renderer;

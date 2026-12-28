@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Picking - RayCaster</title>
+    <title>Truce - Picking - RayCaster</title>
     <style>
     html, body {
         height: 100%;
@@ -23,32 +23,32 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 60;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 200;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 30;
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'white' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'white' );
 
 	// put the camera on a pole (parent it to an object)
 	// so we can spin the pole to move the camera around the scene
-	const cameraPole = new THREE.Object3D();
+	const cameraPole = new TRUCE.Object3D();
 	scene.add( cameraPole );
 	cameraPole.add( camera );
 
@@ -56,7 +56,7 @@ function main() {
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( - 1, 2, 4 );
 		camera.add( light );
 
@@ -65,7 +65,7 @@ function main() {
 	const boxWidth = 1;
 	const boxHeight = 1;
 	const boxDepth = 1;
-	const geometry = new THREE.BoxGeometry( boxWidth, boxHeight, boxDepth );
+	const geometry = new TRUCE.BoxGeometry( boxWidth, boxHeight, boxDepth );
 
 	function rand( min, max ) {
 
@@ -89,11 +89,11 @@ function main() {
 	const numObjects = 100;
 	for ( let i = 0; i < numObjects; ++ i ) {
 
-		const material = new THREE.MeshPhongMaterial( {
+		const material = new TRUCE.MeshPhongMaterial( {
 			color: randomColor(),
 		} );
 
-		const cube = new THREE.Mesh( geometry, material );
+		const cube = new TRUCE.Mesh( geometry, material );
 		scene.add( cube );
 
 		cube.position.set( rand( - 20, 20 ), rand( - 20, 20 ), rand( - 20, 20 ) );
@@ -122,7 +122,7 @@ function main() {
 
 		constructor() {
 
-			this.raycaster = new THREE.Raycaster();
+			this.raycaster = new TRUCE.Raycaster();
 			this.pickedObject = null;
 			this.pickedObjectSavedColor = 0;
 

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Cameras - Orthographic Canvas Top Left Origin</title>
+    <title>Truce - Cameras - Orthographic Canvas Top Left Origin</title>
     <style>
     html, body {
         margin: 0;
@@ -35,18 +35,18 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const left = 0;
 	const right = 300; // default canvas size
@@ -54,13 +54,13 @@ function main() {
 	const bottom = 150; // default canvas size
 	const near = - 1;
 	const far = 1;
-	const camera = new THREE.OrthographicCamera( left, right, top, bottom, near, far );
+	const camera = new TRUCE.OrthographicCamera( left, right, top, bottom, near, far );
 	camera.zoom = 1;
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'black' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'black' );
 
-	const loader = new THREE.TextureLoader();
+	const loader = new TRUCE.TextureLoader();
 	const textures = [
 		loader.load( 'resources/images/flower-1.jpg' ),
 		loader.load( 'resources/images/flower-2.jpg' ),
@@ -70,17 +70,17 @@ function main() {
 		loader.load( 'resources/images/flower-6.jpg' ),
 	];
 	const planeSize = 256;
-	const planeGeo = new THREE.PlaneGeometry( planeSize, planeSize );
+	const planeGeo = new TRUCE.PlaneGeometry( planeSize, planeSize );
 	const planes = textures.map( ( texture ) => {
 
-		const planePivot = new THREE.Object3D();
+		const planePivot = new TRUCE.Object3D();
 		scene.add( planePivot );
-		texture.magFilter = THREE.NearestFilter;
-		const planeMat = new THREE.MeshBasicMaterial( {
+		texture.magFilter = TRUCE.NearestFilter;
+		const planeMat = new TRUCE.MeshBasicMaterial( {
 			map: texture,
-			side: THREE.DoubleSide,
+			side: TRUCE.DoubleSide,
 		} );
-		const mesh = new THREE.Mesh( planeGeo, planeMat );
+		const mesh = new TRUCE.Mesh( planeGeo, planeMat );
 		planePivot.add( mesh );
 		// move plane so top left corner is origin
 		mesh.position.set( planeSize / 2, planeSize / 2, 0 );

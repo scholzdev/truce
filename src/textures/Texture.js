@@ -566,7 +566,7 @@ class Texture extends EventDispatcher {
 
 			if ( newValue === undefined ) {
 
-				throw new Error( `THREE.Texture: The value of "${ key }" is undefined. Leave it out.` );
+				throw new Error( `TRUCE.Texture: The value of "${ key }" is undefined. Leave it out.` );
 
 			}
 
@@ -574,7 +574,7 @@ class Texture extends EventDispatcher {
 
 			if ( currentValue === undefined ) {
 
-				throw new Error( `THREE.Texture: A texture has no property "${ key }".` );
+				throw new Error( `TRUCE.Texture: A texture has no property "${ key }".` );
 
 			}
 

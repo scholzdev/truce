@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - exporter - exr</title>
+		<title>Truce webgl - exporter - exr</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - exporter - exr">
+		<meta property="og:title" content="Truce webgl - exporter - exr">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/misc_exporter_exr.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/misc_exporter_exr.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - exporter - exr
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - exporter - exr
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { EXRExporter, ZIP_COMPRESSION, ZIPS_COMPRESSION, RLE_COMPRESSION, PIZ_COMPRESSION, NO_COMPRESSION } from 'truce/addons/exporters/EXRExporter.js';
@@ -46,7 +44,7 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -54,21 +52,21 @@
 
 				//
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 10, 0, 0 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				exporter = new EXRExporter();
 				const hdrLoader = new HDRLoader();
 
 				//
 
-				renderTarget = new THREE.WebGLRenderTarget( 1024, 512, { type: THREE.HalfFloatType } );
+				renderTarget = new TRUCE.WebGLRenderTarget( 1024, 512, { type: TRUCE.HalfFloatType } );
 
 				hdrLoader.load( 'textures/equirectangular/san_giuseppe_bridge_2k.hdr', function ( texture ) {
 
-					texture.mapping = THREE.EquirectangularReflectionMapping;
+					texture.mapping = TRUCE.EquirectangularReflectionMapping;
 
 					environment = texture;
 					scene.background = environment;
@@ -119,8 +117,8 @@
 
 			function createDataTexture() {
 
-				const normal = new THREE.Vector3();
-				const coord = new THREE.Vector2();
+				const normal = new TRUCE.Vector3();
+				const coord = new TRUCE.Vector2();
 				const size = 800, radius = 320, factor = Math.PI * 0.5 / radius;
 				const data = new Float32Array( 4 * size * size );
 
@@ -149,12 +147,12 @@
 
 				}
 
-				dataTexture = new THREE.DataTexture( data, size, size, THREE.RGBAFormat, THREE.FloatType );
+				dataTexture = new TRUCE.DataTexture( data, size, size, TRUCE.RGBAFormat, TRUCE.FloatType );
 				dataTexture.needsUpdate = true;
 
-				const material = new THREE.MeshBasicMaterial( { map: dataTexture } );
-				const quad = new THREE.PlaneGeometry( 50, 50 );
-				mesh = new THREE.Mesh( quad, material );
+				const material = new TRUCE.MeshBasicMaterial( { map: dataTexture } );
+				const quad = new TRUCE.PlaneGeometry( 50, 50 );
+				mesh = new TRUCE.Mesh( quad, material );
 				mesh.visible = false;
 
 				scene.add( mesh );
@@ -174,7 +172,7 @@
 
 					camera.position.set( 0, 0, 70 );
 					controls.enabled = false;
-					scene.background = new THREE.Color( 0, 0, 0 );
+					scene.background = new TRUCE.Color( 0, 0, 0 );
 					mesh.visible = true;
 
 				}
@@ -186,9 +184,9 @@
 				let result, exportType, exportCompression;
 
 				if ( params.type == 'HalfFloatType' )
-					exportType = THREE.HalfFloatType;
+					exportType = TRUCE.HalfFloatType;
 				else
-					exportType = THREE.FloatType;
+					exportType = TRUCE.FloatType;
 
 				if ( params.compression == 'ZIP' )
 					exportCompression = ZIP_COMPRESSION;

@@ -2,7 +2,7 @@ import {
 	DataTexture, EquirectangularReflectionMapping, LinearSRGBColorSpace,
 	Mesh, MeshStandardMaterial, MeshPhysicalMaterial, OrthographicCamera,
 	RenderTarget, Scene, SphereGeometry
-} from '../../../../../src/Three.Core.js';
+} from '../../../../../src/Truce.Core.js';
 import { MeshStandardNodeMaterial } from 'truce/webgpu';
 import { texture } from 'truce/tsl';
 import { countBuiltPrograms, getSharedRenderer } from '../tsl/gpu-test-utils.js';

@@ -4,7 +4,7 @@ class SetMaterialColorCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} [object=null]
+	 * @param {TRUCE.Object3D|null} [object=null]
 	 * @param {string} attributeName
 	 * @param {?number} [newValue=null] Integer representing a hex color value
 	 * @param {number} [materialSlot=-1]

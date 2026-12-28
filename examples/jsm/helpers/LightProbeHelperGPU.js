@@ -9,7 +9,7 @@ import {
  * @deprecated since r188. Use {@link LightProbeGridHelper} instead.
  * @private
  * @augments Mesh
- * @three_import import { LightProbeHelper } from 'truce/addons/helpers/LightProbeHelperGPU.js';
+ * @truce_import import { LightProbeHelper } from 'truce/addons/helpers/LightProbeHelperGPU.js';
  */
 class LightProbeHelper extends Mesh {
 

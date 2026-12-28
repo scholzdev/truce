@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - vfx linked particles</title>
+		<title>Truce webgpu - vfx linked particles</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - vfx linked particles">
+		<meta property="og:title" content="Truce webgpu - vfx linked particles">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_tsl_vfx_linkedparticles.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_tsl_vfx_linkedparticles.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>VFX Linked Particles</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>VFX Linked Particles</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { atan, cos, float, max, min, mix, PI, TWO_PI, sin, vec2, vec3, color, Fn, hash, hue, If, instanceIndex, Loop, mx_fractal_noise_float, mx_fractal_noise_vec3, pass, pcurve, storage, deltaTime, time, uv, uniform, step } from 'truce/tsl';
 			import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
 
@@ -52,10 +50,10 @@
 			let updateParticles, spawnParticles; // TSL compute nodes
 			let getInstanceColor; // TSL function
 
-			const screenPointer = new THREE.Vector2();
-			const scenePointer = new THREE.Vector3();
-			const raycastPlane = new THREE.Plane( new THREE.Vector3( 0, 0, 1 ), 0 );
-			const raycaster = new THREE.Raycaster();
+			const screenPointer = new TRUCE.Vector2();
+			const scenePointer = new TRUCE.Vector3();
+			const raycastPlane = new TRUCE.Plane( new TRUCE.Vector3( 0, 0, 1 ), 0 );
+			const raycaster = new TRUCE.Raycaster();
 
 			const nbParticles = Math.pow( 2, 13 );
 
@@ -92,23 +90,23 @@
 
 				}
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 200 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 200 );
 				camera.position.set( 0, 0, 10 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setClearColor( 0x14171a );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.inspector = new Inspector();
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				document.body.appendChild( renderer.domElement );
 
 				await renderer.init();
@@ -123,8 +121,8 @@
 
 				// Particles
 				// storage buffers
-				const particlePositions = storage( new THREE.StorageInstancedBufferAttribute( nbParticles, 4 ), 'vec4' );
-				const particleVelocities = storage( new THREE.StorageInstancedBufferAttribute( nbParticles, 4 ), 'vec4' );
+				const particlePositions = storage( new TRUCE.StorageInstancedBufferAttribute( nbParticles, 4 ), 'vec4' );
+				const particleVelocities = storage( new TRUCE.StorageInstancedBufferAttribute( nbParticles, 4 ), 'vec4' );
 
 				// init particles buffers
 				renderer.compute( Fn( () => {
@@ -136,10 +134,10 @@
 
 				// particles output
 				const particleQuadSize = 0.05;
-				const particleGeom = new THREE.PlaneGeometry( particleQuadSize, particleQuadSize );
+				const particleGeom = new TRUCE.PlaneGeometry( particleQuadSize, particleQuadSize );
 
-				const particleMaterial = new THREE.SpriteNodeMaterial();
-				particleMaterial.blending = THREE.AdditiveBlending;
+				const particleMaterial = new TRUCE.SpriteNodeMaterial();
+				particleMaterial.blending = TRUCE.AdditiveBlending;
 				particleMaterial.depthWrite = false;
 				particleMaterial.positionNode = particlePositions.toAttribute();
 				particleMaterial.scaleNode = vec2( particleSize );
@@ -168,8 +166,8 @@
 
 				} )();
 
-				const particleMesh = new THREE.InstancedMesh( particleGeom, particleMaterial, nbParticles );
-				particleMesh.instanceMatrix.setUsage( THREE.DynamicDrawUsage );
+				const particleMesh = new TRUCE.InstancedMesh( particleGeom, particleMaterial, nbParticles );
+				particleMesh.instanceMatrix.setUsage( TRUCE.DynamicDrawUsage );
 				particleMesh.frustumCulled = false;
 
 				particleMesh.zLayer = 0;
@@ -192,25 +190,25 @@
 
 				// storage buffers attributes for the links
 				const nbVertices = nbParticles * 8;
-				const linksVerticesSBA = new THREE.StorageBufferAttribute( nbVertices, 4 );
-				const linksColorsSBA = new THREE.StorageBufferAttribute( nbVertices, 4 );
+				const linksVerticesSBA = new TRUCE.StorageBufferAttribute( nbVertices, 4 );
+				const linksColorsSBA = new TRUCE.StorageBufferAttribute( nbVertices, 4 );
 
 				// links output
-				const linksGeom = new THREE.BufferGeometry();
+				const linksGeom = new TRUCE.BufferGeometry();
 				linksGeom.setAttribute( 'position', linksVerticesSBA );
 				linksGeom.setAttribute( 'color', linksColorsSBA );
 				linksGeom.setIndex( linksIndices );
 
-				const linksMaterial = new THREE.MeshBasicNodeMaterial();
+				const linksMaterial = new TRUCE.MeshBasicNodeMaterial();
 				linksMaterial.vertexColors = true;
-				linksMaterial.side = THREE.DoubleSide;
+				linksMaterial.side = TRUCE.DoubleSide;
 				linksMaterial.transparent = true;
 				linksMaterial.depthWrite = false;
 				linksMaterial.depthTest = false;
-				linksMaterial.blending = THREE.AdditiveBlending;
+				linksMaterial.blending = TRUCE.AdditiveBlending;
 				linksMaterial.opacityNode = storage( linksColorsSBA, 'vec4' ).toAttribute().w;
 
-				const linksMesh = new THREE.Mesh( linksGeom, linksMaterial );
+				const linksMesh = new TRUCE.Mesh( linksGeom, linksMaterial );
 				linksMesh.frustumCulled = false;
 				linksMesh.zLayer = 0;
 				scene.add( linksMesh );
@@ -346,24 +344,24 @@
 
 
 				// background , an inverted icosahedron
-				const backgroundGeom = new THREE.IcosahedronGeometry( 100, 5 ).applyMatrix4( new THREE.Matrix4().makeScale( - 1, 1, 1 ) );
-				const backgroundMaterial = new THREE.MeshStandardNodeMaterial();
+				const backgroundGeom = new TRUCE.IcosahedronGeometry( 100, 5 ).applyMatrix4( new TRUCE.Matrix4().makeScale( - 1, 1, 1 ) );
+				const backgroundMaterial = new TRUCE.MeshStandardNodeMaterial();
 				backgroundMaterial.roughness = 0.4;
 				backgroundMaterial.metalness = 0.9;
 				backgroundMaterial.flatShading = true;
 				backgroundMaterial.colorNode = color( 0x0 );
 
-				const backgroundMesh = new THREE.Mesh( backgroundGeom, backgroundMaterial );
+				const backgroundMesh = new TRUCE.Mesh( backgroundGeom, backgroundMaterial );
 				backgroundMesh.zLayer = 0;
 				scene.add( backgroundMesh );
 
 				// light for the background
-				light = new THREE.PointLight( 0xffffff, 3000 );
+				light = new TRUCE.PointLight( 0xffffff, 3000 );
 				scene.add( light );
 
 				// post processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				const scenePass = pass( scene, camera );
 				const scenePassColor = scenePass.getTextureNode( 'output' );

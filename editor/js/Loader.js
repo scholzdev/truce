@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { TGALoader } from 'truce/addons/loaders/TGALoader.js';
 
@@ -129,7 +129,7 @@ function Loader( editor ) {
 
 			const findFile = createFileFinder( filesMap );
 
-			const manager = new THREE.LoadingManager();
+			const manager = new TRUCE.LoadingManager();
 			manager.setURLModifier( function ( url ) {
 
 				const resolved = findFile( url );
@@ -309,17 +309,17 @@ function Loader( editor ) {
 
 						if ( geometry.index !== null ) {
 
-							const material = new THREE.MeshStandardMaterial();
+							const material = new TRUCE.MeshStandardMaterial();
 
-							object = new THREE.Mesh( geometry, material );
+							object = new TRUCE.Mesh( geometry, material );
 							object.name = filename;
 
 						} else {
 
-							const material = new THREE.PointsMaterial( { size: 0.01 } );
+							const material = new TRUCE.PointsMaterial( { size: 0.01 } );
 							material.vertexColors = geometry.hasAttribute( 'color' );
 
-							object = new THREE.Points( geometry, material );
+							object = new TRUCE.Points( geometry, material );
 							object.name = filename;
 
 						}
@@ -552,10 +552,10 @@ function Loader( editor ) {
 					const { MD2Loader } = await import( 'truce/addons/loaders/MD2Loader.js' );
 
 					const geometry = new MD2Loader().parse( contents );
-					const material = new THREE.MeshStandardMaterial();
+					const material = new TRUCE.MeshStandardMaterial();
 
-					const mesh = new THREE.Mesh( geometry, material );
-					mesh.mixer = new THREE.AnimationMixer( mesh );
+					const mesh = new TRUCE.Mesh( geometry, material );
+					mesh.mixer = new TRUCE.AnimationMixer( mesh );
 					mesh.name = filename;
 
 					mesh.animations.push( ...geometry.animations );
@@ -627,17 +627,17 @@ function Loader( editor ) {
 
 					if ( geometry.index !== null ) {
 
-						const material = new THREE.MeshStandardMaterial();
+						const material = new TRUCE.MeshStandardMaterial();
 
-						object = new THREE.Mesh( geometry, material );
+						object = new TRUCE.Mesh( geometry, material );
 						object.name = filename;
 
 					} else {
 
-						const material = new THREE.PointsMaterial( { size: 0.01 } );
+						const material = new TRUCE.PointsMaterial( { size: 0.01 } );
 						material.vertexColors = geometry.hasAttribute( 'color' );
 
-						object = new THREE.Points( geometry, material );
+						object = new TRUCE.Points( geometry, material );
 						object.name = filename;
 
 					}
@@ -662,9 +662,9 @@ function Loader( editor ) {
 					const { STLLoader } = await import( 'truce/addons/loaders/STLLoader.js' );
 
 					const geometry = new STLLoader().parse( contents );
-					const material = new THREE.MeshStandardMaterial();
+					const material = new TRUCE.MeshStandardMaterial();
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.name = filename;
 
 					editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -700,7 +700,7 @@ function Loader( editor ) {
 
 					//
 
-					const group = new THREE.Group();
+					const group = new TRUCE.Group();
 					group.name = filename;
 					group.scale.multiplyScalar( 0.1 );
 					group.scale.y *= - 1;
@@ -723,8 +723,8 @@ function Loader( editor ) {
 
 								const shape = shapes[ j ];
 
-								const geometry = new THREE.ShapeGeometry( shape );
-								const mesh = new THREE.Mesh( geometry, fillMaterial );
+								const geometry = new TRUCE.ShapeGeometry( shape );
+								const mesh = new TRUCE.Mesh( geometry, fillMaterial );
 								mesh.renderOrder = renderOrder ++;
 
 								group.add( mesh );
@@ -745,7 +745,7 @@ function Loader( editor ) {
 
 								if ( geometry ) {
 
-									const mesh = new THREE.Mesh( geometry, strokeMaterial );
+									const mesh = new TRUCE.Mesh( geometry, strokeMaterial );
 									mesh.renderOrder = renderOrder ++;
 
 									group.add( mesh );
@@ -851,10 +851,10 @@ function Loader( editor ) {
 
 					const geometry = new XYZLoader().parse( contents );
 
-					const material = new THREE.PointsMaterial();
+					const material = new TRUCE.PointsMaterial();
 					material.vertexColors = geometry.hasAttribute( 'color' );
 
-					const points = new THREE.Points( geometry, material );
+					const points = new TRUCE.Points( geometry, material );
 					points.name = filename;
 
 					editor.execute( new AddObjectCommand( editor, points ) );
@@ -926,10 +926,10 @@ function Loader( editor ) {
 
 			{
 
-				const loader = new THREE.BufferGeometryLoader();
+				const loader = new TRUCE.BufferGeometryLoader();
 				const result = loader.parse( data );
 
-				const mesh = new THREE.Mesh( result );
+				const mesh = new TRUCE.Mesh( result );
 
 				editor.execute( new AddObjectCommand( editor, mesh ) );
 
@@ -947,7 +947,7 @@ function Loader( editor ) {
 
 			{
 
-				const loader = new THREE.ObjectLoader();
+				const loader = new TRUCE.ObjectLoader();
 				loader.setResourcePath( scope.texturePath );
 
 				loader.parse( data, function ( result ) {
@@ -985,7 +985,7 @@ function Loader( editor ) {
 
 		}
 
-		const manager = new THREE.LoadingManager();
+		const manager = new TRUCE.LoadingManager();
 		manager.setURLModifier( function ( url ) {
 
 			const normalized = decodeURIComponent( url ).normalize( 'NFC' );

@@ -1,9 +1,9 @@
 import { Group } from './Group.js';
 
 /**
- * In earlier three.js versions, clipping was defined globally
+ * In earlier Truce versions, clipping was defined globally
  * on the renderer or on material level. This special version of
- * `THREE.Group` allows to encode the clipping state into the scene
+ * `TRUCE.Group` allows to encode the clipping state into the scene
  * graph. Meaning if you create an instance of this group, all
  * descendant 3D objects will be affected by the respective clipping
  * planes.

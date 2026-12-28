@@ -19,7 +19,7 @@ import { AfterimageShader } from '../shaders/AfterimageShader.js';
  * ```
  *
  * @augments Pass
- * @three_import import { AfterimagePass } from 'truce/addons/postprocessing/AfterimagePass.js';
+ * @truce_import import { AfterimagePass } from 'truce/addons/postprocessing/AfterimagePass.js';
  */
 class AfterimagePass extends Pass {
 

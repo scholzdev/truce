@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - height fog</title>
+		<title>Truce webgpu - height fog</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - height fog">
+		<meta property="og:title" content="Truce webgpu - height fog">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_fog_height.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_fog_height.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Height Fog</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Height Fog</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { exponentialHeightFogFactor, uniform, renderGroup, fog, color } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -50,10 +48,10 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 600 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 600 );
 				camera.position.set( 20, 10, 25 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// height fog
 
@@ -67,15 +65,15 @@
 
 				// meshes
 
-				const geometry = new THREE.BoxGeometry( 1, 25, 1 );
-				const material = new THREE.MeshPhongNodeMaterial( { color: 0xcd959a } );
+				const geometry = new TRUCE.BoxGeometry( 1, 25, 1 );
+				const material = new TRUCE.MeshPhongNodeMaterial( { color: 0xcd959a } );
 
-				const mesh = new THREE.InstancedMesh( geometry, material, 100 );
+				const mesh = new TRUCE.InstancedMesh( geometry, material, 100 );
 				mesh.position.y = - 10;
 				mesh.zLayer = 0;
 				scene.add( mesh );
 
-				const dummy = new THREE.Object3D();
+				const dummy = new TRUCE.Object3D();
 
 				let index = 0;
 
@@ -96,16 +94,16 @@
 
 				// lights
 
-				const directionalLight = new THREE.DirectionalLight( 0xffc0cb, 2 );
+				const directionalLight = new TRUCE.DirectionalLight( 0xffc0cb, 2 );
 				directionalLight.position.set( - 10, 10, 10 );
 				scene.add( directionalLight );
 
-				const ambientLight = new THREE.AmbientLight( 0xcccccc );
+				const ambientLight = new TRUCE.AmbientLight( 0xcccccc );
 				scene.add( ambientLight );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

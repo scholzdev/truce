@@ -82,9 +82,9 @@
 
 	} );
 
-	if ( window.threejsLessonUtils ) {
+	if ( window.truceLessonUtils ) {
 
-		window.threejsLessonUtils.afterPrettify();
+		window.truceLessonUtils.afterPrettify();
 
 	}
 

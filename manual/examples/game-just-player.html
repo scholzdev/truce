@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Game - Just Player</title>
+    <title>Truce - Game - Just Player</title>
     <style>
     html {
       box-sizing: border-box;
@@ -82,14 +82,14 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'truce/addons/utils/SkeletonUtils.js';
@@ -97,27 +97,27 @@ import * as SkeletonUtils from 'truce/addons/utils/SkeletonUtils.js';
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 45;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 1000;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( 0, 40, 80 );
 
 	const controls = new OrbitControls( camera, canvas );
 	controls.target.set( 0, 5, 0 );
 	controls.update();
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'white' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'white' );
 
 	function addLight( ...pos ) {
 
 		const color = 0xFFFFFF;
 		const intensity = 2.5;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( ...pos );
 		scene.add( light );
 		scene.add( light.target );
@@ -127,7 +127,7 @@ function main() {
 	addLight( 5, 5, 2 );
 	addLight( - 5, 5, 5 );
 
-	const manager = new THREE.LoadingManager();
+	const manager = new TRUCE.LoadingManager();
 	manager.onLoad = init;
 
 	const progressbarElem = document.querySelector( '#progressbar' );
@@ -300,7 +300,7 @@ function main() {
 
 			this.name = name;
 			this.components = [];
-			this.transform = new THREE.Object3D();
+			this.transform = new TRUCE.Object3D();
 			parent.add( this.transform );
 
 		}
@@ -353,7 +353,7 @@ function main() {
 			super( gameObject );
 			this.model = model;
 			this.animRoot = SkeletonUtils.clone( this.model.gltf.scene );
-			this.mixer = new THREE.AnimationMixer( this.animRoot );
+			this.mixer = new TRUCE.AnimationMixer( this.animRoot );
 			gameObject.transform.add( this.animRoot );
 			this.actions = {};
 

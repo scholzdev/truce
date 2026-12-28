@@ -14,7 +14,7 @@ export const clipSpace = /*@__PURE__*/ ( Fn( ( builder ) => {
 
 	if ( builder.shaderStage !== 'fragment' ) {
 
-		throw new NodeError( 'THREE.TSL: "clipSpace" can only be used in the fragment stage.' );
+		throw new NodeError( 'TRUCE.TSL: "clipSpace" can only be used in the fragment stage.' );
 
 	}
 

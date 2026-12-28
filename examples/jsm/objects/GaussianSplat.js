@@ -89,7 +89,7 @@ const _vector = /*@__PURE__*/ new Vector3();
  * ```
  *
  * @augments Mesh
- * @three_import import { GaussianSplat } from 'truce/addons/objects/GaussianSplat.js';
+ * @truce_import import { GaussianSplat } from 'truce/addons/objects/GaussianSplat.js';
  */
 class GaussianSplat extends Mesh {
 

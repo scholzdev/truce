@@ -3,9 +3,7 @@
     <title>OffscreenCanvas</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – OffscreenCanvas">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – OffscreenCanvas">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -103,7 +101,7 @@ event data.</p>
 -  const canvas = document.querySelector('#c');
 +function main(data) {
 +  const {canvas} = data;
-  const renderer = new THREE.WebGLRenderer({antialias: true, canvas});
+  const renderer = new TRUCE.WebGLRenderer({antialias: true, canvas});
 
   ...
 </pre>
@@ -218,9 +216,9 @@ if the browser supports <code class="notranslate" translate="no">OffscreenCanvas
   ...
 </pre>
 <p>and with that, if your browser supports <code class="notranslate" translate="no">OffscreenCanvas</code> this example should work</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/offscreencanvas.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/offscreencanvas.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/offscreencanvas.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/offscreencanvas.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -234,15 +232,15 @@ you end up running on the main page or in a worker you might adjust the amount
 of work done so that when running in a worker you can do more than when
 running in the main page. What you do is really up to you.</p>
 </blockquote>
-<p>The first thing we should probably do is separate out the three.js
+<p>The first thing we should probably do is separate out the Truce
 code from the code that is specific to the worker. That way we can
 use the same code on both the main page and the worker. In other words
 we will now have 3 files</p>
 <ol>
 <li><p>our html file.</p>
-<p><code class="notranslate" translate="no">threejs-offscreencanvas-w-fallback.html</code></p>
+<p><code class="notranslate" translate="no">truce-offscreencanvas-w-fallback.html</code></p>
 </li>
-<li><p>a JavaScript that contains our three.js code.</p>
+<li><p>a JavaScript that contains our Truce code.</p>
 <p><code class="notranslate" translate="no">shared-cubes.js</code></p>
 </li>
 <li><p>our worker support code</p>
@@ -254,7 +252,7 @@ the split of our previous <code class="notranslate" translate="no">offscreencanv
 copy all of <code class="notranslate" translate="no">offscreencanvas-cubes.js</code> to <code class="notranslate" translate="no">shared-cube.js</code>. Then
 we rename <code class="notranslate" translate="no">main</code> to <code class="notranslate" translate="no">init</code> since we already have a <code class="notranslate" translate="no">main</code> in our
 HTML file and we need to export <code class="notranslate" translate="no">init</code> and <code class="notranslate" translate="no">state</code></p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 
 -const state = {
 +export const state = {
@@ -265,9 +263,9 @@ HTML file and we need to export <code class="notranslate" translate="no">init</c
 -function main(data) {
 +export function init(data) {
   const {canvas} = data;
-  const renderer = new THREE.WebGLRenderer({antialias: true, canvas});
+  const renderer = new TRUCE.WebGLRenderer({antialias: true, canvas});
 </pre>
-<p>and cut out the just the non three.js relates parts</p>
+<p>and cut out the just the non Truce relates parts</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">-function size(data) {
 -  state.width = data.width;
 -  state.height = data.height;
@@ -391,9 +389,9 @@ function or another depending on if the browser supports <code class="notranslat
 </pre>
 <p>and with that our example will run either in an OffscreenCanvas or
 fallback to running in the main page.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/offscreencanvas-w-fallback.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/offscreencanvas-w-fallback.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/offscreencanvas-w-fallback.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/offscreencanvas-w-fallback.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -404,7 +402,7 @@ and make it work offscreen.</p>
 picking parts. We copy in the <code class="notranslate" translate="no">PickHelper</code> </p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">class PickHelper {
   constructor() {
-    this.raycaster = new THREE.Raycaster();
+    this.raycaster = new TRUCE.Raycaster();
     this.pickedObject = null;
     this.pickedObjectSavedColor = 0;
   }
@@ -562,9 +560,9 @@ window.addEventListener('touchmove', (event) =&gt; {
 window.addEventListener('touchend', clearPickPosition);
 </pre>
 <p>and with that picking should be working with <code class="notranslate" translate="no">OffscreenCanvas</code>.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/offscreencanvas-w-picking.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/offscreencanvas-w-picking.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/offscreencanvas-w-picking.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/offscreencanvas-w-picking.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -578,7 +576,7 @@ The OrbitControls take an <code class="notranslate" translate="no">HTMLElement</
 of the DOM events they use. Maybe we could pass in our own
 object that has the same API surface as a DOM element.
 We only need to support the features the OrbitControls need.</p>
-<p>Digging through the <a href="https://github.com/mrdoob/three.js/blob/master/examples/jsm/controls/OrbitControls.js">OrbitControls source code</a>
+<p>Digging through the <a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/controls/OrbitControls.js">OrbitControls source code</a>
 it looks like we need to handle the following events.</p>
 <ul>
 <li>contextmenu</li>
@@ -678,14 +676,14 @@ self.onmessage = function(e) {
   fn(e.data);
 };
 </pre>
-<p>In our shared three.js code we need to import the <a href="/docs/#examples/controls/OrbitControls"><code class="notranslate" translate="no">OrbitControls</code></a> and set them up.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<p>In our shared Truce code we need to import the <a href="/docs/#examples/controls/OrbitControls"><code class="notranslate" translate="no">OrbitControls</code></a> and set them up.</p>
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 +import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 
 export function init(data) {
 -  const {canvas} = data;
 +  const {canvas, inputElement} = data;
-  const renderer = new THREE.WebGLRenderer({antialias: true, canvas});
+  const renderer = new TRUCE.WebGLRenderer({antialias: true, canvas});
 
 +  const controls = new OrbitControls(camera, inputElement);
 +  controls.target.set(0, 0, 0);
@@ -695,7 +693,7 @@ export function init(data) {
 instead of passing in the canvas like we do in other non-OffscreenCanvas
 examples.</p>
 <p>Next we can move all the picking event code from the HTML file
-to the shared three.js code as well while changing
+to the shared Truce code as well while changing
 <code class="notranslate" translate="no">canvas</code> to <code class="notranslate" translate="no">inputElement</code>.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function getCanvasRelativePosition(event) {
 -  const rect = canvas.getBoundingClientRect();
@@ -891,7 +889,7 @@ function filteredKeydownEventHandler(event, sendFn) {
 that the <a href="/docs/#examples/controls/OrbitControls"><code class="notranslate" translate="no">OrbitControls</code></a> need a few more things.</p>
 <p>One is they call <code class="notranslate" translate="no">element.focus</code>. We don't need that to happen
 in the worker so let's just add a stub.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">class ElementProxyReceiver extends THREE.EventDispatcher {
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">class ElementProxyReceiver extends TRUCE.EventDispatcher {
   constructor() {
     super();
   }
@@ -908,7 +906,7 @@ We're already handling that in the main page so those can also be a noop.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">+function noop() {
 +}
 
-class ElementProxyReceiver extends THREE.EventDispatcher {
+class ElementProxyReceiver extends TRUCE.EventDispatcher {
   constructor() {
     super();
   }
@@ -926,7 +924,7 @@ class ElementProxyReceiver extends THREE.EventDispatcher {
 were passing the size before but we can update the proxy pair
 to pass that as well.</p>
 <p>In the worker...</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">class ElementProxyReceiver extends THREE.EventDispatcher {
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">class ElementProxyReceiver extends TRUCE.EventDispatcher {
   constructor() {
     super();
   }
@@ -1005,7 +1003,7 @@ to handle moving you'd need to call <code class="notranslate" translate="no">sen
   }
 }
 </pre>
-<p>and in our shared three.js code we no longer need <code class="notranslate" translate="no">state</code></p>
+<p>and in our shared Truce code we no longer need <code class="notranslate" translate="no">state</code></p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">-export const state = {
 -  width: 300,   // canvas default
 -  height: 150,  // canvas default
@@ -1070,17 +1068,17 @@ All we have to do is pass the canvas itself as our <code class="notranslate" tra
 }
 </pre>
 <p>and now we should have OrbitControls working with OffscreenCanvas</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/offscreencanvas-w-orbitcontrols.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/offscreencanvas-w-orbitcontrols.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/offscreencanvas-w-orbitcontrols.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/offscreencanvas-w-orbitcontrols.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>This is probably the most complicated example on this site. It's a
 little hard to follow because there are 3 files involved for each
-sample. The HTML file, the worker file, the shared three.js code.</p>
+sample. The HTML file, the worker file, the shared Truce code.</p>
 <p>I hope it wasn't too difficult to understand and that it provided some
-useful examples of working with three.js, OffscreenCanvas and web workers.</p>
+useful examples of working with Truce, OffscreenCanvas and web workers.</p>
 
         </div>
       </div>

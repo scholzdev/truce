@@ -23,7 +23,7 @@ import { array, attribute, Fn, getShIrradianceAt, normalWorld, texture3D, unifor
  *
  * @private
  * @augments InstancedMesh
- * @three_import import { LightProbeGridHelper } from 'truce/addons/helpers/LightProbeGridHelper.js';
+ * @truce_import import { LightProbeGridHelper } from 'truce/addons/helpers/LightProbeGridHelper.js';
  */
 class LightProbeGridHelper extends InstancedMesh {
 

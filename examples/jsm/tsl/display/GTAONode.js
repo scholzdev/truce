@@ -13,7 +13,7 @@ let _rendererState;
 /**
  * Post processing node for applying Ground Truth Ambient Occlusion (GTAO) to a scene.
  * ```js
- * const renderPipeline = new THREE.RenderPipeline( renderer );
+ * const renderPipeline = new TRUCE.RenderPipeline( renderer );
  *
  * // pre-pass for normals and depth
  *
@@ -45,7 +45,7 @@ let _rendererState;
  * Reference: [Practical Real-Time Strategies for Accurate Indirect Occlusion](https://www.activision.com/cdn/research/Practical_Real_Time_Strategies_for_Accurate_Indirect_Occlusion_NEW%20VERSION_COLOR.pdf).
  *
  * @augments Node
- * @three_import import { ao } from 'truce/addons/tsl/display/GTAONode.js';
+ * @truce_import import { ao } from 'truce/addons/tsl/display/GTAONode.js';
  */
 class GTAONode extends Node {
 

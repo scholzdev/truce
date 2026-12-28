@@ -126,7 +126,7 @@ class SplitNode extends Node {
 
 			if ( lastComponent >= nodeTypeLength && ! ( nodeTypeLength === 3 && lastComponent === 3 ) ) {
 
-				throw new NodeError( `THREE.TSL: ".${ this.components }" does not exist, because the type of this node is "${ node.getNodeType( builder ) }".`, this.stackTrace );
+				throw new NodeError( `TRUCE.TSL: ".${ this.components }" does not exist, because the type of this node is "${ node.getNodeType( builder ) }".`, this.stackTrace );
 
 			}
 

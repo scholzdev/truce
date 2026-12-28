@@ -1,7 +1,7 @@
 /**
  * A simple pool for managing Web Workers.
  *
- * @three_import import { WorkerPool } from 'truce/addons/utils/WorkerPool.js';
+ * @truce_import import { WorkerPool } from 'truce/addons/utils/WorkerPool.js';
  */
 export class WorkerPool {
 

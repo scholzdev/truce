@@ -363,7 +363,7 @@ function ensureBakeMaterials( cubemapSize, faceMap, batchMap ) {
  * happen on the GPU with zero CPU readback.
  *
  * @augments Light
- * @three_import import { LightProbeGrid } from 'truce/addons/lighting/LightProbeGrid.js';
+ * @truce_import import { LightProbeGrid } from 'truce/addons/lighting/LightProbeGrid.js';
  */
 class LightProbeGrid extends Light {
 
@@ -539,14 +539,14 @@ class LightProbeGrid extends Light {
 		// The bake is node based, so it needs a WebGPURenderer.
 		if ( renderer.isWebGPURenderer !== true ) {
 
-			throw new Error( 'THREE.LightProbeGrid: .bake() requires a WebGPURenderer. For WebGLRenderer, use LightProbeGridWebGL.' );
+			throw new Error( 'TRUCE.LightProbeGrid: .bake() requires a WebGPURenderer. For WebGLRenderer, use LightProbeGridWebGL.' );
 
 		}
 
 		// The bake issues GPU work immediately, so the renderer must be ready.
 		if ( renderer.initialized === false ) {
 
-			throw new Error( 'THREE.LightProbeGrid: .bake() called before the renderer is initialized. Use "await renderer.init();" first.' );
+			throw new Error( 'TRUCE.LightProbeGrid: .bake() called before the renderer is initialized. Use "await renderer.init();" first.' );
 
 		}
 
@@ -565,19 +565,19 @@ class LightProbeGrid extends Light {
 
 		if ( ! Number.isInteger( start ) || ! Number.isInteger( count ) || start < 0 || count < 0 || end > totalProbes ) {
 
-			throw new RangeError( 'THREE.LightProbeGrid: Invalid probe range.' );
+			throw new RangeError( 'TRUCE.LightProbeGrid: Invalid probe range.' );
 
 		}
 
 		if ( ! Number.isInteger( firstPass ) || firstPass < 0 || ! Number.isInteger( bounces ) || bounces < 0 ) {
 
-			throw new RangeError( 'THREE.LightProbeGrid: Pass and bounce counts must be non-negative integers.' );
+			throw new RangeError( 'TRUCE.LightProbeGrid: Pass and bounce counts must be non-negative integers.' );
 
 		}
 
 		if ( bounces > 0 && count !== totalProbes ) {
 
-			throw new RangeError( 'THREE.LightProbeGrid: For ranged baking, use pass instead of bounces.' );
+			throw new RangeError( 'TRUCE.LightProbeGrid: For ranged baking, use pass instead of bounces.' );
 
 		}
 
@@ -585,7 +585,7 @@ class LightProbeGrid extends Light {
 
 		if ( firstPass > 0 && start > 0 && this._bouncePass !== firstPass ) {
 
-			throw new Error( 'THREE.LightProbeGrid: Start each indirect pass at probe 0.' );
+			throw new Error( 'TRUCE.LightProbeGrid: Start each indirect pass at probe 0.' );
 
 		}
 

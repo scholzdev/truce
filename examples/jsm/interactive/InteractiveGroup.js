@@ -34,7 +34,7 @@ const _raycaster = new Raycaster();
  * group.add( mesh1, mesh2, mesh3 );
  * ```
  * @augments Group
- * @three_import import { InteractiveGroup } from 'truce/addons/interactive/InteractiveGroup.js';
+ * @truce_import import { InteractiveGroup } from 'truce/addons/interactive/InteractiveGroup.js';
  */
 class InteractiveGroup extends Group {
 

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Scenegraph - Car</title>
+    <title>Truce - Scenegraph - Car</title>
     <style>
     html, body {
         height: 100%;
@@ -20,37 +20,37 @@
   <body>
     <canvas id="c"></canvas>
   </body>
-<script src="resources/threejs-lessons-helper.js"></script> <!-- you can and should delete this script. it is only used on the site to help with errors -->
+<script src="resources/truce-lessons-helper.js"></script> <!-- you can and should delete this script. it is only used on the site to help with errors -->
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 	renderer.setClearColor( 0xAAAAAA );
 
 	const fov = 40;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 1000;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( 8, 4, 10 );
 	camera.lookAt( 0, 0, 0 );
 
-	const scene = new THREE.Scene();
+	const scene = new TRUCE.Scene();
 
 	{
 
-		const light = new THREE.DirectionalLight( 0xffffff, 3 );
+		const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 		light.position.set( - 1, 2, 4 );
 		scene.add( light );
 
@@ -58,7 +58,7 @@ function main() {
 
 	{
 
-		const light = new THREE.DirectionalLight( 0xffffff, 3 );
+		const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 		light.position.set( 1, - 2, - 4 );
 		scene.add( light );
 
@@ -68,20 +68,20 @@ function main() {
 	const carHeight = 1;
 	const carLength = 8;
 
-	const bodyGeometry = new THREE.BoxGeometry( carWidth, carHeight, carLength );
-	const bodyMaterial = new THREE.MeshPhongMaterial( { color: 0x6688AA } );
-	const bodyMesh = new THREE.Mesh( bodyGeometry, bodyMaterial );
+	const bodyGeometry = new TRUCE.BoxGeometry( carWidth, carHeight, carLength );
+	const bodyMaterial = new TRUCE.MeshPhongMaterial( { color: 0x6688AA } );
+	const bodyMesh = new TRUCE.Mesh( bodyGeometry, bodyMaterial );
 	scene.add( bodyMesh );
 
 	const wheelRadius = 1;
 	const wheelThickness = .5;
 	const wheelSegments = 6;
-	const wheelGeometry = new THREE.CylinderGeometry(
+	const wheelGeometry = new TRUCE.CylinderGeometry(
 		wheelRadius, // top radius
 		wheelRadius, // bottom radius
 		wheelThickness, // height of cylinder
 		wheelSegments );
-	const wheelMaterial = new THREE.MeshPhongMaterial( { color: 0x888888 } );
+	const wheelMaterial = new TRUCE.MeshPhongMaterial( { color: 0x888888 } );
 	const wheelPositions = [
 		[ - carWidth / 2 + wheelThickness / 2, - carHeight / 2, carLength / 3 ],
 		[ carWidth / 2 + wheelThickness / 2, - carHeight / 2, carLength / 3 ],
@@ -90,7 +90,7 @@ function main() {
 	];
 	const wheelMeshes = wheelPositions.map( ( position ) => {
 
-		const mesh = new THREE.Mesh( wheelGeometry, wheelMaterial );
+		const mesh = new TRUCE.Mesh( wheelGeometry, wheelMaterial );
 		mesh.position.set( ...position );
 		mesh.rotation.z = Math.PI * .5;
 		scene.add( mesh );

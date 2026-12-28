@@ -52,7 +52,7 @@ const STATE = {
  * ```
  *
  * @augments Controls
- * @three_import import { DragControls } from 'truce/addons/controls/DragControls.js';
+ * @truce_import import { DragControls } from 'truce/addons/controls/DragControls.js';
  */
 class DragControls extends Controls {
 

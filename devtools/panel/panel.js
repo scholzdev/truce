@@ -654,22 +654,22 @@ function renderSection( section, title, items, render ) {
 
 }
 
-// While there is nothing to show, say whether three.js was found at all
+// While there is nothing to show, say whether Truce was found at all
 function updateNotice() {
 
 	notice.hidden = state.renderers.size > 0 || state.scenes.size > 0;
 
 	if ( state.revision === null ) {
 
-		notice.textContent = 'No instance of three.js found in this page.';
+		notice.textContent = 'No instance of Truce found in this page.';
 
 	} else if ( parseInt( state.revision ) < 106 ) {
 
-		notice.textContent = `three.js r${state.revision} found, but versions before r106 do not report to the DevTools.`;
+		notice.textContent = `Truce r${state.revision} found, but versions before r106 do not report to the DevTools.`;
 
 	} else {
 
-		notice.textContent = `three.js r${state.revision} found, but it has no renderer or scene yet.`;
+		notice.textContent = `Truce r${state.revision} found, but it has no renderer or scene yet.`;
 
 	}
 

@@ -296,7 +296,7 @@ class FightGuard {
 
 		if ( placed.length > 0 ) {
 
-			throw new Error( `THREE.WebGPURenderer: ${ count( placed, 'pair of meshes flickers', 'pairs of meshes flicker' ) }, because both are on the same plane and in the same zLayer, so nothing was drawn:\n${ list( placed ) }\n${ PAIR_HELP }\nrenderer.checkFights = false turns this check off.` );
+			throw new Error( `TRUCE.WebGPURenderer: ${ count( placed, 'pair of meshes flickers', 'pairs of meshes flicker' ) }, because both are on the same plane and in the same zLayer, so nothing was drawn:\n${ list( placed ) }\n${ PAIR_HELP }\nrenderer.checkFights = false turns this check off.` );
 
 		}
 

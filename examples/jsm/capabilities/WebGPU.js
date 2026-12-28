@@ -12,7 +12,7 @@ if ( typeof window !== 'undefined' && isAvailable ) {
  * A utility module with basic WebGPU capability testing.
  *
  * @hideconstructor
- * @three_import import WebGPU from 'truce/addons/capabilities/WebGPU.js';
+ * @truce_import import WebGPU from 'truce/addons/capabilities/WebGPU.js';
  */
 class WebGPU {
 

@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - postprocessing smaa</title>
+		<title>Truce webgpu - postprocessing smaa</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - postprocessing smaa">
+		<meta property="og:title" content="Truce webgpu - postprocessing smaa">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_smaa.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_smaa.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>SMAA</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>SMAA</span>
 			</div>
 
 			<small>Subpixel Morphological Anti-Aliasing.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass } from 'truce/tsl';
 			import { smaa } from 'truce/addons/tsl/display/SMAANode.js';
 
@@ -53,7 +51,7 @@
 
 			function init() {
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -62,32 +60,32 @@
 
 				//
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 1, 1000 );
 				camera.position.z = 300;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const geometry = new THREE.BoxGeometry( 120, 120, 120 );
-				const material1 = new THREE.MeshBasicMaterial( { color: 0xffffff, wireframe: true } );
+				const geometry = new TRUCE.BoxGeometry( 120, 120, 120 );
+				const material1 = new TRUCE.MeshBasicMaterial( { color: 0xffffff, wireframe: true } );
 
-				const mesh1 = new THREE.Mesh( geometry, material1 );
+				const mesh1 = new TRUCE.Mesh( geometry, material1 );
 				mesh1.position.x = - 100;
 				mesh1.zLayer = 0;
 				scene.add( mesh1 );
 
-				const texture = new THREE.TextureLoader().load( 'textures/brick_diffuse.jpg' );
-				texture.colorSpace = THREE.SRGBColorSpace;
+				const texture = new TRUCE.TextureLoader().load( 'textures/brick_diffuse.jpg' );
+				texture.colorSpace = TRUCE.SRGBColorSpace;
 
-				const material2 = new THREE.MeshBasicMaterial( { map: texture } );
+				const material2 = new TRUCE.MeshBasicMaterial( { map: texture } );
 
-				const mesh2 = new THREE.Mesh( geometry, material2 );
+				const mesh2 = new TRUCE.Mesh( geometry, material2 );
 				mesh2.position.x = 100;
 				mesh2.zLayer = 0;
 				scene.add( mesh2 );
 
 				// post processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				const scenePass = pass( scene, camera ).toInspector( 'Color' );
 				const smaaPass = smaa( scenePass );

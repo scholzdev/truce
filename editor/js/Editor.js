@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { Config } from './Config.js';
 import { Loader } from './Loader.js';
@@ -7,10 +7,10 @@ import { Strings } from './Strings.js';
 import { Storage as _Storage } from './Storage.js';
 import { Selector } from './Selector.js';
 
-var _DEFAULT_CAMERA = new THREE.PerspectiveCamera( 50, 1, 0.001, 1e10 );
+var _DEFAULT_CAMERA = new TRUCE.PerspectiveCamera( 50, 1, 0.001, 1e10 );
 _DEFAULT_CAMERA.name = 'Camera';
 _DEFAULT_CAMERA.position.set( 0, 5, 10 );
-_DEFAULT_CAMERA.lookAt( new THREE.Vector3() );
+_DEFAULT_CAMERA.lookAt( new TRUCE.Vector3() );
 const _ORTHOGRAPHIC_FRUSTUM_SIZE = 100;
 
 function Editor() {
@@ -111,11 +111,11 @@ function Editor() {
 
 	this.camera = _DEFAULT_CAMERA.clone();
 
-	this.scene = new THREE.Scene();
+	this.scene = new TRUCE.Scene();
 	this.scene.name = 'Scene';
 
-	this.sceneHelpers = new THREE.Scene();
-	this.sceneHelpers.add( new THREE.HemisphereLight( 0xffffff, 0x888888, 2 ) );
+	this.sceneHelpers = new TRUCE.Scene();
+	this.sceneHelpers.add( new TRUCE.HemisphereLight( 0xffffff, 0x888888, 2 ) );
 
 	this.backgroundType = 'Default';
 	this.environmentType = 'Default';
@@ -128,7 +128,7 @@ function Editor() {
 
 	this.materialsRefCounter = new Map(); // tracks how often is a material used by a 3D object
 
-	this.mixer = new THREE.AnimationMixer( this.scene );
+	this.mixer = new TRUCE.AnimationMixer( this.scene );
 
 	this.selected = null;
 	this.helpers = {};
@@ -137,7 +137,7 @@ function Editor() {
 
 	this.viewportCamera = this.camera;
 	this.viewportShading = 'default';
-	this.viewportColor = new THREE.Color();
+	this.viewportColor = new TRUCE.Color();
 
 	this.addCamera( this.camera );
 
@@ -392,8 +392,8 @@ Editor.prototype = {
 
 	addHelper: function () {
 
-		var geometry = new THREE.SphereGeometry( 2, 4, 2 );
-		var material = new THREE.MeshBasicMaterial( { color: 0xff0000, visible: false } );
+		var geometry = new TRUCE.SphereGeometry( 2, 4, 2 );
+		var material = new TRUCE.MeshBasicMaterial( { color: 0xff0000, visible: false } );
 
 		return function ( object, helper ) {
 
@@ -401,13 +401,13 @@ Editor.prototype = {
 
 				if ( object.isCamera ) {
 
-					helper = new THREE.CameraHelper( object );
+					helper = new TRUCE.CameraHelper( object );
 
 				} else if ( object.isPointLight ) {
 
-					helper = new THREE.PointLightHelper( object, 1 );
+					helper = new TRUCE.PointLightHelper( object, 1 );
 
-					helper.matrix = new THREE.Matrix4();
+					helper.matrix = new TRUCE.Matrix4();
 					helper.matrixAutoUpdate = true;
 
 					const light = object;
@@ -435,24 +435,24 @@ Editor.prototype = {
 
 				} else if ( object.isDirectionalLight ) {
 
-					helper = new THREE.DirectionalLightHelper( object, 1 );
+					helper = new TRUCE.DirectionalLightHelper( object, 1 );
 
 				} else if ( object.isSpotLight ) {
 
-					helper = new THREE.SpotLightHelper( object );
+					helper = new TRUCE.SpotLightHelper( object );
 
 				} else if ( object.isHemisphereLight ) {
 
-					helper = new THREE.HemisphereLightHelper( object, 1 );
+					helper = new TRUCE.HemisphereLightHelper( object, 1 );
 
 				} else if ( object.isSkinnedMesh ) {
 
-					helper = new THREE.SkeletonHelper( object.skeleton.bones[ 0 ] );
+					helper = new TRUCE.SkeletonHelper( object.skeleton.bones[ 0 ] );
 					helper.userData.object = object;
 
 				} else if ( object.isBone === true && object.parent && object.parent.isBone !== true ) {
 
-					helper = new THREE.SkeletonHelper( object );
+					helper = new TRUCE.SkeletonHelper( object );
 					helper.userData.object = object;
 
 				} else {
@@ -464,7 +464,7 @@ Editor.prototype = {
 
 				if ( helper.isSkeletonHelper !== true ) {
 
-					const picker = new THREE.Mesh( geometry, material );
+					const picker = new TRUCE.Mesh( geometry, material );
 					picker.name = 'picker';
 					picker.userData.object = object;
 					helper.add( picker );
@@ -568,7 +568,7 @@ Editor.prototype = {
 
 		// the orbit point the framing should be preserved around
 
-		const center = this.controls ? this.controls.center : new THREE.Vector3();
+		const center = this.controls ? this.controls.center : new TRUCE.Vector3();
 		const distance = oldCamera.position.distanceTo( center );
 
 		let newCamera;
@@ -576,26 +576,26 @@ Editor.prototype = {
 		if ( type === 'orthographic' ) {
 
 			const halfSize = _ORTHOGRAPHIC_FRUSTUM_SIZE / 2;
-			newCamera = new THREE.OrthographicCamera( - halfSize, halfSize, halfSize, - halfSize, 0, 10000 );
+			newCamera = new TRUCE.OrthographicCamera( - halfSize, halfSize, halfSize, - halfSize, 0, 10000 );
 			newCamera.position.copy( oldCamera.position );
 			newCamera.quaternion.copy( oldCamera.quaternion );
 
 			// derive the zoom so the orthographic framing matches the perspective view at the orbit center
 
-			const halfFOV = THREE.MathUtils.DEG2RAD * oldCamera.fov / 2;
+			const halfFOV = TRUCE.MathUtils.DEG2RAD * oldCamera.fov / 2;
 			newCamera.zoom = ( newCamera.top - newCamera.bottom ) / ( 2 * Math.max( distance, 0.0001 ) * Math.tan( halfFOV ) );
 
 		} else {
 
-			newCamera = new THREE.PerspectiveCamera( 50, 1, 0.001, 1e10 );
+			newCamera = new TRUCE.PerspectiveCamera( 50, 1, 0.001, 1e10 );
 			newCamera.quaternion.copy( oldCamera.quaternion );
 
 			// reposition along the view direction so the perspective framing matches the orthographic view
 
-			const halfFOV = THREE.MathUtils.DEG2RAD * newCamera.fov / 2;
+			const halfFOV = TRUCE.MathUtils.DEG2RAD * newCamera.fov / 2;
 			const targetDistance = ( oldCamera.top - oldCamera.bottom ) / ( 2 * oldCamera.zoom * Math.tan( halfFOV ) );
 
-			const offset = new THREE.Vector3().subVectors( oldCamera.position, center );
+			const offset = new TRUCE.Vector3().subVectors( oldCamera.position, center );
 			if ( offset.lengthSq() === 0 ) offset.set( 0, 0, 1 ).applyQuaternion( oldCamera.quaternion );
 			offset.normalize().multiplyScalar( targetDistance );
 
@@ -743,7 +743,7 @@ Editor.prototype = {
 
 	fromJSON: async function ( json ) {
 
-		var loader = new THREE.ObjectLoader();
+		var loader = new TRUCE.ObjectLoader();
 		var camera = await loader.parseAsync( json.camera );
 
 		this.setCameraType( camera.isOrthographicCamera ? 'orthographic' : 'perspective' );

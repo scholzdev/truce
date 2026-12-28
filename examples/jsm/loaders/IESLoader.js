@@ -21,12 +21,12 @@ import {
  * const loader = new IESLoader();
  * const texture = await loader.loadAsync( 'ies/007cfb11e343e2f42e3b476be4ab684e.ies' );
  *
- * const spotLight = new THREE.IESSpotLight( 0xff0000, 500 );
+ * const spotLight = new TRUCE.IESSpotLight( 0xff0000, 500 );
  * spotLight.iesMap = texture;
  * ```
  *
  * @augments Loader
- * @three_import import { IESLoader } from 'truce/addons/loaders/IESLoader.js';
+ * @truce_import import { IESLoader } from 'truce/addons/loaders/IESLoader.js';
  */
 class IESLoader extends Loader {
 

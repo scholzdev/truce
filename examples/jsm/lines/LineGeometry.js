@@ -7,9 +7,9 @@ import { LineSegmentsGeometry } from './LineSegmentsGeometry.js';
  *
  * ```js
  * const points = [
- * 	new THREE.Vector3( - 10, 0, 0 ),
- * 	new THREE.Vector3( 0, 5, 0 ),
- * 	new THREE.Vector3( 10, 0, 0 ),
+ * 	new TRUCE.Vector3( - 10, 0, 0 ),
+ * 	new TRUCE.Vector3( 0, 5, 0 ),
+ * 	new TRUCE.Vector3( 10, 0, 0 ),
  * ];
  *
  * const geometry = new LineGeometry();
@@ -17,7 +17,7 @@ import { LineSegmentsGeometry } from './LineSegmentsGeometry.js';
  * ```
  *
  * @augments LineSegmentsGeometry
- * @three_import import { LineGeometry } from 'truce/addons/lines/LineGeometry.js';
+ * @truce_import import { LineGeometry } from 'truce/addons/lines/LineGeometry.js';
  */
 class LineGeometry extends LineSegmentsGeometry {
 

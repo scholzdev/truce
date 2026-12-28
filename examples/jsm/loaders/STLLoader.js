@@ -22,15 +22,15 @@ import {
  * ```js
  * const loader = new STLLoader();
  * const geometry = await loader.loadAsync( './models/stl/slotted_disk.stl' )
- * scene.add( new THREE.Mesh( geometry ) );
+ * scene.add( new TRUCE.Mesh( geometry ) );
  * ```
  * For binary STLs geometry might contain colors for vertices. To use it:
  * ```js
  * // use the same code to load STL as above
  * if ( geometry.hasColors ) {
- * 	material = new THREE.MeshPhongMaterial( { opacity: geometry.alpha, vertexColors: true } );
+ * 	material = new TRUCE.MeshPhongMaterial( { opacity: geometry.alpha, vertexColors: true } );
  * }
- * const mesh = new THREE.Mesh( geometry, material );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * ```
  * For ASCII STLs containing multiple solids, each solid is assigned to a different group.
  * Groups can be used to assign a different color by defining an array of materials with the same length of
@@ -41,15 +41,15 @@ import {
  * const nGeometryGroups = geometry.groups.length;
  *
  * for ( let i = 0; i < nGeometryGroups; i ++ ) {
- * 	const material = new THREE.MeshPhongMaterial( { color: colorMap[ i ], wireframe: false } );
+ * 	const material = new TRUCE.MeshPhongMaterial( { color: colorMap[ i ], wireframe: false } );
  * 	materials.push( material );
  * }
  *
- * const mesh = new THREE.Mesh(geometry, materials);
+ * const mesh = new TRUCE.Mesh(geometry, materials);
  * ```
  *
  * @augments Loader
- * @three_import import { STLLoader } from 'truce/addons/loaders/STLLoader.js';
+ * @truce_import import { STLLoader } from 'truce/addons/loaders/STLLoader.js';
  */
 class STLLoader extends Loader {
 
@@ -344,15 +344,15 @@ class STLLoader extends Loader {
 
 					if ( normalCountPerFace !== 1 ) {
 
-						console.error( 'THREE.STLLoader: Something isn\'t right with the normal of face number ' + faceCounter );
+						console.error( 'TRUCE.STLLoader: Something isn\'t right with the normal of face number ' + faceCounter );
 
 					}
 
-					// each face have to own THREE valid vertices
+					// each face have to own TRUCE valid vertices
 
 					if ( vertexCountPerFace !== 3 ) {
 
-						console.error( 'THREE.STLLoader: Something isn\'t right with the vertices of face number ' + faceCounter );
+						console.error( 'TRUCE.STLLoader: Something isn\'t right with the vertices of face number ' + faceCounter );
 
 					}
 

@@ -10,7 +10,7 @@ import { ShaderPass } from './ShaderPass.js';
 import { ClearMaskPass, MaskPass } from './MaskPass.js';
 
 /**
- * Used to implement post-processing effects in three.js.
+ * Used to implement post-processing effects in Truce.
  * The class manages a chain of post-processing passes to produce the final visual result.
  * Post-processing passes are executed in order of their addition/insertion.
  * The last pass is automatically rendered to screen.
@@ -40,7 +40,7 @@ import { ClearMaskPass, MaskPass } from './MaskPass.js';
  * }
  * ```
  *
- * @three_import import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
+ * @truce_import import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
  */
 class EffectComposer {
 

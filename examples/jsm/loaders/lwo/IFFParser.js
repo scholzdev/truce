@@ -679,7 +679,7 @@ class IFFParser {
 		this.currentPoints = [];
 		for ( let i = 0; i < length / 4; i += 3 ) {
 
-			// x -> -x to match three.js right handed coords
+			// x -> -x to match Truce right handed coords
 			this.currentPoints.push( - this.reader.getFloat32(), this.reader.getFloat32(), this.reader.getFloat32() );
 
 		}
@@ -796,7 +796,7 @@ class IFFParser {
 		while ( this.reader.offset < finalOffset ) {
 
 			indices.push( this.reader.getVariableLengthIndex() );
-			// z -> -z to match three.js right handed coords
+			// z -> -z to match Truce right handed coords
 			points.push( this.reader.getFloat32(), this.reader.getFloat32(), - this.reader.getFloat32() );
 
 		}

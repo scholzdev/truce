@@ -1,6 +1,6 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from '../../examples/jsm/controls/OrbitControls.js';
-import { threejsLessonUtils } from './threejs-lesson-utils.js';
+import { truceLessonUtils } from './truce-lesson-utils.js';
 
 {
 
@@ -12,10 +12,10 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		] );
 		const width = 2;
 		const height = 2;
-		const texture = new THREE.DataTexture( data, width, height );
+		const texture = new TRUCE.DataTexture( data, width, height );
 		texture.needsUpdate = true;
-		texture.wrapS = THREE.RepeatWrapping;
-		texture.wrapT = THREE.RepeatWrapping;
+		texture.wrapS = TRUCE.RepeatWrapping;
+		texture.wrapT = TRUCE.RepeatWrapping;
 		texture.repeat.set( repeats / 2, repeats / 2 );
 		return texture;
 
@@ -24,20 +24,20 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 	const makeScene = function () {
 
 		const cubeSize = 4;
-		const cubeGeo = new THREE.BoxGeometry( cubeSize, cubeSize, cubeSize );
-		const cubeMat = new THREE.MeshPhongMaterial( { color: '#8AC' } );
+		const cubeGeo = new TRUCE.BoxGeometry( cubeSize, cubeSize, cubeSize );
+		const cubeMat = new TRUCE.MeshPhongMaterial( { color: '#8AC' } );
 
 		const sphereRadius = 3;
 		const sphereWidthDivisions = 32;
 		const sphereHeightDivisions = 16;
-		const sphereGeo = new THREE.SphereGeometry( sphereRadius, sphereWidthDivisions, sphereHeightDivisions );
-		const sphereMat = new THREE.MeshPhongMaterial( { color: '#CA8' } );
+		const sphereGeo = new TRUCE.SphereGeometry( sphereRadius, sphereWidthDivisions, sphereHeightDivisions );
+		const sphereMat = new TRUCE.MeshPhongMaterial( { color: '#CA8' } );
 
 		const planeSize = 40;
-		const planeGeo = new THREE.PlaneGeometry( planeSize, planeSize );
-		const planeMat = new THREE.MeshPhongMaterial( {
+		const planeGeo = new TRUCE.PlaneGeometry( planeSize, planeSize );
+		const planeMat = new TRUCE.MeshPhongMaterial( {
 			map: makeCheckerTexture( planeSize ),
-			side: THREE.DoubleSide,
+			side: TRUCE.DoubleSide,
 		} );
 
 		return function ( renderInfo ) {
@@ -46,10 +46,10 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 			const controls = new OrbitControls( camera, elem );
 			controls.enableDamping = true;
 			controls.enablePanning = false;
-			scene.background = new THREE.Color( 'black' );
+			scene.background = new TRUCE.Color( 'black' );
 			{
 
-				const mesh = new THREE.Mesh( cubeGeo, cubeMat );
+				const mesh = new TRUCE.Mesh( cubeGeo, cubeMat );
 				mesh.position.set( cubeSize + 1, cubeSize / 2, - cubeSize - 1 );
 				scene.add( mesh );
 
@@ -57,7 +57,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 			{
 
-				const mesh = new THREE.Mesh( sphereGeo, sphereMat );
+				const mesh = new TRUCE.Mesh( sphereGeo, sphereMat );
 				mesh.position.set( - sphereRadius - 1, sphereRadius + 2, - sphereRadius + 1 );
 				scene.add( mesh );
 
@@ -65,7 +65,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 			{
 
-				const mesh = new THREE.Mesh( planeGeo, planeMat );
+				const mesh = new TRUCE.Mesh( planeGeo, planeMat );
 				mesh.rotation.x = Math.PI * - .5;
 				scene.add( mesh );
 
@@ -85,7 +85,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 	}();
 
-	threejsLessonUtils.addDiagrams( {
+	truceLessonUtils.addDiagrams( {
 		directionalOnly: {
 			create( props ) {
 
@@ -93,7 +93,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const result = makeScene( renderInfo );
 				{
 
-					const light = new THREE.DirectionalLight( 0xFFFFFF, 1 );
+					const light = new TRUCE.DirectionalLight( 0xFFFFFF, 1 );
 					light.position.set( 5, 10, 0 );
 					scene.add( light );
 
@@ -101,7 +101,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 				{
 
-					const light = new THREE.AmbientLight( 0xFFFFFF, .6 );
+					const light = new TRUCE.AmbientLight( 0xFFFFFF, .6 );
 					scene.add( light );
 
 				}
@@ -117,7 +117,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const result = makeScene( renderInfo );
 				{
 
-					const light = new THREE.DirectionalLight( 0xFFFFFF, 1 );
+					const light = new TRUCE.DirectionalLight( 0xFFFFFF, 1 );
 					light.position.set( 5, 10, 0 );
 					scene.add( light );
 
@@ -128,7 +128,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 					const skyColor = 0xB1E1FF; // light blue
 					const groundColor = 0xB97A20; // brownish orange
 					const intensity = .6;
-					const light = new THREE.HemisphereLight( skyColor, groundColor, intensity );
+					const light = new TRUCE.HemisphereLight( skyColor, groundColor, intensity );
 					scene.add( light );
 
 				}

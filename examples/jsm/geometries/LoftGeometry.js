@@ -35,7 +35,7 @@ const _vector = /*@__PURE__*/ new Vector3();
  * 	for ( let j = 0; j < 32; j ++ ) {
  *
  * 		const angle = j / 32 * Math.PI * 2;
- * 		points.push( new THREE.Vector3( Math.sin( angle ) * radius, i, Math.cos( angle ) * radius ) );
+ * 		points.push( new TRUCE.Vector3( Math.sin( angle ) * radius, i, Math.cos( angle ) * radius ) );
  *
  * 	}
  *
@@ -44,13 +44,13 @@ const _vector = /*@__PURE__*/ new Vector3();
  * }
  *
  * const geometry = new LoftGeometry( sections, { capStart: true, capEnd: true } );
- * const material = new THREE.MeshStandardMaterial( { color: 0x00ff00 } );
- * const mesh = new THREE.Mesh( geometry, material );
+ * const material = new TRUCE.MeshStandardMaterial( { color: 0x00ff00 } );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * scene.add( mesh );
  * ```
  *
  * @augments BufferGeometry
- * @three_import import { LoftGeometry } from 'truce/addons/geometries/LoftGeometry.js';
+ * @truce_import import { LoftGeometry } from 'truce/addons/geometries/LoftGeometry.js';
  */
 class LoftGeometry extends BufferGeometry {
 
@@ -93,7 +93,7 @@ class LoftGeometry extends BufferGeometry {
 
 		if ( rows < 2 ) {
 
-			console.error( 'THREE.LoftGeometry: At least two sections are required.' );
+			console.error( 'TRUCE.LoftGeometry: At least two sections are required.' );
 			return;
 
 		}
@@ -104,7 +104,7 @@ class LoftGeometry extends BufferGeometry {
 
 			if ( sections[ i ].length !== columns ) {
 
-				console.error( 'THREE.LoftGeometry: All sections must have the same number of points.' );
+				console.error( 'TRUCE.LoftGeometry: All sections must have the same number of points.' );
 				return;
 
 			}

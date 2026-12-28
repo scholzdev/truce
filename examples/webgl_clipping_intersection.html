@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - clipIntersection</title>
+		<title>Truce webgl - clipIntersection</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - clipIntersection">
+		<meta property="og:title" content="Truce webgl - clipIntersection">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_clipping_intersection.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_clipping_intersection.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -22,7 +20,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -38,9 +36,9 @@
 			};
 
 			const clipPlanes = [
-				new THREE.Plane( new THREE.Vector3( 1, 0, 0 ), 0 ),
-				new THREE.Plane( new THREE.Vector3( 0, - 1, 0 ), 0 ),
-				new THREE.Plane( new THREE.Vector3( 0, 0, - 1 ), 0 )
+				new TRUCE.Plane( new TRUCE.Vector3( 1, 0, 0 ), 0 ),
+				new TRUCE.Plane( new TRUCE.Vector3( 0, - 1, 0 ), 0 ),
+				new TRUCE.Plane( new TRUCE.Vector3( 0, 0, - 1 ), 0 )
 			];
 
 			init();
@@ -48,15 +46,15 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.localClippingEnabled = true;
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 200 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 200 );
 
 				camera.position.set( - 1.5, 2.5, 3.0 );
 
@@ -66,29 +64,29 @@
 				controls.maxDistance = 10;
 				controls.enablePan = false;
 
-				const light = new THREE.HemisphereLight( 0xffffff, 0x080808, 4.5 );
+				const light = new TRUCE.HemisphereLight( 0xffffff, 0x080808, 4.5 );
 				light.position.set( - 1.25, 1, 1.25 );
 				scene.add( light );
 
 				//
 
-				const group = new THREE.Group();
+				const group = new TRUCE.Group();
 
 				for ( let i = 1; i <= 30; i += 2 ) {
 
-					const geometry = new THREE.SphereGeometry( i / 30, 48, 24 );
+					const geometry = new TRUCE.SphereGeometry( i / 30, 48, 24 );
 
-					const material = new THREE.MeshPhongMaterial( {
+					const material = new TRUCE.MeshPhongMaterial( {
 
-						color: new THREE.Color().setHSL( Math.random(), 0.5, 0.5, THREE.SRGBColorSpace ),
-						side: THREE.DoubleSide,
+						color: new TRUCE.Color().setHSL( Math.random(), 0.5, 0.5, TRUCE.SRGBColorSpace ),
+						side: TRUCE.DoubleSide,
 						clippingPlanes: clipPlanes,
 						clipIntersection: params.clipIntersection,
 						alphaToCoverage: true,
 
 					} );
 
-					group.add( new THREE.Mesh( geometry, material ) );
+					group.add( new TRUCE.Mesh( geometry, material ) );
 
 				}
 
@@ -96,10 +94,10 @@
 
 				// helpers
 
-				const helpers = new THREE.Group();
-				helpers.add( new THREE.PlaneHelper( clipPlanes[ 0 ], 2, 0xff0000 ) );
-				helpers.add( new THREE.PlaneHelper( clipPlanes[ 1 ], 2, 0x00ff00 ) );
-				helpers.add( new THREE.PlaneHelper( clipPlanes[ 2 ], 2, 0x0000ff ) );
+				const helpers = new TRUCE.Group();
+				helpers.add( new TRUCE.PlaneHelper( clipPlanes[ 0 ], 2, 0xff0000 ) );
+				helpers.add( new TRUCE.PlaneHelper( clipPlanes[ 1 ], 2, 0x00ff00 ) );
+				helpers.add( new TRUCE.PlaneHelper( clipPlanes[ 2 ], 2, 0x0000ff ) );
 				helpers.visible = false;
 				scene.add( helpers );
 

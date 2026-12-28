@@ -28,7 +28,7 @@ const _customMaterials = {};
  * loaded via {@link FileLoader}.
  *
  * ```js
- * const loader = new THREE.MaterialLoader();
+ * const loader = new TRUCE.MaterialLoader();
  * const material = await loader.loadAsync( 'material.json' );
  * ```
  * This loader does not support node materials. Use {@link NodeMaterialLoader} instead.
@@ -171,7 +171,7 @@ class MaterialLoader extends Loader {
 
 		if ( MaterialType === undefined ) {
 
-			throw new Error( `THREE.MaterialLoader: Unknown material type "${ type }". Call MaterialLoader.registerMaterial() before.` );
+			throw new Error( `TRUCE.MaterialLoader: Unknown material type "${ type }". Call MaterialLoader.registerMaterial() before.` );
 
 		}
 

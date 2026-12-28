@@ -314,11 +314,11 @@ class Inspector extends RendererInspector {
 
 					if ( renderer.hasFeature( 'timestamp-query' ) !== true ) {
 
-						this.console.addMessage( 'warn', 'THREE.Inspector: GPU Timestamp Queries not available.' );
+						this.console.addMessage( 'warn', 'TRUCE.Inspector: GPU Timestamp Queries not available.' );
 
 					}
 
-					let sign = `THREE.WebGPURenderer: ${ REVISION } [ "`;
+					let sign = `TRUCE.WebGPURenderer: ${ REVISION } [ "`;
 
 					if ( renderer.backend.isWebGPUBackend ) {
 

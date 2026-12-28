@@ -7,7 +7,7 @@ class SetSceneCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Scene|null} [scene=null]
+	 * @param {TRUCE.Scene|null} [scene=null]
 	 * @constructor
 	 */
 	constructor( editor, scene = null ) {

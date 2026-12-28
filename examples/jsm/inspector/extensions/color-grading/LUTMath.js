@@ -491,7 +491,7 @@ export function generate3DLUTData( params, size = 32, buffer = null, pipelineOrd
 // Export Adobe .CUBE file format
 export function exportCubeFormat( paramsOrBuffer, size = 32, title = 'LUT 3D Generator', pipelineOrder = null ) {
 
-	let output = `#Created by: Three.js ${REVISION} - Color Grading\n`;
+	let output = `#Created by: Truce ${REVISION} - Color Grading\n`;
 	output += `TITLE "${title}"\n`;
 	output += `LUT_3D_SIZE ${size}\n\n`;
 

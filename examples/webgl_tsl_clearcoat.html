@@ -1,21 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - materials - clearcoat</title>
+		<title>Truce webgpu - materials - clearcoat</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - materials - clearcoat">
+		<meta property="og:title" content="Truce webgpu - materials - clearcoat">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_tsl_clearcoat.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_tsl_clearcoat.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Clearcoat</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Clearcoat</span>
 			</div>
 
 			<small>PBR Clearcoat effect.</small>
@@ -24,9 +22,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.module.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -34,7 +32,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { WebGLNodesHandler } from 'truce/addons/tsl/WebGLNodesHandler.js';
 			import { WebGLRenderer } from 'truce';
 
@@ -52,40 +50,40 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 0.25, 50 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 0.25, 50 );
 				camera.position.z = 10;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				group = new THREE.Group();
+				group = new TRUCE.Group();
 
 				new HDRCubeTextureLoader()
 					.setPath( 'textures/cube/pisaHDR/' )
 					.load( [ 'px.hdr', 'nx.hdr', 'py.hdr', 'ny.hdr', 'pz.hdr', 'nz.hdr' ],
 						async function ( texture ) {
 
-							const geometry = new THREE.SphereGeometry( .8, 64, 32 );
+							const geometry = new TRUCE.SphereGeometry( .8, 64, 32 );
 
-							const textureLoader = new THREE.TextureLoader();
+							const textureLoader = new TRUCE.TextureLoader();
 
 							const diffuse = textureLoader.load( 'textures/carbon/Carbon.png' );
-							diffuse.colorSpace = THREE.SRGBColorSpace;
-							diffuse.wrapS = THREE.RepeatWrapping;
-							diffuse.wrapT = THREE.RepeatWrapping;
+							diffuse.colorSpace = TRUCE.SRGBColorSpace;
+							diffuse.wrapS = TRUCE.RepeatWrapping;
+							diffuse.wrapT = TRUCE.RepeatWrapping;
 							diffuse.repeat.x = 10;
 							diffuse.repeat.y = 10;
 
 							const normalMap = textureLoader.load( 'textures/carbon/Carbon_Normal.png' );
-							normalMap.wrapS = THREE.RepeatWrapping;
-							normalMap.wrapT = THREE.RepeatWrapping;
+							normalMap.wrapS = TRUCE.RepeatWrapping;
+							normalMap.wrapT = TRUCE.RepeatWrapping;
 							normalMap.repeat.x = 10;
 							normalMap.repeat.y = 10;
 
 							const normalMap2 = textureLoader.load( 'textures/water/Water_1_M_Normal.jpg' );
 
-							const normalMap3 = new THREE.CanvasTexture( new FlakesTexture() );
-							normalMap3.wrapS = THREE.RepeatWrapping;
-							normalMap3.wrapT = THREE.RepeatWrapping;
+							const normalMap3 = new TRUCE.CanvasTexture( new FlakesTexture() );
+							normalMap3.wrapS = TRUCE.RepeatWrapping;
+							normalMap3.wrapT = TRUCE.RepeatWrapping;
 							normalMap3.repeat.x = 10;
 							normalMap3.repeat.y = 6;
 							normalMap3.anisotropy = 16;
@@ -96,16 +94,16 @@
 
 							// car paint
 
-							let material = new THREE.MeshPhysicalNodeMaterial( {
+							let material = new TRUCE.MeshPhysicalNodeMaterial( {
 								clearcoat: 1.0,
 								clearcoatRoughness: 0.1,
 								metalness: 0.9,
 								roughness: 0.5,
 								color: 0x0000ff,
 								normalMap: normalMap3,
-								normalScale: new THREE.Vector2( 0.15, 0.15 )
+								normalScale: new TRUCE.Vector2( 0.15, 0.15 )
 							} );
-							let mesh = new THREE.Mesh( geometry, material );
+							let mesh = new TRUCE.Mesh( geometry, material );
 							mesh.position.x = - 1;
 							mesh.position.y = 1;
 							mesh.castShadow = true;
@@ -114,14 +112,14 @@
 
 							// fibers
 
-							material = new THREE.MeshPhysicalNodeMaterial( {
+							material = new TRUCE.MeshPhysicalNodeMaterial( {
 								roughness: 0.5,
 								clearcoat: 1.0,
 								clearcoatRoughness: 0.1,
 								map: diffuse,
 								normalMap: normalMap
 							} );
-							mesh = new THREE.Mesh( geometry, material );
+							mesh = new TRUCE.Mesh( geometry, material );
 							mesh.position.x = 1;
 							mesh.position.y = 1;
 							mesh.castShadow = true;
@@ -130,7 +128,7 @@
 
 							// golf
 
-							material = new THREE.MeshPhysicalNodeMaterial( {
+							material = new TRUCE.MeshPhysicalNodeMaterial( {
 								metalness: 0.0,
 								roughness: 0.1,
 								clearcoat: 1.0,
@@ -138,9 +136,9 @@
 								clearcoatNormalMap: clearcoatNormalMap,
 
 								// y scale is negated to compensate for normal map handedness.
-								clearcoatNormalScale: new THREE.Vector2( 2.0, - 2.0 )
+								clearcoatNormalScale: new TRUCE.Vector2( 2.0, - 2.0 )
 							} );
-							mesh = new THREE.Mesh( geometry, material );
+							mesh = new TRUCE.Mesh( geometry, material );
 							mesh.position.x = - 1;
 							mesh.position.y = - 1;
 							mesh.castShadow = true;
@@ -149,18 +147,18 @@
 
 							// clearcoat + normalmap
 
-							material = new THREE.MeshPhysicalNodeMaterial( {
+							material = new TRUCE.MeshPhysicalNodeMaterial( {
 								clearcoat: 1.0,
 								metalness: 1.0,
 								color: 0xff0000,
 								normalMap: normalMap2,
-								normalScale: new THREE.Vector2( 0.15, 0.15 ),
+								normalScale: new TRUCE.Vector2( 0.15, 0.15 ),
 								clearcoatNormalMap: clearcoatNormalMap,
 
 								// y scale is negated to compensate for normal map handedness.
-								clearcoatNormalScale: new THREE.Vector2( 2.0, - 2.0 )
+								clearcoatNormalScale: new TRUCE.Vector2( 2.0, - 2.0 )
 							} );
-							mesh = new THREE.Mesh( geometry, material );
+							mesh = new TRUCE.Mesh( geometry, material );
 							mesh.position.x = 1;
 							mesh.position.y = - 1;
 							mesh.castShadow = true;
@@ -185,14 +183,14 @@
 
 				// LIGHTS
 
-				particleLight = new THREE.Mesh(
-					new THREE.SphereGeometry( .05, 8, 8 ),
-					new THREE.MeshBasicNodeMaterial( { color: 0xffffff } )
+				particleLight = new TRUCE.Mesh(
+					new TRUCE.SphereGeometry( .05, 8, 8 ),
+					new TRUCE.MeshBasicNodeMaterial( { color: 0xffffff } )
 				);
 				particleLight.zLayer = 0;
 				scene.add( particleLight );
 
-				const pointLight = new THREE.PointLight( 0xffffff, 30 );
+				const pointLight = new TRUCE.PointLight( 0xffffff, 30 );
 				pointLight.castShadow = true;
 				particleLight.add( pointLight );
 
@@ -206,7 +204,7 @@
 
 				//
 
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 1.25;
 
 				// EVENTS

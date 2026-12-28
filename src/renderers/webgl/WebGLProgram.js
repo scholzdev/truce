@@ -257,7 +257,7 @@ function includeReplacer( match, include ) {
 
 	if ( string === undefined ) {
 
-		throw new Error( 'THREE.WebGLProgram: Can not resolve #include <' + include + '>' );
+		throw new Error( 'TRUCE.WebGLProgram: Can not resolve #include <' + include + '>' );
 
 	}
 
@@ -371,7 +371,7 @@ function generateEnvMapBlendingDefine( parameters ) {
 
 function WebGLProgram( renderer, cacheKey, parameters, bindingStates ) {
 
-	// TODO Send this event to Three.js DevTools
+	// TODO Send this event to Truce DevTools
 	// log( 'WebGLProgram', cacheKey );
 
 	const gl = renderer.getContext();

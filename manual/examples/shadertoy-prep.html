@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Shadertoy Prep</title>
+    <title>Truce - Shadertoy Prep</title>
     <style>
     html, body {
         height: 100%;
@@ -23,21 +23,21 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 	renderer.autoClearColor = false;
 
-	const camera = new THREE.OrthographicCamera(
+	const camera = new TRUCE.OrthographicCamera(
 		- 1, // left
 		1, // right
 		1, // top
@@ -45,12 +45,12 @@ function main() {
 		- 1, // near,
 		1, // far
 	);
-	const scene = new THREE.Scene();
-	const plane = new THREE.PlaneGeometry( 2, 2 );
-	const material = new THREE.MeshBasicMaterial( {
+	const scene = new TRUCE.Scene();
+	const plane = new TRUCE.PlaneGeometry( 2, 2 );
+	const material = new TRUCE.MeshBasicMaterial( {
 		color: 'red',
 	} );
-	scene.add( new THREE.Mesh( plane, material ) );
+	scene.add( new TRUCE.Mesh( plane, material ) );
 
 	function resizeRendererToDisplaySize( renderer ) {
 

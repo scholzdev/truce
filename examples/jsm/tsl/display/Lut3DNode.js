@@ -5,7 +5,7 @@ import { nodeObject, Fn, float, uniform, vec3, vec4, mix } from 'truce/tsl';
  * A post processing node for color grading via lookup tables.
  *
  * @augments Node
- * @three_import import { lut3D } from 'truce/addons/tsl/display/Lut3DNode.js';
+ * @truce_import import { lut3D } from 'truce/addons/tsl/display/Lut3DNode.js';
  */
 class Lut3DNode extends Node {
 

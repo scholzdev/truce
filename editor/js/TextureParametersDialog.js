@@ -1,7 +1,7 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIButton, UICheckbox, UIDiv, UINumber, UIRow, UISelect, UIText } from './libs/ui.js';
-import { renderToCanvas } from './libs/ui.three.js';
+import { renderToCanvas } from './libs/ui.truce.js';
 
 class TextureParametersDialog {
 
@@ -72,18 +72,18 @@ class TextureParametersDialog {
 		form.add( createGroupHeading( this.strings.getKey( 'dialog/texture/group/mapping' ) ) );
 
 		this.mapping = new UISelect().setOptions( {
-			[ THREE.UVMapping ]: 'UV',
-			[ THREE.EquirectangularReflectionMapping ]: 'Equirectangular Reflection',
-			[ THREE.EquirectangularRefractionMapping ]: 'Equirectangular Refraction',
-			[ THREE.CubeReflectionMapping ]: 'Cube Reflection',
-			[ THREE.CubeRefractionMapping ]: 'Cube Refraction'
+			[ TRUCE.UVMapping ]: 'UV',
+			[ TRUCE.EquirectangularReflectionMapping ]: 'Equirectangular Reflection',
+			[ TRUCE.EquirectangularRefractionMapping ]: 'Equirectangular Refraction',
+			[ TRUCE.CubeReflectionMapping ]: 'Cube Reflection',
+			[ TRUCE.CubeRefractionMapping ]: 'Cube Refraction'
 		} ).setValue( texture.mapping ).onChange( updatePreview );
 		form.add( createRow( this.strings.getKey( 'dialog/texture/mapping' ), this.mapping ) );
 
 		const wrapOptions = {
-			[ THREE.RepeatWrapping ]: 'Repeat',
-			[ THREE.ClampToEdgeWrapping ]: 'Clamp To Edge',
-			[ THREE.MirroredRepeatWrapping ]: 'Mirrored Repeat'
+			[ TRUCE.RepeatWrapping ]: 'Repeat',
+			[ TRUCE.ClampToEdgeWrapping ]: 'Clamp To Edge',
+			[ TRUCE.MirroredRepeatWrapping ]: 'Mirrored Repeat'
 		};
 
 		this.wrapS = new UISelect().setOptions( wrapOptions ).setValue( texture.wrapS ).onChange( updatePreview );
@@ -97,18 +97,18 @@ class TextureParametersDialog {
 		form.add( createGroupHeading( this.strings.getKey( 'dialog/texture/group/filtering' ) ) );
 
 		this.minFilter = new UISelect().setOptions( {
-			[ THREE.NearestFilter ]: 'Nearest',
-			[ THREE.NearestMipmapNearestFilter ]: 'Nearest Mipmap Nearest',
-			[ THREE.NearestMipmapLinearFilter ]: 'Nearest Mipmap Linear',
-			[ THREE.LinearFilter ]: 'Linear',
-			[ THREE.LinearMipmapNearestFilter ]: 'Linear Mipmap Nearest',
-			[ THREE.LinearMipmapLinearFilter ]: 'Linear Mipmap Linear'
+			[ TRUCE.NearestFilter ]: 'Nearest',
+			[ TRUCE.NearestMipmapNearestFilter ]: 'Nearest Mipmap Nearest',
+			[ TRUCE.NearestMipmapLinearFilter ]: 'Nearest Mipmap Linear',
+			[ TRUCE.LinearFilter ]: 'Linear',
+			[ TRUCE.LinearMipmapNearestFilter ]: 'Linear Mipmap Nearest',
+			[ TRUCE.LinearMipmapLinearFilter ]: 'Linear Mipmap Linear'
 		} ).setValue( texture.minFilter ).onChange( updatePreview );
 		form.add( createRow( this.strings.getKey( 'dialog/texture/minFilter' ), this.minFilter ) );
 
 		this.magFilter = new UISelect().setOptions( {
-			[ THREE.NearestFilter ]: 'Nearest',
-			[ THREE.LinearFilter ]: 'Linear'
+			[ TRUCE.NearestFilter ]: 'Nearest',
+			[ TRUCE.LinearFilter ]: 'Linear'
 		} ).setValue( texture.magFilter ).onChange( updatePreview );
 		form.add( createRow( this.strings.getKey( 'dialog/texture/magFilter' ), this.magFilter ) );
 
@@ -131,7 +131,7 @@ class TextureParametersDialog {
 		this.centerY = new UINumber( texture.center.y ).setWidth( '60px' ).onChange( updatePreview );
 		form.add( createRow( this.strings.getKey( 'dialog/texture/center' ), this.centerX, this.centerY ) );
 
-		this.rotation = new UINumber( texture.rotation * THREE.MathUtils.RAD2DEG ).setStep( 10 ).setNudge( 0.1 ).setUnit( '°' ).setWidth( '60px' ).onChange( updatePreview );
+		this.rotation = new UINumber( texture.rotation * TRUCE.MathUtils.RAD2DEG ).setStep( 10 ).setNudge( 0.1 ).setUnit( '°' ).setWidth( '60px' ).onChange( updatePreview );
 		form.add( createRow( this.strings.getKey( 'dialog/texture/rotation' ), this.rotation ) );
 
 		// Color group
@@ -142,9 +142,9 @@ class TextureParametersDialog {
 		form.add( createRow( this.strings.getKey( 'dialog/texture/premultiplyAlpha' ), this.premultiplyAlpha ) );
 
 		this.colorSpace = new UISelect().setOptions( {
-			[ THREE.NoColorSpace ]: 'No Color Space',
-			[ THREE.SRGBColorSpace ]: 'sRGB',
-			[ THREE.LinearSRGBColorSpace ]: 'Linear sRGB'
+			[ TRUCE.NoColorSpace ]: 'No Color Space',
+			[ TRUCE.SRGBColorSpace ]: 'sRGB',
+			[ TRUCE.LinearSRGBColorSpace ]: 'Linear sRGB'
 		} ).setValue( texture.colorSpace ).onChange( updatePreview );
 		form.add( createRow( this.strings.getKey( 'dialog/texture/colorSpace' ), this.colorSpace ) );
 
@@ -199,7 +199,7 @@ class TextureParametersDialog {
 			offset: { x: this.offsetX.getValue(), y: this.offsetY.getValue() },
 			repeat: { x: this.repeatX.getValue(), y: this.repeatY.getValue() },
 			center: { x: this.centerX.getValue(), y: this.centerY.getValue() },
-			rotation: this.rotation.getValue() * THREE.MathUtils.DEG2RAD,
+			rotation: this.rotation.getValue() * TRUCE.MathUtils.DEG2RAD,
 			premultiplyAlpha: this.premultiplyAlpha.getValue(),
 			colorSpace: this.colorSpace.getValue()
 		};

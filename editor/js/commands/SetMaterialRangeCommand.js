@@ -4,7 +4,7 @@ class SetMaterialRangeCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} [object=null]
+	 * @param {TRUCE.Object3D|null} [object=null]
 	 * @param {string} [attributeName='']
 	 * @param {number} [newMinValue=-Infinity]
 	 * @param {number} [newMaxValue=Infinity]

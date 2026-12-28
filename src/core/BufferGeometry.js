@@ -51,7 +51,7 @@ function getNaNMessage( geometry ) {
 
 	const place = vertex < position.count ? `The vertex ${ vertex } of ${ describe( geometry ) } has a position with NaN` : `The morph targets of ${ describe( geometry ) } have positions with NaN`;
 
-	return `THREE.BufferGeometry: ${ place }, so its bounds can't be computed.`;
+	return `TRUCE.BufferGeometry: ${ place }, so its bounds can't be computed.`;
 
 }
 
@@ -61,7 +61,7 @@ function getNaNMessage( geometry ) {
  * within buffers, reducing the cost of passing all this data to the GPU.
  *
  * ```js
- * const geometry = new THREE.BufferGeometry();
+ * const geometry = new TRUCE.BufferGeometry();
  * // create a simple square shape. We duplicate the top left and bottom right
  * // vertices because each vertex needs to appear once per triangle.
  * const vertices = new Float32Array( [
@@ -74,9 +74,9 @@ function getNaNMessage( geometry ) {
  * 	-1.0, -1.0,  1.0  // v5
  * ] );
  * // itemSize = 3 because there are 3 values (components) per vertex
- * geometry.setAttribute( 'position', new THREE.BufferAttribute( vertices, 3 ) );
- * const material = new THREE.MeshBasicMaterial( { color: 0xff0000 } );
- * const mesh = new THREE.Mesh( geometry, material );
+ * geometry.setAttribute( 'position', new TRUCE.BufferAttribute( vertices, 3 ) );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xff0000 } );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * ```
  *
  * @augments EventDispatcher
@@ -652,7 +652,7 @@ class BufferGeometry extends EventDispatcher {
 
 			if ( points.length > positionAttribute.count ) {
 
-				throw new Error( `THREE.BufferGeometry: setFromPoints() got ${ points.length } points, but the geometry only has room for ${ positionAttribute.count }. Call dispose() and create a new geometry.` );
+				throw new Error( `TRUCE.BufferGeometry: setFromPoints() got ${ points.length } points, but the geometry only has room for ${ positionAttribute.count }. Call dispose() and create a new geometry.` );
 
 			}
 
@@ -685,7 +685,7 @@ class BufferGeometry extends EventDispatcher {
 
 		if ( position && position.isGLBufferAttribute ) {
 
-			throw new Error( `THREE.BufferGeometry: The bounding box of ${ describe( this ) } can't be computed, because its positions are a GLBufferAttribute. Set geometry.boundingBox instead.` );
+			throw new Error( `TRUCE.BufferGeometry: The bounding box of ${ describe( this ) } can't be computed, because its positions are a GLBufferAttribute. Set geometry.boundingBox instead.` );
 
 		}
 
@@ -757,7 +757,7 @@ class BufferGeometry extends EventDispatcher {
 
 		if ( position && position.isGLBufferAttribute ) {
 
-			throw new Error( `THREE.BufferGeometry: The bounding sphere of ${ describe( this ) } can't be computed, because its positions are a GLBufferAttribute. Set geometry.boundingSphere instead, for example to new Sphere( new Vector3(), Infinity ).` );
+			throw new Error( `TRUCE.BufferGeometry: The bounding sphere of ${ describe( this ) } can't be computed, because its positions are a GLBufferAttribute. Set geometry.boundingSphere instead, for example to new Sphere( new Vector3(), Infinity ).` );
 
 		}
 
@@ -882,7 +882,7 @@ class BufferGeometry extends EventDispatcher {
 			 attributes.normal === undefined ||
 			 attributes.uv === undefined ) {
 
-			throw new Error( `THREE.BufferGeometry: The tangents of ${ describe( this ) } can't be computed. This needs an index, and the attributes "position", "normal" and "uv".` );
+			throw new Error( `TRUCE.BufferGeometry: The tangents of ${ describe( this ) } can't be computed. This needs an index, and the attributes "position", "normal" and "uv".` );
 
 		}
 

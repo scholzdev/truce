@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Voxel Geometry - Textures</title>
+    <title>Truce - Voxel Geometry - Textures</title>
     <style>
     html, body {
         height: 100%;
@@ -23,14 +23,14 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 class VoxelWorld {
@@ -49,9 +49,9 @@ class VoxelWorld {
 	computeVoxelOffset( x, y, z ) {
 
 		const { cellSize, cellSliceSize } = this;
-		const voxelX = THREE.MathUtils.euclideanModulo( x, cellSize ) | 0;
-		const voxelY = THREE.MathUtils.euclideanModulo( y, cellSize ) | 0;
-		const voxelZ = THREE.MathUtils.euclideanModulo( z, cellSize ) | 0;
+		const voxelX = TRUCE.MathUtils.euclideanModulo( x, cellSize ) | 0;
+		const voxelY = TRUCE.MathUtils.euclideanModulo( y, cellSize ) | 0;
+		const voxelZ = TRUCE.MathUtils.euclideanModulo( z, cellSize ) | 0;
 		return voxelY * cellSliceSize +
            voxelZ * cellSize +
            voxelX;
@@ -238,7 +238,7 @@ VoxelWorld.faces = [
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const cellSize = 32;
 
@@ -246,21 +246,21 @@ function main() {
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 1000;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( - cellSize * .3, cellSize * .8, - cellSize * .3 );
 
 	const controls = new OrbitControls( camera, canvas );
 	controls.target.set( cellSize / 2, cellSize / 3, cellSize / 2 );
 	controls.update();
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'lightblue' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'lightblue' );
 
 	function addLight( x, y, z ) {
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( x, y, z );
 		scene.add( light );
 
@@ -269,11 +269,11 @@ function main() {
 	addLight( - 1, 2, 4 );
 	addLight( 1, - 1, - 2 );
 
-	const loader = new THREE.TextureLoader();
+	const loader = new TRUCE.TextureLoader();
 	const texture = loader.load( 'resources/images/minecraft/flourish-cc-by-nc-sa.png', render );
-	texture.magFilter = THREE.NearestFilter;
-	texture.minFilter = THREE.NearestFilter;
-	texture.colorSpace = THREE.SRGBColorSpace;
+	texture.magFilter = TRUCE.NearestFilter;
+	texture.minFilter = TRUCE.NearestFilter;
+	texture.colorSpace = TRUCE.SRGBColorSpace;
 
 	const tileSize = 16;
 	const tileTextureWidth = 256;
@@ -311,10 +311,10 @@ function main() {
 	}
 
 	const { positions, normals, uvs, indices } = world.generateGeometryDataForCell( 0, 0, 0 );
-	const geometry = new THREE.BufferGeometry();
-	const material = new THREE.MeshLambertMaterial( {
+	const geometry = new TRUCE.BufferGeometry();
+	const material = new TRUCE.MeshLambertMaterial( {
 		map: texture,
-		side: THREE.DoubleSide,
+		side: TRUCE.DoubleSide,
 		alphaTest: 0.1,
 		transparent: true,
 	} );
@@ -324,15 +324,15 @@ function main() {
 	const uvNumComponents = 2;
 	geometry.setAttribute(
 		'position',
-		new THREE.BufferAttribute( new Float32Array( positions ), positionNumComponents ) );
+		new TRUCE.BufferAttribute( new Float32Array( positions ), positionNumComponents ) );
 	geometry.setAttribute(
 		'normal',
-		new THREE.BufferAttribute( new Float32Array( normals ), normalNumComponents ) );
+		new TRUCE.BufferAttribute( new Float32Array( normals ), normalNumComponents ) );
 	geometry.setAttribute(
 		'uv',
-		new THREE.BufferAttribute( new Float32Array( uvs ), uvNumComponents ) );
+		new TRUCE.BufferAttribute( new Float32Array( uvs ), uvNumComponents ) );
 	geometry.setIndex( indices );
-	const mesh = new THREE.Mesh( geometry, material );
+	const mesh = new TRUCE.Mesh( geometry, material );
 	scene.add( mesh );
 
 	function resizeRendererToDisplaySize( renderer ) {

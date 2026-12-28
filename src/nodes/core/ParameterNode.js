@@ -49,7 +49,7 @@ class ParameterNode extends PropertyNode {
 
 		if ( struct === null ) {
 
-			throw new NodeError( `THREE.TSL: The parameter "${ this.name }" has no member "${ name }", because its type "${ type }" is not a struct.`, this.stackTrace );
+			throw new NodeError( `TRUCE.TSL: The parameter "${ this.name }" has no member "${ name }", because its type "${ type }" is not a struct.`, this.stackTrace );
 
 		}
 

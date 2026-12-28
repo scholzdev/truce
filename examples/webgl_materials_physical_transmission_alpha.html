@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>threejs webgl - materials - transmission - alpha</title>
+		<title>Truce webgl - materials - transmission - alpha</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="threejs webgl - materials - transmission - alpha">
+		<meta property="og:title" content="Truce webgl - materials - transmission - alpha">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_physical_transmission_alpha.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_physical_transmission_alpha.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 
 		<style>
@@ -52,12 +50,12 @@
 		</table>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">threejs</a> - transmission - alpha</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - transmission - alpha</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -65,7 +63,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -97,7 +95,7 @@
 				.setPath( 'textures/equirectangular/' )
 				.load( 'royal_esplanade_2k.hdr.jpg', function () {
 
-					hdrEquirect.mapping = THREE.EquirectangularReflectionMapping;
+					hdrEquirect.mapping = TRUCE.EquirectangularReflectionMapping;
 
 					new GLTFLoader()
 						.setPath( 'models/gltf/' )
@@ -110,7 +108,7 @@
 									mesh = child;
 									material = mesh.material;
 
-									const color = new THREE.Color();
+									const color = new TRUCE.Color();
 
 									params.color = color.copy( mesh.material.color ).getHex();
 									params.roughness = mesh.material.roughness;
@@ -143,22 +141,22 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true, alpha: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true, alpha: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.shadowMap.enabled = true;
 				document.body.appendChild( renderer.domElement );
 
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = params.exposure;
 
 				// accommodate CSS table
 				renderer.domElement.style.position = 'absolute';
 				renderer.domElement.style.top = 0;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 2000 );
 				camera.position.set( - 5, 0.5, 0 );
 
 				const controls = new OrbitControls( camera, renderer.domElement );

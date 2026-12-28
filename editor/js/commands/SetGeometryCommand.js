@@ -5,8 +5,8 @@ class SetGeometryCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} [object=null]
-	 * @param {THREE.Geometry|null} [newGeometry=null]
+	 * @param {TRUCE.Object3D|null} [object=null]
+	 * @param {TRUCE.Geometry|null} [newGeometry=null]
 	 * @constructor
 	 */
 	constructor( editor, object = null, newGeometry = null ) {

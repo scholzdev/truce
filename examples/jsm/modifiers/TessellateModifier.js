@@ -15,7 +15,7 @@ import {
  * geometry = modifier.modify( geometry );
  * ```
  *
- * @three_import import { TessellateModifier } from 'truce/addons/modifiers/TessellateModifier.js';
+ * @truce_import import { TessellateModifier } from 'truce/addons/modifiers/TessellateModifier.js';
  */
 class TessellateModifier {
 

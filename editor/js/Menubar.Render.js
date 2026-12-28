@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIPanel, UIRow, UIButton, UIInteger, UISelect, UIText } from './libs/ui.js';
 
@@ -199,7 +199,7 @@ class RenderImageDialog {
 
 			//
 
-			const loader = new THREE.ObjectLoader();
+			const loader = new TRUCE.ObjectLoader();
 
 			const camera = await loader.parseAsync( json.camera );
 
@@ -223,7 +223,7 @@ class RenderImageDialog {
 
 			const scene = await loader.parseAsync( json.scene );
 
-			const renderer = new THREE.WebGLRenderer( { antialias: true, reversedDepthBuffer: true } );
+			const renderer = new TRUCE.WebGLRenderer( { antialias: true, reversedDepthBuffer: true } );
 			renderer.setSize( imageWidth.getValue(), imageHeight.getValue() );
 			renderer.setClearColor( editor.viewportColor );
 

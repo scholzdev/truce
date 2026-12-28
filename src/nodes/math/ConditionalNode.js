@@ -3,7 +3,7 @@ import { property } from '../core/PropertyNode.js';
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
 import NodeError from '../core/NodeError.js';
 
-const _returnError = 'THREE.TSL: An If() can only return a value if its Fn() has a layout. Assign the value to a variable that the Fn() returns instead.';
+const _returnError = 'TRUCE.TSL: An If() can only return a value if its Fn() has a layout. Assign the value to a variable that the Fn() returns instead.';
 
 /**
  * Represents a logical `if/else` statement. Can be used as an alternative

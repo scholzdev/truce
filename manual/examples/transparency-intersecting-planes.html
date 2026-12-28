@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Transparency - Intersecting Planes</title>
+    <title>Truce - Transparency - Intersecting Planes</title>
     <style>
     html, body {
         height: 100%;
@@ -23,40 +23,40 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 75;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 25;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( 0.5, 1, 0.5 );
 
 	const controls = new OrbitControls( camera, canvas );
 	controls.target.set( 0, 0, 0 );
 	controls.update();
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'white' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'white' );
 
 	function addLight( x, y, z ) {
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( x, y, z );
 		scene.add( light );
 
@@ -67,31 +67,31 @@ function main() {
 
 	const planeWidth = 1;
 	const planeHeight = 1;
-	const geometry = new THREE.PlaneGeometry( planeWidth, planeHeight );
+	const geometry = new TRUCE.PlaneGeometry( planeWidth, planeHeight );
 
-	const loader = new THREE.TextureLoader();
+	const loader = new TRUCE.TextureLoader();
 
 	function makeInstance( geometry, color, rotY, url ) {
 
 		const texture = loader.load( url, render );
-		texture.colorSpace = THREE.SRGBColorSpace;
-		const material = new THREE.MeshPhongMaterial( {
+		texture.colorSpace = TRUCE.SRGBColorSpace;
+		const material = new TRUCE.MeshPhongMaterial( {
 			color,
 			map: texture,
 			opacity: 0.5,
 			transparent: true,
-			side: THREE.DoubleSide,
+			side: TRUCE.DoubleSide,
 		} );
 
-		const mesh = new THREE.Mesh( geometry, material );
+		const mesh = new TRUCE.Mesh( geometry, material );
 		scene.add( mesh );
 
 		mesh.rotation.y = rotY;
 
 	}
 
-	makeInstance( geometry, 'pink', 0, 'resources/images/happyface.png' ); /* threejs.org: url */
-	makeInstance( geometry, 'lightblue', Math.PI * 0.5, 'resources/images/hmmmface.png' ); /* threejs.org: url */
+	makeInstance( geometry, 'pink', 0, 'resources/images/happyface.png' ); /* Truce.org: url */
+	makeInstance( geometry, 'lightblue', Math.PI * 0.5, 'resources/images/hmmmface.png' ); /* Truce.org: url */
 
 	function resizeRendererToDisplaySize( renderer ) {
 

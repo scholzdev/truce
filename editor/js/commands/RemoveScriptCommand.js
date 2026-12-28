@@ -4,7 +4,7 @@ class RemoveScriptCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} [object=null]
+	 * @param {TRUCE.Object3D|null} [object=null]
 	 * @param {string} [script='']
 	 * @constructor
 	 */

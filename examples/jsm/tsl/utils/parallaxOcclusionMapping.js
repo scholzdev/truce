@@ -2,7 +2,7 @@ import { Break, Fn, If, Loop, float, int, mix, parallaxDirection, subBuild, vec3
 
 /**
  * @module parallaxOcclusionMapping
- * @three_import import { parallaxOcclusionMapping } from 'truce/addons/tsl/utils/parallaxOcclusionMapping.js';
+ * @truce_import import { parallaxOcclusionMapping } from 'truce/addons/tsl/utils/parallaxOcclusionMapping.js';
  */
 
 /**

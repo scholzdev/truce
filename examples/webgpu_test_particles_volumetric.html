@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - volumetric particles test</title>
+		<title>Truce webgpu - volumetric particles test</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - volumetric particles test">
+		<meta property="og:title" content="Truce webgpu - volumetric particles test">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_test_particles_volumetric.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_test_particles_volumetric.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			.label {
@@ -27,10 +25,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Volumetric Particles Test</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Volumetric Particles Test</span>
 			</div>
 
 			<small>Variations of the materials, the motion and the emission. Select one in the settings to adjust it.</small>
@@ -39,9 +37,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -49,7 +47,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, If, atan, color, cos, cross, dot, exp, float, fract, fwidth, length, max, min, mix, normalWorldGeometry, normalize, output, pass, positionWorld, saturate, select, sin, smoothstep, sqrt, time, uniform, vec3, vec4 } from 'truce/tsl';
 
 			import { volumetricParticlesPass } from 'truce/addons/tsl/display/VolumetricParticlesPassNode.js';
@@ -168,7 +166,7 @@
 					smoke.material.valueNode = Fn( ( { age, data } ) => max( age, data.x ) );
 					smoke.material.radiusNode = Fn( ( { age, seed, data } ) => mix( 0.15, 0.6, sqrt( age ) ).mul( seed.mul( 0.7 ).add( 0.65 ) ).mul( data.x.mul( - 0.7 ).add( 1 ) ) );
 					smoke.material.densityNode = Fn( ( { age } ) => smoothstep( 0.01, 0.15, age ).mul( age.oneMinus().pow( 1.5 ) ) );
-					smoke.bounds.set( new THREE.Vector3( 0, 2.3, 0 ), 3.6 );
+					smoke.bounds.set( new TRUCE.Vector3( 0, 2.3, 0 ), 3.6 );
 					smoke.emitRate = 0;
 
 					// the fireball, it cools down to smoke
@@ -194,7 +192,7 @@
 
 					// the flash lights the smoke from the inside. It is always part of the scene, as the shaders depend on the number of lights
 
-					smoke.userData.flash = new THREE.PointLight( 0xff8a3c, 0, 8 );
+					smoke.userData.flash = new TRUCE.PointLight( 0xff8a3c, 0, 8 );
 					scene.add( smoke.userData.flash );
 
 					return smoke;
@@ -210,12 +208,12 @@
 					// the billows blur while the smoke spreads
 
 					const { material } = smoke;
-					const blur = THREE.MathUtils.smoothstep( time, 0.4, 2.2 );
+					const blur = TRUCE.MathUtils.smoothstep( time, 0.4, 2.2 );
 
-					material.softness = THREE.MathUtils.lerp( 1.6, 2.8, blur );
-					material.erosion = THREE.MathUtils.lerp( 0.7, 0.4, blur );
-					material.roughness = THREE.MathUtils.lerp( 1, 0.3, blur );
-					material.relief = THREE.MathUtils.lerp( 0.8, 0.5, blur );
+					material.softness = TRUCE.MathUtils.lerp( 1.6, 2.8, blur );
+					material.erosion = TRUCE.MathUtils.lerp( 0.7, 0.4, blur );
+					material.roughness = TRUCE.MathUtils.lerp( 1, 0.3, blur );
+					material.relief = TRUCE.MathUtils.lerp( 0.8, 0.5, blur );
 
 				}, period: 5, onPeriod: ( smoke ) => {
 
@@ -255,7 +253,7 @@
 
 					// the axis of the funnel sways, this only moves the particles where they are rendered
 
-					const origin = uniform( new THREE.Vector3() ).onRenderUpdate( ( frame, self ) => smoke.getWorldPosition( self.value ) );
+					const origin = uniform( new TRUCE.Vector3() ).onRenderUpdate( ( frame, self ) => smoke.getWorldPosition( self.value ) );
 					const getSway = ( height ) => vec3( sin( height.mul( 1.7 ).sub( time.mul( 1.5 ) ) ), 0, cos( height.mul( 1.3 ).sub( time.mul( 1.1 ) ) ) ).mul( height ).mul( 0.07 );
 
 					smoke.material.positionNode = Fn( ( { position } ) => position.add( getSway( position.y.sub( origin.y ) ) ) );
@@ -321,7 +319,7 @@
 				'Ground fog': { info: 'updateNode', create: () => {
 
 					const fog = createSmoke( { color: 0xdfe8f0, density: 1.6, softness: 1.6 } );
-					fog.bounds.set( new THREE.Vector3( 0, 0.2, 0 ), 2.2 );
+					fog.bounds.set( new TRUCE.Vector3( 0, 0.2, 0 ), 2.2 );
 					fog.emitRate = 320;
 					fog.material.emitNode = emitFromDisc( 0.3, 0.4, 3.2 );
 					fog.material.radiusNode = Fn( ( { age } ) => mix( 0.14, 0.38, age ) );
@@ -348,7 +346,7 @@
 					// a thin layer around the pedestal. It has few details, and they barely rise
 
 					const mist = createSmoke( { color: 0xd5dde6, density: 0.2, detail: 0.4, detailScale: 0.5, detailSpeed: 0.12, roughness: 0.4, softness: 4, erosion: 0.3, relief: 0.1 } );
-					mist.bounds.set( new THREE.Vector3( 0, 0, 0 ), 2.5 );
+					mist.bounds.set( new TRUCE.Vector3( 0, 0, 0 ), 2.5 );
 					mist.emitRate = 150;
 
 					mist.material.emitNode = Fn( ( { position, velocity, life, random } ) => {
@@ -381,7 +379,7 @@
 				'Trail': { info: 'moving object', create: () => {
 
 					const smoke = createSmoke( { color: 0x66c0ff, density: 3 } );
-					smoke.bounds.set( new THREE.Vector3( 0, 0.2, 0 ), 2.3 );
+					smoke.bounds.set( new TRUCE.Vector3( 0, 0.2, 0 ), 2.3 );
 					smoke.emitRate = 500;
 					smoke.material.emitNode = emitFromSphere( 0.05, 0.2, 1.6 );
 					smoke.material.updateNode = drift( 0.25, 0.4 );
@@ -401,7 +399,7 @@
 			let sun, pointLight, smokePass;
 
 			const items = []; // { name, group, particles, variation, defaults, time }
-			const center = new THREE.Vector3();
+			const center = new TRUCE.Vector3();
 
 			const params = {
 				view: ALL,
@@ -427,23 +425,23 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( - 8.8, 4.1, 18.7 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				const environment = await new UltraHDRLoader().loadAsync( 'textures/equirectangular/moonless_golf_2k.hdr.jpg' );
-				environment.mapping = THREE.EquirectangularReflectionMapping;
+				environment.mapping = TRUCE.EquirectangularReflectionMapping;
 
 				scene.environment = environment;
 				scene.environmentIntensity = 0.5;
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				// lights
 
-				sun = new THREE.DirectionalLight( 0xffffff, 3 );
+				sun = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				sun.position.set( 8, 12, 5 );
 				sun.castShadow = true;
 				sun.shadow.mapSize.set( 2048, 2048 );
@@ -453,8 +451,8 @@
 				sun.shadow.normalBias = 0.03;
 				scene.add( sun );
 
-				pointLight = new THREE.PointLight( 0x4aa8ff, 30 );
-				pointLight.add( new THREE.Mesh( new THREE.SphereGeometry( 0.08 ), new THREE.MeshBasicNodeMaterial( { color: 0xbfe2ff } ) ) );
+				pointLight = new TRUCE.PointLight( 0x4aa8ff, 30 );
+				pointLight.add( new TRUCE.Mesh( new TRUCE.SphereGeometry( 0.08 ), new TRUCE.MeshBasicNodeMaterial( { color: 0xbfe2ff } ) ) );
 				pointLight.zLayer = 0;
 				scene.add( pointLight );
 
@@ -466,10 +464,10 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: false } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: false } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.shadowMap.enabled = true;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
@@ -491,7 +489,7 @@
 
 				sun.colorNode = smokePass.getTransmittance(); // the volumes shadow the floor
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputNode = vec4( scenePass.rgb.mul( smokePass.a.oneMinus() ).add( smokePass.rgb ), 1 );
 
 				// controls
@@ -525,7 +523,7 @@
 				const particles = new VolumetricParticles( material );
 				particles.maxCount = maxCount;
 				particles.emitRate = emitRate;
-				particles.bounds.set( new THREE.Vector3( 0, 1.5, 0 ), 1.9 );
+				particles.bounds.set( new TRUCE.Vector3( 0, 1.5, 0 ), 1.9 );
 
 				return particles;
 
@@ -699,7 +697,7 @@
 
 				};
 
-				const material = new THREE.MeshStandardNodeMaterial( { roughness: 0.85 } );
+				const material = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.85 } );
 
 				material.colorNode = Fn( () => {
 
@@ -716,7 +714,7 @@
 
 				material.outputNode = mix( output, vec4( horizonColor, 1 ), smoothstep( 9, 30, length( positionWorld.xz ) ) );
 
-				const floor = new THREE.Mesh( new THREE.CircleGeometry( 60, 64 ), material );
+				const floor = new TRUCE.Mesh( new TRUCE.CircleGeometry( 60, 64 ), material );
 				floor.rotation.x = - Math.PI / 2;
 				floor.receiveShadow = true;
 				floor.zLayer = 0;
@@ -728,8 +726,8 @@
 
 			function createItems() {
 
-				const pedestalGeometry = new THREE.CylinderGeometry( PEDESTAL_RADIUS, PEDESTAL_RADIUS * 1.05, PEDESTAL_HEIGHT, 48 );
-				const pedestalMaterial = new THREE.MeshStandardNodeMaterial( { color: 0x8a8d92, roughness: 0.7 } );
+				const pedestalGeometry = new TRUCE.CylinderGeometry( PEDESTAL_RADIUS, PEDESTAL_RADIUS * 1.05, PEDESTAL_HEIGHT, 48 );
+				const pedestalMaterial = new TRUCE.MeshStandardNodeMaterial( { color: 0x8a8d92, roughness: 0.7 } );
 
 				const names = Object.keys( variations );
 				const rows = Math.ceil( names.length / COLUMNS );
@@ -738,13 +736,13 @@
 
 					const variation = variations[ name ];
 
-					const group = new THREE.Group();
+					const group = new TRUCE.Group();
 					group.position.x = ( i % COLUMNS - ( COLUMNS - 1 ) / 2 ) * SPACING;
 					group.position.z = ( Math.floor( i / COLUMNS ) - ( rows - 1 ) / 2 ) * SPACING;
 					group.zLayer = 0;
 					scene.add( group );
 
-					const pedestal = new THREE.Mesh( pedestalGeometry, pedestalMaterial );
+					const pedestal = new TRUCE.Mesh( pedestalGeometry, pedestalMaterial );
 					pedestal.position.y = PEDESTAL_HEIGHT / 2;
 					pedestal.castShadow = true;
 					pedestal.receiveShadow = true;

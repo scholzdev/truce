@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - instancing - scatter</title>
+		<title>Truce webgl - instancing - scatter</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - instancing - scatter">
+		<meta property="og:title" content="Truce webgl - instancing - scatter">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_instancing_scatter.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_instancing_scatter.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -22,7 +20,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { MeshSurfaceSampler } from 'truce/addons/math/MeshSurfaceSampler.js';
 			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
@@ -49,16 +47,16 @@
 			const count = api.count;
 			const ages = new Float32Array( count );
 			const scales = new Float32Array( count );
-			const dummy = new THREE.Object3D();
+			const dummy = new TRUCE.Object3D();
 
-			const _position = new THREE.Vector3();
-			const _normal = new THREE.Vector3();
-			const _scale = new THREE.Vector3();
+			const _position = new TRUCE.Vector3();
+			const _normal = new TRUCE.Vector3();
+			const _scale = new TRUCE.Vector3();
 
-			// let surfaceGeometry = new THREE.BoxGeometry( 10, 10, 10 ).toNonIndexed();
-			const surfaceGeometry = new THREE.TorusKnotGeometry( 10, 3, 100, 16 ).toNonIndexed();
-			const surfaceMaterial = new THREE.MeshLambertMaterial( { color: api.surfaceColor, wireframe: false } );
-			const surface = new THREE.Mesh( surfaceGeometry, surfaceMaterial );
+			// let surfaceGeometry = new TRUCE.BoxGeometry( 10, 10, 10 ).toNonIndexed();
+			const surfaceGeometry = new TRUCE.TorusKnotGeometry( 10, 3, 100, 16 ).toNonIndexed();
+			const surfaceMaterial = new TRUCE.MeshLambertMaterial( { color: api.surfaceColor, wireframe: false } );
+			const surface = new TRUCE.Mesh( surfaceGeometry, surfaceMaterial );
 
 			// Source: https://gist.github.com/gre/1650294
 			const easeOutCubic = function ( t ) {
@@ -85,9 +83,9 @@
 				stemGeometry = _stemMesh.geometry.clone();
 				blossomGeometry = _blossomMesh.geometry.clone();
 
-				const defaultTransform = new THREE.Matrix4()
+				const defaultTransform = new TRUCE.Matrix4()
 					.makeRotationX( Math.PI )
-					.multiply( new THREE.Matrix4().makeScale( 7, 7, 7 ) );
+					.multiply( new TRUCE.Matrix4().makeScale( 7, 7, 7 ) );
 
 				stemGeometry.applyMatrix4( defaultTransform );
 				blossomGeometry.applyMatrix4( defaultTransform );
@@ -95,11 +93,11 @@
 				stemMaterial = _stemMesh.material;
 				blossomMaterial = _blossomMesh.material;
 
-				stemMesh = new THREE.InstancedMesh( stemGeometry, stemMaterial, count );
-				blossomMesh = new THREE.InstancedMesh( blossomGeometry, blossomMaterial, count );
+				stemMesh = new TRUCE.InstancedMesh( stemGeometry, stemMaterial, count );
+				blossomMesh = new TRUCE.InstancedMesh( blossomGeometry, blossomMaterial, count );
 
 				// Assign random colors to the blossoms.
-				const color = new THREE.Color();
+				const color = new TRUCE.Color();
 				const blossomPalette = [ 0xF20587, 0xF2D479, 0xF2C879, 0xF2B077, 0xF24405 ];
 
 				for ( let i = 0; i < count; i ++ ) {
@@ -110,8 +108,8 @@
 				}
 
 				// Instance matrices will be updated every frame.
-				stemMesh.instanceMatrix.setUsage( THREE.DynamicDrawUsage );
-				blossomMesh.instanceMatrix.setUsage( THREE.DynamicDrawUsage );
+				stemMesh.instanceMatrix.setUsage( TRUCE.DynamicDrawUsage );
+				blossomMesh.instanceMatrix.setUsage( TRUCE.DynamicDrawUsage );
 
 				resample();
 
@@ -121,20 +119,20 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 25, 25, 25 );
 				camera.lookAt( 0, 0, 0 );
 
 				//
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( api.backgroundColor );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( api.backgroundColor );
 
-				const pointLight = new THREE.PointLight( 0xAA8899, 2.5, 0, 0 );
+				const pointLight = new TRUCE.PointLight( 0xAA8899, 2.5, 0, 0 );
 				pointLight.position.set( 50, - 25, 75 );
 				scene.add( pointLight );
 
-				scene.add( new THREE.AmbientLight( 0xffffff, 3 ) );
+				scene.add( new TRUCE.AmbientLight( 0xffffff, 3 ) );
 
 				//
 
@@ -170,7 +168,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

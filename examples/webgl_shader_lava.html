@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - shaders [lava]</title>
+		<title>Truce webgl - materials - shaders [lava]</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - shaders [lava]">
+		<meta property="og:title" content="Truce webgl - materials - shaders [lava]">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_shader_lava.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_shader_lava.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - shader material demo. featuring lava shader by <a href="https://irrlicht.sourceforge.net/phpBB2/viewtopic.php?t=21057" target="_blank" rel="noopener">TheGameMaker</a></div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - shader material demo. featuring lava shader by <a href="https://irrlicht.sourceforge.net/phpBB2/viewtopic.php?t=21057" target="_blank" rel="noopener">TheGameMaker</a></div>
 
 		<script id="fragmentShader" type="x-shader/x-fragment">
 
@@ -81,7 +79,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -89,7 +87,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
 			import { RenderPass } from 'truce/addons/postprocessing/RenderPass.js';
@@ -106,30 +104,30 @@
 
 				const container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 1, 3000 );
+				camera = new TRUCE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 1, 3000 );
 				camera.position.z = 4;
 
-				const scene = new THREE.Scene();
+				const scene = new TRUCE.Scene();
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				const cloudTexture = textureLoader.load( 'textures/lava/cloud.png' );
 				const lavaTexture = textureLoader.load( 'textures/lava/lavatile.jpg' );
 
-				lavaTexture.colorSpace = THREE.SRGBColorSpace;
+				lavaTexture.colorSpace = TRUCE.SRGBColorSpace;
 
-				cloudTexture.wrapS = cloudTexture.wrapT = THREE.RepeatWrapping;
-				lavaTexture.wrapS = lavaTexture.wrapT = THREE.RepeatWrapping;
+				cloudTexture.wrapS = cloudTexture.wrapT = TRUCE.RepeatWrapping;
+				lavaTexture.wrapS = lavaTexture.wrapT = TRUCE.RepeatWrapping;
 
 				uniforms = {
 
 					'fogDensity': { value: 0.45 },
-					'fogColor': { value: new THREE.Vector3( 0, 0, 0 ) },
+					'fogColor': { value: new TRUCE.Vector3( 0, 0, 0 ) },
 					'time': { value: 1.0 },
-					'uvScale': { value: new THREE.Vector2( 3.0, 1.0 ) },
+					'uvScale': { value: new TRUCE.Vector2( 3.0, 1.0 ) },
 					'texture1': { value: cloudTexture },
 					'texture2': { value: lavaTexture }
 
@@ -137,7 +135,7 @@
 
 				const size = 0.65;
 
-				const material = new THREE.ShaderMaterial( {
+				const material = new TRUCE.ShaderMaterial( {
 
 					uniforms: uniforms,
 					vertexShader: document.getElementById( 'vertexShader' ).textContent,
@@ -145,13 +143,13 @@
 
 				} );
 
-				mesh = new THREE.Mesh( new THREE.TorusGeometry( size, 0.3, 30, 30 ), material );
+				mesh = new TRUCE.Mesh( new TRUCE.TorusGeometry( size, 0.3, 30, 30 ), material );
 				mesh.rotation.x = 0.3;
 				scene.add( mesh );
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

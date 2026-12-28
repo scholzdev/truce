@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js WebGL 2 - buffergeometry - attributes - none</title>
+		<title>Truce WebGL 2 - buffergeometry - attributes - none</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js WebGL 2 - buffergeometry - attributes - none">
+		<meta property="og:title" content="Truce WebGL 2 - buffergeometry - attributes - none">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_buffergeometry_attributes_none.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_buffergeometry_attributes_none.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> WebGL 2 - buffergeometry - attributes - none</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> WebGL 2 - buffergeometry - attributes - none</div>
 
 		<script id="vertexShader" type="x-shader/x-vertex">
 
@@ -87,7 +85,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -95,7 +93,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			let camera, scene, renderer, mesh;
 
@@ -103,12 +101,12 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 3500 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 3500 );
 				camera.position.z = 4;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x050505 );
-				scene.fog = new THREE.Fog( 0x050505, 2000, 3500 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x050505 );
+				scene.fog = new TRUCE.Fog( 0x050505, 2000, 3500 );
 
 				// geometry
 
@@ -116,30 +114,30 @@
 				const vertexCountPerTriangle = 3;
 				const vertexCount = triangleCount * vertexCountPerTriangle;
 
-				const geometry = new THREE.BufferGeometry();
+				const geometry = new TRUCE.BufferGeometry();
 				geometry.setDrawRange( 0, vertexCount );
 
 				// material
 
-				const material = new THREE.RawShaderMaterial( {
+				const material = new TRUCE.RawShaderMaterial( {
 					uniforms: {
 						seed: { value: 42 },
 					},
 					vertexShader: document.getElementById( 'vertexShader' ).textContent,
 					fragmentShader: document.getElementById( 'fragmentShader' ).textContent,
-					side: THREE.DoubleSide,
-					glslVersion: THREE.GLSL3
+					side: TRUCE.DoubleSide,
+					glslVersion: TRUCE.GLSL3
 				} );
 
 				// mesh
 
-				mesh = new THREE.Mesh( geometry, material );
+				mesh = new TRUCE.Mesh( geometry, material );
 				mesh.frustumCulled = false;
 				scene.add( mesh );
 
 				// renderer
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

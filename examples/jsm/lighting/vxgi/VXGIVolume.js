@@ -79,7 +79,7 @@ class MipStorageTexture3DNode extends StorageTexture3DNode {
  *
  * Note: This class can only be used with `WebGPURenderer` and a WebGPU backend.
  *
- * @three_import import { VXGIVolume } from 'truce/addons/lighting/vxgi/VXGIVolume.js';
+ * @truce_import import { VXGIVolume } from 'truce/addons/lighting/vxgi/VXGIVolume.js';
  */
 class VXGIVolume {
 

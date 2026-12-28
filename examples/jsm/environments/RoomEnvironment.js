@@ -21,14 +21,14 @@ import {
  *
  * ```js
  * const environment = new RoomEnvironment();
- * const pmremGenerator = new THREE.PMREMGenerator( renderer );
+ * const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
  *
  * const envMap = pmremGenerator.fromScene( environment ).texture;
  * scene.environment = envMap;
  * ```
  *
  * @augments Scene
- * @three_import import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
+ * @truce_import import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
  */
 class RoomEnvironment extends Scene {
 

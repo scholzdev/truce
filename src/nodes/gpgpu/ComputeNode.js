@@ -246,7 +246,7 @@ export const computeKernel = ( node, workgroupSize = [ 64 ] ) => {
 
 	if ( workgroupSize.length === 0 || workgroupSize.length > 3 ) {
 
-		throw new NodeError( `THREE.TSL: The workgroupSize of a compute shader must have 1, 2 or 3 elements, but it has ${ workgroupSize.length }.`, new StackTrace() );
+		throw new NodeError( `TRUCE.TSL: The workgroupSize of a compute shader must have 1, 2 or 3 elements, but it has ${ workgroupSize.length }.`, new StackTrace() );
 
 	}
 
@@ -256,7 +256,7 @@ export const computeKernel = ( node, workgroupSize = [ 64 ] ) => {
 
 		if ( typeof val !== 'number' || val <= 0 || ! Number.isInteger( val ) ) {
 
-			throw new NodeError( `THREE.TSL: The elements of the workgroupSize of a compute shader must be positive integers, but one of [ ${ workgroupSize.join( ', ' ) } ] is not.`, new StackTrace() );
+			throw new NodeError( `TRUCE.TSL: The elements of the workgroupSize of a compute shader must be positive integers, but one of [ ${ workgroupSize.join( ', ' ) } ] is not.`, new StackTrace() );
 
 		}
 

@@ -8,7 +8,7 @@
  * ```
  *
  * @hideconstructor
- * @three_import import { VRButton } from 'truce/addons/webxr/VRButton.js';
+ * @truce_import import { VRButton } from 'truce/addons/webxr/VRButton.js';
  */
 class VRButton {
 

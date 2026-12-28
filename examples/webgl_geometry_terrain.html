@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - geometry - terrain + fog</title>
+		<title>Truce webgl - geometry - terrain + fog</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - geometry - terrain + fog">
+		<meta property="og:title" content="Truce webgl - geometry - terrain + fog">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_geometry_terrain.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_geometry_terrain.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,12 +20,12 @@
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl terrain + fog demo <br />(left click: forward, right click: backward)</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl terrain + fog demo <br />(left click: forward, right click: backward)</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -47,7 +45,7 @@
 			let mesh, texture;
 
 			const worldWidth = 256, worldDepth = 256;
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			init();
@@ -56,18 +54,18 @@
 
 				container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 10000 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xefd1b5 );
-				scene.fog = new THREE.FogExp2( 0xefd1b5, 0.0025 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xefd1b5 );
+				scene.fog = new TRUCE.FogExp2( 0xefd1b5, 0.0025 );
 
 				const data = generateHeight( worldWidth, worldDepth );
 
 				camera.position.set( 100, 800, - 800 );
 				camera.lookAt( - 100, 810, - 800 );
 
-				const geometry = new THREE.PlaneGeometry( 7500, 7500, worldWidth - 1, worldDepth - 1 );
+				const geometry = new TRUCE.PlaneGeometry( 7500, 7500, worldWidth - 1, worldDepth - 1 );
 				geometry.rotateX( - Math.PI / 2 );
 
 				const vertices = geometry.attributes.position.array;
@@ -78,15 +76,15 @@
 
 				}
 
-				texture = new THREE.CanvasTexture( generateTexture( data, worldWidth, worldDepth ) );
-				texture.wrapS = THREE.ClampToEdgeWrapping;
-				texture.wrapT = THREE.ClampToEdgeWrapping;
-				texture.colorSpace = THREE.SRGBColorSpace;
+				texture = new TRUCE.CanvasTexture( generateTexture( data, worldWidth, worldDepth ) );
+				texture.wrapS = TRUCE.ClampToEdgeWrapping;
+				texture.wrapT = TRUCE.ClampToEdgeWrapping;
+				texture.colorSpace = TRUCE.SRGBColorSpace;
 
-				mesh = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { map: texture } ) );
+				mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshBasicMaterial( { map: texture } ) );
 				scene.add( mesh );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -151,9 +149,9 @@
 
 				let context, image, imageData, shade;
 
-				const vector3 = new THREE.Vector3( 0, 0, 0 );
+				const vector3 = new TRUCE.Vector3( 0, 0, 0 );
 
-				const sun = new THREE.Vector3( 1, 1, 1 );
+				const sun = new TRUCE.Vector3( 1, 1, 1 );
 				sun.normalize();
 
 				const canvas = document.createElement( 'canvas' );

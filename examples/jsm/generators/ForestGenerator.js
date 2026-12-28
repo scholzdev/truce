@@ -33,7 +33,7 @@ class ForestGenerator {
 
 		this.parameters = Object.assign( {}, ForestGenerator.defaults, parameters );
 
-		// stochastic distance cull ( THREE.Fog-style near / far ): drawn within `from`, gone
+		// stochastic distance cull ( TRUCE.Fog-style near / far ): drawn within `from`, gone
 		// past `to`, the band between thinned by a baked random. live-tunable uniforms.
 		this.from = uniform( this.parameters.from );
 		this.to = uniform( this.parameters.to );
@@ -176,7 +176,7 @@ ForestGenerator.defaults = {
 	densityFrequency: 0.012, // patch / clearing scale ( world units )
 	minScale: 0.7,
 	maxScale: 1.8,
-	from: 300, // distance ( like THREE.Fog ) within which every tree is drawn...
+	from: 300, // distance ( like TRUCE.Fog ) within which every tree is drawn...
 	to: 620, // ...past which none are; the band between thins out stochastically
 	castShadow: false // whether the canopy casts + receives shadows ( 500k casters is a real cost — opt in )
 };

@@ -42,7 +42,7 @@ class LwLight extends Object3D {
  * use {@link CSM} instead.
  *
  * @augments ShadowBaseNode
- * @three_import import { CSMShadowNode } from 'truce/addons/csm/CSMShadowNode.js';
+ * @truce_import import { CSMShadowNode } from 'truce/addons/csm/CSMShadowNode.js';
  */
 class CSMShadowNode extends ShadowBaseNode {
 

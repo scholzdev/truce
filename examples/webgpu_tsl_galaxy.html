@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - galaxy</title>
+		<title>Truce webgpu - galaxy</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - galaxy">
+		<meta property="og:title" content="Truce webgpu - galaxy">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_tsl_galaxy.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_tsl_galaxy.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Galaxy</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Galaxy</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { color, cos, float, mix, range, sin, time, uniform, uv, vec3, vec4, TWO_PI } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -50,17 +48,17 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 4, 2, 5 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x201919 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x201919 );
 
 				// galaxy
 
-				const material = new THREE.SpriteNodeMaterial( {
+				const material = new TRUCE.SpriteNodeMaterial( {
 					depthWrite: false,
-					blending: THREE.AdditiveBlending
+					blending: TRUCE.AdditiveBlending
 				} );
 
 				const size = uniform( 0.08 );
@@ -89,13 +87,13 @@
 				const alpha = float( 0.1 ).div( uv().sub( 0.5 ).length() ).sub( 0.2 );
 				material.colorNode = vec4( colorFinal, alpha );
 
-				const mesh = new THREE.InstancedMesh( new THREE.PlaneGeometry( 1, 1 ), material, 20000 );
+				const mesh = new TRUCE.InstancedMesh( new TRUCE.PlaneGeometry( 1, 1 ), material, 20000 );
 				mesh.zLayer = 0;
 				scene.add( mesh );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -117,7 +115,7 @@
 
 				gui.add( size, 'value', 0, 1, 0.001 ).name( 'size' );
 
-				gui.addColor( { color: colorInside.value.getHex( THREE.SRGBColorSpace ) }, 'color' )
+				gui.addColor( { color: colorInside.value.getHex( TRUCE.SRGBColorSpace ) }, 'color' )
 					.name( 'colorInside' )
 					.onChange( function ( value ) {
 
@@ -125,7 +123,7 @@
 
 					} );
 
-				gui.addColor( { color: colorOutside.value.getHex( THREE.SRGBColorSpace ) }, 'color' )
+				gui.addColor( { color: colorOutside.value.getHex( TRUCE.SRGBColorSpace ) }, 'color' )
 					.name( 'colorOutside' )
 					.onChange( function ( value ) {
 

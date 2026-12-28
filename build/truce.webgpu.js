@@ -3,10 +3,10 @@
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
  */
-import { Material, LineBasicMaterial, LineDashedMaterial, NoBlending, warnOnce, MeshNormalMaterial, SRGBColorSpace, RenderTarget, CubeTexture, BoxGeometry, BackSide, Mesh, Scene, LinearMipmapLinearFilter, LinearFilter, CubeCamera, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeReflectionMapping, CubeRefractionMapping, warn, AddOperation, MixOperation, MultiplyOperation, MeshBasicMaterial, MeshLambertMaterial, MeshPhongMaterial, MeshStandardMaterial, MeshPhysicalMaterial, MeshToonMaterial, MeshMatcapMaterial, SpriteMaterial, PointsMaterial, Vector2, ShadowMaterial, WebGLCoordinateSystem, Vector3, DataTexture, RGBAFormat, FloatType, Matrix4, Matrix3, hasCallback, nthDecal, DynamicDrawUsage, Uint32BufferAttribute, Uint16BufferAttribute, error, ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType, IntType, UnsignedIntType, AlphaFormat, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, getByteLength, NormalBlending, LessEqualDepth, LessDepth, DoubleSide, Vector4, DepthTexture, ColorManagement, SRGBTransfer, SphereGeometry, Color, Matrix2, LinearMipmapNearestFilter, NearestMipmapLinearFilter, REVISION, Data3DTexture, Texture, Plane, EventDispatcher, PerspectiveCamera, ArrayCamera, PlaneGeometry, FrontSide, CustomBlending, AddEquation, ZeroFactor, CylinderGeometry, Quaternion, WebXRController, toNormalizedProjectionMatrix, toReversedProjectionMatrix, RAD2DEG, FramebufferTexture, Frustum, FrustumArray, getZLayer, LinearSRGBColorSpace, floorPowerOfTwo, NoToneMapping, PCFShadowMap, PCFSoftShadowMap, RenderObjectRefreshType, VSMShadowMap, yieldToMain, NoColorSpace, createCanvasElement, RGBAIntegerFormat, MaxEquation, MinEquation, ReverseSubtractEquation, SubtractEquation, OneMinusConstantAlphaFactor, ConstantAlphaFactor, OneMinusConstantColorFactor, ConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, DstAlphaFactor, DstColorFactor, SrcAlphaSaturateFactor, SrcAlphaFactor, SrcColorFactor, OneFactor, CullFaceNone, CullFaceBack, CullFaceFront, MaterialBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, AlwaysDepth, NeverDepth, ReversedDepthFuncs, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NearestMipmapNearestFilter, NearestFilter, NotEqualCompare, GreaterCompare, GreaterEqualCompare, EqualCompare, LessEqualCompare, LessCompare, AlwaysCompare, NeverCompare, LinearTransfer, Compatibility, isTypedArray, NotEqualStencilFunc, GreaterStencilFunc, GreaterEqualStencilFunc, EqualStencilFunc, LessEqualStencilFunc, LessStencilFunc, AlwaysStencilFunc, NeverStencilFunc, DecrementWrapStencilOp, IncrementWrapStencilOp, DecrementStencilOp, IncrementStencilOp, InvertStencilOp, ReplaceStencilOp, ZeroStencilOp, KeepStencilOp, WebGPUCoordinateSystem, SpotLight, PointLight, DirectionalLight, RectAreaLight, AmbientLight, HemisphereLight, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, AgXToneMapping, NeutralToneMapping, Group, Loader, FileLoader, MaterialLoader, ObjectLoader } from './three.core.js';
-export { AdditiveAnimationBlendMode, AnimationAction, AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, AnimationUtils, ArcCurve, ArrowHelper, AttachedBindMode, Audio, AudioAnalyser, AudioContext, AudioListener, AudioLoader, AxesHelper, BasicDepthPacking, BasicShadowMap, BatchedMesh, BezierInterpolant, Bone, BooleanKeyframeTrack, Box2, Box3, Box3Helper, BoxHelper, BufferAttribute, BufferGeometry, BufferGeometryLoader, Cache, Camera, CameraHelper, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CircleGeometry, Clock, ColorKeyframeTrack, CompressedArrayTexture, CompressedCubeTexture, CompressedTexture, CompressedTextureLoader, ConeGeometry, Controls, CubeDepthTexture, CubeTextureLoader, CubicBezierCurve, CubicBezierCurve3, CubicInterpolant, CullFaceFrontBack, Curve, CurvePath, CustomToneMapping, Cylindrical, DataArrayTexture, DataTextureLoader, DataUtils, Decal, DefaultLoadingManager, DetachedBindMode, DirectionalLightHelper, DiscreteInterpolant, DodecahedronGeometry, DynamicCopyUsage, DynamicReadUsage, EdgesGeometry, EllipseCurve, Euler, ExternalTexture, ExtrudeGeometry, Float16BufferAttribute, Float32BufferAttribute, Fog, FogExp2, GLBufferAttribute, GLSL1, GLSL3, GridHelper, HTMLTexture, HemisphereLightHelper, IcosahedronGeometry, ImageBitmapLoader, ImageLoader, ImageUtils, InstancedBufferAttribute, InstancedBufferGeometry, InstancedInterleavedBuffer, InstancedMesh, Int16BufferAttribute, Int32BufferAttribute, Int8BufferAttribute, InterleavedBuffer, InterleavedBufferAttribute, Interpolant, InterpolateBezier, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolationSamplingMode, InterpolationSamplingType, KeyframeTrack, LOD, LatheGeometry, Layers, Light, LightProbe, LightShadow, Line, Line3, LineCurve, LineCurve3, LineLoop, LineSegments, LinearInterpolant, LinearMipMapLinearFilter, LinearMipMapNearestFilter, LoaderUtils, LoadingManager, LoopOnce, LoopPingPong, LoopRepeat, MOUSE, MathUtils, MeshDepthMaterial, MeshDistanceMaterial, NearestMipMapLinearFilter, NearestMipMapNearestFilter, NoNormalPacking, NormalAnimationBlendMode, NormalGAPacking, NormalRGPacking, NumberKeyframeTrack, Object3D, ObjectSpaceNormalMap, OctahedronGeometry, OrthographicCamera, Path, PlaneHelper, PointLightHelper, Points, PolarGridHelper, PolyhedronGeometry, PositionalAudio, PropertyBinding, PropertyMixer, QuadraticBezierCurve, QuadraticBezierCurve3, QuaternionKeyframeTrack, QuaternionLinearInterpolant, RGBADepthPacking, RGBDepthPacking, RGDepthPacking, RawShaderMaterial, Ray, Raycaster, RenderTarget3D, RingGeometry, ShaderMaterial, Shape, ShapeGeometry, ShapePath, ShapeUtils, Skeleton, SkeletonHelper, SkinnedMesh, Source, Sphere, Spherical, SphericalHarmonics3, SplineCurve, SpotLightHelper, Sprite, StaticCopyUsage, StaticDrawUsage, StaticReadUsage, StereoCamera, StreamCopyUsage, StreamDrawUsage, StreamReadUsage, StringKeyframeTrack, TOUCH, TangentSpaceNormalMap, TetrahedronGeometry, TextureLoader, TextureSource, TextureUtils, Timer, TimestampQuery, TorusGeometry, TorusKnotGeometry, Triangle, TriangleFanDrawMode, TriangleStripDrawMode, TrianglesDrawMode, TubeGeometry, UVMapping, Uint8BufferAttribute, Uint8ClampedBufferAttribute, Uniform, UniformsGroup, VectorKeyframeTrack, VideoFrameTexture, VideoTexture, WebGL3DRenderTarget, WebGLArrayRenderTarget, WebGLRenderTarget, WireframeGeometry, WrapAroundEnding, ZeroCurvatureEnding, ZeroSlopeEnding, assertNoFights, getConsoleFunction, log, setConsoleFunction } from './three.core.js';
-import { NodeMaterial, float, materialLineDashOffset, materialLineScale, materialLineDashSize, materialLineGapSize, dashSize, gapSize, varying, attribute, varyingProperty, Fn, cameraProjectionMatrix, vec2, vec4, modelViewMatrix, viewport, If, positionGeometry, mix, vec3, materialLineWidth, screenDPR, uv, smoothstep, diffuseColor, viewportOpaqueMipTexture, cameraProjectionMatrixInverse, modelWorldMatrixInverse, cameraWorldMatrix, positionLocal, positionPrevious, materialOpacity, colorSpaceToWorking, packNormalToRGB, normalView, equirectUV, positionWorldDirection, texture, Node, cubeTexture, NodeUpdateType, nodeProxy, LightingNode, materialEnvRotation, materialSpecularStrength, materialReflectivity, negateOnBackSide, normalViewGeometry, materialLightMap, BRDF_Lambert, positionViewDirection, F_Schlick, specularColor, shininess, materialShininess, materialSpecular, iridescenceThickness, iridescenceIOR, metalness, Schlick_to_F0, cameraPosition, positionWorld, normalWorld, roughness, diffuseContribution, specularColorBlended, specularF90, modelWorldMatrix, cameraViewMatrix, ior, thickness, attenuationColor, attenuationDistance, dispersion, transmission, DFGLUT, EON_DirectionalAlbedo, diffuseRoughness, iridescence, EnvironmentBRDF_MultiScattering, BRDF_Sheen, sheenRoughness, sheen, clearcoatNormalView, BRDF_GGX, clearcoatRoughness, retroreflectivity, BRDF_EON, positionView, LTC_Uv, mat3, LTC_Evaluate, bentNormalView, EnvironmentBRDF, clearcoat, pow4, Loop, length, refract, normalize, div, cameraViewport, screenSize, log2, textureBicubicLevel, log, exp, viewportMipTexture, clamp, pmremTexture, renderGroup, isolate, materialEnvIntensity, materialMetalness, materialRoughness, getRoughness, materialIOR, materialSpecularColor, materialSpecularIntensity, min, pow2, materialDiffuseRoughness, materialClearcoat, materialClearcoatRoughness, materialSheen, materialSheenRoughness, materialRetroreflectivity, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialAnisotropy, anisotropy, alphaT, anisotropyT, TBNViewMatrix, anisotropyB, materialTransmission, materialThickness, materialAttenuationDistance, materialAttenuationColor, materialDispersion, materialClearcoatNormal, subBuild, materialReference, matcapUV, reference$1 as reference, materialRotation, rotate, materialPointSize, viewportSize, uniform, property, max, depthToViewZ, cameraNear, cameraFar, Discard, int, Break, LTC_Evaluate_Volume, BasicPointShadowFilter, BasicShadowFilter, VSMShadowFilter, MATRICES_PER_LINE, getMotionMatrix, getShadowMotionVersion, OBJECTS_PER_LINE, TEXELS_PER_OBJECT, getZLayerShift, hashString, hasZLayerShift, hashArray, ChainMap, Color4, backgroundIntensity, backgroundBlurriness, backgroundRotation, normalWorldGeometry, abs, select, textureSize, floor, nodeObject, stack, getTextureType, shaderStages, mergeContext, getTypeFromLength, setCurrentStack, FunctionNode, ParameterNode, isArrayAsParameter, defaultBuildStages, getCurrentStack, texture3D, AnalyticLightNode, lightTargetDirection, lightPosition, lightProjectionUV, isInDistance, getDistanceAttenuation, remap, atan, lightShadowMatrix, sub, acos, saturate, lightViewPosition, StackTrace, hasNodeProperty, textureMatrix, screenUV, reference as reference$1, fog, densityFogFactor, rangeFogFactor, builtin, LightsNode, context, renderOutput, cross, sqrt, inverseSqrt, dot, ggxConvolution, uint, ggxIntegration, sphericalGaussianBlur, InspectorBase, ObjectTableNode, MotionTableNode, highpModelViewMatrix, highpModelNormalViewMatrix, QuadMesh, CodeNode, TextureNode, vectorComponents, NodeAccess, VarNode, ExpressionNode, updatePipelineState, PointLightNode, linearToneMapping, reinhardToneMapping, cineonToneMapping, acesFilmicToneMapping, agxToneMapping, neutralToneMapping, output, StorageBufferAttribute } from './three.nodes.js';
-export { AONode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BarrierNode, BitcastNode, BitcountNode, BlendMode, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ClippingNode, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, ConstNode, ContextNode, ConvertNode, CubeTextureNode, DebugNode, DeferredNode, EventNode, FlipNode, FrontFacingNode, FunctionCallNode, FunctionOverloadingNode, IndexNode, InputNode, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LightingContextNode, LoopNode, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, NodeError, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUtils, NormalMapNode, Object3DNode, OperatorNode, OutputStructNode, OverrideContextNode, PMREMNode, PackFloatNode, Packed4x8IntegerNode, PassNode, PointShadowNode, PointUVNode, PropertyNode, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, RotateNode, SampleNode, SetNode, ShadowBaseNode, ShadowNode, SplitNode, StackNode, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Three_Nodes as TSL, Texture3DNode, TextureSizeNode, ToneMappingNode, ToonOutlinePassNode, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, defaultShaderStages } from './three.nodes.js';
+import { Material, LineBasicMaterial, LineDashedMaterial, NoBlending, warnOnce, MeshNormalMaterial, SRGBColorSpace, RenderTarget, CubeTexture, BoxGeometry, BackSide, Mesh, Scene, LinearMipmapLinearFilter, LinearFilter, CubeCamera, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeReflectionMapping, CubeRefractionMapping, AddOperation, MixOperation, MultiplyOperation, MeshBasicMaterial, MeshLambertMaterial, MeshPhongMaterial, MeshStandardMaterial, MeshPhysicalMaterial, MeshToonMaterial, MeshMatcapMaterial, SpriteMaterial, PointsMaterial, Vector2, ShadowMaterial, WebGLCoordinateSystem, Vector3, DataTexture, RGBAFormat, FloatType, Matrix4, Matrix3, hasCallback, nthDecal, DynamicDrawUsage, Uint32BufferAttribute, Uint16BufferAttribute, ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType, IntType, UnsignedIntType, AlphaFormat, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, getByteLength, NormalBlending, LessEqualDepth, LessDepth, DoubleSide, Vector4, DepthTexture, ColorManagement, SRGBTransfer, SphereGeometry, Color, Matrix2, LinearMipmapNearestFilter, NearestMipmapLinearFilter, warn, REVISION, Data3DTexture, Texture, FrontSide, Plane, EventDispatcher, PerspectiveCamera, ArrayCamera, PlaneGeometry, CustomBlending, AddEquation, ZeroFactor, CylinderGeometry, Quaternion, WebXRController, toNormalizedProjectionMatrix, toReversedProjectionMatrix, RAD2DEG, FramebufferTexture, error, Frustum, FrustumArray, getZLayer, FightEntry, describeFight, FightFinder, isPlainMaterial, LinearSRGBColorSpace, floorPowerOfTwo, NoToneMapping, PCFShadowMap, PCFSoftShadowMap, RenderObjectRefreshType, VSMShadowMap, yieldToMain, NoColorSpace, createCanvasElement, RGBAIntegerFormat, MaxEquation, MinEquation, ReverseSubtractEquation, SubtractEquation, OneMinusConstantAlphaFactor, ConstantAlphaFactor, OneMinusConstantColorFactor, ConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, DstAlphaFactor, DstColorFactor, SrcAlphaSaturateFactor, SrcAlphaFactor, SrcColorFactor, OneFactor, CullFaceNone, CullFaceBack, CullFaceFront, MaterialBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, AlwaysDepth, NeverDepth, ReversedDepthFuncs, NeverStencilFunc, AlwaysStencilFunc, LessStencilFunc, LessEqualStencilFunc, EqualStencilFunc, GreaterEqualStencilFunc, GreaterStencilFunc, NotEqualStencilFunc, KeepStencilOp, ZeroStencilOp, ReplaceStencilOp, InvertStencilOp, IncrementStencilOp, DecrementStencilOp, IncrementWrapStencilOp, DecrementWrapStencilOp, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NearestMipmapNearestFilter, NearestFilter, NotEqualCompare, GreaterCompare, GreaterEqualCompare, EqualCompare, LessEqualCompare, LessCompare, AlwaysCompare, NeverCompare, LinearTransfer, Compatibility, isTypedArray, WebGPUCoordinateSystem, SpotLight, PointLight, DirectionalLight, RectAreaLight, AmbientLight, HemisphereLight, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, AgXToneMapping, NeutralToneMapping, Group, Loader, FileLoader, MaterialLoader, ObjectLoader } from './truce.core.js';
+export { AdditiveAnimationBlendMode, AnimationAction, AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, AnimationUtils, ArcCurve, ArrowHelper, AttachedBindMode, Audio, AudioAnalyser, AudioContext, AudioListener, AudioLoader, AxesHelper, BasicDepthPacking, BasicShadowMap, BatchedMesh, BezierInterpolant, Bone, BooleanKeyframeTrack, Box2, Box3, Box3Helper, BoxHelper, BufferAttribute, BufferGeometry, BufferGeometryLoader, Cache, Camera, CameraHelper, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CircleGeometry, Clock, ColorKeyframeTrack, CompressedArrayTexture, CompressedCubeTexture, CompressedTexture, CompressedTextureLoader, ConeGeometry, Controls, CubeDepthTexture, CubeTextureLoader, CubicBezierCurve, CubicBezierCurve3, CubicInterpolant, CullFaceFrontBack, Curve, CurvePath, CustomToneMapping, Cylindrical, DataArrayTexture, DataTextureLoader, DataUtils, Decal, DefaultLoadingManager, DetachedBindMode, DirectionalLightHelper, DiscreteInterpolant, DodecahedronGeometry, DynamicCopyUsage, DynamicReadUsage, EdgesGeometry, EllipseCurve, Euler, ExternalTexture, ExtrudeGeometry, Float16BufferAttribute, Float32BufferAttribute, Fog, FogExp2, GLBufferAttribute, GLSL1, GLSL3, GridHelper, HTMLTexture, HemisphereLightHelper, IcosahedronGeometry, ImageBitmapLoader, ImageLoader, ImageUtils, InstancedBufferAttribute, InstancedBufferGeometry, InstancedInterleavedBuffer, InstancedMesh, Int16BufferAttribute, Int32BufferAttribute, Int8BufferAttribute, InterleavedBuffer, InterleavedBufferAttribute, Interpolant, InterpolateBezier, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolationSamplingMode, InterpolationSamplingType, KeyframeTrack, LOD, LatheGeometry, Layers, Light, LightProbe, LightShadow, Line, Line3, LineCurve, LineCurve3, LineLoop, LineSegments, LinearInterpolant, LinearMipMapLinearFilter, LinearMipMapNearestFilter, LoaderUtils, LoadingManager, LoopOnce, LoopPingPong, LoopRepeat, MOUSE, MathUtils, MeshDepthMaterial, MeshDistanceMaterial, NearestMipMapLinearFilter, NearestMipMapNearestFilter, NoNormalPacking, NormalAnimationBlendMode, NormalGAPacking, NormalRGPacking, NumberKeyframeTrack, Object3D, ObjectSpaceNormalMap, OctahedronGeometry, OrthographicCamera, Path, PlaneHelper, PointLightHelper, Points, PolarGridHelper, PolyhedronGeometry, PositionalAudio, PropertyBinding, PropertyMixer, QuadraticBezierCurve, QuadraticBezierCurve3, QuaternionKeyframeTrack, QuaternionLinearInterpolant, RGBADepthPacking, RGBDepthPacking, RGDepthPacking, RawShaderMaterial, Ray, Raycaster, RenderTarget3D, RingGeometry, ShaderMaterial, Shape, ShapeGeometry, ShapePath, ShapeUtils, Skeleton, SkeletonHelper, SkinnedMesh, Source, Sphere, Spherical, SphericalHarmonics3, SplineCurve, SpotLightHelper, Sprite, StaticCopyUsage, StaticDrawUsage, StaticReadUsage, StereoCamera, StreamCopyUsage, StreamDrawUsage, StreamReadUsage, StringKeyframeTrack, TOUCH, TangentSpaceNormalMap, TetrahedronGeometry, TextureLoader, TextureSource, TextureUtils, Timer, TimestampQuery, TorusGeometry, TorusKnotGeometry, Triangle, TriangleFanDrawMode, TriangleStripDrawMode, TrianglesDrawMode, TubeGeometry, UVMapping, Uint8BufferAttribute, Uint8ClampedBufferAttribute, Uniform, UniformsGroup, VectorKeyframeTrack, VideoFrameTexture, VideoTexture, WebGL3DRenderTarget, WebGLArrayRenderTarget, WebGLRenderTarget, WireframeGeometry, WrapAroundEnding, ZeroCurvatureEnding, ZeroSlopeEnding, assertNoFights, getConsoleFunction, log, setConsoleFunction } from './truce.core.js';
+import { NodeMaterial, float, materialLineDashOffset, materialLineScale, materialLineDashSize, materialLineGapSize, dashSize, gapSize, varying, attribute, varyingProperty, Fn, cameraProjectionMatrix, vec2, vec4, modelViewMatrix, viewport, If, positionGeometry, mix, vec3, materialLineWidth, screenDPR, uv, smoothstep, diffuseColor, viewportOpaqueMipTexture, cameraProjectionMatrixInverse, modelWorldMatrixInverse, cameraWorldMatrix, positionLocal, positionPrevious, materialOpacity, colorSpaceToWorking, packNormalToRGB, normalView, equirectUV, positionWorldDirection, texture, Node, cubeTexture, NodeUpdateType, nodeProxy, LightingNode, materialEnvRotation, materialSpecularStrength, materialReflectivity, negateOnBackSide, normalViewGeometry, materialLightMap, BRDF_Lambert, positionViewDirection, F_Schlick, specularColor, shininess, materialShininess, materialSpecular, iridescenceThickness, iridescenceIOR, metalness, Schlick_to_F0, cameraPosition, positionWorld, normalWorld, roughness, diffuseContribution, specularColorBlended, specularF90, modelWorldMatrix, cameraViewMatrix, ior, thickness, attenuationColor, attenuationDistance, dispersion, transmission, DFGLUT, EON_DirectionalAlbedo, diffuseRoughness, iridescence, EnvironmentBRDF_MultiScattering, BRDF_Sheen, sheenRoughness, sheen, clearcoatNormalView, BRDF_GGX, clearcoatRoughness, retroreflectivity, BRDF_EON, positionView, LTC_Uv, mat3, LTC_Evaluate, bentNormalView, EnvironmentBRDF, clearcoat, pow4, Loop, length, refract, normalize, div, cameraViewport, screenSize, log2, textureBicubicLevel, log, exp, viewportMipTexture, clamp, pmremTexture, renderGroup, isolate, materialEnvIntensity, materialMetalness, materialRoughness, getRoughness, materialIOR, materialSpecularColor, materialSpecularIntensity, min, pow2, materialDiffuseRoughness, materialClearcoat, materialClearcoatRoughness, materialSheen, materialSheenRoughness, materialRetroreflectivity, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialAnisotropy, anisotropy, alphaT, anisotropyT, TBNViewMatrix, anisotropyB, materialTransmission, materialThickness, materialAttenuationDistance, materialAttenuationColor, materialDispersion, materialClearcoatNormal, subBuild, materialReference, matcapUV, reference$1 as reference, materialRotation, rotate, materialPointSize, viewportSize, uniform, property, max, depthToViewZ, cameraNear, cameraFar, Discard, int, Break, LTC_Evaluate_Volume, BasicPointShadowFilter, BasicShadowFilter, VSMShadowFilter, MATRICES_PER_LINE, getMotionMatrix, getShadowMotionVersion, OBJECTS_PER_LINE, TEXELS_PER_OBJECT, getZLayerShift, hashString, hasZLayerShift, hashArray, ChainMap, Color4, backgroundIntensity, backgroundBlurriness, backgroundRotation, normalWorldGeometry, NodeError, abs, select, textureSize, floor, nodeObject, stack, getTextureType, shaderStages, mergeContext, getTypeFromLength, setCurrentStack, FunctionNode, ParameterNode, isArrayAsParameter, defaultBuildStages, getCurrentStack, texture3D, getValueType, AnalyticLightNode, lightTargetDirection, lightPosition, lightProjectionUV, isInDistance, getDistanceAttenuation, remap, atan, lightShadowMatrix, sub, acos, saturate, lightViewPosition, hasNodeProperty, textureMatrix, screenUV, reference as reference$1, fog, densityFogFactor, rangeFogFactor, builtin, LightsNode, context, renderOutput, cross, sqrt, inverseSqrt, dot, ggxConvolution, uint, ggxIntegration, sphericalGaussianBlur, InspectorBase, ObjectTableNode, MotionTableNode, highpModelViewMatrix, highpModelNormalViewMatrix, saveRendererState, restoreRendererState, QuadMesh, CodeNode, TextureNode, vectorComponents, NodeAccess, VarNode, ExpressionNode, updatePipelineState, PointLightNode, linearToneMapping, reinhardToneMapping, cineonToneMapping, acesFilmicToneMapping, agxToneMapping, neutralToneMapping, output, StorageBufferAttribute } from './truce.nodes.js';
+export { AONode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BarrierNode, BitcastNode, BitcountNode, BlendMode, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ClippingNode, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, ConstNode, ContextNode, ConvertNode, CubeTextureNode, DebugNode, DeferredNode, EventNode, FlipNode, FrontFacingNode, FunctionCallNode, FunctionOverloadingNode, IndexNode, InputNode, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LightingContextNode, LoopNode, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUtils, NormalMapNode, Object3DNode, OperatorNode, OutputStructNode, OverrideContextNode, PMREMNode, PackFloatNode, Packed4x8IntegerNode, PassNode, PointShadowNode, PointUVNode, PropertyNode, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, RotateNode, SampleNode, SetNode, ShadowBaseNode, ShadowNode, SplitNode, StackNode, StackTrace, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Truce_Nodes as TSL, Texture3DNode, TextureSizeNode, ToneMappingNode, ToonOutlinePassNode, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, defaultShaderStages } from './truce.nodes.js';
 
 /**
  * A material instance that reuses the shader of a node material with its own properties.
@@ -43,7 +43,7 @@ class NodeMaterialInstance extends Material {
 
 		if ( nodeMaterial?.isNodeMaterial !== true ) {
 
-			throw new TypeError( 'THREE.NodeMaterialInstance: The parameter must be a NodeMaterial.' );
+			throw new TypeError( 'TRUCE.NodeMaterialInstance: The parameter must be a NodeMaterial.' );
 
 		}
 
@@ -810,7 +810,7 @@ class Line2NodeMaterial extends NodeMaterial {
 		 * @type {boolean}
 		 * @default false
 		 */
-		this.vertexColors = parameters.vertexColors;
+		this.vertexColors = parameters.vertexColors || false;
 
 		/**
 		 * The dash offset.
@@ -862,7 +862,7 @@ class Line2NodeMaterial extends NodeMaterial {
 		 */
 		this.blending = NoBlending;
 
-		this._useDash = parameters.dashed;
+		this._useDash = parameters.dashed || false;
 		this._useAlphaToCoverage = true;
 		this._useWorldUnits = false;
 
@@ -1109,11 +1109,11 @@ class CubeRenderTarget extends RenderTarget {
 		this.texture = new CubeTexture( images );
 		this._setTextureOptions( options );
 
-		// By convention -- likely based on the RenderMan spec from the 1990's -- cube maps are specified by WebGL (and three.js)
+		// By convention -- likely based on the RenderMan spec from the 1990's -- cube maps are specified by WebGL (and Truce)
 		// in a coordinate system in which positive-x is to the right when looking up the positive-z axis -- in other words,
 		// in a left-handed coordinate system. By continuing this convention, preexisting cube maps continued to render correctly.
 
-		// three.js uses a right-handed coordinate system. So environment maps used in three.js appear to have px and nx swapped
+		// Truce uses a right-handed coordinate system. So environment maps used in Truce appear to have px and nx swapped
 		// and the flag isRenderTargetTexture controls this conversion. The flip is not required when using WebGLCubeRenderTarget.texture
 		// as a cube texture (this is detected when isRenderTargetTexture is set to true for cube textures).
 
@@ -1320,7 +1320,7 @@ class CubeMapNode extends Node {
 							mapTextureMapping( renderTarget.texture, texture.mapping );
 							this._cubeTexture = renderTarget.texture;
 
-							cache.set( texture, renderTarget );
+							if ( renderer._hasErrors() === false ) cache.set( texture, renderTarget );
 
 							const onDispose = () => {
 
@@ -1742,8 +1742,7 @@ class BasicLightingModel extends LightingModel {
 					break;
 
 				default:
-					warn( 'BasicLightingModel: Unsupported .combine value:', material.combine );
-					break;
+					throw new Error( `TRUCE.BasicLightingModel: Unsupported value of material.combine: ${ material.combine }. Use MultiplyOperation, MixOperation or AddOperation.` );
 
 			}
 
@@ -1875,7 +1874,7 @@ class MeshBasicNodeMaterial extends NodeMaterial {
 
 		if ( this.lightsNode !== null ) {
 
-			warnOnce( 'MeshBasicNodeMaterial: "lightsNode" is not supported.' );
+			throw new Error( 'TRUCE.MeshBasicNodeMaterial: "lightsNode" does not work, because the material is not lit. Use another material.' );
 
 		}
 
@@ -4708,14 +4707,14 @@ const _size$1 = /*@__PURE__*/ new Vector2();
  * with a pixel size of `1`, it's not possible to define a size.
  *
  * ```js
- * const pointCloud = new THREE.Points( geometry, new THREE.PointsNodeMaterial() );
+ * const pointCloud = new TRUCE.Points( geometry, new TRUCE.PointsNodeMaterial() );
  * ```
  *
  * - By rendering instanced quads with {@link Sprite}. In this case, size is honored,
  * see {@link PointsNodeMaterial#sizeNode}. Set {@link Sprite#count} to the number of points.
  *
  * ```js
- * const instancedPoints = new THREE.Sprite( new THREE.PointsNodeMaterial( { positionNode: instancedBufferAttribute( positionAttribute ) } ) );
+ * const instancedPoints = new TRUCE.Sprite( new TRUCE.PointsNodeMaterial( { positionNode: instancedBufferAttribute( positionAttribute ) } ) );
  * instancedPoints.count = positionAttribute.count;
  * ```
  *
@@ -7701,7 +7700,7 @@ class RenderObject {
 
 		} else if ( object.count > 1 ) {
 
-			// TODO: https://github.com/mrdoob/three.js/pull/29066#issuecomment-2269400850
+			// TODO: upstream #29066
 
 			cacheKey += object.uuid + ',';
 
@@ -9605,7 +9604,7 @@ class Info {
 
 		} else {
 
-			error( 'WebGPUInfo: Unknown object type.' );
+			throw new Error( `TRUCE.WebGPURenderer: An object of the type "${ object.type }" can't be drawn. It must be a mesh, a sprite, points or a line.` );
 
 		}
 
@@ -10237,6 +10236,7 @@ class Pipelines extends DataMap {
 	 * @param {Array<BindGroup>} bindings - The bindings.
 	 * @param {?Array<Promise>} [promises=null] - An array of compilation promises which is only relevant in context of `Renderer.compileComputeAsync()`.
 	 * @return {ComputePipeline} The compute pipeline.
+	 * @throws {Error} If the pipeline can't be created. The next call tries it again.
 	 */
 	getForCompute( computeNode, bindings, promises = null ) {
 
@@ -10247,13 +10247,6 @@ class Pipelines extends DataMap {
 		if ( this._needsComputeUpdate( computeNode ) ) {
 
 			const previousPipeline = data.pipeline;
-
-			if ( previousPipeline ) {
-
-				previousPipeline.usedTimes --;
-				previousPipeline.computeProgram.usedTimes --;
-
-			}
 
 			// get shader
 
@@ -10290,14 +10283,7 @@ class Pipelines extends DataMap {
 			pipeline.usedTimes ++;
 			stageCompute.usedTimes ++;
 
-			// release previous pipeline and program if they are not used anymore
-
-			if ( previousPipeline ) {
-
-				if ( previousPipeline.usedTimes === 0 ) this._releasePipeline( previousPipeline );
-				if ( previousPipeline.computeProgram.usedTimes === 0 ) this._releaseProgram( previousPipeline.computeProgram );
-
-			}
+			if ( previousPipeline ) this._leave( previousPipeline );
 
 			//
 
@@ -10316,6 +10302,7 @@ class Pipelines extends DataMap {
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {?Array<Promise>} [promises=null] - An array of compilation promises which is only relevant in context of `Renderer.compileAsync()`.
 	 * @return {RenderObjectPipeline} The render pipeline.
+	 * @throws {Error} If the pipeline can't be created. The next call tries it again.
 	 */
 	getForRender( renderObject, promises = null ) {
 
@@ -10327,13 +10314,7 @@ class Pipelines extends DataMap {
 
 			const previousPipeline = data.pipeline;
 
-			if ( previousPipeline ) {
-
-				previousPipeline.usedTimes --;
-				previousPipeline.vertexProgram.usedTimes --;
-				previousPipeline.fragmentProgram.usedTimes --;
-
-			}
+			data.pipeline = undefined; // needs another update if there is an error
 
 			// get shader
 
@@ -10375,7 +10356,17 @@ class Pipelines extends DataMap {
 
 			if ( pipeline === undefined ) {
 
-				pipeline = this._getRenderPipeline( renderObject, stageVertex, stageFragment, cacheKey, promises );
+				try {
+
+					pipeline = this._getRenderPipeline( renderObject, stageVertex, stageFragment, cacheKey, promises );
+
+				} catch ( error ) {
+
+					if ( previousPipeline ) this._leave( previousPipeline );
+
+					throw error;
+
+				}
 
 			} else {
 
@@ -10389,15 +10380,7 @@ class Pipelines extends DataMap {
 			stageVertex.usedTimes ++;
 			stageFragment.usedTimes ++;
 
-			// release previous pipeline and programs if they are not used anymore
-
-			if ( previousPipeline ) {
-
-				if ( previousPipeline.usedTimes === 0 ) this._releasePipeline( previousPipeline );
-				if ( previousPipeline.vertexProgram.usedTimes === 0 ) this._releaseProgram( previousPipeline.vertexProgram );
-				if ( previousPipeline.fragmentProgram.usedTimes === 0 ) this._releaseProgram( previousPipeline.fragmentProgram );
-
-			}
+			if ( previousPipeline ) this._leave( previousPipeline );
 
 			//
 
@@ -10442,35 +10425,37 @@ class Pipelines extends DataMap {
 
 		const pipeline = this.get( object ).pipeline;
 
-		if ( pipeline ) {
-
-			// pipeline
-
-			pipeline.usedTimes --;
-
-			if ( pipeline.usedTimes === 0 ) this._releasePipeline( pipeline );
-
-			// programs
-
-			if ( pipeline.isComputePipeline ) {
-
-				pipeline.computeProgram.usedTimes --;
-
-				if ( pipeline.computeProgram.usedTimes === 0 ) this._releaseProgram( pipeline.computeProgram );
-
-			} else {
-
-				pipeline.fragmentProgram.usedTimes --;
-				pipeline.vertexProgram.usedTimes --;
-
-				if ( pipeline.vertexProgram.usedTimes === 0 ) this._releaseProgram( pipeline.vertexProgram );
-				if ( pipeline.fragmentProgram.usedTimes === 0 ) this._releaseProgram( pipeline.fragmentProgram );
-
-			}
-
-		}
+		if ( pipeline ) this._leave( pipeline );
 
 		return super.delete( object );
+
+	}
+
+	/**
+	 * Forgets a pipeline that can't be used, so everything that needs it asks for a new one.
+	 *
+	 * @param {Pipeline} pipeline - The pipeline.
+	 * @param {Array<Material|ComputeNode>} sources - What the pipeline was created for.
+	 */
+	forget( pipeline, sources ) {
+
+		const { _renderObjects, _keptObjects } = this.backend.renderer._objects;
+
+		for ( const object of [ ..._renderObjects, ..._keptObjects.values(), ...sources ] ) {
+
+			if ( this.has( object ) === false ) continue;
+
+			const data = this.get( object );
+
+			if ( data.pipeline !== pipeline ) continue;
+
+			data.pipeline = undefined;
+
+			this._leave( pipeline );
+
+			if ( object.bundle ) object.bundle.needsUpdate = true; // the bundle contains the pipeline
+
+		}
 
 	}
 
@@ -10528,7 +10513,17 @@ class Pipelines extends DataMap {
 
 			this.caches.set( cacheKey, pipeline );
 
-			this.backend.createComputePipeline( pipeline, bindings, promises );
+			try {
+
+				this.backend.createComputePipeline( pipeline, bindings, promises, computeNode );
+
+			} catch ( error ) {
+
+				this._releaseUnused( pipeline );
+
+				throw error;
+
+			}
 
 		}
 
@@ -10567,7 +10562,19 @@ class Pipelines extends DataMap {
 			// `Renderer.compileAsync()` is used. The next call actually fills the array with
 			// pending promises that resolve when the render pipelines are ready for rendering.
 
-			this.backend.createRenderPipeline( renderObject, promises );
+			try {
+
+				this.backend.createRenderPipeline( renderObject, promises );
+
+			} catch ( error ) {
+
+				renderObject.pipeline = null;
+
+				this._releaseUnused( pipeline );
+
+				throw error;
+
+			}
 
 		}
 
@@ -10605,12 +10612,61 @@ class Pipelines extends DataMap {
 	}
 
 	/**
+	 * Must be called when a render object or a compute node does not use its pipeline anymore.
+	 *
+	 * @private
+	 * @param {Pipeline} pipeline - The pipeline.
+	 */
+	_leave( pipeline ) {
+
+		pipeline.usedTimes --;
+
+		for ( const program of this._getPrograms( pipeline ) ) program.usedTimes --;
+
+		this._releaseUnused( pipeline );
+
+	}
+
+	/**
+	 * Releases the given pipeline and its programs if they are not used anymore.
+	 *
+	 * @private
+	 * @param {Pipeline} pipeline - The pipeline.
+	 */
+	_releaseUnused( pipeline ) {
+
+		if ( pipeline.usedTimes === 0 ) this._releasePipeline( pipeline );
+
+		for ( const program of this._getPrograms( pipeline ) ) {
+
+			if ( program.usedTimes === 0 ) this._releaseProgram( program );
+
+		}
+
+	}
+
+	/**
+	 * Returns the programs of the given pipeline.
+	 *
+	 * @private
+	 * @param {Pipeline} pipeline - The pipeline.
+	 * @return {Array<ProgrammableStage>} The programs.
+	 */
+	_getPrograms( pipeline ) {
+
+		return pipeline.isComputePipeline ? [ pipeline.computeProgram ] : [ pipeline.vertexProgram, pipeline.fragmentProgram ];
+
+	}
+
+	/**
 	 * Releases the given pipeline.
 	 *
 	 * @private
 	 * @param {Pipeline} pipeline - The pipeline to release.
 	 */
 	_releasePipeline( pipeline ) {
+
+		this.backend.renderer._deviceErrors.deletePipeline( pipeline );
 
 		this.backend.destroyPipeline( pipeline );
 
@@ -10765,7 +10821,17 @@ class Bindings extends DataMap {
 
 			// bind groups are created once per object
 
-			this._createBindings( bindings );
+			try {
+
+				this._createBindings( bindings );
+
+			} catch ( error ) {
+
+				renderObject._bindings = null; // they were released
+
+				throw error;
+
+			}
 
 			renderObjectData.initialized = true;
 
@@ -10794,9 +10860,21 @@ class Bindings extends DataMap {
 
 				this._destroyBindings( computeNodeData.bindings );
 
+				computeNodeData.bindings = undefined;
+
 			}
 
-			this._createBindings( bindings );
+			try {
+
+				this._createBindings( bindings );
+
+			} catch ( error ) {
+
+				this.nodes.delete( computeNode ); // they were released, so the shader has to create new ones
+
+				throw error;
+
+			}
 
 			computeNodeData.initialized = true;
 			computeNodeData.bindings = bindings;
@@ -10954,10 +11032,9 @@ class Bindings extends DataMap {
 	 */
 	deleteForCompute( computeNode ) {
 
-		const computeNodeData = this.get( computeNode );
-		const bindings = computeNodeData.bindings || this.nodes.getForCompute( computeNode ).bindings;
+		const { bindings } = this.get( computeNode );
 
-		this._destroyBindings( bindings );
+		if ( bindings !== undefined ) this._destroyBindings( bindings ); // there are none if the shader has a mistake
 
 		this.delete( computeNode );
 
@@ -11031,32 +11108,19 @@ class Bindings extends DataMap {
 
 				// initialize
 
-				for ( const binding of bindGroup.bindings ) {
+				try {
 
-					if ( binding.isUniformBuffer ) {
+					this._initBindGroup( bindGroup, bindings );
 
-						this.backend.createUniformBuffer( binding );
-						this.info.createUniformBuffer( binding );
+				} catch ( error ) {
 
-					} else if ( binding.isSampledTexture ) {
+					// the next draw call starts from the beginning
 
-						binding.generation = this.textures.updateTexture( binding.texture );
+					this._destroyBindings( bindings.slice( 0, bindings.indexOf( bindGroup ) ) );
 
-					} else if ( binding.isSampler ) {
-
-						binding.samplerKey = this.textures.updateSampler( binding );
-
-					} else if ( binding.isStorageBuffer ) {
-
-						this._updateStorageBuffer( binding );
-
-					}
+					throw error;
 
 				}
-
-				// each object defines an array of bindings (ubos, textures, samplers etc.)
-
-				this.backend.createBindings( bindGroup, bindings, '' );
 
 				groupData.bindGroup = bindGroup;
 				groupData.usedTimes = 1;
@@ -11069,6 +11133,53 @@ class Bindings extends DataMap {
 			}
 
 		}
+
+	}
+
+	/**
+	 * Creates the buffers, textures and samplers of a bind group.
+	 *
+	 * @private
+	 * @param {BindGroup} bindGroup - The bind group.
+	 * @param {Array<BindGroup>} bindings - All bind groups.
+	 * @throws {Error} If something can't be created, for example an unsupported texture.
+	 */
+	_initBindGroup( bindGroup, bindings ) {
+
+		for ( const binding of bindGroup.bindings ) {
+
+			if ( binding.isSampledTexture ) {
+
+				binding.generation = this.textures.updateTexture( binding.texture );
+
+			} else if ( binding.isSampler ) {
+
+				binding.samplerKey = this.textures.updateSampler( binding );
+
+			} else if ( binding.isStorageBuffer ) {
+
+				this._updateStorageBuffer( binding );
+
+			}
+
+		}
+
+		// nothing can go wrong anymore
+
+		for ( const binding of bindGroup.bindings ) {
+
+			if ( binding.isUniformBuffer ) {
+
+				this.backend.createUniformBuffer( binding );
+				this.info.createUniformBuffer( binding );
+
+			}
+
+		}
+
+		// each object defines an array of bindings (ubos, textures, samplers etc.)
+
+		this.backend.createBindings( bindGroup, bindings, '' );
 
 	}
 
@@ -11274,7 +11385,19 @@ class Bindings extends DataMap {
 
 					// version: update the texture data or create a new one
 
-					const generation = this.textures.updateTexture( texture );
+					let generation;
+
+					try {
+
+						generation = this.textures.updateTexture( texture );
+
+					} catch ( error ) {
+
+						binding.reset(); // it is not updated
+
+						throw error;
+
+					}
 
 					// generation: update the bindings if the binding refers to a different texture object
 
@@ -13022,6 +13145,7 @@ class Textures extends DataMap {
 	 * @param {Texture} texture - The texture to update.
 	 * @param {Object} [options={}] - The options.
 	 * @return {number} The current texture generation.
+	 * @throws {Error} If the texture has no image, or if the graphics card can't use it.
 	 */
 	updateTexture( texture, options = {} ) {
 
@@ -13148,62 +13272,27 @@ class Textures extends DataMap {
 
 			if ( texture.version > 0 ) {
 
-				const image = texture.image;
+				this._checkImage( texture );
 
-				if ( image === undefined ) {
+				const isNew = textureData.isDefaultTexture !== false;
 
-					warn( 'Renderer: Texture marked for update but image is undefined.' );
+				try {
 
-				} else if ( image.complete === false ) {
+					this._uploadImage( texture, options );
 
-					warn( 'Renderer: Texture marked for update but image is incomplete.' );
+				} catch ( error ) {
 
-				} else {
+					if ( isNew === true && textureData.isDefaultTexture === false ) {
 
-					if ( texture.images ) {
+						// the next image can have another size
 
-						const images = [];
+						backend.destroyTexture( texture );
 
-						for ( const image of texture.images ) {
-
-							images.push( image );
-
-						}
-
-						options.images = images;
-
-					} else {
-
-						options.image = image;
+						textureData.isDefaultTexture = undefined;
 
 					}
 
-					if ( textureData.isDefaultTexture === undefined || textureData.isDefaultTexture === true ) {
-
-						backend.createTexture( texture, options );
-
-						if ( textureData.isDefaultTexture === true ) this.info.updateTexture( texture, options );
-
-						textureData.isDefaultTexture = false;
-						textureData.generation = texture.version;
-
-					}
-
-					if ( texture.source.dataReady === true ) {
-
-						backend.updateTexture( texture, options );
-
-						texture.clearUpdateRanges();
-
-					}
-
-					if ( options.needsMipmaps && getMipmaps( texture ).length === 0 && texture.mipmapsAutoUpdate === true ) {
-
-						backend.generateMipmaps( texture );
-
-					}
-
-					if ( texture.onUpdate ) texture.onUpdate( texture );
+					throw error;
 
 				}
 
@@ -13236,7 +13325,7 @@ class Textures extends DataMap {
 
 			if ( texture.isVideoTexture && ColorManagement.enabled === true && ColorManagement.getTransfer( texture.colorSpace ) !== SRGBTransfer ) {
 
-				warn( 'WebGPURenderer: Video textures must use a color space with a sRGB transfer function, e.g. SRGBColorSpace.' );
+				throw new Error( `TRUCE.Renderer: The video texture${ texture.name ? ` "${ texture.name }"` : '' } needs colorSpace = SRGBColorSpace, because the colors of videos are encoded like that.` );
 
 			}
 
@@ -13267,6 +13356,99 @@ class Textures extends DataMap {
 		textureData.version = texture.version;
 
 		return textureData.generation;
+
+	}
+
+	/**
+	 * Creates a texture if it does not exist yet, and uploads its image.
+	 *
+	 * @private
+	 * @param {Texture} texture - The texture.
+	 * @param {Object} options - The options.
+	 */
+	_uploadImage( texture, options ) {
+
+		const { backend } = this;
+		const textureData = this.get( texture );
+
+		if ( texture.images ) {
+
+			options.images = [ ...texture.images ];
+
+		} else {
+
+			options.image = texture.image;
+
+		}
+
+		if ( textureData.isDefaultTexture === undefined || textureData.isDefaultTexture === true ) {
+
+			backend.createTexture( texture, options );
+
+			if ( textureData.isDefaultTexture === true ) this.info.updateTexture( texture, options );
+
+			textureData.isDefaultTexture = false;
+			textureData.generation = texture.version;
+
+		}
+
+		if ( texture.source.dataReady === true ) {
+
+			backend.updateTexture( texture, options );
+
+			texture.clearUpdateRanges();
+
+		}
+
+		if ( options.needsMipmaps && getMipmaps( texture ).length === 0 && texture.mipmapsAutoUpdate === true ) {
+
+			backend.generateMipmaps( texture );
+
+		}
+
+		if ( texture.onUpdate ) texture.onUpdate( texture );
+
+	}
+
+	/**
+	 * Checks whether the image of a texture can be uploaded.
+	 *
+	 * @private
+	 * @param {Texture} texture - The texture.
+	 * @throws {Error} If the image is missing or not loaded.
+	 */
+	_checkImage( texture ) {
+
+		const { image } = texture;
+		const name = `The texture${ texture.name ? ` "${ texture.name }"` : '' }`;
+
+		if ( image === undefined || image === null ) {
+
+			throw new Error( `TRUCE.Renderer: ${ name } has needsUpdate = true, but no image.` );
+
+		}
+
+		for ( const part of texture.isCubeTexture === true && texture.isCompressedCubeTexture !== true ? texture.images : [ image ] ) {
+
+			if ( part.complete === false ) {
+
+				throw new Error( `TRUCE.Renderer: ${ name } has needsUpdate = true, but its image is not loaded yet. Set it when the image is loaded, or use a TextureLoader.` );
+
+			}
+
+			if ( part.complete === true && part.naturalWidth === 0 ) {
+
+				throw new Error( `TRUCE.Renderer: ${ name } has an image that could not be loaded: ${ part.src }` );
+
+			}
+
+		}
+
+		if ( texture.isCubeTexture === true && texture.images.length !== 6 ) {
+
+			throw new Error( `TRUCE.Renderer: ${ name } is a cube texture, so it needs 6 images, but it has ${ texture.images.length }.` );
+
+		}
 
 	}
 
@@ -13683,7 +13865,7 @@ class Background extends DataMap {
 
 		} else {
 
-			error( 'Renderer: Unsupported background configuration.', background );
+			throw new Error( 'TRUCE.Renderer: Unsupported background of the scene. scene.background must be a Color, a Texture or a CubeTexture, scene.backgroundNode a node.' );
 
 		}
 
@@ -13738,6 +13920,209 @@ class Background extends DataMap {
 			renderContext.clearStencil = false;
 
 		}
+
+	}
+
+}
+
+/**
+ * Describes an object in a way that lets its author find it.
+ *
+ * @private
+ * @param {Object3D} object - The 3D object.
+ * @return {string} The description.
+ */
+function describeObject( object ) {
+
+	const { name, type, geometry, parent } = object;
+
+	let text = type;
+
+	if ( name ) text += ` "${ name }"`;
+	else if ( geometry ) text += ` with a ${ geometry.type }`;
+
+	if ( parent ) {
+
+		if ( ! name ) text += `, children[ ${ parent.children.indexOf( object ) } ]`;
+
+		text += ` in ${ parent.type }${ parent.name ? ` "${ parent.name }"` : '' }`;
+
+	}
+
+	return text;
+
+}
+
+/**
+ * Describes something with a type and a name, like a material, a texture or a compute node.
+ *
+ * @private
+ * @param {{type: string, name: string}} object - The object.
+ * @return {string} The description.
+ */
+function describe$1( { type, name } ) {
+
+	return name ? `${ type } "${ name }"` : type;
+
+}
+
+/**
+ * Returns the lines of code around an error.
+ *
+ * @private
+ * @param {string} code - The code.
+ * @param {number} line - The line of the error, the first one is 1.
+ * @param {number} [column=0] - The column of the error, the first one is 1.
+ * @return {string} The lines with their numbers.
+ */
+function getCodeExcerpt( code, line, column = 0 ) {
+
+	const lines = code.split( '\n' );
+	const excerpt = [];
+
+	for ( let i = Math.max( line - 4, 0 ); i < Math.min( line + 3, lines.length ); i ++ ) {
+
+		const isError = i + 1 === line;
+		const number = `${ isError ? '>' : ' ' } ${ i + 1 }: `;
+
+		excerpt.push( number + lines[ i ] );
+
+		if ( isError && column > 0 ) excerpt.push( ( number + lines[ i ].slice( 0, column - 1 ) ).replace( /[^\t]/g, ' ' ) + '^' );
+
+	}
+
+	return excerpt.join( '\n' );
+
+}
+
+/**
+ * Returns what an error of a render object belongs to. It is gone when one of the sources has another version.
+ *
+ * @private
+ * @param {RenderObject} renderObject - The render object.
+ * @return {{place: string, sources: Array<Material>, versions: Array<number>}} The cause.
+ */
+function getRenderCause( { object, material, _sourceMaterial } ) {
+
+	const sources = _sourceMaterial ? [ _sourceMaterial, material ] : [ material ];
+	const place = `\nObject: ${ describeObject( object ) }\nMaterial: ${ sources.map( describe$1 ).join( ', drawn with ' ) }`;
+
+	return { place, sources, versions: sources.map( ( { version } ) => version ) };
+
+}
+
+/**
+ * Returns what an error of a compute node belongs to.
+ *
+ * @private
+ * @param {ComputeNode} computeNode - The compute node.
+ * @return {{place: string, sources: Array<ComputeNode>, versions: Array<number>}} The cause.
+ */
+function getComputeCause( computeNode ) {
+
+	const place = `\nCompute node: ${ computeNode.name ? `"${ computeNode.name }"` : 'without a name, see setName()' }`;
+
+	return { place, sources: [ computeNode ], versions: [ computeNode.version ] };
+
+}
+
+/**
+ * An error of the renderer that names the object and the material, or the compute node, that it belongs to.
+ *
+ * @private
+ * @augments Error
+ */
+class RenderError extends Error {
+
+	/**
+	 * Constructs a new render error.
+	 *
+	 * @param {any} error - The original error.
+	 * @param {string} place - The lines that say where it happened.
+	 */
+	constructor( error, place ) {
+
+		let message = error instanceof Error ? error.message : String( error );
+
+		if ( message.startsWith( 'TRUCE.' ) === false ) message = `TRUCE.Renderer: ${ message }`;
+
+		message += place;
+
+		if ( error instanceof NodeError && error.stackTrace === null && Node.captureStackTrace === false ) {
+
+			message += '\nSet Node.captureStackTrace = true before the nodes are created, then this error tells the line of code.';
+
+		}
+
+		super( message, { cause: error } );
+
+	}
+
+	/**
+	 * Returns an error that names the object and the material of a render object. If it already belongs to
+	 * another one, for example of a nested render call, it stays as it is.
+	 *
+	 * @param {any} error - The original error.
+	 * @param {RenderObject} renderObject - The render object.
+	 * @return {RenderError} The error.
+	 */
+	static fromRenderObject( error, renderObject ) {
+
+		return error instanceof RenderError ? error : new RenderError( error, getRenderCause( renderObject ).place );
+
+	}
+
+	/**
+	 * Returns an error that names the object that can't be added to a render list.
+	 *
+	 * @param {any} error - The original error.
+	 * @param {Object3D} scene - The rendered scene or 3D object.
+	 * @return {RenderError} The error.
+	 */
+	static fromScene( error, scene ) {
+
+		if ( error instanceof RenderError ) return error;
+
+		let faulty = null;
+
+		scene.traverse( ( object ) => {
+
+			if ( faulty !== null || object.geometry === undefined ) return;
+
+			if ( ! object.material ) {
+
+				faulty = object;
+				error = new Error( `TRUCE.Renderer: The material of an object is ${ object.material }.` );
+				return;
+
+			}
+
+			try {
+
+				if ( object.geometry.boundingSphere === null ) object.geometry.computeBoundingSphere();
+
+			} catch ( _ ) {
+
+				faulty = object; // this is the original error
+
+			}
+
+		} );
+
+		return new RenderError( error, faulty !== null ? `\nObject: ${ describeObject( faulty ) }` : '' );
+
+	}
+
+	/**
+	 * Returns an error that names a compute node.
+	 *
+	 * @param {any} error - The original error.
+	 * @param {ComputeNode} computeNode - The compute node.
+	 * @return {RenderError} The error.
+	 */
+	static fromComputeNode( error, computeNode ) {
+
+		return error instanceof RenderError ? error : new RenderError( error, getComputeCause( computeNode ).place );
 
 	}
 
@@ -14108,7 +14493,7 @@ class BackgroundBlurNode extends Node {
 
 			}
 
-			this._version = texture.pmremVersion;
+			this._version = renderer._hasErrors() === false ? texture.pmremVersion : -1;
 			this._blurriness = blurriness;
 
 			this._cubeTextureNode.value = this._renderTarget.texture;
@@ -15315,6 +15700,56 @@ class Matrix4NodeUniform extends Matrix4Uniform {
 
 let _id$5 = 0;
 
+/**
+ * Checks the properties of a material that lead to a wrong shader without an error.
+ *
+ * @private
+ * @param {Material} material - The material.
+ * @throws {Error} If one of the properties has an invalid value.
+ */
+function checkMaterial( material ) {
+
+	const { side } = material;
+
+	if ( side !== FrontSide && side !== BackSide && side !== DoubleSide ) {
+
+		throw new Error( `TRUCE.NodeBuilder: Unsupported side: ${ side }. Use FrontSide, BackSide or DoubleSide.` );
+
+	}
+
+	for ( const property in material ) {
+
+		if ( property.endsWith( 'Node' ) === false ) continue;
+
+		const value = material[ property ];
+
+		if ( value === null ) continue;
+
+		if ( value === undefined ) throw new Error( `TRUCE.NodeBuilder: material.${ property } is undefined. Set it to a node, or to null.` );
+
+		// Numbers, colors, vectors and matrices are converted. Some properties are functions, like VolumeNodeMaterial#scatteringNode.
+
+		const type = getValueType( value );
+
+		if ( type === null || type === 'string' || type === 'ArrayBuffer' ) {
+
+			throw new Error( `TRUCE.NodeBuilder: material.${ property } must be a node, for example color( 'red' ), texture( map ) or Fn( () => { ... } )().` );
+
+		}
+
+	}
+
+}
+
+/**
+ * Returns the error for a method that the node builder of a backend has to implement.
+ *
+ * @private
+ * @param {string} method - The name of the method.
+ * @return {Error} The error.
+ */
+const getAbstractError = ( method ) => new Error( `TRUCE.NodeBuilder: This backend does not implement ${ method }().` );
+
 const _functionNodeCache = new WeakMap();
 const _functionShaderNodes = new WeakMap();
 
@@ -16370,7 +16805,7 @@ class NodeBuilder {
 		/*
 		if ( this.chaining.indexOf( node ) !== - 1 ) {
 
-			warn( 'Recursive node: ', node );
+			throw new Error( 'TRUCE.NodeBuilder: Recursive node.' );
 
 		}
 		*/
@@ -16390,7 +16825,7 @@ class NodeBuilder {
 
 		if ( lastChain !== node ) {
 
-			throw new Error( 'THREE.NodeBuilder: Invalid node chaining!' );
+			throw new Error( 'TRUCE.NodeBuilder: Invalid node chaining!' );
 
 		}
 
@@ -16594,7 +17029,7 @@ class NodeBuilder {
 	 */
 	getVertexIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getVertexIndex' );
 
 	}
 
@@ -16607,7 +17042,7 @@ class NodeBuilder {
 	 */
 	getInstanceIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getInstanceIndex' );
 
 	}
 
@@ -16619,7 +17054,7 @@ class NodeBuilder {
 	 */
 	getObjectIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getObjectIndex' );
 
 	}
 
@@ -16632,7 +17067,7 @@ class NodeBuilder {
 	 */
 	getDrawIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getDrawIndex' );
 
 	}
 
@@ -16644,7 +17079,7 @@ class NodeBuilder {
 	 */
 	getFrontFacing() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getFrontFacing' );
 
 	}
 
@@ -16656,7 +17091,7 @@ class NodeBuilder {
 	 */
 	getFragCoord() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getFragCoord' );
 
 	}
 
@@ -16668,7 +17103,7 @@ class NodeBuilder {
 	 */
 	getSubgroupSize() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getSubgroupSize' );
 
 	}
 
@@ -16680,7 +17115,7 @@ class NodeBuilder {
 	 */
 	getInvocationSubgroupIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getInvocationSubgroupIndex' );
 
 	}
 
@@ -16692,7 +17127,7 @@ class NodeBuilder {
 	 */
 	getSubgroupIndex() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getSubgroupIndex' );
 
 	}
 
@@ -16703,7 +17138,7 @@ class NodeBuilder {
 	 */
 	enableSubGroups() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'enableSubGroups' );
 
 	}
 
@@ -16714,7 +17149,7 @@ class NodeBuilder {
 	 */
 	enableShaderF16() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'enableShaderF16' );
 
 	}
 
@@ -16725,7 +17160,7 @@ class NodeBuilder {
 	 */
 	enableDualSourceBlending() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'enableDualSourceBlending' );
 
 	}
 
@@ -16847,7 +17282,7 @@ class NodeBuilder {
 	 */
 	generateTexture( /* texture, textureProperty, uvSnippet */ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'generateTexture' );
 
 	}
 
@@ -16864,7 +17299,7 @@ class NodeBuilder {
 	 */
 	generateTextureLod( /* texture, textureProperty, uvSnippet, depthSnippet, levelSnippet */ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'generateTextureLod' );
 
 	}
 
@@ -16879,7 +17314,7 @@ class NodeBuilder {
 	 */
 	generateTextureSize( /* texture, textureProperty, levelSnippet */ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'generateTextureSize' );
 
 	}
 
@@ -17018,7 +17453,7 @@ class NodeBuilder {
 
 		}
 
-		throw new Error( `THREE.NodeBuilder: Type '${type}' not found in generate constant attempt.` );
+		throw new Error( `TRUCE.NodeBuilder: Type '${type}' not found in generate constant attempt.` );
 
 	}
 
@@ -17045,7 +17480,7 @@ class NodeBuilder {
 	 */
 	hasGeometryAttribute( name ) {
 
-		return this.geometry && this.geometry.getAttribute( name ) !== undefined;
+		return this.geometry !== null && this.geometry.getAttribute( name ) !== undefined;
 
 	}
 
@@ -17489,7 +17924,7 @@ class NodeBuilder {
 
 		} else {
 
-			throw new Error( 'THREE.NodeBuilder: Invalid active stack removal.' );
+			throw new Error( 'TRUCE.NodeBuilder: Invalid active stack removal.' );
 
 		}
 
@@ -18456,7 +18891,7 @@ class NodeBuilder {
 	 */
 	addSamplerNode( /* textureNode */ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'addSamplerNode' );
 
 	}
 
@@ -18502,9 +18937,7 @@ class NodeBuilder {
 
 			} else {
 
-				error( `TSL: Input '${ input.name }' of '${ layout.name }()' expects a ${ input.type } node.` );
-
-				parameters.push( node );
+				throw new NodeError( `TRUCE.TSL: The input "${ input.name }" of "${ layout.name }()" must be a node of the type "${ input.type }".` );
 
 			}
 
@@ -18831,7 +19264,7 @@ class NodeBuilder {
 	 */
 	buildFunctionCode( /* shaderNode */ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'buildFunctionCode' );
 
 	}
 
@@ -18943,7 +19376,7 @@ class NodeBuilder {
 	 */
 	getAttributes( /*shaderStage*/ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getAttributes' );
 
 	}
 
@@ -18956,7 +19389,7 @@ class NodeBuilder {
 	 */
 	getVaryings( /*shaderStage*/ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getVaryings' );
 
 	}
 
@@ -19053,7 +19486,7 @@ class NodeBuilder {
 	 */
 	getUniforms( /*shaderStage*/ ) {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'getUniforms' );
 
 	}
 
@@ -19145,7 +19578,7 @@ class NodeBuilder {
 	 */
 	buildCode() {
 
-		warn( 'Abstract function.' );
+		throw getAbstractError( 'buildCode' );
 
 	}
 
@@ -19297,29 +19730,21 @@ class NodeBuilder {
 
 		// < renderer.contextNode >
 
-		if ( renderer.contextNode.isContextNode === true ) {
+		if ( ! renderer.contextNode || renderer.contextNode.isContextNode !== true ) {
 
-			this.addContext( renderer.contextNode.getFlowContextData() );
-
-		} else {
-
-			error( 'NodeBuilder: "renderer.contextNode" must be an instance of `context()`.' );
+			throw new Error( 'TRUCE.NodeBuilder: "renderer.contextNode" must be created with context().' );
 
 		}
+
+		this.addContext( renderer.contextNode.getFlowContextData() );
 
 		// < material.contextNode >
 
 		if ( material && material.contextNode ) {
 
-			if ( material.contextNode.isContextNode === true ) {
+			if ( material.contextNode.isContextNode !== true ) throw new Error( 'TRUCE.NodeBuilder: "material.contextNode" must be created with context().' );
 
-				this.addContext( material.contextNode.getFlowContextData() );
-
-			} else {
-
-				error( 'NodeBuilder: "material.contextNode" must be an instance of `context()`.' );
-
-			}
+			this.addContext( material.contextNode.getFlowContextData() );
 
 		}
 
@@ -19327,13 +19752,13 @@ class NodeBuilder {
 
 		if ( material !== null ) {
 
-			let nodeMaterial = renderer.library.fromMaterial( material );
+			checkMaterial( material );
+
+			const nodeMaterial = renderer.library.fromMaterial( material );
 
 			if ( nodeMaterial === null ) {
 
-				error( `NodeBuilder: Material "${ material.type }" is not compatible.` );
-
-				nodeMaterial = new NodeMaterial();
+				throw new Error( `TRUCE.NodeBuilder: ${ material.isShaderMaterial === true ? `A ${ material.type } only works with WebGLRenderer. Use a node material and TSL instead.` : `The renderer does not know the material type "${ material.type }". Use a node material, or add it with renderer.library.addMaterial().` }` );
 
 			}
 
@@ -19428,7 +19853,7 @@ class NodeBuilder {
 		if ( type === 'mat3' ) return new Matrix3NodeUniform( uniformNode );
 		if ( type === 'mat4' ) return new Matrix4NodeUniform( uniformNode );
 
-		throw new Error( `THREE.NodeBuilder: Uniform "${ type }" not implemented.` );
+		throw new Error( `TRUCE.NodeBuilder: Uniform "${ type }" not implemented.` );
 
 	}
 
@@ -19537,7 +19962,7 @@ class NodeBuilder {
 	 */
 	getSignature() {
 
-		return `// Three.js r${ REVISION } - Node System\n`;
+		return `// Truce r${ REVISION } - Node System\n`;
 
 	}
 
@@ -20705,7 +21130,7 @@ class NodeParser {
 	 */
 	parseFunction( /*source*/ ) {
 
-		warn( 'Abstract function.' );
+		throw new Error( `TRUCE.NodeParser: "${ this.constructor.name }" does not implement parseFunction().` );
 
 	}
 
@@ -20770,7 +21195,7 @@ class NodeFunction {
 	 */
 	getCode( /*name = this.name*/ ) {
 
-		warn( 'Abstract function.' );
+		throw new Error( `TRUCE.NodeFunction: "${ this.constructor.name }" does not implement getCode().` );
 
 	}
 
@@ -20879,7 +21304,7 @@ const parse$1 = ( source ) => {
 
 	} else {
 
-		throw new Error( 'THREE.FunctionNode: Function is not a GLSL code.' );
+		throw new Error( 'TRUCE.FunctionNode: Function is not a GLSL code.' );
 
 	}
 
@@ -21061,6 +21486,25 @@ function analyzeObjectAccess( builder, state, frame ) {
 }
 
 /**
+ * Returns a node of the given scene.
+ *
+ * @private
+ * @param {Scene} scene - The scene.
+ * @param {string} property - The property of the scene.
+ * @return {Node} The node.
+ * @throws {Error} If the value is not a node.
+ */
+function checkNode( scene, property ) {
+
+	const node = scene[ property ];
+
+	if ( node.isNode === true ) return node;
+
+	throw new Error( `TRUCE.Renderer: scene.${ property } must be a node.` );
+
+}
+
+/**
  * This renderer module manages node-related objects and is the
  * primary interface between the renderer and the node system.
  *
@@ -21181,14 +21625,15 @@ class NodeManager extends DataMap {
 	}
 
 	/**
-	 * Creates a node builder configured for the given render object and material.
+	 * Creates a node builder configured for the given render object.
 	 *
 	 * @private
 	 * @param {RenderObject} renderObject - The render object.
-	 * @param {Material} material - The material to use.
 	 * @return {NodeBuilder} The configured node builder.
 	 */
-	_createNodeBuilder( renderObject, material ) {
+	_createNodeBuilder( renderObject ) {
+
+		const { material } = renderObject;
 
 		const nodeBuilder = this.backend.createNodeBuilder( renderObject.object, this.renderer );
 		const onNodeBuilderCreated = this.renderer.debug.onNodeBuilderCreated;
@@ -21216,10 +21661,36 @@ class NodeManager extends DataMap {
 	}
 
 	/**
+	 * Builds the shaders of the given node builder.
+	 *
+	 * @private
+	 * @param {NodeBuilder} nodeBuilder - The node builder.
+	 * @throws {Error} If the nodes contain a mistake.
+	 */
+	_build( nodeBuilder ) {
+
+		const stack = getCurrentStack();
+
+		try {
+
+			nodeBuilder.build();
+
+			this._throwNestedError();
+
+		} finally {
+
+			setCurrentStack( stack ); // an error interrupts the functions that restore it
+
+		}
+
+	}
+
+	/**
 	 * Returns a node builder state for the given render object.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 * @return {NodeBuilderState} The node builder state.
+	 * @throws {Error} If the material contains a mistake, so there is no shader for it.
 	 */
 	getForRender( renderObject ) {
 
@@ -21237,28 +21708,15 @@ class NodeManager extends DataMap {
 
 			if ( nodeBuilderState === undefined ) {
 
-				let nodeBuilder = this._createNodeBuilder( renderObject, renderObject.material );
+				const nodeBuilder = this._createNodeBuilder( renderObject );
 
 				try {
 
-					nodeBuilder.build();
+					this._build( nodeBuilder );
 
-				} catch ( e ) {
+				} catch ( error ) {
 
-					nodeBuilder = this._createNodeBuilder( renderObject, new NodeMaterial() );
-					nodeBuilder.build();
-
-					let stackTrace = e.stackTrace;
-
-					if ( ! stackTrace && e.stack ) {
-
-						// Capture stack trace for JavaScript errors
-
-						stackTrace = new StackTrace( e.stack );
-
-					}
-
-					error( 'TSL: ' + e, stackTrace );
+					throw RenderError.fromRenderObject( error, renderObject );
 
 				}
 
@@ -21332,6 +21790,7 @@ class NodeManager extends DataMap {
 	 *
 	 * @param {Node} computeNode - The compute node.
 	 * @return {NodeBuilderState} The node builder state.
+	 * @throws {Error} If the compute node contains a mistake, so there is no shader for it.
 	 */
 	getForCompute( computeNode ) {
 
@@ -21348,7 +21807,15 @@ class NodeManager extends DataMap {
 
 			if ( onNodeBuilderCreated !== null ) onNodeBuilderCreated( nodeBuilder, computeNode );
 
-			nodeBuilder.build();
+			try {
+
+				this._build( nodeBuilder );
+
+			} catch ( error ) {
+
+				throw RenderError.fromComputeNode( error, computeNode );
+
+			}
 
 			nodeBuilderState = this._createNodeBuilderState( nodeBuilder );
 
@@ -21401,9 +21868,9 @@ class NodeManager extends DataMap {
 
 		let environmentNode = null;
 
-		if ( scene.environmentNode && scene.environmentNode.isNode ) {
+		if ( scene.environmentNode ) {
 
-			environmentNode = scene.environmentNode;
+			environmentNode = checkNode( scene, 'environmentNode' );
 
 		} else {
 
@@ -21434,9 +21901,9 @@ class NodeManager extends DataMap {
 
 		let backgroundNode = null;
 
-		if ( scene.backgroundNode && scene.backgroundNode.isNode ) {
+		if ( scene.backgroundNode ) {
 
-			backgroundNode = scene.backgroundNode;
+			backgroundNode = checkNode( scene, 'backgroundNode' );
 
 		} else {
 
@@ -21464,7 +21931,7 @@ class NodeManager extends DataMap {
 
 		this.updateFog( scene );
 
-		return scene.fogNode || this.get( scene ).fogNode || null;
+		return scene.fogNode ? checkNode( scene, 'fogNode' ) : this.get( scene ).fogNode || null;
 
 	}
 
@@ -21643,7 +22110,7 @@ class NodeManager extends DataMap {
 
 						} else if ( background.isColor !== true ) {
 
-							error( 'WebGPUNodes: Unsupported background configuration.', background );
+							throw new Error( 'TRUCE.Renderer: Unsupported scene.background. It must be a Color, a Texture or a CubeTexture. A node belongs to scene.backgroundNode.' );
 
 						}
 
@@ -21747,7 +22214,7 @@ class NodeManager extends DataMap {
 
 					} else {
 
-						error( 'Renderer: Unsupported fog configuration.', sceneFog );
+						throw new Error( 'TRUCE.Renderer: Unsupported scene.fog. It must be a Fog or a FogExp2. A node belongs to scene.fogNode.' );
 
 					}
 
@@ -21794,7 +22261,7 @@ class NodeManager extends DataMap {
 
 					} else {
 
-						error( 'Nodes: Unsupported environment configuration.', environment );
+						throw new Error( 'TRUCE.Renderer: Unsupported scene.environment. It must be a Texture or a CubeTexture. A node belongs to scene.environmentNode.' );
 
 					}
 
@@ -21924,6 +22391,20 @@ class NodeManager extends DataMap {
 	}
 
 	/**
+	 * Throws if a node has started a render or compute call that was interrupted by an error, because its result is missing.
+	 *
+	 * @private
+	 * @throws {Error} The error of the nested call.
+	 */
+	_throwNestedError() {
+
+		const [ error ] = this.renderer._errors;
+
+		if ( error !== undefined ) throw error;
+
+	}
+
+	/**
 	 * Triggers the call of `updateBefore()` methods
 	 * for all nodes of the given render object.
 	 *
@@ -21938,6 +22419,8 @@ class NodeManager extends DataMap {
 			// update frame state for each node
 
 			this.getNodeFrameForRender( renderObject ).updateBeforeNode( node );
+
+			this._throwNestedError();
 
 		}
 
@@ -21978,6 +22461,8 @@ class NodeManager extends DataMap {
 			// update frame state for each node
 
 			this.getNodeFrameForCompute( computeNode ).updateBeforeNode( node );
+
+			this._throwNestedError();
 
 		}
 
@@ -22608,15 +23093,10 @@ class NodeLibrary {
 	 */
 	addType( nodeClass, type, library ) {
 
-		if ( library.has( type ) ) {
+		if ( library.has( type ) ) throw new Error( `TRUCE.NodeLibrary: There already is a node for "${ type }".` );
 
-			warn( `Redefinition of node ${ type }` );
-			return;
-
-		}
-
-		if ( typeof nodeClass !== 'function' ) throw new Error( `THREE.NodeLibrary: Node class ${ nodeClass.name } is not a class.` );
-		if ( typeof type === 'function' || typeof type === 'object' ) throw new Error( `THREE.NodeLibrary: Base class ${ type } is not a class.` );
+		if ( typeof nodeClass !== 'function' ) throw new Error( `TRUCE.NodeLibrary: Node class ${ nodeClass.name } is not a class.` );
+		if ( typeof type === 'function' || typeof type === 'object' ) throw new Error( `TRUCE.NodeLibrary: Base class ${ type } is not a class.` );
 
 		library.set( type, nodeClass );
 
@@ -23284,7 +23764,7 @@ class XRManager extends EventDispatcher {
 	}
 
 	/**
-	 * Returns an instance of `THREE.Group` that represents the transformation
+	 * Returns an instance of `TRUCE.Group` that represents the transformation
 	 * of a XR controller in target ray space. The requested controller is defined
 	 * by the given index.
 	 *
@@ -23300,7 +23780,7 @@ class XRManager extends EventDispatcher {
 	}
 
 	/**
-	 * Returns an instance of `THREE.Group` that represents the transformation
+	 * Returns an instance of `TRUCE.Group` that represents the transformation
 	 * of a XR controller in grip space. The requested controller is defined
 	 * by the given index.
 	 *
@@ -23316,7 +23796,7 @@ class XRManager extends EventDispatcher {
 	}
 
 	/**
-	 * Returns an instance of `THREE.Group` that represents the transformation
+	 * Returns an instance of `TRUCE.Group` that represents the transformation
 	 * of a XR controller in hand space. The requested controller is defined
 	 * by the given index.
 	 *
@@ -23383,16 +23863,13 @@ class XRManager extends EventDispatcher {
 	 * This method can not be used during a XR session.
 	 *
 	 * @param {number} factor - The framebuffer scale factor.
+	 * @throws {Error} If there is a XR session.
 	 */
 	setFramebufferScaleFactor( factor ) {
 
+		if ( this.isPresenting === true ) throw new Error( 'TRUCE.XRManager: The framebuffer scale can\'t be changed during a session.' );
+
 		this._framebufferScaleFactor = factor;
-
-		if ( this.isPresenting === true ) {
-
-			warn( 'XRManager: Cannot change framebuffer scale while presenting.' );
-
-		}
 
 	}
 
@@ -23413,16 +23890,13 @@ class XRManager extends EventDispatcher {
 	 * This method can not be used during a XR session.
 	 *
 	 * @param {XRReferenceSpaceType} type - The reference space type.
+	 * @throws {Error} If there is a XR session.
 	 */
 	setReferenceSpaceType( type ) {
 
+		if ( this.isPresenting === true ) throw new Error( 'TRUCE.XRManager: The reference space type can\'t be changed during a session. See setReferenceSpace().' );
+
 		this._referenceSpaceType = type;
-
-		if ( this.isPresenting === true ) {
-
-			warn( 'XRManager: Cannot change reference space type while presenting.' );
-
-		}
 
 	}
 
@@ -23612,7 +24086,7 @@ class XRManager extends EventDispatcher {
 
 		if ( this._session.enabledFeatures.includes( 'webgpu' ) === false ) {
 
-			throw new Error( 'THREE.XRManager: WebGPU XR sessions require the "webgpu" session feature. Use VRButtonGPU/XRButton with "webgpu" enabled or use a WebGL backend.' );
+			throw new Error( 'TRUCE.XRManager: WebGPU XR sessions require the "webgpu" session feature. Use VRButtonGPU/XRButton with "webgpu" enabled or use a WebGL backend.' );
 
 		}
 
@@ -23693,7 +24167,7 @@ class XRManager extends EventDispatcher {
 
 		if ( this._useMultiviewIfPossible === true ) {
 
-			warnOnce( 'THREE.XRManager: WebGPU XR does not support multiview yet. Disabling multiview for this XR session.' );
+			warnOnce( 'TRUCE.XRManager: WebGPU XR does not support multiview yet. Disabling multiview for this XR session.' );
 
 		}
 
@@ -25213,10 +25687,201 @@ class CanvasTarget extends EventDispatcher {
 
 }
 
+// one mistake can lead to many errors, and the first ones tell the most
+
+const MAX_MESSAGES = 5;
+
+/**
+ * Remembers the errors that the graphics card reports after the call that caused them, so that the next calls
+ * can throw them.
+ *
+ * @private
+ */
+class DeviceErrors {
+
+	/**
+	 * Constructs a new collection of errors.
+	 *
+	 * @param {Renderer} renderer - The renderer.
+	 */
+	constructor( renderer ) {
+
+		/**
+		 * The renderer.
+		 *
+		 * @type {Renderer}
+		 */
+		this.renderer = renderer;
+
+		/**
+		 * The pipelines that can't be used. Their errors are thrown again until the material or the compute node
+		 * has changed or is disposed.
+		 *
+		 * @type {Map<Pipeline,{message: string, place: string, sources: Array<Material|ComputeNode>, versions: Array<number>, isDisposed: boolean, onDispose: Function}>}
+		 */
+		this.pipelines = new Map();
+
+		/**
+		 * The messages of the other errors. They are thrown once, because the next call shows whether they still occur.
+		 *
+		 * @type {Array<string>}
+		 */
+		this.messages = [];
+
+		/**
+		 * Resolves when the messages of all faulty pipelines are complete.
+		 *
+		 * @type {Promise}
+		 */
+		this.promise = Promise.resolve();
+
+		/**
+		 * How many times the consequences of a pipeline that was faulty until now are still awaited.
+		 *
+		 * @private
+		 * @type {number}
+		 * @default 0
+		 */
+		this._openChecks = 0;
+
+	}
+
+	/**
+	 * Whether there is no error at the moment.
+	 *
+	 * @type {boolean}
+	 * @readonly
+	 */
+	get isEmpty() {
+
+		return this.pipelines.size === 0 && this.messages.length === 0;
+
+	}
+
+	/**
+	 * Remembers an error whose cause is unknown.
+	 *
+	 * @param {string} message - The message.
+	 */
+	add( message ) {
+
+		// everything that contains a faulty pipeline leads to another error
+
+		if ( this.pipelines.size > 0 || this._openChecks > 0 ) return;
+
+		error( message.replace( /^TRUCE\./, '' ) );
+
+		this.messages.push( message );
+
+	}
+
+	/**
+	 * Remembers that a pipeline can't be used.
+	 *
+	 * @param {Pipeline} pipeline - The pipeline.
+	 * @param {{place: string, sources: Array<Material|ComputeNode>, versions: Array<number>}} cause - What the pipeline was created for, see {@link RenderError}.
+	 * @param {string} message - The message.
+	 * @param {?Promise<string>} [promise=null] - Resolves with a better message.
+	 */
+	addPipeline( pipeline, { place, sources, versions }, message, promise = null ) {
+
+		// the errors before it can be the reason, for example an invalid layout of the bindings
+
+		message = [ message, ...this.messages.splice( 0 ) ].join( '\n' );
+
+		const entry = { message, place, sources, versions, isDisposed: false, onDispose: () => entry.isDisposed = true };
+
+		if ( this.renderer._pipelines.caches.get( pipeline.cacheKey ) === pipeline ) {
+
+			for ( const source of sources ) source.addEventListener( 'dispose', entry.onDispose );
+
+			this.pipelines.set( pipeline, entry );
+
+		} else {
+
+			// it was used, but it does not exist anymore
+
+			this.messages.push( message + place );
+
+		}
+
+		const completed = Promise.resolve( promise ).then( ( betterMessage ) => {
+
+			if ( betterMessage !== null ) entry.message = betterMessage;
+
+			// also for an app that never calls the renderer again
+
+			error( ( entry.message + place ).replace( /^TRUCE\./, '' ) );
+
+		} );
+
+		this.promise = Promise.all( [ this.promise, completed ] );
+
+	}
+
+	/**
+	 * Forgets the error of a pipeline.
+	 *
+	 * @param {Pipeline} pipeline - The pipeline.
+	 */
+	deletePipeline( pipeline ) {
+
+		const entry = this.pipelines.get( pipeline );
+
+		if ( entry === undefined ) return;
+
+		for ( const source of entry.sources ) source.removeEventListener( 'dispose', entry.onDispose );
+
+		this.pipelines.delete( pipeline );
+
+		// the graphics card can still report errors of calls that used the pipeline
+
+		this._openChecks ++;
+
+		this.renderer.backend.waitForValidation().then( () => this._openChecks -- );
+
+	}
+
+	/**
+	 * Throws the errors whose cause still exists.
+	 *
+	 * @throws {Error} If there are such errors.
+	 */
+	throw() {
+
+		for ( const [ pipeline, { sources, versions, isDisposed } ] of this.pipelines ) {
+
+			if ( isDisposed === true || sources.some( ( source, i ) => source.version !== versions[ i ] ) ) {
+
+				this.deletePipeline( pipeline );
+				this.renderer._pipelines.forget( pipeline, sources );
+
+			}
+
+		}
+
+		let messages = this.messages;
+
+		if ( this.pipelines.size > 0 ) messages = Array.from( this.pipelines.values() ).map( ( { message, place } ) => message + place );
+
+		this.messages = [];
+
+		if ( messages.length === 0 ) return;
+
+		const text = messages.slice( 0, MAX_MESSAGES );
+
+		if ( messages.length > MAX_MESSAGES ) text.push( `And ${ messages.length - MAX_MESSAGES } more errors.` );
+
+		throw new Error( text.join( '\n\n' ) );
+
+	}
+
+}
+
 const _vector4$1 = /*@__PURE__*/ new Vector4();
 
 /**
- * Describes an object without a layer, or the root of several, in a way that lets its author find it.
+ * Describes an object without a layer, or the root of several.
  *
  * @private
  * @param {Object3D} object - The 3D object.
@@ -25224,21 +25889,9 @@ const _vector4$1 = /*@__PURE__*/ new Vector4();
  */
 function describe( object ) {
 
-	const { name, type, geometry, parent } = object;
 	const zLayer = getZLayer( object );
 
-	let text = type;
-
-	if ( name ) text += ` "${ name }"`;
-	else if ( geometry !== undefined ) text += ` with a ${ geometry.type }`;
-
-	if ( parent !== null ) {
-
-		if ( ! name ) text += `, children[ ${ parent.children.indexOf( object ) } ]`;
-
-		text += ` in ${ parent.type }${ parent.name ? ` "${ parent.name }"` : '' }`;
-
-	}
+	let text = describeObject( object );
 
 	if ( zLayer !== null ) text += `: its zLayer ${ typeof zLayer === 'string' ? `"${ zLayer }"` : String( zLayer ) } is not a finite number`;
 
@@ -25437,7 +26090,7 @@ class StandardDrawingPipeline {
 
 		if ( trees.size > 20 ) lines.push( `- and ${ trees.size - 20 } more` );
 
-		throw new Error( `THREE.WebGPURenderer: ${ count === 1 ? '1 object has' : count + ' objects have' } no zLayer, so nothing was drawn:\n${ lines.join( '\n' ) }\nSet object.zLayer = 0, once on the root of a group or loaded model (gltf.scene.zLayer = 0): children take it over, but not from the Scene. A surface that lies on another one needs a higher number, also as its child: wall.zLayer = 0, poster.zLayer = 1. This is not object.layers, which decides what a camera sees.` );
+		throw new Error( `TRUCE.WebGPURenderer: ${ count === 1 ? '1 object has' : count + ' objects have' } no zLayer, so nothing was drawn:\n${ lines.join( '\n' ) }\nSet object.zLayer = 0, once on the root of a group or loaded model (gltf.scene.zLayer = 0): children take it over, but not from the Scene. A surface that lies on another one needs a higher number, also as its child: wall.zLayer = 0, poster.zLayer = 1. This is not object.layers, which decides what a camera sees.` );
 
 	}
 
@@ -25477,6 +26130,29 @@ class StandardDrawingPipeline {
 		if ( clippingContext.shadowPass === true ) material = this.renderer.getCasterMaterial( object, material );
 
 		renderList.push( object, geometry, material, groupOrder, z, group, clippingContext );
+
+	}
+
+	/**
+	 * Collects everything that is visible in a scene or 3D object, see `project()`.
+	 *
+	 * @param {Object3D} scene - The scene or 3D object.
+	 * @param {Camera} camera - The camera the scene is rendered with.
+	 * @param {RenderList} renderList - The render list.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @throws {RenderError} If an object can't be drawn, for example because its positions are not numbers.
+	 */
+	projectScene( scene, camera, renderList, clippingContext ) {
+
+		try {
+
+			this.project( scene, camera, 0, renderList, clippingContext );
+
+		} catch ( error ) {
+
+			throw RenderError.fromScene( error, scene );
+
+		}
 
 	}
 
@@ -25547,7 +26223,7 @@ class StandardDrawingPipeline {
 
 			} else if ( object.isLineLoop ) {
 
-				error( 'Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments.' );
+				throw new Error( `TRUCE.WebGPURenderer: A LineLoop can't be drawn: ${ describeObject( object ) }. Use a Line whose last point is the first one again, or LineSegments.` );
 
 			} else if ( object.isMesh || object.isLine || object.isPoints ) {
 
@@ -25577,11 +26253,21 @@ class StandardDrawingPipeline {
 							const group = groups[ i ];
 							const groupMaterial = material[ group.materialIndex ];
 
-							if ( groupMaterial && groupMaterial.visible ) {
+							if ( groupMaterial ) {
 
-								this.pushRenderItem( renderList, object, geometry, groupMaterial, groupOrder, _vector4$1.z, group, clippingContext );
+								if ( groupMaterial.visible ) this.pushRenderItem( renderList, object, geometry, groupMaterial, groupOrder, _vector4$1.z, group, clippingContext );
+
+							} else if ( groupMaterial === undefined ) {
+
+								throw new RenderError( `TRUCE.WebGPURenderer: A group of the geometry needs the material ${ group.materialIndex }, but the object only has ${ material.length }. Use null if it must not be drawn.`, `\nObject: ${ describeObject( object ) }` );
 
 							}
+
+						}
+
+						if ( groups.length === 0 ) {
+
+							throw new RenderError( 'TRUCE.WebGPURenderer: An object with several materials needs a geometry with groups, see geometry.addGroup().', `\nObject: ${ describeObject( object ) }` );
 
 						}
 
@@ -25723,6 +26409,463 @@ class StandardDrawingPipeline {
 		}
 
 	}
+
+}
+
+// Milliseconds per frame. A scene that is drawn for the first time compiles its shaders in that frame anyway,
+// so there is time to find a mistake before the first picture.
+const BUDGET = 1;
+const FIRST_BUDGET = 250;
+
+// The objects that are checked for changes per frame.
+const VISITS = 500;
+
+const GAP = 0.001;
+const MAX_CONTACTS = 64;
+const MAX_LINES = 20;
+
+// The sides of a box. The first fight of two boxes can be at the bottom, where nobody sees it.
+const MAX_FIGHTS = 6;
+
+// Things can bump into each other all the time, so the console is only written to this many times per scene.
+const MAX_REPORTS = 20;
+
+const PAIR_HELP = 'Give the mesh that should be visible a higher zLayer than the other one (poster.zLayer = 1 on wall.zLayer = 0), or move one of them along the listed normal.';
+
+const _vector = /*@__PURE__*/ new Vector3();
+
+/**
+ * What is known about a scene.
+ *
+ * @private
+ */
+class SceneState {
+
+	constructor() {
+
+		// only surfaces on exactly the same plane, because the depth buffer keeps the smallest gaps apart. and only if they face
+		// the same direction, because nobody can see the bottom of a double sided box that stands on the floor
+
+		this.finder = new FightFinder( { gap: GAP, strict: true, maxFights: MAX_FIGHTS, maxContacts: MAX_CONTACTS, accept: ( a, b ) => a.zLayer === b.zLayer } );
+
+		this.frameId = -1;
+		this.first = true;
+
+		this.entries = new Map();
+		this.stack = [];
+		this.cycle = 0;
+		this.seen = 0; // in this cycle
+
+		this.queue = [];
+		this.selfQueue = [];
+		this.job = null;
+
+		this.fights = new Set();
+		this.reports = 0;
+
+	}
+
+}
+
+/**
+ * Finds meshes of the same layer that are on the same plane, so that the renderer can throw an error instead of
+ * drawing a flickering picture, see {@link Renderer#checkFights}.
+ *
+ * @private
+ */
+class FightGuard {
+
+	/**
+	 * Constructs a new guard.
+	 */
+	constructor() {
+
+		/**
+		 * The states of the scenes.
+		 *
+		 * @type {WeakMap<Scene,SceneState>}
+		 */
+		this._states = new WeakMap();
+
+	}
+
+	/**
+	 * Continues the search in a scene, once per frame. The world matrices must be up to date.
+	 *
+	 * @param {Scene} scene - The scene.
+	 * @param {Camera} camera - The camera.
+	 * @param {number} frameId - The current frame.
+	 * @throws {Error} If the camera can see meshes that flicker through each other.
+	 */
+	check( scene, camera, frameId ) {
+
+		let state = this._states.get( scene );
+
+		if ( state === undefined ) this._states.set( scene, state = new SceneState() );
+
+		if ( state.frameId !== frameId ) {
+
+			state.frameId = frameId;
+			this._search( state, scene );
+
+		}
+
+		if ( state.fights.size > 0 ) this._report( state, scene, camera );
+
+	}
+
+	/**
+	 * Searches for the time that a frame has for it.
+	 *
+	 * @private
+	 * @param {SceneState} state - The state of the scene.
+	 * @param {Scene} scene - The scene.
+	 */
+	_search( state, scene ) {
+
+		const deadline = performance.now() + ( state.first ? FIRST_BUDGET : BUDGET );
+
+		this._visit( state, scene, state.first ? Infinity : VISITS, deadline );
+
+		// a scene that is still empty has its first frame later
+
+		if ( state.entries.size > 0 ) state.first = false;
+
+		if ( state.job === null && ( state.queue.length > 0 || state.selfQueue.length > 0 ) ) state.job = work( state );
+
+		while ( state.job !== null && performance.now() < deadline ) {
+
+			if ( state.job.next().done === true ) state.job = null;
+
+		}
+
+	}
+
+	/**
+	 * Walks through a part of the scene and queues what is new, gone or has come to rest.
+	 *
+	 * @private
+	 * @param {SceneState} state - The state of the scene.
+	 * @param {Scene} scene - The scene.
+	 * @param {number} count - The number of objects.
+	 * @param {number} deadline - The time when the search has to stop.
+	 */
+	_visit( state, scene, count, deadline ) {
+
+		const { stack, entries } = state;
+
+		if ( stack.length === 0 ) {
+
+			stack.push( scene );
+			state.cycle ++;
+			state.seen = 0;
+
+		}
+
+		for ( let i = 1; stack.length > 0 && i <= count; i ++ ) {
+
+			const object = stack.pop();
+			if ( object.visible === false ) continue;
+
+			if ( object.isMesh === true && object.isSkinnedMesh !== true ) this._visitMesh( state, object );
+
+			const children = object.children;
+			for ( let c = children.length - 1; c >= 0; c -- ) stack.push( children[ c ] );
+
+			if ( i % 64 === 0 && performance.now() > deadline ) break;
+
+		}
+
+		if ( stack.length === 0 && state.seen !== entries.size ) {
+
+			for ( const [ object, entry ] of entries ) {
+
+				if ( entry.cycle === state.cycle ) continue;
+
+				entries.delete( object );
+				entry.active = false;
+				entry.gone = true;
+				state.queue.push( entry );
+
+			}
+
+		}
+
+	}
+
+	/**
+	 * Queues a mesh if it is new or if it has come to rest.
+	 *
+	 * @private
+	 * @param {SceneState} state - The state of the scene.
+	 * @param {Mesh} object - The mesh.
+	 */
+	_visitMesh( state, object ) {
+
+		// the renderer complains about these
+
+		if ( ! object.geometry || ! object.material ) return;
+
+		let entry = state.entries.get( object );
+
+		if ( entry === undefined ) {
+
+			if ( Number.isFinite( getZLayer( object ) ) === false ) return;
+
+			// tested where it is, because the parts of something that moves are at rest relative to each other
+
+			entry = new FightEntry( object );
+			entry.moving = false;
+			entry.gone = false;
+			entry.queued = true;
+
+			state.entries.set( object, entry );
+			state.queue.push( entry );
+
+		} else if ( entry.read() ) {
+
+			entry.moving = true;
+			entry.active = false;
+
+		} else if ( entry.moving ) {
+
+			entry.moving = false;
+
+			if ( entry.queued === false ) {
+
+				entry.queued = true;
+				state.queue.push( entry );
+
+			}
+
+		}
+
+		entry.cycle = state.cycle;
+		state.seen ++;
+
+	}
+
+	/**
+	 * Throws an error if one of the fights still exists and if the camera can see it. It only writes to the console if
+	 * meshes have moved there, because an app must not stop when two crates bump into each other, and if a mesh fights
+	 * with itself, because many models from the internet do that and no layer can fix it.
+	 *
+	 * @private
+	 * @param {SceneState} state - The state of the scene.
+	 * @param {Scene} scene - The scene.
+	 * @param {Camera} camera - The camera.
+	 * @throws {Error} If there is such a fight.
+	 */
+	_report( state, scene, camera ) {
+
+		const { fights } = state;
+		const placed = [], moved = [], inside = [];
+
+		for ( const fight of fights ) {
+
+			const [ { entry: a, instance: instanceA }, { entry: b, instance: instanceB } ] = fight.items;
+
+			// an object that has changed since the last visit is tested again when it is at rest
+
+			for ( const entry of [ a, b ] ) {
+
+				if ( ! entry.object.geometry || ! entry.object.material ) entry.gone = true;
+
+				if ( entry.gone === false && entry.read() === true ) {
+
+					entry.moving = true;
+					entry.active = false;
+
+				}
+
+			}
+
+			if ( a.gone || b.gone || a.active === false || b.active === false ) {
+
+				fights.delete( fight );
+				continue;
+
+			}
+
+			// for example two levels of a LOD, something that only the camera of a mirror sees, or the bottoms of two crates
+
+			if ( isVisible( a.object, scene, camera ) === false || isVisible( b.object, scene, camera ) === false || facesCamera( fight, camera ) === false ) continue;
+
+			const lines = a === b ? inside : a.moved || b.moved ? moved : placed;
+			const other = a !== b ? ` and ${ describeObject( b.object ) }` : instanceA !== instanceB ? `, its instances ${ instanceB } and ${ instanceA }` : ', two of its surfaces';
+
+			lines.push( `- ${ describeObject( a.object ) }${ other }: ${ describeFight( fight ) }` );
+
+			// told once
+
+			if ( lines !== placed ) fights.delete( fight );
+
+		}
+
+		if ( placed.length > 0 ) {
+
+			throw new Error( `TRUCE.WebGPURenderer: ${ count( placed, 'pair of meshes flickers', 'pairs of meshes flicker' ) }, because both are on the same plane and in the same zLayer, so nothing was drawn:\n${ list( placed ) }\n${ PAIR_HELP }\nrenderer.checkFights = false turns this check off.` );
+
+		}
+
+		if ( moved.length + inside.length === 0 || state.reports ++ >= MAX_REPORTS ) return;
+
+		if ( moved.length > 0 ) {
+
+			error( `WebGPURenderer: ${ count( moved, 'pair of meshes flickers', 'pairs of meshes flicker' ) }, because they have moved to the same plane and are in the same zLayer:\n${ list( moved ) }\n${ PAIR_HELP }` );
+
+		}
+
+		if ( inside.length > 0 ) {
+
+			error( `WebGPURenderer: ${ count( inside, 'mesh flickers', 'meshes flicker' ) }, because two of its own surfaces are on the same plane:\n${ list( inside ) }\nA zLayer belongs to a whole mesh, so it can not fix this. Remove one of the surfaces, move it along the listed normal, or make it a mesh of its own with a higher zLayer. If you can not change the model, material.polygonOffset = true turns the check off for its material.` );
+
+		}
+
+	}
+
+}
+
+function count( lines, singular, plural ) {
+
+	return lines.length === 1 ? `1 ${ singular }` : `${ lines.length } ${ plural }`;
+
+}
+
+/**
+ * Returns whether the camera draws an object of the scene.
+ *
+ * @private
+ * @param {Object3D} object - The 3D object.
+ * @param {Scene} scene - The scene.
+ * @param {Camera} camera - The camera.
+ * @return {boolean} Whether the object is drawn or not.
+ */
+function isVisible( object, scene, camera ) {
+
+	if ( object.layers.test( camera.layers ) === false ) return false;
+
+	while ( object !== scene ) {
+
+		if ( object === null || object.visible === false ) return false;
+
+		object = object.parent;
+
+	}
+
+	return true;
+
+}
+
+/**
+ * Returns whether the camera is on the side from which one can see the surfaces of a fight.
+ *
+ * @private
+ * @param {Object} fight - The fight.
+ * @param {Camera} camera - The camera.
+ * @return {boolean} Whether the surfaces face the camera or not.
+ */
+function facesCamera( fight, camera ) {
+
+	if ( fight.doubleSided === true ) return true;
+	if ( camera.isArrayCamera === true ) return camera.cameras.some( ( subCamera ) => facesCamera( fight, subCamera ) );
+
+	// the direction to the viewer
+
+	if ( camera.isOrthographicCamera === true ) _vector.setFromMatrixColumn( camera.matrixWorld, 2 );
+	else _vector.setFromMatrixPosition( camera.matrixWorld ).sub( fight.point );
+
+	return fight.normal.dot( _vector ) > 0;
+
+}
+
+function list( lines ) {
+
+	return lines.slice( 0, MAX_LINES ).join( '\n' ) + ( lines.length > MAX_LINES ? `\n- and ${ lines.length - MAX_LINES } more` : '' );
+
+}
+
+/**
+ * Tests the queued objects against all others.
+ *
+ * @private
+ * @param {SceneState} state - The state of the scene.
+ */
+function* work( state ) {
+
+	const { finder, queue, selfQueue, fights } = state;
+
+	for ( let i = 0; i < queue.length; i ++ ) {
+
+		const entry = queue[ i ];
+		entry.queued = false;
+
+		if ( entry.gone ) {
+
+			yield* finder.remove( entry );
+
+			for ( const other of entry.contacts.keys() ) other.contacts.delete( entry );
+
+			entry.contacts.clear();
+
+		} else if ( entry.moving === false ) {
+
+			yield* finder.update( entry );
+
+			for ( const [ other, found ] of entry.contacts ) {
+
+				if ( isSameMaterial( entry, other ) === false ) found.forEach( ( fight ) => fights.add( fight ) );
+
+			}
+
+			entry.selfFights.forEach( ( fight ) => fights.add( fight ) );
+
+			if ( entry.selfFights.length === 0 ) selfQueue.push( entry );
+
+		}
+
+		// new objects can arrive as fast as others are done
+
+		if ( i === 1023 ) {
+
+			queue.splice( 0, i + 1 );
+			i = -1;
+
+		}
+
+		yield;
+
+	}
+
+	queue.length = 0;
+
+	while ( selfQueue.length > 0 && queue.length === 0 ) {
+
+		const entry = selfQueue.pop();
+
+		if ( entry.gone || entry.active === false ) continue;
+
+		yield* finder.testSelf( entry );
+
+		entry.selfFights.forEach( ( fight ) => fights.add( fight ) );
+
+		yield;
+
+	}
+
+}
+
+/**
+ * Returns whether nobody could tell the surfaces of two meshes apart.
+ *
+ * @private
+ * @param {FightEntry} a - The first mesh.
+ * @param {FightEntry} b - The second mesh.
+ * @return {boolean} Whether both have the same plain material or not.
+ */
+function isSameMaterial( a, b ) {
+
+	return a.material === b.material && Array.isArray( a.material ) === false && isPlainMaterial( a.material );
 
 }
 
@@ -26317,7 +27460,7 @@ class PMREMGenerator {
 
 		if ( renderer.hasInitialized() === false ) {
 
-			throw new Error( 'THREE.PMREMGenerator: .fromScene() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.PMREMGenerator: .fromScene() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -26412,7 +27555,7 @@ class PMREMGenerator {
 
 		if ( this._renderer.hasInitialized() === false ) {
 
-			throw new Error( 'THREE.PMREMGenerator: .fromEquirectangular() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.PMREMGenerator: .fromEquirectangular() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -26452,7 +27595,7 @@ class PMREMGenerator {
 
 		if ( this._renderer.hasInitialized() === false ) {
 
-			throw new Error( 'THREE.PMREMGenerator: .fromCubemap() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.PMREMGenerator: .fromCubemap() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -27015,6 +28158,25 @@ class Renderer {
 		this.sortObjects = true;
 
 		/**
+		 * Whether the renderer should look for meshes of the same layer that are on the same plane. They would
+		 * flicker, so `render()` throws an error that names them, and draws nothing until one of them has a
+		 * higher {@link Object3D#zLayer} or another place. It only writes the error to the console if meshes get there
+		 * by moving, because an app must not stop when two crates bump into each other, and if a mesh flickers with
+		 * itself, because no layer can fix that.
+		 *
+		 * The search runs on the CPU, for new meshes and for moved ones when they are at rest. It is spread over
+		 * the frames, about 1 ms each, so the error can come later in a large scene. Turn it off in the published
+		 * version of an app to save this time.
+		 *
+		 * Not checked: skinned meshes, sprites, lines and points, surfaces that a shader moves, materials with
+		 * `polygonOffset` or without `depthTest`, and what nobody can see, like the bottoms of two crates on a floor.
+		 *
+		 * @type {boolean}
+		 * @default true
+		 */
+		this.checkFights = true;
+
+		/**
 		 * Whether the renderer should automatically update the frame in its internal
 		 * animation loop or not. If set to `false`, the app must call {@link Renderer#updateFrame}
 		 * once per frame, e.g. when rendering offline or rendering multiple subframes per animation frame.
@@ -27267,6 +28429,14 @@ class Renderer {
 		this._background = null;
 
 		/**
+		 * Finds meshes that would flicker, see {@link Renderer#checkFights}.
+		 *
+		 * @private
+		 * @type {FightGuard}
+		 */
+		this._fightGuard = new FightGuard();
+
+		/**
 		 * Cache for the fullscreen quad.
 		 * This fullscreen quad is used for internal render passes
 		 * like the tone mapping and color space output pass.
@@ -27448,11 +28618,36 @@ class Renderer {
 		 * backend error is reported (e.g. a WebGPU validation/out-of-memory/internal
 		 * error raised outside an error scope). Applications can override this to
 		 * surface errors in their own UI without letting them escalate to a device
-		 * loss. The default implementation logs to the console.
+		 * loss. With the default implementation, the next call of `render()` or `compute()`
+		 * throws the error.
 		 *
 		 * @type {Function}
 		 */
 		this.onError = this._onError;
+
+		/**
+		 * The errors that the graphics card has reported after the call that caused them.
+		 *
+		 * @private
+		 * @type {DeviceErrors}
+		 */
+		this._deviceErrors = new DeviceErrors( this );
+
+		/**
+		 * The errors of the current render or compute call and the calls nested in it. The outermost call throws the first one.
+		 *
+		 * @private
+		 * @type {Array<Error>}
+		 */
+		this._errors = [];
+
+		/**
+		 * The state before the outermost render or compute call.
+		 *
+		 * @private
+		 * @type {Object}
+		 */
+		this._outerState = {};
 
 		/**
 		 * Defines the type of output buffers. The default `HalfFloatType` is recommend for
@@ -27624,11 +28819,11 @@ class Renderer {
 		/**
 		 * Debug configuration.
 		 * @typedef {Object} DebugConfig
-		 * @property {boolean} checkShaderErrors - Whether shader errors should be checked or not.
+		 * @property {boolean} checkShaderErrors - Has no effect. A shader that does not compile always throws an error.
 		 * @property {Object} diagnostics - Diagnostics configuration for the shader generation.
 		 * @property {boolean} diagnostics.keywords - Whether declaration names that collide with reserved keywords should be renamed or not.
 		 * @property {?Function} onNodeBuilderCreated - A callback function that is executed after a node builder has been created and before it is built.
-		 * @property {?Function} onShaderError - A callback function that is executed when a shader error happens. Only supported with WebGL 2 right now.
+		 * @property {?Function} onShaderError - A callback function that is executed before the error of a shader is thrown. Only supported with WebGL 2 right now.
 		 * @property {Function} getShaderAsync - Allows the get the raw shader code for the given scene, camera and 3D object.
 		 */
 
@@ -27776,8 +28971,8 @@ class Renderer {
 
 	/**
 	 * The coordinate system of the renderer. The value of this property
-	 * depends on the selected backend. Either `THREE.WebGLCoordinateSystem` or
-	 * `THREE.WebGPUCoordinateSystem`.
+	 * depends on the selected backend. Either `TRUCE.WebGLCoordinateSystem` or
+	 * `TRUCE.WebGPUCoordinateSystem`.
 	 *
 	 * @readonly
 	 * @type {number}
@@ -27812,7 +29007,7 @@ class Renderer {
 	 * @param {Camera} camera - The camera that is used to render the scene.
 	 * @param {?Scene} [targetScene=null] - If the first argument is a 3D object, this parameter must represent the scene the 3D object is going to be added.
 	 * @param {Renderer~CompileOptions} [options] - The compile options.
-	 * @return {Promise} A Promise that resolves when the compile has been finished.
+	 * @return {Promise} A Promise that resolves when the compile has been finished. It rejects if a material can't be compiled.
 	 */
 	async compileAsync( scene, camera, targetScene = null, options = {} ) {
 
@@ -27897,6 +29092,8 @@ class Renderer {
 
 			camera = this._updateCamera( camera, useXRCamera );
 
+			this._checkFights( scene, camera );
+
 			//
 
 			sceneRef.onBeforeRender( this, scene, camera, renderTarget );
@@ -27909,7 +29106,7 @@ class Renderer {
 			const renderList = this._renderLists.get( sceneRef, camera, this.lighting );
 			this.drawingPipeline.beginRenderList( renderList );
 
-			this.drawingPipeline.project( scene, camera, 0, renderList, renderContext.clippingContext );
+			this.drawingPipeline.projectScene( scene, camera, renderList, renderContext.clippingContext );
 
 			// include lights from target scene
 			if ( targetScene !== scene ) {
@@ -27972,11 +29169,14 @@ class Renderer {
 			if ( this.opaque === true && opaqueObjects.length > 0 ) this._renderObjects( opaqueObjects, camera, sceneRef, lightsNode );
 			if ( this.transparent === true && transparentObjects.length > 0 ) this._renderTransparents( transparentObjects, transparentDoublePassObjects, camera, sceneRef, lightsNode );
 
-		} finally {
+		} catch ( error ) {
 
-			this._finishPreCompile();
+			this._errors.push( error );
 
 		}
+
+		this._finishPreCompile();
+		this._throwErrors();
 
 		// Process compilation work items sequentially and yield to the main thread after a
 		// time budget to keep animation smooth. Pipelines are compiled in parallel while
@@ -28030,22 +29230,31 @@ class Renderer {
 					renderObject.drawRange = renderObject.geometry.drawRange;
 					renderObject.group = item.group;
 
-					this._nodes.updateBefore( renderObject );
-					this._geometries.updateForRender( renderObject );
-					this._nodes.updateForRender( renderObject );
-					this._bindings.updateForRender( renderObject );
-					this._pipelines.getForRender( renderObject, pipelinePromises );
-					this._nodes.updateAfter( renderObject );
+					try {
+
+						this._nodes.updateBefore( renderObject );
+						this._geometries.updateForRender( renderObject );
+						this._nodes.updateForRender( renderObject );
+						this._bindings.updateForRender( renderObject );
+						this._pipelines.getForRender( renderObject, pipelinePromises );
+						this._nodes.updateAfter( renderObject );
+
+					} catch ( error ) {
+
+						throw RenderError.fromRenderObject( error, renderObject );
+
+					}
 
 				}
 
-			} finally {
+			} catch ( error ) {
 
-				this._finishPreCompile();
+				this._errors.push( error );
 
 			}
 
-			this._throwNestedZLayerError();
+			this._finishPreCompile();
+			this._throwErrors();
 
 			if ( pipelinePromises.length > 0 ) {
 
@@ -28071,6 +29280,7 @@ class Renderer {
 		}
 
 		await Promise.all( compilingPipelines );
+		await this._checkDevice( false );
 
 	}
 
@@ -28164,6 +29374,8 @@ class Renderer {
 		this._compilationPromises = precompilationState.previousCompilationPromises;
 		this._nodes.nodeFrame.renderId = precompilationState.previousRenderId;
 
+		this._leaveObjectTable();
+
 		this._callDepth --;
 
 		this._restoreObjectTable();
@@ -28182,7 +29394,7 @@ class Renderer {
 	 * @async
 	 * @param {Node|Array<Node>} computeNodes - The compute node(s).
 	 * @param {Renderer~CompileOptions} [options] - The compile options.
-	 * @return {Promise} A Promise that resolves when the compile has been finished.
+	 * @return {Promise} A Promise that resolves when the compile has been finished. It rejects if a compute node can't be compiled.
 	 */
 	async compileComputeAsync( computeNodes, options = {} ) {
 
@@ -28204,7 +29416,7 @@ class Renderer {
 
 		if ( computeList.length === 0 || computeList.some( ( computeNode ) => computeNode === undefined || computeNode === null || computeNode.isComputeNode !== true ) ) {
 
-			throw new Error( 'THREE.Renderer: .compileComputeAsync() expects a ComputeNode.' );
+			throw new Error( 'TRUCE.Renderer: .compileComputeAsync() expects a ComputeNode.' );
 
 		}
 
@@ -28297,16 +29509,28 @@ class Renderer {
 
 			}
 
-			nodes.updateBeforeForCompute( computeNode );
-			nodes.updateForCompute( computeNode );
-			bindings.updateForCompute( computeNode );
-
-			const computeBindings = bindings.getForCompute( computeNode );
 			const compilationPromises = [];
 
-			pipelines.getForCompute( computeNode, computeBindings, compilationPromises );
+			this._openRenderCalls ++;
 
-			nodes.updateAfterForCompute( computeNode );
+			try {
+
+				nodes.updateBeforeForCompute( computeNode );
+				nodes.updateForCompute( computeNode );
+				bindings.updateForCompute( computeNode );
+
+				pipelines.getForCompute( computeNode, bindings.getForCompute( computeNode ), compilationPromises );
+
+				nodes.updateAfterForCompute( computeNode );
+
+			} catch ( error ) {
+
+				this._errors.push( RenderError.fromComputeNode( error, computeNode ) );
+
+			}
+
+			this._openRenderCalls --;
+			this._throwErrors();
 
 			// Pipelines are compiled in parallel while the next compute nodes are processed
 
@@ -28334,6 +29558,26 @@ class Renderer {
 		}
 
 		await Promise.all( compilingPipelines );
+		await this._checkDevice( false );
+
+	}
+
+	/**
+	 * Waits until the graphics card has checked everything it got until now, and throws the errors it has found.
+	 *
+	 * @private
+	 * @async
+	 * @param {boolean} [waitForDraws=true] - Whether to wait for draw and compute calls too. The errors of pipelines are already known when
+	 * their creation is finished, so compiling does not have to wait until the graphics card has done everything else.
+	 * @return {Promise} A Promise that resolves if there are no errors.
+	 */
+	async _checkDevice( waitForDraws = true ) {
+
+		if ( waitForDraws === true ) await this.backend.waitForValidation();
+
+		await this._deviceErrors.promise;
+
+		if ( this._deviceErrors.isEmpty === false ) this._deviceErrors.throw();
 
 	}
 
@@ -28344,7 +29588,7 @@ class Renderer {
 	 * @deprecated
 	 * @param {Object3D} scene - The scene or 3D object to render.
 	 * @param {Camera} camera - The camera.
-	 * @return {Promise} A Promise that resolves when the render has been finished.
+	 * @return {Promise} A Promise that resolves when the render has been finished. It rejects if there was an error, also if the graphics card has found it.
 	 */
 	async renderAsync( scene, camera ) {
 
@@ -28353,6 +29597,8 @@ class Renderer {
 		await this.init();
 
 		this.render( scene, camera );
+
+		await this._checkDevice();
 
 	}
 
@@ -28366,7 +29612,7 @@ class Renderer {
 	 */
 	async waitForGPU() {
 
-		error( 'Renderer: waitForGPU() has been removed. Read https://github.com/mrdoob/three.js/issues/32012 for more information.' );
+		throw new Error( 'TRUCE.Renderer: waitForGPU() has been removed, because an app can not wait for the graphics card without making it slower.' );
 
 	}
 
@@ -28495,7 +29741,7 @@ class Renderer {
 	 */
 	_onDeviceLost( info ) {
 
-		let errorMessage = `THREE.WebGPURenderer: ${info.api} Device Lost:\n\nMessage: ${info.message}`;
+		let errorMessage = `WebGPURenderer: ${info.api} Device Lost:\n\nMessage: ${info.message}`;
 
 		if ( info.reason ) {
 
@@ -28510,14 +29756,14 @@ class Renderer {
 	}
 
 	/**
-	 * Default implementation of the uncaptured backend error callback.
+	 * Default implementation of the uncaptured backend error callback. The next render or compute call throws the error.
 	 *
 	 * @private
 	 * @param {Object} info - Information about the uncaptured error.
 	 */
 	_onError( info ) {
 
-		let errorMessage = `WebGPURenderer: Uncaptured ${ info.api } ${ info.type }`;
+		let errorMessage = `TRUCE.WebGPURenderer: Uncaptured ${ info.api } ${ info.type }`;
 
 		if ( info.message ) {
 
@@ -28525,7 +29771,7 @@ class Renderer {
 
 		}
 
-		error( errorMessage );
+		this._deviceErrors.add( errorMessage );
 
 	}
 
@@ -28622,8 +29868,18 @@ class Renderer {
 				opaque: opaqueObjects
 			} = renderList;
 
-			if ( this.opaque === true && opaqueObjects.length > 0 ) this._renderObjects( opaqueObjects, camera, sceneRef, lightsNode );
-			if ( this.transparent === true && transparentObjects.length > 0 ) this._renderTransparents( transparentObjects, transparentDoublePassObjects, camera, sceneRef, lightsNode );
+			try {
+
+				if ( this.opaque === true && opaqueObjects.length > 0 ) this._renderObjects( opaqueObjects, camera, sceneRef, lightsNode );
+				if ( this.transparent === true && transparentObjects.length > 0 ) this._renderTransparents( transparentObjects, transparentDoublePassObjects, camera, sceneRef, lightsNode );
+
+			} catch ( error ) {
+
+				renderBundleData.version = -1; // it is not complete
+
+				throw error;
+
+			}
 
 			this._currentRenderBundle = previousRenderBundle;
 
@@ -28641,26 +29897,9 @@ class Renderer {
 
 				const refreshType = this._nodes.needsRefresh( renderObject );
 
-				if ( refreshType === RenderObjectRefreshType.FULL ) {
+				this._refreshRenderObject( renderObject, refreshType, false );
 
-					this._nodes.updateBefore( renderObject );
-
-					this._geometries.updateForRender( renderObject );
-					this._nodes.updateForRender( renderObject );
-					this._bindings.updateForRender( renderObject );
-
-					this._nodes.updateAfter( renderObject );
-
-				} else if ( refreshType === RenderObjectRefreshType.SHARED ) {
-
-					this._nodes.updateBefore( renderObject );
-
-					this._nodes.updateForRender( renderObject );
-					this._bindings.updateSharedForRender( renderObject );
-
-					this._nodes.updateAfter( renderObject );
-
-				}
+				if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
 
 			}
 
@@ -28684,37 +29923,123 @@ class Renderer {
 	 *
 	 * @param {Object3D} scene - The scene or 3D object to render.
 	 * @param {Camera} camera - The camera to render the scene with.
-	 * @throws {Error} If a visible object has no {@link Object3D#zLayer}. Nothing is drawn then.
+	 * @throws {Error} If something in the scene is wrong, for example a visible object without a {@link Object3D#zLayer},
+	 * or a material with a mistake. Nothing is drawn then. Mistakes that only the graphics card finds, like in the code
+	 * of `wgslFn()`, are reported later. The next calls throw them, until the material is changed or disposed.
 	 */
 	render( scene, camera ) {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .render() called before the backend is initialized. Use "await renderer.init();" before rendering.' );
+			throw new Error( 'TRUCE.Renderer: .render() called before the backend is initialized. Use "await renderer.init();" before rendering.' );
 
 		}
 
 		this._animation.start();
 
-		const callDepth = this._callDepth;
-
-		this._openRenderCalls ++;
+		this._beginCall();
 
 		try {
 
 			this._renderScene( scene, camera );
 
-		} finally {
+		} catch ( error ) {
 
-			this._callDepth = callDepth; // a callback can throw an error
-
-			this._closeRenderCall();
+			this._catchError( error );
 
 		}
 
-		// a render call in Scene.onAfterRender() leaves the error to the outer one
+		this._closeRenderCall();
+		this._throwErrors();
 
-		if ( this._callDepth === -1 && this._openRenderCalls === 0 ) this._throwNestedZLayerError();
+	}
+
+	/**
+	 * Must be called when a render or compute call begins.
+	 *
+	 * @private
+	 * @throws {Error} If the graphics card has reported an error in the meantime.
+	 */
+	_beginCall() {
+
+		if ( this._openRenderCalls === 0 ) {
+
+			if ( this._deviceErrors.isEmpty === false ) this._deviceErrors.throw();
+
+			const state = saveRendererState( this, this._outerState );
+			state.enabledXR = this.xr.enabled;
+			state.contextNode = this.contextNode;
+			state.convertsOutputInline = this._convertsOutputInline;
+
+		}
+
+		this._openRenderCalls ++;
+
+	}
+
+	/**
+	 * Remembers an error that has interrupted a render or compute call. A nested call returns as usual, so that everything
+	 * between it and the outermost one, like passes and shadows, can restore its state. The outermost one throws the error.
+	 *
+	 * @private
+	 * @param {any} error - The error.
+	 */
+	_catchError( error ) {
+
+		this._errors.push( error );
+
+		if ( this._openRenderCalls === 1 ) {
+
+			// a node or a callback that was interrupted could not do that
+
+			const state = this._outerState;
+
+			restoreRendererState( this, state );
+			this.xr.enabled = state.enabledXR;
+			this.contextNode = state.contextNode;
+			this._convertsOutputInline = state.convertsOutputInline;
+
+		}
+
+	}
+
+	/**
+	 * Whether the current call or one nested in it was interrupted by an error. What a node has rendered can be incomplete
+	 * then, so it has to be rendered again.
+	 *
+	 * @private
+	 * @return {boolean} Whether there was an error or not.
+	 */
+	_hasErrors() {
+
+		return this._errors.length > 0 || this.drawingPipeline.objectsWithoutZLayer.size > 0;
+
+	}
+
+	/**
+	 * Throws the errors of the current call if it is the outermost one. Must be called when it is finished.
+	 *
+	 * @private
+	 * @throws {Error} If there are errors.
+	 */
+	_throwErrors() {
+
+		if ( this._openRenderCalls > 0 ) return;
+
+		if ( this._errors.length === 0 ) {
+
+			this._throwNestedZLayerError();
+			return;
+
+		}
+
+		const [ error ] = this._errors;
+
+		this._errors.length = 0;
+		this.drawingPipeline.objectsWithoutZLayer.clear();
+		this._nodes.nodeFrame.frameId ++; // see `_throwNestedZLayerError()`
+
+		throw error;
 
 	}
 
@@ -28903,6 +30228,7 @@ class Renderer {
 	 * @param {Camera} camera - The camera to render the scene with.
 	 * @param {boolean} [useFrameBufferTarget=true] - Whether to use a framebuffer target or not.
 	 * @return {RenderContext} The current render context.
+	 * @throws {Error} If something is wrong. The renderer has the same state as before then.
 	 */
 	_renderScene( scene, camera, useFrameBufferTarget = true ) {
 
@@ -28922,13 +30248,21 @@ class Renderer {
 
 		// preserve render tree
 
-		const nodeFrame = this._nodes.nodeFrame;
-
-		const previousRenderId = nodeFrame.renderId;
-		const previousRenderContext = this._currentRenderContext;
-		const previousRenderObjectFunction = this._currentRenderObjectFunction;
-		const previousHandleObjectFunction = this._handleObjectFunction;
-		const previousRenderBundle = this._currentRenderBundle;
+		const pass = {
+			renderId: this._nodes.nodeFrame.renderId,
+			renderContext: this._currentRenderContext,
+			renderObjectFunction: this._currentRenderObjectFunction,
+			handleObjectFunction: this._handleObjectFunction,
+			renderBundle: this._currentRenderBundle,
+			renderTarget: this._renderTarget,
+			activeCubeFace: this._activeCubeFace,
+			activeMipmapLevel: this._activeMipmapLevel,
+			// how far it came, see `_cancelScene()`
+			currentContext: null,
+			isRecording: false,
+			isRestored: false,
+			onCancel: null
+		};
 
 		// a render nested in the recording of a render bundle draws its objects directly
 
@@ -28939,6 +30273,34 @@ class Renderer {
 		//
 
 		this._callDepth ++;
+
+		try {
+
+			return this._drawScene( scene, camera, frameBufferTarget, pass );
+
+		} catch ( error ) {
+
+			this._cancelScene( scene, pass );
+
+			throw error;
+
+		}
+
+	}
+
+	/**
+	 * Draws the scene or 3D object with the given camera, see `_renderScene()`.
+	 *
+	 * @private
+	 * @param {Object3D} scene - The scene or 3D object to render.
+	 * @param {Camera} camera - The camera to render the scene with.
+	 * @param {?RenderTarget} frameBufferTarget - The framebuffer target.
+	 * @param {Object} pass - The previous state of the renderer, and the progress of this method.
+	 * @return {RenderContext} The current render context.
+	 */
+	_drawScene( scene, camera, frameBufferTarget, pass ) {
+
+		const nodeFrame = this._nodes.nodeFrame;
 
 		const sceneRef = ( scene.isScene === true ) ? scene : _scene;
 
@@ -29009,11 +30371,15 @@ class Renderer {
 
 		this.inspector.beginRender( this.backend.getTimestampUID( renderContext ), scene, camera, renderTarget );
 
+		pass.currentContext = renderContext;
+
 		//
 
 		if ( scene.matrixWorldAutoUpdate === true ) scene.updateMatrixWorld();
 
 		camera = this._updateCamera( camera, useXRCamera );
+
+		this._checkFights( scene, camera );
 
 		//
 
@@ -29053,6 +30419,8 @@ class Renderer {
 
 		sceneRef.onBeforeRender( this, scene, camera, renderTarget );
 
+		pass.onCancel = () => sceneRef.onAfterRender( this, scene, camera, renderTarget );
+
 		//
 
 		this.drawingPipeline.begin( camera, renderContext );
@@ -29062,26 +30430,13 @@ class Renderer {
 		const renderList = this._renderLists.get( scene, camera, this.lighting );
 		this.drawingPipeline.beginRenderList( renderList );
 
-		this.drawingPipeline.project( scene, camera, 0, renderList, renderContext.clippingContext );
+		this.drawingPipeline.projectScene( scene, camera, renderList, renderContext.clippingContext );
 
 		this.drawingPipeline.finishRenderList( renderList );
 
 		if ( this.drawingPipeline.missesZLayer === true ) {
 
-			if ( this._callDepth === 0 && this._openRenderCalls === 1 ) {
-
-				this._restoreRenderTree( scene, previousRenderId, previousRenderContext, previousRenderObjectFunction, previousHandleObjectFunction, previousRenderBundle );
-
-				if ( frameBufferTarget !== null ) this.setRenderTarget( outputRenderTarget, activeCubeFace, activeMipmapLevel );
-
-				sceneRef.onAfterRender( this, scene, camera, renderTarget );
-
-				this.inspector.finishRender( this.backend.getTimestampUID( renderContext ) );
-				this.info.finishRender();
-
-				this.drawingPipeline.throwZLayerError();
-
-			}
+			if ( this._callDepth === 0 && this._openRenderCalls === 1 ) this.drawingPipeline.throwZLayerError();
 
 			// the callers of a nested render, like passes and shadows, restore their state after it,
 			// so this one only draws nothing and the outermost render() throws
@@ -29165,6 +30520,8 @@ class Renderer {
 
 		this.backend.beginRender( renderContext );
 
+		pass.isRecording = true;
+
 		// process render lists
 
 		const {
@@ -29179,11 +30536,17 @@ class Renderer {
 		if ( this.opaque === true && opaqueObjects.length > 0 ) this._renderObjects( opaqueObjects, camera, sceneRef, lightsNode );
 		if ( this.transparent === true && transparentObjects.length > 0 ) this._renderTransparents( transparentObjects, transparentDoublePassObjects, camera, sceneRef, lightsNode );
 
+		// something is missing if a nested render call was interrupted
+
+		if ( this._errors.length > 0 ) throw this._errors[ 0 ];
+
 		// finish render pass
 
 		this.backend.finishRender( renderContext );
 
-		this._restoreRenderTree( scene, previousRenderId, previousRenderContext, previousRenderObjectFunction, previousHandleObjectFunction, previousRenderBundle );
+		pass.isRecording = false;
+
+		this._restoreRenderTree( scene, pass );
 
 		if ( frameBufferTarget !== null ) {
 
@@ -29194,6 +30557,8 @@ class Renderer {
 		}
 
 		//
+
+		pass.onCancel = null;
 
 		sceneRef.onAfterRender( this, scene, camera, renderTarget );
 
@@ -29213,25 +30578,95 @@ class Renderer {
 	 *
 	 * @private
 	 * @param {Object3D} scene - The rendered scene or 3D object.
-	 * @param {number} renderId - The previous render ID.
-	 * @param {?RenderContext} renderContext - The previous render context.
-	 * @param {?Function} renderObjectFunction - The previous render object function.
-	 * @param {?Function} handleObjectFunction - The previous handle object function.
-	 * @param {?RenderBundle} renderBundle - The previous render bundle.
+	 * @param {Object} pass - The previous state.
 	 */
-	_restoreRenderTree( scene, renderId, renderContext, renderObjectFunction, handleObjectFunction, renderBundle ) {
+	_restoreRenderTree( scene, pass ) {
 
-		this._nodes.nodeFrame.renderId = renderId;
-		this._currentRenderContext = renderContext;
-		this._currentRenderObjectFunction = renderObjectFunction;
-		this._handleObjectFunction = handleObjectFunction;
-		this._currentRenderBundle = renderBundle;
+		this._nodes.nodeFrame.renderId = pass.renderId;
+		this._currentRenderContext = pass.renderContext;
+		this._currentRenderObjectFunction = pass.renderObjectFunction;
+		this._handleObjectFunction = pass.handleObjectFunction;
+		this._currentRenderBundle = pass.renderBundle;
 
 		this.lighting.finishRender( scene );
+
+		this._leaveObjectTable();
 
 		this._callDepth --;
 
 		this._restoreObjectTable();
+
+		pass.isRestored = true;
+
+	}
+
+	/**
+	 * Finishes a render call that was interrupted by an error, without drawing anything. The renderer has the same state
+	 * as before the call then.
+	 *
+	 * @private
+	 * @param {Object3D} scene - The scene or 3D object.
+	 * @param {Object} pass - The previous state of the renderer, and the progress of the call.
+	 */
+	_cancelScene( scene, pass ) {
+
+		const { currentContext } = pass;
+
+		if ( pass.isRecording === true ) this.backend.cancelRender( currentContext );
+		if ( pass.isRestored === false ) this._restoreRenderTree( scene, pass );
+
+		this.setRenderTarget( pass.renderTarget, pass.activeCubeFace, pass.activeMipmapLevel );
+
+		if ( pass.onCancel !== null ) {
+
+			try {
+
+				pass.onCancel();
+
+			} catch ( error ) {
+
+				this._errors.push( error ); // the first error tells more
+
+			}
+
+		}
+
+		if ( currentContext !== null ) {
+
+			this.inspector.finishRender( this.backend.getTimestampUID( currentContext ) );
+			this.info.finishRender();
+
+		}
+
+	}
+
+	/**
+	 * Forgets which objects of the current render call were drawn last.
+	 *
+	 * @private
+	 */
+	_leaveObjectTable() {
+
+		const objectTable = this._objectTables[ this._callDepth ];
+
+		if ( objectTable !== undefined ) objectTable.run = null;
+
+	}
+
+	/**
+	 * Throws an error if the camera can see meshes that flicker through each other, see {@link Renderer#checkFights}.
+	 *
+	 * @private
+	 * @param {Object3D} scene - The scene or 3D object.
+	 * @param {Camera} camera - The camera.
+	 */
+	_checkFights( scene, camera ) {
+
+		// nobody sees the surfaces in a shadow pass, and the camera of a mirror is behind it, where it sees the bottoms of everything
+
+		if ( this.checkFights === false || scene.isScene !== true || this._renderObjectFunction !== null || camera._isReflection === true ) return;
+
+		this._fightGuard.check( scene, camera, this._nodes.nodeFrame.frameId );
 
 	}
 
@@ -29387,11 +30822,17 @@ class Renderer {
 
 		this.autoClear = false;
 		this.xr.enabled = false;
-		this._renderOutputLayers( quad, renderTarget );
 
-		this.autoClear = currentAutoClear;
-		this.xr.enabled = currentXR;
+		try {
 
+			this._renderOutputLayers( quad, renderTarget );
+
+		} finally {
+
+			this.autoClear = currentAutoClear;
+			this.xr.enabled = currentXR;
+
+		}
 
 	}
 
@@ -29470,7 +30911,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .updateFrame() called before the backend is initialized. Use "await renderer.init();" before updating the frame.' );
+			throw new Error( 'TRUCE.Renderer: .updateFrame() called before the backend is initialized. Use "await renderer.init();" before updating the frame.' );
 
 		}
 
@@ -29518,7 +30959,7 @@ class Renderer {
 
 		if ( offset % 4 !== 0 || ( count > 0 && count % 4 !== 0 ) ) {
 
-			throw new Error( 'THREE.Renderer: "getArrayBufferAsync()" offset and count must be a multiple of 4.' );
+			throw new Error( 'TRUCE.Renderer: "getArrayBufferAsync()" offset and count must be a multiple of 4.' );
 
 		}
 
@@ -29708,7 +31149,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .resetState() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .resetState() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -29868,7 +31309,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .clear() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .clear() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -30364,6 +31805,8 @@ class Renderer {
 	 *   In an indirect dispatch, the [x, y, z] dimensions of the workgroup grid are defined by the first three values
 	 *   stored in the IndirectStorageBufferAttribute. WebGPU backend only.
 	 * @return {Promise|undefined} A Promise that resolve when the compute has finished. Only returned when the renderer has not been initialized.
+	 * @throws {Error} If a compute node contains a mistake. Mistakes that only the graphics card finds are reported later. The next calls throw
+	 * them, until the compute node is changed or disposed.
 	 */
 	compute( computeNodes, dispatchSize = null ) {
 
@@ -30381,19 +31824,21 @@ class Renderer {
 
 		if ( computeList.length === 0 || computeList.some( computeNode => computeNode?.isComputeNode !== true ) ) {
 
-			throw new Error( 'THREE.Renderer: ".compute()" expects a "ComputeNode".' );
+			throw new Error( 'TRUCE.Renderer: ".compute()" expects a "ComputeNode".' );
 
 		}
 
 		if ( dispatchSize !== null && computeList.some( computeNode => computeNode.count !== null || computeNode.dispatchSize !== null ) ) {
 
-			throw new Error( 'THREE.Renderer: A dispatch size cannot be passed to "renderer.compute()" for nodes created with "compute( count )". Use "computeKernel()" instead.' );
+			throw new Error( 'TRUCE.Renderer: A dispatch size cannot be passed to "renderer.compute()" for nodes created with "compute( count )". Use "computeKernel()" instead.' );
 
 		}
 
 		//
 
 		this._animation.start();
+
+		this._beginCall();
 
 		const nodeFrame = this._nodes.nodeFrame;
 
@@ -30416,14 +31861,55 @@ class Renderer {
 
 		//
 
+		try {
+
+			this.backend.beginCompute( computeNodes );
+
+			for ( const computeNode of computeList ) this._compute( computeNode, computeNodes, dispatchSize );
+
+			this.backend.finishCompute( computeNodes );
+
+		} catch ( error ) {
+
+			this.backend.cancelCompute( computeNodes );
+
+			this._catchError( error );
+
+		}
+
+		//
+
+		nodeFrame.renderId = previousRenderId;
+
+		//
+
+		this.inspector.finishCompute( this.backend.getTimestampUID( computeNodes ) );
+		this.info.finishCompute();
+
+		//
+
+		this._openRenderCalls --;
+		this._throwErrors();
+
+	}
+
+	/**
+	 * Executes a compute node of the current compute call.
+	 *
+	 * @private
+	 * @param {ComputeNode} computeNode - The compute node.
+	 * @param {Node|Array<Node>} computeNodes - All compute node(s) of the call.
+	 * @param {?(number|Array<number>|IndirectStorageBufferAttribute)} dispatchSize - The dispatch size of the call.
+	 * @throws {Error} If the compute node contains a mistake.
+	 */
+	_compute( computeNode, computeNodes, dispatchSize ) {
+
 		const backend = this.backend;
 		const pipelines = this._pipelines;
 		const bindings = this._bindings;
 		const nodes = this._nodes;
 
-		backend.beginCompute( computeNodes );
-
-		for ( const computeNode of computeList ) {
+		try {
 
 			// onInit
 
@@ -30466,18 +31952,11 @@ class Renderer {
 
 			nodes.updateAfterForCompute( computeNode );
 
+		} catch ( error ) {
+
+			throw RenderError.fromComputeNode( error, computeNode );
+
 		}
-
-		backend.finishCompute( computeNodes );
-
-		//
-
-		nodeFrame.renderId = previousRenderId;
-
-		//
-
-		this.inspector.finishCompute( this.backend.getTimestampUID( computeNodes ) );
-		this.info.finishCompute();
 
 	}
 
@@ -30498,13 +31977,15 @@ class Renderer {
 	 * - A IndirectStorageBufferAttribute will run an indirect compute dispatch.
 	 *   In an indirect dispatch, the [x, y, z] dimensions of the workgroup grid are defined by the first three values
 	 *   stored in the IndirectStorageBufferAttribute. WebGPU backend only.
-	 * @return {Promise} A Promise that resolve when the compute has finished.
+	 * @return {Promise} A Promise that resolve when the compute has finished. It rejects if there was an error, also if the graphics card has found it.
 	 */
 	async computeAsync( computeNodes, dispatchSize = null ) {
 
 		if ( this._initialized === false ) await this.init();
 
 		this.compute( computeNodes, dispatchSize );
+
+		await this._checkDevice();
 
 	}
 
@@ -30550,7 +32031,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .hasFeature() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .hasFeature() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -30600,7 +32081,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .initTexture() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .initTexture() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -30617,7 +32098,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .initRenderTarget() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .initRenderTarget() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -30659,9 +32140,7 @@ class Renderer {
 
 			} else {
 
-				error( 'Renderer.copyFramebufferToTexture: Invalid rectangle.' );
-
-				return;
+				throw new Error( 'TRUCE.Renderer: The rectangle of copyFramebufferToTexture() must be a Vector2 or a Vector4.' );
 
 			}
 
@@ -30778,31 +32257,25 @@ class Renderer {
 
 		if ( doublePassList.length > 0 ) {
 
-			// render back side
+			const setSide = ( side ) => doublePassList.forEach( ( { material } ) => material.side = side );
 
-			for ( const { material } of doublePassList ) {
+			try {
 
-				material.side = BackSide;
+				// render back side
 
-			}
+				setSide( BackSide );
 
-			this._renderObjects( doublePassList, camera, scene, lightsNode, 'backSide' );
+				this._renderObjects( doublePassList, camera, scene, lightsNode, 'backSide' );
 
-			// render front side
+				// render front side
 
-			for ( const { material } of doublePassList ) {
+				setSide( FrontSide );
 
-				material.side = FrontSide;
+				this._renderObjects( renderList, camera, scene, lightsNode );
 
-			}
+			} finally {
 
-			this._renderObjects( renderList, camera, scene, lightsNode );
-
-			// restore
-
-			for ( const { material } of doublePassList ) {
-
-				material.side = DoubleSide;
+				setSide( DoubleSide );
 
 			}
 
@@ -30960,7 +32433,7 @@ class Renderer {
 
 					if ( this.shadowMap.transmitted !== true ) {
 
-						warnOnce( 'Renderer: `shadowMap.transmitted` needs to be set to `true` when using `material.castShadowNode`.' );
+						throw new Error( `TRUCE.Renderer: "castShadowNode" of the ${ material.type }${ material.name ? ` "${ material.name }"` : '' } needs renderer.shadowMap.transmitted = true.` );
 
 					}
 
@@ -31181,9 +32654,10 @@ class Renderer {
 
 		if ( material.allowOverride === true && scene.overrideMaterial !== null ) {
 
-			this._currentSourceMaterial = material;
-
 			const overrideMaterial = scene.overrideMaterial;
+			const shadowNodes = overrideMaterial.isShadowPassMaterial ? this._getShadowNodes( material ) : null;
+
+			this._currentSourceMaterial = material;
 
 			materialOverride = true;
 
@@ -31211,9 +32685,9 @@ class Renderer {
 				( material.transmissionNode && material.transmissionNode.isNode ) ||
 				( material.backdropNode && material.backdropNode.isNode );
 
-			if ( overrideMaterial.isShadowPassMaterial ) {
+			if ( shadowNodes !== null ) {
 
-				const { colorNode, depthNode, positionNode } = this._getShadowNodes( material );
+				const { colorNode, depthNode, positionNode } = shadowNodes;
 
 				overrideMaterial.side = this._getCasterSide( material );
 
@@ -31231,41 +32705,46 @@ class Renderer {
 
 		const isSinglePass = ( material.forceSinglePass === true || material.isShadowPassMaterial === true );
 
-		if ( material.transparent === true && material.side === DoubleSide && isSinglePass === false ) {
+		const isDoublePass = material.transparent === true && material.side === DoubleSide && isSinglePass === false;
 
-			material.side = BackSide;
-			this._handleObjectFunction( object, material, scene, camera, lightsNode, group, clippingContext, 'backSide' ); // create backSide pass id
+		try {
 
-			material.side = FrontSide;
+			if ( isDoublePass === true ) {
+
+				material.side = BackSide;
+				this._handleObjectFunction( object, material, scene, camera, lightsNode, group, clippingContext, 'backSide' ); // create backSide pass id
+
+				material.side = FrontSide;
+
+			}
+
 			this._handleObjectFunction( object, material, scene, camera, lightsNode, group, clippingContext, passId ); // use default pass id
 
-			material.side = DoubleSide;
+		} finally {
 
-		} else {
+			// also after an error, so that the next render call draws the right picture
 
-			this._handleObjectFunction( object, material, scene, camera, lightsNode, group, clippingContext, passId );
+			if ( isDoublePass === true ) material.side = DoubleSide;
+
+			if ( materialOverride ) {
+
+				scene.overrideMaterial.colorNode = materialColorNode;
+				scene.overrideMaterial.depthNode = materialDepthNode;
+				scene.overrideMaterial.positionNode = materialPositionNode;
+				scene.overrideMaterial.side = materialSide;
+				scene.overrideMaterial.displacementMap = materialDisplacementMap;
+				scene.overrideMaterial.displacementScale = materialDisplacementScale;
+				scene.overrideMaterial.displacementBias = materialDisplacementBias;
+
+			}
+
+			this._currentSourceMaterial = previousSourceMaterial;
+
+			//
+
+			object.onAfterRender( this, scene, camera, geometry, material, group );
 
 		}
-
-		//
-
-		if ( materialOverride ) {
-
-			scene.overrideMaterial.colorNode = materialColorNode;
-			scene.overrideMaterial.depthNode = materialDepthNode;
-			scene.overrideMaterial.positionNode = materialPositionNode;
-			scene.overrideMaterial.side = materialSide;
-			scene.overrideMaterial.displacementMap = materialDisplacementMap;
-			scene.overrideMaterial.displacementScale = materialDisplacementScale;
-			scene.overrideMaterial.displacementBias = materialDisplacementBias;
-
-		}
-
-		this._currentSourceMaterial = previousSourceMaterial;
-
-		//
-
-		object.onAfterRender( this, scene, camera, geometry, material, group );
 
 	}
 
@@ -31280,7 +32759,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .hasCompatibility() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .hasCompatibility() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -31351,7 +32830,7 @@ class Renderer {
 
 		if ( this._pipelines.isReady( renderObject ) ) {
 
-			this.backend.draw( renderObject, this.info );
+			this._drawRenderObject( renderObject );
 
 			if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
 
@@ -31369,28 +32848,61 @@ class Renderer {
 	 * @private
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {number} refreshType - The refresh type.
+	 * @param {boolean} [updatePipeline=true] - Whether the pipeline is updated or not. A render bundle already contains it.
+	 * @throws {Error} If something can't be updated. The error names the object and its material.
 	 */
-	_refreshRenderObject( renderObject, refreshType ) {
+	_refreshRenderObject( renderObject, refreshType, updatePipeline = true ) {
 
-		if ( refreshType === RenderObjectRefreshType.FULL ) {
+		try {
 
-			this._nodes.updateBefore( renderObject );
+			if ( refreshType === RenderObjectRefreshType.FULL ) {
 
-			this._geometries.updateForRender( renderObject );
+				this._nodes.updateBefore( renderObject );
 
-			this._nodes.updateForRender( renderObject );
-			this._bindings.updateForRender( renderObject );
+				this._geometries.updateForRender( renderObject );
 
-		} else if ( refreshType === RenderObjectRefreshType.SHARED ) {
+				this._nodes.updateForRender( renderObject );
+				this._bindings.updateForRender( renderObject );
 
-			this._nodes.updateBefore( renderObject );
+			} else if ( refreshType === RenderObjectRefreshType.SHARED ) {
 
-			this._nodes.updateForRender( renderObject );
-			this._bindings.updateSharedForRender( renderObject );
+				this._nodes.updateBefore( renderObject );
+
+				this._nodes.updateForRender( renderObject );
+				this._bindings.updateSharedForRender( renderObject );
+
+			}
+
+			if ( updatePipeline === true ) this._pipelines.updateForRender( renderObject );
+
+		} catch ( error ) {
+
+			renderObject.monitorData = null; // the observer believes that everything is up to date
+
+			throw RenderError.fromRenderObject( error, renderObject );
 
 		}
 
-		this._pipelines.updateForRender( renderObject );
+	}
+
+	/**
+	 * Draws a render object with the selected backend.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @throws {Error} If it can't be drawn. The error names the object and its material.
+	 */
+	_drawRenderObject( renderObject ) {
+
+		try {
+
+			this.backend.draw( renderObject, this.info );
+
+		} catch ( error ) {
+
+			throw RenderError.fromRenderObject( error, renderObject );
+
+		}
 
 	}
 
@@ -31470,7 +32982,7 @@ class Renderer {
 
 			objectTable.bindingsUse.isDrawn = true;
 
-			this.backend.draw( renderObject, this.info );
+			this._drawRenderObject( renderObject );
 
 			if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
 
@@ -32300,7 +33812,7 @@ class UniformsGroup extends UniformBuffer {
 		if ( uniform.isMatrix3Uniform ) return this.updateMatrix3( uniform );
 		if ( uniform.isMatrix4Uniform ) return this.updateMatrix4( uniform );
 
-		error( 'WebGPUUniformsGroup: Unsupported uniform type.', uniform );
+		throw new Error( `TRUCE.WebGPURenderer: Unsupported type of the uniform "${ uniform.name }".` );
 
 	}
 
@@ -33802,7 +35314,7 @@ ${ flowData.code }
 
 		} else {
 
-			error( `WebGPURenderer: THREE.DepthTexture.compareFunction() does not support ${ shaderStage } shader.` );
+			throw new NodeError( `TRUCE.TSL: "compare()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -34343,7 +35855,7 @@ ${ flowData.code }
 	 */
 	getSubgroupSize() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support the subgroupSize node' );
+		throw new NodeError( 'TRUCE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -34352,7 +35864,7 @@ ${ flowData.code }
 	 */
 	getInvocationSubgroupIndex() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support the invocationSubgroupIndex node' );
+		throw new NodeError( 'TRUCE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -34361,7 +35873,7 @@ ${ flowData.code }
 	 */
 	getSubgroupIndex() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support the subgroupIndex node' );
+		throw new NodeError( 'TRUCE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -34370,7 +35882,7 @@ ${ flowData.code }
 	 */
 	enableSubGroups() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support subgroup operations' );
+		throw new NodeError( 'TRUCE.TSL: Subgroups only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -34379,7 +35891,7 @@ ${ flowData.code }
 	 */
 	enableShaderF16() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support 16 bit floats' );
+		throw new NodeError( 'TRUCE.TSL: 16 bit floats only work with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -34391,7 +35903,7 @@ ${ flowData.code }
 	 */
 	enableDualSourceBlending() {
 
-		error( 'GLSLNodeBuilder: WebGLBackend does not support dual source blending' );
+		throw new NodeError( 'TRUCE.TSL: Dual source blending only works with WebGPU, but this renderer uses WebGL 2.' );
 
 	}
 
@@ -35072,6 +36584,24 @@ class Backend {
 	finishRender( /*renderContext*/ ) {}
 
 	/**
+	 * This method is executed instead of `finishRender()` if an error has interrupted
+	 * the render call. Nothing of it must be visible.
+	 *
+	 * @abstract
+	 * @param {RenderContext} renderContext - The render context.
+	 */
+	cancelRender( /*renderContext*/ ) {}
+
+	/**
+	 * Resolves when everything that was sent to the graphics card until now is checked,
+	 * and its errors are reported.
+	 *
+	 * @async
+	 * @return {Promise} A Promise that resolves when the check is finished.
+	 */
+	async waitForValidation() {}
+
+	/**
 	 * Sets the XR rendering destination.
 	 *
 	 * Backends that render directly into XR framebuffers can override this hook.
@@ -35099,6 +36629,15 @@ class Backend {
 	 * @param {Node|Array<Node>} computeGroup - The compute node(s).
 	 */
 	finishCompute( /*computeGroup*/ ) {}
+
+	/**
+	 * This method is executed instead of `finishCompute()` if an error has interrupted
+	 * the compute call.
+	 *
+	 * @abstract
+	 * @param {Node|Array<Node>} computeGroup - The compute node(s).
+	 */
+	cancelCompute( /*computeGroup*/ ) {}
 
 	// render object
 
@@ -35200,8 +36739,9 @@ class Backend {
 	 * @param {ComputePipeline} computePipeline - The compute pipeline.
 	 * @param {Array<BindGroup>} bindings - The bindings.
 	 * @param {?Array<Promise>} [promises=null] - Optional compilation promises.
+	 * @param {ComputeNode} computeNode - The compute node.
 	 */
-	createComputePipeline( /*computePipeline, bindings, promises*/ ) { }
+	createComputePipeline( /*computePipeline, bindings, promises, computeNode*/ ) { }
 
 	/**
 	 * Destroys the given pipeline.
@@ -35721,7 +37261,7 @@ class Backend {
 			domElement = ( this.parameters.canvas !== undefined ) ? this.parameters.canvas : createCanvasElement();
 
 			// OffscreenCanvas does not have setAttribute, see #22811
-			if ( 'setAttribute' in domElement ) domElement.setAttribute( 'data-engine', `three.js r${REVISION} webgpu` );
+			if ( 'setAttribute' in domElement ) domElement.setAttribute( 'data-engine', `Truce r${REVISION} webgpu` );
 
 			this.domElement = domElement;
 
@@ -36080,7 +37620,7 @@ class WebGLAttributeUtils {
 
 		} else {
 
-			throw new Error( 'THREE.WebGLBackend: Unsupported buffer data format: ' + array );
+			throw new Error( 'TRUCE.WebGLBackend: Unsupported buffer data format: ' + array );
 
 		}
 
@@ -36252,7 +37792,7 @@ class WebGLAttributeUtils {
 
 			if ( target._mapped === true ) {
 
-				throw new Error( 'THREE.WebGPURenderer: ReadbackBuffer must be released before being used again.' );
+				throw new Error( 'TRUCE.WebGPURenderer: ReadbackBuffer must be released before being used again.' );
 
 			}
 
@@ -36697,6 +38237,46 @@ class WebGLVertexArrayUtils {
 
 let equationToGL, factorToGL;
 
+const stencilFuncs = [ NeverStencilFunc, AlwaysStencilFunc, LessStencilFunc, LessEqualStencilFunc, EqualStencilFunc, GreaterEqualStencilFunc, GreaterStencilFunc, NotEqualStencilFunc ];
+const stencilOps = [ KeepStencilOp, ZeroStencilOp, ReplaceStencilOp, InvertStencilOp, IncrementStencilOp, DecrementStencilOp, IncrementWrapStencilOp, DecrementWrapStencilOp ];
+
+/**
+ * Checks the constants of a material before they are used.
+ *
+ * @private
+ * @param {string} property - The property of the material.
+ * @param {Array<number>} values - The values.
+ * @param {Array<number>|Object<number,number>} known - The known values, or a dictionary with them.
+ * @param {string} example - The name of one of the known constants.
+ * @throws {Error} If one of the values is unknown.
+ */
+function check( property, values, known, example ) {
+
+	for ( const value of values ) {
+
+		if ( Array.isArray( known ) ? known.includes( value ) : value in known ) continue;
+
+		throw createError( property, value, example );
+
+	}
+
+}
+
+/**
+ * Returns the error for an unknown constant.
+ *
+ * @private
+ * @param {string} property - The property of the material.
+ * @param {any} value - The value.
+ * @param {string} example - The name of one of the known constants.
+ * @return {Error} The error.
+ */
+function createError( property, value, example ) {
+
+	return new Error( `TRUCE.WebGPURenderer: Unsupported ${ property }: ${ value }. Use one of the constants like ${ example }.` );
+
+}
+
 /**
  * A WebGL 2 backend utility module for managing the WebGL state.
  *
@@ -36984,7 +38564,19 @@ class WebGLState {
 
 		if ( ! drawBuffersIndexedExt ) {
 
-			warnOnce( 'WebGPURenderer: Multiple Render Targets (MRT) blending configuration is not fully supported in compatibility mode. The material blending will be used for all render targets.' );
+			// all textures need the same blending
+
+			for ( const { name } of textures ) {
+
+				const { blending } = mrt.getBlendMode( name );
+
+				if ( blending !== MaterialBlending && ( blending !== NoBlending || this.currentBlendingEnabled === true ) ) {
+
+					throw new Error( `TRUCE.WebGPURenderer: This device can't blend the textures of a render target (MRT) in different ways, but "${ name }" does not use the blending of the material. Set material.transparent = false, or a BlendMode( MaterialBlending ) for "${ name }".` );
+
+				}
+
+			}
 
 			return;
 
@@ -37096,8 +38688,7 @@ class WebGLState {
 						break;
 
 					default:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA );
-						break;
+						throw createError( 'blending', blendingType, 'NormalBlending' );
 
 				}
 
@@ -37114,16 +38705,13 @@ class WebGLState {
 						break;
 
 					case SubtractiveBlending:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.ZERO, gl.ONE_MINUS_SRC_COLOR, gl.ZERO, gl.ONE );
-						break;
+						throw new Error( 'TRUCE.WebGPURenderer: SubtractiveBlending needs premultiplyAlpha = true in the BlendMode, or material.premultipliedAlpha = true.' );
 
 					case MultiplyBlending:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.DST_COLOR, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE );
-						break;
+						throw new Error( 'TRUCE.WebGPURenderer: MultiplyBlending needs premultiplyAlpha = true in the BlendMode, or material.premultipliedAlpha = true.' );
 
 					default:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA );
-						break;
+						throw createError( 'blending', blendingType, 'NormalBlending' );
 
 				}
 
@@ -37208,8 +38796,7 @@ class WebGLState {
 							break;
 
 						default:
-							error( 'WebGLState: Invalid blending: ', blending );
-							break;
+							throw createError( 'blending', blending, 'NormalBlending' );
 
 					}
 
@@ -37226,16 +38813,13 @@ class WebGLState {
 							break;
 
 						case SubtractiveBlending:
-							error( 'WebGLState: SubtractiveBlending requires material.premultipliedAlpha = true' );
-							break;
+							throw new Error( 'TRUCE.WebGPURenderer: SubtractiveBlending needs material.premultipliedAlpha = true.' );
 
 						case MultiplyBlending:
-							error( 'WebGLState: MultiplyBlending requires material.premultipliedAlpha = true' );
-							break;
+							throw new Error( 'TRUCE.WebGPURenderer: MultiplyBlending needs material.premultipliedAlpha = true.' );
 
 						default:
-							error( 'WebGLState: Invalid blending: ', blending );
-							break;
+							throw createError( 'blending', blending, 'NormalBlending' );
 
 					}
 
@@ -37263,6 +38847,8 @@ class WebGLState {
 
 		if ( blendEquation !== this.currentBlendEquation || blendEquationAlpha !== this.currentBlendEquationAlpha ) {
 
+			check( 'blendEquation', [ blendEquation, blendEquationAlpha ], equationToGL, 'AddEquation' );
+
 			gl.blendEquationSeparate( equationToGL[ blendEquation ], equationToGL[ blendEquationAlpha ] );
 
 			this.currentBlendEquation = blendEquation;
@@ -37271,6 +38857,8 @@ class WebGLState {
 		}
 
 		if ( blendSrc !== this.currentBlendSrc || blendDst !== this.currentBlendDst || blendSrcAlpha !== this.currentBlendSrcAlpha || blendDstAlpha !== this.currentBlendDstAlpha ) {
+
+			check( 'blendSrc or blendDst', [ blendSrc, blendDst, blendSrcAlpha, blendDstAlpha ], factorToGL, 'SrcAlphaFactor' );
 
 			gl.blendFuncSeparate( factorToGL[ blendSrc ], factorToGL[ blendDst ], factorToGL[ blendSrcAlpha ], factorToGL[ blendDstAlpha ] );
 
@@ -37394,6 +38982,8 @@ class WebGLState {
 	 */
 	setDepthFunc( depthFunc ) {
 
+		const materialDepthFunc = depthFunc;
+
 		if ( this.currentDepthReversed ) depthFunc = ReversedDepthFuncs[ depthFunc ];
 
 		if ( this.currentDepthFunc !== depthFunc ) {
@@ -37444,7 +39034,7 @@ class WebGLState {
 
 				default:
 
-					gl.depthFunc( gl.LEQUAL );
+					throw createError( 'depthFunc', materialDepthFunc, 'LessEqualDepth' );
 
 			}
 
@@ -37580,6 +39170,8 @@ class WebGLState {
 			 this.currentStencilRef !== stencilRef ||
 			 this.currentStencilFuncMask !== stencilMask ) {
 
+			check( 'stencilFunc', [ stencilFunc ], stencilFuncs, 'EqualStencilFunc' );
+
 			this.gl.stencilFunc( stencilFunc, stencilRef, stencilMask );
 
 			this.currentStencilFunc = stencilFunc;
@@ -37606,6 +39198,8 @@ class WebGLState {
 		if ( this.currentStencilFail !== stencilFail ||
 			 this.currentStencilZFail !== stencilZFail ||
 			 this.currentStencilZPass !== stencilZPass ) {
+
+			check( 'stencilFail, stencilZFail or stencilZPass', [ stencilFail, stencilZFail, stencilZPass ], stencilOps, 'ReplaceStencilOp' );
 
 			this.gl.stencilOp( stencilFail, stencilZFail, stencilZPass );
 
@@ -38257,11 +39851,11 @@ class WebGLUtils {
 	}
 
 	/**
-	 * Converts the given three.js constant into a WebGL constant.
+	 * Converts the given Truce constant into a WebGL constant.
 	 * The method currently supports the conversion of texture formats
 	 * and types.
 	 *
-	 * @param {number} p - The three.js constant.
+	 * @param {number} p - The Truce constant.
 	 * @param {string} [colorSpace=NoColorSpace] - The color space.
 	 * @return {?number} The corresponding WebGL constant.
 	 */
@@ -38533,7 +40127,7 @@ class WebGLUtils {
 
 }
 
-let initialized = false, wrappingToGL, filterToGL, compareToGL;
+let initialized = false, wrappingToGL, filterToGL, compareToGL, unsizedFormats;
 
 /**
  * A WebGL 2 backend utility module for managing textures.
@@ -38634,6 +40228,8 @@ class WebGLTextureUtils {
 			[ LinearMipmapLinearFilter ]: gl.LINEAR_MIPMAP_LINEAR
 		};
 
+		unsizedFormats = [ gl.RED, gl.RED_INTEGER, gl.RG, gl.RG_INTEGER, gl.RGB, gl.RGB_INTEGER, gl.RGBA, gl.RGBA_INTEGER, gl.ALPHA, gl.DEPTH_COMPONENT, gl.DEPTH_STENCIL ];
+
 		compareToGL = {
 			[ NeverCompare ]: gl.NEVER,
 			[ AlwaysCompare ]: gl.ALWAYS,
@@ -38701,7 +40297,7 @@ class WebGLTextureUtils {
 
 			if ( gl[ internalFormatName ] !== undefined ) return gl[ internalFormatName ];
 
-			warn( 'WebGLBackend: Attempt to use non-existing WebGL internal format \'' + internalFormatName + '\'' );
+			throw new Error( `TRUCE.WebGLBackend: WebGL 2 has no internal format "${ internalFormatName }".` );
 
 		}
 
@@ -38711,9 +40307,9 @@ class WebGLTextureUtils {
 
 			extTextureNorm16 = extensions.get( 'EXT_texture_norm16' );
 
-			if ( ! extTextureNorm16 ) {
+			if ( ! extTextureNorm16 && ( glType === gl.SHORT || glType === gl.UNSIGNED_SHORT ) ) {
 
-				warn( 'WebGLRenderer: Unable to use normalized textures without EXT_texture_norm16 extension' );
+				throw new Error( 'TRUCE.WebGLBackend: This device can\'t use textures with 16 bit integers and normalized = true, because it has no EXT_texture_norm16. Use HalfFloatType.' );
 
 			}
 
@@ -38835,6 +40431,14 @@ class WebGLTextureUtils {
 
 		}
 
+		// there is no storage without a size, so the texture would stay black
+
+		if ( internalFormat === glFormat && ( glFormat === null || unsizedFormats.includes( glFormat ) ) ) {
+
+			throw new Error( 'TRUCE.WebGLBackend: This device has no textures with this format and type. If it is a compressed format, load another file, or use KTX2Loader.' );
+
+		}
+
 		if ( internalFormat === gl.R16F || internalFormat === gl.R32F ||
 			internalFormat === gl.RG16F || internalFormat === gl.RG32F ||
 			internalFormat === gl.RGBA16F || internalFormat === gl.RGBA32F ) {
@@ -38892,7 +40496,7 @@ class WebGLTextureUtils {
 
 			if ( magFilter !== NearestFilter || ( minFilter !== NearestFilter && minFilter !== NearestMipmapNearestFilter ) ) {
 
-				warnOnce( 'WebGLBackend: Unable to use linear filtering with floating point textures. OES_texture_float_linear not supported on this device. Falling back to nearest filtering.' );
+				throw new Error( `TRUCE.WebGLBackend: This device can't filter the texture${ texture.name ? ` "${ texture.name }"` : '' } with 32 bit floats, because it has no OES_texture_float_linear. Use HalfFloatType, or NearestFilter.` );
 
 			}
 
@@ -39110,7 +40714,7 @@ class WebGLTextureUtils {
 
 					} else {
 
-						warn( 'WebGLBackend: Unsupported compressed texture format' );
+						throw new Error( `TRUCE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
 
 					}
 
@@ -39158,7 +40762,7 @@ class WebGLTextureUtils {
 
 					} else {
 
-						warn( 'WebGLBackend: Unsupported compressed texture format.' );
+						throw new Error( `TRUCE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
 
 					}
 
@@ -39174,7 +40778,7 @@ class WebGLTextureUtils {
 
 					} else {
 
-						warn( 'WebGLBackend: Unsupported compressed texture format.' );
+						throw new Error( `TRUCE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
 
 					}
 
@@ -39296,6 +40900,10 @@ class WebGLTextureUtils {
 
 				// The destination size makes the copy fill the texture regardless of the canvas size.
 				gl.texElementSubImage2D( gl.TEXTURE_2D, 0, 0, 0, element, { width: elementWidth, height: elementHeight } );
+
+			} else {
+
+				throw new Error( 'TRUCE.WebGLBackend: This browser can\'t draw HTML elements into a texture, so there is no HTMLTexture.' );
 
 			}
 
@@ -39961,7 +41569,7 @@ class WebGLTextureUtils {
 		if ( glType === gl.HALF_FLOAT ) return Uint16Array;
 		if ( glType === gl.FLOAT ) return Float32Array;
 
-		throw new Error( `THREE.WebGLTextureUtils: Unsupported WebGL type: ${glType}` );
+		throw new Error( `TRUCE.WebGLTextureUtils: Unsupported WebGL type: ${glType}` );
 
 	}
 
@@ -41188,6 +42796,62 @@ class WebGLBackend extends Backend {
 
 		this._resolveRenderTarget( renderContext );
 
+		this._restoreContext( previousContext );
+
+	}
+
+	/**
+	 * Ends a render call that was interrupted by an error. The objects that were already drawn are cleared, unless
+	 * the render call was meant to draw over an existing picture.
+	 *
+	 * @param {RenderContext} renderContext - The render context.
+	 */
+	cancelRender( renderContext ) {
+
+		const { gl, state } = this;
+		const { previousContext } = this.get( renderContext );
+
+		state.resetVertexState();
+
+		if ( renderContext.occlusionQueryCount > 0 ) {
+
+			// the results of the previous render call are still valid
+
+			const occlusionData = this.getOcclusionData( renderContext );
+			const { lastOcclusionObject } = occlusionData;
+
+			if ( lastOcclusionObject && lastOcclusionObject.occlusionTest === true ) gl.endQuery( gl.ANY_SAMPLES_PASSED );
+
+			for ( const query of occlusionData.occlusionQueries ) if ( query ) gl.deleteQuery( query );
+
+			occlusionData.occlusionQueries = occlusionData.currentOcclusionQueries;
+			occlusionData.occlusionQueryObjects = occlusionData.currentOcclusionQueryObjects;
+			occlusionData.currentOcclusionQueries = null;
+			occlusionData.currentOcclusionQueryObjects = null;
+			occlusionData.lastOcclusionObject = null;
+
+		}
+
+		this._setFramebuffer( renderContext );
+		state.setScissorTest( renderContext.scissor );
+		this.clear( renderContext.clearColor, renderContext.clearDepth, renderContext.clearStencil, renderContext, false, false );
+
+		this._currentContext = previousContext;
+
+		this._restoreContext( previousContext );
+
+	}
+
+	/**
+	 * Restores the state of the outer render call after a nested one.
+	 *
+	 * @private
+	 * @param {?RenderContext} previousContext - The render context of the outer render call.
+	 */
+	_restoreContext( previousContext ) {
+
+		const { state } = this;
+
 		if ( previousContext !== null ) {
 
 			this._setFramebuffer( previousContext );
@@ -41520,7 +43184,7 @@ class WebGLBackend extends Backend {
 	 * @param {Array<BindGroup>} bindings - The bindings.
 	 * @param {ComputePipeline} pipeline - The compute pipeline.
 	 * @param {?(number|Array<number>|IndirectStorageBufferAttribute)} [count=null] - The count of compute invocations. If `null`, the count is determined by the compute node.
-	 * Workgroup grids and indirect dispatches are not supported: only the first element of an array is used as the count of invocations.
+	 * @throws {Error} If the count is not a number, because workgroup grids and indirect dispatches are not supported.
 	 */
 	compute( computeGroup, computeNode, bindings, pipeline, count = null ) {
 
@@ -41535,6 +43199,14 @@ class WebGLBackend extends Backend {
 		}
 
 		const { programGPU, transformAttributes, attributes } = this.get( pipeline );
+
+		count = ( count !== null ) ? count : ( computeNode.dispatchSize || computeNode.count );
+
+		if ( typeof count !== 'number' ) {
+
+			throw new Error( 'TRUCE.WebGLBackend: The WebGL 2 backend needs a number as the count of a compute node. Arrays and an IndirectStorageBufferAttribute only work with WebGPU.' );
+
+		}
 
 		// the buffers are managed by the renderer's attributes so they are re-created after disposal
 
@@ -41559,22 +43231,6 @@ class WebGLBackend extends Backend {
 		}
 
 		gl.beginTransformFeedback( gl.POINTS );
-
-		count = ( count !== null ) ? count : computeNode.count;
-
-		if ( Array.isArray( count ) ) {
-
-			warnOnce( 'WebGLBackend.compute(): The count parameter must be a single number, not an array.' );
-
-			count = count[ 0 ];
-
-		} else if ( count && typeof count === 'object' && count.isIndirectStorageBufferAttribute ) {
-
-			warnOnce( 'WebGLBackend.compute(): The count parameter must be a single number, not IndirectStorageBufferAttribute' );
-
-			count = computeNode.count;
-
-		}
 
 		if ( attributes[ 0 ].isStorageInstancedBufferAttribute ) {
 
@@ -41650,6 +43306,17 @@ class WebGLBackend extends Backend {
 			this._setFramebuffer( this._currentContext );
 
 		}
+
+	}
+
+	/**
+	 * Ends a compute call that was interrupted by an error.
+	 *
+	 * @param {Node|Array<Node>} computeGroup - The compute node(s).
+	 */
+	cancelCompute( computeGroup ) {
+
+		this.finishCompute( computeGroup );
 
 	}
 
@@ -42197,6 +43864,8 @@ class WebGLBackend extends Backend {
 
 		if ( promises !== null && this.parallel ) {
 
+			const cause = getRenderCause( renderObject );
+
 			const p = new Promise( ( resolve /*, reject*/ ) => {
 
 				const parallel = this.parallel;
@@ -42204,7 +43873,7 @@ class WebGLBackend extends Backend {
 
 					if ( gl.getProgramParameter( programGPU, parallel.COMPLETION_STATUS_KHR ) ) {
 
-						this._completeCompile( renderObject, pipeline );
+						this._completeAsync( pipeline, cause, () => this._completeCompile( renderObject, pipeline ) );
 						resolve();
 
 					} else {
@@ -42254,29 +43923,28 @@ class WebGLBackend extends Backend {
 	}
 
 	/**
-	 * Formats the source code of error messages.
+	 * Completes a pipeline that was compiled asynchronously. An error is remembered, so that the next calls throw it.
 	 *
 	 * @private
-	 * @param {string} string - The code.
-	 * @param {number} errorLine - The error line.
-	 * @return {string} The formatted code.
+	 * @param {Pipeline} pipeline - The pipeline.
+	 * @param {Object} cause - What the pipeline was created for, see {@link RenderError}.
+	 * @param {Function} complete - Completes the pipeline.
 	 */
-	_handleSource( string, errorLine ) {
+	_completeAsync( pipeline, cause, complete ) {
 
-		const lines = string.split( '\n' );
-		const lines2 = [];
+		// it was not needed anymore
 
-		const from = Math.max( errorLine - 6, 0 );
-		const to = Math.min( errorLine + 6, lines.length );
+		if ( this.has( pipeline ) === false ) return;
 
-		for ( let i = from; i < to; i ++ ) {
+		try {
 
-			const line = i + 1;
-			lines2.push( `${line === errorLine ? '>' : ' '} ${line}: ${lines[ i ]}` );
+			complete();
+
+		} catch ( error ) {
+
+			this.renderer._deviceErrors.addPipeline( pipeline, cause, error.message );
 
 		}
-
-		return lines2.join( '\n' );
 
 	}
 
@@ -42284,81 +43952,45 @@ class WebGLBackend extends Backend {
 	 * Gets the shader compilation errors from the info log.
 	 *
 	 * @private
-	 * @param {WebGL2RenderingContext} gl - The rendering context.
 	 * @param {WebGLShader} shader - The WebGL shader object.
 	 * @param {string} type - The shader type.
-	 * @return {string} The shader errors.
+	 * @return {string} The shader errors. Empty if the shader was compiled.
 	 */
-	_getShaderErrors( gl, shader, type ) {
+	_getShaderErrors( shader, type ) {
 
-		const status = gl.getShaderParameter( shader, gl.COMPILE_STATUS );
+		const { gl } = this;
 
-		const shaderInfoLog = gl.getShaderInfoLog( shader ) || '';
-		const errors = shaderInfoLog.trim();
+		if ( gl.getShaderParameter( shader, gl.COMPILE_STATUS ) === true ) return '';
 
-		if ( status && errors === '' ) return '';
-
+		const errors = ( gl.getShaderInfoLog( shader ) || '' ).replace( /\0/g, '' ).trim();
 		const errorMatches = /ERROR: 0:(\d+)/.exec( errors );
-		if ( errorMatches ) {
+		const excerpt = errorMatches !== null ? '\n' + getCodeExcerpt( gl.getShaderSource( shader ), parseInt( errorMatches[ 1 ] ) ) : '';
 
-			const errorLine = parseInt( errorMatches[ 1 ] );
-			return type.toUpperCase() + '\n\n' + errors + '\n\n' + this._handleSource( gl.getShaderSource( shader ), errorLine );
-
-		} else {
-
-			return errors;
-
-		}
+		return `The ${ type } shader does not compile: ${ errors }${ excerpt }`;
 
 	}
 
 	/**
-	 * Logs shader compilation errors.
+	 * Checks whether a program was linked.
 	 *
 	 * @private
-	 * @param {WebGLProgram} programGPU - The WebGL program.
-	 * @param {WebGLShader} glFragmentShader - The fragment shader as a native WebGL shader object.
-	 * @param {WebGLShader} glVertexShader - The vertex shader as a native WebGL shader object.
+	 * @param {Object} pipelineData - The data of the pipeline.
+	 * @throws {Error} If the program can't be used. The message contains the errors of the compiler.
 	 */
-	_logProgramError( programGPU, glFragmentShader, glVertexShader ) {
+	_checkProgram( { programGPU, vertexShader, fragmentShader } ) {
 
-		if ( this.renderer.debug.checkShaderErrors ) {
+		const { gl } = this;
+		const { onShaderError } = this.renderer.debug;
 
-			const gl = this.gl;
+		if ( gl.getProgramParameter( programGPU, gl.LINK_STATUS ) !== false || gl.isContextLost() === true ) return;
 
-			const programInfoLog = gl.getProgramInfoLog( programGPU ) || '';
-			const programLog = programInfoLog.trim();
+		if ( typeof onShaderError === 'function' ) onShaderError( gl, programGPU, vertexShader, fragmentShader );
 
-			if ( gl.getProgramParameter( programGPU, gl.LINK_STATUS ) === false ) {
+		const errors = [ this._getShaderErrors( vertexShader, 'vertex' ), this._getShaderErrors( fragmentShader, 'fragment' ) ].filter( ( error ) => error !== '' );
 
-				if ( typeof this.renderer.debug.onShaderError === 'function' ) {
+		if ( errors.length === 0 ) errors.push( `The shaders can't be linked: ${ ( gl.getProgramInfoLog( programGPU ) || '' ).replace( /\0/g, '' ).trim() }` );
 
-					this.renderer.debug.onShaderError( gl, programGPU, glVertexShader, glFragmentShader );
-
-				} else {
-
-					// default error reporting
-
-					const vertexErrors = this._getShaderErrors( gl, glVertexShader, 'vertex' );
-					const fragmentErrors = this._getShaderErrors( gl, glFragmentShader, 'fragment' );
-
-					error(
-						'WebGLProgram: Shader Error ' + gl.getError() + ' - ' +
-						'VALIDATE_STATUS ' + gl.getProgramParameter( programGPU, gl.VALIDATE_STATUS ) + '\n\n' +
-						'Program Info Log: ' + programLog + '\n' +
-						vertexErrors + '\n' +
-						fragmentErrors
-					);
-
-				}
-
-			} else if ( programLog !== '' ) {
-
-				warn( 'WebGLProgram: Program Info Log:', programLog );
-
-			}
-
-		}
+		throw new Error( `TRUCE.WebGPURenderer: ${ errors.join( '\n' ) }` );
 
 	}
 
@@ -42371,15 +44003,11 @@ class WebGLBackend extends Backend {
 	 */
 	_completeCompile( renderObject, pipeline ) {
 
-		const { state, gl } = this;
+		const { state } = this;
 		const pipelineData = this.get( pipeline );
-		const { programGPU, fragmentShader, vertexShader } = pipelineData;
+		const { programGPU } = pipelineData;
 
-		if ( gl.getProgramParameter( programGPU, gl.LINK_STATUS ) === false ) {
-
-			this._logProgramError( programGPU, fragmentShader, vertexShader );
-
-		}
+		this._checkProgram( pipelineData );
 
 		state.useProgram( programGPU );
 
@@ -42403,9 +44031,10 @@ class WebGLBackend extends Backend {
 	 *
 	 * @param {ComputePipeline} computePipeline - The compute pipeline.
 	 * @param {Array<BindGroup>} bindings - The bindings.
-	 * @param {?Array<Promise>} [promises=null] - Optional compilation promises.
+	 * @param {?Array<Promise>} promises - Optional compilation promises.
+	 * @param {ComputeNode} computeNode - The compute node.
 	 */
-	createComputePipeline( computePipeline, bindings, promises = null ) {
+	createComputePipeline( computePipeline, bindings, promises, computeNode ) {
 
 		const { gl } = this;
 
@@ -42481,6 +44110,7 @@ class WebGLBackend extends Backend {
 		if ( promises !== null && this.parallel ) {
 
 			const parallel = this.parallel;
+			const cause = getComputeCause( computeNode );
 
 			const p = new Promise( ( resolve ) => {
 
@@ -42488,7 +44118,7 @@ class WebGLBackend extends Backend {
 
 					if ( gl.getProgramParameter( programGPU, parallel.COMPLETION_STATUS_KHR ) ) {
 
-						this._completeComputeCompile( computePipeline, bindings );
+						this._completeAsync( computePipeline, cause, () => this._completeComputeCompile( computePipeline, bindings ) );
 						resolve();
 
 					} else {
@@ -42521,14 +44151,11 @@ class WebGLBackend extends Backend {
 	 */
 	_completeComputeCompile( computePipeline, bindings ) {
 
-		const { state, gl } = this;
-		const { programGPU, fragmentShader, vertexShader } = this.get( computePipeline );
+		const { state } = this;
+		const pipelineData = this.get( computePipeline );
+		const { programGPU } = pipelineData;
 
-		if ( gl.getProgramParameter( programGPU, gl.LINK_STATUS ) === false ) {
-
-			this._logProgramError( programGPU, fragmentShader, vertexShader );
-
-		}
+		this._checkProgram( pipelineData );
 
 		state.useProgram( programGPU );
 
@@ -44320,7 +45947,7 @@ class WebGPUUtils {
 
 		} else {
 
-			throw new Error( 'THREE.WebGPUUtils: Unsupported output buffer type.' );
+			throw new Error( 'TRUCE.WebGPUUtils: Unsupported output buffer type.' );
 
 		}
 
@@ -46222,7 +47849,7 @@ class WebGPUTextureUtils {
 
 			}
 
-			throw new Error( 'THREE.WebGPUTextureUtils: Texture already initialized.' );
+			throw new Error( 'TRUCE.WebGPUTextureUtils: Texture already initialized.' );
 
 		}
 
@@ -46311,15 +47938,6 @@ class WebGPUTextureUtils {
 
 		// texture creation
 
-		if ( format === undefined ) {
-
-			warn( 'WebGPURenderer: Texture format not supported.' );
-
-			this.createDefaultTexture( texture );
-			return;
-
-		}
-
 		if ( texture.isCubeTexture ) {
 
 			textureDescriptorGPU.textureBindingViewDimension = GPUTextureViewDimension.Cube;
@@ -46330,11 +47948,9 @@ class WebGPUTextureUtils {
 
 			textureData.texture = backend.device.createTexture( textureDescriptorGPU );
 
-		} catch ( e ) {
+		} catch ( error ) {
 
-			warn( 'WebGPURenderer: Failed to create texture with descriptor:', textureDescriptorGPU );
-			this.createDefaultTexture( texture );
-			return;
+			throw new Error( `TRUCE.WebGPURenderer: This device can't create the texture${ texture.name ? ` "${ texture.name }"` : '' } with ${ width } x ${ height } pixels and the format "${ format }": ${ error.message }`, { cause: error } );
 
 		}
 
@@ -46642,7 +48258,11 @@ class WebGPUTextureUtils {
 			const canvas = this.backend.renderer.domElement;
 			const image = texture.image;
 
-			if ( typeof device.queue.drawElementImageToTexture !== 'function' ) return;
+			if ( typeof device.queue.drawElementImageToTexture !== 'function' ) {
+
+				throw new Error( 'TRUCE.WebGPURenderer: This browser can\'t draw HTML elements into a texture, so there is no HTMLTexture.' );
+
+			}
 
 			const width = textureDescriptorGPU.size.width;
 			const height = textureDescriptorGPU.size.height;
@@ -46929,9 +48549,11 @@ class WebGPUTextureUtils {
 				_extent3D$1
 			);
 
-			// try/catch has been added to fix bad video frame data on certain devices, see #32391
+		} catch ( error ) {
 
-		} catch ( _ ) {
+			// certain devices have bad video frame data, see #32391
+
+			if ( isVideo( image ) === false ) throw new Error( `TRUCE.WebGPURenderer: The image of a texture can't be uploaded: ${ error.message }`, { cause: error } );
 
 		} finally {
 
@@ -47152,10 +48774,10 @@ class WebGPUTextureUtils {
 	}
 
 	/**
-	 * Converts the three.js uv wrapping constants to GPU address mode constants.
+	 * Converts the Truce uv wrapping constants to GPU address mode constants.
 	 *
 	 * @private
-	 * @param {number} value - The three.js constant defining a uv wrapping mode.
+	 * @param {number} value - The Truce constant defining a uv wrapping mode.
 	 * @return {string} The GPU address mode.
 	 */
 	_convertAddressMode( value ) {
@@ -47177,10 +48799,10 @@ class WebGPUTextureUtils {
 	}
 
 	/**
-	 * Converts the three.js filter constants to GPU filter constants.
+	 * Converts the Truce filter constants to GPU filter constants.
 	 *
 	 * @private
-	 * @param {number} value - The three.js constant defining a filter mode.
+	 * @param {number} value - The Truce constant defining a filter mode.
 	 * @return {string} The GPU filter mode.
 	 */
 	_convertFilterMode( value ) {
@@ -47198,12 +48820,12 @@ class WebGPUTextureUtils {
 	}
 
 	/**
-	 * Converts the three.js filter constants to a GPU mipmap filter constant.
+	 * Converts the Truce filter constants to a GPU mipmap filter constant.
 	 * Unlike `_convertFilterMode`, this extracts the between-mip-level filtering
-	 * axis from the combined three.js constant rather than the within-level axis.
+	 * axis from the combined Truce constant rather than the within-level axis.
 	 *
 	 * @private
-	 * @param {number} value - The three.js constant defining a filter mode.
+	 * @param {number} value - The Truce constant defining a filter mode.
 	 * @return {string} The GPU mipmap filter mode.
 	 */
 	_convertMipmapFilterMode( value ) {
@@ -47377,11 +48999,25 @@ class WebGPUTextureUtils {
 }
 
 /**
+ * Whether the given image is a video or one of its frames.
+ *
+ * @private
+ * @param {Object} image - The image.
+ * @return {boolean} Whether the image is a video or not.
+ */
+function isVideo( image ) {
+
+	return ( typeof HTMLVideoElement !== 'undefined' && image instanceof HTMLVideoElement ) || ( typeof VideoFrame !== 'undefined' && image instanceof VideoFrame );
+
+}
+
+/**
  * Returns the GPU format for the given texture.
  *
  * @param {Texture} texture - The texture.
  * @param {GPUDevice} device - The GPU device which is used for feature detection.
  * @return {string} The GPU format.
+ * @throws {Error} If there is no format for the texture.
  */
 function getFormat( texture, device ) {
 
@@ -47393,19 +49029,15 @@ function getFormat( texture, device ) {
 
 	let formatGPU;
 
-	let textureFormatsTier1 = false;
+	const textureFormatsTier1 = normalized === true && device.features.has( GPUFeatureName.TextureFormatsTier1 );
 
-	if ( normalized ) {
+	if ( normalized === true && textureFormatsTier1 === false && ( type === ShortType || type === UnsignedShortType ) ) {
 
-		textureFormatsTier1 = device.features.has( GPUFeatureName.TextureFormatsTier1 );
-
-		if ( textureFormatsTier1 === false ) {
-
-			warn( 'WebGPURenderer: Unable to use normalized textures without texture-formats-tier1 feature.' );
-
-		}
+		throw new Error( 'TRUCE.WebGPURenderer: This device can\'t use textures with 16 bit integers and normalized = true, because it has no feature "texture-formats-tier1". Use HalfFloatType.' );
 
 	}
+
+	const createTypeError = () => new Error( `TRUCE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a type (${ type }) that does not work with its format (${ format }) in WebGPU.${ format === RGBFormat ? ' Use RGBAFormat, because there are no textures with only red, green and blue.' : '' }` );
 
 	if ( texture.isCompressedTexture === true || texture.isCompressedArrayTexture === true ) {
 
@@ -47548,7 +49180,7 @@ function getFormat( texture, device ) {
 				break;
 
 			default:
-				error( 'WebGPURenderer: Unsupported texture format.', format );
+				throw new Error( `TRUCE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a format that WebGPU does not have: ${ format }.` );
 
 		}
 
@@ -47593,7 +49225,7 @@ function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RGBAFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -47612,7 +49244,7 @@ function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RGBFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -47655,7 +49287,7 @@ function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RedFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -47698,7 +49330,7 @@ function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RGFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -47721,7 +49353,7 @@ function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with DepthFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -47752,7 +49384,7 @@ function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with DepthStencilFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -47771,7 +49403,7 @@ function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RedIntegerFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -47790,7 +49422,7 @@ function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RGIntegerFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -47809,14 +49441,14 @@ function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RGBAIntegerFormat.', type );
+						throw createTypeError();
 
 				}
 
 				break;
 
 			default:
-				error( 'WebGPURenderer: Unsupported texture format.', format );
+				throw new Error( `TRUCE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a format that WebGPU does not have: ${ format }.` );
 
 		}
 
@@ -47964,7 +49596,7 @@ const parse = ( source ) => {
 
 	} else {
 
-		throw new Error( 'THREE.WGSLNodeFunction: Function is not a WGSL code.' );
+		throw new Error( 'TRUCE.WGSLNodeFunction: Function is not a WGSL code.' );
 
 	}
 
@@ -48528,9 +50160,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 				} else {
 
-					code += `\t\tcoord.${ axis }`;
-
-					warn( `WebGPURenderer: Unsupported texture wrap type "${ wrap }" for vertex shader.` );
+					throw new Error( `TRUCE.WebGPURenderer: Unsupported wrapS, wrapT or wrapR of a texture: ${ wrap }. Use RepeatWrapping, ClampToEdgeWrapping or MirroredRepeatWrapping.` );
 
 				}
 
@@ -48982,7 +50612,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		} else {
 
-			error( `WebGPURenderer: THREE.TextureNode.gradient() does not support ${ shaderStage } shader.` );
+			throw new NodeError( `TRUCE.TSL: "grad()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -49027,7 +50657,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		} else {
 
-			error( `WebGPURenderer: THREE.DepthTexture.compareFunction() does not support ${ shaderStage } shader.` );
+			throw new NodeError( `TRUCE.TSL: "compare()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -49230,7 +50860,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		} else {
 
-			error( `WebGPURenderer: THREE.TextureNode.biasNode does not support ${ shaderStage } shader.` );
+			throw new NodeError( `TRUCE.TSL: "bias()" and "blur()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -49373,9 +51003,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 				if ( shaderStage === 'vertex' ) {
 
-					warn( 'WebGPURenderer: Atomic operations are not supported in the vertex stage. They are only available in the fragment and compute stages.' );
-
-					return NodeAccess.READ_ONLY;
+					throw new NodeError( 'TRUCE.TSL: An atomic buffer can\'t be used in the vertex stage, only in the fragment stage and in compute shaders.', node.stackTrace );
 
 				}
 
@@ -49625,7 +51253,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		if ( this.isUnfilterableFormat( textureNode.value ) ) {
 
-			error( `TSL: The texture passed to '${ name }' must have a filterable format, e.g. not an integer or multisampled texture.` );
+			throw new NodeError( `TRUCE.TSL: The texture for the input "${ name }" can't be filtered, because it contains integers or several samples per pixel.`, textureNode.stackTrace );
 
 		}
 
@@ -49865,12 +51493,7 @@ ${ flowData.code }
 	 */
 	enableSubGroups() {
 
-		if ( this.renderer.hasFeature( 'subgroups' ) === false ) {
-
-			error( 'WGSLNodeBuilder: The \'subgroups\' feature is not supported by the current device.' );
-
-		}
-
+		this._requireFeature( 'subgroups' );
 		this.enableDirective( 'subgroups' );
 
 	}
@@ -49889,6 +51512,7 @@ ${ flowData.code }
 	 */
 	enableShaderF16() {
 
+		this._requireFeature( 'shader-f16' );
 		this.enableDirective( 'f16' );
 
 	}
@@ -49898,7 +51522,25 @@ ${ flowData.code }
 	 */
 	enableDualSourceBlending() {
 
+		this._requireFeature( 'dual-source-blending' );
 		this.enableDirective( 'dual_source_blending' );
+
+	}
+
+	/**
+	 * Checks whether the device has a feature that the shader uses.
+	 *
+	 * @private
+	 * @param {string} name - The name of the feature.
+	 * @throws {Error} If the device does not have the feature.
+	 */
+	_requireFeature( name ) {
+
+		if ( this.renderer.hasFeature( name ) === false ) {
+
+			throw new NodeError( `TRUCE.TSL: The shader uses the feature "${ name }", but this device does not have it. Check it before with renderer.hasFeature( '${ name }' ).` );
+
+		}
 
 	}
 
@@ -51497,7 +53139,7 @@ class WebGPUAttributeUtils {
 
 			if ( target._mapped === true ) {
 
-				throw new Error( 'THREE.WebGPUAttributeUtils: ReadbackBuffer must be released before being used again.' );
+				throw new Error( 'TRUCE.WebGPUAttributeUtils: ReadbackBuffer must be released before being used again.' );
 
 			}
 
@@ -51620,6 +53262,8 @@ class WebGPUAttributeUtils {
 		const { itemSize, normalized } = geometryAttribute;
 		const ArrayType = geometryAttribute.array.constructor;
 
+		const createFormatError = () => new Error( `TRUCE.WebGPURenderer: WebGPU can't read an attribute with ${ itemSize } values of a ${ ArrayType.name }${ normalized ? ' with normalized = true' : '' } per vertex.` );
+
 		let format;
 
 		if ( itemSize === 1 ) {
@@ -51629,6 +53273,9 @@ class WebGPUAttributeUtils {
 		} else {
 
 			const prefixOptions = typedArraysToVertexFormatPrefix.get( ArrayType );
+
+			if ( prefixOptions === undefined ) throw createFormatError();
+
 			const prefix = prefixOptions[ normalized ? 1 : 0 ];
 
 			if ( prefix ) {
@@ -51639,7 +53286,7 @@ class WebGPUAttributeUtils {
 
 				if ( paddedItemSize % 1 ) {
 
-					throw new Error( 'THREE.WebGPUAttributeUtils: Bad vertex format item size.' );
+					throw createFormatError();
 
 				}
 
@@ -51649,11 +53296,7 @@ class WebGPUAttributeUtils {
 
 		}
 
-		if ( ! format ) {
-
-			error( 'WebGPUAttributeUtils: Vertex format not supported yet.' );
-
-		}
+		if ( ! format ) throw createFormatError();
 
 		return format;
 
@@ -52250,7 +53893,7 @@ class WebGPUBindingUtils {
 
 			} else {
 
-				error( `WebGPUBindingUtils: Unsupported binding "${ binding }".` );
+				throw new Error( `TRUCE.WebGPURenderer: Unsupported binding "${ binding.name }".` );
 
 			}
 
@@ -52487,10 +54130,7 @@ class WebGPUPipelineUtils {
 		const { vertexProgram, fragmentProgram } = pipeline;
 
 		const backend = this.backend;
-		const device = backend.device;
 		const utils = backend.utils;
-
-		const pipelineData = backend.get( pipeline );
 
 		// bind group layouts
 
@@ -52570,7 +54210,15 @@ class WebGPUPipelineUtils {
 
 					} else {
 
-						warnOnce( 'WebGPURenderer: Multiple Render Targets (MRT) blending configuration is not fully supported in compatibility mode. The material blending will be used for all render targets.' );
+						// all targets need the same blending
+
+						const { blending: targetBlending } = mrt.getBlendMode( texture.name );
+
+						if ( targetBlending !== MaterialBlending && ( targetBlending !== NoBlending || materialBlending !== undefined ) ) {
+
+							throw new Error( `TRUCE.WebGPURenderer: This device can't blend the textures of a render target (MRT) in different ways, but "${ texture.name }" does not use the blending of the material. Set material.transparent = false, or a BlendMode( MaterialBlending ) for "${ texture.name }".` );
+
+						}
 
 						blending = materialBlending;
 
@@ -52611,19 +54259,12 @@ class WebGPUPipelineUtils {
 
 		const sampleCount = this._getSampleCount( renderObject.context );
 
-		_pipelineLayoutDescriptor.bindGroupLayouts = bindGroupLayouts;
-
-		const pipelineLayout = device.createPipelineLayout( _pipelineLayoutDescriptor );
-
-		_pipelineLayoutDescriptor.reset();
-
 		_renderPipelineDescriptor.label = `renderPipeline_${ material.name || material.type }_${ material.id }`;
 		_renderPipelineDescriptor.vertex = Object.assign( {}, vertexModule, { buffers: vertexBuffers } );
 		_renderPipelineDescriptor.fragment = Object.assign( {}, fragmentModule, { targets } );
 		_renderPipelineDescriptor.primitive = primitiveState;
 		_renderPipelineDescriptor.multisample.count = sampleCount;
 		_renderPipelineDescriptor.multisample.alphaToCoverageEnabled = material.alphaToCoverage && sampleCount > 1;
-		_renderPipelineDescriptor.layout = pipelineLayout;
 
 		const depthStencil = {};
 		const renderDepth = renderObject.context.depth;
@@ -52652,7 +54293,7 @@ class WebGPUPipelineUtils {
 
 				depthStencil.depthBias = ( this.backend.renderer.reversedDepthBuffer ) ? - material.polygonOffsetUnits : material.polygonOffsetUnits;
 				depthStencil.depthBiasSlopeScale = ( this.backend.renderer.reversedDepthBuffer ) ? - material.polygonOffsetFactor : material.polygonOffsetFactor;
-				depthStencil.depthBiasClamp = 0; // three.js does not provide an API to configure this value
+				depthStencil.depthBiasClamp = 0; // Truce does not provide an API to configure this value
 
 			}
 
@@ -52662,97 +54303,87 @@ class WebGPUPipelineUtils {
 
 		// create pipeline
 
-		device.pushErrorScope( 'validation' );
-
 		const stages = [
 			{ program: vertexProgram, module: vertexModule.module },
 			{ program: fragmentProgram, module: fragmentModule.module }
 		];
-		const pipelineLabel = _renderPipelineDescriptor.label;
+
+		this._createPipeline( pipeline, _renderPipelineDescriptor, bindGroupLayouts, promises, getRenderCause( renderObject ), stages );
+
+	}
+
+	/**
+	 * Creates a pipeline. If the graphics card can't use it, this is noticed later. The error is remembered then,
+	 * see {@link DeviceErrors}.
+	 *
+	 * @private
+	 * @param {Pipeline} pipeline - The pipeline.
+	 * @param {GPURenderPipelineDescriptor|GPUComputePipelineDescriptor} descriptor - The descriptor without the layout. It is reset afterwards.
+	 * @param {Array<GPUBindGroupLayout>} bindGroupLayouts - The layouts of the bind groups.
+	 * @param {?Array<Promise>} promises - The array for the compilation promise if the pipeline is created asynchronously.
+	 * @param {Object} cause - What the pipeline is created for, see {@link RenderError}.
+	 * @param {Array<{program: ProgrammableStage, module: GPUShaderModule}>} stages - The programs and their shader modules.
+	 */
+	_createPipeline( pipeline, descriptor, bindGroupLayouts, promises, cause, stages ) {
+
+		const { device, renderer } = this.backend;
+		const pipelineData = this.backend.get( pipeline );
+		const type = pipeline.isComputePipeline ? 'Compute' : 'Render';
+
+		const onError = ( message ) => {
+
+			pipelineData.pipeline = null; // it is not ready
+
+			renderer._deviceErrors.addPipeline( pipeline, cause, `TRUCE.WebGPURenderer: The graphics card can't use a shader: ${ message }`, this._getShaderErrors( stages ) );
+
+		};
+
+		device.pushErrorScope( 'validation' );
+
+		let pipelinePromise = null;
+		let errorScopePromise;
+
+		try {
+
+			_pipelineLayoutDescriptor.bindGroupLayouts = bindGroupLayouts;
+
+			descriptor.layout = device.createPipelineLayout( _pipelineLayoutDescriptor );
+
+			if ( promises === null ) pipelineData.pipeline = device[ `create${ type }Pipeline` ]( descriptor );
+			else pipelinePromise = device[ `create${ type }PipelineAsync` ]( descriptor );
+
+		} finally {
+
+			_pipelineLayoutDescriptor.reset();
+			descriptor.reset();
+
+			// Pop the error scope before awaiting the pipeline, so several pipelines
+			// can be created at the same time without mixing their error scopes.
+			errorScopePromise = device.popErrorScope().catch( () => null ); // the device can be lost
+
+		}
 
 		if ( promises === null ) {
 
-			pipelineData.pipeline = device.createRenderPipeline( _renderPipelineDescriptor );
+			errorScopePromise.then( ( error ) => {
 
-			_renderPipelineDescriptor.reset();
-
-			device.popErrorScope().then( ( err ) => {
-
-				if ( err !== null ) {
-
-					pipelineData.error = true;
-
-					error( `WebGPURenderer: Render pipeline creation failed (${ pipelineLabel }): ${ err.message }` );
-
-					this._reportShaderDiagnostics( stages, pipelineLabel );
-
-				}
+				if ( error !== null ) onError( error.message );
 
 			} );
 
 		} else {
 
-			const p = new Promise( async ( resolve /*, reject*/ ) => {
+			promises.push( pipelinePromise.then( ( pipelineGPU ) => {
 
-				try {
+				pipelineData.pipeline = pipelineGPU;
 
-					let asyncError = null;
-					let pipelinePromise = null;
+			}, async ( error ) => {
 
-					try {
+				const errorScope = await errorScopePromise;
 
-						pipelinePromise = device.createRenderPipelineAsync( _renderPipelineDescriptor );
+				if ( error.reason !== undefined || errorScope !== null ) onError( ( errorScope || error ).message );
 
-					} catch ( err ) {
-
-						asyncError = err;
-
-					}
-
-					_renderPipelineDescriptor.reset();
-
-					// Pop the error scope before awaiting the pipeline, so several pipelines
-					// can be created at the same time without mixing their error scopes.
-					const errorScopePromise = device.popErrorScope();
-
-					if ( pipelinePromise !== null ) {
-
-						try {
-
-							pipelineData.pipeline = await pipelinePromise;
-
-						} catch ( err ) {
-
-							asyncError = err;
-
-						}
-
-					}
-
-					const errorScope = await errorScopePromise;
-
-					if ( errorScope !== null || asyncError !== null ) {
-
-						pipelineData.error = true;
-
-						const reason = ( errorScope && errorScope.message ) || ( asyncError && asyncError.message ) || 'unknown';
-						error( `WebGPURenderer: Async render pipeline creation failed (${ pipelineLabel }): ${ reason }` );
-
-						await this._reportShaderDiagnostics( stages, pipelineLabel );
-
-					}
-
-				} finally {
-
-					// Guarantee resolution so `compileAsync`'s Promise.all cannot hang on an
-					// unexpected throw from any await above.
-					resolve();
-
-				}
-
-			} );
-
-			promises.push( p );
+			} ) );
 
 		}
 
@@ -52792,16 +54423,15 @@ class WebGPUPipelineUtils {
 	 *
 	 * @param {ComputePipeline} pipeline - The compute pipeline.
 	 * @param {Array<BindGroup>} bindings - The bindings.
-	 * @param {?Array<Promise>} [promises=null] - Optional compilation promises.
+	 * @param {?Array<Promise>} promises - Optional compilation promises.
+	 * @param {ComputeNode} computeNode - The compute node.
 	 */
-	createComputePipeline( pipeline, bindings, promises = null ) {
+	createComputePipeline( pipeline, bindings, promises, computeNode ) {
 
 		const backend = this.backend;
-		const device = backend.device;
 
-		const computeProgram = backend.get( pipeline.computeProgram ).module;
-
-		const pipelineGPU = backend.get( pipeline );
+		const program = pipeline.computeProgram;
+		const programGPU = backend.get( program ).module;
 
 		// bind group layouts
 
@@ -52816,149 +54446,42 @@ class WebGPUPipelineUtils {
 
 		}
 
-		const computeStage = pipeline.computeProgram;
-		const pipelineLabel = `computePipeline_${ computeStage.stage }${ computeStage.name ? `_${ computeStage.name }` : '' }`;
+		_computePipelineDescriptor.label = `computePipeline_${ program.stage }${ program.name ? `_${ program.name }` : '' }`;
+		_computePipelineDescriptor.compute = programGPU;
 
-		device.pushErrorScope( 'validation' );
-
-		_pipelineLayoutDescriptor.bindGroupLayouts = bindGroupLayouts;
-
-		const pipelineLayout = device.createPipelineLayout( _pipelineLayoutDescriptor );
-
-		_pipelineLayoutDescriptor.reset();
-
-		_computePipelineDescriptor.label = pipelineLabel;
-		_computePipelineDescriptor.compute = computeProgram;
-		_computePipelineDescriptor.layout = pipelineLayout;
-
-		if ( promises === null ) {
-
-			pipelineGPU.pipeline = device.createComputePipeline( _computePipelineDescriptor );
-
-			_computePipelineDescriptor.reset();
-
-			device.popErrorScope().then( ( err ) => {
-
-				if ( err !== null ) {
-
-					pipelineGPU.error = true;
-
-					error( `WebGPURenderer: Compute pipeline creation failed (${ pipelineLabel }): ${ err.message }` );
-
-					this._reportShaderDiagnostics( [ { program: computeStage, module: computeProgram.module } ], pipelineLabel );
-
-				}
-
-			} );
-
-		} else {
-
-			const promise = new Promise( async ( resolve /*, reject*/ ) => {
-
-				try {
-
-					let asyncError = null;
-					let pipelinePromise = null;
-
-					try {
-
-						pipelinePromise = device.createComputePipelineAsync( _computePipelineDescriptor );
-
-					} catch ( err ) {
-
-						asyncError = err;
-
-					}
-
-					_computePipelineDescriptor.reset();
-
-					// Pop the error scope before awaiting the pipeline, so several pipelines
-					// can be created at the same time without mixing their error scopes.
-					const errorScopePromise = device.popErrorScope();
-
-					if ( pipelinePromise !== null ) {
-
-						try {
-
-							pipelineGPU.pipeline = await pipelinePromise;
-
-						} catch ( err ) {
-
-							asyncError = err;
-
-						}
-
-					}
-
-					const errorScope = await errorScopePromise;
-
-					if ( errorScope !== null || asyncError !== null ) {
-
-						pipelineGPU.error = true;
-
-						const reason = ( errorScope && errorScope.message ) || ( asyncError && asyncError.message ) || 'unknown';
-						error( `WebGPURenderer: Async compute pipeline creation failed (${ pipelineLabel }): ${ reason }` );
-
-						await this._reportShaderDiagnostics( [ { program: computeStage, module: computeProgram.module } ], pipelineLabel );
-
-					}
-
-				} finally {
-
-					// Guarantee resolution so `compileComputeAsync`'s Promise.all cannot hang on an
-					// unexpected throw from any await above.
-					resolve();
-
-				}
-
-			} );
-
-			promises.push( promise );
-
-		}
+		this._createPipeline( pipeline, _computePipelineDescriptor, bindGroupLayouts, promises, getComputeCause( computeNode ), [ { program, module: programGPU.module } ] );
 
 	}
 
 	/**
-	 * Reads line-accurate diagnostics from shader modules and logs them.
-	 * Called from pipeline creation error paths to turn opaque validation
-	 * failures into actionable WGSL feedback.
+	 * Returns the errors in the code of shader modules, with the lines around them.
 	 *
 	 * @private
+	 * @async
 	 * @param {Array<{program: ProgrammableStage, module: GPUShaderModule}>} stages - Pairs of program + compiled shader module.
-	 * @param {string} pipelineLabel - Label of the owning pipeline, used as log prefix.
-	 * @return {Promise<void>}
+	 * @return {Promise<?string>} The message, or `null` if the error is not in the code.
 	 */
-	async _reportShaderDiagnostics( stages, pipelineLabel ) {
+	async _getShaderErrors( stages ) {
+
+		const errors = [];
 
 		for ( const { program, module } of stages ) {
 
-			const info = await module.getCompilationInfo();
-			if ( info.messages.length === 0 ) continue;
+			const { messages } = await module.getCompilationInfo();
 
-			const sourceLines = program.code.split( '\n' );
+			for ( const { type, message, lineNum, linePos } of messages ) {
 
-			for ( const msg of info.messages ) {
+				if ( type !== 'error' ) continue;
 
-				const location = msg.lineNum > 0
-					? ` at line ${ msg.lineNum }${ msg.linePos > 0 ? `:${ msg.linePos }` : '' }`
-					: '';
-
-				const header = `WebGPURenderer [${ pipelineLabel } / ${ program.stage } ${ msg.type }]${ location }: ${ msg.message }`;
-
-				let excerpt = '';
-				if ( msg.lineNum > 0 && msg.lineNum <= sourceLines.length ) {
-
-					excerpt = `\n  ${ sourceLines[ msg.lineNum - 1 ] }`;
-					if ( msg.linePos > 0 ) excerpt += `\n  ${ ' '.repeat( msg.linePos - 1 ) }^`;
-
-				}
-
-				( msg.type === 'error' ? error : warn )( header + excerpt );
+				errors.push( `${ message }\n${ getCodeExcerpt( program.code, lineNum, linePos ) }` );
 
 			}
 
+			if ( errors.length > 0 ) return `TRUCE.WebGPURenderer: The ${ program.stage } shader does not compile: ${ errors.slice( 0, 3 ).join( '\n' ) }`;
+
 		}
+
+		return null;
 
 	}
 
@@ -53044,12 +54567,10 @@ class WebGPUPipelineUtils {
 						break;
 
 					case SubtractiveBlending:
-						error( `WebGPURenderer: "SubtractiveBlending" requires "${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true".` );
-						break;
+						throw new Error( `TRUCE.WebGPURenderer: SubtractiveBlending needs ${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true.` );
 
 					case MultiplyBlending:
-						error( `WebGPURenderer: "MultiplyBlending" requires "${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true".` );
-						break;
+						throw new Error( `TRUCE.WebGPURenderer: MultiplyBlending needs ${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true.` );
 
 				}
 
@@ -53057,15 +54578,13 @@ class WebGPUPipelineUtils {
 
 		}
 
-		if ( color !== undefined && alpha !== undefined ) {
+		if ( color === undefined || alpha === undefined ) {
 
-			return { color, alpha };
-
-		} else {
-
-			error( 'WebGPURenderer: Invalid blending: ', blending );
+			throw new Error( `TRUCE.WebGPURenderer: Unsupported blending: ${ blending }. Use one of the constants like NormalBlending.` );
 
 		}
+
+		return { color, alpha };
 
 	}
 	/**
@@ -53098,7 +54617,7 @@ class WebGPUPipelineUtils {
 	 * Returns the GPU blend factor which is required for the pipeline creation.
 	 *
 	 * @private
-	 * @param {number} blend - The blend factor as a three.js constant.
+	 * @param {number} blend - The blend factor as a Truce constant.
 	 * @return {string} The GPU blend factor.
 	 */
 	_getBlendFactor( blend ) {
@@ -53162,7 +54681,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				error( 'WebGPURenderer: Blend factor not supported.', blend );
+				throw new Error( `TRUCE.WebGPURenderer: Unsupported blendSrc or blendDst: ${ blend }. Use one of the constants like SrcAlphaFactor.` );
 
 		}
 
@@ -53218,7 +54737,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				error( 'WebGPURenderer: Invalid stencil function.', stencilFunc );
+				throw new Error( `TRUCE.WebGPURenderer: Unsupported stencilFunc: ${ stencilFunc }. Use one of the constants like EqualStencilFunc.` );
 
 		}
 
@@ -53230,7 +54749,7 @@ class WebGPUPipelineUtils {
 	 * Returns the GPU stencil operation which is required for the pipeline creation.
 	 *
 	 * @private
-	 * @param {number} op - A three.js constant defining the stencil operation.
+	 * @param {number} op - A Truce constant defining the stencil operation.
 	 * @return {string} The GPU stencil operation.
 	 */
 	_getStencilOperation( op ) {
@@ -53272,7 +54791,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				error( 'WebGPURenderer: Invalid stencil operation.', stencilOperation );
+				throw new Error( `TRUCE.WebGPURenderer: Unsupported stencilFail, stencilZFail or stencilZPass: ${ op }. Use one of the constants like ReplaceStencilOp.` );
 
 		}
 
@@ -53284,7 +54803,7 @@ class WebGPUPipelineUtils {
 	 * Returns the GPU blend operation which is required for the pipeline creation.
 	 *
 	 * @private
-	 * @param {number} blendEquation - A three.js constant defining the blend equation.
+	 * @param {number} blendEquation - A Truce constant defining the blend equation.
 	 * @return {string} The GPU blend operation.
 	 */
 	_getBlendOperation( blendEquation ) {
@@ -53314,7 +54833,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				error( 'WebGPUPipelineUtils: Blend equation not supported.', blendEquation );
+				throw new Error( `TRUCE.WebGPURenderer: Unsupported blendEquation: ${ blendEquation }. Use one of the constants like AddEquation.` );
 
 		}
 
@@ -53425,7 +54944,7 @@ class WebGPUPipelineUtils {
 					break;
 
 				default:
-					error( 'WebGPUPipelineUtils: Invalid depth function.', depthFunc );
+					throw new Error( `TRUCE.WebGPURenderer: Unsupported depthFunc: ${ material.depthFunc }. Use one of the constants like LessEqualDepth.` );
 
 			}
 
@@ -54156,7 +55675,7 @@ class WebGPUBackend extends Backend {
 
 			if ( adapter === null ) {
 
-				throw new Error( 'THREE.WebGPUBackend: Unable to create WebGPU adapter.' );
+				throw new Error( 'TRUCE.WebGPUBackend: Unable to create WebGPU adapter.' );
 
 			}
 
@@ -54292,7 +55811,7 @@ class WebGPUBackend extends Backend {
 			}
 
 			// OffscreenCanvas does not have setAttribute, see #22811
-			if ( 'setAttribute' in canvasTarget.domElement ) canvasTarget.domElement.setAttribute( 'data-engine', `three.js r${ REVISION } webgpu` );
+			if ( 'setAttribute' in canvasTarget.domElement ) canvasTarget.domElement.setAttribute( 'data-engine', `Truce r${ REVISION } webgpu` );
 
 			const alphaMode = parameters.alpha ? 'premultiplied' : 'opaque';
 
@@ -55588,6 +57107,65 @@ class WebGPUBackend extends Backend {
 	}
 
 	/**
+	 * Ends a render call that was interrupted by an error. The commands are not submitted, so nothing is drawn.
+	 *
+	 * @param {RenderContext} renderContext - The render context.
+	 */
+	cancelRender( renderContext ) {
+
+		const renderContextData = this.get( renderContext );
+
+		renderContextData.formats = null;
+		renderContextData.currentPass = null;
+		renderContextData.encoder = null;
+		renderContextData.renderBundles = [];
+		renderContextData._currentPass = null;
+		renderContextData._currentSets = null;
+
+		if ( renderContext.occlusionQueryCount > 0 ) {
+
+			// the results of the previous render call are still valid
+
+			const occlusionData = this.getOcclusionData( renderContext );
+
+			occlusionData.occlusionQuerySet.destroy();
+
+			occlusionData.occlusionQuerySet = occlusionData.currentOcclusionQuerySet;
+			occlusionData.occlusionQueryBuffer = occlusionData.currentOcclusionQueryBuffer;
+			occlusionData.occlusionQueryObjects = occlusionData.currentOcclusionQueryObjects;
+			occlusionData.currentOcclusionQuerySet = null;
+			occlusionData.currentOcclusionQueryBuffer = null;
+			occlusionData.currentOcclusionQueryObjects = null;
+			occlusionData.lastOcclusionObject = null;
+
+		}
+
+	}
+
+	/**
+	 * Resolves when everything that was sent to the graphics card until now is checked,
+	 * and its errors are reported.
+	 *
+	 * @async
+	 * @return {Promise} A Promise that resolves when the check is finished.
+	 */
+	async waitForValidation() {
+
+		this.device.pushErrorScope( 'validation' );
+
+		try {
+
+			await this.device.popErrorScope();
+
+		} catch ( _ ) {
+
+			// the device is lost, see `onDeviceLost()`
+
+		}
+
+	}
+
+	/**
 	 * Returns `true` if the given 3D object is fully occluded by other
 	 * 3D objects in the scene.
 	 *
@@ -55900,11 +57478,7 @@ class WebGPUBackend extends Backend {
 
 		// pipeline
 
-		const pipelineData = this.get( pipeline );
-
-		if ( pipelineData.error === true ) return;
-
-		const pipelineGPU = pipelineData.pipeline;
+		const pipelineGPU = this.get( pipeline ).pipeline;
 
 		if ( groupGPU.currentPipeline !== pipelineGPU ) {
 
@@ -56008,6 +57582,20 @@ class WebGPUBackend extends Backend {
 		groupData.passEncoderGPU.end();
 
 		submit( this.device, groupData.cmdEncoderGPU.finish() );
+
+	}
+
+	/**
+	 * Ends a compute call that was interrupted by an error. The commands are not submitted.
+	 *
+	 * @param {Node|Array<Node>} computeGroup - The compute node(s).
+	 */
+	cancelCompute( computeGroup ) {
+
+		const groupData = this.get( computeGroup );
+
+		groupData.passEncoderGPU = null;
+		groupData.cmdEncoderGPU = null;
 
 	}
 
@@ -56262,10 +57850,7 @@ class WebGPUBackend extends Backend {
 
 		const { object, context, pipeline } = renderObject;
 		const renderContextData = this.get( context );
-		const pipelineData = this.get( pipeline );
-		const pipelineGPU = pipelineData.pipeline;
-
-		if ( pipelineData.error === true ) return;
+		const pipelineGPU = this.get( pipeline ).pipeline;
 
 		const drawParams = renderObject.getDrawParameters();
 		if ( drawParams === null ) return;
@@ -56377,7 +57962,7 @@ class WebGPUBackend extends Backend {
 
 					if ( object.occlusionTest === true ) {
 
-						warnOnce( 'WebGPUBackend: Occlusion queries can not be recorded into render bundles.' );
+						throw new Error( 'TRUCE.WebGPUBackend: An object with occlusionTest = true can\'t be part of a BundleGroup.' );
 
 					}
 
@@ -56518,6 +58103,7 @@ class WebGPUBackend extends Backend {
 
 		const utils = this.utils;
 		const renderContext = renderObject.context;
+		const { mrt, textures } = renderContext;
 
 		// meshes with negative scale have a different frontFace render pipeline
 		// descriptor value so the following must be honored in the cache key
@@ -56538,6 +58124,7 @@ class WebGPUBackend extends Backend {
 			frontFaceCW,
 			utils.getSampleCountRenderContext( renderContext ),
 			utils.getCurrentColorSpace( renderContext ), utils.getCurrentColorFormats( renderContext ).join(), utils.getCurrentDepthStencilFormat( renderContext ),
+			mrt !== null && textures !== null ? textures.map( ( { name } ) => mrt.getBlendMode( name ).getCacheKey() ).join() : '',
 			utils.getPrimitiveTopology( object, material ), utils.getStripIndexFormat( object, geometry ),
 			this.attributeUtils.getVertexBufferLayoutCacheKey( renderObject ),
 			renderObject.clippingContextCacheKey
@@ -56741,10 +58328,16 @@ class WebGPUBackend extends Backend {
 		_shaderModuleDescriptor.label = program.stage + ( program.name !== '' ? `_${ program.name }` : '' );
 		_shaderModuleDescriptor.code = program.code;
 
+		// errors in the code are reported by the pipelines that use the module, together with the material
+
+		this.device.pushErrorScope( 'validation' );
+
 		programGPU.module = {
 			module: this.device.createShaderModule( _shaderModuleDescriptor ),
 			entryPoint: 'main'
 		};
+
+		this.device.popErrorScope().catch( () => {} );
 
 		_shaderModuleDescriptor.reset();
 
@@ -56780,11 +58373,12 @@ class WebGPUBackend extends Backend {
 	 *
 	 * @param {ComputePipeline} computePipeline - The compute pipeline.
 	 * @param {Array<BindGroup>} bindings - The bindings.
-	 * @param {?Array<Promise>} [promises=null] - Optional compilation promises.
+	 * @param {?Array<Promise>} promises - Optional compilation promises.
+	 * @param {ComputeNode} computeNode - The compute node.
 	 */
-	createComputePipeline( computePipeline, bindings, promises = null ) {
+	createComputePipeline( computePipeline, bindings, promises, computeNode ) {
 
-		this.pipelineUtils.createComputePipeline( computePipeline, bindings, promises );
+		this.pipelineUtils.createComputePipeline( computePipeline, bindings, promises, computeNode );
 
 	}
 
@@ -57229,9 +58823,7 @@ class WebGPUBackend extends Backend {
 
 		if ( sourceGPU.format !== destinationGPU.format ) {
 
-			error( 'WebGPUBackend: copyFramebufferToTexture: Source and destination formats do not match.', sourceGPU.format, destinationGPU.format );
-
-			return;
+			throw new Error( `TRUCE.WebGPUBackend: copyFramebufferToTexture() needs two textures with the same format, but the framebuffer has "${ sourceGPU.format }" and the texture "${ destinationGPU.format }".` );
 
 		}
 
@@ -57653,9 +59245,9 @@ class WebGPURenderer extends Renderer {
 		 */
 		this.isWebGPURenderer = true;
 
-		if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
+		if ( typeof __TRUCE_DEVTOOLS__ !== 'undefined' ) {
 
-			__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
+			__TRUCE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
 
 		}
 
@@ -58033,6 +59625,8 @@ class RenderPipeline {
 
 		this.render();
 
+		await this.renderer._checkDevice();
+
 	}
 
 }
@@ -58293,7 +59887,7 @@ class PostProcessing extends RenderPipeline {
 	 */
 	constructor( renderer, outputNode ) {
 
-		warnOnce( 'PostProcessing: "PostProcessing" has been renamed to "RenderPipeline". Please update your code to use "THREE.RenderPipeline" instead.' ); // @deprecated, r183
+		warnOnce( 'PostProcessing: "PostProcessing" has been renamed to "RenderPipeline". Please update your code to use "TRUCE.RenderPipeline" instead.' ); // @deprecated, r183
 
 		super( renderer, outputNode );
 
@@ -58405,14 +59999,14 @@ class StorageTexture extends Texture {
 		this.image = { width, height };
 
 		/**
-		 * The default `magFilter` for storage textures is `THREE.LinearFilter`.
+		 * The default `magFilter` for storage textures is `TRUCE.LinearFilter`.
 		 *
 		 * @type {number}
 		 */
 		this.magFilter = LinearFilter;
 
 		/**
-		 * The default `minFilter` for storage textures is `THREE.LinearFilter`.
+		 * The default `minFilter` for storage textures is `TRUCE.LinearFilter`.
 		 *
 		 * @type {number}
 		 */
@@ -58482,14 +60076,14 @@ class Storage3DTexture extends Texture {
 		this.image = { width, height, depth };
 
 		/**
-		 * The default `magFilter` for storage textures is `THREE.LinearFilter`.
+		 * The default `magFilter` for storage textures is `TRUCE.LinearFilter`.
 		 *
 		 * @type {number}
 		 */
 		this.magFilter = LinearFilter;
 
 		/**
-		 * The default `minFilter` for storage textures is `THREE.LinearFilter`.
+		 * The default `minFilter` for storage textures is `TRUCE.LinearFilter`.
 		 *
 		 * @type {number}
 		 */
@@ -58605,14 +60199,14 @@ class StorageArrayTexture extends Texture {
 		this.image = { width, height, depth };
 
 		/**
-		 * The default `magFilter` for storage textures is `THREE.LinearFilter`.
+		 * The default `magFilter` for storage textures is `TRUCE.LinearFilter`.
 		 *
 		 * @type {number}
 		 */
 		this.magFilter = LinearFilter;
 
 		/**
-		 * The default `minFilter` for storage textures is `THREE.LinearFilter`.
+		 * The default `minFilter` for storage textures is `TRUCE.LinearFilter`.
 		 *
 		 * @type {number}
 		 */
@@ -58698,7 +60292,7 @@ class IndirectStorageBufferAttribute extends StorageBufferAttribute {
 }
 
 /**
- * A loader for loading node objects in the three.js JSON Object/Scene format.
+ * A loader for loading node objects in the Truce JSON Object/Scene format.
  *
  * @augments Loader
  */
@@ -58753,15 +60347,9 @@ class NodeLoader extends Loader {
 
 			} catch ( e ) {
 
-				if ( onError ) {
+				if ( ! onError ) throw e; // the FileLoader handles it
 
-					onError( e );
-
-				} else {
-
-					error( e );
-
-				}
+				onError( e );
 
 				this.manager.itemError( url );
 
@@ -58870,15 +60458,11 @@ class NodeLoader extends Loader {
 	 *
 	 * @param {string} type - The node type.
 	 * @return {Node} The created node instance.
+	 * @throws {Error} If the type is unknown.
 	 */
 	createNodeFromType( type ) {
 
-		if ( this.nodes[ type ] === undefined ) {
-
-			error( 'NodeLoader: Node type not found:', type );
-			return float();
-
-		}
+		if ( this.nodes[ type ] === undefined ) throw new Error( `TRUCE.NodeLoader: Unknown node type "${ type }". Add it with setNodes().` );
 
 		return new this.nodes[ type ]();
 
@@ -58935,6 +60519,8 @@ class NodeMaterialLoader extends MaterialLoader {
 		for ( const property in inputNodes ) {
 
 			const uuid = inputNodes[ property ];
+
+			if ( nodes[ uuid ] === undefined ) throw new Error( `TRUCE.NodeMaterialLoader: "${ property }" of the material${ json.name ? ` "${ json.name }"` : '' } is the node ${ uuid }, but it does not exist. See setNodes().` );
 
 			material[ property ] = nodes[ uuid ];
 
@@ -59199,13 +60785,13 @@ class GPUTimer {
 
 		if ( this.renderer._initialized === false ) {
 
-			throw new Error( 'THREE.GPUTimer: .begin() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.GPUTimer: .begin() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
 		if ( this._active ) {
 
-			throw new Error( 'THREE.GPUTimer: .begin() called while the timer is already active.' );
+			throw new Error( 'TRUCE.GPUTimer: .begin() called while the timer is already active.' );
 
 		}
 
@@ -59232,7 +60818,7 @@ class GPUTimer {
 
 		if ( this._active === false ) {
 
-			throw new Error( 'THREE.GPUTimer: .end() called without .begin().' );
+			throw new Error( 'TRUCE.GPUTimer: .end() called without .begin().' );
 
 		}
 
@@ -59283,9 +60869,9 @@ class BasicNodeLibrary extends NodeLibrary {
 }
 
 /**
- * In earlier three.js versions, clipping was defined globally
+ * In earlier Truce versions, clipping was defined globally
  * on the renderer or on material level. This special version of
- * `THREE.Group` allows to encode the clipping state into the scene
+ * `TRUCE.Group` allows to encode the clipping state into the scene
  * graph. Meaning if you create an instance of this group, all
  * descendant 3D objects will be affected by the respective clipping
  * planes.
@@ -59347,4 +60933,4 @@ class ClippingGroup extends Group {
 
 }
 
-export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveBlending, AgXToneMapping, AlphaFormat, AlwaysCompare, AlwaysDepth, AlwaysStencilFunc, AmbientLight, AmbientLightNode, AnalyticLightNode, ArrayCamera, BackSide, Backend, BasicEnvironmentNode, BasicLightMapNode, BasicNodeLibrary, BoxGeometry, BundleGroup, ByteType, CanvasTarget, CineonToneMapping, ClampToEdgeWrapping, ClippingGroup, CodeNode, Color, ColorManagement, Compatibility, ConstantAlphaFactor, ConstantColorFactor, CubeCamera, CubeMapNode, CubeReflectionMapping, CubeRefractionMapping, CubeRenderTarget, CubeTexture, CullFaceBack, CullFaceFront, CullFaceNone, CustomBlending, CylinderGeometry, Data3DTexture, DataTexture, DecrementStencilOp, DecrementWrapStencilOp, DepthFormat, DepthStencilFormat, DepthTexture, DirectRenderPipeline, DirectionalLight, DirectionalLightNode, DoubleSide, DstAlphaFactor, DstColorFactor, DynamicDrawUsage, EnvironmentNode, EqualCompare, EqualDepth, EqualStencilFunc, EquirectangularReflectionMapping, EquirectangularRefractionMapping, EventDispatcher, ExpressionNode, FileLoader, FloatType, FramebufferTexture, FrontSide, Frustum, FrustumArray, FunctionNode, GLSLNodeBuilder, GLSLNodeParser, GPUTimer, GreaterCompare, GreaterDepth, GreaterEqualCompare, GreaterEqualDepth, GreaterEqualStencilFunc, GreaterStencilFunc, Group, HalfFloatType, HemisphereLight, HemisphereLightNode, IESSpotLight, IESSpotLightNode, IncrementStencilOp, IncrementWrapStencilOp, IndirectStorageBufferAttribute, InspectorBase, IntType, InvertStencilOp, KeepStencilOp, LessCompare, LessDepth, LessEqualCompare, LessEqualDepth, LessEqualStencilFunc, LessStencilFunc, LightProbeNode, Lighting, LightingModel, LightingNode, LightsNode, Line2NodeMaterial, LineBasicMaterial, LineBasicNodeMaterial, LineDashedMaterial, LineDashedNodeMaterial, LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, LinearSRGBColorSpace, LinearToneMapping, LinearTransfer, Loader, Material, MaterialBlending, MaterialLoader, Matrix2, Matrix3, Matrix4, MaxEquation, Mesh, MeshBasicMaterial, MeshBasicNodeMaterial, MeshLambertMaterial, MeshLambertNodeMaterial, MeshMatcapMaterial, MeshMatcapNodeMaterial, MeshNormalMaterial, MeshNormalNodeMaterial, MeshPhongMaterial, MeshPhongNodeMaterial, MeshPhysicalMaterial, MeshPhysicalNodeMaterial, MeshSSSNodeMaterial, MeshStandardMaterial, MeshStandardNodeMaterial, MeshToonMaterial, MeshToonNodeMaterial, MinEquation, MirroredRepeatWrapping, MixOperation, MultiplyBlending, MultiplyOperation, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, NeutralToneMapping, NeverCompare, NeverDepth, NeverStencilFunc, NoBlending, NoColorSpace, NoToneMapping, Node, NodeAccess, NodeAttribute, NodeBuilder, NodeCache, NodeCode, NodeFrame, NodeFunctionInput, NodeLoader, NodeMaterial, NodeMaterialInstance, NodeMaterialLoader, NodeObjectLoader, NodeUniform, NodeUpdateType, NodeVar, NodeVarying, NormalBlending, NotEqualCompare, NotEqualDepth, NotEqualStencilFunc, ObjectLoader, OneFactor, OneMinusConstantAlphaFactor, OneMinusConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, PCFShadowMap, PCFSoftShadowMap, PMREMGenerator, ParameterNode, PerspectiveCamera, PhongLightingModel, PhysicalLightingModel, Plane, PlaneGeometry, PointLight, PointLightNode, PointsMaterial, PointsNodeMaterial, PostProcessing, ProjectorLight, ProjectorLightNode, QuadMesh, Quaternion, R11_EAC_Format, RED_GREEN_RGTC2_Format, RED_RGTC1_Format, REVISION, RG11_EAC_Format, RGBAFormat, RGBAIntegerFormat, RGBA_ASTC_10x10_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_BPTC_Format, RGBA_ETC2_EAC_Format, RGBA_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGBFormat, RGBIntegerFormat, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGB_PVRTC_2BPPV1_Format, RGB_PVRTC_4BPPV1_Format, RGB_S3TC_DXT1_Format, RGFormat, RGIntegerFormat, ReadbackBuffer, RectAreaLight, RectAreaLightNode, RedFormat, RedIntegerFormat, ReinhardToneMapping, RenderObjectRefreshType, RenderPipeline, RenderTarget, Renderer, RepeatWrapping, ReplaceStencilOp, ReverseSubtractEquation, SIGNED_R11_EAC_Format, SIGNED_RED_GREEN_RGTC2_Format, SIGNED_RED_RGTC1_Format, SIGNED_RG11_EAC_Format, SRGBColorSpace, SRGBTransfer, Scene, ShadowMaterial, ShadowNodeMaterial, ShortType, SphereGeometry, SpotLight, SpotLightNode, SpriteMaterial, SpriteNodeMaterial, SrcAlphaFactor, SrcAlphaSaturateFactor, SrcColorFactor, StackTrace, StandardDrawingPipeline, StandardNodeLibrary, Storage3DTexture, StorageArrayTexture, StorageBufferAttribute, StorageTexture, SubtractEquation, SubtractiveBlending, TempNode, Texture, TextureNode, Uint16BufferAttribute, Uint32BufferAttribute, UnsignedByteType, UnsignedInt101111Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedIntType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedShortType, VSMShadowMap, VarNode, Vector2, Vector3, Vector4, VolumeNodeMaterial, WGSLNodeBuilder, WebGLBackend, WebGLCapabilities, WebGLCoordinateSystem, WebGPUBackend, WebGPUCoordinateSystem, WebGPURenderer, WebXRController, ZeroFactor, ZeroStencilOp, createCanvasElement, defaultBuildStages, error, shaderStages, vectorComponents, warn, warnOnce };
+export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveBlending, AgXToneMapping, AlphaFormat, AlwaysCompare, AlwaysDepth, AlwaysStencilFunc, AmbientLight, AmbientLightNode, AnalyticLightNode, ArrayCamera, BackSide, Backend, BasicEnvironmentNode, BasicLightMapNode, BasicNodeLibrary, BoxGeometry, BundleGroup, ByteType, CanvasTarget, CineonToneMapping, ClampToEdgeWrapping, ClippingGroup, CodeNode, Color, ColorManagement, Compatibility, ConstantAlphaFactor, ConstantColorFactor, CubeCamera, CubeMapNode, CubeReflectionMapping, CubeRefractionMapping, CubeRenderTarget, CubeTexture, CullFaceBack, CullFaceFront, CullFaceNone, CustomBlending, CylinderGeometry, Data3DTexture, DataTexture, DecrementStencilOp, DecrementWrapStencilOp, DepthFormat, DepthStencilFormat, DepthTexture, DirectRenderPipeline, DirectionalLight, DirectionalLightNode, DoubleSide, DstAlphaFactor, DstColorFactor, DynamicDrawUsage, EnvironmentNode, EqualCompare, EqualDepth, EqualStencilFunc, EquirectangularReflectionMapping, EquirectangularRefractionMapping, EventDispatcher, ExpressionNode, FileLoader, FloatType, FramebufferTexture, FrontSide, Frustum, FrustumArray, FunctionNode, GLSLNodeBuilder, GLSLNodeParser, GPUTimer, GreaterCompare, GreaterDepth, GreaterEqualCompare, GreaterEqualDepth, GreaterEqualStencilFunc, GreaterStencilFunc, Group, HalfFloatType, HemisphereLight, HemisphereLightNode, IESSpotLight, IESSpotLightNode, IncrementStencilOp, IncrementWrapStencilOp, IndirectStorageBufferAttribute, InspectorBase, IntType, InvertStencilOp, KeepStencilOp, LessCompare, LessDepth, LessEqualCompare, LessEqualDepth, LessEqualStencilFunc, LessStencilFunc, LightProbeNode, Lighting, LightingModel, LightingNode, LightsNode, Line2NodeMaterial, LineBasicMaterial, LineBasicNodeMaterial, LineDashedMaterial, LineDashedNodeMaterial, LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, LinearSRGBColorSpace, LinearToneMapping, LinearTransfer, Loader, Material, MaterialBlending, MaterialLoader, Matrix2, Matrix3, Matrix4, MaxEquation, Mesh, MeshBasicMaterial, MeshBasicNodeMaterial, MeshLambertMaterial, MeshLambertNodeMaterial, MeshMatcapMaterial, MeshMatcapNodeMaterial, MeshNormalMaterial, MeshNormalNodeMaterial, MeshPhongMaterial, MeshPhongNodeMaterial, MeshPhysicalMaterial, MeshPhysicalNodeMaterial, MeshSSSNodeMaterial, MeshStandardMaterial, MeshStandardNodeMaterial, MeshToonMaterial, MeshToonNodeMaterial, MinEquation, MirroredRepeatWrapping, MixOperation, MultiplyBlending, MultiplyOperation, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, NeutralToneMapping, NeverCompare, NeverDepth, NeverStencilFunc, NoBlending, NoColorSpace, NoToneMapping, Node, NodeAccess, NodeAttribute, NodeBuilder, NodeCache, NodeCode, NodeError, NodeFrame, NodeFunctionInput, NodeLoader, NodeMaterial, NodeMaterialInstance, NodeMaterialLoader, NodeObjectLoader, NodeUniform, NodeUpdateType, NodeVar, NodeVarying, NormalBlending, NotEqualCompare, NotEqualDepth, NotEqualStencilFunc, ObjectLoader, OneFactor, OneMinusConstantAlphaFactor, OneMinusConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, PCFShadowMap, PCFSoftShadowMap, PMREMGenerator, ParameterNode, PerspectiveCamera, PhongLightingModel, PhysicalLightingModel, Plane, PlaneGeometry, PointLight, PointLightNode, PointsMaterial, PointsNodeMaterial, PostProcessing, ProjectorLight, ProjectorLightNode, QuadMesh, Quaternion, R11_EAC_Format, RED_GREEN_RGTC2_Format, RED_RGTC1_Format, REVISION, RG11_EAC_Format, RGBAFormat, RGBAIntegerFormat, RGBA_ASTC_10x10_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_BPTC_Format, RGBA_ETC2_EAC_Format, RGBA_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGBFormat, RGBIntegerFormat, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGB_PVRTC_2BPPV1_Format, RGB_PVRTC_4BPPV1_Format, RGB_S3TC_DXT1_Format, RGFormat, RGIntegerFormat, ReadbackBuffer, RectAreaLight, RectAreaLightNode, RedFormat, RedIntegerFormat, ReinhardToneMapping, RenderObjectRefreshType, RenderPipeline, RenderTarget, Renderer, RepeatWrapping, ReplaceStencilOp, ReverseSubtractEquation, SIGNED_R11_EAC_Format, SIGNED_RED_GREEN_RGTC2_Format, SIGNED_RED_RGTC1_Format, SIGNED_RG11_EAC_Format, SRGBColorSpace, SRGBTransfer, Scene, ShadowMaterial, ShadowNodeMaterial, ShortType, SphereGeometry, SpotLight, SpotLightNode, SpriteMaterial, SpriteNodeMaterial, SrcAlphaFactor, SrcAlphaSaturateFactor, SrcColorFactor, StandardDrawingPipeline, StandardNodeLibrary, Storage3DTexture, StorageArrayTexture, StorageBufferAttribute, StorageTexture, SubtractEquation, SubtractiveBlending, TempNode, Texture, TextureNode, Uint16BufferAttribute, Uint32BufferAttribute, UnsignedByteType, UnsignedInt101111Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedIntType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedShortType, VSMShadowMap, VarNode, Vector2, Vector3, Vector4, VolumeNodeMaterial, WGSLNodeBuilder, WebGLBackend, WebGLCapabilities, WebGLCoordinateSystem, WebGPUBackend, WebGPUCoordinateSystem, WebGPURenderer, WebXRController, ZeroFactor, ZeroStencilOp, createCanvasElement, defaultBuildStages, error, shaderStages, vectorComponents, warn, warnOnce };

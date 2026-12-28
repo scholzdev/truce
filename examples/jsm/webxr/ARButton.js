@@ -8,7 +8,7 @@
  * ```
  *
  * @hideconstructor
- * @three_import import { ARButton } from 'truce/addons/webxr/ARButton.js';
+ * @truce_import import { ARButton } from 'truce/addons/webxr/ARButton.js';
  */
 class ARButton {
 

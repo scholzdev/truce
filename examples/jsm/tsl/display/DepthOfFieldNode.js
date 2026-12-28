@@ -13,7 +13,7 @@ let _rendererState;
  * - {@link https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/}
  *
  * @augments Node
- * @three_import import { dof } from 'truce/addons/tsl/display/DepthOfFieldNode.js';
+ * @truce_import import { dof } from 'truce/addons/tsl/display/DepthOfFieldNode.js';
  */
 class DepthOfFieldNode extends Node {
 

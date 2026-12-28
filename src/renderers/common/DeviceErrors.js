@@ -82,7 +82,7 @@ class DeviceErrors {
 
 		if ( this.pipelines.size > 0 || this._openChecks > 0 ) return;
 
-		error( message.replace( /^THREE\./, '' ) );
+		error( message.replace( /^TRUCE\./, '' ) );
 
 		this.messages.push( message );
 
@@ -124,7 +124,7 @@ class DeviceErrors {
 
 			// also for an app that never calls the renderer again
 
-			error( ( entry.message + place ).replace( /^THREE\./, '' ) );
+			error( ( entry.message + place ).replace( /^TRUCE\./, '' ) );
 
 		} );
 

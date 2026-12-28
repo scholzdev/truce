@@ -1862,7 +1862,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		if ( ! ( renderTarget.depthTexture && renderTarget.depthTexture.isDepthTexture ) ) {
 
-			throw new Error( 'THREE.WebGLTextures: renderTarget.depthTexture must be an instance of THREE.DepthTexture.' );
+			throw new Error( 'TRUCE.WebGLTextures: renderTarget.depthTexture must be an instance of TRUCE.DepthTexture.' );
 
 		}
 
@@ -1924,7 +1924,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		} else {
 
-			throw new Error( 'THREE.WebGLTextures: Unknown depthTexture format.' );
+			throw new Error( 'TRUCE.WebGLTextures: Unknown depthTexture format.' );
 
 		}
 

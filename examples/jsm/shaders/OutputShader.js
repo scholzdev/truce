@@ -1,6 +1,6 @@
 /**
  * @module OutputShader
- * @three_import import { OutputShader } from 'truce/addons/shaders/OutputShader.js';
+ * @truce_import import { OutputShader } from 'truce/addons/shaders/OutputShader.js';
  */
 
 /**

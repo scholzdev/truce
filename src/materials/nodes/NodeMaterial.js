@@ -493,7 +493,7 @@ class NodeMaterial extends Material {
 
 		if ( this.fragmentNode !== null && nthDecal( builder.object, 0 ) !== null ) {
 
-			throw new Error( 'THREE.NodeMaterial: A material with "fragmentNode" replaces the whole surface color, so decals can not be drawn. Use "colorNode" instead.' );
+			throw new Error( 'TRUCE.NodeMaterial: A material with "fragmentNode" replaces the whole surface color, so decals can not be drawn. Use "colorNode" instead.' );
 
 		}
 

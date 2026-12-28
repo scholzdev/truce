@@ -26,7 +26,7 @@ const ATTRIBUTES = {
  * } );
  * ```
  *
- * @three_import import { GLTFGaussianSplatLoaderExtension } from 'truce/addons/loaders/GLTFGaussianSplatLoaderExtension.js';
+ * @truce_import import { GLTFGaussianSplatLoaderExtension } from 'truce/addons/loaders/GLTFGaussianSplatLoaderExtension.js';
  */
 class GLTFGaussianSplatLoaderExtension {
 
@@ -58,7 +58,7 @@ class GLTFGaussianSplatLoaderExtension {
 
 		if ( primitives.every( isGaussianSplatPrimitive ) === false ) {
 
-			throw new Error( 'THREE.GLTFGaussianSplatLoaderExtension: Mixed gaussian and non-gaussian mesh primitives are not supported.' );
+			throw new Error( 'TRUCE.GLTFGaussianSplatLoaderExtension: Mixed gaussian and non-gaussian mesh primitives are not supported.' );
 
 		}
 
@@ -73,7 +73,7 @@ class GLTFGaussianSplatLoaderExtension {
 
 				if ( primitive.mode !== POINTS ) {
 
-					throw new Error( 'THREE.GLTFGaussianSplatLoaderExtension: Gaussian splat primitives must use POINTS mode.' );
+					throw new Error( 'TRUCE.GLTFGaussianSplatLoaderExtension: Gaussian splat primitives must use POINTS mode.' );
 
 				}
 
@@ -123,25 +123,25 @@ function createGaussianSplat( geometry, primitiveDef ) {
 
 	if ( extensionDef.kernel !== 'ellipse' ) {
 
-		throw new Error( 'THREE.GLTFGaussianSplatLoaderExtension: Unsupported KHR_gaussian_splatting kernel.' );
+		throw new Error( 'TRUCE.GLTFGaussianSplatLoaderExtension: Unsupported KHR_gaussian_splatting kernel.' );
 
 	}
 
 	if ( extensionDef.colorSpace === undefined ) {
 
-		throw new Error( 'THREE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting colorSpace is required.' );
+		throw new Error( 'TRUCE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting colorSpace is required.' );
 
 	}
 
 	if ( extensionDef.projection !== undefined && extensionDef.projection !== 'perspective' ) {
 
-		console.warn( 'THREE.GLTFGaussianSplatLoaderExtension: Unsupported KHR_gaussian_splatting projection. Results may be incorrect.' );
+		console.warn( 'TRUCE.GLTFGaussianSplatLoaderExtension: Unsupported KHR_gaussian_splatting projection. Results may be incorrect.' );
 
 	}
 
 	if ( extensionDef.sortingMethod !== undefined && extensionDef.sortingMethod !== 'cameraDistance' ) {
 
-		console.warn( 'THREE.GLTFGaussianSplatLoaderExtension: Unsupported KHR_gaussian_splatting sortingMethod. Results may be incorrect.' );
+		console.warn( 'TRUCE.GLTFGaussianSplatLoaderExtension: Unsupported KHR_gaussian_splatting sortingMethod. Results may be incorrect.' );
 
 	}
 
@@ -154,7 +154,7 @@ function createGaussianSplat( geometry, primitiveDef ) {
 
 	if ( scale.count !== count || rotation.count !== count || opacity.count !== count || sh0.count !== count ) {
 
-		throw new Error( 'THREE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting attribute counts must match POSITION.' );
+		throw new Error( 'TRUCE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting attribute counts must match POSITION.' );
 
 	}
 
@@ -221,7 +221,7 @@ function createGLTFSphericalHarmonicsAttributes( geometry, primitiveDef, count )
 
 				if ( attribute.count !== count || attribute.itemSize !== 3 ) {
 
-					throw new Error( `THREE.GLTFGaussianSplatLoaderExtension: Invalid ${ semantic } attribute.` );
+					throw new Error( `TRUCE.GLTFGaussianSplatLoaderExtension: Invalid ${ semantic } attribute.` );
 
 				}
 
@@ -235,7 +235,7 @@ function createGLTFSphericalHarmonicsAttributes( geometry, primitiveDef, count )
 
 		if ( attributes.some( attribute => attribute === undefined ) ) {
 
-			throw new Error( `THREE.GLTFGaussianSplatLoaderExtension: Incomplete KHR_gaussian_splatting SH degree ${ degree } coefficients.` );
+			throw new Error( `TRUCE.GLTFGaussianSplatLoaderExtension: Incomplete KHR_gaussian_splatting SH degree ${ degree } coefficients.` );
 
 		}
 
@@ -268,7 +268,7 @@ function createGLTFSphericalHarmonicsAttributes( geometry, primitiveDef, count )
 
 		if ( match !== null && sphericalHarmonics[ `sh${ match[ 1 ] }` ] === undefined ) {
 
-			throw new Error( 'THREE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting spherical harmonics attributes must be contiguous.' );
+			throw new Error( 'TRUCE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting spherical harmonics attributes must be contiguous.' );
 
 		}
 
@@ -282,7 +282,7 @@ function getGaussianSplatAttribute( geometry, primitiveDef, semantic ) {
 
 	if ( primitiveDef.attributes[ semantic ] === undefined ) {
 
-		throw new Error( `THREE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting requires ${ semantic }.` );
+		throw new Error( `TRUCE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting requires ${ semantic }.` );
 
 	}
 
@@ -291,7 +291,7 @@ function getGaussianSplatAttribute( geometry, primitiveDef, semantic ) {
 
 	if ( attribute === undefined ) {
 
-		throw new Error( `THREE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting attribute ${ semantic } was not loaded.` );
+		throw new Error( `TRUCE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting attribute ${ semantic } was not loaded.` );
 
 	}
 
@@ -319,7 +319,7 @@ function assignExtrasToUserData( object, gltfDef ) {
 
 		} else {
 
-			console.warn( 'THREE.GLTFGaussianSplatLoaderExtension: Ignoring primitive type .extras, ' + gltfDef.extras );
+			console.warn( 'TRUCE.GLTFGaussianSplatLoaderExtension: Ignoring primitive type .extras, ' + gltfDef.extras );
 
 		}
 

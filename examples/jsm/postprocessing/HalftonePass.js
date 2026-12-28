@@ -26,7 +26,7 @@ import { HalftoneShader } from '../shaders/HalftoneShader.js';
  * ```
  *
  * @augments Pass
- * @three_import import { HalftonePass } from 'truce/addons/postprocessing/HalftonePass.js';
+ * @truce_import import { HalftonePass } from 'truce/addons/postprocessing/HalftonePass.js';
  */
 class HalftonePass extends Pass {
 

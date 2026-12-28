@@ -35,7 +35,7 @@ function readMtlxArchive( buffer ) {
 
 			if ( mtlxPath !== null ) {
 
-				throw new Error( 'THREE.MaterialXLoader: Invalid .mtlx.zip package. Exactly one .mtlx file is required.' );
+				throw new Error( 'TRUCE.MaterialXLoader: Invalid .mtlx.zip package. Exactly one .mtlx file is required.' );
 
 			}
 
@@ -47,7 +47,7 @@ function readMtlxArchive( buffer ) {
 
 	if ( mtlxPath === null ) {
 
-		throw new Error( 'THREE.MaterialXLoader: Invalid .mtlx.zip package. Missing .mtlx file.' );
+		throw new Error( 'TRUCE.MaterialXLoader: Invalid .mtlx.zip package. Missing .mtlx file.' );
 
 	}
 

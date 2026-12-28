@@ -17,7 +17,7 @@ import {
  * ```
  *
  * @augments Object3D
- * @three_import import { XRPlanes } from 'truce/addons/webxr/XRPlanes.js';
+ * @truce_import import { XRPlanes } from 'truce/addons/webxr/XRPlanes.js';
  */
 class XRPlanes extends Object3D {
 

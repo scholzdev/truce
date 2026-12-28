@@ -174,7 +174,7 @@ class FunctionCallNode extends Node {
 
 			if ( parameters.length !== inputs.length ) {
 
-				throw new NodeError( `THREE.TSL: A function with ${ inputs.length } inputs${ inputs.length > 0 ? ` (${ inputs.map( ( { name } ) => name ).join( ', ' ) })` : '' } got ${ parameters.length } parameters.`, this.stackTrace );
+				throw new NodeError( `TRUCE.TSL: A function with ${ inputs.length } inputs${ inputs.length > 0 ? ` (${ inputs.map( ( { name } ) => name ).join( ', ' ) })` : '' } got ${ parameters.length } parameters.`, this.stackTrace );
 
 			}
 
@@ -190,7 +190,7 @@ class FunctionCallNode extends Node {
 
 				const node = parameters[ inputNode.name ];
 
-				if ( node === undefined ) throw new NodeError( `THREE.TSL: The input "${ inputNode.name }" of a function is missing.`, this.stackTrace );
+				if ( node === undefined ) throw new NodeError( `TRUCE.TSL: The input "${ inputNode.name }" of a function is missing.`, this.stackTrace );
 
 				params.push( generateInput( node, inputNode ) );
 

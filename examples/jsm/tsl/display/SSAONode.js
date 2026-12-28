@@ -15,7 +15,7 @@ let _rendererState;
  * lower cost. A built-in separable, depth-aware blur denoises the result so it can be used without
  * temporal accumulation.
  * ```js
- * const renderPipeline = new THREE.RenderPipeline( renderer );
+ * const renderPipeline = new TRUCE.RenderPipeline( renderer );
  *
  * // pre-pass for normals and depth
  *
@@ -45,7 +45,7 @@ let _rendererState;
  * ```
  *
  * @augments Node
- * @three_import import { ssao } from 'truce/addons/tsl/display/SSAONode.js';
+ * @truce_import import { ssao } from 'truce/addons/tsl/display/SSAONode.js';
  */
 class SSAONode extends Node {
 

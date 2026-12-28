@@ -22,16 +22,16 @@ const _intersectPointOnSegment = /*@__PURE__*/ new Vector3();
  * vertices with straight lines.
  *
  * ```js
- * const material = new THREE.LineBasicMaterial( { color: 0x0000ff } );
+ * const material = new TRUCE.LineBasicMaterial( { color: 0x0000ff } );
  *
  * const points = [];
- * points.push( new THREE.Vector3( - 10, 0, 0 ) );
- * points.push( new THREE.Vector3( 0, 10, 0 ) );
- * points.push( new THREE.Vector3( 10, 0, 0 ) );
+ * points.push( new TRUCE.Vector3( - 10, 0, 0 ) );
+ * points.push( new TRUCE.Vector3( 0, 10, 0 ) );
+ * points.push( new TRUCE.Vector3( 10, 0, 0 ) );
  *
- * const geometry = new THREE.BufferGeometry().setFromPoints( points );
+ * const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
  *
- * const line = new THREE.Line( geometry, material );
+ * const line = new TRUCE.Line( geometry, material );
  * scene.add( line );
  * ```
  *
@@ -142,7 +142,7 @@ class Line extends Object3D {
 
 		const geometry = this.geometry;
 
-		if ( geometry.index !== null ) throw new Error( 'THREE.Line: computeLineDistances() needs a geometry without an index. Use geometry.toNonIndexed().' );
+		if ( geometry.index !== null ) throw new Error( 'TRUCE.Line: computeLineDistances() needs a geometry without an index. Use geometry.toNonIndexed().' );
 
 		const positionAttribute = geometry.attributes.position;
 		const lineDistances = [ 0 ];

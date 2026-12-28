@@ -30,7 +30,7 @@ const ROWS = 4;
  * different depths — suitable for 3D scenes with real depth complexity.
  *
  * @augments LightsNode
- * @three_import import { clusteredLights } from 'truce/addons/tsl/lighting/ClusteredLightsNode.js';
+ * @truce_import import { clusteredLights } from 'truce/addons/tsl/lighting/ClusteredLightsNode.js';
  */
 class ClusteredLightsNode extends LightsNode {
 

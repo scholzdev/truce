@@ -9,12 +9,12 @@ import { LineSegmentsGeometry } from './LineSegmentsGeometry.js';
  * This is used in {@link Wireframe} to describe the shape.
  *
  * ```js
- * const geometry = new THREE.IcosahedronGeometry();
+ * const geometry = new TRUCE.IcosahedronGeometry();
  * const wireframeGeometry = new WireframeGeometry2( geo );
  * ```
  *
  * @augments LineSegmentsGeometry
- * @three_import import { WireframeGeometry2 } from 'truce/addons/lines/WireframeGeometry2.js';
+ * @truce_import import { WireframeGeometry2 } from 'truce/addons/lines/WireframeGeometry2.js';
  */
 class WireframeGeometry2 extends LineSegmentsGeometry {
 

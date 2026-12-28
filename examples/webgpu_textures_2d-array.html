@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - 2d texture array</title>
+		<title>Truce webgpu - 2d texture array</title>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - 2d texture array">
+		<meta property="og:title" content="Truce webgpu - 2d texture array">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_textures_2d-array.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_textures_2d-array.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>2D Texture Array</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>2D Texture Array</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { texture, uv, time, oscTriangle } from 'truce/tsl';
 
 			import { unzipSync } from 'truce/addons/libs/fflate.module.js';
@@ -57,22 +55,22 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 2000 );
 				camera.position.z = 70;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// width 256, height 256, depth 109, 8-bit, zip archived raw data
 
-				new THREE.FileLoader()
+				new TRUCE.FileLoader()
 					.setResponseType( 'arraybuffer' )
 					.load( 'textures/3d/head256x256x109.zip', function ( data ) {
 
 						const zip = unzipSync( new Uint8Array( data ) );
 						const array = new Uint8Array( zip[ 'head256x256x109' ].buffer );
 
-						const map = new THREE.DataArrayTexture( array, 256, 256, 109 );
-						map.format = THREE.RedFormat;
+						const map = new TRUCE.DataArrayTexture( array, 256, 256, 109 );
+						map.format = TRUCE.RedFormat;
 						map.needsUpdate = true;
 
 						let coord = uv();
@@ -82,19 +80,19 @@
 						oscLayers = oscLayers.add( 1 ).mul( .5 ); // convert osc range of [ -1, 1 ] to [ 0, 1 ]
 						oscLayers = oscLayers.mul( map.image.depth ); // scale osc range to texture depth
 
-						const material = new THREE.MeshBasicNodeMaterial();
+						const material = new TRUCE.MeshBasicNodeMaterial();
 						material.colorNode = texture( map, coord ).depth( oscLayers ).r.remap( 0, 1, - .1, 1.8 ); // remap to make it more visible
 
-						const geometry = new THREE.PlaneGeometry( planeWidth, planeHeight );
+						const geometry = new TRUCE.PlaneGeometry( planeWidth, planeHeight );
 
-						mesh = new THREE.Mesh( geometry, material );
+						mesh = new TRUCE.Mesh( geometry, material );
 
 						mesh.zLayer = 0;
 						scene.add( mesh );
 
 					} );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );

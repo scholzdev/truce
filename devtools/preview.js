@@ -1,5 +1,5 @@
 // Draws an expanded object into a 2D canvas: its triangles flat shaded in its material's color from a
-// three quarter view, or its lines or points. Nothing is rendered by three.js, so the page's renderer,
+// three quarter view, or its lines or points. Nothing is rendered by Truce, so the page's renderer,
 // materials and lights are left alone. The preview is the image, or the reason there is none.
 
 ( function () {
@@ -12,10 +12,10 @@
 	const MAP_SAMPLES = 16; // The size a map is shrunk to for its average color
 	const GRAY = { r: 0.6, g: 0.6, b: 0.6 }; // For materials without a color
 	const WHITE = { r: 1, g: 1, b: 1 }; // For materials without a map
-	const FRONT_SIDE = 0; // THREE.FrontSide
-	const BACK_SIDE = 1; // THREE.BackSide
+	const FRONT_SIDE = 0; // TRUCE.FrontSide
+	const BACK_SIDE = 1; // TRUCE.BackSide
 
-	const utils = __THREE_DEVTOOLS__.utils;
+	const utils = __TRUCE_DEVTOOLS__.utils;
 	const mapColors = new WeakMap();
 
 	let context = null;
@@ -196,7 +196,7 @@
 
 				if ( length === 0 ) continue;
 
-				// Counter clockwise is the front, as in three.js. A face seen from behind is lit from behind.
+				// Counter clockwise is the front, as in Truce. A face seen from behind is lit from behind.
 				const facing = Math.sign( normal[ 2 ] );
 				if ( ( facing > 0 && material.side === BACK_SIDE ) || ( facing < 0 && material.side === FRONT_SIDE ) ) continue;
 

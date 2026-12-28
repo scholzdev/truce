@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - selective lights</title>
+		<title>Truce webgpu - selective lights</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - selective lights">
+		<meta property="og:title" content="Truce webgpu - selective lights">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_lights_selective.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_lights_selective.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Selective Lights</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Selective Lights</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { fog, rangeFogFactor, color, lights, texture, normalMap } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -53,37 +51,37 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 100 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 100 );
 				camera.position.z = 7;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.fogNode = fog( color( 0xFF00FF ), rangeFogFactor( 12, 30 ) );
 
-				const sphereGeometry = new THREE.SphereGeometry( 0.1, 16, 8 );
+				const sphereGeometry = new TRUCE.SphereGeometry( 0.1, 16, 8 );
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				const normalMapTexture = textureLoader.load( './textures/water/Water_1_M_Normal.jpg' );
-				normalMapTexture.wrapS = THREE.RepeatWrapping;
-				normalMapTexture.wrapT = THREE.RepeatWrapping;
+				normalMapTexture.wrapS = TRUCE.RepeatWrapping;
+				normalMapTexture.wrapT = TRUCE.RepeatWrapping;
 
 				const alphaTexture = textureLoader.load( './textures/roughness_map.jpg' );
-				alphaTexture.wrapS = THREE.RepeatWrapping;
-				alphaTexture.wrapT = THREE.RepeatWrapping;
+				alphaTexture.wrapS = TRUCE.RepeatWrapping;
+				alphaTexture.wrapT = TRUCE.RepeatWrapping;
 
 				// lights
 
 				const addLight = ( hexColor, power = 1700, distance = 100 ) => {
 
-					const material = new THREE.MeshStandardNodeMaterial();
+					const material = new TRUCE.MeshStandardNodeMaterial();
 					material.colorNode = color( hexColor );
 					material.lights = false;
 
-					const mesh = new THREE.Mesh( sphereGeometry, material );
+					const mesh = new TRUCE.Mesh( sphereGeometry, material );
 
-					const light = new THREE.PointLight( hexColor, 1, distance );
+					const light = new TRUCE.PointLight( hexColor, 1, distance );
 					light.power = power;
 					light.add( mesh );
 
@@ -108,7 +106,7 @@
 
 				const geometryTeapot = new TeapotGeometry( .8, 18 );
 
-				const leftObject = new THREE.Mesh( geometryTeapot, new THREE.MeshStandardNodeMaterial( { color: 0x555555 } ) );
+				const leftObject = new TRUCE.Mesh( geometryTeapot, new TRUCE.MeshStandardNodeMaterial( { color: 0x555555 } ) );
 				leftObject.material.lightsNode = redLightsNode;
 				leftObject.material.roughnessNode = texture( alphaTexture );
 				leftObject.material.metalness = 0;
@@ -116,14 +114,14 @@
 				leftObject.zLayer = 0;
 				scene.add( leftObject );
 
-				const centerObject = new THREE.Mesh( geometryTeapot, new THREE.MeshStandardNodeMaterial( { color: 0x555555 } ) );
+				const centerObject = new TRUCE.Mesh( geometryTeapot, new TRUCE.MeshStandardNodeMaterial( { color: 0x555555 } ) );
 				centerObject.material.normalNode = normalMap( texture( normalMapTexture ) );
 				centerObject.material.metalness = .5;
 				centerObject.material.roughness = .5;
 				centerObject.zLayer = 0;
 				scene.add( centerObject );
 
-				const rightObject = new THREE.Mesh( geometryTeapot, new THREE.MeshStandardNodeMaterial( { color: 0x555555 } ) );
+				const rightObject = new TRUCE.Mesh( geometryTeapot, new TRUCE.MeshStandardNodeMaterial( { color: 0x555555 } ) );
 				rightObject.material.lightsNode = blueLightsNode;
 				rightObject.material.metalnessNode = texture( alphaTexture );
 				rightObject.position.x = 3;
@@ -135,7 +133,7 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

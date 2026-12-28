@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js raycaster - bvh</title>
+		<title>Truce raycaster - bvh</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js raycaster - bvh">
+		<meta property="og:title" content="Truce raycaster - bvh">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_raycaster_bvh.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_raycaster_bvh.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -24,17 +22,17 @@
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> raycaster - <a href="https://github.com/gkjohnson/three-mesh-bvh" target="_blank" rel="noopener">three-mesh-bvh</a><br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> raycaster - <a href="https://github.com/gkjohnson/three-mesh-bvh" target="_blank" rel="noopener">three-mesh-bvh</a><br/>
 			See <a href="https://github.com/gkjohnson/three-mesh-bvh" target="_blank" rel="noopener">main project repository</a> for more information and examples on high performance spatial queries.
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/",
 
-					"three": "../build/three.module.js",
+					"three": "../build/truce.module.js",
 					"three/addons/": "./jsm/",
 					"three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.10/build/index.module.js"
 				}
@@ -43,7 +41,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast, BVHHelper } from 'three-mesh-bvh';
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { FBXLoader } from 'truce/addons/loaders/FBXLoader.js';
@@ -51,9 +49,9 @@
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
 			// Add the extension functions
-			THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
-			THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
-			THREE.Mesh.prototype.raycast = acceleratedRaycast;
+			TRUCE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
+			TRUCE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
+			TRUCE.Mesh.prototype.raycast = acceleratedRaycast;
 
 			let stats;
 			let camera, scene, renderer;
@@ -61,12 +59,12 @@
 			let sphereInstance, lineSegments;
 
 			// reusable variables
-			const _raycaster = new THREE.Raycaster();
-			const _position = new THREE.Vector3();
-			const _quaternion = new THREE.Quaternion();
-			const _scale = new THREE.Vector3( 1, 1, 1 );
-			const _matrix = new THREE.Matrix4();
-			const _axis = new THREE.Vector3();
+			const _raycaster = new TRUCE.Raycaster();
+			const _position = new TRUCE.Vector3();
+			const _quaternion = new TRUCE.Quaternion();
+			const _scale = new TRUCE.Vector3( 1, 1, 1 );
+			const _matrix = new TRUCE.Matrix4();
+			const _axis = new TRUCE.Vector3();
 			const MAX_RAYS = 3000;
 			const RAY_COLOR = 0x444444;
 
@@ -86,17 +84,17 @@
 			function init() {
 
 				// environment
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 100 );
 				camera.position.z = 10;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xeeeeee );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xeeeeee );
 
-				const ambient = new THREE.HemisphereLight( 0xffffff, 0x999999, 3 );
+				const ambient = new TRUCE.HemisphereLight( 0xffffff, 0x999999, 3 );
 				scene.add( ambient );
 
 				// renderer
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -106,21 +104,21 @@
 				document.body.appendChild( stats.dom );
 
 				// raycast visualizations
-				const lineGeometry = new THREE.BufferGeometry();
-				lineGeometry.setAttribute( 'position', new THREE.BufferAttribute( new Float32Array( MAX_RAYS * 2 * 3 ), 3 ) );
-				lineSegments = new THREE.LineSegments( lineGeometry, new THREE.LineBasicMaterial( {
+				const lineGeometry = new TRUCE.BufferGeometry();
+				lineGeometry.setAttribute( 'position', new TRUCE.BufferAttribute( new Float32Array( MAX_RAYS * 2 * 3 ), 3 ) );
+				lineSegments = new TRUCE.LineSegments( lineGeometry, new TRUCE.LineBasicMaterial( {
 					color: RAY_COLOR,
 					transparent: true,
 					opacity: 0.25,
 					depthWrite: false
 				} ) );
 
-				sphereInstance = new THREE.InstancedMesh(
-					new THREE.SphereGeometry(),
-					new THREE.MeshBasicMaterial( { color: RAY_COLOR } ),
+				sphereInstance = new TRUCE.InstancedMesh(
+					new TRUCE.SphereGeometry(),
+					new TRUCE.MeshBasicMaterial( { color: RAY_COLOR } ),
 					2 * MAX_RAYS
 				);
-				sphereInstance.instanceMatrix.setUsage( THREE.DynamicDrawUsage );
+				sphereInstance.instanceMatrix.setUsage( TRUCE.DynamicDrawUsage );
 				sphereInstance.count = 0;
 
 				scene.add( sphereInstance, lineSegments );
@@ -184,10 +182,10 @@
 
 			function initRays() {
 
-				const position = new THREE.Vector3();
-				const quaternion = new THREE.Quaternion();
-				const scale = new THREE.Vector3( 1, 1, 1 );
-				const matrix = new THREE.Matrix4();
+				const position = new TRUCE.Vector3();
+				const quaternion = new TRUCE.Quaternion();
+				const scale = new TRUCE.Vector3( 1, 1, 1 );
+				const matrix = new TRUCE.Matrix4();
 
 				for ( let i = 0; i < MAX_RAYS * 2; i ++ ) {
 

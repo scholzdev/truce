@@ -1,3 +1,3 @@
 /* global chrome */
 
-chrome.devtools.panels.create( 'Three.js', null, 'panel/panel.html' );
+chrome.devtools.panels.create( 'Truce', null, 'panel/panel.html' );

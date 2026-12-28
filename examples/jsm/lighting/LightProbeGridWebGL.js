@@ -82,7 +82,7 @@ const ATLAS_PADDING = 1;
  * Baking is fully GPU-resident: cubemap rendering, SH projection, and
  * texture packing all happen on the GPU with zero CPU readback.
  *
- * @three_import import { LightProbeGridWebGL } from 'truce/addons/lighting/LightProbeGridWebGL.js';
+ * @truce_import import { LightProbeGridWebGL } from 'truce/addons/lighting/LightProbeGridWebGL.js';
  */
 class LightProbeGridWebGL extends Light {
 
@@ -267,19 +267,19 @@ class LightProbeGridWebGL extends Light {
 
 		if ( ! Number.isInteger( start ) || ! Number.isInteger( count ) || start < 0 || count < 0 || end > totalProbes ) {
 
-			throw new RangeError( 'THREE.LightProbeGridWebGL: Invalid probe range.' );
+			throw new RangeError( 'TRUCE.LightProbeGridWebGL: Invalid probe range.' );
 
 		}
 
 		if ( ! Number.isInteger( firstPass ) || firstPass < 0 || ! Number.isInteger( bounces ) || bounces < 0 ) {
 
-			throw new RangeError( 'THREE.LightProbeGridWebGL: Pass and bounce counts must be non-negative integers.' );
+			throw new RangeError( 'TRUCE.LightProbeGridWebGL: Pass and bounce counts must be non-negative integers.' );
 
 		}
 
 		if ( bounces > 0 && count !== totalProbes ) {
 
-			throw new RangeError( 'THREE.LightProbeGridWebGL: For ranged baking, use pass instead of bounces.' );
+			throw new RangeError( 'TRUCE.LightProbeGridWebGL: For ranged baking, use pass instead of bounces.' );
 
 		}
 
@@ -287,7 +287,7 @@ class LightProbeGridWebGL extends Light {
 
 		if ( firstPass > 0 && start > 0 && this._bouncePass !== firstPass ) {
 
-			throw new Error( 'THREE.LightProbeGridWebGL: Start each indirect pass at probe 0.' );
+			throw new Error( 'TRUCE.LightProbeGridWebGL: Start each indirect pass at probe 0.' );
 
 		}
 

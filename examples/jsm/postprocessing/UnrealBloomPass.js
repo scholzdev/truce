@@ -25,13 +25,13 @@ import { LuminosityHighPassShader } from '../shaders/LuminosityHighPassShader.js
  * - [Bloom in Unreal Engine](https://docs.unrealengine.com/latest/INT/Engine/Rendering/PostProcessEffects/Bloom/)
  *
  * ```js
- * const resolution = new THREE.Vector2( window.innerWidth, window.innerHeight );
+ * const resolution = new TRUCE.Vector2( window.innerWidth, window.innerHeight );
  * const bloomPass = new UnrealBloomPass( resolution, 1.5, 0.4, 0.85 );
  * composer.addPass( bloomPass );
  * ```
  *
  * @augments Pass
- * @three_import import { UnrealBloomPass } from 'truce/addons/postprocessing/UnrealBloomPass.js';
+ * @truce_import import { UnrealBloomPass } from 'truce/addons/postprocessing/UnrealBloomPass.js';
  */
 class UnrealBloomPass extends Pass {
 
@@ -146,7 +146,7 @@ class UnrealBloomPass extends Pass {
 
 		this.separableBlurMaterials = [];
 		// These sizes have been changed to account for the altered coefficients-calculation to avoid blockiness,
-		// while retaining the same blur-strength. For details see https://github.com/mrdoob/three.js/pull/31528
+		// while retaining the same blur-strength. For details see upstream #31528
 		const kernelSizeArray = [ 6, 10, 14, 18, 22 ];
 		resx = Math.round( this.resolution.x / 2 );
 		resy = Math.round( this.resolution.y / 2 );

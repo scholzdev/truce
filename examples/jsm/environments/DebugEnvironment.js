@@ -19,14 +19,14 @@ import {
  *
  * ```js
  * const environment = new DebugEnvironment();
- * const pmremGenerator = new THREE.PMREMGenerator( renderer );
+ * const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
  *
  * const envMap = pmremGenerator.fromScene( environment ).texture;
  * scene.environment = envMap;
  * ```
  *
  * @augments Scene
- * @three_import import { DebugEnvironment } from 'truce/addons/environments/DebugEnvironment.js';
+ * @truce_import import { DebugEnvironment } from 'truce/addons/environments/DebugEnvironment.js';
  */
 class DebugEnvironment extends Scene {
 

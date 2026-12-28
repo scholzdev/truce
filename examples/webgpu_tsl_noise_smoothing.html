@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - noise smoothing</title>
+		<title>Truce webgpu - noise smoothing</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - noise smoothing">
+		<meta property="og:title" content="Truce webgpu - noise smoothing">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_tsl_noise_smoothing.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_tsl_noise_smoothing.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			.label {
@@ -25,10 +23,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Noise Smoothing</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Noise Smoothing</span>
 			</div>
 
 			<small>
@@ -42,9 +40,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -52,7 +50,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, float, hash, interleavedGradientNoise, mix, screenCoordinate, screenSize, screenUV, texture, uint, uniform, vec2, vec3, vec4 } from 'truce/tsl';
 
 			import { hierarchicalHashedWeyl } from 'truce/addons/tsl/utils/HierarchicalHashedWeyl.js';
@@ -75,14 +73,14 @@
 
 			function init() {
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
-				targets = [ 0, 1 ].map( () => new THREE.RenderTarget( 1, 1, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false } ) );
+				targets = [ 0, 1 ].map( () => new TRUCE.RenderTarget( 1, 1, { type: TRUCE.FloatType, minFilter: TRUCE.NearestFilter, magFilter: TRUCE.NearestFilter, depthBuffer: false } ) );
 				history = texture( targets[ 1 ].texture );
 				current = texture( targets[ 0 ].texture );
 
@@ -122,7 +120,7 @@
 
 				};
 
-				computeQuad = new THREE.QuadMesh( new THREE.NodeMaterial() );
+				computeQuad = new TRUCE.QuadMesh( new TRUCE.NodeMaterial() );
 				computeQuad.name = 'Noise / Generate';
 				computeQuad.material.fragmentNode = createComputeNode();
 
@@ -134,7 +132,7 @@
 				display = output( current.sample( screenUV ).r );
 				blurredDisplay = output( gaussianBlur( current, null, 0 ).r );
 
-				displayQuad = new THREE.QuadMesh( new THREE.NodeMaterial() );
+				displayQuad = new TRUCE.QuadMesh( new TRUCE.NodeMaterial() );
 				displayQuad.name = 'Noise / Display';
 				displayQuad.material.fragmentNode = params.spatialBlur ? blurredDisplay : display;
 
@@ -172,7 +170,7 @@
 
 				renderer.setSize( window.innerWidth, window.innerHeight );
 
-				const size = renderer.getDrawingBufferSize( new THREE.Vector2() ).divideScalar( params.pixelSize ).ceil();
+				const size = renderer.getDrawingBufferSize( new TRUCE.Vector2() ).divideScalar( params.pixelSize ).ceil();
 				for ( const target of targets ) target.setSize( size.x, size.y );
 				samples = 0;
 

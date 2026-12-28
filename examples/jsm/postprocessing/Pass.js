@@ -11,7 +11,7 @@ import {
  * This module is only relevant for post processing with {@link WebGLRenderer}.
  *
  * @abstract
- * @three_import import { Pass } from 'truce/addons/postprocessing/Pass.js';
+ * @truce_import import { Pass } from 'truce/addons/postprocessing/Pass.js';
  */
 class Pass {
 
@@ -87,7 +87,7 @@ class Pass {
 	 */
 	render( /* renderer, writeBuffer, readBuffer, deltaTime, maskActive */ ) {
 
-		console.error( 'THREE.Pass: .render() must be implemented in derived pass.' );
+		console.error( 'TRUCE.Pass: .render() must be implemented in derived pass.' );
 
 	}
 
@@ -105,7 +105,7 @@ class Pass {
 
 const _camera = new OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
 
-// https://github.com/mrdoob/three.js/pull/21358
+// upstream #21358
 
 class FullscreenTriangleGeometry extends BufferGeometry {
 
@@ -133,7 +133,7 @@ const _geometry = new FullscreenTriangleGeometry();
  * This module can only be used with {@link WebGLRenderer}.
  *
  * @augments Mesh
- * @three_import import { FullScreenQuad } from 'truce/addons/postprocessing/Pass.js';
+ * @truce_import import { FullScreenQuad } from 'truce/addons/postprocessing/Pass.js';
  */
 class FullScreenQuad {
 

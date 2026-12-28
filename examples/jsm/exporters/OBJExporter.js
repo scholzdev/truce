@@ -17,7 +17,7 @@ import {
  * const data = exporter.parse( scene );
  * ```
  *
- * @three_import import { OBJExporter } from 'truce/addons/exporters/OBJExporter.js';
+ * @truce_import import { OBJExporter } from 'truce/addons/exporters/OBJExporter.js';
  */
 class OBJExporter {
 

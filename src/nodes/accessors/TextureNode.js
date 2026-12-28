@@ -347,7 +347,7 @@ class TextureNode extends UniformNode {
 	 */
 	setUpdateMatrix( /* value */ ) {
 
-		throw new NodeError( 'THREE.TSL: "setUpdateMatrix()" of a texture node has been removed. Use "textureMatrix()" to transform explicit UVs.', new StackTrace() ); // @deprecated r188
+		throw new NodeError( 'TRUCE.TSL: "setUpdateMatrix()" of a texture node has been removed. Use "textureMatrix()" to transform explicit UVs.', new StackTrace() ); // @deprecated r188
 
 	}
 
@@ -430,7 +430,7 @@ class TextureNode extends UniformNode {
 
 		if ( ! texture || texture.isTexture !== true ) {
 
-			throw new NodeError( 'THREE.TSL: `texture( value )` function expects a valid instance of THREE.Texture().', this.stackTrace );
+			throw new NodeError( 'TRUCE.TSL: `texture( value )` function expects a valid instance of TRUCE.Texture().', this.stackTrace );
 
 		}
 
@@ -491,7 +491,7 @@ class TextureNode extends UniformNode {
 
 				} else {
 
-					throw new NodeError( 'THREE.TSL: This device can only compare the values of a depth texture with LessCompare, LessEqualCompare, GreaterCompare or GreaterEqualCompare.', this.stackTrace );
+					throw new NodeError( 'TRUCE.TSL: This device can only compare the values of a depth texture with LessCompare, LessEqualCompare, GreaterCompare or GreaterEqualCompare.', this.stackTrace );
 
 				}
 
@@ -816,7 +816,7 @@ class TextureNode extends UniformNode {
 
 		if ( textureNode.generateMipmaps === false && ( map && map.generateMipmaps === false || map.minFilter === NearestFilter || map.magFilter === NearestFilter ) ) {
 
-			throw new NodeError( 'THREE.TSL: texture().blur() needs mipmaps and a linear filter. Set generateMipmaps = true, and minFilter and magFilter to LinearFilter.', new StackTrace() );
+			throw new NodeError( 'TRUCE.TSL: texture().blur() needs mipmaps and a linear filter. Set generateMipmaps = true, and minFilter and magFilter to LinearFilter.', new StackTrace() );
 
 		}
 
@@ -1088,7 +1088,7 @@ export const texture = ( value = EmptyTexture, uvNode = null, levelNode = null, 
 export const textureMatrix = ( value ) => {
 
 	if ( value?.isTextureNode === true ) value = value.getBase();
-	else if ( value?.isTexture !== true ) throw new TypeError( 'THREE.TSL: "textureMatrix()" expects a Texture or a TextureNode.' );
+	else if ( value?.isTexture !== true ) throw new TypeError( 'TRUCE.TSL: "textureMatrix()" expects a Texture or a TextureNode.' );
 
 	let matrix = _uvMatrices.get( value );
 

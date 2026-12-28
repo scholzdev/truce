@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - postprocessing taau</title>
+		<title>Truce webgpu - postprocessing taau</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - postprocessing taau">
+		<meta property="og:title" content="Truce webgpu - postprocessing taau">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_upscaling_taau.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_upscaling_taau.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>TAAU</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>TAAU</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { mrt, output, pass, velocity } from 'truce/tsl';
 			import { taau } from 'truce/addons/tsl/display/TAAUNode.js';
 			import { sharpen } from 'truce/addons/tsl/display/SharpenNode.js';
@@ -62,12 +60,12 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 25, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 25, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( - 0.5, 0, 12 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 			
 				// model
@@ -83,14 +81,14 @@
 					model.zLayer = 0;
 					scene.add( model );
 
-					mixer = new THREE.AnimationMixer( model );
+					mixer = new TRUCE.AnimationMixer( model );
 					mixer.clipAction( gltf.animations[ 0 ] ).play();
 
 				} );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -99,10 +97,10 @@
 
 				await renderer.init();
 
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xbfe3dd );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xbfe3dd );
 				scene.environment = pmremGenerator.fromScene( new RoomEnvironment(), 0.04 ).texture;
 
 				// controls
@@ -113,7 +111,7 @@
 
 				// render pipeline
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				const scenePass = pass( scene, camera );
 				scenePass.setResolutionScale( params.resolutionScale );
 				scenePass.setMRT( mrt( {
@@ -130,7 +128,7 @@
 				const scenePassVelocity = scenePass.getTextureNode( 'velocity' ).toInspector( 'Velocity' );
 
 				const velocityTexture = scenePass.getTexture( 'velocity' );
-				velocityTexture.format = THREE.RGFormat;
+				velocityTexture.format = TRUCE.RGFormat;
 
 				const taauNode = taau( scenePassColor, scenePassDepth, scenePassVelocity, camera );
 				const sharpenNode = sharpen( taauNode.getTextureNode(), params.sharpness );

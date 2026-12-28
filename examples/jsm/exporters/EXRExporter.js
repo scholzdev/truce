@@ -40,7 +40,7 @@ const LONGEST_LONG_RUN = 255 + SHORTEST_LONG_RUN;
  * const result = await exporter.parse( renderer, options );
  * ```
  *
- * @three_import import { EXRExporter } from 'truce/addons/exporters/EXRExporter.js';
+ * @truce_import import { EXRExporter } from 'truce/addons/exporters/EXRExporter.js';
  */
 class EXRExporter {
 

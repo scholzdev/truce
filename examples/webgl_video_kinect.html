@@ -1,17 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js - kinect</title>
+		<title>Truce - kinect</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js - kinect">
+		<meta property="og:title" content="Truce - kinect">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_video_kinect.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_video_kinect.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - kinect</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - kinect</div>
 
 		<video id="video" loop muted crossOrigin="anonymous" playsinline style="display:none">
 			<source src="textures/kinect.webm">
@@ -76,7 +74,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -84,7 +82,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -99,23 +97,23 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.set( 0, 0, 500 );
 
-				scene = new THREE.Scene();
-				center = new THREE.Vector3();
+				scene = new TRUCE.Scene();
+				center = new TRUCE.Vector3();
 				center.z = - 1000;
 
 				const video = document.getElementById( 'video' );
 
-				const texture = new THREE.VideoTexture( video );
-				texture.minFilter = THREE.NearestFilter;
+				const texture = new TRUCE.VideoTexture( video );
+				texture.minFilter = TRUCE.NearestFilter;
 				texture.generateMipmaps = false;
 
 				const width = 640, height = 480;
 				const nearClipping = 850, farClipping = 4000;
 
-				geometry = new THREE.BufferGeometry();
+				geometry = new TRUCE.BufferGeometry();
 
 				const vertices = new Float32Array( width * height * 3 );
 
@@ -126,9 +124,9 @@
 
 				}
 
-				geometry.setAttribute( 'position', new THREE.BufferAttribute( vertices, 3 ) );
+				geometry.setAttribute( 'position', new TRUCE.BufferAttribute( vertices, 3 ) );
 
-				material = new THREE.ShaderMaterial( {
+				material = new TRUCE.ShaderMaterial( {
 
 					uniforms: {
 
@@ -144,13 +142,13 @@
 					},
 					vertexShader: document.getElementById( 'vs' ).textContent,
 					fragmentShader: document.getElementById( 'fs' ).textContent,
-					blending: THREE.AdditiveBlending,
+					blending: TRUCE.AdditiveBlending,
 					depthTest: false, depthWrite: false,
 					transparent: true
 
 				} );
 
-				mesh = new THREE.Points( geometry, material );
+				mesh = new TRUCE.Points( geometry, material );
 				scene.add( mesh );
 
 				const gui = new GUI();
@@ -163,13 +161,13 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				container.appendChild( renderer.domElement );
 
-				mouse = new THREE.Vector3( 0, 0, 1 );
+				mouse = new TRUCE.Vector3( 0, 0, 1 );
 
 				document.addEventListener( 'mousemove', onDocumentMouseMove );
 

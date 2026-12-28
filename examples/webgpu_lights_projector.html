@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - projector light</title>
+		<title>Truce webgpu - projector light</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - projector light">
+		<meta property="og:title" content="Truce webgpu - projector light">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_lights_projector.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_lights_projector.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Projector Light</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Projector Light</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -42,7 +40,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, color, mx_worley_noise_float, time } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -60,7 +58,7 @@
 
 				// Renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -69,12 +67,12 @@
 
 				renderer.shadowMap.enabled = true;
 
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 1;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 7, 4, 1 );
 
 				// Controls
@@ -88,7 +86,7 @@
 
 				// Textures
 
-				const loader = new THREE.TextureLoader().setPath( 'textures/' );
+				const loader = new TRUCE.TextureLoader().setPath( 'textures/' );
 
 				// Lights
 
@@ -103,10 +101,10 @@
 				} );
 
 
-				const ambient = new THREE.HemisphereLight( 0xffffff, 0x8d8d8d, 0.15 );
+				const ambient = new TRUCE.HemisphereLight( 0xffffff, 0x8d8d8d, 0.15 );
 				scene.add( ambient );
 
-				projectorLight = new THREE.ProjectorLight( 0xffffff, 100 );
+				projectorLight = new TRUCE.ProjectorLight( 0xffffff, 100 );
 				projectorLight.colorNode = causticEffect;
 				projectorLight.position.set( 2.5, 5, 2.5 );
 				projectorLight.angle = Math.PI / 6;
@@ -122,16 +120,16 @@
 				projectorLight.shadow.focus = 1;
 				scene.add( projectorLight );
 
-				lightHelper = new THREE.SpotLightHelper( projectorLight );
+				lightHelper = new TRUCE.SpotLightHelper( projectorLight );
 				lightHelper.zLayer = 0;
 				scene.add( lightHelper );
 
 				//
 
-				const geometry = new THREE.PlaneGeometry( 200, 200 );
-				const material = new THREE.MeshLambertMaterial( { color: 0xbcbcbc } );
+				const geometry = new TRUCE.PlaneGeometry( 200, 200 );
+				const material = new TRUCE.MeshLambertMaterial( { color: 0xbcbcbc } );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.position.set( 0, - 1, 0 );
 				mesh.rotation.x = - Math.PI / 2;
 				mesh.receiveShadow = true;
@@ -145,9 +143,9 @@
 					geometry.scale( 0.0024, 0.0024, 0.0024 );
 					geometry.computeVertexNormals();
 
-					const material = new THREE.MeshLambertMaterial();
+					const material = new TRUCE.MeshLambertMaterial();
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.rotation.y = - Math.PI / 2;
 					mesh.position.y = 0.8;
 					mesh.castShadow = true;
@@ -195,8 +193,8 @@
 							const video = document.getElementById( 'video' );
 							video.play();
 
-							videoTexture = new THREE.VideoTexture( video );
-							videoTexture.colorSpace = THREE.SRGBColorSpace;
+							videoTexture = new TRUCE.VideoTexture( video );
+							videoTexture.colorSpace = TRUCE.SRGBColorSpace;
 
 						}
 
@@ -207,10 +205,10 @@
 					} else if ( val === 'texture' ) {
 
 						mapTexture = loader.load( 'colors.png' );
-						mapTexture.minFilter = THREE.LinearFilter;
-						mapTexture.magFilter = THREE.LinearFilter;
+						mapTexture.minFilter = TRUCE.LinearFilter;
+						mapTexture.magFilter = TRUCE.LinearFilter;
 						mapTexture.generateMipmaps = false;
-						mapTexture.colorSpace = THREE.SRGBColorSpace;
+						mapTexture.colorSpace = TRUCE.SRGBColorSpace;
 
 						projectorLight.map = mapTexture;
 

@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - UV unwrap</title>
+		<title>Truce webgpu - UV unwrap</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - UV unwrap">
+		<meta property="og:title" content="Truce webgpu - UV unwrap">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_unwrap.html">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			#atlas-preview { position: absolute; bottom: 20px; left: 20px; pointer-events: none; }
@@ -20,10 +19,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>UV Unwrapping</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>UV Unwrapping</span>
 			</div>
 
 			<small>
@@ -39,15 +38,15 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 		<script type="module">
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, color, mix, positionWorld, uniform, uv } from 'truce/tsl';
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
@@ -84,20 +83,20 @@
 
 				// scene
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x303b4b );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x303b4b );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 10000 );
 
-				scene.add( new THREE.HemisphereLight( 0xffffff, 0x667788, 3 ) );
+				scene.add( new TRUCE.HemisphereLight( 0xffffff, 0x667788, 3 ) );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				light.position.set( 3, 5, 4 );
 				scene.add( light );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.inspector = new Inspector();
 
 				const loadingScreen = new LoadingScreen( renderer );
@@ -112,24 +111,24 @@
 
 				// preview materials
 
-				const checkerTexture = new THREE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
+				const checkerTexture = new TRUCE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
 				checkerTexture.channel = 1;
-				checkerTexture.colorSpace = THREE.SRGBColorSpace;
+				checkerTexture.colorSpace = TRUCE.SRGBColorSpace;
 
-				previewMaterial = new THREE.MeshStandardMaterial( { map: checkerTexture, roughness: 0.8, side: THREE.DoubleSide } );
+				previewMaterial = new TRUCE.MeshStandardMaterial( { map: checkerTexture, roughness: 0.8, side: TRUCE.DoubleSide } );
 
-				islandTexture = new THREE.CanvasTexture( atlasCanvas );
+				islandTexture = new TRUCE.CanvasTexture( atlasCanvas );
 				islandTexture.channel = 1;
-				islandTexture.colorSpace = THREE.SRGBColorSpace;
+				islandTexture.colorSpace = TRUCE.SRGBColorSpace;
 				islandTexture.generateMipmaps = false;
-				islandTexture.minFilter = THREE.LinearFilter;
+				islandTexture.minFilter = TRUCE.LinearFilter;
 
-				islandMaterial = new THREE.MeshBasicNodeMaterial( { map: islandTexture, side: THREE.DoubleSide, toneMapped: false } );
+				islandMaterial = new TRUCE.MeshBasicNodeMaterial( { map: islandTexture, side: TRUCE.DoubleSide, toneMapped: false } );
 
 				atlasSize = uniform( 2048 );
 				densityTarget = uniform( 1 );
 
-				densityMaterial = new THREE.MeshBasicNodeMaterial( { side: THREE.DoubleSide, toneMapped: false } );
+				densityMaterial = new TRUCE.MeshBasicNodeMaterial( { side: TRUCE.DoubleSide, toneMapped: false } );
 				densityMaterial.colorNode = Fn( () => {
 
 					const dx = positionWorld.dFdx(), dy = positionWorld.dFdy();
@@ -341,8 +340,8 @@
 				let loaded;
 				if ( name === 'torus-knot' || name === 'tube' ) {
 
-					const curve = new THREE.CatmullRomCurve3( [ new THREE.Vector3( - 2, 0, 0 ), new THREE.Vector3( - 1, 1, 0 ), new THREE.Vector3( 1, - 1, 1 ), new THREE.Vector3( 2, 0, 0 ) ] );
-					loaded = new THREE.Mesh( name === 'tube' ? new THREE.TubeGeometry( curve, 64, 0.3, 12 ) : new THREE.TorusKnotGeometry( 1, 0.3, 128, 16 ), new THREE.MeshStandardMaterial() );
+					const curve = new TRUCE.CatmullRomCurve3( [ new TRUCE.Vector3( - 2, 0, 0 ), new TRUCE.Vector3( - 1, 1, 0 ), new TRUCE.Vector3( 1, - 1, 1 ), new TRUCE.Vector3( 2, 0, 0 ) ] );
+					loaded = new TRUCE.Mesh( name === 'tube' ? new TRUCE.TubeGeometry( curve, 64, 0.3, 12 ) : new TRUCE.TorusKnotGeometry( 1, 0.3, 128, 16 ), new TRUCE.MeshStandardMaterial() );
 
 				} else {
 
@@ -389,10 +388,10 @@
 				} );
 				root.zLayer = 0;
 				scene.add( root );
-				const box = new THREE.Box3().setFromObject( root ), center = box.getCenter( new THREE.Vector3() );
-				const size = box.getSize( new THREE.Vector3() ).length();
+				const box = new TRUCE.Box3().setFromObject( root ), center = box.getCenter( new TRUCE.Vector3() );
+				const size = box.getSize( new TRUCE.Vector3() ).length();
 				controls.target.copy( center );
-				camera.position.copy( center ).add( new THREE.Vector3( size * 0.65, size * 0.35, size * 0.9 ) );
+				camera.position.copy( center ).add( new TRUCE.Vector3( size * 0.65, size * 0.35, size * 0.9 ) );
 				camera.near = Math.max( size / 10000, 0.001 );
 				camera.far = Math.max( size * 100, 10 );
 				camera.updateProjectionMatrix();

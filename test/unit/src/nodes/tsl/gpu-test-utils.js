@@ -3,9 +3,9 @@
 //
 // The general approach -- exercising real shader code on the GPU and reading
 // results back to the CPU to assert on them, rather than mocking the GPU away
-// -- is based on the GPU testing method used in threeify:
+// -- is based on the GPU testing method used in truceify:
 // https://github.com/bhouston/threeify (see packages/core/src/shaders/tests/
-// and packages/core/src/shaders/**/*.test.glsl). threeify renders a fullscreen
+// and packages/core/src/shaders/**/*.test.glsl). truceify renders a fullscreen
 // quad and packs one pass/fail byte per pixel via `gl.readPixels()`, since
 // WebGL2 has no compute shaders. This harness follows the same "one row per
 // test" idea, but via TSL compute + storage-buffer readback (available here),
@@ -681,7 +681,7 @@ export function gpuTest( name, buildFn, { maxAssertions = 64, backends = [ 'webg
 		const kernel = Fn( () => {
 
 			// TSL callbacks passed to Fn()/If() are not guaranteed to run
-			// exactly once -- three.js builds nodes across multiple stages
+			// exactly once -- Truce builds nodes across multiple stages
 			// (setup/analyze/generate), and this callback can be invoked more
 			// than once during that process. `nodes` is a side effect *outside*
 			// the node graph (CPU-side bookkeeping: "which buffer row does

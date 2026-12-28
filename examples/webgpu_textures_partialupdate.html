@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - webgpu partial texture update</title>
+		<title>Truce webgl - webgpu partial texture update</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - webgpu partial texture update">
+		<meta property="og:title" content="Truce webgl - webgpu partial texture update">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_textures_partialupdate.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_textures_partialupdate.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Partial Texture Update</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Partial Texture Update</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,36 +35,36 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			let camera, scene, renderer, timer, dataTexture, diffuseMap;
 
 			let last = 0;
-			const position = new THREE.Vector2();
-			const color = new THREE.Color();
+			const position = new TRUCE.Vector2();
+			const color = new TRUCE.Color();
 
 			init();
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.01, 10 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.01, 10 );
 				camera.position.z = 2;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				const loader = new THREE.TextureLoader();
+				const loader = new TRUCE.TextureLoader();
 				diffuseMap = loader.load( 'textures/carbon/Carbon.png' );
-				diffuseMap.colorSpace = THREE.SRGBColorSpace;
-				diffuseMap.minFilter = THREE.LinearFilter;
+				diffuseMap.colorSpace = TRUCE.SRGBColorSpace;
+				diffuseMap.minFilter = TRUCE.LinearFilter;
 				diffuseMap.generateMipmaps = false;
 
-				const geometry = new THREE.PlaneGeometry( 2, 2 );
-				const material = new THREE.MeshBasicMaterial( { map: diffuseMap } );
+				const geometry = new TRUCE.PlaneGeometry( 2, 2 );
+				const material = new TRUCE.MeshBasicMaterial( { map: diffuseMap } );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.zLayer = 0;
 				scene.add( mesh );
 
@@ -76,12 +74,12 @@
 				const height = 32;
 
 				const data = new Uint8Array( width * height * 4 );
-				dataTexture = new THREE.DataTexture( data, width, height );
-				dataTexture.colorSpace = THREE.SRGBColorSpace;
+				dataTexture = new TRUCE.DataTexture( data, width, height );
+				dataTexture.colorSpace = TRUCE.SRGBColorSpace;
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true, forceWebGL: false } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true, forceWebGL: false } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -116,8 +114,8 @@
 
 					last = elapsedTime;
 
-					position.x = ( 32 * THREE.MathUtils.randInt( 1, 16 ) ) - 32;
-					position.y = ( 32 * THREE.MathUtils.randInt( 1, 16 ) ) - 32;
+					position.x = ( 32 * TRUCE.MathUtils.randInt( 1, 16 ) ) - 32;
+					position.y = ( 32 * TRUCE.MathUtils.randInt( 1, 16 ) ) - 32;
 
 					// generate new color data
 					updateDataTexture( dataTexture );

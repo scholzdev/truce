@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js physics - rapier3d basic</title>
+		<title>Truce physics - rapier3d basic</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js physics - rapier3d basic">
+		<meta property="og:title" content="Truce physics - rapier3d basic">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/physics_rapier_basic.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/physics_rapier_basic.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -18,13 +16,13 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> physics - <a href="https://github.com/dimforge/rapier.js" target="_blank">rapier</a> basic
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> physics - <a href="https://github.com/dimforge/rapier.js" target="_blank">rapier</a> basic
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -32,7 +30,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { RapierPhysics } from 'truce/addons/physics/RapierPhysics.js';
 			import { RapierHelper } from 'truce/addons/helpers/RapierHelper.js';
@@ -46,17 +44,17 @@
 
 			async function init() {
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xbfd1e5 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xbfd1e5 );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 0, 3, 10 );
 
-				const ambient = new THREE.HemisphereLight( 0x555555, 0xFFFFFF );
+				const ambient = new TRUCE.HemisphereLight( 0x555555, 0xFFFFFF );
 
 				scene.add( ambient );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 4 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 4 );
 
 				light.position.set( 0, 12.5, 12.5 );
 				light.castShadow = true;
@@ -75,7 +73,7 @@
 
 				scene.add( light );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.shadowMap.enabled = true;
@@ -84,13 +82,13 @@
 
 				controls = new OrbitControls( camera, renderer.domElement );
 				controls.enableDamping = true;
-				controls.target = new THREE.Vector3( 0, 2, 0 );
+				controls.target = new TRUCE.Vector3( 0, 2, 0 );
 				controls.update();
 
-				const geometry = new THREE.BoxGeometry( 10, 0.5, 10 );
-				const material = new THREE.MeshStandardMaterial( { color: 0xFFFFFF } );
+				const geometry = new TRUCE.BoxGeometry( 10, 0.5, 10 );
+				const material = new TRUCE.MeshStandardMaterial( { color: 0xFFFFFF } );
 
-				const floor = new THREE.Mesh( geometry, material );
+				const floor = new TRUCE.Mesh( geometry, material );
 				floor.receiveShadow = true;
 
 				floor.position.y = - 0.25;
@@ -98,10 +96,10 @@
 
 				scene.add( floor );
 
-				new THREE.TextureLoader().load( 'textures/grid.png', function ( texture ) {
+				new TRUCE.TextureLoader().load( 'textures/grid.png', function ( texture ) {
 
-					texture.wrapS = THREE.RepeatWrapping;
-					texture.wrapT = THREE.RepeatWrapping;
+					texture.wrapS = TRUCE.RepeatWrapping;
+					texture.wrapT = TRUCE.RepeatWrapping;
 					texture.repeat.set( 20, 20 );
 					floor.material.map = texture;
 					floor.material.needsUpdate = true;
@@ -137,17 +135,17 @@
 			}
 
 			const geometries = [
-				new THREE.BoxGeometry( 1, 1, 1 ),
-				new THREE.SphereGeometry( 0.5 ),
+				new TRUCE.BoxGeometry( 1, 1, 1 ),
+				new TRUCE.SphereGeometry( 0.5 ),
 				new RoundedBoxGeometry( 1, 1, 1, 2, 0.25 )
 			];
 
 			function addBody( ) {
 
 				const geometry = geometries[ Math.floor( Math.random() * geometries.length ) ];
-				const material = new THREE.MeshStandardMaterial( { color: Math.floor( Math.random() * 0xFFFFFF ) } );
+				const material = new TRUCE.MeshStandardMaterial( { color: Math.floor( Math.random() * 0xFFFFFF ) } );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.castShadow = true;
 
 				mesh.position.set( Math.random() * 2 - 1, Math.random() * 3 + 6, Math.random() * 2 - 1 );

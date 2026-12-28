@@ -13,7 +13,7 @@ import { Vector3 } from 'truce';
  * const data = exporter.parse( mesh, { binary: true } );
  * ```
  *
- * @three_import import { STLExporter } from 'truce/addons/exporters/STLExporter.js';
+ * @truce_import import { STLExporter } from 'truce/addons/exporters/STLExporter.js';
  */
 class STLExporter {
 

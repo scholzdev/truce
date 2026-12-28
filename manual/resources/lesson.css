@@ -209,7 +209,7 @@ div[data-diagram] {
   color: red;
 }
 
-.threejs_navbar>div,
+.truce_navbar>div,
 .lesson-comments,
 .lesson-comment-sep,
 .lesson-main>h1:not(:first-child),
@@ -221,14 +221,14 @@ div[data-diagram] {
     margin-top: 1.66em;
 }
 
-.lesson-main>.threejs_example_container {
+.lesson-main>.truce_example_container {
     max-width: 90%;
 }
 .lesson-main>img {
   width: unset;
 }
 
-.threejs_example {
+.truce_example {
     width: 100%;
     height: 500px;
 }
@@ -291,16 +291,16 @@ code {
     white-space: nowrap;
 }
 
-.threejs_table_div_center {
+.truce_table_div_center {
   text-align: center;
 }
 
-.threejs_table_center {
+.truce_table_center {
   margin-left: auto;
   margin-right: auto;
 }
 
-.threejs_center {
+.truce_center {
   margin-left: auto;
   margin-top: 1em;
   margin-bottom: 1em;
@@ -309,22 +309,22 @@ code {
   text-align: center;
   max-width: 95%;
 }
-.threejs_center>img,
-.threejs_center>object {
+.truce_center>img,
+.truce_center>object {
   max-width: 100%;
 }
-.threejs_image>img {
+.truce_image>img {
   width: 100%;
   display: block;
 }
-.threejs_math {
+.truce_math {
   margin-left: auto;
   margin-right: auto;
   display: inline-block;
   text-align: left;
 }
 
-.threejs_math_center {
+.truce_math_center {
   display: block;
   text-align: center;
 }
@@ -373,19 +373,19 @@ iframe {
 iframe.body {
   height: 100%;
 }
-iframe.threejs_example, iframe.threejs_diagram {
+iframe.truce_example, iframe.truce_diagram {
   border: none;
   margin-left: auto;
   margin-right: auto;
   display: block;
 }
-iframe.threejs_example {
+iframe.truce_example {
   background: black;
 }
 iframe.noborder {
   border: none !important;
 }
-.threejs_example_container>div {
+.truce_example_container>div {
   border: 1px solid black;
   margin: 0 auto;
 }
@@ -397,17 +397,17 @@ iframe.external_diagram {
   display: block;
 }
 
-div.threejs_bottombar {
+div.truce_bottombar {
   background-color: #def;
   margin-top: var(--page-padding);
   outline: var(--page-padding) solid #def;
 }
-div.threejs_bottombar>h3 {
+div.truce_bottombar>h3 {
   font-size: x-large;
   font-weight: bold;
   margin-bottom: 1em;
 }
-div.threejs_bottombar code {
+div.truce_bottombar code {
     background-color: #ccc;
 }
 
@@ -417,13 +417,13 @@ div.threejs_bottombar code {
 }
 
 @media (max-width: 720px) {
-    .threejs_example {
+    .truce_example {
         max-height: 400px;
     }
-    .threejs_example_container>div {
+    .truce_example_container>div {
         max-width: 95%;
     }
-    .threejs_diagram_container iframe {
+    .truce_diagram_container iframe {
       max-width: 95%;
     }
     iframe.background {
@@ -500,11 +500,11 @@ div.threejs_bottombar code {
   .lesson-main>blockquote {
     background-color: #1b1b44;
   }
-  div.threejs_bottombar {
+  div.truce_bottombar {
     background-color: #1b1b44;
     outline: var(--page-padding) solid #1b1b44;
   }
-  div.threejs_bottombar code {
+  div.truce_bottombar code {
     background-color: #348;
   }
   .lesson-comment-notes {

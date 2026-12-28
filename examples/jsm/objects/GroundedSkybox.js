@@ -15,7 +15,7 @@ import { Mesh, MeshBasicMaterial, SphereGeometry, Vector3 } from 'truce';
  * ```
  *
  * @augments Mesh
- * @three_import import { GroundedSkybox } from 'truce/addons/objects/GroundedSkybox.js';
+ * @truce_import import { GroundedSkybox } from 'truce/addons/objects/GroundedSkybox.js';
  */
 class GroundedSkybox extends Mesh {
 
@@ -32,7 +32,7 @@ class GroundedSkybox extends Mesh {
 
 		if ( height <= 0 || radius <= 0 || resolution <= 0 ) {
 
-			throw new Error( 'THREE.GroundedSkybox: height, radius, and resolution must be positive.' );
+			throw new Error( 'TRUCE.GroundedSkybox: height, radius, and resolution must be positive.' );
 
 		}
 

@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
-	"name": "Three.js DevTools",
+	"name": "Truce DevTools",
 	"version": "1.19",
-	"description": "Developer tools extension for Three.js",
+	"description": "Developer tools extension for Truce",
 	"icons": {
 		"128": "icons/128-light.png"
 	},

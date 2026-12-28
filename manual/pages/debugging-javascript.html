@@ -3,9 +3,7 @@
     <title>Debugging JavaScript</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Debugging JavaScript">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Debugging JavaScript">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,9 +24,9 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>Most of this article is not directly about THREE.js but is
+          <p>Most of this article is not directly about Truce but is
 rather about debugging JavaScript in general. It seemed important in
-that many people just starting with THREE.js are also just
+that many people just starting with Truce are also just
 starting with JavaScript so I hope this can help them more easily
 solve any issues they run into.</p>
 <p>Debugging is a big topic and I probably can't begin to cover
@@ -44,18 +42,18 @@ enormously in your learning.</p>
 <a href="https://docs.microsoft.com/en-us/microsoft-edge/devtools-guide">Edge</a>.</p>
 <p>In Chrome you can click the <code class="notranslate" translate="no">⋮</code> icon, pick More Tools-&gt;Developer Tools
 to get to the developer tools. A keyboard shortcut is also shown there.</p>
-<div class="threejs_center"><img class="border" src="../resources/images/devtools-chrome.jpg" style="width: 789px;"></div>
+<div class="truce_center"><img class="border" src="../resources/images/devtools-chrome.jpg" style="width: 789px;"></div>
 
 <p>In Firefox you click the <code class="notranslate" translate="no">☰</code> icon, pick "Web Developer", then pick
 "Toggle Tools"</p>
-<div class="threejs_center"><img class="border" src="../resources/images/devtools-firefox.jpg" style="width: 786px;"></div>
+<div class="truce_center"><img class="border" src="../resources/images/devtools-firefox.jpg" style="width: 786px;"></div>
 
 <p>In Safari you first have to enable the Develop menu from the
 Advanced Safari Preferences.</p>
-<div class="threejs_center"><img class="border" src="../resources/images/devtools-enable-safari.jpg" style="width: 775px;"></div>
+<div class="truce_center"><img class="border" src="../resources/images/devtools-enable-safari.jpg" style="width: 775px;"></div>
 
 <p>Then in the Develop menu you can pick "Show/Connect Web Inspector".</p>
-<div class="threejs_center"><img class="border" src="../resources/images/devtools-safari.jpg" style="width: 777px;"></div>
+<div class="truce_center"><img class="border" src="../resources/images/devtools-safari.jpg" style="width: 777px;"></div>
 
 <p>With Chrome you can also <a href="https://developers.google.com/web/tools/chrome-devtools/remote-debugging/">use Chrome on your computer to debug webpages running on Chrome on your Android phone or tablet</a>.
 Similarly with Safari you can
@@ -73,21 +71,21 @@ because the browser uses the version it got last time.</p>
 <p>One solution during web development is to turn off the cache. This
 way the browser will always get the newest versions of your files.</p>
 <p>First pick settings from the corner menu</p>
-<div class="threejs_center"><img class="border" src="../resources/images/devtools-chrome-settings.jpg" style="width: 778px"></div>
+<div class="truce_center"><img class="border" src="../resources/images/devtools-chrome-settings.jpg" style="width: 778px"></div>
 
 <p>Then pick "Disable Cache (while DevTools is open)".</p>
-<div class="threejs_center"><img class="border" src="../resources/images/devtools-chrome-disable-cache.jpg" style="width: 779px"></div>
+<div class="truce_center"><img class="border" src="../resources/images/devtools-chrome-disable-cache.jpg" style="width: 779px"></div>
 
 <h2 id="use-the-javascript-console">Use the JavaScript console</h2>
 <p>Inside all devtools is a <em>console</em>. It shows warnings and error messages.</p>
 <p><strong> READ THE MESSAGES!! </strong></p>
 <p>Typically there should be only 1 or 2 messages.</p>
-<div class="threejs_center"><img class="border" src="../resources/images/devtools-no-errors.jpg" style="width: 779px"></div>
+<div class="truce_center"><img class="border" src="../resources/images/devtools-no-errors.jpg" style="width: 779px"></div>
 
 <p>If you see any others <strong>READ THEM</strong>. For example:</p>
-<div class="threejs_center"><img class="border" src="../resources/images/devtools-errors.jpg" style="width: 779px"></div>
+<div class="truce_center"><img class="border" src="../resources/images/devtools-errors.jpg" style="width: 779px"></div>
 
-<p>I mis-spelled "three.min.js" as "threee.min.js"</p>
+<p>I mis-spelled "truce.min.js" as "trucee.min.js"</p>
 <p>You can also print your own info to the console with with <code class="notranslate" translate="no">console.log</code> as in</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">console.log(someObject.position.x, someObject.position.y, someObject.position.z);
 </pre>
@@ -101,7 +99,7 @@ the root scene object from <a href="load-gltf.html">the gLTF article</a></p>
 +      console.log(root);
 </pre>
 <p>Then we can expand that object in the JavaScript console</p>
-<div class="threejs_center"><img class="border" src="../resources/images/devtools-console-object.gif"></div>
+<div class="truce_center"><img class="border" src="../resources/images/devtools-console-object.gif"></div>
 
 <p>You can also use <code class="notranslate" translate="no">console.error</code> which reports the message in red
 in includes a stack trace.</p>
@@ -142,9 +140,9 @@ yElem.textContent = someObject.position.y.toFixed(3);
 zElem.textContent = someObject.position.z.toFixed(3);
 </pre>
 <p>This is more useful for real time values</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/debug-js-html-elements.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/debug-js-html-elements.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/debug-js-html-elements.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/debug-js-html-elements.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -179,8 +177,8 @@ than making an element per piece of data above.</p>
 that moves in a random direction for 2 seconds. We'll start with one of the
 examples from the article on <a href="responsive.html">making things responsive</a></p>
 <p>Here's the code that adds a new <a href="/docs/#api/en/objects/Mesh"><code class="notranslate" translate="no">Mesh</code></a> every time we click the mouse</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const geometry = new THREE.SphereGeometry();
-const material = new THREE.MeshBasicMaterial({color: 'red'});
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const geometry = new TRUCE.SphereGeometry();
+const material = new TRUCE.MeshBasicMaterial({color: 'red'});
 
 const things = [];
 
@@ -193,12 +191,12 @@ function rand(min, max) {
 }
 
 function createThing() {
-  const mesh = new THREE.Mesh(geometry, material);
+  const mesh = new TRUCE.Mesh(geometry, material);
   scene.add(mesh);
   things.push({
     mesh,
     timer: 2,
-    velocity: new THREE.Vector3(rand(-5, 5), rand(-5, 5), rand(-5, 5)),
+    velocity: new TRUCE.Vector3(rand(-5, 5), rand(-5, 5), rand(-5, 5)),
   });
 }
 
@@ -243,9 +241,9 @@ function render(now) {
 }
 </pre>
 <p>Now click the mouse a bunch in the example below</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/debug-js-clearing-logger.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/debug-js-clearing-logger.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/debug-js-clearing-logger.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/debug-js-clearing-logger.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -321,7 +319,7 @@ article but here's a few links</p>
 <p><code class="notranslate" translate="no">NaN</code> is short for Not A Number. It's what JavaScript will assign
 as a value when you do something that doesn't make sense mathwise.</p>
 <p>As a simple example</p>
-<div class="threejs_center"><img class="border" src="../resources/images/nan-banana.png" style="width: 180px;"></div>
+<div class="truce_center"><img class="border" src="../resources/images/nan-banana.png" style="width: 180px;"></div>
 
 <p>Often when I'm making something and nothing appears on the screen
 I'll check some values and if I see <code class="notranslate" translate="no">NaN</code> I will instantly have a
@@ -340,7 +338,7 @@ and so it calls <code class="notranslate" translate="no">car.position.set</code>
 <p>The result is that <code class="notranslate" translate="no">car.position.set</code> sets x to x, y to y, and z to <code class="notranslate" translate="no">undefined</code>.</p>
 <p>A quick glance in the debugger looking at the car's <code class="notranslate" translate="no">matrixWorld</code>
 showed a bunch of <code class="notranslate" translate="no">NaN</code> values.</p>
-<div class="threejs_center"><img class="border" src="../resources/images/debugging-nan.gif" style="width: 476px;"></div>
+<div class="truce_center"><img class="border" src="../resources/images/debugging-nan.gif" style="width: 476px;"></div>
 
 <p>Seeing the matrix had <code class="notranslate" translate="no">NaN</code>s in it suggested something like <code class="notranslate" translate="no">position</code>,
 <code class="notranslate" translate="no">rotation</code>, <code class="notranslate" translate="no">scale</code> or some other function that affects that matrix had bad
@@ -348,8 +346,8 @@ data. Working backward from their it was easy to track down the issue.</p>
 <p>In top of <code class="notranslate" translate="no">NaN</code> there's also <code class="notranslate" translate="no">Infinity</code> which is a similar sign there
 is a math bug somewhere.</p>
 <h2 id="look-in-the-code-">Look In the Code!</h2>
-<p>THREE.js is Open Source. Don't be afraid to look inside the code!
-You can look inside on <a href="https://github.com/mrdoob/three.js">github</a>.
+<p>Truce is Open Source. Don't be afraid to look inside the code!
+You can look inside on <a href="https://github.com/scholzdev/truce">github</a>.
 You can also look inside by stepping into functions in the debugger.</p>
 <h2 id="put-requestanimationframe-at-bottom-of-your-render-function-">Put <code class="notranslate" translate="no">requestAnimationFrame</code> at bottom of your render function.</h2>
 <p>I see this pattern often</p>
@@ -381,7 +379,7 @@ not appearing as you expect it to but unless your code stops you might not even
 notice.</p>
 <h2 id="check-your-units-">Check your units!</h2>
 <p>This basically means knowing for example when to use degrees vs
-when to use radians. It's unfortunate that THREE.js does not
+when to use radians. It's unfortunate that Truce does not
 consistently use the same units everywhere. Off the top of my head
 the camera's field of view is in degrees. All other angles are in
 radians.</p>
@@ -389,13 +387,13 @@ radians.</p>
 recently 3D apps could choose any unit size they wanted. One app might choose
 1 unit = 1cm. Another might choose 1 unit = 1 foot. It's actually still
 true that you can chose any units you want for certain applications.
-That said, THREE.js assumes 1 unit = 1 meter. This is important for
+That said, Truce assumes 1 unit = 1 meter. This is important for
 things like physically based rendering which uses meters to compute
 lighting effects. It's also important for AR and VR which need to
 deal with real world units like where your phone is or where the VR
 controllers are.</p>
 <h2 id="making-a-minimal-complete-verifiable-example-for-stack-overflow">Making a <em>Minimal, Complete, Verifiable, Example</em> for Stack Overflow</h2>
-<p>If you decide to ask a question about THREE.js it's almost always
+<p>If you decide to ask a question about Truce it's almost always
 required for you to provide an MCVE which stands for Minimal, Complete,
 Verifiable, Example.</p>
 <p>The <strong>Minimal</strong> part is important. Let's say you where having an issue with the
@@ -414,7 +412,7 @@ it has</p>
 </ol>
 <p>That's pretty huge. If your question is only about the path following part you
 can remove most of the HTML as you only need a <code class="notranslate" translate="no">&lt;canvas&gt;</code> and a <code class="notranslate" translate="no">&lt;script&gt;</code> tag
-for THREE.js. You can remove the CSS and the resizing code. You can remove .GLTF
+for Truce. You can remove the CSS and the resizing code. You can remove .GLTF
 code because you only care about the path. You can remove the lights and the
 shadows by using a <a href="/docs/#api/en/materials/MeshBasicMaterial"><code class="notranslate" translate="no">MeshBasicMaterial</code></a>. You can certainly remove the lil-gui
 code. The code makes a ground plane with a texture. It would be easier to use a
@@ -424,9 +422,9 @@ just use cubes on the path instead of loaded car models.</p>
 shrunk from 271 lines to 135. We might consider shrinking it even
 more by simplifying our path. Maybe a path with 3 or 4 points would
 work just as well as our path with 21 points.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/debugging-mcve.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/debugging-mcve.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/debugging-mcve.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/debugging-mcve.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>

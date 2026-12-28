@@ -66,7 +66,7 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 	}
 
-	const THREE = {
+	const TRUCE = {
 		MathUtils: {
 			radToDeg( rad ) {
 
@@ -91,12 +91,12 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 		}
 		get value() {
 
-			return THREE.MathUtils.radToDeg( this.obj[ this.prop ] );
+			return TRUCE.MathUtils.radToDeg( this.obj[ this.prop ] );
 
 		}
 		set value( v ) {
 
-			this.obj[ this.prop ] = THREE.MathUtils.degToRad( v );
+			this.obj[ this.prop ] = TRUCE.MathUtils.degToRad( v );
 
 		}
 

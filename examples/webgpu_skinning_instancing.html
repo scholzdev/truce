@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - skinning instancing</title>
+		<title>Truce webgpu - skinning instancing</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - skinning instancing">
+		<meta property="og:title" content="Truce webgpu - skinning instancing">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_skinning_instancing.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_skinning_instancing.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Skinning Instancing</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Skinning Instancing</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, mix, range, color, oscSine, time } from 'truce/tsl';
 			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
 
@@ -52,32 +50,32 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 40 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 40 );
 				camera.position.set( 1, 2, 3 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				camera.lookAt( 0, 1, 0 );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				// lights
 
-				const centerLight = new THREE.PointLight( 0xff9900, 1, 100 );
+				const centerLight = new TRUCE.PointLight( 0xff9900, 1, 100 );
 				centerLight.position.y = 4.5;
 				centerLight.position.z = - 2;
 				centerLight.power = 400;
 				scene.add( centerLight );
 
-				const cameraLight = new THREE.PointLight( 0x0099ff, 1, 100 );
+				const cameraLight = new TRUCE.PointLight( 0x0099ff, 1, 100 );
 				cameraLight.power = 400;
 				camera.add( cameraLight );
 				scene.add( camera );
 
-				const geometry = new THREE.PlaneGeometry( 1000, 1000 );
+				const geometry = new TRUCE.PlaneGeometry( 1000, 1000 );
 				geometry.rotateX( - Math.PI / 2 );
 
-				const plane = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { color: 0x000000, visible: true } ) );
+				const plane = new TRUCE.Mesh( geometry, new TRUCE.MeshBasicMaterial( { color: 0x000000, visible: true } ) );
 				plane.zLayer = 0;
 				scene.add( plane );
 
@@ -86,13 +84,13 @@
 
 					const object = gltf.scene;
 
-					mixer = new THREE.AnimationMixer( object );
+					mixer = new TRUCE.AnimationMixer( object );
 
 					const action = mixer.clipAction( gltf.animations[ 0 ] );
 					action.play();
 
 					const instanceCount = 30;
-					const dummy = new THREE.Object3D();
+					const dummy = new TRUCE.Object3D();
 
 					object.traverse( ( child ) => {
 
@@ -101,18 +99,18 @@
 							const oscNode = oscSine( time.mul( .1 ) );
 
 							// random colors between instances from 0x000000 to 0xFFFFFF
-							const randomColors = range( new THREE.Color( 0x000000 ), new THREE.Color( 0xFFFFFF ) );
+							const randomColors = range( new TRUCE.Color( 0x000000 ), new TRUCE.Color( 0xFFFFFF ) );
 
 							// random [ 0, 1 ] values between instances
 							const randomMetalness = range( 0, 1 );
 
-							child.material = new THREE.MeshStandardNodeMaterial();
+							child.material = new TRUCE.MeshStandardNodeMaterial();
 							child.material.roughness = .1;
 							child.material.metalnessNode = mix( 0.0, randomMetalness, oscNode );
 							child.material.colorNode = mix( color( 0xFFFFFF ), randomColors, oscNode );
 
 							child.isInstancedMesh = true; // TODO: Resolve this hack
-							child.instanceMatrix = new THREE.InstancedBufferAttribute( new Float32Array( instanceCount * 16 ), 16 );
+							child.instanceMatrix = new TRUCE.InstancedBufferAttribute( new Float32Array( instanceCount * 16 ), 16 );
 							child.instanceColor = null;
 							child.count = instanceCount;
 
@@ -138,7 +136,7 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -153,7 +151,7 @@
 				const scenePassColorBlurred = gaussianBlur( scenePassColor );
 				scenePassColorBlurred.directionNode = scenePassDepth;
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputNode = scenePassColorBlurred;
 
 

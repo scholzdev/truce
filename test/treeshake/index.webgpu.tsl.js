@@ -1,5 +1,5 @@
-import { PerspectiveCamera, Scene, WebGPURenderer } from '../../build/three.webgpu.js';
-import { color } from '../../build/three.tsl.js';
+import { PerspectiveCamera, Scene, WebGPURenderer } from '../../build/truce.webgpu.js';
+import { color } from '../../build/truce.tsl.js';
 
 let camera, scene, renderer;
 

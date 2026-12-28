@@ -1,22 +1,22 @@
 {
   "name": "truce",
   "version": "0.188.0",
-  "description": "Truce, a fork of three.js in which surfaces do not flicker through each other",
+  "description": "Truce, a 3D library in which surfaces do not flicker through each other",
   "type": "module",
-  "main": "./build/three.cjs",
-  "module": "./build/three.module.js",
+  "main": "./build/truce.cjs",
+  "module": "./build/truce.module.js",
   "exports": {
     ".": {
-      "import": "./build/three.module.js",
-      "require": "./build/three.cjs"
+      "import": "./build/truce.module.js",
+      "require": "./build/truce.cjs"
     },
     "./examples/fonts/*": "./examples/fonts/*",
     "./examples/jsm/*": "./examples/jsm/*",
     "./addons": "./examples/jsm/Addons.js",
     "./addons/*": "./examples/jsm/*",
     "./src/*": "./src/*",
-    "./webgpu": "./build/three.webgpu.js",
-    "./tsl": "./build/three.tsl.js"
+    "./webgpu": "./build/truce.webgpu.js",
+    "./tsl": "./build/truce.tsl.js"
   },
   "repository": {
     "type": "git",
@@ -72,8 +72,7 @@
     "make-tsl-reference": "node test/unit/tsl/make.js"
   },
   "keywords": [
-    "three",
-    "three.js",
+    "truce",
     "javascript",
     "3d",
     "virtual-reality",

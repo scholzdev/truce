@@ -25,7 +25,7 @@ import {
  * in the main build files.
  *
  * @hideconstructor
- * @three_import import { RectAreaLightTexturesLib } from 'truce/addons/lights/RectAreaLightTexturesLib.js';
+ * @truce_import import { RectAreaLightTexturesLib } from 'truce/addons/lights/RectAreaLightTexturesLib.js';
  */
 class RectAreaLightTexturesLib {
 

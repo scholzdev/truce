@@ -198,7 +198,7 @@ function invertConstantMatrixValues( values, size ) {
 		const matrix = new Matrix3().setFromArray( values );
 		if ( Math.abs( matrix.determinant() ) < MATRIX_INVERSE_EPSILON ) return null;
 		matrix.invert();
-		// Convert Three.js internal column-major storage back to row-major literal order.
+		// Convert Truce internal column-major storage back to row-major literal order.
 		return matrix.transpose().elements;
 
 	}
@@ -208,7 +208,7 @@ function invertConstantMatrixValues( values, size ) {
 		const matrix = new Matrix4().setFromArray( values );
 		if ( Math.abs( matrix.determinant() ) < MATRIX_INVERSE_EPSILON ) return null;
 		matrix.invert();
-		// Convert Three.js internal column-major storage back to row-major literal order.
+		// Convert Truce internal column-major storage back to row-major literal order.
 		return matrix.transpose().elements;
 
 	}

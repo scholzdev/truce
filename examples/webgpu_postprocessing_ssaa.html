@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - postprocessing ssaa</title>
+		<title>Truce webgpu - postprocessing ssaa</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - postprocessing ssaa">
+		<meta property="og:title" content="Truce webgpu - postprocessing ssaa">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_ssaa.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_ssaa.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>SSAA</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>SSAA</span>
 			</div>
 
 			<small>Unbiased Manual Supersampling Anti-Aliasing (SSAA) pass by <a href="https://ben3d.ca/" target="_blank" rel="noopener">Ben Houston</a>.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { ssaaPass } from 'truce/addons/tsl/display/SSAAPassNode.js';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -61,54 +59,54 @@
 				const width = window.innerWidth;
 				const height = window.innerHeight;
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				camera = new THREE.PerspectiveCamera( 65, width / height, 3, 10 );
+				camera = new TRUCE.PerspectiveCamera( 65, width / height, 3, 10 );
 				camera.position.z = 7;
 				camera.setViewOffset( width, height, params.viewOffsetX, 0, width, height );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const group = new THREE.Group();
+				const group = new TRUCE.Group();
 				group.zLayer = 0;
 				scene.add( group );
 
-				const light = new THREE.PointLight( 0xefffef, 500 );
+				const light = new TRUCE.PointLight( 0xefffef, 500 );
 				light.position.z = 10;
 				light.position.y = - 10;
 				light.position.x = - 10;
 				scene.add( light );
 
-				const light2 = new THREE.PointLight( 0xffefef, 500 );
+				const light2 = new TRUCE.PointLight( 0xffefef, 500 );
 				light2.position.z = 10;
 				light2.position.x = - 10;
 				light2.position.y = 10;
 				scene.add( light2 );
 
-				const light3 = new THREE.PointLight( 0xefefff, 500 );
+				const light3 = new TRUCE.PointLight( 0xefefff, 500 );
 				light3.position.z = 10;
 				light3.position.x = 10;
 				light3.position.y = - 10;
 				scene.add( light3 );
 
-				const light4 = new THREE.AmbientLight( 0xffffff, 0.2 );
+				const light4 = new TRUCE.AmbientLight( 0xffffff, 0.2 );
 				scene.add( light4 );
 
-				const geometry = new THREE.SphereGeometry( 3, 48, 24 );
-				const material = new THREE.MeshStandardMaterial();
+				const geometry = new TRUCE.SphereGeometry( 3, 48, 24 );
+				const material = new TRUCE.MeshStandardMaterial();
 
-				mesh = new THREE.InstancedMesh( geometry, material, 120 );
+				mesh = new TRUCE.InstancedMesh( geometry, material, 120 );
 
-				const dummy = new THREE.Mesh();
-				const color = new THREE.Color();
+				const dummy = new TRUCE.Mesh();
+				const color = new TRUCE.Color();
 
 				for ( let i = 0; i < mesh.count; i ++ ) {
 
@@ -134,7 +132,7 @@
 
 				// postprocessing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				ssaaRenderPass = ssaaPass( scene, camera );
 				const scenePassColor = ssaaRenderPass.getTextureNode();

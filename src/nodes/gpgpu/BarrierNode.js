@@ -48,7 +48,7 @@ class BarrierNode extends Node {
 
 		if ( shaderStage !== 'compute' ) {
 
-			throw new NodeError( `THREE.TSL: "${ barrierMethod }()" can't be used in the ${ shaderStage } stage, only in a compute shader.`, this.stackTrace );
+			throw new NodeError( `TRUCE.TSL: "${ barrierMethod }()" can't be used in the ${ shaderStage } stage, only in a compute shader.`, this.stackTrace );
 
 		}
 

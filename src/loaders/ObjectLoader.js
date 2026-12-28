@@ -79,7 +79,7 @@ const _customGeometries = {};
  */
 function get( dictionary, uuid, type, user ) {
 
-	if ( dictionary[ uuid ] === undefined ) throw new Error( `THREE.ObjectLoader: ${ user[ 0 ].toUpperCase() + user.slice( 1 ) } needs the ${ type } ${ uuid }, but it does not exist.` );
+	if ( dictionary[ uuid ] === undefined ) throw new Error( `TRUCE.ObjectLoader: ${ user[ 0 ].toUpperCase() + user.slice( 1 ) } needs the ${ type } ${ uuid }, but it does not exist.` );
 
 	return dictionary[ uuid ];
 
@@ -90,7 +90,7 @@ function get( dictionary, uuid, type, user ) {
  * The files are internally loaded via {@link FileLoader}.
  *
  * ```js
- * const loader = new THREE.ObjectLoader();
+ * const loader = new TRUCE.ObjectLoader();
  * const obj = await loader.loadAsync( 'models/json/example.json' );
  * scene.add( obj );
  *
@@ -216,7 +216,7 @@ class ObjectLoader extends Loader {
 
 		} catch ( e ) {
 
-			throw new Error( `THREE.ObjectLoader: Can't parse ${ url }. ${ e.message }` );
+			throw new Error( `TRUCE.ObjectLoader: Can't parse ${ url }. ${ e.message }` );
 
 		}
 
@@ -224,7 +224,7 @@ class ObjectLoader extends Loader {
 
 		if ( metadata === undefined || metadata.type === undefined || metadata.type.toLowerCase() === 'geometry' ) {
 
-			throw new Error( `THREE.ObjectLoader: Can't load ${ url }, because it does not contain an object.` );
+			throw new Error( `TRUCE.ObjectLoader: Can't load ${ url }, because it does not contain an object.` );
 
 		}
 
@@ -414,7 +414,7 @@ class ObjectLoader extends Loader {
 
 						} else {
 
-							throw new Error( `THREE.ObjectLoader: Unknown geometry type "${ data.type }". Call ObjectLoader.registerGeometry() before.` );
+							throw new Error( `TRUCE.ObjectLoader: Unknown geometry type "${ data.type }". Call ObjectLoader.registerGeometry() before.` );
 
 						}
 
@@ -510,7 +510,7 @@ class ObjectLoader extends Loader {
 				scope.manager.itemError( url );
 				scope.manager.itemEnd( url );
 
-				const error = new Error( `THREE.ObjectLoader: The image "${ url }" can't be loaded.` );
+				const error = new Error( `TRUCE.ObjectLoader: The image "${ url }" can't be loaded.` );
 
 				if ( onError ) onError( error );
 				else throwAsync( error );
@@ -717,7 +717,7 @@ class ObjectLoader extends Loader {
 
 			if ( typeof value === 'number' ) return value;
 
-			if ( type[ value ] === undefined ) throw new Error( `THREE.ObjectLoader: Unknown constant "${ value }" of a texture.` );
+			if ( type[ value ] === undefined ) throw new Error( `TRUCE.ObjectLoader: Unknown constant "${ value }" of a texture.` );
 
 			warn( 'ObjectLoader.parseTexture: Constant should be in numeric form.', value );
 
@@ -879,7 +879,7 @@ class ObjectLoader extends Loader {
 
 					} else {
 
-						throw new Error( `THREE.ObjectLoader: Unknown fog type "${ data.fog.type }".` );
+						throw new Error( `TRUCE.ObjectLoader: Unknown fog type "${ data.fog.type }".` );
 
 					}
 
@@ -1144,7 +1144,7 @@ class ObjectLoader extends Loader {
 
 			default:
 
-				throw new Error( `THREE.ObjectLoader: Unknown object type "${ data.type }".` );
+				throw new Error( `TRUCE.ObjectLoader: Unknown object type "${ data.type }".` );
 
 		}
 
@@ -1251,7 +1251,7 @@ class ObjectLoader extends Loader {
 				const level = levels[ l ];
 				const child = object.getObjectByProperty( 'uuid', level.object );
 
-				if ( child === undefined ) throw new Error( `THREE.ObjectLoader: A level of ${ name } is the object ${ level.object }, but it does not exist.` );
+				if ( child === undefined ) throw new Error( `TRUCE.ObjectLoader: A level of ${ name } is the object ${ level.object }, but it does not exist.` );
 
 				object.addLevel( child, level.distance, level.hysteresis );
 

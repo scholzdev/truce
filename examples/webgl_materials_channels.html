@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - channels</title>
+		<title>Truce webgl - materials - channels</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - channels">
+		<meta property="og:title" content="Truce webgl - materials - channels">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_channels.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_channels.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - <span id="description">Normal, Velocity, and Depth Materials</span><br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - <span id="description">Normal, Velocity, and Depth Materials</span><br/>
 			ninja head from <a href="https://web.archive.org/web/2024/https://gpuopen.com/archive/gamescgi/amd-gpu-meshmapper/" target="_blank" rel="noopener">AMD GPU MeshMapper</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -49,9 +47,9 @@
 			};
 
 			const sides = {
-				'front': THREE.FrontSide,
-				'back': THREE.BackSide,
-				'double': THREE.DoubleSide
+				'front': TRUCE.FrontSide,
+				'back': TRUCE.BackSide,
+				'double': TRUCE.DoubleSide
 			};
 
 			let cameraOrtho, cameraPerspective;
@@ -69,7 +67,7 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -77,15 +75,15 @@
 
 				//
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				const aspect = window.innerWidth / window.innerHeight;
-				cameraPerspective = new THREE.PerspectiveCamera( 45, aspect, 500, 3000 );
+				cameraPerspective = new TRUCE.PerspectiveCamera( 45, aspect, 500, 3000 );
 				cameraPerspective.position.z = 1500;
 				scene.add( cameraPerspective );
 
 				const height = 500;
-				cameraOrtho = new THREE.OrthographicCamera( - height * aspect, height * aspect, height, - height, 1000, 2500 );
+				cameraOrtho = new TRUCE.OrthographicCamera( - height * aspect, height * aspect, height, - height, 1000, 2500 );
 				cameraOrtho.position.z = 1500;
 				scene.add( cameraOrtho );
 
@@ -103,31 +101,31 @@
 
 				// lights
 
-				const ambientLight = new THREE.AmbientLight( 0xffffff, 0.3 );
+				const ambientLight = new TRUCE.AmbientLight( 0xffffff, 0.3 );
 				scene.add( ambientLight );
 
-				const pointLight = new THREE.PointLight( 0xff0000, 1.5, 0, 0 );
+				const pointLight = new TRUCE.PointLight( 0xff0000, 1.5, 0, 0 );
 				pointLight.position.z = 2500;
 				scene.add( pointLight );
 
-				const pointLight2 = new THREE.PointLight( 0xff6666, 3, 0, 0 );
+				const pointLight2 = new TRUCE.PointLight( 0xff6666, 3, 0, 0 );
 				camera.add( pointLight2 );
 
-				const pointLight3 = new THREE.PointLight( 0x0000ff, 1.5, 0, 0 );
+				const pointLight3 = new TRUCE.PointLight( 0x0000ff, 1.5, 0, 0 );
 				pointLight3.position.x = - 1000;
 				pointLight3.position.z = 1000;
 				scene.add( pointLight3 );
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 				const normalMap = textureLoader.load( 'models/obj/ninja/normal.png' );
 				const aoMap = textureLoader.load( 'models/obj/ninja/ao.jpg' );
 				const displacementMap = textureLoader.load( 'models/obj/ninja/displacement.jpg' );
 
 				// material
 
-				materialStandard = new THREE.MeshStandardMaterial( {
+				materialStandard = new TRUCE.MeshStandardMaterial( {
 					color: 0xffffff,
 
 					metalness: 0.5,
@@ -140,71 +138,71 @@
 					aoMap: aoMap,
 
 					normalMap: normalMap,
-					normalScale: new THREE.Vector2( 1, - 1 ),
+					normalScale: new TRUCE.Vector2( 1, - 1 ),
 
 					//flatShading: true,
 
-					side: THREE.DoubleSide
+					side: TRUCE.DoubleSide
 				} );
 
-				materialDepthBasic = new THREE.MeshDepthMaterial( {
-					depthPacking: THREE.BasicDepthPacking,
+				materialDepthBasic = new TRUCE.MeshDepthMaterial( {
+					depthPacking: TRUCE.BasicDepthPacking,
 
 					displacementMap: displacementMap,
 					displacementScale: SCALE,
 					displacementBias: BIAS,
 
-					side: THREE.DoubleSide
+					side: TRUCE.DoubleSide
 				} );
 
-				materialDepthRGBA = new THREE.MeshDepthMaterial( {
-					depthPacking: THREE.RGBADepthPacking,
+				materialDepthRGBA = new TRUCE.MeshDepthMaterial( {
+					depthPacking: TRUCE.RGBADepthPacking,
 
 					displacementMap: displacementMap,
 					displacementScale: SCALE,
 					displacementBias: BIAS,
 
-					side: THREE.DoubleSide
+					side: TRUCE.DoubleSide
 				} );
 
-				materialDepthRGB = new THREE.MeshDepthMaterial( {
-					depthPacking: THREE.RGBDepthPacking,
+				materialDepthRGB = new TRUCE.MeshDepthMaterial( {
+					depthPacking: TRUCE.RGBDepthPacking,
 
 					displacementMap: displacementMap,
 					displacementScale: SCALE,
 					displacementBias: BIAS,
 
-					side: THREE.DoubleSide
+					side: TRUCE.DoubleSide
 				} );
 
-				materialDepthRG = new THREE.MeshDepthMaterial( {
-					depthPacking: THREE.RGDepthPacking,
+				materialDepthRG = new TRUCE.MeshDepthMaterial( {
+					depthPacking: TRUCE.RGDepthPacking,
 
 					displacementMap: displacementMap,
 					displacementScale: SCALE,
 					displacementBias: BIAS,
 
-					side: THREE.DoubleSide
+					side: TRUCE.DoubleSide
 				} );
 
-				materialNormal = new THREE.MeshNormalMaterial( {
+				materialNormal = new TRUCE.MeshNormalMaterial( {
 					displacementMap: displacementMap,
 					displacementScale: SCALE,
 					displacementBias: BIAS,
 
 					normalMap: normalMap,
-					normalScale: new THREE.Vector2( 1, - 1 ),
+					normalScale: new TRUCE.Vector2( 1, - 1 ),
 
 					//flatShading: true,
 
-					side: THREE.DoubleSide
+					side: TRUCE.DoubleSide
 				} );
 
-				materialVelocity = new THREE.ShaderMaterial( {
-					uniforms: THREE.UniformsUtils.clone( VelocityShader.uniforms ),
+				materialVelocity = new TRUCE.ShaderMaterial( {
+					uniforms: TRUCE.UniformsUtils.clone( VelocityShader.uniforms ),
 					vertexShader: VelocityShader.vertexShader,
 					fragmentShader: VelocityShader.fragmentShader,
-					side: THREE.DoubleSide
+					side: TRUCE.DoubleSide
 				} );
 				materialVelocity.displacementMap = displacementMap; // required for defines
 				materialVelocity.uniforms.displacementMap.value = displacementMap;
@@ -219,9 +217,9 @@
 					const geometry = group.children[ 0 ].geometry;
 					geometry.center();
 
-					mesh = new THREE.Mesh( geometry, materialNormal );
+					mesh = new TRUCE.Mesh( geometry, materialNormal );
 					mesh.scale.multiplyScalar( 25 );
-					mesh.userData.matrixWorldPrevious = new THREE.Matrix4(); // for velocity
+					mesh.userData.matrixWorldPrevious = new TRUCE.Matrix4(); // for velocity
 					scene.add( mesh );
 
 				} );
@@ -296,9 +294,9 @@
 
 						switch ( params.side ) {
 
-							case 'front': material.side = THREE.FrontSide; break;
-							case 'back': material.side = THREE.BackSide; break;
-							case 'double': material.side = THREE.DoubleSide; break;
+							case 'front': material.side = TRUCE.FrontSide; break;
+							case 'back': material.side = TRUCE.BackSide; break;
+							case 'double': material.side = TRUCE.DoubleSide; break;
 
 						}
 

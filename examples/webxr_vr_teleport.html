@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js vr - teleport</title>
+		<title>Truce vr - teleport</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js vr - teleport">
+		<meta property="og:title" content="Truce vr - teleport">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webxr_vr_teleport.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webxr_vr_teleport.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> vr - teleport
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> vr - teleport
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { BoxLineGeometry } from 'truce/addons/geometries/BoxLineGeometry.js';
 			import { VRButton } from 'truce/addons/webxr/VRButton.js';
@@ -40,45 +38,45 @@
 			let room, marker, floor, baseReferenceSpace;
 
 			let INTERSECTION;
-			const tempMatrix = new THREE.Matrix4();
+			const tempMatrix = new TRUCE.Matrix4();
 
 			init();
 
 			function init() {
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x505050 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x505050 );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 10 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 10 );
 				camera.position.set( 0, 1, 3 );
 
-				room = new THREE.LineSegments(
+				room = new TRUCE.LineSegments(
 					new BoxLineGeometry( 6, 6, 6, 10, 10, 10 ).translate( 0, 3, 0 ),
-					new THREE.LineBasicMaterial( { color: 0xbcbcbc } )
+					new TRUCE.LineBasicMaterial( { color: 0xbcbcbc } )
 				);
 				scene.add( room );
 
-				scene.add( new THREE.HemisphereLight( 0xa5a5a5, 0x898989, 3 ) );
+				scene.add( new TRUCE.HemisphereLight( 0xa5a5a5, 0x898989, 3 ) );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				light.position.set( 1, 1, 1 ).normalize();
 				scene.add( light );
 
-				marker = new THREE.Mesh(
-					new THREE.CircleGeometry( 0.25, 32 ).rotateX( - Math.PI / 2 ),
-					new THREE.MeshBasicMaterial( { color: 0xbcbcbc } )
+				marker = new TRUCE.Mesh(
+					new TRUCE.CircleGeometry( 0.25, 32 ).rotateX( - Math.PI / 2 ),
+					new TRUCE.MeshBasicMaterial( { color: 0xbcbcbc } )
 				);
 				scene.add( marker );
 
-				floor = new THREE.Mesh(
-					new THREE.PlaneGeometry( 4.8, 4.8, 2, 2 ).rotateX( - Math.PI / 2 ),
-					new THREE.MeshBasicMaterial( { color: 0xbcbcbc, transparent: true, opacity: 0.25 } )
+				floor = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 4.8, 4.8, 2, 2 ).rotateX( - Math.PI / 2 ),
+					new TRUCE.MeshBasicMaterial( { color: 0xbcbcbc, transparent: true, opacity: 0.25 } )
 				);
 				scene.add( floor );
 
-				raycaster = new THREE.Raycaster();
+				raycaster = new TRUCE.Raycaster();
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -104,7 +102,7 @@
 					if ( INTERSECTION ) {
 
 						const offsetPosition = { x: - INTERSECTION.x, y: - INTERSECTION.y, z: - INTERSECTION.z, w: 1 };
-						const offsetRotation = new THREE.Quaternion();
+						const offsetRotation = new TRUCE.Quaternion();
 						const transform = new XRRigidTransform( offsetPosition, offsetRotation );
 						const teleportSpaceOffset = baseReferenceSpace.getOffsetReferenceSpace( transform );
 
@@ -173,19 +171,19 @@
 
 					case 'tracked-pointer':
 
-						geometry = new THREE.BufferGeometry();
-						geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( [ 0, 0, 0, 0, 0, - 1 ], 3 ) );
-						geometry.setAttribute( 'color', new THREE.Float32BufferAttribute( [ 0.5, 0.5, 0.5, 0, 0, 0 ], 3 ) );
+						geometry = new TRUCE.BufferGeometry();
+						geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( [ 0, 0, 0, 0, 0, - 1 ], 3 ) );
+						geometry.setAttribute( 'color', new TRUCE.Float32BufferAttribute( [ 0.5, 0.5, 0.5, 0, 0, 0 ], 3 ) );
 
-						material = new THREE.LineBasicMaterial( { vertexColors: true, blending: THREE.AdditiveBlending } );
+						material = new TRUCE.LineBasicMaterial( { vertexColors: true, blending: TRUCE.AdditiveBlending } );
 
-						return new THREE.Line( geometry, material );
+						return new TRUCE.Line( geometry, material );
 
 					case 'gaze':
 
-						geometry = new THREE.RingGeometry( 0.02, 0.04, 32 ).translate( 0, 0, - 1 );
-						material = new THREE.MeshBasicMaterial( { opacity: 0.5, transparent: true } );
-						return new THREE.Mesh( geometry, material );
+						geometry = new TRUCE.RingGeometry( 0.02, 0.04, 32 ).translate( 0, 0, - 1 );
+						material = new TRUCE.MeshBasicMaterial( { opacity: 0.5, transparent: true } );
+						return new TRUCE.Mesh( geometry, material );
 
 				}
 

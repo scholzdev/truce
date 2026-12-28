@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - alpha hash</title>
+		<title>Truce webgl - materials - alpha hash</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - alpha hash">
+		<meta property="og:title" content="Truce webgl - materials - alpha hash">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_alphahash.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_alphahash.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -22,7 +20,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -40,7 +38,7 @@
 			const amount = parseInt( window.location.search.slice( 1 ) ) || 3;
 			const count = Math.pow( amount, 3 );
 
-			const color = new THREE.Color();
+			const color = new TRUCE.Color();
 
 			const params = {
 				alpha: 0.5,
@@ -51,26 +49,26 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( amount, amount, amount );
 				camera.lookAt( 0, 0, 0 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const geometry = new THREE.IcosahedronGeometry( 0.5, 3 );
+				const geometry = new TRUCE.IcosahedronGeometry( 0.5, 3 );
 
-				material = new THREE.MeshStandardMaterial( {
+				material = new TRUCE.MeshStandardMaterial( {
 					color: 0xffffff,
 					alphaHash: params.alphaHash,
 					opacity: params.alpha
 				} );
 
-				mesh = new THREE.InstancedMesh( geometry, material, count );
+				mesh = new TRUCE.InstancedMesh( geometry, material, count );
 
 				let i = 0;
 				const offset = ( amount - 1 ) / 2;
 
-				const matrix = new THREE.Matrix4();
+				const matrix = new TRUCE.Matrix4();
 
 				for ( let x = 0; x < amount; x ++ ) {
 
@@ -95,7 +93,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -104,7 +102,7 @@
 				//
 
 				const environment = new RoomEnvironment();
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
 				scene.environment = pmremGenerator.fromScene( environment, 0.04 ).texture;
 				environment.dispose();

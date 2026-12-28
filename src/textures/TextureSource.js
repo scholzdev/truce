@@ -218,7 +218,7 @@ function serializeImage( image ) {
 
 		} else {
 
-			throw new Error( 'THREE.TextureSource: The image of a texture can\'t be saved, because it has no data. Only images, canvases, image bitmaps and data textures can be saved.' );
+			throw new Error( 'TRUCE.TextureSource: The image of a texture can\'t be saved, because it has no data. Only images, canvases, image bitmaps and data textures can be saved.' );
 
 		}
 
@@ -239,7 +239,7 @@ class Source extends TextureSource {
 	 */
 	constructor( data = null ) {
 
-		warnOnce( 'Source: "Source" has been renamed to "TextureSource". Please update your code to use "THREE.TextureSource" instead.' ); // @deprecated, r186
+		warnOnce( 'Source: "Source" has been renamed to "TextureSource". Please update your code to use "TRUCE.TextureSource" instead.' ); // @deprecated, r186
 
 		super( data );
 

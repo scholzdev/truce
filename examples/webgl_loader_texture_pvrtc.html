@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - compressed textures</title>
+		<title>Truce webgl - materials - compressed textures</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - compressed textures">
+		<meta property="og:title" content="Truce webgl - materials - compressed textures">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_texture_pvrtc.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_texture_pvrtc.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl - PVR compressed textures
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl - PVR compressed textures
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { PVRLoader } from 'truce/addons/loaders/PVRLoader.js';
 
@@ -38,32 +36,32 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 2000 );
 				camera.position.z = 1000;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const geometry = new THREE.BoxGeometry( 200, 200, 200 );
+				const geometry = new TRUCE.BoxGeometry( 200, 200, 200 );
 
 				//
 
 				const onCube1Loaded = function ( texture ) {
 
-					texture.magFilter = THREE.LinearFilter;
-					texture.minFilter = THREE.LinearFilter;
-					texture.mapping = THREE.CubeReflectionMapping;
-					texture.colorSpace = THREE.SRGBColorSpace;
+					texture.magFilter = TRUCE.LinearFilter;
+					texture.minFilter = TRUCE.LinearFilter;
+					texture.mapping = TRUCE.CubeReflectionMapping;
+					texture.colorSpace = TRUCE.SRGBColorSpace;
 					material6.needsUpdate = true;
 
 				};
 
 				const onCube2Loaded = function ( texture ) {
 
-					texture.magFilter = THREE.LinearFilter;
+					texture.magFilter = TRUCE.LinearFilter;
 					// texture.minFilter = LinearMipmapNearestFilter;
-					texture.minFilter = THREE.LinearFilter;
-					texture.mapping = THREE.CubeReflectionMapping;
-					texture.colorSpace = THREE.SRGBColorSpace;
+					texture.minFilter = TRUCE.LinearFilter;
+					texture.mapping = TRUCE.CubeReflectionMapping;
+					texture.colorSpace = TRUCE.SRGBColorSpace;
 					material8.needsUpdate = true;
 
 				};
@@ -90,71 +88,71 @@
 				disturb_4bpp_rgb_v3.minFilter =
 				disturb_4bpp_rgb_v3.magFilter =
 				flare_2bpp_rgba.minFilter =
-				flare_2bpp_rgba.magFilter = THREE.LinearFilter;
+				flare_2bpp_rgba.magFilter = TRUCE.LinearFilter;
 
 				disturb_2bpp_rgb.colorSpace =
 				flare_4bpp_rgba.colorSpace =
 				disturb_4bpp_rgb.colorSpace =
 				disturb_4bpp_rgb_v3.colorSpace =
-				flare_2bpp_rgba.colorSpace = THREE.SRGBColorSpace;
+				flare_2bpp_rgba.colorSpace = TRUCE.SRGBColorSpace;
 
-				const material1 = new THREE.MeshBasicMaterial( { map: disturb_4bpp_rgb } );
-				const material2 = new THREE.MeshBasicMaterial( { map: disturb_4bpp_rgb_mips } );
-				const material3 = new THREE.MeshBasicMaterial( { map: disturb_2bpp_rgb } );
-				const material4 = new THREE.MeshBasicMaterial( { map: flare_4bpp_rgba, side: THREE.DoubleSide, depthTest: false, transparent: true } );
-				const material5 = new THREE.MeshBasicMaterial( { map: flare_2bpp_rgba, side: THREE.DoubleSide, depthTest: false, transparent: true } );
-				const material6 = new THREE.MeshBasicMaterial( { envMap: park3_cube_nomip_4bpp_rgb } );
-				const material8 = new THREE.MeshBasicMaterial( { envMap: park3_cube_mip_2bpp_rgb_v3 } );
+				const material1 = new TRUCE.MeshBasicMaterial( { map: disturb_4bpp_rgb } );
+				const material2 = new TRUCE.MeshBasicMaterial( { map: disturb_4bpp_rgb_mips } );
+				const material3 = new TRUCE.MeshBasicMaterial( { map: disturb_2bpp_rgb } );
+				const material4 = new TRUCE.MeshBasicMaterial( { map: flare_4bpp_rgba, side: TRUCE.DoubleSide, depthTest: false, transparent: true } );
+				const material5 = new TRUCE.MeshBasicMaterial( { map: flare_2bpp_rgba, side: TRUCE.DoubleSide, depthTest: false, transparent: true } );
+				const material6 = new TRUCE.MeshBasicMaterial( { envMap: park3_cube_nomip_4bpp_rgb } );
+				const material8 = new TRUCE.MeshBasicMaterial( { envMap: park3_cube_mip_2bpp_rgb_v3 } );
 
-				const material7 = new THREE.MeshBasicMaterial( { map: disturb_4bpp_rgb_v3 } );
+				const material7 = new TRUCE.MeshBasicMaterial( { map: disturb_4bpp_rgb_v3 } );
 
 				//
 
-				let mesh = new THREE.Mesh( geometry, material1 );
+				let mesh = new TRUCE.Mesh( geometry, material1 );
 				mesh.position.x = - 500;
 				mesh.position.y = 200;
 				scene.add( mesh );
 				meshes.push( mesh );
 
-				mesh = new THREE.Mesh( geometry, material2 );
+				mesh = new TRUCE.Mesh( geometry, material2 );
 				mesh.position.x = - 166;
 				mesh.position.y = 200;
 				scene.add( mesh );
 				meshes.push( mesh );
 
-				mesh = new THREE.Mesh( geometry, material3 );
+				mesh = new TRUCE.Mesh( geometry, material3 );
 				mesh.position.x = 166;
 				mesh.position.y = 200;
 				scene.add( mesh );
 				meshes.push( mesh );
 
-				mesh = new THREE.Mesh( geometry, material7 );
+				mesh = new TRUCE.Mesh( geometry, material7 );
 				mesh.position.x = 500;
 				mesh.position.y = 200;
 				scene.add( mesh );
 				meshes.push( mesh );
 
-				mesh = new THREE.Mesh( geometry, material4 );
+				mesh = new TRUCE.Mesh( geometry, material4 );
 				mesh.position.x = - 500;
 				mesh.position.y = - 200;
 				scene.add( mesh );
 				meshes.push( mesh );
 
-				mesh = new THREE.Mesh( geometry, material5 );
+				mesh = new TRUCE.Mesh( geometry, material5 );
 				mesh.position.x = - 166;
 				mesh.position.y = - 200;
 				scene.add( mesh );
 				meshes.push( mesh );
 
-				const torus = new THREE.TorusGeometry( 100, 50, 32, 24 );
+				const torus = new TRUCE.TorusGeometry( 100, 50, 32, 24 );
 
-				mesh = new THREE.Mesh( torus, material6 );
+				mesh = new TRUCE.Mesh( torus, material6 );
 				mesh.position.x = 166;
 				mesh.position.y = - 200;
 				scene.add( mesh );
 				meshes.push( mesh );
 
-				mesh = new THREE.Mesh( torus, material8 );
+				mesh = new TRUCE.Mesh( torus, material8 );
 				mesh.position.x = 500;
 				mesh.position.y = - 200;
 				scene.add( mesh );
@@ -162,7 +160,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

@@ -134,7 +134,7 @@ class USDNode {
  * const arraybuffer = await exporter.parseAsync( scene );
  * ```
  *
- * @three_import import { USDZExporter } from 'truce/addons/exporters/USDZExporter.js';
+ * @truce_import import { USDZExporter } from 'truce/addons/exporters/USDZExporter.js';
  */
 class USDZExporter {
 
@@ -287,7 +287,7 @@ class USDZExporter {
 				if ( this.textureUtils === null ) {
 
 					throw new Error(
-						'THREE.USDZExporter: setTextureUtils() must be called to process compressed textures.'
+						'TRUCE.USDZExporter: setTextureUtils() must be called to process compressed textures.'
 					);
 
 				} else {
@@ -427,7 +427,7 @@ function imageToCanvas( image, flipY, maxTextureSize ) {
 	} else {
 
 		throw new Error(
-			'THREE.USDZExporter: No valid image data found. Unable to process texture.'
+			'TRUCE.USDZExporter: No valid image data found. Unable to process texture.'
 		);
 
 	}
@@ -451,7 +451,7 @@ function buildHeader( timeRange = null ) {
 	return `#usda 1.0
 (
 	customLayerData = {
-		string creator = "Three.js USDZExporter"
+		string creator = "Truce USDZExporter"
 	}
 	defaultPrim = "Root"
 	metersPerUnit = 1
@@ -535,7 +535,7 @@ function buildQuaternionTimeSamples( track, fps ) {
 	const values = track.values;
 	const samples = [];
 
-	// three.js quaternion order: (x, y, z, w); USD quatf order: (w, x, y, z)
+	// Truce quaternion order: (x, y, z, w); USD quatf order: (w, x, y, z)
 	for ( let i = 0; i < times.length; i ++ ) {
 
 		const o = i * 4;
@@ -578,7 +578,7 @@ function buildNode( object, parentNode, materials, usedNames, files, options ) {
 
 			if ( ! material.isMeshStandardMaterial ) {
 
-				console.warn( 'THREE.USDZExporter: Use MeshStandardMaterial for best results.' );
+				console.warn( 'TRUCE.USDZExporter: Use MeshStandardMaterial for best results.' );
 
 			}
 
@@ -710,7 +710,7 @@ function buildXform( object, usedNames, options ) {
 	if ( object.matrix.determinant() < 0 ) {
 
 		console.warn(
-			'THREE.USDZExporter: USDZ does not support negative scales',
+			'TRUCE.USDZExporter: USDZ does not support negative scales',
 			object
 		);
 
@@ -1123,7 +1123,7 @@ function buildMaterial( material, textures, quickLookCompatible = false ) {
 	if ( material.side === DoubleSide ) {
 
 		console.warn(
-			'THREE.USDZExporter: USDZ does not support double sided materials',
+			'TRUCE.USDZExporter: USDZ does not support double sided materials',
 			material
 		);
 
@@ -1401,7 +1401,7 @@ function buildCamera( camera, usedNames, options ) {
 	if ( camera.matrix.determinant() < 0 ) {
 
 		console.warn(
-			'THREE.USDZExporter: USDZ does not support negative scales',
+			'TRUCE.USDZExporter: USDZ does not support negative scales',
 			camera
 		);
 
@@ -1459,7 +1459,7 @@ function buildCamera( camera, usedNames, options ) {
 	} else {
 
 		console.warn(
-			'THREE.USDZExporter: USDZ does not support the given camera type',
+			'TRUCE.USDZExporter: USDZ does not support the given camera type',
 			camera
 		);
 

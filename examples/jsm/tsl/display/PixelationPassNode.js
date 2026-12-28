@@ -9,7 +9,7 @@ import { nodeObject, Fn, float, uv, vec2, vec3, clamp, floor, dot, smoothstep, I
  * are scaled down by {@link PixelationPassNode#pixelSize}.
  *
  * @augments PassNode
- * @three_import import { pixelationPass } from 'truce/addons/tsl/display/PixelationPassNode.js';
+ * @truce_import import { pixelationPass } from 'truce/addons/tsl/display/PixelationPassNode.js';
  */
 class PixelationPassNode extends PassNode {
 

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - morph face targets</title>
+		<title>Truce webgpu - morph face targets</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - morph face targets">
+		<meta property="og:title" content="Truce webgpu - morph face targets">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_morphtargets_face.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_morphtargets_face.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -18,16 +16,16 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgpu - morph face targets<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgpu - morph face targets<br/>
 			model by <a href="https://www.bannaflak.com/face-cap" target="_blank" rel="noopener">Face Cap</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
@@ -52,28 +50,28 @@
 
 				let mixer;
 
-				const timer = new THREE.Timer();
+				const timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				const camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 20 );
+				const camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 20 );
 				camera.position.set( - 1.8, 0.8, 3 );
 
-				const scene = new THREE.Scene();
+				const scene = new TRUCE.Scene();
 
-				const renderer = new THREE.WebGPURenderer( { antialias: true } );
+				const renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
 				await renderer.init();
 
 				const environment = new RoomEnvironment();
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
-				scene.background = new THREE.Color( 0x666666 );
+				scene.background = new TRUCE.Color( 0x666666 );
 				scene.environment = pmremGenerator.fromScene( environment, 0.04 ).texture;
 
 				const ktx2Loader = await new KTX2Loader()
@@ -89,7 +87,7 @@
 						mesh.zLayer = 0;
 						scene.add( mesh );
 
-						mixer = new THREE.AnimationMixer( mesh );
+						mixer = new TRUCE.AnimationMixer( mesh );
 
 						mixer.clipAction( gltf.animations[ 0 ] ).play();
 
@@ -110,7 +108,7 @@
 
 					} );
 
-				scene.background = new THREE.Color( 0x666666 );
+				scene.background = new TRUCE.Color( 0x666666 );
 
 				const controls = new OrbitControls( camera, renderer.domElement );
 				controls.enableDamping = true;

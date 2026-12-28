@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - SSGI Ball Pool</title>
+		<title>Truce webgpu - SSGI Ball Pool</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - SSGI Ball Pool">
+		<meta property="og:title" content="Truce webgpu - SSGI Ball Pool">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_ssgi_ballpool.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_ssgi_ballpool.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			canvas {
@@ -18,10 +16,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>SSGI Ball Pool</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>SSGI Ball Pool</span>
 			</div>
 
 			<small>Real-time indirect illumination with interactive physics ball pool.</small>
@@ -30,9 +28,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -40,7 +38,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, mrt, normalView, velocity, velocityViewZ, vec3, vec4, packNormalToRGB, unpackRGBToNormal, sample, screenUV, rtt, builtinIndirectDiffuseContext } from 'truce/tsl';
 			import { ssgi } from 'truce/addons/tsl/display/SSGINode.js';
 			import { temporalDenoise } from 'truce/addons/tsl/display/DenoiseNode.js';
@@ -69,40 +67,40 @@
 			let wallMeshes = [];
 			const boxSize = { w: 8, h: BOX_HEIGHT, d: BOX_DEPTH };
 
-			const whiteMaterial = new THREE.MeshPhysicalMaterial( {
+			const whiteMaterial = new TRUCE.MeshPhysicalMaterial( {
 				color: 0xeeeeee,
 				roughness: 0.7,
 				metalness: 0.0
 			} );
 
-			const redMaterial = new THREE.MeshPhysicalMaterial( {
+			const redMaterial = new TRUCE.MeshPhysicalMaterial( {
 				color: 0xff2222,
 				roughness: 0.7,
 				metalness: 0.0
 			} );
 
-			const greenMaterial = new THREE.MeshPhysicalMaterial( {
+			const greenMaterial = new TRUCE.MeshPhysicalMaterial( {
 				color: 0x22ff22,
 				roughness: 0.7,
 				metalness: 0.0
 			} );
 
-			const ballGeometry = new THREE.SphereGeometry( BALL_RADIUS, 32, 16 );
+			const ballGeometry = new TRUCE.SphereGeometry( BALL_RADIUS, 32, 16 );
 
-			const ballMaterial = new THREE.MeshPhysicalMaterial( {
+			const ballMaterial = new TRUCE.MeshPhysicalMaterial( {
 				roughness: 0.3,
 				metalness: 0.1
 			} );
 
-			const mouseRayOrigin = new THREE.Vector3();
-			const mouseRayDir = new THREE.Vector3();
+			const mouseRayOrigin = new TRUCE.Vector3();
+			const mouseRayDir = new TRUCE.Vector3();
 			let mouseMoving = false;
 			let mouseStopTimer = 0;
 			let pointerDown = false;
 			const activePointers = new Set();
-			const mouseLightTarget = new THREE.Vector3( 0, BOX_HEIGHT / 2, BOX_DEPTH / 2 );
-			const mouseRayOriginTarget = new THREE.Vector3();
-			const mouseRayDirTarget = new THREE.Vector3();
+			const mouseLightTarget = new TRUCE.Vector3( 0, BOX_HEIGHT / 2, BOX_DEPTH / 2 );
+			const mouseRayOriginTarget = new TRUCE.Vector3();
+			const mouseRayDirTarget = new TRUCE.Vector3();
 
 			init();
 
@@ -110,14 +108,14 @@
 
 				physics = await RapierPhysics();
 
-				camera = new THREE.PerspectiveCamera( CAM_FOV, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( CAM_FOV, window.innerWidth / window.innerHeight, 0.1, 100 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				renderer = new THREE.WebGPURenderer( { antialias: false } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: false } );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 0.5;
 				renderer.shadowMap.enabled = true;
 				renderer.inspector = new Inspector();
@@ -125,13 +123,13 @@
 
 				//
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				// The execution order for this pipeline is: Pre-Pass -> SSGI -> Denoise -> Beauty -> TRAA
 
 				// pre-pass: provides the data SSGI needs
 
-				const prePass = pass( scene, camera, { type: THREE.UnsignedByteType } ); // 8-bit normals
+				const prePass = pass( scene, camera, { type: TRUCE.UnsignedByteType } ); // 8-bit normals
 				prePass.setMRT( mrt( {
 					output: packNormalToRGB( normalView ), // the normals take the color attachment, so the pre-pass does not compute lighting
 					velocity: vec3( velocity, velocityViewZ )
@@ -141,7 +139,7 @@
 				const passNormal = prePass.getTextureNode();
 				const passVelocity = prePass.getTextureNode( 'velocity' );
 
-				prePass.getTexture( 'velocity' ).type = THREE.HalfFloatType; // the other attachments copy the output's 8-bit type, but velocity needs half floats
+				prePass.getTexture( 'velocity' ).type = TRUCE.HalfFloatType; // the other attachments copy the output's 8-bit type, but velocity needs half floats
 
 				const sceneNormal = sample( ( uv ) => {
 
@@ -180,7 +178,7 @@
 
 				// light
 
-				mouseLight = new THREE.PointLight( 0xffffff, 80 );
+				mouseLight = new TRUCE.PointLight( 0xffffff, 80 );
 				mouseLight.position.set( 0, BOX_HEIGHT / 2, BOX_DEPTH / 2 );
 				mouseLight.castShadow = true;
 				mouseLight.shadow.mapSize.set( 1024, 1024 );
@@ -189,8 +187,8 @@
 
 				//
 
-				raycaster = new THREE.Raycaster();
-				pointer = new THREE.Vector2();
+				raycaster = new TRUCE.Raycaster();
+				pointer = new TRUCE.Vector2();
 
 				rebuildScene();
 
@@ -207,7 +205,7 @@
 			function getBoxWidth() {
 
 				const aspect = window.innerWidth / window.innerHeight;
-				const vFov = THREE.MathUtils.degToRad( CAM_FOV / 2 );
+				const vFov = TRUCE.MathUtils.degToRad( CAM_FOV / 2 );
 				const dist = ( BOX_HEIGHT / 2 ) / Math.tan( vFov );
 				return Math.tan( vFov ) * aspect * dist * 2;
 
@@ -269,8 +267,8 @@
 
 				for ( const w of walls ) {
 
-					const geo = new THREE.BoxGeometry( w.size[ 0 ], w.size[ 1 ], w.size[ 2 ] );
-					const mesh = new THREE.Mesh( geo, w.mat );
+					const geo = new TRUCE.BoxGeometry( w.size[ 0 ], w.size[ 1 ], w.size[ 2 ] );
+					const mesh = new TRUCE.Mesh( geo, w.mat );
 					mesh.position.set( ...w.pos );
 					mesh.receiveShadow = true;
 					wallMeshes.push( mesh );
@@ -290,7 +288,7 @@
 
 			function createBalls() {
 
-				ballsMesh = new THREE.InstancedMesh( ballGeometry, ballMaterial, ballCount );
+				ballsMesh = new TRUCE.InstancedMesh( ballGeometry, ballMaterial, ballCount );
 				ballsMesh.castShadow = true;
 				ballsMesh.receiveShadow = true;
 				ballsMesh.zLayer = 0;
@@ -301,8 +299,8 @@
 					0x44ffff, 0xffff44, 0xff8844, 0x8844ff, 0x44ff88
 				];
 
-				const color = new THREE.Color();
-				const matrix = new THREE.Matrix4();
+				const color = new TRUCE.Color();
+				const matrix = new TRUCE.Matrix4();
 				const hw = boxSize.w / 2 - BALL_RADIUS - 0.1;
 				const hd = boxSize.d / 2 - BALL_RADIUS - 0.1;
 
@@ -368,8 +366,8 @@
 				clearTimeout( mouseStopTimer );
 				mouseStopTimer = setTimeout( () => mouseMoving = false, 50 );
 
-				const frontPlane = new THREE.Plane( new THREE.Vector3( 0, 0, 1 ), - boxSize.d / 2 );
-				const hit = new THREE.Vector3();
+				const frontPlane = new TRUCE.Plane( new TRUCE.Vector3( 0, 0, 1 ), - boxSize.d / 2 );
+				const hit = new TRUCE.Vector3();
 				if ( raycaster.ray.intersectPlane( frontPlane, hit ) ) {
 
 					mouseLightTarget.copy( hit );
@@ -383,7 +381,7 @@
 				const hw = boxSize.w / 2 - BALL_RADIUS - 0.1;
 				const hd = boxSize.d / 2 - BALL_RADIUS - 0.1;
 				const count = 5;
-				const position = new THREE.Vector3();
+				const position = new TRUCE.Vector3();
 
 				for ( let i = 0; i < count; i ++ ) {
 
@@ -404,7 +402,7 @@
 
 			function fitCameraToBox() {
 
-				const vFov = THREE.MathUtils.degToRad( CAM_FOV / 2 );
+				const vFov = TRUCE.MathUtils.degToRad( CAM_FOV / 2 );
 				const dist = ( boxSize.h / 2 ) / Math.tan( vFov );
 
 				camera.aspect = window.innerWidth / window.innerHeight;
@@ -421,8 +419,8 @@
 
 			}
 
-			const timer = new THREE.Timer();
-			const _matrix = new THREE.Matrix4();
+			const timer = new TRUCE.Timer();
+			const _matrix = new TRUCE.Matrix4();
 
 			function animate() {
 
@@ -444,16 +442,16 @@
 
 					const pushRadius = 1.5;
 					const pushStrength = 15;
-					const _closest = new THREE.Vector3();
-					const _ballPos = new THREE.Vector3();
-					const _pushDir = new THREE.Vector3();
+					const _closest = new TRUCE.Vector3();
+					const _ballPos = new TRUCE.Vector3();
+					const _pushDir = new TRUCE.Vector3();
 
 					for ( let i = 0; i < ballCount; i ++ ) {
 
 						ballsMesh.getMatrixAt( i, _matrix );
 						_ballPos.setFromMatrixPosition( _matrix );
 
-						const ray = new THREE.Ray( mouseRayOrigin, mouseRayDir );
+						const ray = new TRUCE.Ray( mouseRayOrigin, mouseRayDir );
 						ray.closestPointToPoint( _ballPos, _closest );
 
 						const dist = _closest.distanceTo( _ballPos );

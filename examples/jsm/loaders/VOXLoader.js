@@ -91,14 +91,14 @@ function decodeRotation( byte ) {
 	r[ 1 ][ index2 ] = sign2;
 	r[ 2 ][ index3 ] = sign3;
 
-	// Convert from VOX coordinate system (Z-up) to Three.js (Y-up)
+	// Convert from VOX coordinate system (Z-up) to Truce (Y-up)
 	// VOX: X-right, Y-forward, Z-up
-	// Three.js: X-right, Y-up, Z-backward
+	// Truce: X-right, Y-up, Z-backward
 	// Transformation: x' = x, y' = z, z' = -y
 	//
-	// To convert rotation matrix R_vox to R_three:
-	// R_three = C * R_vox * C^-1
-	// where C converts VOX coords to Three.js coords
+	// To convert rotation matrix R_vox to R_truce:
+	// R_truce = C * R_vox * C^-1
+	// where C converts VOX coords to Truce coords
 
 	// Apply coordinate change: swap Y and Z, negate new Z
 	// This is equivalent to: C * R * C^-1
@@ -114,7 +114,7 @@ function decodeRotation( byte ) {
 
 }
 
-// Apply VOX transform to a Three.js object
+// Apply VOX transform to a Truce object
 function applyTransform( object, node ) {
 
 	if ( node.attributes._name ) {
@@ -135,7 +135,7 @@ function applyTransform( object, node ) {
 
 		if ( frame.translation ) {
 
-			// VOX uses Z-up, Three.js uses Y-up
+			// VOX uses Z-up, Truce uses Y-up
 			object.position.set(
 				frame.translation.x,
 				frame.translation.z,
@@ -148,7 +148,7 @@ function applyTransform( object, node ) {
 
 }
 
-// Recursively build Three.js object graph from VOX nodes
+// Recursively build Truce object graph from VOX nodes
 function buildObject( nodeId, nodes, chunks ) {
 
 	const node = nodes[ nodeId ];
@@ -239,7 +239,7 @@ function buildObject( nodeId, nodes, chunks ) {
  * scene.add( result.scene.children[ 0 ] );
  * ```
  * @augments Loader
- * @three_import import { VOXLoader } from 'truce/addons/loaders/VOXLoader.js';
+ * @truce_import import { VOXLoader } from 'truce/addons/loaders/VOXLoader.js';
  */
 class VOXLoader extends Loader {
 
@@ -304,14 +304,14 @@ class VOXLoader extends Loader {
 
 		if ( id !== 542658390 ) {
 
-			console.error( 'THREE.VOXLoader: Invalid VOX file.' );
+			console.error( 'TRUCE.VOXLoader: Invalid VOX file.' );
 			return;
 
 		}
 
 		if ( version !== 150 && version !== 200 ) {
 
-			console.error( 'THREE.VOXLoader: Invalid VOX file. Unsupported version:', version );
+			console.error( 'TRUCE.VOXLoader: Invalid VOX file. Unsupported version:', version );
 			return;
 
 		}
@@ -523,7 +523,7 @@ class VOXLoader extends Loader {
 
 		}
 
-		// Build Three.js scene graph from nodes
+		// Build Truce scene graph from nodes
 		let scene = null;
 
 		if ( Object.keys( nodes ).length > 0 ) {
@@ -551,7 +551,7 @@ class VOXLoader extends Loader {
 
 					if ( ! warned ) {
 
-						console.warn( 'THREE.VOXLoader: Accessing result as an array is deprecated. Use result.chunks[] instead.' );
+						console.warn( 'TRUCE.VOXLoader: Accessing result as an array is deprecated. Use result.chunks[] instead.' );
 						warned = true;
 
 					}
@@ -565,7 +565,7 @@ class VOXLoader extends Loader {
 
 					if ( ! warned ) {
 
-						console.warn( 'THREE.VOXLoader: Accessing result as an array is deprecated. Use result.chunks instead.' );
+						console.warn( 'TRUCE.VOXLoader: Accessing result as an array is deprecated. Use result.chunks instead.' );
 						warned = true;
 
 					}
@@ -579,7 +579,7 @@ class VOXLoader extends Loader {
 
 					if ( ! warned ) {
 
-						console.warn( 'THREE.VOXLoader: Iterating result as an array is deprecated. Use result.chunks instead.' );
+						console.warn( 'TRUCE.VOXLoader: Iterating result as an array is deprecated. Use result.chunks instead.' );
 						warned = true;
 
 					}
@@ -761,18 +761,18 @@ function buildMesh( chunk ) {
 
 						_color.setRGB( r, g, b, SRGBColorSpace );
 
-						// Convert VOX coords to Three.js coords (Y-up)
-						// VOX: X right, Y forward, Z up -> Three.js: X right, Y up, Z back
-						const toThree = ( p ) => [
+						// Convert VOX coords to Truce coords (Y-up)
+						// VOX: X right, Y forward, Z up -> Truce: X right, Y up, Z back
+						const toTruce = ( p ) => [
 							p[ 0 ] - sx / 2,
 							p[ 2 ] - sz / 2,
 							- p[ 1 ] + sy / 2
 						];
 
-						const v0 = toThree( pos );
-						const v1 = toThree( [ pos[ 0 ] + du[ 0 ], pos[ 1 ] + du[ 1 ], pos[ 2 ] + du[ 2 ] ] );
-						const v2 = toThree( [ pos[ 0 ] + du[ 0 ] + dv[ 0 ], pos[ 1 ] + du[ 1 ] + dv[ 1 ], pos[ 2 ] + du[ 2 ] + dv[ 2 ] ] );
-						const v3 = toThree( [ pos[ 0 ] + dv[ 0 ], pos[ 1 ] + dv[ 1 ], pos[ 2 ] + dv[ 2 ] ] );
+						const v0 = toTruce( pos );
+						const v1 = toTruce( [ pos[ 0 ] + du[ 0 ], pos[ 1 ] + du[ 1 ], pos[ 2 ] + du[ 2 ] ] );
+						const v2 = toTruce( [ pos[ 0 ] + du[ 0 ] + dv[ 0 ], pos[ 1 ] + du[ 1 ] + dv[ 1 ], pos[ 2 ] + du[ 2 ] + dv[ 2 ] ] );
+						const v3 = toTruce( [ pos[ 0 ] + dv[ 0 ], pos[ 1 ] + dv[ 1 ], pos[ 2 ] + dv[ 2 ] ] );
 
 						const idx = vertices.length / 3;
 

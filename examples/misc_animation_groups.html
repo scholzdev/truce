@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - animation - groups</title>
+		<title>Truce webgl - animation - groups</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - animation - groups">
+		<meta property="og:title" content="Truce webgl - animation - groups">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/misc_animation_groups.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/misc_animation_groups.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - animation - groups
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - animation - groups
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -38,22 +36,22 @@
 
 			function init() {
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				//
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 1000 );
 				camera.position.set( 50, 50, 100 );
 				camera.lookAt( scene.position );
 
 				// all objects of this animation group share a common animation state
 
-				const animationGroup = new THREE.AnimationObjectGroup();
+				const animationGroup = new TRUCE.AnimationObjectGroup();
 
 				//
 
-				const geometry = new THREE.BoxGeometry( 5, 5, 5 );
-				const material = new THREE.MeshBasicMaterial( { transparent: true } );
+				const geometry = new TRUCE.BoxGeometry( 5, 5, 5 );
+				const material = new TRUCE.MeshBasicMaterial( { transparent: true } );
 
 				//
 
@@ -61,7 +59,7 @@
 
 					for ( let j = 0; j < 5; j ++ ) {
 
-						const mesh = new THREE.Mesh( geometry, material );
+						const mesh = new TRUCE.Mesh( geometry, material );
 
 						mesh.position.x = 32 - ( 16 * i );
 						mesh.position.y = 0;
@@ -76,28 +74,28 @@
 
 				// create some keyframe tracks
 
-				const xAxis = new THREE.Vector3( 1, 0, 0 );
-				const qInitial = new THREE.Quaternion().setFromAxisAngle( xAxis, 0 );
-				const qFinal = new THREE.Quaternion().setFromAxisAngle( xAxis, Math.PI );
-				const quaternionKF = new THREE.QuaternionKeyframeTrack( '.quaternion', [ 0, 1, 2 ], [ qInitial.x, qInitial.y, qInitial.z, qInitial.w, qFinal.x, qFinal.y, qFinal.z, qFinal.w, qInitial.x, qInitial.y, qInitial.z, qInitial.w ] );
+				const xAxis = new TRUCE.Vector3( 1, 0, 0 );
+				const qInitial = new TRUCE.Quaternion().setFromAxisAngle( xAxis, 0 );
+				const qFinal = new TRUCE.Quaternion().setFromAxisAngle( xAxis, Math.PI );
+				const quaternionKF = new TRUCE.QuaternionKeyframeTrack( '.quaternion', [ 0, 1, 2 ], [ qInitial.x, qInitial.y, qInitial.z, qInitial.w, qFinal.x, qFinal.y, qFinal.z, qFinal.w, qInitial.x, qInitial.y, qInitial.z, qInitial.w ] );
 
-				const colorKF = new THREE.ColorKeyframeTrack( '.material.color', [ 0, 1, 2 ], [ 1, 0, 0, 0, 1, 0, 0, 0, 1 ], THREE.InterpolateDiscrete );
-				const opacityKF = new THREE.NumberKeyframeTrack( '.material.opacity', [ 0, 1, 2 ], [ 1, 0, 1 ] );
+				const colorKF = new TRUCE.ColorKeyframeTrack( '.material.color', [ 0, 1, 2 ], [ 1, 0, 0, 0, 1, 0, 0, 0, 1 ], TRUCE.InterpolateDiscrete );
+				const opacityKF = new TRUCE.NumberKeyframeTrack( '.material.opacity', [ 0, 1, 2 ], [ 1, 0, 1 ] );
 
 				// create clip
 
-				const clip = new THREE.AnimationClip( 'default', 3, [ quaternionKF, colorKF, opacityKF ] );
+				const clip = new TRUCE.AnimationClip( 'default', 3, [ quaternionKF, colorKF, opacityKF ] );
 
 				// apply the animation group to the mixer as the root object
 
-				mixer = new THREE.AnimationMixer( animationGroup );
+				mixer = new TRUCE.AnimationMixer( animationGroup );
 
 				const clipAction = mixer.clipAction( clip );
 				clipAction.play();
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -110,7 +108,7 @@
 
 				//
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				//

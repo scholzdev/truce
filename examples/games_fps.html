@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js - misc - octree collisions</title>
+		<title>Truce - misc - octree collisions</title>
 		<meta charset=utf-8 />
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js - misc - octree collisions">
+		<meta property="og:title" content="Truce - misc - octree collisions">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/games_fps.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/games_fps.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			Octree threejs demo - basic collisions with static triangle mesh<br />
+			Octree Truce demo - basic collisions with static triangle mesh<br />
 			MOUSE to look around and to throw balls<br/>
 			WASD to move and SPACE to jump
 		</div>
@@ -21,7 +19,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -29,7 +27,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -42,21 +40,21 @@
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
-			const scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0x88ccee );
-			scene.fog = new THREE.Fog( 0x88ccee, 0, 50 );
+			const scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0x88ccee );
+			scene.fog = new TRUCE.Fog( 0x88ccee, 0, 50 );
 
-			const camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 1000 );
+			const camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 1000 );
 			camera.rotation.order = 'YXZ';
 
-			const fillLight1 = new THREE.HemisphereLight( 0x8dc1de, 0x00668d, 1.5 );
+			const fillLight1 = new TRUCE.HemisphereLight( 0x8dc1de, 0x00668d, 1.5 );
 			fillLight1.position.set( 2, 1, 1 );
 			scene.add( fillLight1 );
 
-			const directionalLight = new THREE.DirectionalLight( 0xffffff, 2.5 );
+			const directionalLight = new TRUCE.DirectionalLight( 0xffffff, 2.5 );
 			directionalLight.position.set( - 5, 25, - 1 );
 			directionalLight.castShadow = true;
 			directionalLight.shadow.camera.near = 0.01;
@@ -73,13 +71,13 @@
 
 			const container = document.getElementById( 'container' );
 
-			const renderer = new THREE.WebGLRenderer( { antialias: true } );
+			const renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setAnimationLoop( animate );
 			renderer.shadowMap.enabled = true;
-			renderer.shadowMap.type = THREE.VSMShadowMap;
-			renderer.toneMapping = THREE.ACESFilmicToneMapping;
+			renderer.shadowMap.type = TRUCE.VSMShadowMap;
+			renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 			container.appendChild( renderer.domElement );
 
 			const stats = new Stats();
@@ -94,15 +92,15 @@
 
 			const STEPS_PER_FRAME = 5;
 
-			const sphereGeometry = new THREE.IcosahedronGeometry( SPHERE_RADIUS, 5 );
-			const sphereMaterial = new THREE.MeshLambertMaterial( { color: 0xdede8d } );
+			const sphereGeometry = new TRUCE.IcosahedronGeometry( SPHERE_RADIUS, 5 );
+			const sphereMaterial = new TRUCE.MeshLambertMaterial( { color: 0xdede8d } );
 
 			const spheres = [];
 			let sphereIdx = 0;
 
 			for ( let i = 0; i < NUM_SPHERES; i ++ ) {
 
-				const sphere = new THREE.Mesh( sphereGeometry, sphereMaterial );
+				const sphere = new TRUCE.Mesh( sphereGeometry, sphereMaterial );
 				sphere.castShadow = true;
 				sphere.receiveShadow = true;
 
@@ -110,27 +108,27 @@
 
 				spheres.push( {
 					mesh: sphere,
-					collider: new THREE.Sphere( new THREE.Vector3( 0, - 100, 0 ), SPHERE_RADIUS ),
-					velocity: new THREE.Vector3()
+					collider: new TRUCE.Sphere( new TRUCE.Vector3( 0, - 100, 0 ), SPHERE_RADIUS ),
+					velocity: new TRUCE.Vector3()
 				} );
 
 			}
 
 			const worldOctree = new Octree();
 
-			const playerCollider = new Capsule( new THREE.Vector3( 0, 0.35, 0 ), new THREE.Vector3( 0, 1, 0 ), 0.35 );
+			const playerCollider = new Capsule( new TRUCE.Vector3( 0, 0.35, 0 ), new TRUCE.Vector3( 0, 1, 0 ), 0.35 );
 
-			const playerVelocity = new THREE.Vector3();
-			const playerDirection = new THREE.Vector3();
+			const playerVelocity = new TRUCE.Vector3();
+			const playerDirection = new TRUCE.Vector3();
 
 			let playerOnFloor = false;
 			let mouseTime = 0;
 
 			const keyStates = {};
 
-			const vector1 = new THREE.Vector3();
-			const vector2 = new THREE.Vector3();
-			const vector3 = new THREE.Vector3();
+			const vector1 = new TRUCE.Vector3();
+			const vector2 = new TRUCE.Vector3();
+			const vector3 = new TRUCE.Vector3();
 
 			document.addEventListener( 'keydown', ( event ) => {
 

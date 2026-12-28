@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - sky</title>
+		<title>Truce webgpu - sky</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - sky">
+		<meta property="og:title" content="Truce webgpu - sky">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_sky.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_sky.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Sky</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Sky</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
@@ -60,7 +58,7 @@
 				sky.zLayer = 0;
 				scene.add( sky );
 
-				sun = new THREE.Vector3();
+				sun = new TRUCE.Vector3();
 
 				/// GUI
 
@@ -72,10 +70,10 @@
 						mieCoefficient: 0.025,
 						mieDirectionalG: 0.7,
 						mieDirectionalGSpread: 0,
-						mieColor: new THREE.Color( 0.451084, 0.681483, 1.0 ),
-						mieAlbedo: new THREE.Color( 1, 1, 1 ),
+						mieColor: new TRUCE.Color( 0.451084, 0.681483, 1.0 ),
+						mieAlbedo: new TRUCE.Color( 1, 1, 1 ),
 						absorptionScale: 1,
-						absorptionColor: new THREE.Color( 0.3125, 1.0, 0.04375 ),
+						absorptionColor: new TRUCE.Color( 0.3125, 1.0, 0.04375 ),
 						sunSize: 1,
 						cloudCoverage: 0.4,
 						cloudDensity: 0.4,
@@ -87,8 +85,8 @@
 						mieCoefficient: 0.75,
 						mieDirectionalG: 0.55,
 						mieDirectionalGSpread: 0.22,
-						mieColor: new THREE.Color( 1, 1, 1 ),
-						mieAlbedo: new THREE.Color( 0.95, 0.6, 0.48 ),
+						mieColor: new TRUCE.Color( 1, 1, 1 ),
+						mieAlbedo: new TRUCE.Color( 0.95, 0.6, 0.48 ),
 						absorptionScale: 0,
 						sunSize: 0.66,
 						cloudCoverage: 0.35,
@@ -99,10 +97,10 @@
 						// dense nitrogen, orange smog under a high haze that absorbs blue
 						rayleigh: 1,
 						mieCoefficient: 0.5,
-						mieColor: new THREE.Color( 1, 1, 1 ),
-						mieAlbedo: new THREE.Color( 0.9, 0.55, 0.25 ),
+						mieColor: new TRUCE.Color( 1, 1, 1 ),
+						mieAlbedo: new TRUCE.Color( 0.9, 0.55, 0.25 ),
 						absorptionScale: 50,
-						absorptionColor: new THREE.Color( 0.1, 0.4, 1.0 ),
+						absorptionColor: new TRUCE.Color( 0.1, 0.4, 1.0 ),
 						sunSize: 0.11,
 						cloudCoverage: 0.2
 					}
@@ -145,8 +143,8 @@
 					sky.cloudElevation.value = effectController.cloudElevation;
 					sky.showSunDisc.value = effectController.showSunDisc;
 
-					const phi = THREE.MathUtils.degToRad( 90 - effectController.elevation );
-					const theta = THREE.MathUtils.degToRad( effectController.azimuth );
+					const phi = TRUCE.MathUtils.degToRad( 90 - effectController.elevation );
+					const theta = TRUCE.MathUtils.degToRad( effectController.azimuth );
 
 					sun.setFromSphericalCoords( 1, phi, theta );
 
@@ -186,26 +184,26 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 100, 2000000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 100, 2000000 );
 				camera.position.set( 0, 100, 2000 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const cubeRenderTarget = new THREE.CubeRenderTarget( 256, { type: THREE.HalfFloatType } );
-				cubeCamera = new THREE.CubeCamera( 1, 1000, cubeRenderTarget );
+				const cubeRenderTarget = new TRUCE.CubeRenderTarget( 256, { type: TRUCE.HalfFloatType } );
+				cubeCamera = new TRUCE.CubeCamera( 1, 1000, cubeRenderTarget );
 
-				sphere = new THREE.Mesh(
-					new THREE.SphereGeometry( 400, 64, 32 ),
-					new THREE.MeshBasicNodeMaterial( { envMap: cubeRenderTarget.texture } )
+				sphere = new TRUCE.Mesh(
+					new TRUCE.SphereGeometry( 400, 64, 32 ),
+					new TRUCE.MeshBasicNodeMaterial( { envMap: cubeRenderTarget.texture } )
 				);
 				sphere.zLayer = 0;
 				scene.add( sphere );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 0.5;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );

@@ -5,7 +5,7 @@ import { Vector2 } from 'truce';
  *
  * It visualizes the current selection box with a `div` container element.
  *
- * @three_import import { SelectionHelper } from 'truce/addons/interactive/SelectionHelper.js';
+ * @truce_import import { SelectionHelper } from 'truce/addons/interactive/SelectionHelper.js';
  */
 class SelectionHelper {
 

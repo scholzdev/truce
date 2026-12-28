@@ -2,7 +2,7 @@ import { Object3D } from '../core/Object3D.js';
 import { Euler } from '../math/Euler.js';
 
 /**
- * Scenes allow you to set up what is to be rendered and where by three.js.
+ * Scenes allow you to set up what is to be rendered and where by Truce.
  * This is where you place 3D objects like meshes, lines or lights.
  *
  * @augments Object3D
@@ -117,9 +117,9 @@ class Scene extends Object3D {
 		 */
 		this.overrideMaterial = null;
 
-		if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
+		if ( typeof __TRUCE_DEVTOOLS__ !== 'undefined' ) {
 
-			__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
+			__TRUCE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
 
 		}
 

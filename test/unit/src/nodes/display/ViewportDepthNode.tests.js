@@ -1,7 +1,7 @@
 import {
 	ArrayCamera, DepthTexture, FloatType, Group, Mesh, MeshBasicMaterial, NearestFilter, OrthographicCamera, PerspectiveCamera, PlaneGeometry,
 	RenderTarget, Scene, Vector2, Vector3, Vector4
-} from '../../../../../src/Three.Core.js';
+} from '../../../../../src/Truce.Core.js';
 import { MeshBasicNodeMaterial, RenderPipeline } from 'truce/webgpu';
 import {
 	Fn, depth, float, fog, instanceIndex, instancedArray, ivec2, linearDepth, pass, reflector, screenUV, texture, textureLoad, vec3, vec4,
@@ -330,7 +330,7 @@ export default QUnit.module( 'Nodes', () => {
 
 				} );
 
-				depthTest( 'The other depth nodes return the same as in three.js', async ( assert, renderer ) => {
+				depthTest( 'The other depth nodes do not depend on the kind of the depth buffer', async ( assert, renderer ) => {
 
 					// from 0 at the near plane to 1 at the far plane
 

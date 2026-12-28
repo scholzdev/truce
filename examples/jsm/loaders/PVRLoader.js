@@ -13,11 +13,11 @@ import {
  * const loader = new PVRLoader();
  *
  * const map = loader.load( 'textures/compressed/disturb_4bpp_rgb.pvr' );
- * map.colorSpace = THREE.SRGBColorSpace; // only for color textures
+ * map.colorSpace = TRUCE.SRGBColorSpace; // only for color textures
  * ```
  *
  * @augments CompressedTextureLoader
- * @three_import import { PVRLoader } from 'truce/addons/loaders/PVRLoader.js';
+ * @truce_import import { PVRLoader } from 'truce/addons/loaders/PVRLoader.js';
  */
 class PVRLoader extends CompressedTextureLoader {
 
@@ -64,7 +64,7 @@ class PVRLoader extends CompressedTextureLoader {
 
 		} else {
 
-			console.error( 'THREE.PVRLoader: Unknown PVR format.' );
+			console.error( 'TRUCE.PVRLoader: Unknown PVR format.' );
 
 		}
 
@@ -109,7 +109,7 @@ function _parseV3( pvrDatas ) {
 			break;
 
 		default :
-			console.error( 'THREE.PVRLoader: Unsupported PVR format:', pixelFormat );
+			console.error( 'TRUCE.PVRLoader: Unsupported PVR format:', pixelFormat );
 
 	}
 
@@ -166,7 +166,7 @@ function _parseV2( pvrDatas ) {
 
 	} else {
 
-		console.error( 'THREE.PVRLoader: Unknown PVR format:', formatFlags );
+		console.error( 'TRUCE.PVRLoader: Unknown PVR format:', formatFlags );
 
 	}
 

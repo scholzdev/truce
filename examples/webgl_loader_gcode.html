@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - loaders - GCode loader</title>
+		<title>Truce webgl - loaders - GCode loader</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - loaders - GCode loader">
+		<meta property="og:title" content="Truce webgl - loaders - GCode loader">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_gcode.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_gcode.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - GCode loader
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - GCode loader
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { GCodeLoader } from 'truce/addons/loaders/GCodeLoader.js';
@@ -48,9 +46,9 @@
 			];
 
 			const positions = [
-				new THREE.Vector3( - 100, - 20, 100 ),
-				new THREE.Vector3( 0, 0, 0 ),
-				new THREE.Vector3( 0, 0, 0 ),
+				new TRUCE.Vector3( - 100, - 20, 100 ),
+				new TRUCE.Vector3( 0, 0, 0 ),
+				new TRUCE.Vector3( 0, 0, 0 ),
 			];
 
 			init();
@@ -58,15 +56,15 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 1000 );
 				camera.position.set( 0, 0, 70 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				loader = new GCodeLoader();
 				loadAsset( params.asset );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );

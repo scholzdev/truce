@@ -1,11 +1,11 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 /**
  * This class can be used to optimized scenes by converting
  * individual meshes into {@link BatchedMesh}. This component
- * is an experimental attempt to implement auto-batching in three.js.
+ * is an experimental attempt to implement auto-batching in Truce.
  *
- * @three_import import { SceneOptimizer } from 'truce/addons/utils/SceneOptimizer.js';
+ * @truce_import import { SceneOptimizer } from 'truce/addons/utils/SceneOptimizer.js';
  */
 class SceneOptimizer {
 
@@ -268,7 +268,7 @@ class SceneOptimizer {
 
 			}
 
-			const batchedMesh = new THREE.BatchedMesh(
+			const batchedMesh = new TRUCE.BatchedMesh(
 				maxGeometries,
 				maxVertices,
 				maxIndices,
@@ -279,7 +279,7 @@ class SceneOptimizer {
 			batchedMesh.name = `${referenceMesh.name}_batch`;
 
 			const geometryIds = new Map();
-			const inverseParentMatrix = new THREE.Matrix4();
+			const inverseParentMatrix = new TRUCE.Matrix4();
 
 			if ( referenceMesh.parent ) {
 
@@ -301,7 +301,7 @@ class SceneOptimizer {
 				const geometryId = geometryIds.get( geometryHash );
 				const instanceId = batchedMesh.addInstance( geometryId );
 
-				const localMatrix = new THREE.Matrix4();
+				const localMatrix = new TRUCE.Matrix4();
 				mesh.updateWorldMatrix( true, false );
 				localMatrix.copy( mesh.matrixWorld );
 				if ( referenceMesh.parent ) {
@@ -343,7 +343,7 @@ class SceneOptimizer {
 
 			this.removeEmptyNodes( child );
 
-			if ( ( child instanceof THREE.Group || child.constructor === THREE.Object3D )
+			if ( ( child instanceof TRUCE.Group || child.constructor === TRUCE.Object3D )
                 && child.children.length === 0 ) {
 
 				object.remove( child );
@@ -451,7 +451,7 @@ class SceneOptimizer {
 	 */
 	toInstancingMesh() {
 
-		throw new Error( 'THREE.SceneOptimizer: InstancedMesh optimization not implemented yet' );
+		throw new Error( 'TRUCE.SceneOptimizer: InstancedMesh optimization not implemented yet' );
 
 	}
 

@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { PMREMGenerator } from 'truce/webgpu';
 
 import { TransformControls } from 'truce/addons/controls/TransformControls.js';
@@ -49,14 +49,14 @@ function Viewport( editor ) {
 	const GRID_COLORS_LIGHT = [ 0x999999, 0x777777 ];
 	const GRID_COLORS_DARK = [ 0x555555, 0x888888 ];
 
-	const grid = new THREE.Group();
+	const grid = new TRUCE.Group();
 
-	const grid1 = new THREE.GridHelper( 30, 30 );
+	const grid1 = new TRUCE.GridHelper( 30, 30 );
 	grid1.material.color.setHex( GRID_COLORS_LIGHT[ 0 ] );
 	grid1.material.vertexColors = false;
 	grid.add( grid1 );
 
-	const grid2 = new THREE.GridHelper( 30, 6 );
+	const grid2 = new TRUCE.GridHelper( 30, 6 );
 	grid2.material.color.setHex( GRID_COLORS_LIGHT[ 1 ] );
 	grid2.material.vertexColors = false;
 	grid.add( grid2 );
@@ -65,9 +65,9 @@ function Viewport( editor ) {
 
 	//
 
-	const box = new THREE.Box3();
+	const box = new TRUCE.Box3();
 
-	const selectionBox = new THREE.Box3Helper( box );
+	const selectionBox = new TRUCE.Box3Helper( box );
 	selectionBox.material.depthTest = false;
 	selectionBox.material.transparent = true;
 	selectionBox.visible = false;
@@ -187,9 +187,9 @@ function Viewport( editor ) {
 
 	}
 
-	const onDownPosition = new THREE.Vector2();
-	const onUpPosition = new THREE.Vector2();
-	const onDoubleClickPosition = new THREE.Vector2();
+	const onDownPosition = new TRUCE.Vector2();
+	const onUpPosition = new TRUCE.Vector2();
+	const onDoubleClickPosition = new TRUCE.Vector2();
 
 	function getMousePosition( dom, x, y ) {
 
@@ -399,7 +399,7 @@ function Viewport( editor ) {
 
 		if ( renderer.isWebGLRenderer ) {
 
-			pmremGenerator = new THREE.PMREMGenerator( renderer );
+			pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 			pmremGenerator.compileEquirectangularShader();
 
 			pathtracer = new ViewportPathtracer( renderer );
@@ -566,7 +566,7 @@ function Viewport( editor ) {
 
 			case 'Color':
 
-				scene.background = new THREE.Color( backgroundColor );
+				scene.background = new TRUCE.Color( backgroundColor );
 
 				break;
 
@@ -587,14 +587,14 @@ function Viewport( editor ) {
 
 				if ( backgroundEquirectangularTexture ) {
 
-					backgroundEquirectangularTexture.mapping = THREE.EquirectangularReflectionMapping;
+					backgroundEquirectangularTexture.mapping = TRUCE.EquirectangularReflectionMapping;
 					backgroundEquirectangularTexture.colorSpace = backgroundColorSpace;
 					backgroundEquirectangularTexture.needsUpdate = true;
 
 					scene.background = backgroundEquirectangularTexture;
 					scene.backgroundBlurriness = backgroundBlurriness;
 					scene.backgroundIntensity = backgroundIntensity;
-					scene.backgroundRotation.y = backgroundRotation * THREE.MathUtils.DEG2RAD;
+					scene.backgroundRotation.y = backgroundRotation * TRUCE.MathUtils.DEG2RAD;
 
 				}
 
@@ -632,7 +632,7 @@ function Viewport( editor ) {
 				if ( environmentEquirectangularTexture ) {
 
 					scene.environment = environmentEquirectangularTexture;
-					scene.environment.mapping = THREE.EquirectangularReflectionMapping;
+					scene.environment.mapping = TRUCE.EquirectangularReflectionMapping;
 
 				}
 
@@ -651,7 +651,7 @@ function Viewport( editor ) {
 					} else if ( scene.background.isTexture ) {
 
 						scene.environment = scene.background;
-						scene.environment.mapping = THREE.EquirectangularReflectionMapping;
+						scene.environment.mapping = TRUCE.EquirectangularReflectionMapping;
 						scene.environmentRotation.y = scene.backgroundRotation.y;
 
 					}
@@ -681,10 +681,10 @@ function Viewport( editor ) {
 				scene.fog = null;
 				break;
 			case 'Fog':
-				scene.fog = new THREE.Fog( fogColor, fogNear, fogFar );
+				scene.fog = new TRUCE.Fog( fogColor, fogNear, fogFar );
 				break;
 			case 'FogExp2':
-				scene.fog = new THREE.FogExp2( fogColor, fogDensity );
+				scene.fog = new TRUCE.FogExp2( fogColor, fogDensity );
 				break;
 
 		}
@@ -747,11 +747,11 @@ function Viewport( editor ) {
 				break;
 
 			case 'normals':
-				scene.overrideMaterial = new THREE.MeshNormalMaterial();
+				scene.overrideMaterial = new TRUCE.MeshNormalMaterial();
 				break;
 
 			case 'wireframe':
-				scene.overrideMaterial = new THREE.MeshBasicMaterial( { color: 0x000000, wireframe: true } );
+				scene.overrideMaterial = new TRUCE.MeshBasicMaterial( { color: 0x000000, wireframe: true } );
 				break;
 
 		}
@@ -851,7 +851,7 @@ function Viewport( editor ) {
 
 	let prevActionsInUse = 0;
 
-	const timer = new THREE.Timer(); // only used for animations
+	const timer = new TRUCE.Timer(); // only used for animations
 
 	function animate() {
 

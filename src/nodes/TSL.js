@@ -51,7 +51,7 @@ export * from './utils/PostProcessingUtils.js';
 export * from './utils/SampleNode.js';
 export * from './utils/EventNode.js';
 
-// three.js shading language
+// Truce shading language
 export * from './tsl/TSLBase.js';
 
 // accessors

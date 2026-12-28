@@ -56,7 +56,7 @@ export default QUnit.module( 'Renderers', () => {
 				assert.ok( extensions.get( 'Extension1' ) );
 
 				// suppress the following console message when testing
-				// THREE.WebGLRenderer: NonExistingExtension extension not supported.
+				// TRUCE.WebGLRenderer: NonExistingExtension extension not supported.
 
 				console.level = CONSOLE_LEVEL.OFF;
 				assert.notOk( extensions.get( 'NonExistingExtension' ) );

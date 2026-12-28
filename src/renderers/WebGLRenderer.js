@@ -100,7 +100,7 @@ class WebGLRenderer {
 
 			if ( typeof WebGLRenderingContext !== 'undefined' && context instanceof WebGLRenderingContext ) {
 
-				throw new Error( 'THREE.WebGLRenderer: WebGL 1 is not supported since r163.' );
+				throw new Error( 'TRUCE.WebGLRenderer: WebGL 1 is not supported since r163.' );
 
 			}
 
@@ -402,7 +402,7 @@ class WebGLRenderer {
 			};
 
 			// OffscreenCanvas does not have setAttribute, see #22811
-			if ( 'setAttribute' in canvas ) canvas.setAttribute( 'data-engine', `three.js r${REVISION}` );
+			if ( 'setAttribute' in canvas ) canvas.setAttribute( 'data-engine', `Truce r${REVISION}` );
 
 			// event listeners must be registered before WebGL context is created, see #12753
 			canvas.addEventListener( 'webglcontextlost', onContextLost, false );
@@ -419,11 +419,11 @@ class WebGLRenderer {
 
 					if ( getContext( contextName ) ) {
 
-						throw new Error( 'THREE.WebGLRenderer: Error creating WebGL context with your selected attributes.' );
+						throw new Error( 'TRUCE.WebGLRenderer: Error creating WebGL context with your selected attributes.' );
 
 					} else {
 
-						throw new Error( 'THREE.WebGLRenderer: Error creating WebGL context.' );
+						throw new Error( 'TRUCE.WebGLRenderer: Error creating WebGL context.' );
 
 					}
 
@@ -1078,7 +1078,7 @@ class WebGLRenderer {
 
 		/**
 		 * Sets a compatibility node builder for rendering node materials with WebGLRenderer.
-		 * This enables using TSL (Three.js Shading Language) node materials to prepare
+		 * This enables using TSL (Truce Shading Language) node materials to prepare
 		 * for migration to WebGPURenderer.
 		 *
 		 * @param {WebGLNodesHandler} nodesHandler - The node builder instance.
@@ -1653,7 +1653,7 @@ class WebGLRenderer {
 
 			if ( camera !== undefined && camera.isCamera !== true ) {
 
-				error( 'WebGLRenderer.render: camera is not an instance of THREE.Camera.' );
+				error( 'WebGLRenderer.render: camera is not an instance of TRUCE.Camera.' );
 				return;
 
 			}
@@ -2643,7 +2643,7 @@ class WebGLRenderer {
 
 				}
 
-				// consider moving isOrthographic to UniformLib and WebGLMaterials, see https://github.com/mrdoob/three.js/pull/26467#issuecomment-1645185067
+				// consider moving isOrthographic to UniformLib and WebGLMaterials, see upstream #26467
 
 				if ( material.isMeshPhongMaterial ||
 					material.isMeshToonMaterial ||
@@ -3022,7 +3022,7 @@ class WebGLRenderer {
 							( renderTarget.width !== depthTexture.image.width || renderTarget.height !== depthTexture.image.height )
 						) {
 
-							throw new Error( 'THREE.WebGLRenderer: Attached DepthTexture is initialized to the incorrect size.' );
+							throw new Error( 'TRUCE.WebGLRenderer: Attached DepthTexture is initialized to the incorrect size.' );
 
 						}
 
@@ -3171,7 +3171,7 @@ class WebGLRenderer {
 
 			if ( ! ( renderTarget && renderTarget.isWebGLRenderTarget ) ) {
 
-				error( 'WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.' );
+				error( 'WebGLRenderer.readRenderTargetPixels: renderTarget is not TRUCE.WebGLRenderTarget.' );
 				return;
 
 			}
@@ -3257,7 +3257,7 @@ class WebGLRenderer {
 
 			if ( ! ( renderTarget && renderTarget.isWebGLRenderTarget ) ) {
 
-				throw new Error( 'THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.' );
+				throw new Error( 'TRUCE.WebGLRenderer.readRenderTargetPixels: renderTarget is not TRUCE.WebGLRenderTarget.' );
 
 			}
 
@@ -3292,13 +3292,13 @@ class WebGLRenderer {
 
 					if ( readableState.__formatReadable === false ) {
 
-						throw new Error( 'THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.' );
+						throw new Error( 'TRUCE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.' );
 
 					}
 
 					if ( readableState.__typeReadable === false ) {
 
-						throw new Error( 'THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.' );
+						throw new Error( 'TRUCE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.' );
 
 					}
 
@@ -3329,7 +3329,7 @@ class WebGLRenderer {
 
 				} else {
 
-					throw new Error( 'THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.' );
+					throw new Error( 'TRUCE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.' );
 
 				}
 
@@ -3676,9 +3676,9 @@ class WebGLRenderer {
 
 		};
 
-		if ( typeof __THREE_DEVTOOLS__ !== 'undefined' ) {
+		if ( typeof __TRUCE_DEVTOOLS__ !== 'undefined' ) {
 
-			__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
+			__TRUCE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
 
 		}
 

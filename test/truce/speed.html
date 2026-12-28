@@ -2,7 +2,7 @@
 <body style="margin:0">
 <script type="module">
 const [ build, api ] = location.search.slice( 1 ).split( ',' );
-document.head.append( Object.assign( document.createElement( 'script' ), { type: 'importmap', textContent: JSON.stringify( { imports: { three: `/${ build }/three.module.js`, 'three/webgpu': `/${ build }/three.webgpu.js` } } ) } ) );
+document.head.append( Object.assign( document.createElement( 'script' ), { type: 'importmap', textContent: JSON.stringify( { imports: { library: `/${ build }/${ build }.module.js`, 'library/webgpu': `/${ build }/${ build }.webgpu.js` } } ) } ) );
 
 const random = ( () => {
 
@@ -24,7 +24,7 @@ const scenes = {
 window.measure = async ( name, warmup, frames ) => {
 
 	const { count, geometries, materials, moving = false, shadows = false, dense = false, walls = false } = scenes[ name ];
-	const THREE = await import( api === 'old' ? 'three' : 'three/webgpu' );
+	const THREE = await import( api === 'old' ? 'library' : 'library/webgpu' );
 	const renderer = api === 'old' ? new THREE.WebGLRenderer() : new THREE.WebGPURenderer( { forceWebGL: api === 'webgl2' } );
 	renderer.setSize( 1280, 720 );
 	renderer.shadowMap.enabled = shadows;

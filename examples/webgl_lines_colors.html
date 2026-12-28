@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - lines - colors</title>
+		<title>Truce webgl - lines - colors</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - lines - colors">
+		<meta property="og:title" content="Truce webgl - lines - colors">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_lines_colors.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_lines_colors.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - color lines<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - color lines<br/>
 			<a href="https://en.wikipedia.org/wiki/Hilbert_curve">Hilbert curve</a> thanks to <a href="https://openprocessing.org/user/5654">Thomas Diewald</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import * as GeometryUtils from 'truce/addons/utils/GeometryUtils.js';
 
@@ -43,12 +41,12 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 33, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 33, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 1000;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -56,11 +54,11 @@
 
 				//
 
-				const hilbertPoints = GeometryUtils.hilbert3D( new THREE.Vector3( 0, 0, 0 ), 200.0, 1, 0, 1, 2, 3, 4, 5, 6, 7 );
+				const hilbertPoints = GeometryUtils.hilbert3D( new TRUCE.Vector3( 0, 0, 0 ), 200.0, 1, 0, 1, 2, 3, 4, 5, 6, 7 );
 
-				const geometry1 = new THREE.BufferGeometry();
-				const geometry2 = new THREE.BufferGeometry();
-				const geometry3 = new THREE.BufferGeometry();
+				const geometry1 = new TRUCE.BufferGeometry();
+				const geometry2 = new TRUCE.BufferGeometry();
+				const geometry3 = new TRUCE.BufferGeometry();
 
 				const subdivisions = 6;
 
@@ -69,10 +67,10 @@
 				let colors2 = [];
 				let colors3 = [];
 
-				const point = new THREE.Vector3();
-				const color = new THREE.Color();
+				const point = new TRUCE.Vector3();
+				const color = new TRUCE.Color();
 
-				const spline = new THREE.CatmullRomCurve3( hilbertPoints );
+				const spline = new TRUCE.CatmullRomCurve3( hilbertPoints );
 
 				for ( let i = 0; i < hilbertPoints.length * subdivisions; i ++ ) {
 
@@ -81,30 +79,30 @@
 
 					vertices.push( point.x, point.y, point.z );
 
-					color.setHSL( 0.6, 1.0, Math.max( 0, - point.x / 200 ) + 0.5, THREE.SRGBColorSpace );
+					color.setHSL( 0.6, 1.0, Math.max( 0, - point.x / 200 ) + 0.5, TRUCE.SRGBColorSpace );
 					colors1.push( color.r, color.g, color.b );
 
-					color.setHSL( 0.9, 1.0, Math.max( 0, - point.y / 200 ) + 0.5, THREE.SRGBColorSpace );
+					color.setHSL( 0.9, 1.0, Math.max( 0, - point.y / 200 ) + 0.5, TRUCE.SRGBColorSpace );
 					colors2.push( color.r, color.g, color.b );
 
-					color.setHSL( i / ( hilbertPoints.length * subdivisions ), 1.0, 0.5, THREE.SRGBColorSpace );
+					color.setHSL( i / ( hilbertPoints.length * subdivisions ), 1.0, 0.5, TRUCE.SRGBColorSpace );
 					colors3.push( color.r, color.g, color.b );
 
 				}
 
-				geometry1.setAttribute( 'position', new THREE.Float32BufferAttribute( vertices, 3 ) );
-				geometry2.setAttribute( 'position', new THREE.Float32BufferAttribute( vertices, 3 ) );
-				geometry3.setAttribute( 'position', new THREE.Float32BufferAttribute( vertices, 3 ) );
+				geometry1.setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices, 3 ) );
+				geometry2.setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices, 3 ) );
+				geometry3.setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices, 3 ) );
 
-				geometry1.setAttribute( 'color', new THREE.Float32BufferAttribute( colors1, 3 ) );
-				geometry2.setAttribute( 'color', new THREE.Float32BufferAttribute( colors2, 3 ) );
-				geometry3.setAttribute( 'color', new THREE.Float32BufferAttribute( colors3, 3 ) );
+				geometry1.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors1, 3 ) );
+				geometry2.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors2, 3 ) );
+				geometry3.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors3, 3 ) );
 
 				//
 
-				const geometry4 = new THREE.BufferGeometry();
-				const geometry5 = new THREE.BufferGeometry();
-				const geometry6 = new THREE.BufferGeometry();
+				const geometry4 = new TRUCE.BufferGeometry();
+				const geometry5 = new TRUCE.BufferGeometry();
+				const geometry6 = new TRUCE.BufferGeometry();
 
 				vertices = [];
 				colors1 = [];
@@ -117,28 +115,28 @@
 
 					vertices.push( point.x, point.y, point.z );
 
-					color.setHSL( 0.6, 1.0, Math.max( 0, ( 200 - hilbertPoints[ i ].x ) / 400 ) * 0.5 + 0.5, THREE.SRGBColorSpace );
+					color.setHSL( 0.6, 1.0, Math.max( 0, ( 200 - hilbertPoints[ i ].x ) / 400 ) * 0.5 + 0.5, TRUCE.SRGBColorSpace );
 					colors1.push( color.r, color.g, color.b );
 
-					color.setHSL( 0.3, 1.0, Math.max( 0, ( 200 + hilbertPoints[ i ].x ) / 400 ) * 0.5, THREE.SRGBColorSpace );
+					color.setHSL( 0.3, 1.0, Math.max( 0, ( 200 + hilbertPoints[ i ].x ) / 400 ) * 0.5, TRUCE.SRGBColorSpace );
 					colors2.push( color.r, color.g, color.b );
 
-					color.setHSL( i / hilbertPoints.length, 1.0, 0.5, THREE.SRGBColorSpace );
+					color.setHSL( i / hilbertPoints.length, 1.0, 0.5, TRUCE.SRGBColorSpace );
 					colors3.push( color.r, color.g, color.b );
 
 				}
 
-				geometry4.setAttribute( 'position', new THREE.Float32BufferAttribute( vertices, 3 ) );
-				geometry5.setAttribute( 'position', new THREE.Float32BufferAttribute( vertices, 3 ) );
-				geometry6.setAttribute( 'position', new THREE.Float32BufferAttribute( vertices, 3 ) );
+				geometry4.setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices, 3 ) );
+				geometry5.setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices, 3 ) );
+				geometry6.setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices, 3 ) );
 
-				geometry4.setAttribute( 'color', new THREE.Float32BufferAttribute( colors1, 3 ) );
-				geometry5.setAttribute( 'color', new THREE.Float32BufferAttribute( colors2, 3 ) );
-				geometry6.setAttribute( 'color', new THREE.Float32BufferAttribute( colors3, 3 ) );
+				geometry4.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors1, 3 ) );
+				geometry5.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors2, 3 ) );
+				geometry6.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors3, 3 ) );
 
 				// Create lines and add to scene
 
-				const material = new THREE.LineBasicMaterial( { color: 0xffffff, vertexColors: true } );
+				const material = new TRUCE.LineBasicMaterial( { color: 0xffffff, vertexColors: true } );
 
 				let line, p;
 				const scale = 0.3, d = 225;
@@ -156,7 +154,7 @@
 				for ( let i = 0; i < parameters.length; i ++ ) {
 
 					p = parameters[ i ];
-					line = new THREE.Line( p[ 3 ], p[ 0 ] );
+					line = new TRUCE.Line( p[ 3 ], p[ 0 ] );
 					line.scale.x = line.scale.y = line.scale.z = p[ 1 ];
 					line.position.x = p[ 2 ][ 0 ];
 					line.position.y = p[ 2 ][ 1 ];

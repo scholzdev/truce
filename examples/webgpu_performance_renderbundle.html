@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>three.js webgpu - Render Bundle</title>
+	<title>Truce webgpu - Render Bundle</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - Render Bundle">
+		<meta property="og:title" content="Truce webgpu - Render Bundle">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_performance_renderbundle.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_performance_renderbundle.jpg">
 	<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a>
 				<span>Render Bundle</span>
 			</div>
 
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
@@ -51,13 +49,13 @@
 
 			//
 
-			const position = new THREE.Vector3();
-			const rotation = new THREE.Euler();
-			const quaternion = new THREE.Quaternion();
-			const scale = new THREE.Vector3();
+			const position = new TRUCE.Vector3();
+			const rotation = new TRUCE.Euler();
+			const quaternion = new TRUCE.Quaternion();
+			const scale = new TRUCE.Vector3();
 
-			const instanceMatrix = new THREE.Matrix4();
-			const rotationMatrix = new THREE.Matrix4();
+			const instanceMatrix = new TRUCE.Matrix4();
+			const rotationMatrix = new TRUCE.Matrix4();
 
 			//
 
@@ -104,40 +102,40 @@
 			function initGeometries() {
 
 				geometries = [
-					new THREE.ConeGeometry( 1.0, 2.0, 3, 1 ),
-					new THREE.BoxGeometry( 2.0, 2.0, 2.0 ),
-					new THREE.PlaneGeometry( 2.0, 2, 1, 1 ),
-					new THREE.CapsuleGeometry( ),
-					new THREE.CircleGeometry( 1.0, 3 ),
-					new THREE.CylinderGeometry( 1.0, 1.0, 2.0, 3, 1 ),
-					new THREE.DodecahedronGeometry( 1.0, 0 ),
-					new THREE.IcosahedronGeometry( 1.0, 0 ),
-					new THREE.OctahedronGeometry( 1.0, 0 ),
-					new THREE.PolyhedronGeometry( [ 0, 0, 0 ], [ 0, 0, 0 ], 1, 0 ),
-					new THREE.RingGeometry( 1.0, 1.5, 3 ),
-					new THREE.SphereGeometry( 1.0, 3, 2 ),
-					new THREE.TetrahedronGeometry( 1.0, 0 ),
-					new THREE.TorusGeometry( 1.0, 0.5, 3, 3 ),
-					new THREE.TorusKnotGeometry( 1.0, 0.5, 20, 3, 1, 1 ),
+					new TRUCE.ConeGeometry( 1.0, 2.0, 3, 1 ),
+					new TRUCE.BoxGeometry( 2.0, 2.0, 2.0 ),
+					new TRUCE.PlaneGeometry( 2.0, 2, 1, 1 ),
+					new TRUCE.CapsuleGeometry( ),
+					new TRUCE.CircleGeometry( 1.0, 3 ),
+					new TRUCE.CylinderGeometry( 1.0, 1.0, 2.0, 3, 1 ),
+					new TRUCE.DodecahedronGeometry( 1.0, 0 ),
+					new TRUCE.IcosahedronGeometry( 1.0, 0 ),
+					new TRUCE.OctahedronGeometry( 1.0, 0 ),
+					new TRUCE.PolyhedronGeometry( [ 0, 0, 0 ], [ 0, 0, 0 ], 1, 0 ),
+					new TRUCE.RingGeometry( 1.0, 1.5, 3 ),
+					new TRUCE.SphereGeometry( 1.0, 3, 2 ),
+					new TRUCE.TetrahedronGeometry( 1.0, 0 ),
+					new TRUCE.TorusGeometry( 1.0, 0.5, 3, 3 ),
+					new TRUCE.TorusKnotGeometry( 1.0, 0.5, 20, 3, 1, 1 ),
 				];
 
 			}
 
 			function initMesh( count ) {
 
-				group = api.renderBundle ? new THREE.BundleGroup() : new THREE.Group();
+				group = api.renderBundle ? new TRUCE.BundleGroup() : new TRUCE.Group();
 
 				for ( let i = 0; i < count; i ++ ) {
 
-					const material = new THREE.MeshToonNodeMaterial( {
-						color: new THREE.Color( Math.random() * 0xffffff ),
-						side: THREE.DoubleSide,
+					const material = new TRUCE.MeshToonNodeMaterial( {
+						color: new TRUCE.Color( Math.random() * 0xffffff ),
+						side: TRUCE.DoubleSide,
 					} );
 
-					const child = new THREE.Mesh( geometries[ i % geometries.length ], material );
+					const child = new TRUCE.Mesh( geometries[ i % geometries.length ], material );
 					randomizeMatrix( child.matrix );
 					child.matrix.decompose( child.position, child.quaternion, child.scale );
-					child.userData.rotationSpeed = randomizeRotationSpeed( new THREE.Euler() );
+					child.userData.rotationSpeed = randomizeRotationSpeed( new TRUCE.Euler() );
 					child.frustumCulled = false;
 					group.add( child );
 
@@ -145,17 +143,17 @@
 
 				// instanced meshes are supported inside a bundle group, too
 
-				instancedMesh = new THREE.InstancedMesh( geometries[ 0 ], new THREE.MeshToonNodeMaterial(), 10 );
+				instancedMesh = new TRUCE.InstancedMesh( geometries[ 0 ], new TRUCE.MeshToonNodeMaterial(), 10 );
 				instancedMesh.userData.rotationSpeeds = [];
 
-				const matrix = new THREE.Matrix4();
+				const matrix = new TRUCE.Matrix4();
 
 				for ( let i = 0; i < instancedMesh.count; i ++ ) {
 
 					randomizeMatrix( matrix );
 					instancedMesh.setMatrixAt( i, matrix );
 
-					instancedMesh.userData.rotationSpeeds.push( randomizeRotationSpeed( new THREE.Euler() ) );
+					instancedMesh.userData.rotationSpeeds.push( randomizeRotationSpeed( new TRUCE.Euler() ) );
 
 				}
 
@@ -181,12 +179,12 @@
 
 				const aspect = window.innerWidth / window.innerHeight;
 
-				camera = new THREE.PerspectiveCamera( 70, aspect, 1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 70, aspect, 1, 100 );
 				camera.position.z = 50;
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true, forceWebGL: ! api.webgpu } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true, forceWebGL: ! api.webgpu } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.inspector = new Inspector();
@@ -194,10 +192,10 @@
 
 				// scene
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xc1c1c1 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xc1c1c1 );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3.4 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3.4 );
 				scene.add( light );
 
 				document.body.appendChild( renderer.domElement );

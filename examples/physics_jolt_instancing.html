@@ -1,27 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js physics - jolt instancing</title>
+		<title>Truce physics - jolt instancing</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js physics - jolt instancing">
+		<meta property="og:title" content="Truce physics - jolt instancing">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/physics_jolt_instancing.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/physics_jolt_instancing.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> physics - <a href="https://github.com/jrouwe/JoltPhysics.js/" target="_blank">jolt</a> instancing
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> physics - <a href="https://github.com/jrouwe/JoltPhysics.js/" target="_blank">jolt</a> instancing
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -29,7 +27,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { JoltPhysics } from 'truce/addons/physics/JoltPhysics.js';
 			import Stats from 'truce/addons/libs/stats.module.js';
@@ -44,30 +42,30 @@
 			async function init() {
 
 				physics = await JoltPhysics();
-				position = new THREE.Vector3();
+				position = new TRUCE.Vector3();
 
 				//
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( - 1, 1.5, 2 );
 				camera.lookAt( 0, 0.5, 0 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x666666 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x666666 );
 
-				const hemiLight = new THREE.HemisphereLight();
+				const hemiLight = new TRUCE.HemisphereLight();
 				scene.add( hemiLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.position.set( 5, 5, 5 );
 				dirLight.castShadow = true;
 				dirLight.shadow.camera.zoom = 2;
 				dirLight.shadow.bias = - 0.001;
 				scene.add( dirLight );
 
-				const shadowPlane = new THREE.Mesh(
-					new THREE.PlaneGeometry( 10, 10 ),
-					new THREE.ShadowMaterial( {
+				const shadowPlane = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 10, 10 ),
+					new TRUCE.ShadowMaterial( {
 						color: 0x444444
 					} ),
 				);
@@ -76,9 +74,9 @@
 				shadowPlane.zLayer = 0;
 				scene.add( shadowPlane );
 
-				const floorCollider = new THREE.Mesh(
-					new THREE.BoxGeometry( 10, 5, 10 ),
-					new THREE.MeshBasicMaterial( { color: 0x666666 } )
+				const floorCollider = new TRUCE.Mesh(
+					new TRUCE.BoxGeometry( 10, 5, 10 ),
+					new TRUCE.MeshBasicMaterial( { color: 0x666666 } )
 				);
 				floorCollider.position.y = - 2.5;
 				floorCollider.userData.physics = { mass: 0 };
@@ -88,16 +86,16 @@
 
 				//
 
-				const material = new THREE.MeshLambertMaterial();
+				const material = new TRUCE.MeshLambertMaterial();
 
-				const matrix = new THREE.Matrix4();
-				const color = new THREE.Color();
+				const matrix = new TRUCE.Matrix4();
+				const color = new TRUCE.Color();
 
 				// Boxes
 
-				const geometryBox = new THREE.BoxGeometry( 0.075, 0.075, 0.075 );
-				boxes = new THREE.InstancedMesh( geometryBox, material, 400 );
-				boxes.instanceMatrix.setUsage( THREE.DynamicDrawUsage ); // will be updated every frame
+				const geometryBox = new TRUCE.BoxGeometry( 0.075, 0.075, 0.075 );
+				boxes = new TRUCE.InstancedMesh( geometryBox, material, 400 );
+				boxes.instanceMatrix.setUsage( TRUCE.DynamicDrawUsage ); // will be updated every frame
 				boxes.castShadow = true;
 				boxes.receiveShadow = true;
 				boxes.userData.physics = { mass: 1 };
@@ -114,9 +112,9 @@
 
 				// Spheres
 
-				const geometrySphere = new THREE.IcosahedronGeometry( 0.05, 4 );
-				spheres = new THREE.InstancedMesh( geometrySphere, material, 400 );
-				spheres.instanceMatrix.setUsage( THREE.DynamicDrawUsage ); // will be updated every frame
+				const geometrySphere = new TRUCE.IcosahedronGeometry( 0.05, 4 );
+				spheres = new TRUCE.InstancedMesh( geometrySphere, material, 400 );
+				spheres.instanceMatrix.setUsage( TRUCE.DynamicDrawUsage ); // will be updated every frame
 				spheres.castShadow = true;
 				spheres.receiveShadow = true;
 				spheres.userData.physics = { mass: 1 };
@@ -135,7 +133,7 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

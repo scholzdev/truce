@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - geometry - catmull spline editor</title>
+		<title>Truce webgl - geometry - catmull spline editor</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - geometry - catmull spline editor">
+		<meta property="og:title" content="Truce webgl - geometry - catmull spline editor">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_geometry_spline_editor.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_geometry_spline_editor.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -23,13 +21,13 @@
 
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - geometry - catmull spline editor
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - geometry - catmull spline editor
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -49,14 +47,14 @@
 			const splineHelperObjects = [];
 			let splinePointsLength = 4;
 			const positions = [];
-			const point = new THREE.Vector3();
+			const point = new TRUCE.Vector3();
 
-			const raycaster = new THREE.Raycaster();
-			const pointer = new THREE.Vector2();
-			const onUpPosition = new THREE.Vector2();
-			const onDownPosition = new THREE.Vector2();
+			const raycaster = new TRUCE.Raycaster();
+			const pointer = new TRUCE.Vector2();
+			const onUpPosition = new TRUCE.Vector2();
+			const onDownPosition = new TRUCE.Vector2();
 
-			const geometry = new THREE.BoxGeometry( 20, 20, 20 );
+			const geometry = new TRUCE.BoxGeometry( 20, 20, 20 );
 			let transformControl;
 
 			const ARC_SEGMENTS = 200;
@@ -79,15 +77,15 @@
 
 				container = document.getElementById( 'container' );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xf0f0f0 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xf0f0f0 );
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.set( 0, 250, 1000 );
 				scene.add( camera );
 
-				scene.add( new THREE.AmbientLight( 0xf0f0f0, 3 ) );
-				const light = new THREE.SpotLight( 0xffffff, 4.5 );
+				scene.add( new TRUCE.AmbientLight( 0xf0f0f0, 3 ) );
+				const light = new TRUCE.SpotLight( 0xffffff, 4.5 );
 				light.position.set( 0, 1500, 200 );
 				light.angle = Math.PI * 0.2;
 				light.decay = 0;
@@ -99,22 +97,22 @@
 				light.shadow.mapSize.height = 1024;
 				scene.add( light );
 
-				const planeGeometry = new THREE.PlaneGeometry( 2000, 2000 );
+				const planeGeometry = new TRUCE.PlaneGeometry( 2000, 2000 );
 				planeGeometry.rotateX( - Math.PI / 2 );
-				const planeMaterial = new THREE.ShadowMaterial( { color: 0x000000, opacity: 0.2 } );
+				const planeMaterial = new TRUCE.ShadowMaterial( { color: 0x000000, opacity: 0.2 } );
 
-				const plane = new THREE.Mesh( planeGeometry, planeMaterial );
+				const plane = new TRUCE.Mesh( planeGeometry, planeMaterial );
 				plane.position.y = - 200;
 				plane.receiveShadow = true;
 				scene.add( plane );
 
-				const helper = new THREE.GridHelper( 2000, 100 );
+				const helper = new TRUCE.GridHelper( 2000, 100 );
 				helper.position.y = - 199;
 				helper.material.opacity = 0.25;
 				helper.material.transparent = true;
 				scene.add( helper );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.shadowMap.enabled = true;
@@ -180,30 +178,30 @@
 
 				}
 
-				const geometry = new THREE.BufferGeometry();
-				geometry.setAttribute( 'position', new THREE.BufferAttribute( new Float32Array( ARC_SEGMENTS * 3 ), 3 ) );
+				const geometry = new TRUCE.BufferGeometry();
+				geometry.setAttribute( 'position', new TRUCE.BufferAttribute( new Float32Array( ARC_SEGMENTS * 3 ), 3 ) );
 
-				let curve = new THREE.CatmullRomCurve3( positions );
+				let curve = new TRUCE.CatmullRomCurve3( positions );
 				curve.curveType = 'catmullrom';
-				curve.mesh = new THREE.Line( geometry.clone(), new THREE.LineBasicMaterial( {
+				curve.mesh = new TRUCE.Line( geometry.clone(), new TRUCE.LineBasicMaterial( {
 					color: 0xff0000,
 					opacity: 0.35
 				} ) );
 				curve.mesh.castShadow = true;
 				splines.uniform = curve;
 
-				curve = new THREE.CatmullRomCurve3( positions );
+				curve = new TRUCE.CatmullRomCurve3( positions );
 				curve.curveType = 'centripetal';
-				curve.mesh = new THREE.Line( geometry.clone(), new THREE.LineBasicMaterial( {
+				curve.mesh = new TRUCE.Line( geometry.clone(), new TRUCE.LineBasicMaterial( {
 					color: 0x00ff00,
 					opacity: 0.35
 				} ) );
 				curve.mesh.castShadow = true;
 				splines.centripetal = curve;
 
-				curve = new THREE.CatmullRomCurve3( positions );
+				curve = new TRUCE.CatmullRomCurve3( positions );
 				curve.curveType = 'chordal';
-				curve.mesh = new THREE.Line( geometry.clone(), new THREE.LineBasicMaterial( {
+				curve.mesh = new TRUCE.Line( geometry.clone(), new TRUCE.LineBasicMaterial( {
 					color: 0x0000ff,
 					opacity: 0.35
 				} ) );
@@ -217,10 +215,10 @@
 
 				}
 
-				load( [ new THREE.Vector3( 289.76843686945404, 452.51481137238443, 56.10018915737797 ),
-					new THREE.Vector3( - 53.56300074753207, 171.49711742836848, - 14.495472686253045 ),
-					new THREE.Vector3( - 91.40118730204415, 176.4306956436485, - 6.958271935582161 ),
-					new THREE.Vector3( - 383.785318791128, 491.1365363371675, 47.869296953772746 ) ] );
+				load( [ new TRUCE.Vector3( 289.76843686945404, 452.51481137238443, 56.10018915737797 ),
+					new TRUCE.Vector3( - 53.56300074753207, 171.49711742836848, - 14.495472686253045 ),
+					new TRUCE.Vector3( - 91.40118730204415, 176.4306956436485, - 6.958271935582161 ),
+					new TRUCE.Vector3( - 383.785318791128, 491.1365363371675, 47.869296953772746 ) ] );
 
 				render();
 
@@ -228,8 +226,8 @@
 
 			function addSplineObject( position ) {
 
-				const material = new THREE.MeshLambertMaterial( { color: Math.random() * 0xffffff } );
-				const object = new THREE.Mesh( geometry, material );
+				const material = new TRUCE.MeshLambertMaterial( { color: Math.random() * 0xffffff } );
+				const object = new TRUCE.Mesh( geometry, material );
 
 				if ( position ) {
 
@@ -314,7 +312,7 @@
 				for ( let i = 0; i < splinePointsLength; i ++ ) {
 
 					const p = splineHelperObjects[ i ].position;
-					strplace.push( `new THREE.Vector3(${p.x}, ${p.y}, ${p.z})` );
+					strplace.push( `new TRUCE.Vector3(${p.x}, ${p.y}, ${p.z})` );
 
 				}
 

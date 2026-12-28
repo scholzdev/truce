@@ -141,7 +141,7 @@ class AtomicFunctionNode extends Node {
 
 		if ( builder.shaderStage === 'vertex' ) {
 
-			throw new NodeError( `THREE.TSL: "${ this.method }()" can't be used in the vertex stage.`, this.stackTrace );
+			throw new NodeError( `TRUCE.TSL: "${ this.method }()" can't be used in the vertex stage.`, this.stackTrace );
 
 		}
 

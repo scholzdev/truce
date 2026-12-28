@@ -21,7 +21,7 @@ const _tmpQuaternion = new Quaternion();
  * (e.g. focus on a specific target).
  *
  * @augments Controls
- * @three_import import { FlyControls } from 'truce/addons/controls/FlyControls.js';
+ * @truce_import import { FlyControls } from 'truce/addons/controls/FlyControls.js';
  */
 class FlyControls extends Controls {
 

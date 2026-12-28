@@ -247,7 +247,7 @@ const toTextureNode = ( value ) => {
  * `'diffuse'` (SSGI) or `'specular'` (SSR). The kernel uses a fixed 8-sample Vogel disk.
  *
  * @augments Node
- * @three_import import { recurrentDenoise } from 'truce/addons/tsl/display/RecurrentDenoiseNode.js';
+ * @truce_import import { recurrentDenoise } from 'truce/addons/tsl/display/RecurrentDenoiseNode.js';
  */
 class RecurrentDenoiseNode extends Node {
 

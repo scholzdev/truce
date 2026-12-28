@@ -8,7 +8,7 @@ import opentype from 'https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/+esm';
  * A loader for the TTF format.
  *
  * Loads TTF files and converts them into typeface JSON that can be used directly
- * to create THREE.Font objects.
+ * to create TRUCE.Font objects.
  *
  * ```js
  * const loader = new TTFLoader();
@@ -17,7 +17,7 @@ import opentype from 'https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/+esm';
  * ```
  *
  * @augments Loader
- * @three_import import { TTFLoader } from 'truce/addons/loaders/TTFLoader.js';
+ * @truce_import import { TTFLoader } from 'truce/addons/loaders/TTFLoader.js';
  */
 class TTFLoader extends Loader {
 

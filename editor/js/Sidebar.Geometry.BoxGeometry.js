@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIDiv, UIRow, UIText, UINumber, UIInteger } from './libs/ui.js';
 
@@ -103,7 +103,7 @@ function GeometryParametersPanel( editor, object ) {
 
 	function update() {
 
-		editor.execute( new SetGeometryCommand( editor, object, new THREE.BoxGeometry(
+		editor.execute( new SetGeometryCommand( editor, object, new TRUCE.BoxGeometry(
 			width.getValue(),
 			height.getValue(),
 			depth.getValue(),

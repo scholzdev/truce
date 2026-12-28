@@ -36,7 +36,7 @@ const _geometryOptions = { canvasTransform: _canvasTransform };
  * // In the animation loop
  * interactions.update();
  * ```
- * @three_import import { InteractionManager } from 'truce/addons/interaction/InteractionManager.js';
+ * @truce_import import { InteractionManager } from 'truce/addons/interaction/InteractionManager.js';
  */
 class InteractionManager {
 

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - drag controls</title>
+		<title>Truce webgl - drag controls</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - drag controls">
+		<meta property="og:title" content="Truce webgl - drag controls">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/misc_controls_drag.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/misc_controls_drag.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,7 +20,7 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - drag controls<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - drag controls<br />
 			Use "Shift+Click" to add/remove objects to/from a group.<br />
 			Use "M" to toggle between rotate and pan mode (touch only).<br />
 			Grouped objects can be transformed as a union.
@@ -31,7 +29,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -39,7 +37,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { DragControls } from 'truce/addons/controls/DragControls.js';
 
@@ -50,7 +48,7 @@
 
 			const objects = [];
 
-			const mouse = new THREE.Vector2(), raycaster = new THREE.Raycaster();
+			const mouse = new TRUCE.Vector2(), raycaster = new TRUCE.Raycaster();
 
 			init();
 
@@ -59,15 +57,15 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 500 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 500 );
 				camera.position.z = 25;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xf0f0f0 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xf0f0f0 );
 
-				scene.add( new THREE.AmbientLight( 0xaaaaaa ) );
+				scene.add( new TRUCE.AmbientLight( 0xaaaaaa ) );
 
-				const light = new THREE.SpotLight( 0xffffff, 10000 );
+				const light = new TRUCE.SpotLight( 0xffffff, 10000 );
 				light.position.set( 0, 25, 50 );
 				light.angle = Math.PI / 9;
 
@@ -79,14 +77,14 @@
 
 				scene.add( light );
 
-				group = new THREE.Group();
+				group = new TRUCE.Group();
 				scene.add( group );
 
-				const geometry = new THREE.BoxGeometry();
+				const geometry = new TRUCE.BoxGeometry();
 
 				for ( let i = 0; i < 200; i ++ ) {
 
-					const object = new THREE.Mesh( geometry, new THREE.MeshLambertMaterial( { color: Math.random() * 0xffffff } ) );
+					const object = new TRUCE.Mesh( geometry, new TRUCE.MeshLambertMaterial( { color: Math.random() * 0xffffff } ) );
 
 					object.position.x = Math.random() * 30 - 15;
 					object.position.y = Math.random() * 15 - 7.5;
@@ -109,11 +107,11 @@
 
 				}
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.shadowMap.enabled = true;
-				renderer.shadowMap.type = THREE.PCFShadowMap;
+				renderer.shadowMap.type = TRUCE.PCFShadowMap;
 
 				container.appendChild( renderer.domElement );
 
@@ -150,7 +148,7 @@
 			
 				if ( event.keyCode === 77 ) {
 
-					controls.touches.ONE = ( controls.touches.ONE === THREE.TOUCH.PAN ) ? THREE.TOUCH.ROTATE : THREE.TOUCH.PAN;
+					controls.touches.ONE = ( controls.touches.ONE === TRUCE.TOUCH.PAN ) ? TRUCE.TOUCH.ROTATE : TRUCE.TOUCH.PAN;
 			
 				}
 

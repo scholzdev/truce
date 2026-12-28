@@ -36,7 +36,7 @@ const _geometries = new WeakMap();
  * This class is experimental and its interface might change.
  *
  * @augments Mesh
- * @three_import import { Impostor } from 'truce/addons/objects/Impostor.js';
+ * @truce_import import { Impostor } from 'truce/addons/objects/Impostor.js';
  */
 class Impostor extends Mesh {
 

@@ -13,7 +13,7 @@ import { Pass } from './Pass.js';
  * ```
  *
  * @augments Pass
- * @three_import import { ClearPass } from 'truce/addons/postprocessing/ClearPass.js';
+ * @truce_import import { ClearPass } from 'truce/addons/postprocessing/ClearPass.js';
  */
 class ClearPass extends Pass {
 

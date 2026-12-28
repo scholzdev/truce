@@ -403,7 +403,7 @@ function applyOpenPbrSurface( material, inputs, log, nodeName, authored, inputTy
 	if ( coatEnabled ) {
 
 		// Scale the coat weight by the coat's Fresnel reflectance at normal incidence relative
-		// to the fixed F0 of 0.04 that the three.js clearcoat model assumes.
+		// to the fixed F0 of 0.04 that the Truce clearcoat model assumes.
 		const coatF0Node = inputs.coat_ior.sub( float( 1 ) ).div( inputs.coat_ior.add( float( 1 ) ) );
 		const normalizedClearcoatNode = coatF0Node.mul( coatF0Node ).div( float( 0.04 ) );
 		material.clearcoatNode = clamp( inputs.coat_weight.mul( normalizedClearcoatNode ), float( 0 ), float( 1 ) );
@@ -452,7 +452,7 @@ function applyOpenPbrSurface( material, inputs, log, nodeName, authored, inputTy
 	if ( thinFilmEnabled ) {
 
 		material.iridescenceNode = inputs.thin_film_weight;
-		// OpenPBR thin film thickness is in micrometers, three.js expects nanometers.
+		// OpenPBR thin film thickness is in micrometers, Truce expects nanometers.
 		material.iridescenceThicknessNode = inputs.thin_film_thickness.mul( float( 1000 ) );
 		material.iridescenceIORNode = inputs.thin_film_ior;
 

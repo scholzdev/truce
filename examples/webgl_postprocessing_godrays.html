@@ -1,28 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - postprocessing - godrays</title>
+		<title>Truce webgl - postprocessing - godrays</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - postprocessing - godrays">
+		<meta property="og:title" content="Truce webgl - postprocessing - godrays">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_postprocessing_godrays.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_postprocessing_godrays.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl god-rays example - <a href="https://github.com/Ameobea/three-good-godrays" target="_blank" rel="noopener">three-good-godrays extension</a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl god-rays example - <a href="https://github.com/Ameobea/three-good-godrays" target="_blank" rel="noopener">three-good-godrays extension</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/",
 
-					"three": "../build/three.module.js",
+					"three": "../build/truce.module.js",
 					"three/addons/": "./jsm/",
 					"postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.1/build/index.js",
 					"goodrays": "https://cdn.jsdelivr.net/npm/three-good-godrays@0.12.0/build/three-good-godrays.esm.js"
@@ -32,7 +30,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -49,11 +47,11 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 1000 );
 				camera.position.set( - 175, 50, 0 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
 
 				// asset
 
@@ -62,31 +60,31 @@
 				scene.add( gltf.scene );
 
 				const pillars = gltf.scene.getObjectByName( 'concrete' );
-				pillars.material = new THREE.MeshStandardMaterial( {
+				pillars.material = new TRUCE.MeshStandardMaterial( {
 					color: 0x333333,
 				} );
 
 				const base = gltf.scene.getObjectByName( 'base' );
-				base.material = new THREE.MeshStandardMaterial( {
+				base.material = new TRUCE.MeshStandardMaterial( {
 					color: 0x333333,
-					side: THREE.DoubleSide,
+					side: TRUCE.DoubleSide,
 				} );
 
 				setupBackdrop();
 
 				// lights
 
-				const lightPos = new THREE.Vector3( 0, 50, 0 );
-				const lightSphereMaterial = new THREE.MeshBasicMaterial( {
+				const lightPos = new TRUCE.Vector3( 0, 50, 0 );
+				const lightSphereMaterial = new TRUCE.MeshBasicMaterial( {
 					color: 0xffffff,
 				} );
-				const lightSphere = new THREE.Mesh( new THREE.SphereGeometry( 0.5, 16, 16 ), lightSphereMaterial );
+				const lightSphere = new TRUCE.Mesh( new TRUCE.SphereGeometry( 0.5, 16, 16 ), lightSphereMaterial );
 				lightSphere.position.copy( lightPos );
 				scene.add( lightSphere );
 
-				scene.add( new THREE.AmbientLight( 0xcccccc, 0.4 ) );
+				scene.add( new TRUCE.AmbientLight( 0xcccccc, 0.4 ) );
 
-				const pointLight = new THREE.PointLight( 0xf6287d, 10000 );
+				const pointLight = new TRUCE.PointLight( 0xf6287d, 10000 );
 				pointLight.castShadow = true;
 				pointLight.shadow.bias = - 0.001;
 				pointLight.shadow.mapSize.width = 1024;
@@ -112,7 +110,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -121,7 +119,7 @@
 
 				//
 
-				composer = new EffectComposer( renderer, { frameBufferType: THREE.HalfFloatType } );
+				composer = new EffectComposer( renderer, { frameBufferType: TRUCE.HalfFloatType } );
 
 				const renderPass = new RenderPass( scene, camera );
     			composer.addPass( renderPass );
@@ -132,7 +130,7 @@
 					edgeStrength: 2,
 					edgeRadius: 2,
 					distanceAttenuation: 2,
-					color: new THREE.Color( 0xf6287d ),
+					color: new TRUCE.Color( 0xf6287d ),
 					raymarchSteps: 60,
 					blur: true,
 					gammaCorrection: true,
@@ -178,30 +176,30 @@
 
 				 const backdropDistance = 200;
 				// Add backdrop walls `backdropDistance` units away from the origin
-				const backdropGeometry = new THREE.PlaneGeometry( 400, 200 );
-				const backdropMaterial = new THREE.MeshBasicMaterial( {
+				const backdropGeometry = new TRUCE.PlaneGeometry( 400, 200 );
+				const backdropMaterial = new TRUCE.MeshBasicMaterial( {
 					color: 0x200808,
-					side: THREE.DoubleSide,
+					side: TRUCE.DoubleSide,
 				} );
-				const backdropLeft = new THREE.Mesh( backdropGeometry, backdropMaterial );
+				const backdropLeft = new TRUCE.Mesh( backdropGeometry, backdropMaterial );
 				backdropLeft.position.set( - backdropDistance, 100, 0 );
 				backdropLeft.rotateY( Math.PI / 2 );
 				scene.add( backdropLeft );
 			
-				const backdropRight = new THREE.Mesh( backdropGeometry, backdropMaterial );
+				const backdropRight = new TRUCE.Mesh( backdropGeometry, backdropMaterial );
 				backdropRight.position.set( backdropDistance, 100, 0 );
 				backdropRight.rotateY( Math.PI / 2 );
 				scene.add( backdropRight );
 			
-				const backdropFront = new THREE.Mesh( backdropGeometry, backdropMaterial );
+				const backdropFront = new TRUCE.Mesh( backdropGeometry, backdropMaterial );
 				backdropFront.position.set( 0, 100, - backdropDistance );
 				scene.add( backdropFront );
 			
-				const backdropBack = new THREE.Mesh( backdropGeometry, backdropMaterial );
+				const backdropBack = new TRUCE.Mesh( backdropGeometry, backdropMaterial );
 				backdropBack.position.set( 0, 100, backdropDistance );
 				scene.add( backdropBack );
 			
-				const backdropTop = new THREE.Mesh( backdropGeometry, backdropMaterial );
+				const backdropTop = new TRUCE.Mesh( backdropGeometry, backdropMaterial );
 				backdropTop.position.set( 0, 200, 0 );
 				backdropTop.rotateX( Math.PI / 2 );
 				backdropTop.scale.set( 3, 6, 1 );

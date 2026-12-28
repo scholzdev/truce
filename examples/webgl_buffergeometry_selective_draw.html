@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-	<title>three.js webgl - buffergeometry - selective - draw</title>
+	<title>Truce webgl - buffergeometry - selective - draw</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - buffergeometry - selective - draw">
+		<meta property="og:title" content="Truce webgl - buffergeometry - selective - draw">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_buffergeometry_selective_draw.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_buffergeometry_selective_draw.jpg">
 	<link type="text/css" rel="stylesheet" href="main.css">
 
 	<script type="x-shader/x-vertex" id="vertexshader">
@@ -45,7 +43,7 @@
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> buffergeometry - selective - draw
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> buffergeometry - selective - draw
 			<div id="title"></div>
 			<div id="ui"><a href="#" id="hideLines">CULL SOME LINES</a> - <a href="#" id="showAllLines">SHOW ALL LINES</a></div>
 		</div>
@@ -53,7 +51,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -61,7 +59,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -76,9 +74,9 @@
 			function init() {
 
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 10 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 10 );
 				camera.position.z = 3.5;
 
 				stats = new Stats();
@@ -94,7 +92,7 @@
 				const showAllLinesButton = document.getElementById( 'showAllLines' );
 				showAllLinesButton.addEventListener( 'click', showAllLines );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -104,7 +102,7 @@
 
 			function addLines( radius ) {
 
-				geometry = new THREE.BufferGeometry();
+				geometry = new TRUCE.BufferGeometry();
 				const linePositions = new Float32Array( numLat * numLng * 3 * 2 );
 				const lineColors = new Float32Array( numLat * numLng * 3 * 2 );
 				const visible = new Float32Array( numLat * numLng * 2 );
@@ -125,7 +123,7 @@
 						linePositions[ index * 6 + 4 ] = radius * Math.cos( lat );
 						linePositions[ index * 6 + 5 ] = radius * Math.sin( lat ) * Math.sin( lng );
 
-						const color = new THREE.Color( 0xffffff );
+						const color = new TRUCE.Color( 0xffffff );
 
 						color.setHSL( lat / Math.PI, 1.0, 0.2 );
 						lineColors[ index * 6 + 0 ] = color.r;
@@ -145,19 +143,19 @@
 
 				}
 
-				geometry.setAttribute( 'position', new THREE.BufferAttribute( linePositions, 3 ) );
-				geometry.setAttribute( 'vertColor', new THREE.BufferAttribute( lineColors, 3 ) );
-				geometry.setAttribute( 'visible', new THREE.BufferAttribute( visible, 1 ) );
+				geometry.setAttribute( 'position', new TRUCE.BufferAttribute( linePositions, 3 ) );
+				geometry.setAttribute( 'vertColor', new TRUCE.BufferAttribute( lineColors, 3 ) );
+				geometry.setAttribute( 'visible', new TRUCE.BufferAttribute( visible, 1 ) );
 
 				geometry.computeBoundingSphere();
 
-				const shaderMaterial = new THREE.ShaderMaterial( {
+				const shaderMaterial = new TRUCE.ShaderMaterial( {
 
 					vertexShader: document.getElementById( 'vertexshader' ).textContent,
 					fragmentShader: document.getElementById( 'fragmentshader' ).textContent
 				} );
 
-				mesh = new THREE.LineSegments( geometry, shaderMaterial );
+				mesh = new TRUCE.LineSegments( geometry, shaderMaterial );
 				scene.add( mesh );
 
 				updateCount();

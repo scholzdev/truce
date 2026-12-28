@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - materialx noise</title>
+		<title>Truce webgpu - materialx noise</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - materialx noise">
+		<meta property="og:title" content="Truce webgpu - materialx noise">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_materialx_noise.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_materialx_noise.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>MaterialX Noise</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>MaterialX Noise</span>
 			</div>
 
 			<small>MaterialX noise functions.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import {
 				Fn, add, dot, element, float, floor, int, mix, mul, normalWorld, sub, time, uv, vec2, vec3,
 				mx_cell_noise_float,
@@ -71,12 +69,12 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 1000 );
 				camera.position.z = 190;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				group = new THREE.Group();
+				group = new TRUCE.Group();
 				group.zLayer = 0;
 				scene.add( group );
 
@@ -87,8 +85,8 @@
 					new FontLoader().loadAsync( 'fonts/helvetiker_regular.typeface.json' )
 				] );
 
-				const geometry = new THREE.SphereGeometry( 5, 64, 32 );
-				const labelMaterial = new THREE.MeshBasicMaterial( { color: 0xffffff } );
+				const geometry = new TRUCE.SphereGeometry( 5, 64, 32 );
+				const labelMaterial = new TRUCE.MeshBasicMaterial( { color: 0xffffff } );
 
 				const position2D = uv( 0 ).mul( 12 ).add( vec2( time.mul( .35 ), time.mul( .19 ) ) );
 				const position3D = normalWorld.mul( 4 ).add( vec3( time.mul( .35 ), time.mul( .19 ), time.mul( .27 ) ) );
@@ -181,16 +179,16 @@
 
 				// LIGHTS
 
-				particleLight = new THREE.Mesh(
-					new THREE.SphereGeometry( 0.4, 8, 8 ),
-					new THREE.MeshBasicMaterial( { color: 0xffffff } )
+				particleLight = new TRUCE.Mesh(
+					new TRUCE.SphereGeometry( 0.4, 8, 8 ),
+					new TRUCE.MeshBasicMaterial( { color: 0xffffff } )
 				);
 				particleLight.zLayer = 0;
 				scene.add( particleLight );
 
-				particleLight.add( new THREE.PointLight( 0xffffff, 1000 ) );
+				particleLight.add( new TRUCE.PointLight( 0xffffff, 1000 ) );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setAnimationLoop( render );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
@@ -199,7 +197,7 @@
 
 				//
 
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 1.25;
 
 				// EVENTS
@@ -252,7 +250,7 @@
 				const spacingY = 18;
 				const rowOffset = ( Math.ceil( noiseExamples.length / columns ) - 1 ) * spacingY * .5;
 				const columnOffset = ( columns - 1 ) * spacingX * .5;
-				const errorMaterial = new THREE.MeshBasicMaterial( { color: 0xff3333 } );
+				const errorMaterial = new TRUCE.MeshBasicMaterial( { color: 0xff3333 } );
 
 				for ( let i = 0; i < noiseExamples.length; i ++ ) {
 
@@ -263,7 +261,7 @@
 					const y = rowOffset - row * spacingY;
 					const labelLines = example.label.slice();
 
-					const material = new THREE.MeshPhysicalNodeMaterial();
+					const material = new TRUCE.MeshPhysicalNodeMaterial();
 
 					try {
 
@@ -276,7 +274,7 @@
 
 					}
 
-					const mesh = new THREE.Mesh( geometry, material.colorNode ? material : errorMaterial );
+					const mesh = new TRUCE.Mesh( geometry, material.colorNode ? material : errorMaterial );
 					mesh.position.set( x, y, 0 );
 					group.add( mesh );
 					spheres.push( mesh );
@@ -291,7 +289,7 @@
 
 			function createLabel( lines, font, material ) {
 
-				const label = new THREE.Group();
+				const label = new TRUCE.Group();
 				const lineHeight = 1.55;
 				const startY = ( lines.length - 1 ) * lineHeight * .5;
 
@@ -311,7 +309,7 @@
 					const offsetY = - 0.5 * ( boundingBox.max.y - boundingBox.min.y );
 					textGeometry.translate( offsetX, offsetY, 0 );
 
-					const textMesh = new THREE.Mesh( textGeometry, material );
+					const textMesh = new TRUCE.Mesh( textGeometry, material );
 					textMesh.position.y = startY - i * lineHeight;
 					label.add( textMesh );
 

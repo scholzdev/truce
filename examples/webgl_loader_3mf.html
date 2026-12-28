@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - 3MF</title>
+		<title>Truce webgl - 3MF</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - 3MF">
+		<meta property="og:title" content="Truce webgl - 3MF">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_3mf.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_3mf.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -17,7 +15,7 @@
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a>
 			<a href="https://3mf.io" target="_blank" rel="noopener">3MF File format</a>
 			<div>3MF loader test by <a href="https://github.com/technohippy" target="_blank" rel="noopener">technohippy</a></div>
 			<div>Files from <a href="https://github.com/3MFConsortium/3mf-samples" target="_blank" rel="noopener">3mf-samples</a></div>
@@ -26,7 +24,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -34,7 +32,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { ThreeMFLoader } from 'truce/addons/loaders/3MFLoader.js';
@@ -60,15 +58,15 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x333333 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x333333 );
 
-				camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 1, 500 );
+				camera = new TRUCE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 1, 500 );
 
 				// Z is up for objects intended to be 3D printed.
 
@@ -83,18 +81,18 @@
 				controls.enablePan = false;
 				controls.update();
 
-				scene.add( new THREE.AmbientLight( 0xffffff, 0.6 ) );
+				scene.add( new TRUCE.AmbientLight( 0xffffff, 0.6 ) );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 2 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 2 );
 				light.position.set( - 1, - 2.5, 1 );
 				scene.add( light );
 
-				const manager = new THREE.LoadingManager();
+				const manager = new TRUCE.LoadingManager();
 
 				manager.onLoad = function () {
 
-					const aabb = new THREE.Box3().setFromObject( object );
-					const center = aabb.getCenter( new THREE.Vector3() );
+					const aabb = new TRUCE.Box3().setFromObject( object );
+					const center = aabb.getCenter( new TRUCE.Vector3() );
 
 					object.position.x += ( object.position.x - center.x );
 					object.position.y += ( object.position.y - center.y );

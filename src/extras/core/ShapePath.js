@@ -218,7 +218,7 @@ class ShapePath {
 
 		if ( fillRule !== 'nonzero' && fillRule !== 'evenodd' ) {
 
-			throw new Error( `THREE.ShapePath: Unsupported fill rule "${ fillRule }". Use "nonzero" or "evenodd".` );
+			throw new Error( `TRUCE.ShapePath: Unsupported fill rule "${ fillRule }". Use "nonzero" or "evenodd".` );
 
 		}
 

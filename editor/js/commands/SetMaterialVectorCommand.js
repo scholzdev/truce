@@ -5,9 +5,9 @@ class SetMaterialVectorCommand extends Command {
 	/**
 	 *
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} [object=null]
+	 * @param {TRUCE.Object3D|null} [object=null]
 	 * @param {string} [attributeName='']
-	 * @param {THREE.Vector2|THREE.Vector3|THREE.Vector4|null} [newValue=null]
+	 * @param {TRUCE.Vector2|TRUCE.Vector3|TRUCE.Vector4|null} [newValue=null]
 	 * @param {number} [materialSlot=-1]
 	 * @constructor
 	 */

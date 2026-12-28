@@ -172,7 +172,7 @@ class Block {
 
 		const { points, normals, boxes, ids } = this;
 
-		// three.js flips the front face of mirrored objects, see WebGLRenderer.renderBufferDirect()
+		// Truce flips the front face of mirrored objects, see WebGLRenderer.renderBufferDirect()
 		const flip = ( matrix.determinant() < 0 ? - 1 : 1 ) * ( material.side === BackSide ? - 1 : 1 );
 
 		this.doubleSided = material.side === DoubleSide;

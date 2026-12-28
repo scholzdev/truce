@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - loader - ImageBitmap</title>
+		<title>Truce webgl - loader - ImageBitmap</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - loader - ImageBitmap">
+		<meta property="og:title" content="Truce webgl - loader - ImageBitmap">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_imagebitmap.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_imagebitmap.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - Texture loader using ImageBitmap
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - Texture loader using ImageBitmap
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			let camera, scene, renderer;
 			let group, cubes;
@@ -35,13 +33,13 @@
 
 			function addImageBitmap() {
 
-				new THREE.ImageBitmapLoader()
+				new TRUCE.ImageBitmapLoader()
 					.setOptions( { imageOrientation: 'flipY' } )
 					.load( 'textures/planets/earth_atmos_2048.jpg?' + performance.now(), function ( imageBitmap ) {
 
-						const texture = new THREE.CanvasTexture( imageBitmap );
-						texture.colorSpace = THREE.SRGBColorSpace;
-						const material = new THREE.MeshBasicMaterial( { map: texture } );
+						const texture = new TRUCE.CanvasTexture( imageBitmap );
+						texture.colorSpace = TRUCE.SRGBColorSpace;
+						const material = new TRUCE.MeshBasicMaterial( { map: texture } );
 
 						// ImageBitmap should be disposed when done with it.
 
@@ -63,24 +61,24 @@
 
 			function addImage() {
 
-				new THREE.ImageLoader()
+				new TRUCE.ImageLoader()
 					.setCrossOrigin( '*' )
 					.load( 'textures/planets/earth_atmos_2048.jpg?' + performance.now(), function ( image ) {
 
-						const texture = new THREE.CanvasTexture( image );
-						texture.colorSpace = THREE.SRGBColorSpace;
-						const material = new THREE.MeshBasicMaterial( { color: 0xff8888, map: texture } );
+						const texture = new TRUCE.CanvasTexture( image );
+						texture.colorSpace = TRUCE.SRGBColorSpace;
+						const material = new TRUCE.MeshBasicMaterial( { color: 0xff8888, map: texture } );
 						addCube( material );
 
 					} );
 
 			}
 
-			const geometry = new THREE.BoxGeometry();
+			const geometry = new TRUCE.BoxGeometry();
 
 			function addCube( material ) {
 
-				const cube = new THREE.Mesh( geometry, material );
+				const cube = new TRUCE.Mesh( geometry, material );
 				cube.position.set( Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1 );
 				cube.rotation.set( Math.random() * 2 * Math.PI, Math.random() * 2 * Math.PI, Math.random() * 2 * Math.PI );
 				cubes.add( cube );
@@ -94,27 +92,27 @@
 
 				// CAMERA
 
-				camera = new THREE.PerspectiveCamera( 30, window.innerWidth / window.innerHeight, 1, 1500 );
+				camera = new TRUCE.PerspectiveCamera( 30, window.innerWidth / window.innerHeight, 1, 1500 );
 				camera.position.set( 0, 4, 7 );
 				camera.lookAt( 0, 0, 0 );
 
 				// SCENE
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				//
 
-				group = new THREE.Group();
+				group = new TRUCE.Group();
 				scene.add( group );
 
-				group.add( new THREE.GridHelper( 4, 12, 0x888888, 0x444444 ) );
+				group.add( new TRUCE.GridHelper( 4, 12, 0x888888, 0x444444 ) );
 
-				cubes = new THREE.Group();
+				cubes = new TRUCE.Group();
 				group.add( cubes );
 
 				// RENDERER
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

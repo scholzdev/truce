@@ -289,7 +289,7 @@ class LoopNode extends Node {
 
 						default:
 
-							if ( update.isNode !== true ) throw new NodeError( 'THREE.TSL: "update" of a Loop() must be a number, a node, a string or a function.', this.stackTrace );
+							if ( update.isNode !== true ) throw new NodeError( 'TRUCE.TSL: "update" of a Loop() must be a number, a node, a string or a function.', this.stackTrace );
 
 							updateSnippet = name + ' ' + deltaOperator() + ' ' + update.build( builder );
 

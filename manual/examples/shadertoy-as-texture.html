@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Shadertoy - Procedural Texture</title>
+    <title>Truce - Shadertoy - Procedural Texture</title>
     <style>
     html, body {
         height: 100%;
@@ -23,31 +23,31 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 75;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 5;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 2;
 
-	const scene = new THREE.Scene();
+	const scene = new TRUCE.Scene();
 	const boxWidth = 1;
 	const boxHeight = 1;
 	const boxDepth = 1;
-	const geometry = new THREE.BoxGeometry( boxWidth, boxHeight, boxDepth );
+	const geometry = new TRUCE.BoxGeometry( boxWidth, boxHeight, boxDepth );
 	const fragmentShader = `
   #include <common>
 
@@ -91,25 +91,25 @@ function main() {
     }
   `;
 
-	const loader = new THREE.TextureLoader();
+	const loader = new TRUCE.TextureLoader();
 	const texture = loader.load( 'resources/images/bayer.png' );
-	texture.minFilter = THREE.NearestFilter;
-	texture.magFilter = THREE.NearestFilter;
-	texture.wrapS = THREE.RepeatWrapping;
-	texture.wrapT = THREE.RepeatWrapping;
+	texture.minFilter = TRUCE.NearestFilter;
+	texture.magFilter = TRUCE.NearestFilter;
+	texture.wrapS = TRUCE.RepeatWrapping;
+	texture.wrapT = TRUCE.RepeatWrapping;
 	const uniforms = {
 		iTime: { value: 0 },
-		iResolution: { value: new THREE.Vector3( 1, 1, 1 ) },
+		iResolution: { value: new TRUCE.Vector3( 1, 1, 1 ) },
 		iChannel0: { value: texture },
 	};
-	const material = new THREE.ShaderMaterial( {
+	const material = new TRUCE.ShaderMaterial( {
 		vertexShader,
 		fragmentShader,
 		uniforms,
 	} );
 	function makeInstance( geometry, x ) {
 
-		const cube = new THREE.Mesh( geometry, material );
+		const cube = new TRUCE.Mesh( geometry, material );
 		scene.add( cube );
 
 		cube.position.x = x;

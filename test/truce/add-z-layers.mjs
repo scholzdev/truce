@@ -437,7 +437,7 @@ async function allFiles() {
 
 	for ( const file of await list( 'examples', '.html' ) ) {
 
-		if ( ! file.includes( 'jsm' ) && ( await readFile( join( root, file ), 'utf8' ) ).includes( 'three.webgpu' ) ) examples.push( file );
+		if ( ! file.includes( 'jsm' ) && ( await readFile( join( root, file ), 'utf8' ) ).includes( 'truce.webgpu' ) ) examples.push( file );
 
 	}
 

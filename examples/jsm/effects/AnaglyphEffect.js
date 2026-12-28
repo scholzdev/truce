@@ -37,7 +37,7 @@ const _forward = /*@__PURE__*/ new Vector3();
  * Note that this class can only be used with {@link WebGLRenderer}.
  * When using {@link WebGPURenderer}, use {@link AnaglyphPassNode}.
  *
- * @three_import import { AnaglyphEffect } from 'truce/addons/effects/AnaglyphEffect.js';
+ * @truce_import import { AnaglyphEffect } from 'truce/addons/effects/AnaglyphEffect.js';
  */
 class AnaglyphEffect {
 

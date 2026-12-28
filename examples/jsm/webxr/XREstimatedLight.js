@@ -27,7 +27,7 @@ class SessionLightProbe {
 		// estimated reflection cube map.
 		if ( environmentEstimation && 'XRWebGLBinding' in window ) {
 
-			// This is the simplest way I know of to initialize a WebGL cubemap in Three.
+			// This is the simplest way I know of to initialize a WebGL cubemap in Truce.
 			const cubeRenderTarget = new WebGLCubeRenderTarget( 16 );
 			xrLight.environment = cubeRenderTarget.texture;
 
@@ -167,7 +167,7 @@ class SessionLightProbe {
  * a XR session. It relies on the WebXR Lighting Estimation API.
  *
  * @augments Group
- * @three_import import { XREstimatedLight } from 'truce/addons/webxr/XREstimatedLight.js';
+ * @truce_import import { XREstimatedLight } from 'truce/addons/webxr/XREstimatedLight.js';
  */
 export class XREstimatedLight extends Group {
 

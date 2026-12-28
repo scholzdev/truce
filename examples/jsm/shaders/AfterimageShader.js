@@ -1,6 +1,6 @@
 /**
  * @module AfterimageShader
- * @three_import import { AfterimageShader } from 'truce/addons/shaders/AfterimageShader.js';
+ * @truce_import import { AfterimageShader } from 'truce/addons/shaders/AfterimageShader.js';
  */
 
 /**

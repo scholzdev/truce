@@ -4,9 +4,9 @@ import { PolyhedronGeometry } from './PolyhedronGeometry.js';
  * A geometry class for representing an icosahedron.
  *
  * ```js
- * const geometry = new THREE.IcosahedronGeometry();
- * const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
- * const icosahedron = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.IcosahedronGeometry();
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+ * const icosahedron = new TRUCE.Mesh( geometry, material );
  * scene.add( icosahedron );
  * ```
  *

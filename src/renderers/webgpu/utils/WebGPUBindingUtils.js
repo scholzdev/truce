@@ -601,7 +601,7 @@ class WebGPUBindingUtils {
 
 			} else {
 
-				throw new Error( `THREE.WebGPURenderer: Unsupported binding "${ binding.name }".` );
+				throw new Error( `TRUCE.WebGPURenderer: Unsupported binding "${ binding.name }".` );
 
 			}
 

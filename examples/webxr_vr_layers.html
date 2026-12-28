@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js vr - layers</title>
+		<title>Truce vr - layers</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js vr - layers">
+		<meta property="og:title" content="Truce vr - layers">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webxr_vr_layers.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webxr_vr_layers.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> media and projection layers<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> media and projection layers<br/>
 
 			<p> This example demonstrates the use of <a href="https://www.w3.org/TR/webxrlayers-1/">WebXR Layers</a> to render high quality text and video.
 				  For static content such as text, using layers increases the usable resolution of the content by avoiding the extra resampling pass that occurs during normal VR rendering.
@@ -26,7 +24,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -34,7 +32,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 			import { HTMLMesh } from 'truce/addons/interactive/HTMLMesh.js';
 			import { InteractiveGroup } from 'truce/addons/interactive/InteractiveGroup.js';
@@ -72,7 +70,7 @@
 				eyeChartDistanceFt: 20,
 			};
 
-			// Data shared between the THREE.Meshes on the bottom and WebXR Layers on the top for the eye
+			// Data shared between the TRUCE.Meshes on the bottom and WebXR Layers on the top for the eye
 			// charts. See https://en.wikipedia.org/wiki/Snellen_chart for details about the math.
 			//
 			// The image was designed so that each 2x2px block on the 20/20 line subtends 1 minute of
@@ -112,23 +110,23 @@
 
 			function init() {
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 10 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 10 );
 				camera.position.set( 0, 1.6, 3 );
 
-				const hemLight = new THREE.HemisphereLight( 0x808080, 0x606060, 3 );
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const hemLight = new TRUCE.HemisphereLight( 0x808080, 0x606060, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				scene.add( hemLight, light );
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: false } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: false } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.setClearAlpha( 1 );
-				renderer.setClearColor( new THREE.Color( 0 ), 0 );
+				renderer.setClearColor( new TRUCE.Color( 0 ), 0 );
 				renderer.xr.enabled = true;
 
 				document.body.appendChild( renderer.domElement );
@@ -136,11 +134,11 @@
 
 				// controllers
 
-				const lineGeometry = new THREE.BufferGeometry().setFromPoints( [
-					new THREE.Vector3( 0, 0, 0 ),
-					new THREE.Vector3( 0, 0, - 10 )
+				const lineGeometry = new TRUCE.BufferGeometry().setFromPoints( [
+					new TRUCE.Vector3( 0, 0, 0 ),
+					new TRUCE.Vector3( 0, 0, - 10 )
 				] );
-				const line = new THREE.Line( lineGeometry, new THREE.LineBasicMaterial( { color: 0x5555ff } ) );
+				const line = new TRUCE.Line( lineGeometry, new TRUCE.LineBasicMaterial( { color: 0x5555ff } ) );
 
 				// The invisible dummyMesh quads and the guiMesh need to be rendered before the controller lines so that they
 				// leave a hole in the depth buffer that the lines can intersect.
@@ -172,28 +170,28 @@
 
 				// Eye charts
 
-				const eyeCharts = new THREE.Group();
+				const eyeCharts = new TRUCE.Group();
 				eyeCharts.position.z = snellenConfig.z;
 				scene.add( eyeCharts );
 
-				snellenTexture = new THREE.TextureLoader().load( 'textures/snellen.png' );
+				snellenTexture = new TRUCE.TextureLoader().load( 'textures/snellen.png' );
 				snellenTexture.repeat.x = snellenConfig.cropX;
 				snellenTexture.repeat.y = snellenConfig.cropY;
 				snellenTexture.generateMipmaps = false;
-				snellenTexture.minFilter = THREE.LinearFilter;
-				const snellenMeshPlain = new THREE.Mesh(
-					new THREE.PlaneGeometry( snellenConfig.widthMeters, snellenConfig.heightMeters ),
-					new THREE.MeshBasicMaterial( { map: snellenTexture } ) );
+				snellenTexture.minFilter = TRUCE.LinearFilter;
+				const snellenMeshPlain = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( snellenConfig.widthMeters, snellenConfig.heightMeters ),
+					new TRUCE.MeshBasicMaterial( { map: snellenTexture } ) );
 				snellenMeshPlain.position.x = snellenConfig.x - snellenConfig.widthMeters;
 				snellenMeshPlain.position.y = snellenConfig.y - snellenConfig.heightMeters;
 				eyeCharts.add( snellenMeshPlain );
 
-				snellenTexture = new THREE.TextureLoader().load( 'textures/snellen.png' );
+				snellenTexture = new TRUCE.TextureLoader().load( 'textures/snellen.png' );
 				snellenTexture.repeat.x = snellenConfig.cropX;
 				snellenTexture.repeat.y = snellenConfig.cropY;
-				const snellenMeshMipMap = new THREE.Mesh(
-					new THREE.PlaneGeometry( snellenConfig.widthMeters, snellenConfig.heightMeters ),
-					new THREE.MeshBasicMaterial( { map: snellenTexture } ) );
+				const snellenMeshMipMap = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( snellenConfig.widthMeters, snellenConfig.heightMeters ),
+					new TRUCE.MeshBasicMaterial( { map: snellenTexture } ) );
 				snellenMeshMipMap.position.x = snellenConfig.x + snellenConfig.widthMeters;
 				snellenMeshMipMap.position.y = snellenConfig.y - snellenConfig.heightMeters;
 				eyeCharts.add( snellenMeshMipMap );
@@ -202,9 +200,9 @@
 				// layer is rendered last, any 3D object will incorrectly overlap layers. To avoid this,
 				// invisible quads can be placed into the scene to participate in depth testing when the
 				// projection layer is rendered.
-				const dummyMeshLeft = new THREE.Mesh(
-					new THREE.PlaneGeometry( snellenConfig.widthMeters, snellenConfig.heightMeters ),
-					new THREE.MeshBasicMaterial( { colorWrite: false } ) );
+				const dummyMeshLeft = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( snellenConfig.widthMeters, snellenConfig.heightMeters ),
+					new TRUCE.MeshBasicMaterial( { colorWrite: false } ) );
 				dummyMeshLeft.position.x = snellenConfig.x - snellenConfig.widthMeters;
 				dummyMeshLeft.position.y = snellenConfig.y + snellenConfig.heightMeters;
 				eyeCharts.add( dummyMeshLeft );
@@ -274,9 +272,9 @@
 				errorContext.font = '28px sans-serif';
 				errorContext.fillText( 'ERROR: Layers not initialized!', 10, 30 );
 
-				errorMesh = new THREE.Mesh(
-					new THREE.PlaneGeometry( 1, .1 ),
-					new THREE.MeshBasicMaterial( { map: new THREE.CanvasTexture( errorCanvas ) } )
+				errorMesh = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 1, .1 ),
+					new TRUCE.MeshBasicMaterial( { map: new TRUCE.CanvasTexture( errorCanvas ) } )
 				);
 				errorMesh.position.z = - 1;
 				errorMesh.position.y = 1.5;

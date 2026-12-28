@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - sprites</title>
+		<title>Truce webgpu - sprites</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - sprites">
+		<meta property="og:title" content="Truce webgpu - sprites">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_sprites.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_sprites.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Sprites</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Sprites</span>
 			</div>
 
 			<small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { texture, uv, userData, fog, rangeFogFactor, color } from 'truce/tsl';
 
 			let camera, scene, renderer;
@@ -54,11 +52,11 @@
 				const width = window.innerWidth;
 				const height = window.innerHeight;
 
-				camera = new THREE.PerspectiveCamera( 60, width / height, 1, 2100 );
+				camera = new TRUCE.PerspectiveCamera( 60, width / height, 1, 2100 );
 				camera.position.z = 1500;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
 				scene.fogNode = fog( color( 0x0000ff ), rangeFogFactor( 1500, 2100 ) );
 
 				// create sprites
@@ -66,7 +64,7 @@
 				const amount = 200;
 				const radius = 500;
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				map = textureLoader.load( 'textures/sprite1.png', ( map ) => {
 
@@ -75,11 +73,11 @@
 
 				} );
 
-				group = new THREE.Group();
+				group = new TRUCE.Group();
 
 				const textureNode = texture( map );
 
-				const material = new THREE.SpriteNodeMaterial();
+				const material = new TRUCE.SpriteNodeMaterial();
 				material.colorNode = textureNode.mul( uv() ).mul( 2 ).saturate();
 				material.opacityNode = textureNode.a;
 				material.rotationNode = userData( 'rotation', 'float' ); // get value of: sprite.userData.rotation
@@ -90,7 +88,7 @@
 					const y = Math.random() - 0.5;
 					const z = Math.random() - 0.5;
 
-					const sprite = new THREE.Sprite( material );
+					const sprite = new TRUCE.Sprite( material );
 
 					sprite.position.set( x, y, z );
 					sprite.position.normalize();
@@ -108,7 +106,7 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );

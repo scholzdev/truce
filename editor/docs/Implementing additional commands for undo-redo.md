@@ -3,7 +3,7 @@ How to implement additional commands for undo/redo functionality?
 
 ### Basics ###
 
-After evaluating different design patterns for undo/redo we decided to use the [command-pattern](http://en.wikipedia.org/wiki/Command_pattern) for implementing undo/redo functionality in the three.js-editor.
+After evaluating different design patterns for undo/redo we decided to use the [command-pattern](http://en.wikipedia.org/wiki/Command_pattern) for implementing undo/redo functionality in the truce-editor.
 
 This means that every action is encapsulated in a command-object which contains all the relevant information to restore the previous state.
 
@@ -14,8 +14,8 @@ It would also be possible to only store the difference between the old and the n
 
 For numbers, strings or booleans the Set...ValueCommand-commands can be used.
 Then there are separate commands for:
-- setting a color property (THREE.Color)
-- setting maps (THREE.Texture)
+- setting a color property (TRUCE.Color)
+- setting maps (TRUCE.Texture)
 - setting geometries
 - setting materials
 - setting position, rotation and scale

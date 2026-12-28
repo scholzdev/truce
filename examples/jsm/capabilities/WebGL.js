@@ -2,7 +2,7 @@
  * A utility module with basic WebGL 2 capability testing.
  *
  * @hideconstructor
- * @three_import import WebGL from 'truce/addons/capabilities/WebGL.js';
+ * @truce_import import WebGL from 'truce/addons/capabilities/WebGL.js';
  */
 class WebGL {
 

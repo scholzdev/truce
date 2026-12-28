@@ -3,9 +3,7 @@
     <title>Color Management</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Color Management">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Color Management">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -121,7 +119,7 @@
 	<ul>
 		<li>
 			<b>Color model:</b> Syntax for numerically identifying colors within chosen the color gamut —
-			a coordinate system for colors. In three.js we're mainly concerned with the RGB color
+			a coordinate system for colors. In Truce we're mainly concerned with the RGB color
 			model, having three coordinates <i>r, g, b ∈ [0,1]</i> ("closed domain") or
 			<i>r, g, b ∈ [0,∞]</i> ("open domain") each representing a fraction of a primary
 			color. Other color models (HSL, Lab, LCH) are commonly used for artistic control.
@@ -154,7 +152,7 @@
 	<blockquote>
 		<p>
 			ℹ️ <i><b>NOTICE:</b> While some modern displays support wider gamuts like Display-P3,
-				the web platform's graphics APIs largely rely on sRGB. Applications using three.js
+				the web platform's graphics APIs largely rely on sRGB. Applications using Truce
 				today will typically use only the sRGB and Linear-sRGB color spaces.</i>
 		</p>
 	</blockquote>
@@ -170,19 +168,19 @@
 	<h3 id="input-color-space">Input color space</h3>
 
 	<p>
-		Colors supplied to three.js — from color pickers, textures, 3D models, and other sources —
+		Colors supplied to Truce — from color pickers, textures, 3D models, and other sources —
 		each have an associated color space. Those not already in the Linear-sRGB working color
 		space must be converted, and textures be given the correct <i>texture.colorSpace</i> assignment.
 		Certain conversions (for hexadecimal and CSS colors in sRGB) can be made automatically if
-		the THREE.ColorManagement API is enabled before initializing colors:
+		the TRUCE.ColorManagement API is enabled before initializing colors:
 	</p>
 
 	<code>
-THREE.ColorManagement.enabled = true;
+TRUCE.ColorManagement.enabled = true;
 	</code>
 
 	<p>
-		THREE.ColorManagement is enabled by default.
+		TRUCE.ColorManagement is enabled by default.
 	</p>
 
 	<ul>
@@ -212,7 +210,7 @@ THREE.ColorManagement.enabled = true;
 	<blockquote>
 		<p>
 			⚠️ <i><b>WARNING:</b> Many formats for 3D models do not correctly or consistently
-			define color space information. While three.js attempts to handle most cases, problems
+			define color space information. While Truce attempts to handle most cases, problems
 			are common with older file formats. For best results, use glTF 2.0 (`GLTFLoader`)
 			and test 3D models in online viewers early to confirm the asset itself is correct.</i>
 		</p>
@@ -223,7 +221,7 @@ THREE.ColorManagement.enabled = true;
 	<p>
 		Rendering, interpolation, and many other operations must be performed in an open domain
 		linear working color space, in which RGB components are proportional to physical
-		illumination. In three.js, the working color space is Linear-sRGB.
+		illumination. In Truce, the working color space is Linear-sRGB.
 	</p>
 
 	<h3 id="output-color-space">Output color space</h3>
@@ -263,11 +261,11 @@ THREE.ColorManagement.enabled = true;
 		For instances of `ShaderMaterial`, adding the `colorspace_fragment` shader chunk to the fragment shader's `main()` function should be sufficient.
 	</p>
 
-	<h2 id="working-with-three-color-instances">Working with THREE.Color instances</h2>
+	<h2 id="working-with-three-color-instances">Working with TRUCE.Color instances</h2>
 
 	<p>
 		Methods reading or modifying `Color` instances assume data is already in the
-		three.js working color space, Linear-sRGB. RGB and HSL components are direct
+		Truce working color space, Linear-sRGB. RGB and HSL components are direct
 		representations of data stored by the Color instance, and are never converted
 		implicitly. Color data may be explicitly converted with <i>.convertLinearToSRGB()</i>
 		or <i>.convertSRGBToLinear()</i>.

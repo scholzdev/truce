@@ -22,7 +22,7 @@ import {
  *
  * @name TubePainter
  * @class
- * @three_import import { TubePainter } from 'truce/addons/misc/TubePainter.js';
+ * @truce_import import { TubePainter } from 'truce/addons/misc/TubePainter.js';
  */
 function TubePainter() {
 

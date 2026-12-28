@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - interactive - raycasting - points</title>
+		<title>Truce webgl - interactive - raycasting - points</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - interactive - raycasting - points">
+		<meta property="og:title" content="Truce webgl - interactive - raycasting - points">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_interactive_raycasting_points.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_interactive_raycasting_points.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - interactive - raycasting - points </div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - interactive - raycasting - points </div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -38,20 +36,20 @@
 			let timer;
 			let toggle = 0;
 
-			const pointer = new THREE.Vector2();
+			const pointer = new TRUCE.Vector2();
 			const spheres = [];
 
 			const threshold = 0.1;
 			const pointSize = 0.05;
 			const width = 80;
 			const length = 160;
-			const rotateY = new THREE.Matrix4().makeRotationY( 0.005 );
+			const rotateY = new TRUCE.Matrix4().makeRotationY( 0.005 );
 
 			init();
 
 			function generatePointCloudGeometry( color, width, length ) {
 
-				const geometry = new THREE.BufferGeometry();
+				const geometry = new TRUCE.BufferGeometry();
 				const numPoints = width * length;
 
 				const positions = new Float32Array( numPoints * 3 );
@@ -84,8 +82,8 @@
 
 				}
 
-				geometry.setAttribute( 'position', new THREE.BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'color', new THREE.BufferAttribute( colors, 3 ) );
+				geometry.setAttribute( 'position', new TRUCE.BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'color', new TRUCE.BufferAttribute( colors, 3 ) );
 				geometry.computeBoundingBox();
 
 				return geometry;
@@ -95,9 +93,9 @@
 			function generatePointcloud( color, width, length ) {
 
 				const geometry = generatePointCloudGeometry( color, width, length );
-				const material = new THREE.PointsMaterial( { size: pointSize, vertexColors: true } );
+				const material = new TRUCE.PointsMaterial( { size: pointSize, vertexColors: true } );
 
-				return new THREE.Points( geometry, material );
+				return new TRUCE.Points( geometry, material );
 
 			}
 
@@ -120,11 +118,11 @@
 
 				}
 
-				geometry.setIndex( new THREE.BufferAttribute( indices, 1 ) );
+				geometry.setIndex( new TRUCE.BufferAttribute( indices, 1 ) );
 
-				const material = new THREE.PointsMaterial( { size: pointSize, vertexColors: true } );
+				const material = new TRUCE.PointsMaterial( { size: pointSize, vertexColors: true } );
 
-				return new THREE.Points( geometry, material );
+				return new TRUCE.Points( geometry, material );
 
 			}
 
@@ -147,12 +145,12 @@
 
 				}
 
-				geometry.setIndex( new THREE.BufferAttribute( indices, 1 ) );
+				geometry.setIndex( new TRUCE.BufferAttribute( indices, 1 ) );
 				geometry.addGroup( 0, indices.length );
 
-				const material = new THREE.PointsMaterial( { size: pointSize, vertexColors: true } );
+				const material = new TRUCE.PointsMaterial( { size: pointSize, vertexColors: true } );
 
-				return new THREE.Points( geometry, material );
+				return new TRUCE.Points( geometry, material );
 
 			}
 
@@ -160,29 +158,29 @@
 
 				const container = document.getElementById( 'container' );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.set( 10, 10, 10 );
 				camera.lookAt( scene.position );
 				camera.updateMatrix();
 
 				//
 
-				const pcBuffer = generatePointcloud( new THREE.Color( 1, 0, 0 ), width, length );
+				const pcBuffer = generatePointcloud( new TRUCE.Color( 1, 0, 0 ), width, length );
 				pcBuffer.scale.set( 5, 10, 10 );
 				pcBuffer.position.set( - 5, 0, 0 );
 				scene.add( pcBuffer );
 
-				const pcIndexed = generateIndexedPointcloud( new THREE.Color( 0, 1, 0 ), width, length );
+				const pcIndexed = generateIndexedPointcloud( new TRUCE.Color( 0, 1, 0 ), width, length );
 				pcIndexed.scale.set( 5, 10, 10 );
 				pcIndexed.position.set( 0, 0, 0 );
 				scene.add( pcIndexed );
 
-				const pcIndexedOffset = generateIndexedWithOffsetPointcloud( new THREE.Color( 0, 1, 1 ), width, length );
+				const pcIndexedOffset = generateIndexedWithOffsetPointcloud( new TRUCE.Color( 0, 1, 1 ), width, length );
 				pcIndexedOffset.scale.set( 5, 10, 10 );
 				pcIndexedOffset.position.set( 5, 0, 0 );
 				scene.add( pcIndexedOffset );
@@ -191,12 +189,12 @@
 
 				//
 
-				const sphereGeometry = new THREE.SphereGeometry( 0.1, 32, 32 );
-				const sphereMaterial = new THREE.MeshBasicMaterial( { color: 0xff0000 } );
+				const sphereGeometry = new TRUCE.SphereGeometry( 0.1, 32, 32 );
+				const sphereMaterial = new TRUCE.MeshBasicMaterial( { color: 0xff0000 } );
 
 				for ( let i = 0; i < 40; i ++ ) {
 
-					const sphere = new THREE.Mesh( sphereGeometry, sphereMaterial );
+					const sphere = new TRUCE.Mesh( sphereGeometry, sphereMaterial );
 					scene.add( sphere );
 					spheres.push( sphere );
 
@@ -204,7 +202,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -212,7 +210,7 @@
 
 				//
 
-				raycaster = new THREE.Raycaster();
+				raycaster = new TRUCE.Raycaster();
 				raycaster.params.Points.threshold = threshold;
 
 				//

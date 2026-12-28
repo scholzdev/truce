@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js WebGL 2 - buffergeometry - integer attributes</title>
+		<title>Truce WebGL 2 - buffergeometry - integer attributes</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js WebGL 2 - buffergeometry - integer attributes">
+		<meta property="og:title" content="Truce WebGL 2 - buffergeometry - integer attributes">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_buffergeometry_attributes_integer.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_buffergeometry_attributes_integer.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> WebGL 2 - buffergeometry - integer attributes</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> WebGL 2 - buffergeometry - integer attributes</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			let camera, scene, renderer, mesh;
 
@@ -34,18 +32,18 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 3500 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 3500 );
 				camera.position.z = 2500;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x050505 );
-				scene.fog = new THREE.Fog( 0x050505, 2000, 3500 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x050505 );
+				scene.fog = new TRUCE.Fog( 0x050505, 2000, 3500 );
 
 				// geometry
 
 				const triangles = 10000;
 
-				const geometry = new THREE.BufferGeometry();
+				const geometry = new TRUCE.BufferGeometry();
 
 				const positions = [];
 				const uvs = [];
@@ -91,22 +89,22 @@
 
 				}
 
-				geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'uv', new THREE.Float32BufferAttribute( uvs, 2 ) );
-				geometry.setAttribute( 'textureIndex', new THREE.Int16BufferAttribute( textureIndices, 1 ) );
-				geometry.attributes.textureIndex.gpuType = THREE.IntType;
+				geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'uv', new TRUCE.Float32BufferAttribute( uvs, 2 ) );
+				geometry.setAttribute( 'textureIndex', new TRUCE.Int16BufferAttribute( textureIndices, 1 ) );
+				geometry.attributes.textureIndex.gpuType = TRUCE.IntType;
 
 				geometry.computeBoundingSphere();
 
 				// material
 
-				const loader = new THREE.TextureLoader();
+				const loader = new TRUCE.TextureLoader();
 
 				const map1 = loader.load( 'textures/crate.gif' );
 				const map2 = loader.load( 'textures/floors/FloorsCheckerboard_S_Diffuse.jpg' );
 				const map3 = loader.load( 'textures/terrain/grasslight-big.jpg' );
 
-				const material = new THREE.ShaderMaterial( {
+				const material = new TRUCE.ShaderMaterial( {
 					uniforms: {
 						uTextures: {
 							value: [ map1, map2, map3 ]
@@ -143,18 +141,18 @@
 
 						}
 					`,
-					side: THREE.DoubleSide,
-					glslVersion: THREE.GLSL3
+					side: TRUCE.DoubleSide,
+					glslVersion: TRUCE.GLSL3
 				} );
 
 				// mesh
 
-				mesh = new THREE.Mesh( geometry, material );
+				mesh = new TRUCE.Mesh( geometry, material );
 				scene.add( mesh );
 
 				// renderer
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

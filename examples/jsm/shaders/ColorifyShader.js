@@ -4,7 +4,7 @@ import {
 
 /**
  * @module ColorifyShader
- * @three_import import { ColorifyShader } from 'truce/addons/shaders/ColorifyShader.js';
+ * @truce_import import { ColorifyShader } from 'truce/addons/shaders/ColorifyShader.js';
  */
 
 /**

@@ -1,4 +1,4 @@
-import { float, int, nodeObject, nodeObjectAssignable } from '../../../../../src/Three.TSL.js';
+import { float, int, nodeObject, nodeObjectAssignable } from '../../../../../src/Truce.TSL.js';
 
 export default QUnit.module( 'Nodes', () => {
 

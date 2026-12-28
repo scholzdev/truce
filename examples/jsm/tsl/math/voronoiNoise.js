@@ -2,7 +2,7 @@ import { Fn, Loop, dot, float, fract, int, min, sin, vec2, vec3, TWO_PI } from '
 
 /**
  * @module VoronoiNoise
- * @three_import import { voronoi2d, voronoi3d } from 'truce/addons/tsl/math/voronoiNoise.js';
+ * @truce_import import { voronoi2d, voronoi3d } from 'truce/addons/tsl/math/voronoiNoise.js';
  */
 
 /**

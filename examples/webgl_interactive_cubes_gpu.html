@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - interactive cubes (gpu)</title>
+		<title>Truce webgl - interactive cubes (gpu)</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - interactive cubes (gpu)">
+		<meta property="og:title" content="Truce webgl - interactive cubes (gpu)">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_interactive_cubes_gpu.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_interactive_cubes_gpu.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,7 +20,7 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - gpu picking
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - gpu picking
 		</div>
 
 		<div id="container"></div>
@@ -30,7 +28,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -52,9 +50,9 @@
 
 			const pickingData = [];
 
-			const pointer = new THREE.Vector2();
-			const offset = new THREE.Vector3( 10, 10, 10 );
-			const clearColor = new THREE.Color();
+			const pointer = new TRUCE.Vector2();
+			const offset = new TRUCE.Vector3( 10, 10, 10 );
+			const clearColor = new TRUCE.Color();
 
 			init();
 
@@ -62,19 +60,19 @@
 
 				container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 1000;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xffffff );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xffffff );
 
-				scene.add( new THREE.AmbientLight( 0xcccccc ) );
+				scene.add( new TRUCE.AmbientLight( 0xcccccc ) );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				light.position.set( 0, 500, 2000 );
 				scene.add( light );
 
-				const defaultMaterial = new THREE.MeshPhongMaterial( {
+				const defaultMaterial = new TRUCE.MeshPhongMaterial( {
 					color: 0xffffff,
 					flatShading: true,
 					vertexColors: true,
@@ -82,17 +80,17 @@
 				} );
 
 				// set up the picking texture to use a 32 bit integer so we can write and read integer ids from it
-				pickingScene = new THREE.Scene();
-				pickingTexture = new THREE.WebGLRenderTarget( 1, 1, {
+				pickingScene = new TRUCE.Scene();
+				pickingTexture = new TRUCE.WebGLRenderTarget( 1, 1, {
 
-					type: THREE.IntType,
-					format: THREE.RGBAIntegerFormat,
+					type: TRUCE.IntType,
+					format: TRUCE.RGBAIntegerFormat,
 					internalFormat: 'RGBA32I',
 
 				} );
-				const pickingMaterial = new THREE.ShaderMaterial( {
+				const pickingMaterial = new TRUCE.ShaderMaterial( {
 
-					glslVersion: THREE.GLSL3,
+					glslVersion: TRUCE.GLSL3,
 
 					vertexShader: /* glsl */`
 						attribute int id;
@@ -124,8 +122,8 @@
 					const array = new Int16Array( position.count );
 					array.fill( id );
 
-					const bufferAttribute = new THREE.Int16BufferAttribute( array, 1, false );
-					bufferAttribute.gpuType = THREE.IntType;
+					const bufferAttribute = new TRUCE.Int16BufferAttribute( array, 1, false );
+					bufferAttribute.gpuType = TRUCE.IntType;
 					geometry.setAttribute( 'id', bufferAttribute );
 
 				}
@@ -141,30 +139,30 @@
 
 					}
 
-					geometry.setAttribute( 'color', new THREE.Float32BufferAttribute( colors, 3 ) );
+					geometry.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors, 3 ) );
 
 				}
 
 				const geometries = [];
-				const matrix = new THREE.Matrix4();
-				const quaternion = new THREE.Quaternion();
-				const color = new THREE.Color();
+				const matrix = new TRUCE.Matrix4();
+				const quaternion = new TRUCE.Quaternion();
+				const color = new TRUCE.Color();
 
 				for ( let i = 0; i < 5000; i ++ ) {
 
-					const geometry = new THREE.BoxGeometry();
+					const geometry = new TRUCE.BoxGeometry();
 
-					const position = new THREE.Vector3();
+					const position = new TRUCE.Vector3();
 					position.x = Math.random() * 10000 - 5000;
 					position.y = Math.random() * 6000 - 3000;
 					position.z = Math.random() * 8000 - 4000;
 
-					const rotation = new THREE.Euler();
+					const rotation = new TRUCE.Euler();
 					rotation.x = Math.random() * 2 * Math.PI;
 					rotation.y = Math.random() * 2 * Math.PI;
 					rotation.z = Math.random() * 2 * Math.PI;
 
-					const scale = new THREE.Vector3();
+					const scale = new TRUCE.Vector3();
 					scale.x = Math.random() * 200 + 100;
 					scale.y = Math.random() * 200 + 100;
 					scale.z = Math.random() * 200 + 100;
@@ -192,16 +190,16 @@
 				}
 
 				const mergedGeometry = BufferGeometryUtils.mergeGeometries( geometries );
-				scene.add( new THREE.Mesh( mergedGeometry, defaultMaterial ) );
-				pickingScene.add( new THREE.Mesh( mergedGeometry, pickingMaterial ) );
+				scene.add( new TRUCE.Mesh( mergedGeometry, defaultMaterial ) );
+				pickingScene.add( new TRUCE.Mesh( mergedGeometry, pickingMaterial ) );
 
-				highlightBox = new THREE.Mesh(
-					new THREE.BoxGeometry(),
-					new THREE.MeshLambertMaterial( { color: 0xffff00 } )
+				highlightBox = new TRUCE.Mesh(
+					new TRUCE.BoxGeometry(),
+					new TRUCE.MeshLambertMaterial( { color: 0xffff00 } )
 				);
 				scene.add( highlightBox );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

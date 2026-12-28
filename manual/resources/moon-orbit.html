@@ -2,7 +2,7 @@
 <head>
 <meta charset="utf8">
 <title>moon orbit</title>
-<link href="../examples/resources/threejs-tutorials.css" rel="stylesheet" />
+<link href="../examples/resources/truce-tutorials.css" rel="stylesheet" />
 <style>
 body {
   margin: 0px;
@@ -35,12 +35,12 @@ p {
 <canvas id="c"></canvas></p>
 </body>
 <script src="../examples/resources/lessons-helper.js"></script>
-<script src="../examples/resources/threejs-utils.js"></script>
+<script src="../examples/resources/truce-utils.js"></script>
 <script src="canvas-wrapper.js"></script>
 <script>
 'use strict';  // eslint-disable-line
 
-/* global wrapCanvasRenderingContext2D, threejsUtils */
+/* global wrapCanvasRenderingContext2D, truceUtils */
 
 function main() {
 
@@ -142,8 +142,8 @@ function main() {
 
 	function drawScene() {
 
-		threejsUtils.resizeCanvasToDisplaySize( ctx.canvas );
-		threejsUtils.resizeCanvasToDisplaySize( orbitCtx.canvas );
+		truceUtils.resizeCanvasToDisplaySize( ctx.canvas );
+		truceUtils.resizeCanvasToDisplaySize( orbitCtx.canvas );
 		ctx.clearRect( 0, 0, ctx.canvas.width, ctx.canvas.height );
 		ctx.save();
 		ctx.translate( ctx.canvas.width / 2, ctx.canvas.height / 2 );

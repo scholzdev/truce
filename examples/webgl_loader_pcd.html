@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - PCD</title>
+		<title>Truce webgl - PCD</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - PCD">
+		<meta property="og:title" content="Truce webgl - PCD">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_pcd.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_pcd.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a>
 			<a href="https://pointclouds.org/documentation/tutorials/pcd_file_format.html" target="_blank" rel="noopener">PCD File format</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { PCDLoader } from 'truce/addons/loaders/PCDLoader.js';
@@ -40,14 +38,14 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 30, window.innerWidth / window.innerHeight, 0.01, 40 );
+				camera = new TRUCE.PerspectiveCamera( 30, window.innerWidth / window.innerHeight, 0.01, 40 );
 				camera.position.set( 0, 0, 1 );
 				scene.add( camera );
 
@@ -56,7 +54,7 @@
 				controls.minDistance = 0.5;
 				controls.maxDistance = 10;
 
-				//scene.add( new THREE.AxesHelper( 1 ) );
+				//scene.add( new TRUCE.AxesHelper( 1 ) );
 
 				const loader = new PCDLoader();
 

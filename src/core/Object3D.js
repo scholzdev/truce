@@ -67,7 +67,7 @@ let _defaultMatrixAutoUpdate = true;
 let _defaultMatrixWorldAutoUpdate = true;
 
 /**
- * This is the base class for most objects in three.js and provides a set of
+ * This is the base class for most objects in Truce and provides a set of
  * properties and methods for manipulating objects in 3D space.
  *
  * @augments EventDispatcher
@@ -840,9 +840,9 @@ class Object3D extends EventDispatcher {
 
 			const name = `${ this.type }${ this.name ? ` "${ this.name }"` : '' }`;
 
-			if ( object === this ) throw new Error( `THREE.Object3D: ${ name } can't be its own child.` );
+			if ( object === this ) throw new Error( `TRUCE.Object3D: ${ name } can't be its own child.` );
 
-			throw new Error( `THREE.Object3D: Only an Object3D can be added to ${ name }, but this is ${ object && object.type ? `a ${ object.type }` : String( object ) }.` );
+			throw new Error( `TRUCE.Object3D: Only an Object3D can be added to ${ name }, but this is ${ object && object.type ? `a ${ object.type }` : String( object ) }.` );
 
 		}
 

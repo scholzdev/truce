@@ -60,7 +60,7 @@ let _rendererState;
  * Instanced and skinned meshes are not supported. This class can only be used with {@link WebGPURenderer} and a
  * WebGPU backend.
  *
- * @three_import import { SeamStitchGenerator } from 'truce/addons/utils/SeamStitchGenerator.js';
+ * @truce_import import { SeamStitchGenerator } from 'truce/addons/utils/SeamStitchGenerator.js';
  */
 class SeamStitchGenerator {
 
@@ -132,7 +132,7 @@ class SeamStitchGenerator {
 	 */
 	generate( source, renderTarget = null ) {
 
-		if ( this._root === null ) throw new Error( 'THREE.SeamStitchGenerator: Call setGeometry() before generate().' );
+		if ( this._root === null ) throw new Error( 'TRUCE.SeamStitchGenerator: Call setGeometry() before generate().' );
 
 		if ( this._seamChannel !== this.channel ) this.setGeometry( this._root );
 

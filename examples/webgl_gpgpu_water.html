@@ -1,19 +1,17 @@
  <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - gpgpu - water</title>
+		<title>Truce webgl - gpgpu - water</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - gpgpu - water">
+		<meta property="og:title" content="Truce webgl - gpgpu - water">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_gpgpu_water.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_gpgpu_water.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - <span id="waterSize"></span> webgl gpgpu water<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - <span id="waterSize"></span> webgl gpgpu water<br/>
 			Click and Move mouse to disturb water.
 		</div>
 
@@ -133,7 +131,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -141,7 +139,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -161,16 +159,16 @@
 			const BOUNDS_HALF = BOUNDS * 0.5;
 
 			let tmpHeightmap = null;
-			const tmpQuat = new THREE.Quaternion();
-			const tmpQuatX = new THREE.Quaternion();
-			const tmpQuatZ = new THREE.Quaternion();
+			const tmpQuat = new TRUCE.Quaternion();
+			const tmpQuatX = new TRUCE.Quaternion();
+			const tmpQuatZ = new TRUCE.Quaternion();
 			let duckModel = null;
 
 			let container, stats;
 			let camera, scene, renderer, controls;
 			let mousedown = false;
-			const mouseCoords = new THREE.Vector2();
-			const raycaster = new THREE.Raycaster();
+			const mouseCoords = new TRUCE.Vector2();
+			const raycaster = new TRUCE.Raycaster();
 
 			let sun;
 			let waterMesh;
@@ -182,7 +180,7 @@
 			let readWaterLevelShader;
 			let readWaterLevelRenderTarget;
 			let readWaterLevelImage;
-			const waterNormal = new THREE.Vector3();
+			const waterNormal = new TRUCE.Vector3();
 
 			const NUM_DUCK = 12;
 			const ducks = [];
@@ -210,20 +208,20 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
 				camera.position.set( 0, 2.00, 4 );
 				camera.lookAt( 0, 0, 0 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				sun = new THREE.DirectionalLight( 0xFFFFFF, 4.0 );
+				sun = new TRUCE.DirectionalLight( 0xFFFFFF, 4.0 );
 				sun.position.set( - 1, 2.6, 1.4 );
 				scene.add( sun );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 0.5;
 				container.appendChild( renderer.domElement );
 
@@ -245,7 +243,7 @@
 				glbloader.setDRACOLoader( new DRACOLoader().setDecoderPath( DRACO_GLTF_CONFIG ) );
 
 				const [ env, model ] = await Promise.all( [ hdrLoader.loadAsync( 'blouberg_sunrise_2_1k.hdr' ), glbloader.loadAsync( 'duck.glb' ) ] );
-				env.mapping = THREE.EquirectangularReflectionMapping;
+				env.mapping = TRUCE.EquirectangularReflectionMapping;
 				scene.environment = env;
 				scene.background = env;
 				scene.backgroundBlurriness = 0.3;
@@ -305,7 +303,7 @@
 
 			function initWater() {
 
-				const geometry = new THREE.PlaneGeometry( BOUNDS, BOUNDS, WIDTH - 1, WIDTH - 1 );
+				const geometry = new TRUCE.PlaneGeometry( BOUNDS, BOUNDS, WIDTH - 1, WIDTH - 1 );
 
 				const material = new WaterMaterial( {
 					color: 0x9bd2ec,
@@ -313,10 +311,10 @@
 					roughness: 0,
 					transparent: true,
 					opacity: 0.8,
-					side: THREE.DoubleSide
+					side: TRUCE.DoubleSide
 				} );
 
-				waterMesh = new THREE.Mesh( geometry, material );
+				waterMesh = new TRUCE.Mesh( geometry, material );
 				waterMesh.rotation.x = - Math.PI * 0.5;
 				waterMesh.matrixAutoUpdate = false;
 				waterMesh.updateMatrix();
@@ -327,17 +325,17 @@
 				scene.add( waterMesh );
 
 				// pool border
-				const borderGeom = new THREE.TorusGeometry( 4.2, 0.1, 12, 4 );
+				const borderGeom = new TRUCE.TorusGeometry( 4.2, 0.1, 12, 4 );
 				borderGeom.rotateX( Math.PI * 0.5 );
 				borderGeom.rotateY( Math.PI * 0.25 );
-				poolBorder = new THREE.Mesh( borderGeom, new THREE.MeshStandardMaterial( { color: 0x908877, roughness: 0.2 } ) );
+				poolBorder = new TRUCE.Mesh( borderGeom, new TRUCE.MeshStandardMaterial( { color: 0x908877, roughness: 0.2 } ) );
 				scene.add( poolBorder );
 				poolBorder.receiveShadow = true;
 				poolBorder.castShadow = true;
 
-				// THREE.Mesh just for mouse raycasting
-				const geometryRay = new THREE.PlaneGeometry( BOUNDS, BOUNDS, 1, 1 );
-				meshRay = new THREE.Mesh( geometryRay, new THREE.MeshBasicMaterial( { color: 0xFFFFFF, visible: false } ) );
+				// TRUCE.Mesh just for mouse raycasting
+				const geometryRay = new TRUCE.PlaneGeometry( BOUNDS, BOUNDS, 1, 1 );
+				meshRay = new TRUCE.Mesh( geometryRay, new TRUCE.MeshBasicMaterial( { color: 0xFFFFFF, visible: false } ) );
 				meshRay.rotation.x = - Math.PI / 2;
 				meshRay.matrixAutoUpdate = false;
 				meshRay.updateMatrix();
@@ -356,7 +354,7 @@
 
 				gpuCompute.setVariableDependencies( heightmapVariable, [ heightmapVariable ] );
 
-				heightmapVariable.material.uniforms[ 'mousePos' ] = { value: new THREE.Vector2( 10000, 10000 ) };
+				heightmapVariable.material.uniforms[ 'mousePos' ] = { value: new TRUCE.Vector2( 10000, 10000 ) };
 				heightmapVariable.material.uniforms[ 'mouseSize' ] = { value: 0.2 };
 				heightmapVariable.material.uniforms[ 'viscosity' ] = { value: 0.93 };
 				heightmapVariable.material.uniforms[ 'deep' ] = { value: 0.01 };
@@ -370,7 +368,7 @@
 
 				// Create compute shader to read water level
 				readWaterLevelShader = gpuCompute.createShaderMaterial( document.getElementById( 'readWaterLevelFragmentShader' ).textContent, {
-					point1: { value: new THREE.Vector2() },
+					point1: { value: new TRUCE.Vector2() },
 					levelTexture: { value: null }
 				} );
 				readWaterLevelShader.defines.WIDTH = WIDTH.toFixed( 1 );
@@ -379,13 +377,13 @@
 				// Create a 4x1 pixel image and a render target (Uint8, 4 channels, 1 byte per channel) to read water height and orientation
 				readWaterLevelImage = new Uint8Array( 4 * 1 * 4 );
 
-				readWaterLevelRenderTarget = new THREE.WebGLRenderTarget( 4, 1, {
-					wrapS: THREE.ClampToEdgeWrapping,
-					wrapT: THREE.ClampToEdgeWrapping,
-					minFilter: THREE.NearestFilter,
-					magFilter: THREE.NearestFilter,
-					format: THREE.RGBAFormat,
-					type: THREE.UnsignedByteType,
+				readWaterLevelRenderTarget = new TRUCE.WebGLRenderTarget( 4, 1, {
+					wrapS: TRUCE.ClampToEdgeWrapping,
+					wrapT: TRUCE.ClampToEdgeWrapping,
+					minFilter: TRUCE.NearestFilter,
+					magFilter: TRUCE.NearestFilter,
+					format: TRUCE.RGBAFormat,
+					type: TRUCE.UnsignedByteType,
 					depthBuffer: false
 				} );
 
@@ -442,7 +440,7 @@
 
 				if ( v ) {
 
-					renderer.shadowMap.type = THREE.VSMShadowMap;
+					renderer.shadowMap.type = TRUCE.VSMShadowMap;
 					const shadow = sun.shadow;
 					shadow.mapSize.width = shadow.mapSize.height = 2048;
 					shadow.radius = 2;
@@ -460,7 +458,7 @@
 				}
 
 				// debug shadow
-				//scene.add(  new THREE.CameraHelper(shadowCam) );
+				//scene.add(  new TRUCE.CameraHelper(shadowCam) );
 
 			}
 
@@ -495,7 +493,7 @@
 					sphere.position.x = ( Math.random() - 0.5 ) * BOUNDS * 0.7;
 					sphere.position.z = ( Math.random() - 0.5 ) * BOUNDS * 0.7;
 
-					sphere.userData.velocity = new THREE.Vector3();
+					sphere.userData.velocity = new TRUCE.Vector3();
 
 					scene.add( sphere );
 
@@ -571,14 +569,14 @@
 
 						// duck orientation test
 
-						const startNormal = new THREE.Vector3( pixels[ 1 ], 1, - pixels[ 2 ] ).normalize();
+						const startNormal = new TRUCE.Vector3( pixels[ 1 ], 1, - pixels[ 2 ] ).normalize();
 
 						const dir = startPos.sub( pos );
 						dir.y = 0;
 						dir.normalize();
 
-						const yAxis = new THREE.Vector3( 0, 1, 0 );
-						const zAxis = new THREE.Vector3( 0, 0, - 1 );
+						const yAxis = new TRUCE.Vector3( 0, 1, 0 );
+						const zAxis = new TRUCE.Vector3( 0, 0, - 1 );
 						tmpQuatX.setFromUnitVectors( zAxis, dir );
 						tmpQuatZ.setFromUnitVectors( yAxis, startNormal );
 						tmpQuat.multiplyQuaternions( tmpQuatZ, tmpQuatX );
@@ -685,7 +683,7 @@
 
 			//----------------------
 
-			class WaterMaterial extends THREE.MeshStandardMaterial {
+			class WaterMaterial extends TRUCE.MeshStandardMaterial {
 
 				constructor( parameters ) {
 

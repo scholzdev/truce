@@ -1,5 +1,5 @@
-import * as THREE from 'truce';
-import { threejsLessonUtils } from './threejs-lesson-utils.js';
+import * as TRUCE from 'truce';
+import { truceLessonUtils } from './truce-lesson-utils.js';
 import { FontLoader } from '../../examples/jsm/loaders/FontLoader.js';
 import { ParametricGeometry } from '../../examples/jsm/geometries/ParametricGeometry.js';
 import { TextGeometry } from '../../examples/jsm/geometries/TextGeometry.js';
@@ -36,12 +36,12 @@ import { TextGeometry } from '../../examples/jsm/geometries/TextGeometry.js';
 			},
 			create( width = 8, height = 8, depth = 8 ) {
 
-				return new THREE.BoxGeometry( width, height, depth );
+				return new TRUCE.BoxGeometry( width, height, depth );
 
 			},
 			create2( width = 8, height = 8, depth = 8, widthSegments = 4, heightSegments = 4, depthSegments = 4 ) {
 
-				return new THREE.BoxGeometry(
+				return new TRUCE.BoxGeometry(
 					width, height, depth,
 					widthSegments, heightSegments, depthSegments );
 
@@ -56,12 +56,12 @@ import { TextGeometry } from '../../examples/jsm/geometries/TextGeometry.js';
 			},
 			create( radius = 7, segments = 24 ) {
 
-				return new THREE.CircleGeometry( radius, segments );
+				return new TRUCE.CircleGeometry( radius, segments );
 
 			},
 			create2( radius = 7, segments = 24, thetaStart = Math.PI * 0.25, thetaLength = Math.PI * 1.5 ) {
 
-				return new THREE.CircleGeometry(
+				return new TRUCE.CircleGeometry(
 					radius, segments, thetaStart, thetaLength );
 
 			},
@@ -78,12 +78,12 @@ import { TextGeometry } from '../../examples/jsm/geometries/TextGeometry.js';
 			},
 			create( radius = 6, height = 8, radialSegments = 16 ) {
 
-				return new THREE.ConeGeometry( radius, height, radialSegments );
+				return new TRUCE.ConeGeometry( radius, height, radialSegments );
 
 			},
 			create2( radius = 6, height = 8, radialSegments = 16, heightSegments = 2, openEnded = true, thetaStart = Math.PI * 0.25, thetaLength = Math.PI * 1.5 ) {
 
-				return new THREE.ConeGeometry(
+				return new TRUCE.ConeGeometry(
 					radius, height,
 					radialSegments, heightSegments,
 					openEnded,
@@ -104,13 +104,13 @@ import { TextGeometry } from '../../examples/jsm/geometries/TextGeometry.js';
 			},
 			create( radiusTop = 4, radiusBottom = 4, height = 8, radialSegments = 12 ) {
 
-				return new THREE.CylinderGeometry(
+				return new TRUCE.CylinderGeometry(
 					radiusTop, radiusBottom, height, radialSegments );
 
 			},
 			create2( radiusTop = 4, radiusBottom = 4, height = 8, radialSegments = 12, heightSegments = 2, openEnded = false, thetaStart = Math.PI * 0.25, thetaLength = Math.PI * 1.5 ) {
 
-				return new THREE.CylinderGeometry(
+				return new TRUCE.CylinderGeometry(
 					radiusTop, radiusBottom, height,
 					radialSegments, heightSegments,
 					openEnded,
@@ -125,12 +125,12 @@ import { TextGeometry } from '../../examples/jsm/geometries/TextGeometry.js';
 			},
 			create( radius = 7 ) {
 
-				return new THREE.DodecahedronGeometry( radius );
+				return new TRUCE.DodecahedronGeometry( radius );
 
 			},
 			create2( radius = 7, detail = 2 ) {
 
-				return new THREE.DodecahedronGeometry( radius, detail );
+				return new TRUCE.DodecahedronGeometry( radius, detail );
 
 			},
 		},
@@ -146,7 +146,7 @@ import { TextGeometry } from '../../examples/jsm/geometries/TextGeometry.js';
 			addConstCode: false,
 			create( steps = 2, depth = 2, bevelEnabled = true, bevelThickness = 1, bevelSize = 1, bevelSegments = 2 ) {
 
-				const shape = new THREE.Shape();
+				const shape = new TRUCE.Shape();
 				const x = - 2.5;
 				const y = - 5;
 				shape.moveTo( x + 2.5, y + 2.5 );
@@ -166,12 +166,12 @@ import { TextGeometry } from '../../examples/jsm/geometries/TextGeometry.js';
 					bevelSegments,
 				};
 
-				const geometry = new THREE.ExtrudeGeometry( shape, extrudeSettings );
+				const geometry = new TRUCE.ExtrudeGeometry( shape, extrudeSettings );
 				return geometry;
 
 			},
 			src: `
-const shape = new THREE.Shape();
+const shape = new TRUCE.Shape();
 const x = -2.5;
 const y = -5;
 shape.moveTo(x + 2.5, y + 2.5);
@@ -191,18 +191,18 @@ const extrudeSettings = {
   bevelSegments: 2,  // ui: bevelSegments
 };
 
-const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+const geometry = new TRUCE.ExtrudeGeometry(shape, extrudeSettings);
 `,
 			create2( steps = 100 ) {
 
-				const outline = new THREE.Shape( [
+				const outline = new TRUCE.Shape( [
 					[ - 2, - 0.1 ], [ 2, - 0.1 ], [ 2, 0.6 ],
 					[ 1.6, 0.6 ], [ 1.6, 0.1 ], [ - 2, 0.1 ],
-				].map( p => new THREE.Vector2( ...p ) ) );
+				].map( p => new TRUCE.Vector2( ...p ) ) );
 
 				const x = - 2.5;
 				const y = - 5;
-				const shape = new THREE.CurvePath();
+				const shape = new TRUCE.CurvePath();
 				const points = [
 					[ x + 2.5, y + 2.5 ],
 					[ x + 2.5, y + 2.5 ], [ x + 2, y ], [ x, y ],
@@ -211,10 +211,10 @@ const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
 					[ x + 6, y + 7.7 ], [ x + 8, y + 4.5 ], [ x + 8, y + 3.5 ],
 					[ x + 8, y + 3.5 ], [ x + 8, y ], [ x + 5, y ],
 					[ x + 3.5, y ], [ x + 2.5, y + 2.5 ], [ x + 2.5, y + 2.5 ],
-				].map( p => new THREE.Vector3( ...p, 0 ) );
+				].map( p => new TRUCE.Vector3( ...p, 0 ) );
 				for ( let i = 0; i < points.length; i += 3 ) {
 
-					shape.add( new THREE.CubicBezierCurve3( ...points.slice( i, i + 4 ) ) );
+					shape.add( new TRUCE.CubicBezierCurve3( ...points.slice( i, i + 4 ) ) );
 
 				}
 
@@ -224,19 +224,19 @@ const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
 					extrudePath: shape,
 				};
 
-				const geometry = new THREE.ExtrudeGeometry( outline, extrudeSettings );
+				const geometry = new TRUCE.ExtrudeGeometry( outline, extrudeSettings );
 				return geometry;
 
 			},
 			src2: `
-const outline = new THREE.Shape([
+const outline = new TRUCE.Shape([
   [ -2, -0.1], [  2, -0.1], [ 2,  0.6],
   [1.6,  0.6], [1.6,  0.1], [-2,  0.1],
-].map(p => new THREE.Vector2(...p)));
+].map(p => new TRUCE.Vector2(...p)));
 
 const x = -2.5;
 const y = -5;
-const shape = new THREE.CurvePath();
+const shape = new TRUCE.CurvePath();
 const points = [
   [x + 2.5, y + 2.5],
   [x + 2.5, y + 2.5], [x + 2,   y      ], [x,       y      ],
@@ -245,9 +245,9 @@ const points = [
   [x + 6,   y + 7.7], [x + 8,   y + 4.5], [x + 8,   y + 3.5],
   [x + 8,   y + 3.5], [x + 8,   y      ], [x + 5,   y      ],
   [x + 3.5, y      ], [x + 2.5, y + 2.5], [x + 2.5, y + 2.5],
-].map(p => new THREE.Vector3(...p, 0));
+].map(p => new TRUCE.Vector3(...p, 0));
 for (let i = 0; i < points.length; i += 3) {
-  shape.add(new THREE.CubicBezierCurve3(...points.slice(i, i + 4)));
+  shape.add(new TRUCE.CubicBezierCurve3(...points.slice(i, i + 4)));
 }
 
 const extrudeSettings = {
@@ -256,7 +256,7 @@ const extrudeSettings = {
   extrudePath: shape,
 };
 
-const geometry =  new THREE.ExtrudeGeometry(outline, extrudeSettings);
+const geometry =  new TRUCE.ExtrudeGeometry(outline, extrudeSettings);
 return geometry;
       `,
 		},
@@ -267,12 +267,12 @@ return geometry;
 			},
 			create( radius = 7 ) {
 
-				return new THREE.IcosahedronGeometry( radius );
+				return new TRUCE.IcosahedronGeometry( radius );
 
 			},
 			create2( radius = 7, detail = 2 ) {
 
-				return new THREE.IcosahedronGeometry( radius, detail );
+				return new TRUCE.IcosahedronGeometry( radius, detail );
 
 			},
 		},
@@ -287,11 +287,11 @@ return geometry;
 				const points = [];
 				for ( let i = 0; i < 10; ++ i ) {
 
-					points.push( new THREE.Vector2( Math.sin( i * 0.2 ) * 3 + 3, ( i - 5 ) * .8 ) );
+					points.push( new TRUCE.Vector2( Math.sin( i * 0.2 ) * 3 + 3, ( i - 5 ) * .8 ) );
 
 				}
 
-				return new THREE.LatheGeometry( points );
+				return new TRUCE.LatheGeometry( points );
 
 			},
 			create2( segments = 12, phiStart = Math.PI * 0.25, phiLength = Math.PI * 1.5 ) {
@@ -299,11 +299,11 @@ return geometry;
 				const points = [];
 				for ( let i = 0; i < 10; ++ i ) {
 
-					points.push( new THREE.Vector2( Math.sin( i * 0.2 ) * 3 + 3, ( i - 5 ) * .8 ) );
+					points.push( new TRUCE.Vector2( Math.sin( i * 0.2 ) * 3 + 3, ( i - 5 ) * .8 ) );
 
 				}
 
-				return new THREE.LatheGeometry(
+				return new TRUCE.LatheGeometry(
 					points, segments, phiStart, phiLength );
 
 			},
@@ -315,12 +315,12 @@ return geometry;
 			},
 			create( radius = 7 ) {
 
-				return new THREE.OctahedronGeometry( radius );
+				return new TRUCE.OctahedronGeometry( radius );
 
 			},
 			create2( radius = 7, detail = 2 ) {
 
-				return new THREE.OctahedronGeometry( radius, detail );
+				return new TRUCE.OctahedronGeometry( radius, detail );
 
 			},
 		},
@@ -330,11 +330,11 @@ return geometry;
 				slices: { type: 'range', min: 1, max: 50, },
 			},
 			/*
-      from: https://github.com/mrdoob/three.js/blob/b8d8a8625465bd634aa68e5846354d69f34d2ff5/examples/js/ParametricGeometries.js
+      from: https://github.com/scholzdev/truce/blob/b8d8a8625465bd634aa68e5846354d69f34d2ff5/examples/js/ParametricGeometries.js
 
       The MIT License
 
-      Copyright © 2010-2018 three.js authors
+      Copyright © 2010-2018 Truce authors
 
       Permission is hereby granted, free of charge, to any person obtaining a copy
       of this software and associated documentation files (the "Software"), to deal
@@ -357,7 +357,7 @@ return geometry;
       */
 			create( slices = 25, stacks = 25 ) {
 
-				// from: https://github.com/mrdoob/three.js/blob/b8d8a8625465bd634aa68e5846354d69f34d2ff5/examples/js/ParametricGeometries.js
+				// from: https://github.com/scholzdev/truce/blob/b8d8a8625465bd634aa68e5846354d69f34d2ff5/examples/js/ParametricGeometries.js
 				function klein( v, u, target ) {
 
 					u *= Math.PI;
@@ -399,12 +399,12 @@ return geometry;
 			},
 			create( width = 9, height = 9 ) {
 
-				return new THREE.PlaneGeometry( width, height );
+				return new TRUCE.PlaneGeometry( width, height );
 
 			},
 			create2( width = 9, height = 9, widthSegments = 2, heightSegments = 2 ) {
 
-				return new THREE.PlaneGeometry(
+				return new TRUCE.PlaneGeometry(
 					width, height,
 					widthSegments, heightSegments );
 
@@ -429,7 +429,7 @@ return geometry;
 					2, 3, 7, 7, 6, 2,
 					4, 5, 6, 6, 7, 4,
 				];
-				return new THREE.PolyhedronGeometry(
+				return new TRUCE.PolyhedronGeometry(
 					verticesOfCube, indicesOfFaces, radius, detail );
 
 			},
@@ -445,13 +445,13 @@ return geometry;
 			},
 			create( innerRadius = 2, outerRadius = 7, thetaSegments = 18 ) {
 
-				return new THREE.RingGeometry(
+				return new TRUCE.RingGeometry(
 					innerRadius, outerRadius, thetaSegments );
 
 			},
 			create2( innerRadius = 2, outerRadius = 7, thetaSegments = 18, phiSegments = 2, thetaStart = Math.PI * 0.25, thetaLength = Math.PI * 1.5 ) {
 
-				return new THREE.RingGeometry(
+				return new TRUCE.RingGeometry(
 					innerRadius, outerRadius,
 					thetaSegments, phiSegments,
 					thetaStart, thetaLength );
@@ -464,7 +464,7 @@ return geometry;
 			},
 			create() {
 
-				const shape = new THREE.Shape();
+				const shape = new TRUCE.Shape();
 				const x = - 2.5;
 				const y = - 5;
 				shape.moveTo( x + 2.5, y + 2.5 );
@@ -474,12 +474,12 @@ return geometry;
 				shape.bezierCurveTo( x + 6, y + 7.7, x + 8, y + 4.5, x + 8, y + 3.5 );
 				shape.bezierCurveTo( x + 8, y + 3.5, x + 8, y, x + 5, y );
 				shape.bezierCurveTo( x + 3.5, y, x + 2.5, y + 2.5, x + 2.5, y + 2.5 );
-				return new THREE.ShapeGeometry( shape );
+				return new TRUCE.ShapeGeometry( shape );
 
 			},
 			create2( curveSegments = 5 ) {
 
-				const shape = new THREE.Shape();
+				const shape = new TRUCE.Shape();
 				const x = - 2.5;
 				const y = - 5;
 				shape.moveTo( x + 2.5, y + 2.5 );
@@ -489,7 +489,7 @@ return geometry;
 				shape.bezierCurveTo( x + 6, y + 7.7, x + 8, y + 4.5, x + 8, y + 3.5 );
 				shape.bezierCurveTo( x + 8, y + 3.5, x + 8, y, x + 5, y );
 				shape.bezierCurveTo( x + 3.5, y, x + 2.5, y + 2.5, x + 2.5, y + 2.5 );
-				return new THREE.ShapeGeometry( shape, curveSegments );
+				return new TRUCE.ShapeGeometry( shape, curveSegments );
 
 			},
 		},
@@ -505,12 +505,12 @@ return geometry;
 			},
 			create( radius = 7, widthSegments = 12, heightSegments = 8 ) {
 
-				return new THREE.SphereGeometry( radius, widthSegments, heightSegments );
+				return new TRUCE.SphereGeometry( radius, widthSegments, heightSegments );
 
 			},
 			create2( radius = 7, widthSegments = 12, heightSegments = 8, phiStart = Math.PI * 0.25, phiLength = Math.PI * 1.5, thetaStart = Math.PI * 0.25, thetaLength = Math.PI * 0.5 ) {
 
-				return new THREE.SphereGeometry(
+				return new TRUCE.SphereGeometry(
 					radius,
 					widthSegments, heightSegments,
 					phiStart, phiLength,
@@ -525,12 +525,12 @@ return geometry;
 			},
 			create( radius = 7 ) {
 
-				return new THREE.TetrahedronGeometry( radius );
+				return new TRUCE.TetrahedronGeometry( radius );
 
 			},
 			create2( radius = 7, detail = 2 ) {
 
-				return new THREE.TetrahedronGeometry( radius, detail );
+				return new TRUCE.TetrahedronGeometry( radius, detail );
 
 			},
 		},
@@ -548,7 +548,7 @@ return geometry;
 				bevelSegments: { type: 'range', min: 0, max: 8, },
 			},
 			addConstCode: false,
-			create( text = 'three.js', size = 3, depth = 0.2, curveSegments = 12, bevelEnabled = true, bevelThickness = 0.15, bevelSize = 0.3, bevelSegments = 5 ) {
+			create( text = 'Truce', size = 3, depth = 0.2, curveSegments = 12, bevelEnabled = true, bevelThickness = 0.15, bevelSize = 0.3, bevelSegments = 5 ) {
 
 				return new Promise( ( resolve ) => {
 
@@ -571,11 +571,11 @@ return geometry;
 
 			},
 			src: `
-const loader = new THREE.FontLoader();
+const loader = new TRUCE.FontLoader();
 
-loader.load('../resources/threejs/fonts/helvetiker_regular.typeface.json', (font) => {
-  const text = 'three.js';  // ui: text
-  const geometry = new THREE.TextGeometry(text, {
+loader.load('../resources/truce/fonts/helvetiker_regular.typeface.json', (font) => {
+  const text = 'Truce';  // ui: text
+  const geometry = new TRUCE.TextGeometry(text, {
     font: font,
     size: 3,  // ui: size
     depth: 0.2,  // ui: depth
@@ -598,7 +598,7 @@ loader.load('../resources/threejs/fonts/helvetiker_regular.typeface.json', (font
 			},
 			create( radius = 5, tubeRadius = 2, radialSegments = 8, tubularSegments = 24 ) {
 
-				return new THREE.TorusGeometry(
+				return new TRUCE.TorusGeometry(
 					radius, tubeRadius,
 					radialSegments, tubularSegments );
 
@@ -615,7 +615,7 @@ loader.load('../resources/threejs/fonts/helvetiker_regular.typeface.json', (font
 			},
 			create( radius = 3.5, tubeRadius = 1.5, radialSegments = 8, tubularSegments = 64, p = 2, q = 3 ) {
 
-				return new THREE.TorusKnotGeometry(
+				return new TRUCE.TorusKnotGeometry(
 					radius, tubeRadius, tubularSegments, radialSegments, p, q );
 
 			},
@@ -629,7 +629,7 @@ loader.load('../resources/threejs/fonts/helvetiker_regular.typeface.json', (font
 			},
 			create( tubularSegments = 20, radius = 1, radialSegments = 8, closed = false ) {
 
-				class CustomSinCurve extends THREE.Curve {
+				class CustomSinCurve extends TRUCE.Curve {
 
 					constructor( scale ) {
 
@@ -642,14 +642,14 @@ loader.load('../resources/threejs/fonts/helvetiker_regular.typeface.json', (font
 						const tx = t * 3 - 1.5;
 						const ty = Math.sin( 2 * Math.PI * t );
 						const tz = 0;
-						return new THREE.Vector3( tx, ty, tz ).multiplyScalar( this.scale );
+						return new TRUCE.Vector3( tx, ty, tz ).multiplyScalar( this.scale );
 
 					}
 
 				}
 
 				const path = new CustomSinCurve( 4 );
-				return new THREE.TubeGeometry(
+				return new TRUCE.TubeGeometry(
 					path, tubularSegments, radius, radialSegments, closed );
 
 			},
@@ -661,16 +661,16 @@ loader.load('../resources/threejs/fonts/helvetiker_regular.typeface.json', (font
 			create() {
 
 				return {
-					lineGeometry: new THREE.EdgesGeometry(
-						new THREE.BoxGeometry( 8, 8, 8 ) ),
+					lineGeometry: new TRUCE.EdgesGeometry(
+						new TRUCE.BoxGeometry( 8, 8, 8 ) ),
 				};
 
 			},
 			create2( thresholdAngle = 1 ) {
 
 				return {
-					lineGeometry: new THREE.EdgesGeometry(
-						new THREE.SphereGeometry( 7, 6, 3 ), thresholdAngle ),
+					lineGeometry: new TRUCE.EdgesGeometry(
+						new TRUCE.SphereGeometry( 7, 6, 3 ), thresholdAngle ),
 				};
 
 			},
@@ -680,19 +680,19 @@ const size = 8;
 const widthSegments = 2;
 const heightSegments = 2;
 const depthSegments = 2;
-const boxGeometry = new THREE.BoxGeometry(
+const boxGeometry = new TRUCE.BoxGeometry(
     size, size, size,
     widthSegments, heightSegments, depthSegments);
-const geometry = new THREE.EdgesGeometry(boxGeometry);
+const geometry = new TRUCE.EdgesGeometry(boxGeometry);
 `,
 			src2: `
 const radius = 7;
 const widthSegments = 6;
 const heightSegments = 3;
-const sphereGeometry = new THREE.SphereGeometry(
+const sphereGeometry = new TRUCE.SphereGeometry(
     radius, widthSegments, heightSegments);
 const thresholdAngle = 1;  // ui: thresholdAngle
-const geometry = new THREE.EdgesGeometry(sphereGeometry, thresholdAngle);
+const geometry = new TRUCE.EdgesGeometry(sphereGeometry, thresholdAngle);
 `,
 		},
 		WireframeGeometry: {
@@ -705,7 +705,7 @@ const geometry = new THREE.EdgesGeometry(sphereGeometry, thresholdAngle);
 
 				const size = 8;
 				return {
-					lineGeometry: new THREE.WireframeGeometry( new THREE.BoxGeometry(
+					lineGeometry: new TRUCE.WireframeGeometry( new TRUCE.BoxGeometry(
 						size, size, size,
 						widthSegments, heightSegments, depthSegments ) ),
 				};
@@ -717,8 +717,8 @@ const size = 8;
 const widthSegments = 2;  // ui: widthSegments
 const heightSegments = 2;  // ui: heightSegments
 const depthSegments = 2;  // ui: depthSegments
-const geometry = new THREE.WireframeGeometry(
-    new THREE.BoxGeometry(
+const geometry = new TRUCE.WireframeGeometry(
+    new TRUCE.BoxGeometry(
       size, size, size,
       widthSegments, heightSegments, depthSegments));
 `,
@@ -729,12 +729,12 @@ const geometry = new THREE.WireframeGeometry(
 				const radius = 7;
 				const widthSegments = 12;
 				const heightSegments = 8;
-				const geometry = new THREE.SphereGeometry( radius, widthSegments, heightSegments );
-				const material = new THREE.PointsMaterial( {
+				const geometry = new TRUCE.SphereGeometry( radius, widthSegments, heightSegments );
+				const material = new TRUCE.PointsMaterial( {
 					color: 'red',
 					size: 0.2,
 				} );
-				const points = new THREE.Points( geometry, material );
+				const points = new TRUCE.Points( geometry, material );
 				return {
 					showLines: false,
 					mesh: points,
@@ -748,13 +748,13 @@ const geometry = new THREE.WireframeGeometry(
 				const radius = 7;
 				const widthSegments = 12;
 				const heightSegments = 8;
-				const geometry = new THREE.SphereGeometry( radius, widthSegments, heightSegments );
-				const material = new THREE.PointsMaterial( {
+				const geometry = new TRUCE.SphereGeometry( radius, widthSegments, heightSegments );
+				const material = new TRUCE.PointsMaterial( {
 					color: 'red',
 					size: 3 * window.devicePixelRatio,
 					sizeAttenuation: false,
 				} );
-				const points = new THREE.Points( geometry, material );
+				const points = new TRUCE.Points( geometry, material );
 				return {
 					showLines: false,
 					mesh: points,
@@ -765,28 +765,28 @@ const geometry = new THREE.WireframeGeometry(
 		SphereGeometryLow: {
 			create( radius = 7, widthSegments = 5, heightSegments = 3 ) {
 
-				return new THREE.SphereGeometry( radius, widthSegments, heightSegments );
+				return new TRUCE.SphereGeometry( radius, widthSegments, heightSegments );
 
 			},
 		},
 		SphereGeometryMedium: {
 			create( radius = 7, widthSegments = 24, heightSegments = 10 ) {
 
-				return new THREE.SphereGeometry( radius, widthSegments, heightSegments );
+				return new TRUCE.SphereGeometry( radius, widthSegments, heightSegments );
 
 			},
 		},
 		SphereGeometryHigh: {
 			create( radius = 7, widthSegments = 50, heightSegments = 50 ) {
 
-				return new THREE.SphereGeometry( radius, widthSegments, heightSegments );
+				return new TRUCE.SphereGeometry( radius, widthSegments, heightSegments );
 
 			},
 		},
 		SphereGeometryLowSmooth: {
 			create( radius = 7, widthSegments = 5, heightSegments = 3 ) {
 
-				return new THREE.SphereGeometry( radius, widthSegments, heightSegments );
+				return new TRUCE.SphereGeometry( radius, widthSegments, heightSegments );
 
 			},
 			showLines: false,
@@ -795,7 +795,7 @@ const geometry = new THREE.WireframeGeometry(
 		SphereGeometryMediumSmooth: {
 			create( radius = 7, widthSegments = 24, heightSegments = 10 ) {
 
-				return new THREE.SphereGeometry( radius, widthSegments, heightSegments );
+				return new TRUCE.SphereGeometry( radius, widthSegments, heightSegments );
 
 			},
 			showLines: false,
@@ -804,7 +804,7 @@ const geometry = new THREE.WireframeGeometry(
 		SphereGeometryHighSmooth: {
 			create( radius = 7, widthSegments = 50, heightSegments = 50 ) {
 
-				return new THREE.SphereGeometry( radius, widthSegments, heightSegments );
+				return new TRUCE.SphereGeometry( radius, widthSegments, heightSegments );
 
 			},
 			showLines: false,
@@ -813,14 +813,14 @@ const geometry = new THREE.WireframeGeometry(
 		PlaneGeometryLow: {
 			create( width = 9, height = 9, widthSegments = 1, heightSegments = 1 ) {
 
-				return new THREE.PlaneGeometry( width, height, widthSegments, heightSegments );
+				return new TRUCE.PlaneGeometry( width, height, widthSegments, heightSegments );
 
 			},
 		},
 		PlaneGeometryHigh: {
 			create( width = 9, height = 9, widthSegments = 10, heightSegments = 10 ) {
 
-				return new THREE.PlaneGeometry( width, height, widthSegments, heightSegments );
+				return new TRUCE.PlaneGeometry( width, height, widthSegments, heightSegments );
 
 			},
 		},
@@ -830,7 +830,7 @@ const geometry = new THREE.WireframeGeometry(
 
 		const a = document.createElement( 'a' );
 		a.setAttribute( 'target', '_blank' );
-		a.href = href || `https://threejs.org/docs/#api/en/geometries/${name}`;
+		a.href = href || `https://github.com/scholzdev/truce{name}`;
 		const code = document.createElement( 'code' );
 		code.textContent = name;
 		a.appendChild( code );
@@ -842,7 +842,7 @@ const geometry = new THREE.WireframeGeometry(
 	function addDeepLink( parent, name, href ) {
 
 		const a = document.createElement( 'a' );
-		a.href = href || `https://threejs.org/docs/#api/en/geometries/${name}`;
+		a.href = href || `https://github.com/scholzdev/truce{name}`;
 		a.textContent = name;
 		a.className = 'deep-link';
 		parent.appendChild( a );
@@ -899,7 +899,7 @@ const geometry = new THREE.WireframeGeometry(
 
 		function makeExample( elem, createFn, src ) {
 
-			const rawLines = createFn.toString().replace( /return (new THREE\.[a-zA-Z]+Geometry)/, 'const geometry = $1' ).split( /\n/ );
+			const rawLines = createFn.toString().replace( /return (new TRUCE\.[a-zA-Z]+Geometry)/, 'const geometry = $1' ).split( /\n/ );
 			const createRE = /^\s*(?:function *)*create\d*\((.*?)\)/;
 			const indentRE = /^(\s*)[^\s]/;
 			const m = indentRE.exec( rawLines[ 2 ] );
@@ -971,7 +971,7 @@ const geometry = new THREE.WireframeGeometry(
 		const promise = ( result instanceof Promise ) ? result : Promise.resolve( result );
 
 		let diagramInfo = await promise;
-		if ( diagramInfo instanceof THREE.BufferGeometry ) {
+		if ( diagramInfo instanceof TRUCE.BufferGeometry ) {
 
 			const geometry = diagramInfo;
 			diagramInfo = {
@@ -982,7 +982,7 @@ const geometry = new THREE.WireframeGeometry(
 
 		const geometry = diagramInfo.geometry || diagramInfo.lineGeometry || diagramInfo.mesh.geometry;
 		geometry.computeBoundingBox();
-		const centerOffset = new THREE.Vector3();
+		const centerOffset = new TRUCE.Vector3();
 		geometry.boundingBox.getCenter( centerOffset ).multiplyScalar( - 1 );
 
 		let mesh = diagramInfo.mesh;
@@ -990,16 +990,16 @@ const geometry = new THREE.WireframeGeometry(
 
 			if ( ! info.material ) {
 
-				const material = new THREE.MeshPhongMaterial( {
+				const material = new TRUCE.MeshPhongMaterial( {
 					flatShading: info.flatShading === false ? false : true,
-					side: THREE.DoubleSide,
+					side: TRUCE.DoubleSide,
 				} );
 				material.color.setHSL( Math.random(), .5, .5 );
 				info.material = material;
 
 			}
 
-			mesh = new THREE.Mesh( diagramInfo.geometry, info.material );
+			mesh = new TRUCE.Mesh( diagramInfo.geometry, info.material );
 
 		}
 
@@ -1012,9 +1012,9 @@ const geometry = new THREE.WireframeGeometry(
 
 		if ( info.showLines !== false ) {
 
-			const lineMesh = new THREE.LineSegments(
+			const lineMesh = new TRUCE.LineSegments(
 				diagramInfo.lineGeometry || diagramInfo.geometry,
-				new THREE.LineBasicMaterial( {
+				new TRUCE.LineBasicMaterial( {
 					color: diagramInfo.geometry ? 0xffffff : colors.lines,
 					transparent: true,
 					opacity: 0.5,
@@ -1043,7 +1043,7 @@ const geometry = new THREE.WireframeGeometry(
 
 	async function createLiveImage( elem, info, name ) {
 
-		const root = new THREE.Object3D();
+		const root = new TRUCE.Object3D();
 
 		primitives[ name ] = primitives[ name ] || [];
 		primitives[ name ].push( {
@@ -1052,7 +1052,7 @@ const geometry = new THREE.WireframeGeometry(
 		} );
 
 		await addGeometry( root, info );
-		threejsLessonUtils.addDiagram( elem, { create: () => root } );
+		truceLessonUtils.addDiagram( elem, { create: () => root } );
 
 	}
 
@@ -1064,7 +1064,7 @@ const geometry = new THREE.WireframeGeometry(
 
 	}
 
-	threejsLessonUtils.onAfterPrettify( () => {
+	truceLessonUtils.onAfterPrettify( () => {
 
 		document.querySelectorAll( '[data-primitive]' ).forEach( ( base ) => {
 

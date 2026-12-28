@@ -9,14 +9,14 @@ import { LineBasicMaterial } from './LineBasicMaterial.js';
  * {@link Line#computeLineDistances} on the line. Otherwise, it renders solid.
  *
  * ```js
- * const material = new THREE.LineDashedMaterial( {
+ * const material = new TRUCE.LineDashedMaterial( {
  * 	color: 0xffffff,
  * 	scale: 1,
  * 	dashSize: 3,
  * 	gapSize: 1,
  * } );
  *
- * const line = new THREE.Line( geometry, material );
+ * const line = new TRUCE.Line( geometry, material );
  * line.computeLineDistances();
  * ```
  *

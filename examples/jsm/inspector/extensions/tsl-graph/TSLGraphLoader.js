@@ -1,10 +1,10 @@
 import { FileLoader, error } from 'truce';
 
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import * as TSL from 'truce/tsl';
 
 const _library = {
-	'truce': { ...THREE },
+	'truce': { ...TRUCE },
 	'truce/tsl': { ...TSL }
 };
 
@@ -91,7 +91,7 @@ export class TSLGraphLoader extends FileLoader {
 		const materials = [ this._generateMaterialCode( json, baseFn, imports ) ];
 		const code = this._generateCode( materials, imports );
 
-		const tslFunction = new Function( code )()( THREE, imports );
+		const tslFunction = new Function( code )()( TRUCE, imports );
 
 		return tslFunction;
 
@@ -110,7 +110,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		const code = this._generateCode( materials, imports );
 
-		const tslFunction = new Function( code )()( THREE, imports );
+		const tslFunction = new Function( code )()( TRUCE, imports );
 
 		return tslFunction;
 
@@ -146,7 +146,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		for ( const importData of json.imports ) {
 
-			// the graph editor is made for three.js and writes that name
+			// the graph editor of three.js writes the names of its package
 			const library = _library[ importData.from.replace( /^three\b/, 'truce' ) ];
 
 			if ( library ) {
@@ -179,7 +179,7 @@ export class TSLGraphLoader extends FileLoader {
 
 	_generateCode( materials, imports ) {
 
-		const fnCode = `return ( THREE, { ${ Object.keys( imports ).join( ', ' ) } } ) => {\n\n\tconst materials = {};\n${ materials.join( '\n' ) }\n\n\treturn materials;\n\n}`;
+		const fnCode = `return ( TRUCE, { ${ Object.keys( imports ).join( ', ' ) } } ) => {\n\n\tconst materials = {};\n${ materials.join( '\n' ) }\n\n\treturn materials;\n\n}`;
 
 		return fnCode;
 

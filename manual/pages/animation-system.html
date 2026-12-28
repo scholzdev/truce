@@ -3,9 +3,7 @@
     <title>Animation System</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Animation System">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Animation System">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -30,7 +28,7 @@
           <h2 id="overview">Overview</h2>
 
 		<p class="desc">
-			Within the three.js animation system you can animate various properties of your models:
+			Within the Truce animation system you can animate various properties of your models:
 			the bones of a skinned and rigged model, morph targets, different material properties
 			(colors, opacity, booleans), visibility and transforms. The animated properties can be faded in,
 			faded out, crossfaded and warped. The weight and time scales of different simultaneous
@@ -38,8 +36,8 @@
 			independently. Various animations on the same and on different objects can be
 			synchronized.<br /><br />
 
-			To achieve all this in one homogeneous system, the three.js animation system
-			[link:https://github.com/mrdoob/three.js/issues/6881 has completely changed in 2015]
+			To achieve all this in one homogeneous system, the Truce animation system
+			has completely changed in 2015
 			(beware of outdated information!), and it has now an architecture similar to
 			Unity/Unreal Engine 4. This page gives a short overview of the main components of the
 			system and how they work together.
@@ -53,7 +51,7 @@
 			If you have successfully imported an animated 3D object (it doesn't matter if it has
 			bones or morph targets or both) — for example exporting it from Blender with the
 			[link:https://github.com/KhronosGroup/glTF-Blender-IO glTF Blender exporter] and
-			loading it into a three.js scene using `GLTFLoader` — one of the response fields
+			loading it into a Truce scene using `GLTFLoader` — one of the response fields
 			should be an array named "animations", containing the animation clips
 			for this model (see a list of possible loaders below).<br /><br />
 
@@ -118,16 +116,16 @@
 
 		<p class="desc">
 			Note that not all model formats include animation (OBJ notably does not), and that only some
-			three.js loaders support `AnimationClip` sequences. Several that <i>do</i>
+			Truce loaders support `AnimationClip` sequences. Several that <i>do</i>
 			support this animation type:
 		</p>
 
 			<ul>
-				<li>THREE.ObjectLoader</li>
-				<li>THREE.BVHLoader</li>
-				<li>THREE.ColladaLoader</li>
-				<li>THREE.FBXLoader</li>
-				<li>THREE.GLTFLoader</li>
+				<li>TRUCE.ObjectLoader</li>
+				<li>TRUCE.BVHLoader</li>
+				<li>TRUCE.ColladaLoader</li>
+				<li>TRUCE.FBXLoader</li>
+				<li>TRUCE.GLTFLoader</li>
 			</ul>
 
 		<p class="desc">
@@ -141,7 +139,7 @@
 let mesh;
 
 // Create an AnimationMixer, and get the list of AnimationClip instances
-const mixer = new THREE.AnimationMixer( mesh );
+const mixer = new TRUCE.AnimationMixer( mesh );
 const clips = mesh.animations;
 
 // Update the mixer on each frame
@@ -150,7 +148,7 @@ function update () {
 }
 
 // Play a specific animation
-const clip = THREE.AnimationClip.findByName( clips, 'dance' );
+const clip = TRUCE.AnimationClip.findByName( clips, 'dance' );
 const action = mixer.clipAction( clip );
 action.play();
 

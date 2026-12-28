@@ -10,7 +10,7 @@ let _rendererState;
  * Post processing node for creating an after image effect.
  *
  * @augments Node
- * @three_import import { afterImage } from 'truce/addons/tsl/display/AfterImageNode.js';
+ * @truce_import import { afterImage } from 'truce/addons/tsl/display/AfterImageNode.js';
  */
 class AfterImageNode extends Node {
 

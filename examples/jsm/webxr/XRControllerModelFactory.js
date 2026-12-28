@@ -256,7 +256,7 @@ function addAssetSceneToControllerModel( controllerModel, scene ) {
  * scene.add( controllerGrip );
  * ```
  *
- * @three_import import { XRControllerModelFactory } from 'truce/addons/webxr/XRControllerModelFactory.js';
+ * @truce_import import { XRControllerModelFactory } from 'truce/addons/webxr/XRControllerModelFactory.js';
  */
 class XRControllerModelFactory {
 
@@ -361,7 +361,7 @@ class XRControllerModelFactory {
 
 					if ( ! this.gltfLoader ) {
 
-						throw new Error( 'THREE.XRControllerModelFactory: GLTFLoader not set.' );
+						throw new Error( 'TRUCE.XRControllerModelFactory: GLTFLoader not set.' );
 
 					}
 
@@ -382,7 +382,7 @@ class XRControllerModelFactory {
 					null,
 					() => {
 
-						throw new Error( `THREE.XRControllerModelFactory: Asset ${assetUrl} missing or malformed.` );
+						throw new Error( `TRUCE.XRControllerModelFactory: Asset ${assetUrl} missing or malformed.` );
 
 					} );
 

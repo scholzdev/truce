@@ -14,11 +14,11 @@ const _vector = /*@__PURE__*/ new Vector3();
  * changed, it's necessary to call the `update()` method of the respective helper.
  *
  * ```js
- * const spotLight = new THREE.SpotLight( 0xffffff );
+ * const spotLight = new TRUCE.SpotLight( 0xffffff );
  * spotLight.position.set( 10, 10, 10 );
  * scene.add( spotLight );
  *
- * const spotLightHelper = new THREE.SpotLightHelper( spotLight );
+ * const spotLightHelper = new TRUCE.SpotLightHelper( spotLight );
  * scene.add( spotLightHelper );
  * ```
  *

@@ -5,7 +5,7 @@ import { rand, Fn, fract, time, uv, clamp, mix, vec4, nodeProxy } from 'truce/ts
  * Post processing node for creating a film grain effect.
  *
  * @augments Node
- * @three_import import { film } from 'truce/addons/tsl/display/FilmNode.js';
+ * @truce_import import { film } from 'truce/addons/tsl/display/FilmNode.js';
  */
 class FilmNode extends Node {
 

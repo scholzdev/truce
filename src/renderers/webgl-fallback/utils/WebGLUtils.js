@@ -40,11 +40,11 @@ class WebGLUtils {
 	}
 
 	/**
-	 * Converts the given three.js constant into a WebGL constant.
+	 * Converts the given Truce constant into a WebGL constant.
 	 * The method currently supports the conversion of texture formats
 	 * and types.
 	 *
-	 * @param {number} p - The three.js constant.
+	 * @param {number} p - The Truce constant.
 	 * @param {string} [colorSpace=NoColorSpace] - The color space.
 	 * @return {?number} The corresponding WebGL constant.
 	 */

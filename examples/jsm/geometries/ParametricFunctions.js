@@ -1,7 +1,7 @@
 
 /**
  * @module ParametricFunctions
- * @three_import import * as ParametricFunctions from 'truce/addons/geometries/ParametricFunctions.js';
+ * @truce_import import * as ParametricFunctions from 'truce/addons/geometries/ParametricFunctions.js';
  */
 
 /**

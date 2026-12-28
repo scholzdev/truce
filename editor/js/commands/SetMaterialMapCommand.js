@@ -5,9 +5,9 @@ class SetMaterialMapCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} [object=null]
+	 * @param {TRUCE.Object3D|null} [object=null]
 	 * @param {string} [mapName='']
-	 * @param {THREE.Texture|null} [newMap=null]
+	 * @param {TRUCE.Texture|null} [newMap=null]
 	 * @param {number} [materialSlot=-1]
 	 * @constructor
 	 */
@@ -66,7 +66,7 @@ class SetMaterialMapCommand extends Command {
 
 		return output;
 
-		// serializes a map (THREE.Texture)
+		// serializes a map (TRUCE.Texture)
 
 		function serializeMap( map ) {
 

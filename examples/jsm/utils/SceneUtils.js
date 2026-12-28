@@ -12,7 +12,7 @@ import { mergeGroups, deepCloneAttribute } from './BufferGeometryUtils.js';
 
 /**
  * @module SceneUtils
- * @three_import import * as SceneUtils from 'truce/addons/utils/SceneUtils.js';
+ * @truce_import import * as SceneUtils from 'truce/addons/utils/SceneUtils.js';
  */
 
 const _color = /*@__PURE__*/new Color();
@@ -63,7 +63,7 @@ function createMeshesFromMultiMaterialMesh( mesh ) {
 
 	if ( Array.isArray( mesh.material ) === false ) {
 
-		console.warn( 'THREE.SceneUtils.createMeshesFromMultiMaterialMesh(): The given mesh has no multiple materials.' );
+		console.warn( 'TRUCE.SceneUtils.createMeshesFromMultiMaterialMesh(): The given mesh has no multiple materials.' );
 		return mesh;
 
 	}

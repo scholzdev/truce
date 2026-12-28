@@ -68,10 +68,10 @@ function generateClassProperties( classProto ) {
 
 }
 
-function generateNodeInterface( THREE ) {
+function generateNodeInterface( TRUCE ) {
 
 	let dts = '  export interface Node {\n';
-	const proto = THREE.Node.prototype;
+	const proto = TRUCE.Node.prototype;
 	const props = getPrototypeProperties( proto );
 
 	props.forEach( name => {
@@ -101,19 +101,19 @@ function generateNodeInterface( THREE ) {
 
 }
 
-function generateThreeDeclarations( THREE ) {
+function generateTruceDeclarations( TRUCE ) {
 
 	let dts = 'declare module \'truce\' {\n\n';
 
-	dts += generateNodeInterface( THREE );
+	dts += generateNodeInterface( TRUCE );
 
-	Object.keys( THREE ).forEach( key => {
+	Object.keys( TRUCE ).forEach( key => {
 
 		if ( key === 'Node' ) return; // already declared as interface
 
 		if ( /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test( key ) ) {
 
-			const val = THREE[ key ];
+			const val = TRUCE[ key ];
 			if ( typeof val === 'function' ) {
 
 				if ( key[ 0 ] === key[ 0 ].toUpperCase() ) {
@@ -207,9 +207,9 @@ function generateAddonDeclarations( ADDONS_TSL_IMPORTS ) {
 
 }
 
-function generateDeclarations( THREE, TSL, ADDONS_TSL_IMPORTS ) {
+function generateDeclarations( TRUCE, TSL, ADDONS_TSL_IMPORTS ) {
 
-	return generateThreeDeclarations( THREE ) + generateTslDeclarations( TSL ) + generateAddonDeclarations( ADDONS_TSL_IMPORTS );
+	return generateTruceDeclarations( TRUCE ) + generateTslDeclarations( TSL ) + generateAddonDeclarations( ADDONS_TSL_IMPORTS );
 
 }
 

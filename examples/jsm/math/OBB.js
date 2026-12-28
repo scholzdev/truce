@@ -40,7 +40,7 @@ const localRay = new Ray();
 /**
  * Represents an oriented bounding box (OBB) in 3D space.
  *
- * @three_import import { OBB } from 'truce/addons/math/OBB.js';
+ * @truce_import import { OBB } from 'truce/addons/math/OBB.js';
  */
 class OBB {
 

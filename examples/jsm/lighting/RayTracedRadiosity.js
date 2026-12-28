@@ -57,7 +57,7 @@ const LIGHT_STRIDE = 4;
  * This class can only be used with {@link WebGPURenderer} and a WebGPU backend.
  * Requires `three-mesh-bvh` 0.9.18 or later.
  *
- * @three_import import { RayTracedRadiosity, rayTracedRadiosityIrradiance } from 'truce/addons/lighting/RayTracedRadiosity.js';
+ * @truce_import import { RayTracedRadiosity, rayTracedRadiosityIrradiance } from 'truce/addons/lighting/RayTracedRadiosity.js';
  */
 class RayTracedRadiosity {
 

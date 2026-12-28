@@ -59,7 +59,7 @@ const _cascadeFade = 0.1;
  * The default `mapSize` is `1024x1024` per cascade.
  *
  * @augments LightShadow
- * @three_import import { SunLightShadow } from 'truce/addons/lights/SunLightShadow.js';
+ * @truce_import import { SunLightShadow } from 'truce/addons/lights/SunLightShadow.js';
  */
 class SunLightShadow extends LightShadow {
 

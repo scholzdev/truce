@@ -93,7 +93,7 @@ class CubeTextureNode extends TextureNode {
 
 		} else {
 
-			throw new Error( `THREE.CubeTextureNode: Unsupported mapping of the cube texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.mapping }. Use CubeReflectionMapping or CubeRefractionMapping.` );
+			throw new Error( `TRUCE.CubeTextureNode: Unsupported mapping of the cube texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.mapping }. Use CubeReflectionMapping or CubeRefractionMapping.` );
 
 		}
 

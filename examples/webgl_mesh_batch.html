@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>three.js webgl - mesh - batch</title>
+	<title>Truce webgl - mesh - batch</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - mesh - batch">
+		<meta property="og:title" content="Truce webgl - mesh - batch">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_mesh_batch.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_mesh_batch.jpg">
 	<link type="text/css" rel="stylesheet" href="main.css">
 	<style>
 		#info {
@@ -19,21 +17,21 @@
 
 	<div id="info">
 
-		<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - mesh - batch
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - mesh - batch
 
 	</div>
 
 	<script type="importmap">
 		{
 			"imports": {
-				"truce": "../build/three.module.js",
+				"truce": "../build/truce.module.js",
 				"truce/addons/": "./jsm/"
 			}
 		}
 	</script>
 
 	<script type="module">
-		import * as THREE from 'truce';
+		import * as TRUCE from 'truce';
 
 		import Stats from 'truce/addons/libs/stats.module.js';
 		import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -45,14 +43,14 @@
 		let camera, controls, scene, renderer;
 		let geometries, mesh;
 		const ids = [];
-		const matrix = new THREE.Matrix4();
+		const matrix = new TRUCE.Matrix4();
 
 		//
 
-		const position = new THREE.Vector3();
-		const rotation = new THREE.Euler();
-		const quaternion = new THREE.Quaternion();
-		const scale = new THREE.Vector3();
+		const position = new TRUCE.Vector3();
+		const rotation = new TRUCE.Euler();
+		const quaternion = new TRUCE.Quaternion();
+		const scale = new TRUCE.Vector3();
 
 		//
 
@@ -122,9 +120,9 @@
 
 		function initGeometries() {
 
-			const cone = new THREE.ConeGeometry( 1.0, 2.0 );
-			const box = new THREE.BoxGeometry( 2.0, 2.0, 2.0 );
-			const sphere = new THREE.SphereGeometry( 1.0, 16, 8 );
+			const cone = new TRUCE.ConeGeometry( 1.0, 2.0 );
+			const box = new TRUCE.BoxGeometry( 2.0, 2.0, 2.0 );
+			const sphere = new TRUCE.SphereGeometry( 1.0, 16, 8 );
 
 			geometries = [ cone, box, sphere ];
 
@@ -132,7 +130,7 @@
 
 				// add vertex colors for testing
 				const count = geometry.getAttribute( 'position' ).count;
-				const attribute = new THREE.BufferAttribute( new Float32Array( count * 3 ), 3 );
+				const attribute = new TRUCE.BufferAttribute( new Float32Array( count * 3 ), 3 );
 				geometry.setAttribute( 'color', attribute );
 
 				for ( let i = 0, l = attribute.array.length; i < l; ++ i ) {
@@ -147,7 +145,7 @@
 
 		function createMaterial() {
 
-			return new THREE.MeshPhongMaterial( {
+			return new TRUCE.MeshPhongMaterial( {
 				vertexColors: true,
 				transparent: api.transparent,
 				depthWrite: ! api.transparent
@@ -161,7 +159,7 @@
 
 				mesh.traverse( node => {
 
-					if ( node instanceof THREE.Mesh ) {
+					if ( node instanceof TRUCE.Mesh ) {
 
 						node.material.dispose();
 
@@ -199,7 +197,7 @@
 
 		function initRegularMesh() {
 
-			mesh = new THREE.Group();
+			mesh = new TRUCE.Group();
 
 			for ( let i = 0; i < api.count; i ++ ) {
 
@@ -207,10 +205,10 @@
 				randomizeColor( material.color );
 				material.opacity = randomizeAlpha();
 
-				const child = new THREE.Mesh( geometries[ i % geometries.length ], material );
+				const child = new TRUCE.Mesh( geometries[ i % geometries.length ], material );
 				randomizeMatrix( child.matrix );
 				child.matrix.decompose( child.position, child.quaternion, child.scale );
-				child.userData.rotationSpeed = randomizeRotationSpeed( new THREE.Euler() );
+				child.userData.rotationSpeed = randomizeRotationSpeed( new TRUCE.Euler() );
 				mesh.add( child );
 
 			}
@@ -225,11 +223,11 @@
 			const vertexCount = geometries.length * 512;
 			const indexCount = geometries.length * 1024;
 
-			const euler = new THREE.Euler();
-			const matrix = new THREE.Matrix4();
-			const color = new THREE.Color();
-			const colorWithAlpha = new THREE.Vector4();
-			mesh = new THREE.BatchedMesh( geometryCount, vertexCount, indexCount, createMaterial() );
+			const euler = new TRUCE.Euler();
+			const matrix = new TRUCE.Matrix4();
+			const color = new TRUCE.Color();
+			const colorWithAlpha = new TRUCE.Vector4();
+			mesh = new TRUCE.BatchedMesh( geometryCount, vertexCount, indexCount, createMaterial() );
 			mesh.userData.rotationSpeeds = [];
 
 			// disable full-object frustum culling since all of the objects can be dynamic.
@@ -252,7 +250,7 @@
 				mesh.setMatrixAt( id, randomizeMatrix( matrix ) );
 				mesh.setColorAt( id, colorWithAlpha );
 
-				const rotationMatrix = new THREE.Matrix4();
+				const rotationMatrix = new TRUCE.Matrix4();
 				rotationMatrix.makeRotationFromEuler( randomizeRotationSpeed( euler ) );
 				mesh.userData.rotationSpeeds.push( rotationMatrix );
 
@@ -271,12 +269,12 @@
 
 			// camera
 
-			camera = new THREE.PerspectiveCamera( 70, width / height, 1, 100 );
+			camera = new TRUCE.PerspectiveCamera( 70, width / height, 1, 100 );
 			camera.position.z = 30;
 
 			// renderer
 
-			renderer = new THREE.WebGLRenderer( { antialias: true } );
+			renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( width, height );
 			renderer.setAnimationLoop( animate );
@@ -284,8 +282,8 @@
 
 			// scene
 
-			scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0xffffff );
+			scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0xffffff );
 
 			// controls
 
@@ -295,8 +293,8 @@
 
 			// light
 
-			const ambientLight = new THREE.AmbientLight( 0xffffff, 2 );
-			const directionalLight = new THREE.DirectionalLight( 0xffffff, 2 );
+			const ambientLight = new TRUCE.AmbientLight( 0xffffff, 2 );
+			const directionalLight = new TRUCE.DirectionalLight( 0xffffff, 2 );
 			directionalLight.position.set( 1, 1, 1 );
 			scene.add( directionalLight, ambientLight );
 
@@ -314,7 +312,7 @@
 
 			gui.add( api, 'transparent' ).onChange( v => mesh.traverse( node => {
 
-				if ( node instanceof THREE.Mesh ) {
+				if ( node instanceof TRUCE.Mesh ) {
 
 					const material = node.material;
 					material.transparent = v;

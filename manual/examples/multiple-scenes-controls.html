@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Multiple Scenes - Controls</title>
+    <title>Truce - Multiple Scenes - Controls</title>
     <style>
     #c {
       position: absolute;
@@ -51,20 +51,20 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { TrackballControls } from 'truce/addons/controls/TrackballControls.js';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas, alpha: true } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas, alpha: true } );
 
 	const sceneElements = [];
 	function addScene( elem, fn ) {
@@ -75,13 +75,13 @@ function main() {
 
 	function makeScene( elem ) {
 
-		const scene = new THREE.Scene();
+		const scene = new TRUCE.Scene();
 
 		const fov = 45;
 		const aspect = 2; // the canvas default
 		const near = 0.1;
 		const far = 5;
-		const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+		const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 		camera.position.set( 0, 1, 2 );
 		camera.lookAt( 0, 0, 0 );
 		scene.add( camera );
@@ -94,7 +94,7 @@ function main() {
 
 			const color = 0xFFFFFF;
 			const intensity = 3;
-			const light = new THREE.DirectionalLight( color, intensity );
+			const light = new TRUCE.DirectionalLight( color, intensity );
 			light.position.set( - 1, 2, 4 );
 			camera.add( light );
 
@@ -108,9 +108,9 @@ function main() {
 		'box': ( elem ) => {
 
 			const { scene, camera, controls } = makeScene( elem );
-			const geometry = new THREE.BoxGeometry( 1, 1, 1 );
-			const material = new THREE.MeshPhongMaterial( { color: 'red' } );
-			const mesh = new THREE.Mesh( geometry, material );
+			const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+			const material = new TRUCE.MeshPhongMaterial( { color: 'red' } );
+			const mesh = new TRUCE.Mesh( geometry, material );
 			scene.add( mesh );
 			return ( time, rect ) => {
 
@@ -130,12 +130,12 @@ function main() {
 			const radius = .8;
 			const widthSegments = 4;
 			const heightSegments = 2;
-			const geometry = new THREE.SphereGeometry( radius, widthSegments, heightSegments );
-			const material = new THREE.MeshPhongMaterial( {
+			const geometry = new TRUCE.SphereGeometry( radius, widthSegments, heightSegments );
+			const material = new TRUCE.MeshPhongMaterial( {
 				color: 'blue',
 				flatShading: true,
 			} );
-			const mesh = new THREE.Mesh( geometry, material );
+			const mesh = new TRUCE.Mesh( geometry, material );
 			scene.add( mesh );
 			return ( time, rect ) => {
 
@@ -176,7 +176,7 @@ function main() {
 
 	}
 
-	const clearColor = new THREE.Color( '#000' );
+	const clearColor = new TRUCE.Color( '#000' );
 	function render( time ) {
 
 		time *= 0.001;

@@ -8,7 +8,7 @@ import {
  *
  * Capsules are often used as bounding volumes (next to AABBs and bounding spheres).
  *
- * @three_import import { Capsule } from 'truce/addons/math/Capsule.js';
+ * @truce_import import { Capsule } from 'truce/addons/math/Capsule.js';
  */
 class Capsule {
 

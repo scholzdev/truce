@@ -1,6 +1,6 @@
 /**
  * @module FocusShader
- * @three_import import { FocusShader } from 'truce/addons/shaders/FocusShader.js';
+ * @truce_import import { FocusShader } from 'truce/addons/shaders/FocusShader.js';
  */
 
 /**

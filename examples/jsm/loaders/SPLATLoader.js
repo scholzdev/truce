@@ -21,7 +21,7 @@ const ROW_SIZE_BYTES = 32;
  * ```
  *
  * @augments Loader
- * @three_import import { SPLATLoader } from 'truce/addons/loaders/SPLATLoader.js';
+ * @truce_import import { SPLATLoader } from 'truce/addons/loaders/SPLATLoader.js';
  */
 class SPLATLoader extends Loader {
 
@@ -92,7 +92,7 @@ class SPLATLoader extends Loader {
 
 		if ( buffer.byteLength % ROW_SIZE_BYTES !== 0 ) {
 
-			throw new Error( 'THREE.SPLATLoader: Invalid .splat byte length.' );
+			throw new Error( 'TRUCE.SPLATLoader: Invalid .splat byte length.' );
 
 		}
 

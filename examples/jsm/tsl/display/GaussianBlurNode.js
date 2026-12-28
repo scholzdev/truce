@@ -9,7 +9,7 @@ let _rendererState;
  * Post processing node for creating a gaussian blur effect.
  *
  * @augments Node
- * @three_import import { gaussianBlur, premultipliedGaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
+ * @truce_import import { gaussianBlur, premultipliedGaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
  */
 class GaussianBlurNode extends Node {
 
@@ -418,7 +418,7 @@ class GaussianBlurNode extends Node {
 	 */
 	get resolution() {
 
-		warnOnce( 'THREE.GaussianBlurNode: The "resolution" property has been renamed to "resolutionScale" and is now of type `number`.' ); // @deprecated r180
+		warnOnce( 'TRUCE.GaussianBlurNode: The "resolution" property has been renamed to "resolutionScale" and is now of type `number`.' ); // @deprecated r180
 
 		return new Vector2( this.resolutionScale, this.resolutionScale );
 
@@ -426,7 +426,7 @@ class GaussianBlurNode extends Node {
 
 	set resolution( value ) {
 
-		warnOnce( 'THREE.GaussianBlurNode: The "resolution" property has been renamed to "resolutionScale" and is now of type `number`.' ); // @deprecated r180
+		warnOnce( 'TRUCE.GaussianBlurNode: The "resolution" property has been renamed to "resolutionScale" and is now of type `number`.' ); // @deprecated r180
 
 		this.resolutionScale = value.x;
 
@@ -464,7 +464,7 @@ export const gaussianBlur = ( node, directionNode, sigma, options = {} ) => new 
  */
 export function premultipliedGaussianBlur( node, directionNode, sigma ) {
 
-	warnOnce( 'THREE.TSL: "premultipliedGaussianBlur()" is deprecated. Use "gaussianBlur()" with "premultipliedAlpha: true" option instead.' ); // @deprecated r180
+	warnOnce( 'TRUCE.TSL: "premultipliedGaussianBlur()" is deprecated. Use "gaussianBlur()" with "premultipliedAlpha: true" option instead.' ); // @deprecated r180
 
 	return gaussianBlur( node, directionNode, sigma, { premultipliedAlpha: true } );
 

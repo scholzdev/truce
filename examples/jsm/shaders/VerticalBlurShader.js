@@ -1,6 +1,6 @@
 /**
  * @module VerticalBlurShader
- * @three_import import { VerticalBlurShader } from 'truce/addons/shaders/VerticalBlurShader.js';
+ * @truce_import import { VerticalBlurShader } from 'truce/addons/shaders/VerticalBlurShader.js';
  */
 
 /**

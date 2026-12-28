@@ -6,8 +6,6 @@
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 		<meta property="og:title" content="Rapier.js terrain heightfield demo">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/physics_rapier_terrain.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/physics_rapier_terrain.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,7 +20,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -30,7 +28,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { RapierPhysics } from 'truce/addons/physics/RapierPhysics.js';
@@ -49,7 +47,7 @@
 			let container, stats;
 			let camera, scene, renderer;
 			let terrainMesh;
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			// Physics variables
@@ -77,7 +75,7 @@
 			function initGraphics() {
 
 				container = document.getElementById( 'container' );
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				// Remove setAnimationLoop from here since we'll start it after physics init
@@ -89,9 +87,9 @@
 				stats.domElement.style.top = '0px';
 				container.appendChild( stats.domElement );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.2, 2000 );
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xbfd1e5 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.2, 2000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xbfd1e5 );
 
 				camera.position.y = heightData[ terrainHalfWidth + terrainHalfDepth * terrainWidth ] * ( terrainMaxHeight - terrainMinHeight ) + 5;
 				camera.position.z = terrainDepthExtents / 2;
@@ -100,7 +98,7 @@
 				const controls = new OrbitControls( camera, renderer.domElement );
 				controls.enableZoom = false;
 
-				const geometry = new THREE.PlaneGeometry( terrainWidthExtents, terrainDepthExtents, terrainWidth - 1, terrainDepth - 1 );
+				const geometry = new TRUCE.PlaneGeometry( terrainWidthExtents, terrainDepthExtents, terrainWidth - 1, terrainDepth - 1 );
 				geometry.rotateX( - Math.PI / 2 );
 
 				const vertices = geometry.attributes.position.array;
@@ -113,27 +111,27 @@
 
 				geometry.computeVertexNormals();
 
-				const groundMaterial = new THREE.MeshPhongMaterial( { color: 0xC7C7C7 } );
-				terrainMesh = new THREE.Mesh( geometry, groundMaterial );
+				const groundMaterial = new TRUCE.MeshPhongMaterial( { color: 0xC7C7C7 } );
+				terrainMesh = new TRUCE.Mesh( geometry, groundMaterial );
 				terrainMesh.receiveShadow = true;
 				terrainMesh.castShadow = true;
 				scene.add( terrainMesh );
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 				textureLoader.load( 'textures/grid.png', function ( texture ) {
 
-					texture.wrapS = THREE.RepeatWrapping;
-					texture.wrapT = THREE.RepeatWrapping;
+					texture.wrapS = TRUCE.RepeatWrapping;
+					texture.wrapT = TRUCE.RepeatWrapping;
 					texture.repeat.set( terrainWidth - 1, terrainDepth - 1 );
 					groundMaterial.map = texture;
 					groundMaterial.needsUpdate = true;
 			
 				} );
 
-				const ambientLight = new THREE.AmbientLight( 0xbbbbbb );
+				const ambientLight = new TRUCE.AmbientLight( 0xbbbbbb );
 				scene.add( ambientLight );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				light.position.set( 100, 100, 50 );
 				light.castShadow = true;
 				const dLight = 200;
@@ -202,7 +200,7 @@
 
 				const numTypes = 3; // cones not working
 				const objectType = Math.ceil( Math.random() * numTypes );
-				let threeObject = null;
+				let truceObject = null;
 				const objectSize = 3;
 				let radius, height;
 
@@ -210,29 +208,29 @@
 
 					case 1: // Sphere
 						radius = 1 + Math.random() * objectSize;
-						threeObject = new THREE.Mesh( new THREE.SphereGeometry( radius, 20, 20 ), createObjectMaterial() );
+						truceObject = new TRUCE.Mesh( new TRUCE.SphereGeometry( radius, 20, 20 ), createObjectMaterial() );
 						break;
 					case 2: // Box
 						const sx = 1 + Math.random() * objectSize;
 						const sy = 1 + Math.random() * objectSize;
 						const sz = 1 + Math.random() * objectSize;
-						threeObject = new THREE.Mesh( new THREE.BoxGeometry( sx, sy, sz, 1, 1, 1 ), createObjectMaterial() );
+						truceObject = new TRUCE.Mesh( new TRUCE.BoxGeometry( sx, sy, sz, 1, 1, 1 ), createObjectMaterial() );
 						break;
 					case 3: // Cylinder
 						radius = 1 + Math.random() * objectSize;
 						height = 1 + Math.random() * objectSize;
-						threeObject = new THREE.Mesh( new THREE.CylinderGeometry( radius, radius, height, 20, 1 ), createObjectMaterial() );
+						truceObject = new TRUCE.Mesh( new TRUCE.CylinderGeometry( radius, radius, height, 20, 1 ), createObjectMaterial() );
 						break;
 					default: // Cone
 						radius = 1 + Math.random() * objectSize;
 						height = 2 + Math.random() * objectSize;
-						threeObject = new THREE.Mesh( new THREE.ConeGeometry( radius, height, 20, 2 ), createObjectMaterial() );
+						truceObject = new TRUCE.Mesh( new TRUCE.ConeGeometry( radius, height, 20, 2 ), createObjectMaterial() );
 						break;
 			
 				}
 
 				// Position objects higher and with more randomization to prevent clustering
-				threeObject.position.set(
+				truceObject.position.set(
 					( Math.random() - 0.5 ) * terrainWidth * 0.6,
 					terrainMaxHeight + objectSize + 15 + Math.random() * 5, // Even higher with randomization
 					( Math.random() - 0.5 ) * terrainDepth * 0.6
@@ -242,26 +240,26 @@
 				const restitution = 0.3; // Add some bounciness
 
 				// Add to scene first
-				scene.add( threeObject );
+				scene.add( truceObject );
 
 				// Add physics to the object
-				physics.addMesh( threeObject, mass, restitution );
+				physics.addMesh( truceObject, mass, restitution );
 
 				// Store the object for later reference
-				dynamicObjects.push( threeObject );
+				dynamicObjects.push( truceObject );
 
 				// Force a small delay before adding the next object
 				timeNextSpawn = time + 0.5;
 
-				threeObject.receiveShadow = true;
-				threeObject.castShadow = true;
+				truceObject.receiveShadow = true;
+				truceObject.castShadow = true;
 
 			}
 
 			function createObjectMaterial() {
 
 				const c = Math.floor( Math.random() * ( 1 << 24 ) );
-				return new THREE.MeshPhongMaterial( { color: c } );
+				return new TRUCE.MeshPhongMaterial( { color: c } );
 
 			}
 
@@ -312,15 +310,15 @@
 				// Check for objects that might need help with physics
 				for ( let i = 0, il = dynamicObjects.length; i < il; i ++ ) {
 
-					const objThree = dynamicObjects[ i ];
+					const objTruce = dynamicObjects[ i ];
 
 					// If object is not moving but should be (based on height), try to fix it
-					if ( objThree.position.y > 1.0 ) {
+					if ( objTruce.position.y > 1.0 ) {
 
 						// Check if physics body exists
-						if ( objThree.userData && objThree.userData.physics && objThree.userData.physics.body ) {
+						if ( objTruce.userData && objTruce.userData.physics && objTruce.userData.physics.body ) {
 
-							const body = objThree.userData.physics.body;
+							const body = objTruce.userData.physics.body;
 
 							// Make sure body is awake
 							if ( typeof body.wakeUp === 'function' ) {
@@ -351,7 +349,7 @@
 							const restitution = 0.3; // Default restitution
 
 							// Recreate physics for the object
-							physics.addMesh( objThree, mass, restitution );
+							physics.addMesh( objTruce, mass, restitution );
 			
 						}
 			

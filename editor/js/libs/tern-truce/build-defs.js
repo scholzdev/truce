@@ -1,5 +1,5 @@
-// Builds Tern definitions for the three.js API by scanning the JSDoc comments
-// in a three.js build file (e.g. build/three.core.js).
+// Builds Tern definitions for the Truce API by scanning the JSDoc comments
+// in a Truce build file (e.g. build/truce.core.js).
 //
 // The build output is machine-formatted (one declaration per line, tab
 // indentation, every documented symbol preceded by a `/** ... */` block), so a
@@ -8,7 +8,7 @@
 // Usage:  const defs = buildDefs( sourceText );
 //
 // `defs` is a Tern definitions object of the shape consumed by the editor's
-// TernServer:  { "!name": "threejs", "THREE": { Box3: { prototype: { ... } } } }
+// TernServer:  { "!name": "Truce", "TRUCE": { Box3: { prototype: { ... } } } }
 
 // --- JSDoc type -> Tern type ------------------------------------------------
 
@@ -42,7 +42,7 @@ function mapType( raw, classes ) {
 
 	}
 
-	if ( classes.has( type ) ) return '+THREE.' + type;
+	if ( classes.has( type ) ) return '+TRUCE.' + type;
 
 	return '?'; // unknown (TypedArray, external types, generics, …)
 
@@ -108,7 +108,7 @@ export default function buildDefs( source ) {
 
 	const lines = source.split( '\n' );
 
-	// pass 1: collect class names (so types can resolve to +THREE.X)
+	// pass 1: collect class names (so types can resolve to +TRUCE.X)
 	const classes = new Set();
 	for ( const line of lines ) {
 
@@ -117,7 +117,7 @@ export default function buildDefs( source ) {
 
 	}
 
-	const THREE = {};
+	const TRUCE = {};
 	let cur = null;        // current class def object
 	let curName = null;    // current class name
 	let pending = null;    // most recent parsed JSDoc block
@@ -153,13 +153,13 @@ export default function buildDefs( source ) {
 		if ( cm ) {
 
 			curName = cm[ 1 ];
-			cur = THREE[ curName ] || ( THREE[ curName ] = {} );
+			cur = TRUCE[ curName ] || ( TRUCE[ curName ] = {} );
 			// Declaring the class with a function `!type` makes Tern treat it as a
-			// constructor, so `new THREE.X()` resolves to X.prototype. The signature
+			// constructor, so `new TRUCE.X()` resolves to X.prototype. The signature
 			// is refined once the constructor's JSDoc is read.
 			cur[ '!type' ] = 'fn()';
 			cur.prototype = cur.prototype || {};
-			if ( cm[ 2 ] && classes.has( cm[ 2 ] ) ) cur.prototype[ '!proto' ] = 'THREE.' + cm[ 2 ] + '.prototype';
+			if ( cm[ 2 ] && classes.has( cm[ 2 ] ) ) cur.prototype[ '!proto' ] = 'TRUCE.' + cm[ 2 ] + '.prototype';
 			if ( pending && pending.doc ) cur[ '!doc' ] = pending.doc;
 			pending = null;
 			continue;
@@ -228,6 +228,6 @@ export default function buildDefs( source ) {
 
 	}
 
-	return { '!name': 'threejs', THREE };
+	return { '!name': 'Truce', TRUCE };
 
 }

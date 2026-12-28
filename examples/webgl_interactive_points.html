@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - interactive particles</title>
+		<title>Truce webgl - interactive particles</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - interactive particles">
+		<meta property="og:title" content="Truce webgl - interactive particles">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_interactive_points.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_interactive_points.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - interactive - particles</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - interactive - particles</div>
 
 		<script type="x-shader/x-vertex" id="vertexshader">
 
@@ -59,7 +57,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -67,7 +65,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -88,14 +86,14 @@
 
 				const container = document.getElementById( 'container' );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 250;
 
 				//
 
-				let boxGeometry = new THREE.BoxGeometry( 200, 200, 200, 16, 16, 16 );
+				let boxGeometry = new TRUCE.BoxGeometry( 200, 200, 200, 16, 16, 16 );
 
 				// if normal and uv attributes are not removed, mergeVertices() can't consolidate identical vertices with different normal/uv data
 
@@ -111,7 +109,7 @@
 				const colors = [];
 				const sizes = [];
 
-				const color = new THREE.Color();
+				const color = new TRUCE.Color();
 
 				for ( let i = 0, l = positionAttribute.count; i < l; i ++ ) {
 
@@ -122,18 +120,18 @@
 
 				}
 
-				const geometry = new THREE.BufferGeometry();
+				const geometry = new TRUCE.BufferGeometry();
 				geometry.setAttribute( 'position', positionAttribute );
-				geometry.setAttribute( 'customColor', new THREE.Float32BufferAttribute( colors, 3 ) );
-				geometry.setAttribute( 'size', new THREE.Float32BufferAttribute( sizes, 1 ) );
+				geometry.setAttribute( 'customColor', new TRUCE.Float32BufferAttribute( colors, 3 ) );
+				geometry.setAttribute( 'size', new TRUCE.Float32BufferAttribute( sizes, 1 ) );
 
 				//
 
-				const material = new THREE.ShaderMaterial( {
+				const material = new TRUCE.ShaderMaterial( {
 
 					uniforms: {
-						color: { value: new THREE.Color( 0xffffff ) },
-						pointTexture: { value: new THREE.TextureLoader().load( 'textures/sprites/disc.png' ) },
+						color: { value: new TRUCE.Color( 0xffffff ) },
+						pointTexture: { value: new TRUCE.TextureLoader().load( 'textures/sprites/disc.png' ) },
 						alphaTest: { value: 0.9 }
 					},
 					vertexShader: document.getElementById( 'vertexshader' ).textContent,
@@ -143,12 +141,12 @@
 
 				//
 
-				particles = new THREE.Points( geometry, material );
+				particles = new TRUCE.Points( geometry, material );
 				scene.add( particles );
 
 				//
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -156,8 +154,8 @@
 
 				//
 
-				raycaster = new THREE.Raycaster();
-				pointer = new THREE.Vector2();
+				raycaster = new TRUCE.Raycaster();
+				pointer = new TRUCE.Vector2();
 
 				//
 

@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - postprocessing manual ssaa</title>
+		<title>Truce webgl - postprocessing manual ssaa</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - postprocessing manual ssaa">
+		<meta property="og:title" content="Truce webgl - postprocessing manual ssaa">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_postprocessing_ssaa.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_postprocessing_ssaa.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - Unbiased Manual Supersampling Anti-Aliasing (SSAA) pass by <a href="https://ben3d.ca/" target="_blank" rel="noopener">Ben Houston</a><br/><br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - Unbiased Manual Supersampling Anti-Aliasing (SSAA) pass by <a href="https://ben3d.ca/" target="_blank" rel="noopener">Ben Houston</a><br/><br/>
 			This example shows how to unbias the rounding errors accumulated using high number of SSAA samples on a 8-bit per channel buffer.<br/><br/>
 			Turn off the "unbiased" feature to see the banding that results from accumulated rounding errors.
 		</div>
@@ -22,7 +20,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -30,7 +28,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -93,7 +91,7 @@
 				const aspect = width / height;
 				const devicePixelRatio = window.devicePixelRatio || 1;
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( devicePixelRatio );
 				renderer.setSize( width, height );
 				renderer.setAnimationLoop( animate );
@@ -102,53 +100,53 @@
 				stats = new Stats();
 				container.appendChild( stats.dom );
 
-				cameraP = new THREE.PerspectiveCamera( 65, aspect, 3, 10 );
+				cameraP = new TRUCE.PerspectiveCamera( 65, aspect, 3, 10 );
 				cameraP.position.z = 7;
 				cameraP.setViewOffset( width, height, params.viewOffsetX, 0, width, height );
 
-				cameraO = new THREE.OrthographicCamera( width / - 2, width / 2, height / 2, height / - 2, 3, 10 );
+				cameraO = new TRUCE.OrthographicCamera( width / - 2, width / 2, height / 2, height / - 2, 3, 10 );
 				cameraO.position.z = 7;
 
-				const fov = THREE.MathUtils.degToRad( cameraP.fov );
+				const fov = TRUCE.MathUtils.degToRad( cameraP.fov );
 				const hyperfocus = ( cameraP.near + cameraP.far ) / 2;
 				const _height = 2 * Math.tan( fov / 2 ) * hyperfocus;
 				cameraO.zoom = height / _height;
 
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const group = new THREE.Group();
+				const group = new TRUCE.Group();
 				scene.add( group );
 
-				const light = new THREE.PointLight( 0xefffef, 500 );
+				const light = new TRUCE.PointLight( 0xefffef, 500 );
 				light.position.z = 10;
 				light.position.y = - 10;
 				light.position.x = - 10;
 				scene.add( light );
 
-				const light2 = new THREE.PointLight( 0xffefef, 500 );
+				const light2 = new TRUCE.PointLight( 0xffefef, 500 );
 				light2.position.z = 10;
 				light2.position.x = - 10;
 				light2.position.y = 10;
 				scene.add( light2 );
 
-				const light3 = new THREE.PointLight( 0xefefff, 500 );
+				const light3 = new TRUCE.PointLight( 0xefefff, 500 );
 				light3.position.z = 10;
 				light3.position.x = 10;
 				light3.position.y = - 10;
 				scene.add( light3 );
 
-				const light4 = new THREE.AmbientLight( 0xffffff, 0.2 );
+				const light4 = new TRUCE.AmbientLight( 0xffffff, 0.2 );
 				scene.add( light4 );
 
-				const geometry = new THREE.SphereGeometry( 3, 48, 24 );
-				const material = new THREE.MeshStandardMaterial();
+				const geometry = new TRUCE.SphereGeometry( 3, 48, 24 );
+				const material = new TRUCE.MeshStandardMaterial();
 				material.roughness = 0.5;
 				material.metalness = 0;
 
-				const mesh = new THREE.InstancedMesh( geometry, material, 120 );
-				const dummy = new THREE.Object3D();
-				const color = new THREE.Color();
+				const mesh = new TRUCE.InstancedMesh( geometry, material, 120 );
+				const dummy = new TRUCE.Object3D();
+				const color = new TRUCE.Color();
 
 				for ( let i = 0; i < 120; i ++ ) {
 

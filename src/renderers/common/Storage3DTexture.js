@@ -34,14 +34,14 @@ class Storage3DTexture extends Texture {
 		this.image = { width, height, depth };
 
 		/**
-		 * The default `magFilter` for storage textures is `THREE.LinearFilter`.
+		 * The default `magFilter` for storage textures is `TRUCE.LinearFilter`.
 		 *
 		 * @type {number}
 		 */
 		this.magFilter = LinearFilter;
 
 		/**
-		 * The default `minFilter` for storage textures is `THREE.LinearFilter`.
+		 * The default `minFilter` for storage textures is `TRUCE.LinearFilter`.
 		 *
 		 * @type {number}
 		 */

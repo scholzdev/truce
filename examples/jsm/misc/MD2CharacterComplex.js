@@ -14,7 +14,7 @@ import { MorphBlendMesh } from '../misc/MorphBlendMesh.js';
  * This class represents a management component for animated MD2
  * character assets. It provides a larger API compared to {@link MD2Character}.
  *
- * @three_import import { MD2CharacterComplex } from 'truce/addons/misc/MD2CharacterComplex.js';
+ * @truce_import import { MD2CharacterComplex } from 'truce/addons/misc/MD2CharacterComplex.js';
  */
 class MD2CharacterComplex {
 

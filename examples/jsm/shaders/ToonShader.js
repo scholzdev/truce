@@ -7,7 +7,7 @@ import {
  * Collection of toon shaders.
  *
  * @module ToonShader
- * @three_import import * as ToonShader from 'truce/addons/shaders/ToonShader.js';
+ * @truce_import import * as ToonShader from 'truce/addons/shaders/ToonShader.js';
  */
 
 /**

@@ -1,21 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js vr - roller coaster</title>
+		<title>Truce vr - roller coaster</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js vr - roller coaster">
+		<meta property="og:title" content="Truce vr - roller coaster">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_xr_rollercoaster.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_xr_rollercoaster.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -23,7 +21,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import {
 				RollerCoasterGeometry,
@@ -38,7 +36,7 @@
 			let mesh, material, geometry;
 			let renderer, renderPipeline;
 
-			const rendererParameters = { antialias: true, outputBufferType: THREE.UnsignedByteType, multiview: false };
+			const rendererParameters = { antialias: true, outputBufferType: TRUCE.UnsignedByteType, multiview: false };
 
 			renderer = createRenderer();
 			setRenderer( renderer );
@@ -54,7 +52,7 @@
 
 				if ( forceWebGL === true ) parameters.forceWebGL = true;
 
-				const renderer = new THREE.WebGPURenderer( parameters );
+				const renderer = new TRUCE.WebGPURenderer( parameters );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -79,31 +77,31 @@
 				}
 
 				renderer = newRenderer;
-				renderPipeline = new THREE.DirectRenderPipeline( renderer );
+				renderPipeline = new TRUCE.DirectRenderPipeline( renderer );
 
 			}
 
-			const scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0xf0f0ff );
+			const scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0xf0f0ff );
 
-			const light = new THREE.HemisphereLight( 0xfff0f0, 0x60606, 3 );
+			const light = new TRUCE.HemisphereLight( 0xfff0f0, 0x60606, 3 );
 			light.position.set( 1, 1, 1 );
 			scene.add( light );
 
-			const train = new THREE.Object3D();
+			const train = new TRUCE.Object3D();
 			train.zLayer = 0;
 			scene.add( train );
 
-			const camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 500 );
+			const camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 500 );
 			train.add( camera );
 
 			// environment
 
-			geometry = new THREE.PlaneGeometry( 500, 500, 15, 15 );
+			geometry = new TRUCE.PlaneGeometry( 500, 500, 15, 15 );
 			geometry.rotateX( - Math.PI / 2 );
 
 			const positions = geometry.attributes.position.array;
-			const vertex = new THREE.Vector3();
+			const vertex = new TRUCE.Vector3();
 
 			for ( let i = 0; i < positions.length; i += 3 ) {
 
@@ -121,25 +119,25 @@
 
 			geometry.computeVertexNormals();
 
-			material = new THREE.MeshLambertMaterial( {
+			material = new TRUCE.MeshLambertMaterial( {
 				color: 0x407000
 			} );
 
-			mesh = new THREE.Mesh( geometry, material );
+			mesh = new TRUCE.Mesh( geometry, material );
 			mesh.zLayer = 0;
 			scene.add( mesh );
 
 			geometry = new TreesGeometry( mesh );
-			material = new THREE.MeshBasicMaterial( {
-				side: THREE.DoubleSide, vertexColors: true
+			material = new TRUCE.MeshBasicMaterial( {
+				side: TRUCE.DoubleSide, vertexColors: true
 			} );
-			mesh = new THREE.Mesh( geometry, material );
+			mesh = new TRUCE.Mesh( geometry, material );
 			mesh.zLayer = 0;
 			scene.add( mesh );
 
 			geometry = new SkyGeometry();
-			material = new THREE.MeshBasicMaterial( { color: 0xffffff } );
-			mesh = new THREE.Mesh( geometry, material );
+			material = new TRUCE.MeshBasicMaterial( { color: 0xffffff } );
+			mesh = new TRUCE.Mesh( geometry, material );
 			mesh.zLayer = 0;
 			scene.add( mesh );
 
@@ -149,8 +147,8 @@
 
 			const curve = ( function () {
 
-				const vector = new THREE.Vector3();
-				const vector2 = new THREE.Vector3();
+				const vector = new TRUCE.Vector3();
+				const vector2 = new TRUCE.Vector3();
 
 				return {
 
@@ -182,25 +180,25 @@
 			} )();
 
 			geometry = new RollerCoasterGeometry( curve, 1500 );
-			material = new THREE.MeshPhongMaterial( {
+			material = new TRUCE.MeshPhongMaterial( {
 				vertexColors: true
 			} );
-			mesh = new THREE.Mesh( geometry, material );
+			mesh = new TRUCE.Mesh( geometry, material );
 			mesh.zLayer = 0;
 			scene.add( mesh );
 
 			geometry = new RollerCoasterLiftersGeometry( curve, 100 );
-			material = new THREE.MeshPhongMaterial();
-			mesh = new THREE.Mesh( geometry, material );
+			material = new TRUCE.MeshPhongMaterial();
+			mesh = new TRUCE.Mesh( geometry, material );
 			mesh.position.y = 0.1;
 			mesh.zLayer = 0;
 			scene.add( mesh );
 
 			geometry = new RollerCoasterShadowGeometry( curve, 500 );
-			material = new THREE.MeshBasicMaterial( {
+			material = new TRUCE.MeshBasicMaterial( {
 				color: 0x305000, depthWrite: false, transparent: true
 			} );
-			mesh = new THREE.Mesh( geometry, material );
+			mesh = new TRUCE.Mesh( geometry, material );
 			mesh.position.y = 0.1;
 			mesh.zLayer = 0;
 			scene.add( mesh );
@@ -209,11 +207,11 @@
 
 			//
 
-			geometry = new THREE.CylinderGeometry( 10, 10, 5, 15 );
-			material = new THREE.MeshLambertMaterial( {
+			geometry = new TRUCE.CylinderGeometry( 10, 10, 5, 15 );
+			material = new TRUCE.MeshLambertMaterial( {
 				color: 0xff8080
 			} );
-			mesh = new THREE.Mesh( geometry, material );
+			mesh = new TRUCE.Mesh( geometry, material );
 			mesh.position.set( - 80, 10, - 70 );
 			mesh.rotation.x = Math.PI / 2;
 			mesh.zLayer = 0;
@@ -221,11 +219,11 @@
 
 			funfairs.push( mesh );
 
-			geometry = new THREE.CylinderGeometry( 5, 6, 4, 10 );
-			material = new THREE.MeshLambertMaterial( {
+			geometry = new TRUCE.CylinderGeometry( 5, 6, 4, 10 );
+			material = new TRUCE.MeshLambertMaterial( {
 				color: 0x8080ff
 			} );
-			mesh = new THREE.Mesh( geometry, material );
+			mesh = new TRUCE.Mesh( geometry, material );
 			mesh.position.set( 50, 2, 30 );
 			mesh.zLayer = 0;
 			scene.add( mesh );
@@ -247,14 +245,14 @@
 
 			//
 
-			const position = new THREE.Vector3();
-			const tangent = new THREE.Vector3();
+			const position = new TRUCE.Vector3();
+			const tangent = new TRUCE.Vector3();
 
-			const lookAt = new THREE.Vector3();
+			const lookAt = new TRUCE.Vector3();
 
-			const tangent1 = new THREE.Vector3();
-			const tangent2 = new THREE.Vector3();
-			const bankQuaternion = new THREE.Quaternion();
+			const tangent1 = new TRUCE.Vector3();
+			const tangent2 = new TRUCE.Vector3();
+			const bankQuaternion = new TRUCE.Quaternion();
 
 			let velocity = 0;
 			let progress = 0;

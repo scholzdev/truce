@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - portal</title>
+		<title>Truce webgl - portal</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - portal">
+		<meta property="og:title" content="Truce webgl - portal">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_portal.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_portal.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -21,13 +19,13 @@
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - portal
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - portal
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import * as CameraUtils from 'truce/addons/utils/CameraUtils.js';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -56,19 +54,19 @@
 				const container = document.getElementById( 'container' );
 
 				// renderer
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.localClippingEnabled = true;
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				container.appendChild( renderer.domElement );
 
 				// scene
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// camera
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 5000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 5000 );
 				camera.position.set( 0, 75, 160 );
 
 				cameraControls = new OrbitControls( camera, renderer.domElement );
@@ -79,91 +77,91 @@
 
 				//
 
-				const planeGeo = new THREE.PlaneGeometry( 100.1, 100.1 );
+				const planeGeo = new TRUCE.PlaneGeometry( 100.1, 100.1 );
 
 				// bouncing icosphere
-				const portalPlane = new THREE.Plane( new THREE.Vector3( 0, 0, 1 ), 0.0 );
-				const geometry = new THREE.IcosahedronGeometry( 5, 0 );
-				const material = new THREE.MeshPhongMaterial( {
+				const portalPlane = new TRUCE.Plane( new TRUCE.Vector3( 0, 0, 1 ), 0.0 );
+				const geometry = new TRUCE.IcosahedronGeometry( 5, 0 );
+				const material = new TRUCE.MeshPhongMaterial( {
 					color: 0xffffff, emissive: 0x333333, flatShading: true,
 					clippingPlanes: [ portalPlane ], clipShadows: true } );
-				smallSphereOne = new THREE.Mesh( geometry, material );
+				smallSphereOne = new TRUCE.Mesh( geometry, material );
 				scene.add( smallSphereOne );
-				smallSphereTwo = new THREE.Mesh( geometry, material );
+				smallSphereTwo = new TRUCE.Mesh( geometry, material );
 				scene.add( smallSphereTwo );
 
 				// portals
-				portalCamera = new THREE.PerspectiveCamera( 45, 1.0, 0.1, 500.0 );
+				portalCamera = new TRUCE.PerspectiveCamera( 45, 1.0, 0.1, 500.0 );
 				scene.add( portalCamera );
-				//frustumHelper = new THREE.CameraHelper( portalCamera );
+				//frustumHelper = new TRUCE.CameraHelper( portalCamera );
 				//scene.add( frustumHelper );
-				bottomLeftCorner = new THREE.Vector3();
-				bottomRightCorner = new THREE.Vector3();
-				topLeftCorner = new THREE.Vector3();
-				reflectedPosition = new THREE.Vector3();
+				bottomLeftCorner = new TRUCE.Vector3();
+				bottomRightCorner = new TRUCE.Vector3();
+				topLeftCorner = new TRUCE.Vector3();
+				reflectedPosition = new TRUCE.Vector3();
 
-				leftPortalTexture = new THREE.WebGLRenderTarget( 256, 256 );
-				leftPortal = new THREE.Mesh( planeGeo, new THREE.MeshBasicMaterial( { map: leftPortalTexture.texture } ) );
+				leftPortalTexture = new TRUCE.WebGLRenderTarget( 256, 256 );
+				leftPortal = new TRUCE.Mesh( planeGeo, new TRUCE.MeshBasicMaterial( { map: leftPortalTexture.texture } ) );
 				leftPortal.position.x = - 30;
 				leftPortal.position.y = 20;
 				leftPortal.scale.set( 0.35, 0.35, 0.35 );
 				scene.add( leftPortal );
 
-				rightPortalTexture = new THREE.WebGLRenderTarget( 256, 256 );
-				rightPortal = new THREE.Mesh( planeGeo, new THREE.MeshBasicMaterial( { map: rightPortalTexture.texture } ) );
+				rightPortalTexture = new TRUCE.WebGLRenderTarget( 256, 256 );
+				rightPortal = new TRUCE.Mesh( planeGeo, new TRUCE.MeshBasicMaterial( { map: rightPortalTexture.texture } ) );
 				rightPortal.position.x = 30;
 				rightPortal.position.y = 20;
 				rightPortal.scale.set( 0.35, 0.35, 0.35 );
 				scene.add( rightPortal );
 
 				// walls
-				const planeTop = new THREE.Mesh( planeGeo, new THREE.MeshPhongMaterial( { color: 0xffffff } ) );
+				const planeTop = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongMaterial( { color: 0xffffff } ) );
 				planeTop.position.y = 100;
 				planeTop.rotateX( Math.PI / 2 );
 				scene.add( planeTop );
 
-				const planeBottom = new THREE.Mesh( planeGeo, new THREE.MeshPhongMaterial( { color: 0xffffff } ) );
+				const planeBottom = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongMaterial( { color: 0xffffff } ) );
 				planeBottom.rotateX( - Math.PI / 2 );
 				scene.add( planeBottom );
 
-				const planeFront = new THREE.Mesh( planeGeo, new THREE.MeshPhongMaterial( { color: 0x7f7fff } ) );
+				const planeFront = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongMaterial( { color: 0x7f7fff } ) );
 				planeFront.position.z = 50;
 				planeFront.position.y = 50;
 				planeFront.rotateY( Math.PI );
 				scene.add( planeFront );
 
-				const planeBack = new THREE.Mesh( planeGeo, new THREE.MeshPhongMaterial( { color: 0xff7fff } ) );
+				const planeBack = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongMaterial( { color: 0xff7fff } ) );
 				planeBack.position.z = - 50;
 				planeBack.position.y = 50;
 				//planeBack.rotateY( Math.PI );
 				scene.add( planeBack );
 
-				const planeRight = new THREE.Mesh( planeGeo, new THREE.MeshPhongMaterial( { color: 0x00ff00 } ) );
+				const planeRight = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongMaterial( { color: 0x00ff00 } ) );
 				planeRight.position.x = 50;
 				planeRight.position.y = 50;
 				planeRight.rotateY( - Math.PI / 2 );
 				scene.add( planeRight );
 
-				const planeLeft = new THREE.Mesh( planeGeo, new THREE.MeshPhongMaterial( { color: 0xff0000 } ) );
+				const planeLeft = new TRUCE.Mesh( planeGeo, new TRUCE.MeshPhongMaterial( { color: 0xff0000 } ) );
 				planeLeft.position.x = - 50;
 				planeLeft.position.y = 50;
 				planeLeft.rotateY( Math.PI / 2 );
 				scene.add( planeLeft );
 
 				// lights
-				const mainLight = new THREE.PointLight( 0xe7e7e7, 2.5, 250, 0 );
+				const mainLight = new TRUCE.PointLight( 0xe7e7e7, 2.5, 250, 0 );
 				mainLight.position.y = 60;
 				scene.add( mainLight );
 
-				const greenLight = new THREE.PointLight( 0x00ff00, 0.5, 1000, 0 );
+				const greenLight = new TRUCE.PointLight( 0x00ff00, 0.5, 1000, 0 );
 				greenLight.position.set( 550, 50, 0 );
 				scene.add( greenLight );
 
-				const redLight = new THREE.PointLight( 0xff0000, 0.5, 1000, 0 );
+				const redLight = new TRUCE.PointLight( 0xff0000, 0.5, 1000, 0 );
 				redLight.position.set( - 550, 50, 0 );
 				scene.add( redLight );
 
-				const blueLight = new THREE.PointLight( 0xbbbbfe, 0.5, 1000, 0 );
+				const blueLight = new TRUCE.PointLight( 0xbbbbfe, 0.5, 1000, 0 );
 				blueLight.position.set( 0, 50, 550 );
 				scene.add( blueLight );
 

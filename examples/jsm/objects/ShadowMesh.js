@@ -23,7 +23,7 @@ const _shadowMatrix = new Matrix4();
  * ```
  *
  * @augments Mesh
- * @three_import import { ShadowMesh } from 'truce/addons/objects/ShadowMesh.js';
+ * @truce_import import { ShadowMesh } from 'truce/addons/objects/ShadowMesh.js';
  */
 class ShadowMesh extends Mesh {
 

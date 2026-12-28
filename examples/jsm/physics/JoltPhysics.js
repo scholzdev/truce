@@ -61,7 +61,7 @@ function setupCollisionFiltering( settings ) {
 
 /**
  * @classdesc Can be used to include Jolt as a Physics engine into
- * `three.js` apps. The API can be initialized via:
+ * `Truce` apps. The API can be initialized via:
  * ```js
  * const physics = await JoltPhysics();
  * ```
@@ -71,7 +71,7 @@ function setupCollisionFiltering( settings ) {
  * @name JoltPhysics
  * @class
  * @hideconstructor
- * @three_import import { JoltPhysics } from 'truce/addons/physics/JoltPhysics.js';
+ * @truce_import import { JoltPhysics } from 'truce/addons/physics/JoltPhysics.js';
  */
 async function JoltPhysics() {
 

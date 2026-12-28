@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - color grading</title>
+		<title>Truce webgpu - color grading</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<link rel="stylesheet" href="example.css">
@@ -9,24 +9,24 @@
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
-			<div class="title-wrapper"><a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Color Grading</span></div>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
+			<div class="title-wrapper"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Color Grading</span></div>
 			<small>Use the GUI to compare Exported CUBE with Inspector Live. The exported LUT updates automatically when selected. Export from the Color Grading menu.</small>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, renderOutput, texture3D } from 'truce/tsl';
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -38,31 +38,31 @@
 			let grading, exportedLUT;
 			let mode = 'original';
 
-			const renderer = new THREE.WebGPURenderer( { antialias: true } );
+			const renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
-			renderer.toneMapping = THREE.ACESFilmicToneMapping;
+			renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 			const inspector = new Inspector();
 			renderer.inspector = inspector;
 			document.body.appendChild( renderer.domElement );
 
-			const scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0x404040 );
-			const camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
+			const scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0x404040 );
+			const camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
 			camera.position.set( 0, 1.6, 12 );
 			const controls = new OrbitControls( camera, renderer.domElement );
 			controls.target.set( 0, 1.6, 0 );
 			controls.update();
 
-			scene.add( new THREE.HemisphereLight( 0xffffff, 0x303030, 2 ) );
-			const light = new THREE.DirectionalLight( 0xffffff, 4 );
+			scene.add( new TRUCE.HemisphereLight( 0xffffff, 0x303030, 2 ) );
+			const light = new TRUCE.DirectionalLight( 0xffffff, 4 );
 			light.position.set( - 3, 6, 5 );
 			scene.add( light );
 
-			const geometry = new THREE.SphereGeometry( 0.5, 32, 24 );
+			const geometry = new TRUCE.SphereGeometry( 0.5, 32, 24 );
 			for ( const [ index, color ] of [ 0xe4523d, 0x3fbd80, 0x367de0, 0xf0c44a, 0xc368cb ].entries() ) {
 
-				const sphere = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial( { color, roughness: index / 6 + 0.15 } ) );
+				const sphere = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial( { color, roughness: index / 6 + 0.15 } ) );
 				sphere.position.set( ( index - 2 ) * 1.45, 0.65, 0 );
 				sphere.zLayer = 0;
 				scene.add( sphere );
@@ -86,15 +86,15 @@
 
 			}
 
-			const chartTexture = new THREE.CanvasTexture( chart );
-			chartTexture.colorSpace = THREE.SRGBColorSpace;
-			const chartMesh = new THREE.Mesh( new THREE.PlaneGeometry( 6.8, 2.55 ), new THREE.MeshBasicMaterial( { map: chartTexture } ) );
+			const chartTexture = new TRUCE.CanvasTexture( chart );
+			chartTexture.colorSpace = TRUCE.SRGBColorSpace;
+			const chartMesh = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 6.8, 2.55 ), new TRUCE.MeshBasicMaterial( { map: chartTexture } ) );
 			chartMesh.position.set( 0, 2.6, - 1.7 );
 			chartMesh.zLayer = 0;
 			scene.add( chartMesh );
 
 			const scenePass = pass( scene, camera );
-			const pipeline = new THREE.RenderPipeline( renderer, scenePass );
+			const pipeline = new TRUCE.RenderPipeline( renderer, scenePass );
 
 			function setBasePipeline() {
 
@@ -122,7 +122,7 @@
 
 					const previousLUT = exportedLUT;
 					const cube = exportCubeFormat( grading.generate3DLUTData(), grading.lutSize );
-					exportedLUT = new LUTCubeLoader().setType( THREE.FloatType ).parse( cube );
+					exportedLUT = new LUTCubeLoader().setType( TRUCE.FloatType ).parse( cube );
 
 					// Exported LUTs operate on display colors, after tone mapping.
 					pipeline.outputNode = lut3D( renderOutput( scenePass, rendererSettings.toneMapping ), texture3D( exportedLUT.texture3D ), exportedLUT.size, 1 );

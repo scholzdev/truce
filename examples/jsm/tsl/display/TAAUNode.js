@@ -31,7 +31,7 @@ let _rendererState;
  * Note: MSAA must be disabled when TAAU is in use.
  *
  * @augments Node
- * @three_import import { taau } from 'truce/addons/tsl/display/TAAUNode.js';
+ * @truce_import import { taau } from 'truce/addons/tsl/display/TAAUNode.js';
  */
 class TAAUNode extends Node {
 

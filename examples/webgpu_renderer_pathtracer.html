@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - three-gpu-pathtracer</title>
+		<title>Truce webgpu - three-gpu-pathtracer</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - three-gpu-pathtracer">
+		<meta property="og:title" content="Truce webgpu - three-gpu-pathtracer">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_renderer_pathtracer.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_renderer_pathtracer.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Path Tracer</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Path Tracer</span>
 			</div>
 
 			<small>
@@ -29,14 +27,14 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/",
 
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
+					"three": "../build/truce.webgpu.js",
+					"three/webgpu": "../build/truce.webgpu.js",
+					"three/tsl": "../build/truce.tsl.js",
 					"three/addons/": "./jsm/",
 					"three/examples/": "./",
 					"three-gpu-pathtracer/webgpu": "https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.30/src/webgpu/index.js",
@@ -49,7 +47,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -101,12 +99,12 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 100 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 100 );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.inspector = new Inspector();
 
 				const loadingScreen = new LoadingScreen( renderer );
@@ -133,14 +131,14 @@
 
 				} );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xeeeeee );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xeeeeee );
 
 				// a floor that fades out toward the edges
-				floor = new THREE.Mesh(
-					new THREE.PlaneGeometry(),
-					new THREE.MeshStandardMaterial( {
-						side: THREE.DoubleSide,
+				floor = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry(),
+					new TRUCE.MeshStandardMaterial( {
+						side: TRUCE.DoubleSide,
 						roughness: params.roughness,
 						metalness: params.metalness,
 						map: generateRadialFloorTexture( 1024 ),
@@ -164,7 +162,7 @@
 				createGUI();
 
 				const envMap = await new HDRLoader().setPath( 'textures/equirectangular/' ).loadAsync( 'blouberg_sunrise_2_1k.hdr' );
-				envMap.mapping = THREE.EquirectangularReflectionMapping;
+				envMap.mapping = TRUCE.EquirectangularReflectionMapping;
 				scene.environment = envMap;
 
 				await loadModel();
@@ -191,8 +189,8 @@
 				scene.add( model );
 
 				// place the floor under the model, then raise the model if asked
-				const bbox = new THREE.Box3().setFromObject( model );
-				const size = bbox.getSize( new THREE.Vector3() );
+				const bbox = new TRUCE.Box3().setFromObject( model );
+				const size = bbox.getSize( new TRUCE.Vector3() );
 				const radius = Math.max( size.x, size.y, size.z ) * 0.6;
 
 				floor.scale.setScalar( radius * 8 );
@@ -202,7 +200,7 @@
 				model.updateMatrixWorld();
 
 				// frame the model
-				controls.target0.copy( bbox.getCenter( new THREE.Vector3() ) );
+				controls.target0.copy( bbox.getCenter( new TRUCE.Vector3() ) );
 				controls.target0.y += model.position.y;
 				controls.position0.set( 2.3, 1, 2 ).multiplyScalar( radius * distance ).add( controls.target0 );
 				controls.reset();
@@ -226,9 +224,9 @@
 
 				const columns = 3;
 				const rows = materials.length / columns;
-				const spacing = new THREE.Box3().setFromObject( prefab ).getSize( new THREE.Vector3() ).x * 1.6;
+				const spacing = new TRUCE.Box3().setFromObject( prefab ).getSize( new TRUCE.Vector3() ).x * 1.6;
 
-				const group = new THREE.Group();
+				const group = new TRUCE.Group();
 				materials.forEach( ( material, i ) => {
 
 					const ball = prefab.clone();
@@ -247,7 +245,7 @@
 			// polished white marble with dark veins where warped stripes cross zero
 			function createMarbleMaterial() {
 
-				const material = new THREE.MeshPhysicalNodeMaterial( { roughness: 0.15 } );
+				const material = new TRUCE.MeshPhysicalNodeMaterial( { roughness: 0.15 } );
 				const veins = mx_fractal_noise_float( positionLocal.mul( 1.5 ), 4 ).mul( 3 ).add( positionLocal.x.mul( 2 ) ).sin().abs().pow( 0.3 );
 				material.colorNode = mix( color( 0x2b3036 ), color( 0xf2eee8 ), veins );
 				return material;
@@ -273,7 +271,7 @@
 			// normal, so each cushion's slopes catch different colors
 			function createHolographicMaterial() {
 
-				const material = new THREE.MeshPhysicalNodeMaterial( { color: 0xd0d0d8, metalness: 1, roughness: 0.3, iridescence: 1, iridescenceIOR: 1.8 } );
+				const material = new TRUCE.MeshPhysicalNodeMaterial( { color: 0xd0d0d8, metalness: 1, roughness: 0.3, iridescence: 1, iridescenceIOR: 1.8 } );
 				const diamonds = p => abs( sin( p.x.add( p.y ).mul( 36 ) ) ).mul( abs( sin( p.x.sub( p.y ).mul( 36 ) ) ) ).mul( abs( sin( p.z.mul( 51 ) ) ) );
 				const normal = bumpNormal( diamonds, 0.005, 0.0017 );
 				material.normalNode = normal;
@@ -285,7 +283,7 @@
 			// thick red orange glass with a hammered surface, refracting the core inside it
 			function createGlassMaterial() {
 
-				const material = new THREE.MeshPhysicalNodeMaterial( {
+				const material = new TRUCE.MeshPhysicalNodeMaterial( {
 					transmission: 1,
 					thickness: 0.5,
 					roughness: 0.2,
@@ -313,7 +311,7 @@
 				const earlywood = mix( color( 0xc89466 ), color( 0xd6a77a ), unit( mx_fractal_noise_float( pith.mul( vec3( 0.6, 0.2, 0.6 ) ), 2 ) ) );
 				const latewoodColor = mix( color( 0x8a5530 ), color( 0x6e3f20 ), mx_cell_noise_float( ringPosition ) );
 
-				const material = new THREE.MeshPhysicalNodeMaterial( { roughness: 0.5, clearcoat: 1, clearcoatRoughness: 0.08 } );
+				const material = new TRUCE.MeshPhysicalNodeMaterial( { roughness: 0.5, clearcoat: 1, clearcoatRoughness: 0.08 } );
 				material.colorNode = mix( earlywood, latewoodColor, latewood.mul( 0.75 ) ).mul( getPores( positionLocal ).oneMinus() );
 				material.normalNode = bumpNormal( p => getPores( p ).negate(), 0.01 );
 				return material;
@@ -323,7 +321,7 @@
 			// polished anodized titanium fading from deep blue into teal up the ball
 			function createAnodizedMaterial() {
 
-				const material = new THREE.MeshPhysicalNodeMaterial( { metalness: 1, roughness: 0.25 } );
+				const material = new TRUCE.MeshPhysicalNodeMaterial( { metalness: 1, roughness: 0.25 } );
 				const fade = smoothstep( - 0.8, 0.8, positionLocal.y.add( mx_noise_float( positionLocal.mul( 2 ) ).mul( 0.2 ) ) );
 				material.colorNode = mix( color( 0xff5722 ), color( 0xff9800 ), fade );
 				return material;
@@ -333,7 +331,7 @@
 			// diagonal bands of light over dark gloss, which also light the scene around them
 			function createNeonMaterial() {
 
-				const material = new THREE.MeshPhysicalNodeMaterial( { color: 0x0b0b0d, roughness: 0.35 } );
+				const material = new TRUCE.MeshPhysicalNodeMaterial( { color: 0x0b0b0d, roughness: 0.35 } );
 				const band = step( 0.5, fract( positionLocal.x.add( positionLocal.y ).mul( 4 ) ) );
 				material.emissiveNode = color( 0x38c8ff ).mul( band ).mul( 6 );
 				return material;
@@ -429,13 +427,13 @@
 
 				}
 
-				const tex = new THREE.DataTexture( data, dim, dim );
-				tex.format = THREE.RGBAFormat;
-				tex.type = THREE.UnsignedByteType;
-				tex.minFilter = THREE.LinearFilter;
-				tex.magFilter = THREE.LinearFilter;
-				tex.wrapS = THREE.RepeatWrapping;
-				tex.wrapT = THREE.RepeatWrapping;
+				const tex = new TRUCE.DataTexture( data, dim, dim );
+				tex.format = TRUCE.RGBAFormat;
+				tex.type = TRUCE.UnsignedByteType;
+				tex.minFilter = TRUCE.LinearFilter;
+				tex.magFilter = TRUCE.LinearFilter;
+				tex.wrapS = TRUCE.RepeatWrapping;
+				tex.wrapT = TRUCE.RepeatWrapping;
 				tex.needsUpdate = true;
 				return tex;
 

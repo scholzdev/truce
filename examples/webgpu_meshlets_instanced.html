@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - meshlets instanced</title>
+		<title>Truce webgpu - meshlets instanced</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - meshlets instanced">
+		<meta property="og:title" content="Truce webgpu - meshlets instanced">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_meshlets_instanced.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_meshlets_instanced.jpg">
 		<link rel="icon" href="data:,">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Meshlets Instanced</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Meshlets Instanced</span>
 			</div>
 			<small>
 				Instanced Lucy statues of 100k triangles each, culled and simplified per cluster on the GPU.<br />
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { PLYLoader } from 'truce/addons/loaders/PLYLoader.js';
 			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
@@ -70,7 +68,7 @@
 
 			const status = document.getElementById( 'status' );
 			const stats = document.getElementById( 'stats' );
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 
 			let renderer, scene, camera, controls, pipelines, sunLight;
 			let geometry, material, statues = null;
@@ -84,10 +82,10 @@
 
 			async function init() {
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.shadowMap.enabled = true;
 				renderer.inspector = new Inspector();
 
@@ -104,17 +102,17 @@
 				};
 				renderer.drawingPipeline = pipelines[ parameters.pipeline ];
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x2e2a33 );
-				scene.fog = new THREE.FogExp2( 0x2e2a33, 0.009 );
-				scene.environment = new THREE.PMREMGenerator( renderer ).fromScene( new RoomEnvironment(), 0.04 ).texture;
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x2e2a33 );
+				scene.fog = new TRUCE.FogExp2( 0x2e2a33, 0.009 );
+				scene.environment = new TRUCE.PMREMGenerator( renderer ).fromScene( new RoomEnvironment(), 0.04 ).texture;
 				scene.environmentIntensity = 0.4;
 
-				scene.add( new THREE.HemisphereLight( 0x9fb4d9, 0x4a3b30, 0.8 ) );
+				scene.add( new TRUCE.HemisphereLight( 0x9fb4d9, 0x4a3b30, 0.8 ) );
 
 				// the statues are static, the shadow map is rendered once for each layout
 
-				sunLight = new THREE.DirectionalLight( 0xffc58f, 3 );
+				sunLight = new TRUCE.DirectionalLight( 0xffc58f, 3 );
 				sunLight.position.set( - 80, 50, 30 );
 				sunLight.castShadow = true;
 				sunLight.shadow.mapSize.setScalar( 4096 );
@@ -122,7 +120,7 @@
 				sunLight.shadow.autoUpdate = false;
 				scene.add( sunLight );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 400 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 400 );
 				camera.position.set( 14, 6.5, 20 );
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -135,7 +133,7 @@
 				controls.maxPolarAngle = Math.PI * 0.49;
 				controls.update();
 
-				const ground = new THREE.Mesh( new THREE.CircleGeometry( 400, 64 ), new THREE.MeshStandardNodeMaterial( { color: 0x6b5d50, roughness: 0.9 } ) );
+				const ground = new TRUCE.Mesh( new TRUCE.CircleGeometry( 400, 64 ), new TRUCE.MeshStandardNodeMaterial( { color: 0x6b5d50, roughness: 0.9 } ) );
 				ground.rotation.x = - Math.PI / 2;
 				ground.receiveShadow = true;
 				ground.zLayer = 0;
@@ -148,11 +146,11 @@
 
 				geometry.computeBoundingBox();
 				const box = geometry.boundingBox;
-				const size = box.getSize( new THREE.Vector3() );
+				const size = box.getSize( new TRUCE.Vector3() );
 				geometry.translate( - ( box.min.x + box.max.x ) / 2, - box.min.y, - ( box.min.z + box.max.z ) / 2 );
 				geometry.scale( 4 / size.y, 4 / size.y, 4 / size.y );
 
-				material = new THREE.MeshStandardNodeMaterial( { roughness: 0.45, metalness: 0.1 } );
+				material = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.45, metalness: 0.1 } );
 
 				createStatues();
 				createGUI();
@@ -174,14 +172,14 @@
 
 				const count = parameters.statues;
 				const side = Math.ceil( Math.sqrt( count ) );
-				const matrix = new THREE.Matrix4();
-				const position = new THREE.Vector3();
-				const quaternion = new THREE.Quaternion();
-				const scale = new THREE.Vector3();
-				const color = new THREE.Color();
-				const up = new THREE.Vector3( 0, 1, 0 );
+				const matrix = new TRUCE.Matrix4();
+				const position = new TRUCE.Vector3();
+				const quaternion = new TRUCE.Quaternion();
+				const scale = new TRUCE.Vector3();
+				const color = new TRUCE.Color();
+				const up = new TRUCE.Vector3( 0, 1, 0 );
 
-				statues = new THREE.InstancedMesh( geometry, material, count );
+				statues = new TRUCE.InstancedMesh( geometry, material, count );
 				statues.castShadow = true;
 				statues.receiveShadow = true;
 
@@ -304,7 +302,7 @@
 				gui.add( parameters, 'meshlets' ).name( 'Show meshlets' ).onChange( value => {
 
 					for ( const pipeline of meshletPipelines ) pipeline.debug = value;
-					renderer.toneMapping = value ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+					renderer.toneMapping = value ? TRUCE.NoToneMapping : TRUCE.ACESFilmicToneMapping;
 					prepare();
 
 				} );

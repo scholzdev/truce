@@ -947,7 +947,7 @@ class WebGLBackend extends Backend {
 
 		if ( typeof count !== 'number' ) {
 
-			throw new Error( 'THREE.WebGLBackend: The WebGL 2 backend needs a number as the count of a compute node. Arrays and an IndirectStorageBufferAttribute only work with WebGPU.' );
+			throw new Error( 'TRUCE.WebGLBackend: The WebGL 2 backend needs a number as the count of a compute node. Arrays and an IndirectStorageBufferAttribute only work with WebGPU.' );
 
 		}
 
@@ -1733,7 +1733,7 @@ class WebGLBackend extends Backend {
 
 		if ( errors.length === 0 ) errors.push( `The shaders can't be linked: ${ ( gl.getProgramInfoLog( programGPU ) || '' ).replace( /\0/g, '' ).trim() }` );
 
-		throw new Error( `THREE.WebGPURenderer: ${ errors.join( '\n' ) }` );
+		throw new Error( `TRUCE.WebGPURenderer: ${ errors.join( '\n' ) }` );
 
 	}
 

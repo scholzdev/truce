@@ -3,9 +3,7 @@
     <title>Debugging - GLSL</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Debugging - GLSL">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Debugging - GLSL">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -56,7 +54,7 @@ of what normals <em>normally</em> look like. If your normals don't look normal
 then you have some clue where to look. If you're manipulating normals
 in the fragments shader you can use the same technique to draw the
 result of that manipulation.</p>
-<div class="threejs_center"><img src="../resources/images/standard-primitive-normals.jpg" style="width: 650px;"></div>
+<div class="truce_center"><img src="../resources/images/standard-primitive-normals.jpg" style="width: 650px;"></div>
 
 <p>Similarly if we're using textures there will be texture coordinates and we
 can draw them with something like</p>
@@ -65,7 +63,7 @@ can draw them with something like</p>
 <p>The <code class="notranslate" translate="no">fract</code> is there in case we're using texture coordinates that go outside
 the 0 to 1 range. This is common if <code class="notranslate" translate="no">texture.repeat</code> is set to something greater
 than 1.</p>
-<div class="threejs_center"><img src="../resources/images/standard-primitive-uvs.jpg" style="width: 650px;"></div>
+<div class="truce_center"><img src="../resources/images/standard-primitive-uvs.jpg" style="width: 650px;"></div>
 
 <p>You can do similar things for all values in your fragment shader. Figure out
 what their range is likely to be, add some code to set <code class="notranslate" translate="no">gl_FragColor</code> with
@@ -84,7 +82,7 @@ at its <code class="notranslate" translate="no">children</code> I'd check that t
 and last 4 values of each matrix look reasonable for my scene. If I
 expect my scene to be 50x50x50 units and some matrix shows 552352623.123
 clearly something is wrong there.</p>
-<div class="threejs_center"><img src="../resources/images/inspect-matrices.gif"></div>
+<div class="truce_center"><img src="../resources/images/inspect-matrices.gif"></div>
 
 <p>Just like we did for the fragment shader we can also draw values from the
 vertex shader by passing them to the fragment shader. Declare a varying

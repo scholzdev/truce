@@ -26,11 +26,11 @@ const _color = new Color();
  * ```js
  * const loader = new PLYLoader();
  * const geometry = await loader.loadAsync( './models/ply/ascii/dolphins.ply' );
- * scene.add( new THREE.Mesh( geometry ) );
+ * scene.add( new TRUCE.Mesh( geometry ) );
  * ```
  *
  * @augments Loader
- * @three_import import { PLYLoader } from 'truce/addons/loaders/PLYLoader.js';
+ * @truce_import import { PLYLoader } from 'truce/addons/loaders/PLYLoader.js';
  */
 class PLYLoader extends Loader {
 

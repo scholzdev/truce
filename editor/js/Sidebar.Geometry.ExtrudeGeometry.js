@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIDiv, UIRow, UIText, UIInteger, UICheckbox, UIButton, UINumber } from './libs/ui.js';
 
@@ -164,7 +164,7 @@ function GeometryParametersPanel( editor, object ) {
 
 		updateBevelRow( enabled.getValue() );
 
-		editor.execute( new SetGeometryCommand( editor, object, new THREE.ExtrudeGeometry(
+		editor.execute( new SetGeometryCommand( editor, object, new TRUCE.ExtrudeGeometry(
 			parameters.shapes,
 			{
 				curveSegments: curveSegments.getValue(),
@@ -182,7 +182,7 @@ function GeometryParametersPanel( editor, object ) {
 
 	function toShape() {
 
-		editor.execute( new SetGeometryCommand( editor, object, new THREE.ShapeGeometry(
+		editor.execute( new SetGeometryCommand( editor, object, new TRUCE.ShapeGeometry(
 			parameters.shapes,
 			options.curveSegments
 		) ) );

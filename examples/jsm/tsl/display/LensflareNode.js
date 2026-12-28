@@ -14,7 +14,7 @@ let _rendererState;
  * - {@link https://john-chapman.github.io/2017/11/05/pseudo-lens-flare.html}.
  *
  * @augments Node
- * @three_import import { lensflare } from 'truce/addons/tsl/display/LensflareNode.js';
+ * @truce_import import { lensflare } from 'truce/addons/tsl/display/LensflareNode.js';
  */
 class LensflareNode extends Node {
 

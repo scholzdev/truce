@@ -34,7 +34,7 @@ class VarNode extends Node {
 
 		if ( addressSpace !== null && addressSpace !== 'private' ) {
 
-			throw new Error( `THREE.TSL: Address space "${ addressSpace }" is not supported by ".toVar()".` );
+			throw new Error( `TRUCE.TSL: Address space "${ addressSpace }" is not supported by ".toVar()".` );
 
 		}
 
@@ -235,7 +235,7 @@ class VarNode extends Node {
 
 			if ( this.isAssignable( builder ) !== true ) {
 
-				throw new NodeError( 'THREE.TSL: "toVar()" needs a value, but this node has none (type "void").', this.stackTrace );
+				throw new NodeError( 'TRUCE.TSL: "toVar()" needs a value, but this node has none (type "void").', this.stackTrace );
 
 			}
 

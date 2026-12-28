@@ -86,7 +86,7 @@ class NormalMapNode extends Node {
 
 			} else if ( unpackNormalMode !== NoNormalPacking ) {
 
-				throw new Error( `THREE.NodeMaterial: Unsupported packing of a normal map: ${ unpackNormalMode }. Use NoNormalPacking, NormalRGPacking or NormalGAPacking.` );
+				throw new Error( `TRUCE.NodeMaterial: Unsupported packing of a normal map: ${ unpackNormalMode }. Use NoNormalPacking, NormalRGPacking or NormalGAPacking.` );
 
 			}
 
@@ -108,7 +108,7 @@ class NormalMapNode extends Node {
 
 			if ( unpackNormalMode !== NoNormalPacking ) {
 
-				throw new Error( `THREE.NodeMaterial: A normal map with the packing "${ unpackNormalMode }" needs the type TangentSpaceNormalMap.` );
+				throw new Error( `TRUCE.NodeMaterial: A normal map with the packing "${ unpackNormalMode }" needs the type TangentSpaceNormalMap.` );
 
 			}
 
@@ -126,7 +126,7 @@ class NormalMapNode extends Node {
 
 		} else {
 
-			throw new Error( `THREE.NodeMaterial: Unsupported normalMapType: ${ normalMapType }. Use TangentSpaceNormalMap or ObjectSpaceNormalMap.` );
+			throw new Error( `TRUCE.NodeMaterial: Unsupported normalMapType: ${ normalMapType }. Use TangentSpaceNormalMap or ObjectSpaceNormalMap.` );
 
 		}
 

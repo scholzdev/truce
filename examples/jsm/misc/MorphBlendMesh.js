@@ -10,7 +10,7 @@ import {
  * fading options.
  *
  * @augments Mesh
- * @three_import import { MorphBlendMesh } from 'truce/addons/misc/MorphBlendMesh.js';
+ * @truce_import import { MorphBlendMesh } from 'truce/addons/misc/MorphBlendMesh.js';
  */
 class MorphBlendMesh extends Mesh {
 
@@ -315,7 +315,7 @@ class MorphBlendMesh extends Mesh {
 
 		} else {
 
-			console.warn( 'THREE.MorphBlendMesh: animation[' + name + '] undefined in .playAnimation()' );
+			console.warn( 'TRUCE.MorphBlendMesh: animation[' + name + '] undefined in .playAnimation()' );
 
 		}
 

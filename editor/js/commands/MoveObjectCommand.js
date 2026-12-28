@@ -4,9 +4,9 @@ class MoveObjectCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} [object=null]
-	 * @param {THREE.Object3D|null} [newParent=null]
-	 * @param {THREE.Object3D|null} [newBefore=null]
+	 * @param {TRUCE.Object3D|null} [object=null]
+	 * @param {TRUCE.Object3D|null} [newParent=null]
+	 * @param {TRUCE.Object3D|null} [newBefore=null]
 	 * @constructor
 	 */
 	constructor( editor, object = null, newParent = null, newBefore = null ) {

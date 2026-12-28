@@ -132,7 +132,7 @@ class MeshBasicNodeMaterial extends NodeMaterial {
 
 		if ( this.lightsNode !== null ) {
 
-			throw new Error( 'THREE.MeshBasicNodeMaterial: "lightsNode" does not work, because the material is not lit. Use another material.' );
+			throw new Error( 'TRUCE.MeshBasicNodeMaterial: "lightsNode" does not work, because the material is not lit. Use another material.' );
 
 		}
 

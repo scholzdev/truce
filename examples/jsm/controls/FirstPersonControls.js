@@ -15,7 +15,7 @@ const _targetVelocity = new Vector3();
  * This class is an alternative implementation of {@link FlyControls}.
  *
  * @augments Controls
- * @three_import import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
+ * @truce_import import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
  */
 class FirstPersonControls extends Controls {
 
@@ -371,7 +371,7 @@ class FirstPersonControls extends Controls {
 	 */
 	handleResize() {
 
-		console.warn( 'THREE.FirstPersonControls: handleResize() has been removed.' );
+		console.warn( 'TRUCE.FirstPersonControls: handleResize() has been removed.' );
 
 	}
 

@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - instancing - dynamic</title>
+		<title>Truce webgl - instancing - dynamic</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - instancing - dynamic">
+		<meta property="og:title" content="Truce webgl - instancing - dynamic">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_instancing_dynamic.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_instancing_dynamic.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - instancing - dynamic<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - instancing - dynamic<br/>
 			Based on <a href="https://oosmoxiecode.com/archive/js_webgl/cubescape/" target="_blank" rel="noopener">Cubescape</a>
 			by <a href="https://github.com/oosmoxiecode" target="_blank" rel="noopener">oosmoxiecode</a>
 		</div>
@@ -20,7 +18,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
 			import TWEEN from 'truce/addons/libs/tween.module.js';
@@ -38,53 +36,53 @@
 			const amount = 100;
 
 			const count = Math.pow( amount, 2 );
-			const dummy = new THREE.Object3D();
+			const dummy = new TRUCE.Object3D();
 
 			const seeds = [];
 			const baseColors = [];
 
-			const color = new THREE.Color();
-			const colors = [ new THREE.Color( 0x00ffff ), new THREE.Color( 0xffff00 ), new THREE.Color( 0xff00ff ) ];
+			const color = new TRUCE.Color();
+			const colors = [ new TRUCE.Color( 0x00ffff ), new TRUCE.Color( 0xffff00 ), new TRUCE.Color( 0xff00ff ) ];
 			const animation = { t: 0 };
 			let currentColorIndex = 0;
 			let nextColorIndex = 1;
 
 			const maxDistance = 75;
-			const cameraTarget = new THREE.Vector3();
+			const cameraTarget = new TRUCE.Vector3();
 
 			init();
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.setAnimationLoop( animate );
 				document.body.appendChild( renderer.domElement );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 10, 10, 10 );
 				camera.lookAt( 0, 0, 0 );
 
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xadd8e6 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xadd8e6 );
 				scene.environment = pmremGenerator.fromScene( new RoomEnvironment(), 0.04 ).texture;
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				const loader = new THREE.TextureLoader();
+				const loader = new TRUCE.TextureLoader();
 				const texture = loader.load( 'textures/edge3.jpg' );
-				texture.colorSpace = THREE.SRGBColorSpace;
+				texture.colorSpace = TRUCE.SRGBColorSpace;
 
-				const geometry = new THREE.BoxGeometry();
-				const material = new THREE.MeshStandardMaterial( { map: texture } );
+				const geometry = new TRUCE.BoxGeometry();
+				const material = new TRUCE.MeshStandardMaterial( { map: texture } );
 
-				mesh = new THREE.InstancedMesh( geometry, material, count );
-				mesh.instanceMatrix.setUsage( THREE.DynamicDrawUsage ); // will be updated every frame
+				mesh = new TRUCE.InstancedMesh( geometry, material, count );
+				mesh.instanceMatrix.setUsage( TRUCE.DynamicDrawUsage ); // will be updated every frame
 				scene.add( mesh );
 
 				let i = 0;

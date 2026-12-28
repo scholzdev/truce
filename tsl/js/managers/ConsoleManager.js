@@ -73,7 +73,7 @@ class ConsoleManager {
 
 			} ).join( ' ' );
 
-			if ( msg.startsWith( 'THREE.' ) ) {
+			if ( msg.startsWith( 'TRUCE.' ) ) {
 
 				msg = msg.substring( 6 );
 

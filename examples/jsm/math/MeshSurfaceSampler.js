@@ -23,10 +23,10 @@ const _uva = new Vector2(), _uvb = new Vector2(), _uvc = new Vector2();
  * 	.setWeightAttribute( 'color' )
  * 	.build();
  *
- * const mesh = new THREE.InstancedMesh( sampleGeometry, sampleMaterial, 100 );
+ * const mesh = new TRUCE.InstancedMesh( sampleGeometry, sampleMaterial, 100 );
  *
- * const position = new THREE.Vector3();
- * const matrix = new THREE.Matrix4();
+ * const position = new TRUCE.Vector3();
+ * const matrix = new TRUCE.Matrix4();
  *
  * // Sample randomly from the surface, creating an instance of the sample geometry at each sample point.
  *
@@ -41,7 +41,7 @@ const _uva = new Vector2(), _uvb = new Vector2(), _uvc = new Vector2();
  * scene.add( mesh );
  * ```
  *
- * @three_import import { MeshSurfaceSampler } from 'truce/addons/math/MeshSurfaceSampler.js';
+ * @truce_import import { MeshSurfaceSampler } from 'truce/addons/math/MeshSurfaceSampler.js';
  */
 class MeshSurfaceSampler {
 

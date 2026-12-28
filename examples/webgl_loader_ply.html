@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - PLY</title>
+		<title>Truce webgl - PLY</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - PLY">
+		<meta property="og:title" content="Truce webgl - PLY">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_ply.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_ply.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> -
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> -
 			PLY loader test by <a href="https://github.com/menway" target="_blank" rel="noopener">Wei Meng</a>.<br/>
 			Image from <a href="https://people.sc.fsu.edu/~jburkardt/data/ply/ply.html">John Burkardt</a>
 		</div>
@@ -20,7 +18,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -45,21 +43,21 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 1, 15 );
+				camera = new TRUCE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 1, 15 );
 				camera.position.set( 3, 0.15, 3 );
 
-				cameraTarget = new THREE.Vector3( 0, - 0.1, 0 );
+				cameraTarget = new TRUCE.Vector3( 0, - 0.1, 0 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x72645b );
-				scene.fog = new THREE.Fog( 0x72645b, 2, 15 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x72645b );
+				scene.fog = new TRUCE.Fog( 0x72645b, 2, 15 );
 
 
 				// Ground
 
-				const plane = new THREE.Mesh(
-					new THREE.PlaneGeometry( 40, 40 ),
-					new THREE.MeshPhongMaterial( { color: 0xcbcbcb, specular: 0x474747 } )
+				const plane = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 40, 40 ),
+					new TRUCE.MeshPhongMaterial( { color: 0xcbcbcb, specular: 0x474747 } )
 				);
 				plane.rotation.x = - Math.PI / 2;
 				plane.position.y = - 0.5;
@@ -75,8 +73,8 @@
 
 					geometry.computeVertexNormals();
 
-					const material = new THREE.MeshStandardMaterial( { color: 0x009cff, flatShading: true } );
-					const mesh = new THREE.Mesh( geometry, material );
+					const material = new TRUCE.MeshStandardMaterial( { color: 0x009cff, flatShading: true } );
+					const mesh = new TRUCE.Mesh( geometry, material );
 
 					mesh.position.y = - 0.2;
 					mesh.position.z = 0.3;
@@ -94,8 +92,8 @@
 
 					geometry.computeVertexNormals();
 
-					const material = new THREE.MeshStandardMaterial( { color: 0x009cff, flatShading: true } );
-					const mesh = new THREE.Mesh( geometry, material );
+					const material = new TRUCE.MeshStandardMaterial( { color: 0x009cff, flatShading: true } );
+					const mesh = new TRUCE.Mesh( geometry, material );
 
 					mesh.position.x = - 0.2;
 					mesh.position.y = - 0.02;
@@ -111,14 +109,14 @@
 
 				// Lights
 
-				scene.add( new THREE.HemisphereLight( 0x8d7c7c, 0x494966, 3 ) );
+				scene.add( new TRUCE.HemisphereLight( 0x8d7c7c, 0x494966, 3 ) );
 
 				addShadowedLight( 1, 1, 1, 0xffffff, 3.5 );
 				addShadowedLight( 0.5, 1, - 1, 0xffd500, 3 );
 
 				// renderer
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -140,7 +138,7 @@
 
 			function addShadowedLight( x, y, z, color, intensity ) {
 
-				const directionalLight = new THREE.DirectionalLight( color, intensity );
+				const directionalLight = new TRUCE.DirectionalLight( color, intensity );
 				directionalLight.position.set( x, y, z );
 				scene.add( directionalLight );
 

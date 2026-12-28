@@ -23,7 +23,7 @@ import {
  * ```
  *
  * @augments Loader
- * @three_import import { PDBLoader } from 'truce/addons/loaders/PDBLoader.js';
+ * @truce_import import { PDBLoader } from 'truce/addons/loaders/PDBLoader.js';
  */
 class PDBLoader extends Loader {
 

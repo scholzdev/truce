@@ -2,7 +2,7 @@ import {
 	BoxGeometry, DataTexture, DirectionalLight, DoubleSide, DynamicDrawUsage, EventDispatcher, InstancedBufferAttribute, InstancedMesh, InterleavedBuffer,
 	InterleavedBufferAttribute, LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, ObjectSpaceNormalMap, OrthographicCamera, PerspectiveCamera, PlaneGeometry,
 	RenderTarget, Scene, TangentSpaceNormalMap
-} from '../../../../../src/Three.Core.js';
+} from '../../../../../src/Truce.Core.js';
 import NodeManager from '../../../../../src/renderers/common/nodes/NodeManager.js';
 import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
 import RenderObjects from '../../../../../src/renderers/common/RenderObjects.js';

@@ -304,7 +304,7 @@ class WebGPUUtils {
 
 		} else {
 
-			throw new Error( 'THREE.WebGPUUtils: Unsupported output buffer type.' );
+			throw new Error( 'TRUCE.WebGPUUtils: Unsupported output buffer type.' );
 
 		}
 

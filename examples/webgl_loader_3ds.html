@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - loaders - 3DS loader</title>
+		<title>Truce webgl - loaders - 3DS loader</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - loaders - 3DS loader">
+		<meta property="og:title" content="Truce webgl - loaders - 3DS loader">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_3ds.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_3ds.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - 3DS loader
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - 3DS loader
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { TrackballControls } from 'truce/addons/controls/TrackballControls.js';
 			import { TDSLoader } from 'truce/addons/loaders/TDSLoader.js';
@@ -42,18 +40,18 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 10 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 10 );
 				camera.position.z = 2;
 
-				scene = new THREE.Scene();
-				scene.add( new THREE.AmbientLight( 0xffffff, 3 ) );
+				scene = new TRUCE.Scene();
+				scene.add( new TRUCE.AmbientLight( 0xffffff, 3 ) );
 
-				const directionalLight = new THREE.DirectionalLight( 0xffeedd, 3 );
+				const directionalLight = new TRUCE.DirectionalLight( 0xffeedd, 3 );
 				directionalLight.position.set( 0, 0, 2 );
 				scene.add( directionalLight );
 
 				//3ds files dont store normal maps
-				const normal = new THREE.TextureLoader().load( 'models/3ds/portalgun/textures/normal.jpg' );
+				const normal = new TRUCE.TextureLoader().load( 'models/3ds/portalgun/textures/normal.jpg' );
 
 				const loader = new TDSLoader( );
 				loader.setResourcePath( 'models/3ds/portalgun/textures/' );
@@ -74,7 +72,7 @@
 
 				} );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

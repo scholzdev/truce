@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Lots of Objects - Slow</title>
+    <title>Truce - Lots of Objects - Slow</title>
     <style>
     html, body {
         height: 100%;
@@ -23,26 +23,26 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 60;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 10;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 2.5;
 
 	const controls = new OrbitControls( camera, canvas );
@@ -52,17 +52,17 @@ function main() {
 	controls.maxDistance = 4;
 	controls.update();
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'black' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'black' );
 
 	{
 
-		const loader = new THREE.TextureLoader();
+		const loader = new TRUCE.TextureLoader();
 		const texture = loader.load( 'resources/images/world.jpg', render );
-		texture.colorSpace = THREE.SRGBColorSpace;
-		const geometry = new THREE.SphereGeometry( 1, 64, 32 );
-		const material = new THREE.MeshBasicMaterial( { map: texture } );
-		scene.add( new THREE.Mesh( geometry, material ) );
+		texture.colorSpace = TRUCE.SRGBColorSpace;
+		const geometry = new TRUCE.SphereGeometry( 1, 64, 32 );
+		const material = new TRUCE.MeshBasicMaterial( { map: texture } );
+		scene.add( new TRUCE.Mesh( geometry, material ) );
 
 	}
 
@@ -124,19 +124,19 @@ function main() {
 		const boxWidth = 1;
 		const boxHeight = 1;
 		const boxDepth = 1;
-		const geometry = new THREE.BoxGeometry( boxWidth, boxHeight, boxDepth );
+		const geometry = new TRUCE.BoxGeometry( boxWidth, boxHeight, boxDepth );
 		// make it so it scales away from the positive Z axis
-		geometry.applyMatrix4( new THREE.Matrix4().makeTranslation( 0, 0, 0.5 ) );
+		geometry.applyMatrix4( new TRUCE.Matrix4().makeTranslation( 0, 0, 0.5 ) );
 
 		// these helpers will make it easy to position the boxes
 		// We can rotate the lon helper on its Y axis to the longitude
-		const lonHelper = new THREE.Object3D();
+		const lonHelper = new TRUCE.Object3D();
 		scene.add( lonHelper );
 		// We rotate the latHelper on its X axis to the latitude
-		const latHelper = new THREE.Object3D();
+		const latHelper = new TRUCE.Object3D();
 		lonHelper.add( latHelper );
 		// The position helper moves the object to the edge of the sphere
-		const positionHelper = new THREE.Object3D();
+		const positionHelper = new TRUCE.Object3D();
 		positionHelper.position.z = 1;
 		latHelper.add( positionHelper );
 
@@ -153,24 +153,24 @@ function main() {
 				}
 
 				const amount = ( value - min ) / range;
-				const material = new THREE.MeshBasicMaterial();
-				const hue = THREE.MathUtils.lerp( 0.7, 0.3, amount );
+				const material = new TRUCE.MeshBasicMaterial();
+				const hue = TRUCE.MathUtils.lerp( 0.7, 0.3, amount );
 				const saturation = 1;
-				const lightness = THREE.MathUtils.lerp( 0.4, 1.0, amount );
+				const lightness = TRUCE.MathUtils.lerp( 0.4, 1.0, amount );
 				material.color.setHSL( hue, saturation, lightness );
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				scene.add( mesh );
 
 				// adjust the helpers to point to the latitude and longitude
-				lonHelper.rotation.y = THREE.MathUtils.degToRad( lonNdx + file.xllcorner ) + lonFudge;
-				latHelper.rotation.x = THREE.MathUtils.degToRad( latNdx + file.yllcorner ) + latFudge;
+				lonHelper.rotation.y = TRUCE.MathUtils.degToRad( lonNdx + file.xllcorner ) + lonFudge;
+				latHelper.rotation.x = TRUCE.MathUtils.degToRad( latNdx + file.yllcorner ) + latFudge;
 
 				// use the world matrix of the position helper to
 				// position this mesh.
 				positionHelper.updateWorldMatrix( true, false );
 				mesh.applyMatrix4( positionHelper.matrixWorld );
 
-				mesh.scale.set( 0.005, 0.005, THREE.MathUtils.lerp( 0.01, 0.5, amount ) );
+				mesh.scale.set( 0.005, 0.005, TRUCE.MathUtils.lerp( 0.01, 0.5, amount ) );
 
 			} );
 

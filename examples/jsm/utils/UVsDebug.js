@@ -4,14 +4,14 @@ import {
 
 /**
  * @module UVsDebug
- * @three_import import { UVsDebug } from 'truce/addons/utils/UVsDebug.js';
+ * @truce_import import { UVsDebug } from 'truce/addons/utils/UVsDebug.js';
  */
 
 /**
- * Function for "unwrapping" and debugging three.js geometries UV mapping.
+ * Function for "unwrapping" and debugging Truce geometries UV mapping.
  *
  * ```js
- * document.body.appendChild( UVsDebug( new THREE.SphereGeometry() ) );
+ * document.body.appendChild( UVsDebug( new TRUCE.SphereGeometry() ) );
  * ```
  *
  * @param {BufferGeometry} geometry - The geometry whose uv coordinates should be inspected.

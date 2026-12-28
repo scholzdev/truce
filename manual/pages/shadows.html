@@ -3,9 +3,7 @@
     <title>Shadows</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Shadows">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Shadows">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,17 +24,17 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>This article is part of a series of articles about three.js. The
-first article is <a href="fundamentals.html">three.js fundamentals</a>. If
-you haven't read that yet and you're new to three.js you might want to
+          <p>This article is part of a series of articles about Truce. The
+first article is <a href="fundamentals.html">Truce fundamentals</a>. If
+you haven't read that yet and you're new to Truce you might want to
 consider starting there. The
 <a href="cameras.html">previous article was about cameras</a> which is
 important to have read before you read this article as well as
 the <a href="lights.html">article before that one about lights</a>.</p>
 <p>Shadows on computers can be a complicated topic. There are various
 solutions and all of them have tradeoffs including the solutions
-available in three.js.</p>
-<p>Three.js by default uses <em>shadow maps</em>. The way a shadow map works
+available in Truce.</p>
+<p>Truce by default uses <em>shadow maps</em>. The way a shadow map works
 is, <em>for every light that casts shadows all objects marked to cast
 shadows are rendered from the point of view of the light</em>. <strong>READ THAT
 AGAIN!</strong> and let it sink in.</p>
@@ -60,35 +58,35 @@ cover both of those in another article.</p>
 texture in the plane that approximates a shadow,
 draw it above the ground below your object.</p>
 <p>For example let's use this texture as a fake shadow</p>
-<div class="threejs_center"><img src="../examples/resources/images/roundshadow.png"></div>
+<div class="truce_center"><img src="../examples/resources/images/roundshadow.png"></div>
 
 <p>We'll use some of the code from <a href="cameras.html">the previous article</a>.</p>
 <p>Let's set the background color to white.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new THREE.Scene();
-+scene.background = new THREE.Color('white');
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new TRUCE.Scene();
++scene.background = new TRUCE.Color('white');
 </pre>
 <p>Then we'll setup the same checkerboard ground but this time it's using
 a <a href="/docs/#api/en/materials/MeshBasicMaterial"><code class="notranslate" translate="no">MeshBasicMaterial</code></a> as we don't need lighting for the ground.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const loader = new THREE.TextureLoader();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const loader = new TRUCE.TextureLoader();
 
 {
   const planeSize = 40;
 
--  const loader = new THREE.TextureLoader();
+-  const loader = new TRUCE.TextureLoader();
   const texture = loader.load('resources/images/checker.png');
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.RepeatWrapping;
-  texture.magFilter = THREE.NearestFilter;
+  texture.wrapS = TRUCE.RepeatWrapping;
+  texture.wrapT = TRUCE.RepeatWrapping;
+  texture.magFilter = TRUCE.NearestFilter;
   const repeats = planeSize / 2;
   texture.repeat.set(repeats, repeats);
 
-  const planeGeo = new THREE.PlaneGeometry(planeSize, planeSize);
-  const planeMat = new THREE.MeshBasicMaterial({
+  const planeGeo = new TRUCE.PlaneGeometry(planeSize, planeSize);
+  const planeMat = new TRUCE.MeshBasicMaterial({
     map: texture,
-    side: THREE.DoubleSide,
+    side: TRUCE.DoubleSide,
   });
 +  planeMat.color.setRGB(1.5, 1.5, 1.5);
-  const mesh = new THREE.Mesh(planeGeo, planeMat);
+  const mesh = new TRUCE.Mesh(planeGeo, planeMat);
   mesh.rotation.x = Math.PI * -.5;
   scene.add(mesh);
 }
@@ -107,14 +105,14 @@ light grey checkerboard.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const sphereRadius = 1;
 const sphereWidthDivisions = 32;
 const sphereHeightDivisions = 16;
-const sphereGeo = new THREE.SphereGeometry(sphereRadius, sphereWidthDivisions, sphereHeightDivisions);
+const sphereGeo = new TRUCE.SphereGeometry(sphereRadius, sphereWidthDivisions, sphereHeightDivisions);
 </pre>
 <p>And a plane geometry for the fake shadow</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const planeSize = 1;
-const shadowGeo = new THREE.PlaneGeometry(planeSize, planeSize);
+const shadowGeo = new TRUCE.PlaneGeometry(planeSize, planeSize);
 </pre>
 <p>Now we'll make a bunch of spheres. For each sphere we'll create a <code class="notranslate" translate="no">base</code>
-<a href="/docs/#api/en/core/Object3D"><code class="notranslate" translate="no">THREE.Object3D</code></a> and we'll make both the shadow plane mesh and the sphere mesh
+<a href="/docs/#api/en/core/Object3D"><code class="notranslate" translate="no">TRUCE.Object3D</code></a> and we'll make both the shadow plane mesh and the sphere mesh
 children of the base. That way if we move the base both the sphere and the shadow
 will move. We need to put the shadow slightly above the ground to prevent z-fighting.
 We also set <code class="notranslate" translate="no">depthWrite</code> to false so that the shadows don't mess each other up.
@@ -126,19 +124,19 @@ the shadow mesh and the initial y position of each sphere.</p>
 for (let i = 0; i &lt; numSpheres; ++i) {
   // make a base for the shadow and the sphere
   // so they move together.
-  const base = new THREE.Object3D();
+  const base = new TRUCE.Object3D();
   scene.add(base);
 
   // add the shadow to the base
   // note: we make a new material for each sphere
   // so we can set that sphere's material transparency
   // separately.
-  const shadowMat = new THREE.MeshBasicMaterial({
+  const shadowMat = new TRUCE.MeshBasicMaterial({
     map: shadowTexture,
     transparent: true,    // so we can see the ground
     depthWrite: false,    // so we don't have to sort
   });
-  const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
+  const shadowMesh = new TRUCE.Mesh(shadowGeo, shadowMat);
   shadowMesh.position.y = 0.001;  // so we're above the ground slightly
   shadowMesh.rotation.x = Math.PI * -.5;
   const shadowSize = sphereRadius * 4;
@@ -147,9 +145,9 @@ for (let i = 0; i &lt; numSpheres; ++i) {
 
   // add the sphere to the base
   const u = i / numSpheres;   // goes from 0 to 1 as we iterate the spheres.
-  const sphereMat = new THREE.MeshPhongMaterial();
+  const sphereMat = new TRUCE.MeshPhongMaterial();
   sphereMat.color.setHSL(u, 1, .75);
-  const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
+  const sphereMesh = new TRUCE.Mesh(sphereGeo, sphereMat);
   sphereMesh.position.set(0, sphereRadius + 2, 0);
   base.add(sphereMesh);
 
@@ -163,7 +161,7 @@ brighten things up.</p>
   const skyColor = 0xB1E1FF;  // light blue
   const groundColor = 0xB97A20;  // brownish orange
   const intensity = 2;
-  const light = new THREE.HemisphereLight(skyColor, groundColor, intensity);
+  const light = new TRUCE.HemisphereLight(skyColor, groundColor, intensity);
   scene.add(light);
 }
 </pre>
@@ -171,7 +169,7 @@ brighten things up.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">{
   const color = 0xFFFFFF;
   const intensity = 1;
-  const light = new THREE.DirectionalLight(color, intensity);
+  const light = new TRUCE.DirectionalLight(color, intensity);
   light.position.set(0, 10, 5);
   light.target.position.set(-5, 0, 0);
   scene.add(light);
@@ -204,17 +202,17 @@ opacity so that as each sphere goes higher its shadow fades out.</p>
     // yOff is a value that goes from 0 to 1
     const yOff = Math.abs(Math.sin(time * 2 + ndx));
     // move the sphere up and down
-    sphereMesh.position.y = y + THREE.MathUtils.lerp(-2, 2, yOff);
+    sphereMesh.position.y = y + TRUCE.MathUtils.lerp(-2, 2, yOff);
     // fade the shadow as the sphere goes up
-    shadowMesh.material.opacity = THREE.MathUtils.lerp(1, .25, yOff);
+    shadowMesh.material.opacity = TRUCE.MathUtils.lerp(1, .25, yOff);
   });
 
   ...
 </pre>
 <p>And here's 15 kind of bouncing balls.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-fake.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadows-fake.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-fake.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadows-fake.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -229,35 +227,35 @@ appears to also use this kind of shadow for the main character.</p>
 the <a href="/docs/#api/en/lights/PointLight"><code class="notranslate" translate="no">PointLight</code></a>, and the <a href="/docs/#api/en/lights/SpotLight"><code class="notranslate" translate="no">SpotLight</code></a>.</p>
 <p>Let's start with the <a href="/docs/#api/en/lights/DirectionalLight"><code class="notranslate" translate="no">DirectionalLight</code></a> with the helper example from <a href="lights.html">the lights article</a>.</p>
 <p>The first thing we need to do is turn on shadows in the renderer.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const renderer = new THREE.WebGLRenderer({antialias: true, canvas});
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const renderer = new TRUCE.WebGLRenderer({antialias: true, canvas});
 +renderer.shadowMap.enabled = true;
 </pre>
 <p>Then we also need to tell the light to cast a shadow</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const light = new THREE.DirectionalLight(color, intensity);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const light = new TRUCE.DirectionalLight(color, intensity);
 +light.castShadow = true;
 </pre>
 <p>We also need to go to each mesh in the scene and decide if it should
 both cast shadows and/or receive shadows.</p>
 <p>Let's make the plane (the ground) only receive shadows since we don't
 really care what happens underneath.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const mesh = new THREE.Mesh(planeGeo, planeMat);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const mesh = new TRUCE.Mesh(planeGeo, planeMat);
 mesh.receiveShadow = true;
 </pre>
 <p>For the cube and the sphere let's have them both receive and cast shadows</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const mesh = new THREE.Mesh(cubeGeo, cubeMat);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const mesh = new TRUCE.Mesh(cubeGeo, cubeMat);
 mesh.castShadow = true;
 mesh.receiveShadow = true;
 
 ...
 
-const mesh = new THREE.Mesh(sphereGeo, sphereMat);
+const mesh = new TRUCE.Mesh(sphereGeo, sphereMat);
 mesh.castShadow = true;
 mesh.receiveShadow = true;
 </pre>
 <p>And then we run it.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-directional-light.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadows-directional-light.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-directional-light.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadows-directional-light.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -269,13 +267,13 @@ the light's shadow camera defines an area inside of which
 the shadows get rendered. In the example above that area is too small.</p>
 <p>In order to visualize that area we can get the light's shadow camera and add
 a <a href="/docs/#api/en/helpers/CameraHelper"><code class="notranslate" translate="no">CameraHelper</code></a> to the scene.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const cameraHelper = new THREE.CameraHelper(light.shadow.camera);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const cameraHelper = new TRUCE.CameraHelper(light.shadow.camera);
 scene.add(cameraHelper);
 </pre>
 <p>And now you can see the area for which shadows are cast and received.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-directional-light-with-camera-helper.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadows-directional-light-with-camera-helper.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-directional-light-with-camera-helper.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadows-directional-light-with-camera-helper.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -343,9 +341,9 @@ light's shadow camera, and the helper showing the light's shadow camera.</p>
 updateCamera();
 </pre>
 <p>And now that we've given the light's shadow camera a GUI we can play with the values.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-directional-light-with-camera-gui.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadows-directional-light-with-camera-gui.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-directional-light-with-camera-gui.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadows-directional-light-with-camera-gui.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -354,7 +352,7 @@ and the areas that need to be in shadow for this scene are entirely covered.</p>
 <p>But this brings up the question, why not just set <code class="notranslate" translate="no">width</code> and <code class="notranslate" translate="no">height</code> to some
 giant numbers to just cover everything? Set the <code class="notranslate" translate="no">width</code> and <code class="notranslate" translate="no">height</code> to 100
 and you might see something like this</p>
-<div class="threejs_center"><img src="../resources/images/low-res-shadow-map.png" style="width: 369px"></div>
+<div class="truce_center"><img src="../resources/images/low-res-shadow-map.png" style="width: 369px"></div>
 
 <p>What's going on with these low-res shadows?!</p>
 <p>This issue is yet another shadow related setting to be aware of.
@@ -376,14 +374,14 @@ Ok but what about `near` and `far` I hear you thinking. Can we set `near` to 0.0
 where we could manually set most its settings, <a href="/docs/#api/en/lights/SpotLight"><code class="notranslate" translate="no">SpotLight</code></a>'s shadow camera is controlled by the <a href="/docs/#api/en/lights/SpotLight"><code class="notranslate" translate="no">SpotLight</code></a> itself. The <code class="notranslate" translate="no">fov</code> for the shadow
 camera is directly connected to the <a href="/docs/#api/en/lights/SpotLight"><code class="notranslate" translate="no">SpotLight</code></a>'s <code class="notranslate" translate="no">angle</code> setting.
 The <code class="notranslate" translate="no">aspect</code> is set automatically based on the size of the shadow map.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">-const light = new THREE.DirectionalLight(color, intensity);
-+const light = new THREE.SpotLight(color, intensity);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">-const light = new TRUCE.DirectionalLight(color, intensity);
++const light = new TRUCE.SpotLight(color, intensity);
 </pre>
 <p>and we added back in the <code class="notranslate" translate="no">penumbra</code> and <code class="notranslate" translate="no">angle</code> settings
 from our <a href="lights.html">article about lights</a>.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-spot-light-with-camera-gui.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadows-spot-light-with-camera-gui.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-spot-light-with-camera-gui.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadows-spot-light-with-camera-gui.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -392,14 +390,14 @@ You can notice, just like the last example if we set the angle high
 then the shadow map, the texture is spread over a very large area and
 the resolution of our shadows gets really low.
 
-div class="threejs_center"><img src="../resources/images/low-res-shadow-map-spotlight.png" style="width: 344px"></div>
+div class="truce_center"><img src="../resources/images/low-res-shadow-map-spotlight.png" style="width: 344px"></div>
 
 You can increase the size of the shadow map as mentioned above. You can
 also blur the result
 
-<div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-spot-light-with-shadow-radius"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadows-spot-light-with-shadow-radius" target="_blank">click here to open in a separate window</a>
+<div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-spot-light-with-shadow-radius"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadows-spot-light-with-shadow-radius" target="_blank">click here to open in a separate window</a>
 </div>
 
 
@@ -411,37 +409,37 @@ each one pointing to the face of a cube around the light. This means
 <a href="/docs/#api/en/lights/PointLight"><code class="notranslate" translate="no">PointLight</code></a> shadows are much slower since the entire scene must be
 drawn 6 times, one for each direction.</p>
 <p>Let's put a box around our scene so we can see shadows on the walls
-and ceiling. We'll set the material's <code class="notranslate" translate="no">side</code> property to <code class="notranslate" translate="no">THREE.BackSide</code>
+and ceiling. We'll set the material's <code class="notranslate" translate="no">side</code> property to <code class="notranslate" translate="no">TRUCE.BackSide</code>
 so we render the inside of the box instead of the outside. Like the floor
 we'll set it only to receive shadows. Also we'll set the position of the
 box so its bottom is slightly below the floor so the floor and the bottom
 of the box don't z-fight.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">{
   const cubeSize = 30;
-  const cubeGeo = new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize);
-  const cubeMat = new THREE.MeshPhongMaterial({
+  const cubeGeo = new TRUCE.BoxGeometry(cubeSize, cubeSize, cubeSize);
+  const cubeMat = new TRUCE.MeshPhongMaterial({
     color: '#CCC',
-    side: THREE.BackSide,
+    side: TRUCE.BackSide,
   });
-  const mesh = new THREE.Mesh(cubeGeo, cubeMat);
+  const mesh = new TRUCE.Mesh(cubeGeo, cubeMat);
   mesh.receiveShadow = true;
   mesh.position.set(0, cubeSize / 2 - 0.1, 0);
   scene.add(mesh);
 }
 </pre>
 <p>And of course we need to switch the light to a <a href="/docs/#api/en/lights/PointLight"><code class="notranslate" translate="no">PointLight</code></a>.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">-const light = new THREE.SpotLight(color, intensity);
-+const light = new THREE.PointLight(color, intensity);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">-const light = new TRUCE.SpotLight(color, intensity);
++const light = new TRUCE.PointLight(color, intensity);
 
 ....
 
 // so we can easily see where the point light is
-+const helper = new THREE.PointLightHelper(light);
++const helper = new TRUCE.PointLightHelper(light);
 +scene.add(helper);
 </pre>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-point-light.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/shadows-point-light.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/shadows-point-light.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/shadows-point-light.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>

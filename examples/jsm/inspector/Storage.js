@@ -1,6 +1,6 @@
 import { REVISION } from 'truce/webgpu';
 
-const STORAGE_KEY = 'threejs-inspector';
+const STORAGE_KEY = 'truce-inspector';
 
 function getItem( id ) {
 

@@ -3,9 +3,7 @@
     <title>WebGPURenderer</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – WebGPURenderer">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – WebGPURenderer">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
     <script type="importmap">
     {
       "imports": {
-        "truce": "../../build/three.module.js"
+        "truce": "../../build/truce.module.js"
       }
     }
     </script>
@@ -28,7 +26,7 @@
           <div class="lesson-main">
             
             <p>
-              The new `WebGPURenderer` is the next-generation renderer for three.js. This article provides a short overview about the new 
+              The new `WebGPURenderer` is the next-generation renderer for Truce. This article provides a short overview about the new 
               renderer and basic guidelines about the usage.
             </p>
 
@@ -54,7 +52,7 @@
                 more robustness.
               </li>
               <li>
-                The renderer supports TSL, the three.js shading language. With TSL, developers can write shader code with JavaScript in a 
+                The renderer supports TSL, the Truce shading language. With TSL, developers can write shader code with JavaScript in a 
                 platform-independent manner. Shader code written in TSL can be transpiled to WGSL or GLSL depending on the available backend.
               </li>
               <li>
@@ -63,17 +61,17 @@
               </li>
             </ul>
 
-            Let's find out how to integrate `WebGPURenderer` in three.js applications.
+            Let's find out how to integrate `WebGPURenderer` in Truce applications.
 
             <h2 id="usage">Usage</h2>
 
              <p>
-             `WebGPURenderer` has different build files so the way you import three.js changes:
+             `WebGPURenderer` has different build files so the way you import Truce changes:
             </p>
             
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
--  import * as THREE from 'truce';
-+  import * as THREE from 'truce/webgpu';
+-  import * as TRUCE from 'truce';
++  import * as TRUCE from 'truce/webgpu';
 </pre>
 
             <p>
@@ -83,9 +81,9 @@
   &lt;script type="importmap"&gt;
     {
       "imports": {
-        "truce": "../build/three.webgpu.js",
-        "truce/webgpu": "../build/three.webgpu.js",
-        "truce/tsl": "../build/three.tsl.js",
+        "truce": "../build/truce.webgpu.js",
+        "truce/webgpu": "../build/truce.webgpu.js",
+        "truce/tsl": "../build/truce.tsl.js",
         "truce/addons/": "./jsm/"
       }
     }
@@ -97,7 +95,7 @@
             </p>
 
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
-const renderer = new THREE.WebGPURenderer( { antialias: true } );
+const renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 renderer.setPixelRatio( window.devicePixelRatio );
 renderer.setSize( window.innerWidth, window.innerHeight );
 renderer.setAnimationLoop( render );
@@ -110,7 +108,7 @@ document.body.appendChild( renderer.domElement );
               if you have to use the renderer in your init routine, you need an additional line in the above code section.
             </p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
-const renderer = new THREE.WebGPURenderer( { antialias: true } );
+const renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 renderer.setPixelRatio( window.devicePixelRatio );
 renderer.setSize( window.innerWidth, window.innerHeight );
 renderer.setAnimationLoop( render );
@@ -120,7 +118,7 @@ document.body.appendChild( renderer.domElement );
 </pre>
             <p>
               Most common methods known from `WebGLRenderer` like `clear()`, `setRenderTarget()`or `dispose()` are also present in `WebGPURenderer`. 
-              Please have a look at the <a href="https://threejs.org/docs/#Renderer" target="_blank">API documentation</a> for a full overview of the renderer's public interface.
+              Please have a look at the <a href="https://github.com/scholzdev/truce" target="_blank">API documentation</a> for a full overview of the renderer's public interface.
             </p>
 
              <p>
@@ -129,8 +127,8 @@ document.body.appendChild( renderer.domElement );
               make use of the `forceWebGL` parameter.
             </p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
--  const renderer = new THREE.WebGPURenderer( { antialias: true } );
-+  const renderer = new THREE.WebGPURenderer( { antialias: true, forceWebGL: true } );
+-  const renderer = new TRUCE.WebGPURenderer( { antialias: true } );
++  const renderer = new TRUCE.WebGPURenderer( { antialias: true, forceWebGL: true } );
 </pre>
 
             <h2 id="migration">Migration</h2>
@@ -153,7 +151,7 @@ document.body.appendChild( renderer.domElement );
                 post-processing stack. Similar to materials, post-processing effects are now written in TSL and the effect chain is expressed 
                 as a node composition. All common effects have already been ported to `WebGPURenderer` and exist in a more performant version
                 as a node class. We have also added new effects like SSGI, SSS or a better DoF exclusively for the new renderer. Check out the
-                <a href="https://threejs.org/examples/?q=webgpu%20postprocessing" target="_blank">official examples</a> to get an overview of
+                <a href="https://github.com/scholzdev/truce" target="_blank">official examples</a> to get an overview of
                 the current supported effects.
               </li>
               <li>

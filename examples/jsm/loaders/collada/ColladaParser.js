@@ -77,7 +77,7 @@ class ColladaParser {
 
 	generateId() {
 
-		return 'three_default_' + ( this.count ++ );
+		return 'truce_default_' + ( this.count ++ );
 
 	}
 
@@ -111,7 +111,7 @@ class ColladaParser {
 
 			}
 
-			console.error( 'THREE.ColladaLoader: Failed to parse collada file.\n', errorText );
+			console.error( 'TRUCE.ColladaLoader: Failed to parse collada file.\n', errorText );
 
 			return null;
 
@@ -120,7 +120,7 @@ class ColladaParser {
 		// metadata
 
 		const version = collada.getAttribute( 'version' );
-		console.debug( 'THREE.ColladaLoader: File version', version );
+		console.debug( 'TRUCE.ColladaLoader: File version', version );
 
 		const asset = this.parseAsset( getElementsByTagName( collada, 'asset' )[ 0 ] );
 
@@ -448,7 +448,7 @@ class ColladaParser {
 
 				case 'morph':
 					data.id = parseId( child.getAttribute( 'source' ) );
-					console.warn( 'THREE.ColladaLoader: Morph target animation not supported yet.' );
+					console.warn( 'TRUCE.ColladaLoader: Morph target animation not supported yet.' );
 					break;
 
 			}
@@ -1212,7 +1212,7 @@ class ColladaParser {
 
 		const mesh = getElementsByTagName( xml, 'mesh' )[ 0 ];
 
-		// the following tags inside geometry are not supported yet (see https://github.com/mrdoob/three.js/pull/12606): convex_mesh, spline, brep
+		// the following tags inside geometry are not supported yet (see upstream #12606): convex_mesh, spline, brep
 		if ( mesh === undefined ) return;
 
 		for ( let i = 0; i < mesh.childNodes.length; i ++ ) {
@@ -1895,7 +1895,7 @@ class ColladaParser {
 
 		if ( this.hasNode( data.id ) ) {
 
-			console.warn( 'THREE.ColladaLoader: There is already a node with ID %s. Exclude current node from further processing.', data.id );
+			console.warn( 'TRUCE.ColladaLoader: There is already a node with ID %s. Exclude current node from further processing.', data.id );
 
 		} else {
 

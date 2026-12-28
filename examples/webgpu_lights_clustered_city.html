@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - clustered city lights</title>
+		<title>Truce webgpu - clustered city lights</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - clustered city lights">
+		<meta property="og:title" content="Truce webgpu - clustered city lights">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_lights_clustered_city.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_lights_clustered_city.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Clustered City Lights</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Clustered City Lights</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { color as tslColor, densityFogFactor, fog, mx_noise_float, normalMap, normalViewGeometry, pass, positionViewDirection, positionWorld, positionWorldDirection, uv, vec2, vec3 } from 'truce/tsl';
 			import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
 			import { ClusteredLighting } from 'truce/addons/lighting/ClusteredLighting.js';
@@ -62,33 +60,33 @@
 			const trams = [];
 			const animatedPointLights = [];
 			const animatedSpotLights = [];
-			const dummy = new THREE.Object3D();
-			const color = new THREE.Color();
-			const boxGeometry = new THREE.BoxGeometry();
-			const beamTransform = new THREE.Object3D();
-			const down = new THREE.Vector3( 0, - 1, 0 );
-			const direction = new THREE.Vector3();
+			const dummy = new TRUCE.Object3D();
+			const color = new TRUCE.Color();
+			const boxGeometry = new TRUCE.BoxGeometry();
+			const beamTransform = new TRUCE.Object3D();
+			const down = new TRUCE.Vector3( 0, - 1, 0 );
+			const direction = new TRUCE.Vector3();
 			const params = { animate: true, lights: false, tour: true };
 
 			init();
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 55, window.innerWidth / window.innerHeight, 0.1, 500 );
+				camera = new TRUCE.PerspectiveCamera( 55, window.innerWidth / window.innerHeight, 0.1, 500 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				const haze = positionWorld.y.smoothstep( 0, 30 ).mix( 1, 0.25 );
 				scene.backgroundNode = positionWorldDirection.y.max( 0 ).pow( 0.4 ).mix( tslColor( 0x18364a ), tslColor( 0x030712 ) );
 				scene.fogNode = fog( tslColor( 0x18364a ), densityFogFactor( 0.012 ).mul( haze ) );
-				scene.add( new THREE.HemisphereLight( 0x7189b5, 0x182038, 0.8 ) );
+				scene.add( new TRUCE.HemisphereLight( 0x7189b5, 0x182038, 0.8 ) );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.lighting = new ClusteredLighting( 2048 ); // point and spot lights are clustered
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
@@ -97,36 +95,36 @@
 
 				// Standard materials receive the clustered lights, including moving objects.
 
-				const masonry = new THREE.MeshStandardNodeMaterial( { roughness: 0.72, metalness: 0.15 } );
+				const masonry = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.72, metalness: 0.15 } );
 				const grain = mx_noise_float( positionWorld.mul( 28 ) ).mul( 0.15 ).add( 0.85 );
 				const joints = positionWorld.y.mul( 0.77 ).fract().smoothstep( 0, 0.035 );
 				masonry.colorNode = vec3( grain.mul( joints.mul( 0.45 ).add( 0.55 ) ) );
 
-				const metal = new THREE.MeshStandardMaterial( { roughness: 0.28, metalness: 0.65 } );
-				const paint = new THREE.MeshStandardMaterial( { roughness: 0.24, metalness: 0.35 } );
-				const glass = new THREE.MeshStandardMaterial( { color: 0x111a28, roughness: 0.12, metalness: 0.65 } );
-				const neon = new THREE.MeshBasicNodeMaterial( { color: new THREE.Color( 3, 3, 3 ) } );
+				const metal = new TRUCE.MeshStandardMaterial( { roughness: 0.28, metalness: 0.65 } );
+				const paint = new TRUCE.MeshStandardMaterial( { roughness: 0.24, metalness: 0.35 } );
+				const glass = new TRUCE.MeshStandardMaterial( { color: 0x111a28, roughness: 0.12, metalness: 0.65 } );
+				const neon = new TRUCE.MeshBasicNodeMaterial( { color: new TRUCE.Color( 3, 3, 3 ) } );
 
 				// Broad puddles and fine asphalt grain vary the wet surface without image textures.
 
 				const roadUV = uv().mul( vec2( 130, LENGTH + 30 ) );
 				const puddles = mx_noise_float( roadUV.mul( 0.32 ) ).smoothstep( - 0.05, 0.3 );
 				const asphalt = mx_noise_float( roadUV.mul( 18 ) );
-				const road = new THREE.MeshStandardNodeMaterial();
+				const road = new TRUCE.MeshStandardNodeMaterial();
 				road.colorNode = tslColor( 0x293443 ).mul( asphalt.mul( 0.15 ).add( 0.85 ) ).mul( puddles.mix( 1, 0.45 ) );
 				road.roughnessNode = puddles.mix( 0.48, 0.08 );
 				road.metalnessNode = puddles.mix( 0.2, 0.65 );
 				const roadNormal = vec2( asphalt, mx_noise_float( roadUV.mul( 18 ).add( 17 ) ) ).mul( puddles.mix( 0.18, 0.025 ) );
 				road.normalNode = normalMap( vec3( roadNormal.add( 0.5 ), 1 ) );
 
-				const paving = new THREE.MeshStandardNodeMaterial( { metalness: 0.4 } );
+				const paving = new TRUCE.MeshStandardNodeMaterial( { metalness: 0.4 } );
 				const tileEdge = positionWorld.xz.mul( 1.25 ).fract();
 				const tile = tileEdge.x.min( tileEdge.y ).smoothstep( 0, 0.035 );
 				paving.colorNode = tslColor( 0x414b5b ).mul( tile.mul( 0.7 ).add( 0.3 ) ).mul( grain );
 				paving.roughnessNode = mx_noise_float( positionWorld.xz.mul( 0.7 ) ).mul( 0.15 ).add( 0.25 );
 
-				const ground = new THREE.Mesh(
-					new THREE.PlaneGeometry( 130, LENGTH + 30 ).rotateX( - Math.PI / 2 ),
+				const ground = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 130, LENGTH + 30 ).rotateX( - Math.PI / 2 ),
 					road
 				);
 				ground.zLayer = 0;
@@ -140,8 +138,8 @@
 
 				// Two rows on either side of the avenue form a deep, continuous city.
 
-				const pointLights = new THREE.Group();
-				const spotLights = new THREE.Group();
+				const pointLights = new TRUCE.Group();
+				const spotLights = new TRUCE.Group();
 				pointLights.name = 'Point lights';
 				spotLights.name = 'Spot lights';
 				pointLights.zLayer = 0;
@@ -150,19 +148,19 @@
 
 				// Open cones approximate scattering, with soft silhouettes and fading ends.
 
-				const beamMaterial = new THREE.MeshBasicNodeMaterial( { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, forceSinglePass: true } );
+				const beamMaterial = new TRUCE.MeshBasicNodeMaterial( { transparent: true, depthWrite: false, blending: TRUCE.AdditiveBlending, side: TRUCE.DoubleSide, forceSinglePass: true } );
 				const edgeFade = normalViewGeometry.dot( positionViewDirection ).abs().pow( 2 );
 				beamMaterial.opacityNode = edgeFade.mul( uv().y.smoothstep( 0, 0.65 ) ).mul( uv().y.oneMinus().smoothstep( 0, 0.08 ) ).mul( 0.035 );
-				beams = new THREE.InstancedMesh( new THREE.ConeGeometry( 1, 1, 24, 1, true ).translate( 0, - 0.5, 0 ), beamMaterial, BLOCKS * 16 );
+				beams = new TRUCE.InstancedMesh( new TRUCE.ConeGeometry( 1, 1, 24, 1, true ).translate( 0, - 0.5, 0 ), beamMaterial, BLOCKS * 16 );
 				beams.name = 'Spotlight beams';
-				beams.instanceMatrix.setUsage( THREE.DynamicDrawUsage );
+				beams.instanceMatrix.setUsage( TRUCE.DynamicDrawUsage );
 				spotLights.add( beams );
 				let beamIndex = 0;
 
-				helpers = new THREE.Group();
+				helpers = new TRUCE.Group();
 				helpers.visible = false;
-				pointHelpers = new THREE.Group();
-				spotHelpers = new THREE.Group();
+				pointHelpers = new TRUCE.Group();
+				spotHelpers = new TRUCE.Group();
 				helpers.name = 'Light helpers';
 				helpers.add( pointHelpers, spotHelpers );
 				helpers.zLayer = 0;
@@ -213,13 +211,13 @@
 
 								const upper = j >= 4;
 								const street = row === 0 && j < 2;
-								const light = new THREE.PointLight( palette[ ( i + j + row ) % palette.length ], street ? 55 : upper ? 10 : 24, street ? 10 : 6 );
+								const light = new TRUCE.PointLight( palette[ ( i + j + row ) % palette.length ], street ? 55 : upper ? 10 : 24, street ? 10 : 6 );
 								light.position.set( front - side * 0.7, upper ? 7.5 : 2.3, z + ( j % 4 - 1.5 ) * 1.8 );
 								pointLights.add( light );
 
 								animatedPointLights.push( { light, origin: light.position.clone(), intensity: light.intensity, phase: animatedPointLights.length * 0.37 } );
 
-								const helper = new THREE.PointLightHelper( light, 0.12 );
+								const helper = new TRUCE.PointLightHelper( light, 0.12 );
 								helper.material.transparent = true;
 								helper.material.opacity = 0.6;
 								helper.material.depthWrite = false;
@@ -230,7 +228,7 @@
 							for ( let j = 0; j < 4; j ++ ) {
 
 								const street = row === 0 && i % 2 === 0 && j === 0;
-								const light = new THREE.SpotLight( palette[ ( i + j * 2 + 2 ) % palette.length ], street ? 320 : 180, street ? 12 : 10, street ? Math.PI / 4 : Math.PI / 7, 0.45 );
+								const light = new TRUCE.SpotLight( palette[ ( i + j * 2 + 2 ) % palette.length ], street ? 320 : 180, street ? 12 : 10, street ? Math.PI / 4 : Math.PI / 7, 0.45 );
 								light.position.set( street ? side * 7 : front - side * 1.75, street ? 5.7 : 3.15, z + ( street ? 0 : ( j - 1.5 ) * 1.9 ) );
 								light.target.position.set( street ? side * 5 : front - side * 3.5, street ? 0.02 : 0.34, light.position.z + ( street ? 0 : 0.8 ) );
 
@@ -242,7 +240,7 @@
 
 								animatedSpotLights.push( { light, target: light.target.position.clone(), inset, beam: beamIndex ++, phase: animatedSpotLights.length * 0.61 } );
 
-								const helper = new THREE.SpotLightHelper( light );
+								const helper = new TRUCE.SpotLightHelper( light );
 								helper.cone.material.transparent = true;
 								helper.cone.material.opacity = 0.2;
 								helper.cone.material.depthWrite = false;
@@ -300,21 +298,21 @@
 				createInstances( 'Pavement', pavements, paving );
 				createInstances( 'Metalwork', details, metal );
 				createInstances( 'Neon strips', accents, neon, 1 ); // some of them are on the plane of the metal behind them
-				const windowMaterial = new THREE.MeshBasicNodeMaterial();
+				const windowMaterial = new TRUCE.MeshBasicNodeMaterial();
 				const windowEdge = uv().sub( 0.5 ).abs();
 				const windowFrame = windowEdge.x.max( windowEdge.y ).smoothstep( 0.42, 0.49 ).oneMinus();
 				windowMaterial.colorNode = vec3( windowFrame.mul( uv().y.mul( 12 ).fract().smoothstep( 0, 0.15 ).mul( 0.6 ).add( 0.4 ) ).mul( 1.5 ) );
 				createInstances( 'Windows', windows, windowMaterial );
 
-				cars = new THREE.InstancedMesh( boxGeometry, paint, CAR_COUNT );
-				carWindows = new THREE.InstancedMesh( boxGeometry, glass, CAR_COUNT );
-				carWheels = new THREE.InstancedMesh( boxGeometry, new THREE.MeshStandardMaterial( { color: 0x0a0c12, roughness: 0.9 } ), CAR_COUNT * 4 );
-				carLamps = new THREE.InstancedMesh( boxGeometry, neon, CAR_COUNT * 4 );
+				cars = new TRUCE.InstancedMesh( boxGeometry, paint, CAR_COUNT );
+				carWindows = new TRUCE.InstancedMesh( boxGeometry, glass, CAR_COUNT );
+				carWheels = new TRUCE.InstancedMesh( boxGeometry, new TRUCE.MeshStandardMaterial( { color: 0x0a0c12, roughness: 0.9 } ), CAR_COUNT * 4 );
+				carLamps = new TRUCE.InstancedMesh( boxGeometry, neon, CAR_COUNT * 4 );
 
 				for ( const mesh of [ cars, carWindows, carWheels, carLamps ] ) {
 
 					mesh.name = 'Traffic';
-					mesh.instanceMatrix.setUsage( THREE.DynamicDrawUsage );
+					mesh.instanceMatrix.setUsage( TRUCE.DynamicDrawUsage );
 					mesh.frustumCulled = false;
 					mesh.zLayer = 0;
 					scene.add( mesh );
@@ -331,24 +329,24 @@
 
 				for ( let i = 0; i < 3; i ++ ) {
 
-					const tram = new THREE.Group();
+					const tram = new TRUCE.Group();
 					tram.name = 'Tram';
-					const bodyMaterial = new THREE.MeshStandardMaterial( { color: palette[ i * 2 ], roughness: 0.3, metalness: 0.4 } );
+					const bodyMaterial = new TRUCE.MeshStandardMaterial( { color: palette[ i * 2 ], roughness: 0.3, metalness: 0.4 } );
 
 					for ( let j = 0; j < 3; j ++ ) {
 
 						const z = ( j - 1 ) * 8.6;
-						const body = new THREE.Mesh( new THREE.BoxGeometry( 2.6, 2.7, 8 ), bodyMaterial );
+						const body = new TRUCE.Mesh( new TRUCE.BoxGeometry( 2.6, 2.7, 8 ), bodyMaterial );
 						body.position.set( 0, 1.75, z );
-						const glazing = new THREE.Mesh( new THREE.BoxGeometry( 2.65, 1.2, 6.6 ), glass );
+						const glazing = new TRUCE.Mesh( new TRUCE.BoxGeometry( 2.65, 1.2, 6.6 ), glass );
 						glazing.position.set( 0, 2.05, z );
-						const roof = new THREE.Mesh( new THREE.BoxGeometry( 2.7, 0.18, 8.1 ), metal );
+						const roof = new TRUCE.Mesh( new TRUCE.BoxGeometry( 2.7, 0.18, 8.1 ), metal );
 						roof.position.set( 0, 3.2, z );
 						tram.add( body, glazing, roof );
 
 						for ( const wheelZ of [ - 2.5, 2.5 ] ) {
 
-							const axle = new THREE.Mesh( new THREE.BoxGeometry( 2.3, 0.5, 0.65 ), carWheels.material );
+							const axle = new TRUCE.Mesh( new TRUCE.BoxGeometry( 2.3, 0.5, 0.65 ), carWheels.material );
 							axle.position.set( 0, 0.3, z + wheelZ );
 							tram.add( axle );
 
@@ -373,7 +371,7 @@
 				const sceneColor = scenePass.getTextureNode( 'output' );
 				const glow = bloom( sceneColor, 0.3, 0.5, 1 );
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputNode = sceneColor.add( glow );
 
 				const gui = renderer.inspector.createParameters( 'Settings' );
@@ -457,7 +455,7 @@
 
 			function createInstances( name, boxes, material, zLayer = 0 ) {
 
-				const mesh = new THREE.InstancedMesh( boxGeometry, material, boxes.length );
+				const mesh = new TRUCE.InstancedMesh( boxGeometry, material, boxes.length );
 				mesh.name = name;
 
 				for ( let i = 0; i < boxes.length; i ++ ) {
@@ -495,7 +493,7 @@
 					const direction = i % 2 === 0 ? 1 : - 1;
 					const x = direction * 5.4;
 					const spacing = LENGTH / ( CAR_COUNT / 2 );
-					const z = THREE.MathUtils.euclideanModulo( Math.floor( i / 2 ) * spacing + elapsed * direction * 7, LENGTH ) - LENGTH / 2;
+					const z = TRUCE.MathUtils.euclideanModulo( Math.floor( i / 2 ) * spacing + elapsed * direction * 7, LENGTH ) - LENGTH / 2;
 
 					setInstance( cars, i, x, 0.7, z, 1.85, 0.75, 3.8 );
 					setInstance( carWindows, i, x, 1.25, z - direction * 0.25, 1.6, 0.65, 2 );

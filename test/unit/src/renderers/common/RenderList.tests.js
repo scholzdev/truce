@@ -1,4 +1,4 @@
-import { AdditiveBlending, BoxGeometry, GreaterDepth, Matrix4, Mesh, MeshBasicMaterial, Scene } from '../../../../../src/Three.Core.js';
+import { AdditiveBlending, BoxGeometry, GreaterDepth, Matrix4, Mesh, MeshBasicMaterial, Scene } from '../../../../../src/Truce.Core.js';
 import RenderList from '../../../../../src/renderers/common/RenderList.js';
 
 const geometries = [ new BoxGeometry(), new BoxGeometry() ];

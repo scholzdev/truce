@@ -8,7 +8,7 @@ import { Vector3 } from '../math/Vector3.js';
  * Creates a tube that extrudes along a 3D curve.
  *
  * ```js
- * class CustomSinCurve extends THREE.Curve {
+ * class CustomSinCurve extends TRUCE.Curve {
  *
  * 	constructor( scale = 1 ) {
  *
@@ -17,7 +17,7 @@ import { Vector3 } from '../math/Vector3.js';
  *
  * 	}
  *
- * 	getPoint( t, optionalTarget = new THREE.Vector3() ) {
+ * 	getPoint( t, optionalTarget = new TRUCE.Vector3() ) {
  *
  * 		const tx = t * 3 - 1.5;
  * 		const ty = Math.sin( 2 * Math.PI * t );
@@ -29,9 +29,9 @@ import { Vector3 } from '../math/Vector3.js';
  * }
  *
  * const path = new CustomSinCurve( 10 );
- * const geometry = new THREE.TubeGeometry( path, 20, 2, 8, false );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const mesh = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.TubeGeometry( path, 20, 2, 8, false );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * scene.add( mesh );
  * ```
  *

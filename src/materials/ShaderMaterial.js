@@ -30,10 +30,10 @@ import default_fragment from '../renderers/shaders/ShaderChunk/default_fragment.
  * statements.
  *
  * ```js
- * const material = new THREE.ShaderMaterial( {
+ * const material = new TRUCE.ShaderMaterial( {
  * 	uniforms: {
  * 		time: { value: 1.0 },
- * 		resolution: { value: new THREE.Vector2() }
+ * 		resolution: { value: new TRUCE.Vector2() }
  * 	},
  * 	vertexShader: document.getElementById( 'vertexShader' ).textContent,
  * 	fragmentShader: document.getElementById( 'fragmentShader' ).textContent
@@ -428,7 +428,7 @@ class ShaderMaterial extends Material {
 
 					case 't':
 
-						if ( uniform.value !== null && textures[ uniform.value ] === undefined ) throw new Error( `THREE.ShaderMaterial: The uniform "${ name }" uses the texture ${ uniform.value }, but it does not exist.` );
+						if ( uniform.value !== null && textures[ uniform.value ] === undefined ) throw new Error( `TRUCE.ShaderMaterial: The uniform "${ name }" uses the texture ${ uniform.value }, but it does not exist.` );
 
 						this.uniforms[ name ].value = uniform.value !== null ? textures[ uniform.value ] : null;
 						break;

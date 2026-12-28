@@ -43,7 +43,7 @@ let _rendererState;
  * up when the intensity is too high.
  *
  * @augments Node
- * @three_import import { ssgi } from 'truce/addons/tsl/display/SSGINode.js';
+ * @truce_import import { ssgi } from 'truce/addons/tsl/display/SSGINode.js';
  */
 class SSGINode extends Node {
 
@@ -440,7 +440,7 @@ class SSGINode extends Node {
 
 		if ( renderer.backend.isWebGPUBackend === true && renderer.hasFeature( 'rg11b10ufloat-renderable' ) === false ) {
 
-			console.error( 'THREE.SSGINode: The device does not support the "rg11b10ufloat-renderable" feature which is required for SSGI.' );
+			console.error( 'TRUCE.SSGINode: The device does not support the "rg11b10ufloat-renderable" feature which is required for SSGI.' );
 
 		}
 

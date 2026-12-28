@@ -94,7 +94,7 @@ class PMREMGenerator {
 
 		if ( renderer.hasInitialized() === false ) {
 
-			throw new Error( 'THREE.PMREMGenerator: .fromScene() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.PMREMGenerator: .fromScene() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -189,7 +189,7 @@ class PMREMGenerator {
 
 		if ( this._renderer.hasInitialized() === false ) {
 
-			throw new Error( 'THREE.PMREMGenerator: .fromEquirectangular() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.PMREMGenerator: .fromEquirectangular() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -229,7 +229,7 @@ class PMREMGenerator {
 
 		if ( this._renderer.hasInitialized() === false ) {
 
-			throw new Error( 'THREE.PMREMGenerator: .fromCubemap() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.PMREMGenerator: .fromCubemap() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 

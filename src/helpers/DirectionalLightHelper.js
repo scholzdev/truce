@@ -18,10 +18,10 @@ const _v3 = /*@__PURE__*/ new Vector3();
  * are changed, it's necessary to call the `update()` method of the respective helper.
  *
  * ```js
- * const light = new THREE.DirectionalLight( 0xFFFFFF );
+ * const light = new TRUCE.DirectionalLight( 0xFFFFFF );
  * scene.add( light );
  *
- * const helper = new THREE.DirectionalLightHelper( light, 5 );
+ * const helper = new TRUCE.DirectionalLightHelper( light, 5 );
  * scene.add( helper );
  * ```
  *

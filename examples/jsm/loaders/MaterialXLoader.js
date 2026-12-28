@@ -28,7 +28,7 @@ function getResourcePath( loaderPath, url ) {
  * ```
  *
  * @augments Loader
- * @three_import import { MaterialXLoader } from 'truce/addons/loaders/MaterialXLoader.js';
+ * @truce_import import { MaterialXLoader } from 'truce/addons/loaders/MaterialXLoader.js';
  */
 class MaterialXLoader extends Loader {
 
@@ -268,7 +268,7 @@ class MaterialXLoader extends Loader {
 		if ( options.throwOnErrors !== false && log.errors.length > 0 ) {
 
 			const details = log.errors.map( ( error ) => error.message ).join( ' ' );
-			throw new Error( `THREE.MaterialXLoader: MaterialX translation failed with ${log.errors.length} error(s). ${details}` );
+			throw new Error( `TRUCE.MaterialXLoader: MaterialX translation failed with ${log.errors.length} error(s). ${details}` );
 
 		}
 

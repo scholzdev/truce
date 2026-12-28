@@ -3,9 +3,7 @@
     <title>Making a Game</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Making a Game">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Making a Game">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,7 +24,7 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>Many people want to write games using three.js. This article
+          <p>Many people want to write games using Truce. This article
 will hopefully give you some ideas on how to start.</p>
 <p>At least at the time I'm writing this article it's probably going to be the
 longest article on this site. It's possible the code here is massively over
@@ -41,9 +39,9 @@ that happens instantly at 90 degrees. There is no in-between step. But
 in a 3D game often we need the character to rotate over several frames.
 That simple change can add a bunch of complexity and require different
 solutions.</p>
-<p>The majority of the code here will not really be three.js and
-that's important to note, <strong>three.js is not a game engine</strong>.
-Three.js is a 3D library. It provides a <a href="scenegraph.html">scene graph</a>
+<p>The majority of the code here will not really be Truce and
+that's important to note, <strong>Truce is not a game engine</strong>.
+Truce is a 3D library. It provides a <a href="scenegraph.html">scene graph</a>
 and features for displaying 3D objects added to that scene graph
 but it does not provide all the other things needed to make a game.
 No collisions, no physics, no input systems, no path finding, etc, etc...
@@ -56,20 +54,20 @@ enough code and hopefully I can explain what I think is missing.</p>
 If you're not familiar with Unity that probably does not matter.
 I only bring it up as 10s of 1000s of games have shipped using
 these ideas.</p>
-<p>Let's start with the three.js parts. We need to load models for our game.</p>
+<p>Let's start with the Truce parts. We need to load models for our game.</p>
 <p>At <a href="https://opengameart.org">opengameart.org</a> I found this <a href="https://opengameart.org/content/lowpoly-animated-knight">animated knight
 model</a> by <a href="https://opengameart.org/users/quaternius">quaternius</a></p>
-<div class="threejs_center"><img src="../resources/images/knight.jpg" style="width: 375px;"></div>
+<div class="truce_center"><img src="../resources/images/knight.jpg" style="width: 375px;"></div>
 
 <p><a href="https://opengameart.org/users/quaternius">quaternius</a> also made <a href="https://opengameart.org/content/lowpoly-animated-farm-animal-pack">these animated animals</a>.</p>
-<div class="threejs_center"><img src="../resources/images/animals.jpg" style="width: 606px;"></div>
+<div class="truce_center"><img src="../resources/images/animals.jpg" style="width: 606px;"></div>
 
 <p>These seem like good models to start with so the first thing we need to
 do is load them.</p>
 <p>We covered <a href="load-gltf.html">loading glTF files before</a>.
 The difference this time is we need to load multiple models and
 we can't start the game until all the models are loaded.</p>
-<p>Fortunately three.js provides the <a href="/docs/#api/en/loaders/managers/LoadingManager"><code class="notranslate" translate="no">LoadingManager</code></a> just for this purpose.
+<p>Fortunately Truce provides the <a href="/docs/#api/en/loaders/managers/LoadingManager"><code class="notranslate" translate="no">LoadingManager</code></a> just for this purpose.
 We create a <a href="/docs/#api/en/loaders/managers/LoadingManager"><code class="notranslate" translate="no">LoadingManager</code></a> and pass it to the other loaders. The
 <a href="/docs/#api/en/loaders/managers/LoadingManager"><code class="notranslate" translate="no">LoadingManager</code></a> provides both <a href="/docs/#api/en/loaders/managers/LoadingManager#onProgress"><code class="notranslate" translate="no">onProgress</code></a> and
 <a href="/docs/#api/en/loaders/managers/LoadingManager#onLoad"><code class="notranslate" translate="no">onLoad</code></a> properties we can attach callbacks to.
@@ -79,7 +77,7 @@ as called after each individual file arrives to give as a chance to show
 loading progress.</p>
 <p>Starting with the code from <a href="load-gltf.html">loading a glTF file</a> I removed all
 the code related to framing the scene and added this code to load all models.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const manager = new THREE.LoadingManager();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const manager = new TRUCE.LoadingManager();
 manager.onLoad = init;
 const models = {
   pig:    { url: 'resources/models/animals/Pig.gltf' },
@@ -130,7 +128,7 @@ of items loaded so far as well as the total number of items.</p>
 </pre>
 <p>We'll look up the <code class="notranslate" translate="no">#progressbar</code> div and we can set the width from 0% to 100%
 to show our progress. All we need to do is set that in our callback.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const manager = new THREE.LoadingManager();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const manager = new TRUCE.LoadingManager();
 manager.onLoad = init;
 
 +const progressbarElem = document.querySelector('#progressbar');
@@ -230,7 +228,7 @@ we instead want to clone the scene and in particular we want to clone
 it for skinned animated characters. Fortunately there's a utility function,
 <code class="notranslate" translate="no">SkeletonUtils.clone</code> we can use to do this. So, first we need to include
 the utils.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'truce/addons/loaders/GLTFLoader.js';
 +import * as SkeletonUtils from 'truce/addons/utils/SkeletonUtils.js';
@@ -245,7 +243,7 @@ import {GLTFLoader} from 'truce/addons/loaders/GLTFLoader.js';
 
 +  Object.values(models).forEach((model, ndx) =&gt; {
 +    const clonedScene = SkeletonUtils.clone(model.gltf.scene);
-+    const root = new THREE.Object3D();
++    const root = new TRUCE.Object3D();
 +    root.add(clonedScene);
 +    scene.add(root);
 +    root.position.x = (ndx - 3) * 3;
@@ -274,12 +272,12 @@ function init() {
 
   Object.values(models).forEach((model, ndx) =&gt; {
     const clonedScene = SkeletonUtils.clone(model.gltf.scene);
-    const root = new THREE.Object3D();
+    const root = new TRUCE.Object3D();
     root.add(clonedScene);
     scene.add(root);
     root.position.x = (ndx - 3) * 3;
 
-+    const mixer = new THREE.AnimationMixer(clonedScene);
++    const mixer = new TRUCE.AnimationMixer(clonedScene);
 +    const firstClip = Object.values(model.animations)[0];
 +    const action = mixer.clipAction(firstClip);
 +    action.play();
@@ -313,9 +311,9 @@ function render(now) {
 }
 </pre>
 <p>And with that we should get each model loaded and playing its first animation.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-load-models.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/game-load-models.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-load-models.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/game-load-models.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -334,12 +332,12 @@ function init() {
 
   Object.values(models).forEach((model, ndx) =&gt; {
     const clonedScene = SkeletonUtils.clone(model.gltf.scene);
-    const root = new THREE.Object3D();
+    const root = new TRUCE.Object3D();
     root.add(clonedScene);
     scene.add(root);
     root.position.x = (ndx - 3) * 3;
 
-    const mixer = new THREE.AnimationMixer(clonedScene);
+    const mixer = new TRUCE.AnimationMixer(clonedScene);
 -    const firstClip = Object.values(model.animations)[0];
 -    const action = mixer.clipAction(firstClip);
 -    action.play();
@@ -393,13 +391,13 @@ for each model</p>
 </pre>
 <p>Now you should be able to click on the example and then press keys 1 through 8
 to cycle each of the models through their available animations.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-check-animations.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/game-check-animations.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-check-animations.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/game-check-animations.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
-<p>So that is arguably the sum-total of the three.js portion of this
+<p>So that is arguably the sum-total of the Truce portion of this
 article. We covered loading multiple files, cloning skinned models,
 and playing animations on them. In a real game you'd have to do a
 ton more manipulation of <a href="/docs/#api/en/animation/AnimationAction"><code class="notranslate" translate="no">AnimationAction</code></a> objects.</p>
@@ -410,7 +408,7 @@ In an Entity Component System an object in a game is called an <em>entity</em> t
 of a bunch of <em>components</em>. You build up entities by deciding which components to
 attach to them. So, let's make an Entity Component System.</p>
 <p>We'll call our entities <code class="notranslate" translate="no">GameObject</code>. It's effectively just a collection
-of components and a three.js <a href="/docs/#api/en/core/Object3D"><code class="notranslate" translate="no">Object3D</code></a>.</p>
+of components and a Truce <a href="/docs/#api/en/core/Object3D"><code class="notranslate" translate="no">Object3D</code></a>.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function removeArrayElement(array, element) {
   const ndx = array.indexOf(element);
   if (ndx &gt;= 0) {
@@ -422,7 +420,7 @@ class GameObject {
   constructor(parent, name) {
     this.name = name;
     this.components = [];
-    this.transform = new THREE.Object3D();
+    this.transform = new TRUCE.Object3D();
     parent.add(this.transform);
   }
   addComponent(ComponentType, ...args) {
@@ -569,7 +567,7 @@ and then added or removed outside of the loop.</p>
 }
 </pre>
 <p>With all that now let's make our first component. This component
-will just manage a skinned three.js object like the ones we just created.
+will just manage a skinned Truce object like the ones we just created.
 To keep it simple it will just have one method, <code class="notranslate" translate="no">setAnimation</code> that
 takes the name of the animation to play and plays it.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">class SkinInstance extends Component {
@@ -577,7 +575,7 @@ takes the name of the animation to play and plays it.</p>
     super(gameObject);
     this.model = model;
     this.animRoot = SkeletonUtils.clone(this.model.gltf.scene);
-    this.mixer = new THREE.AnimationMixer(this.animRoot);
+    this.mixer = new TRUCE.AnimationMixer(this.animRoot);
     gameObject.transform.add(this.animRoot);
     this.actions = {};
   }
@@ -751,9 +749,9 @@ function render(now) {
 }
 </pre>
 <p>and if we run that we get a single player.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-just-player.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/game-just-player.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-just-player.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/game-just-player.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -852,7 +850,7 @@ const gameObjectManager = new GameObjectManager();
 <p>It needs to be called after <code class="notranslate" translate="no">gameObjectManager.update</code> otherwise
 <code class="notranslate" translate="no">justPressed</code> would never be true inside a component's <code class="notranslate" translate="no">update</code> function.</p>
 <p>Let's use it in the <code class="notranslate" translate="no">Player</code> component</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const kForward = new THREE.Vector3(0, 0, 1);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const kForward = new TRUCE.Vector3(0, 0, 1);
 const globals = {
   time: 0,
   deltaTime: 0,
@@ -890,7 +888,7 @@ turn speed for a given move speed. I just guessed.</p>
 <p>The code so far would work but if the player runs off the screen there's no
 way to find out where they are. Let's make it so if they are offscreen
 for more than a certain time they get teleported back to the origin.
-We can do that by using the three.js <a href="/docs/#api/en/math/Frustum"><code class="notranslate" translate="no">Frustum</code></a> class to check if a point
+We can do that by using the Truce <a href="/docs/#api/en/math/Frustum"><code class="notranslate" translate="no">Frustum</code></a> class to check if a point
 is inside the camera's view frustum.</p>
 <p>We need to build a frustum from the camera. We could do this in the Player
 component but other objects might want to use this too so let's add another
@@ -898,8 +896,8 @@ gameobject with a component to manage a frustum.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">class CameraInfo extends Component {
   constructor(gameObject) {
     super(gameObject);
-    this.projScreenMatrix = new THREE.Matrix4();
-    this.frustum = new THREE.Frustum();
+    this.projScreenMatrix = new TRUCE.Matrix4();
+    this.frustum = new TRUCE.Frustum();
   }
   update() {
     const {camera} = globals;
@@ -1114,9 +1112,9 @@ which seemed better than just small arrows.</p>
 </pre>
 <p>And now we should be able to control the character with the left and right
 cursor keys or with our fingers on a touchscreen</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-player-input.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/game-player-input.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-player-input.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/game-player-input.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -1246,7 +1244,7 @@ function minMagnitude(v, min) {
 }
 
 const aimTowardAndGetDistance = function() {
-  const delta = new THREE.Vector3();
+  const delta = new TRUCE.Vector3();
 
   return function aimTowardAndGetDistance(source, targetPos, maxTurn) {
     delta.subVectors(targetPos, source.position);
@@ -1257,7 +1255,7 @@ const aimTowardAndGetDistance = function() {
     // make sure we don't turn faster than maxTurn
     const deltaRotation = minMagnitude(deltaRot, maxTurn);
     // keep rotation between 0 and Math.PI * 2
-    source.rotation.y = THREE.MathUtils.euclideanModulo(
+    source.rotation.y = TRUCE.MathUtils.euclideanModulo(
         source.rotation.y + deltaRotation, Math.PI * 2);
     // return the distance to the target
     return delta.length();
@@ -1278,7 +1276,7 @@ class Animal extends Component {
 +
 +    function addHistory() {
 +      const targetGO = globals.congaLine[targetNdx];
-+      const newTargetPos = new THREE.Vector3();
++      const newTargetPos = new TRUCE.Vector3();
 +      newTargetPos.copy(targetGO.transform.position);
 +      targetHistory.push(newTargetPos);
 +    }
@@ -1369,8 +1367,8 @@ conga line with the player's <code class="notranslate" translate="no">GameObject
 </pre>
 <p>We also need to compute a size for each model</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function prepModelsAndAnimations() {
-+  const box = new THREE.Box3();
-+  const size = new THREE.Vector3();
++  const box = new TRUCE.Box3();
++  const size = new TRUCE.Vector3();
   Object.values(models).forEach(model =&gt; {
 +    box.setFromObject(model.gltf.scene);
 +    box.getSize(size);
@@ -1459,9 +1457,9 @@ class StateDisplayHelper extends Component {
     super(gameObject);
     this.elem = document.createElement('div');
     labelContainerElem.appendChild(this.elem);
-    this.pos = new THREE.Vector3();
+    this.pos = new TRUCE.Vector3();
 
-    this.helper = new THREE.PolarGridHelper(size / 2, 1, 1, 16);
+    this.helper = new TRUCE.PolarGridHelper(size / 2, 1, 1, 16);
     gameObject.transform.add(this.helper);
   }
   setState(s) {
@@ -1502,14 +1500,14 @@ class StateDisplayHelper extends Component {
   }
   update() {
     this.fsm.update();
-+    const dir = THREE.MathUtils.radToDeg(this.gameObject.transform.rotation.y);
++    const dir = TRUCE.MathUtils.radToDeg(this.gameObject.transform.rotation.y);
 +    this.helper.setState(`${this.fsm.state}:${dir.toFixed(0)}`);
   }
 }
 </pre>
 <p>While we're at it lets make it so we can turn them on/off using lil-gui like
 we've used else where</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'truce/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'truce/addons/utils/SkeletonUtils.js';
@@ -1540,9 +1538,9 @@ class StateDisplayHelper extends Component {
 }
 </pre>
 <p>And with that we get the kind of start of a game</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-conga-line.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/game-conga-line.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-conga-line.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/game-conga-line.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -1551,11 +1549,11 @@ where as you add animals to your line it gets harder because you need to avoid
 crashing into them. I'd also have put some obstacles in the scene and maybe a fence or some
 barrier around the perimeter.</p>
 <p>Unfortunately the animals are long and thin. From above here's the zebra.</p>
-<div class="threejs_center"><img src="../resources/images/zebra.png" style="width: 113px;"></div>
+<div class="truce_center"><img src="../resources/images/zebra.png" style="width: 113px;"></div>
 
 <p>The code so far is using circle collisions which means if we had obstacles like a fence
 then this would be considered a collision</p>
-<div class="threejs_center"><img src="../resources/images/zebra-collisions.svg" style="width: 400px;"></div>
+<div class="truce_center"><img src="../resources/images/zebra-collisions.svg" style="width: 400px;"></div>
 
 <p>That's no good. Even animal to animal we'd have the same issue</p>
 <p>I thought about writing a 2D rectangle to rectangle collision system but I
@@ -1589,7 +1587,7 @@ which would run into the optimization issues mentioned above.</p>
 are part of a physics library. The physical library needs to know if objects
 collide with each other so on top of providing physics they can also be used
 to detect collision.</p>
-<p>If you're looking for a solution some of the three.js examples use
+<p>If you're looking for a solution some of the Truce examples use
 <a href="https://github.com/kripken/ammo.js/">ammo.js</a> so that might be one.</p>
 <p>One other solution might have been to place the obstacles on a grid
 and try to make it so each animal and the player just need to look at
@@ -1748,7 +1746,7 @@ instead of loading a note image let's make one using a canvas like we covered in
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#FFF';
   ctx.fillText(str, ctx.canvas.width / 2, ctx.canvas.height / 2);
-  return new THREE.CanvasTexture(ctx.canvas);
+  return new TRUCE.CanvasTexture(ctx.canvas);
 }
 const noteTexture = makeTextTexture('♪');
 </pre>
@@ -1761,17 +1759,17 @@ It uses <a href="/docs/#api/en/materials/SpriteMaterial"><code class="notranslat
   constructor(gameObject) {
     super(gameObject);
     const {transform} = gameObject;
-    const noteMaterial = new THREE.SpriteMaterial({
-      color: new THREE.Color().setHSL(rand(1), 1, 0.5),
+    const noteMaterial = new TRUCE.SpriteMaterial({
+      color: new TRUCE.Color().setHSL(rand(1), 1, 0.5),
       map: noteTexture,
-      side: THREE.DoubleSide,
+      side: TRUCE.DoubleSide,
       transparent: true,
     });
-    const note = new THREE.Sprite(noteMaterial);
+    const note = new TRUCE.Sprite(noteMaterial);
     note.scale.setScalar(3);
     transform.add(note);
     this.runner = new CoroutineRunner();
-    const direction = new THREE.Vector3(rand(-0.2, 0.2), 1, rand(-0.2, 0.2));
+    const direction = new TRUCE.Vector3(rand(-0.2, 0.2), 1, rand(-0.2, 0.2));
 
     function* moveAndRemove() {
       for (let i = 0; i &lt; 60; ++i) {
@@ -1809,8 +1807,8 @@ from the scene and the note itself from active gameobjects.</p>
     'zebra',
     'horse',
   ];
-+  const base = new THREE.Object3D();
-+  const offset = new THREE.Object3D();
++  const base = new TRUCE.Object3D();
++  const offset = new TRUCE.Object3D();
 +  base.add(offset);
 +
 +  // position animals in a spiral.
@@ -1831,9 +1829,9 @@ from the scene and the note itself from active gameobjects.</p>
 +    r = b * phi;
   }
 </pre>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-conga-line-w-notes.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/game-conga-line-w-notes.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/game-conga-line-w-notes.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/game-conga-line-w-notes.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>

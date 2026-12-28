@@ -490,7 +490,7 @@ export const viewDepth = /*@__PURE__*/ Fn( ( [ value = null, camera = null ], bu
 
 	if ( isCurrentCamera && ( builder.camera === null || builder.object.isQuadMesh === true ) ) {
 
-		throw new NodeError( 'THREE.TSL: "viewDepth()" has no camera in a full-screen pass or a compute shader. Use "getViewDepthNode()" of the scene pass or "viewDepth( depth, camera )".' );
+		throw new NodeError( 'TRUCE.TSL: "viewDepth()" has no camera in a full-screen pass or a compute shader. Use "getViewDepthNode()" of the scene pass or "viewDepth( depth, camera )".' );
 
 	}
 

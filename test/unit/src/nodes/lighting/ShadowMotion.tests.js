@@ -1,7 +1,7 @@
 import {
 	BoxGeometry, DirectionalLight, DoubleSide, InstancedMesh, LinearSRGBColorSpace, Matrix4,
 	Mesh, MeshLambertMaterial, OrthographicCamera, PCFShadowMap, RenderTarget, Scene, Vector3
-} from '../../../../../src/Three.Core.js';
+} from '../../../../../src/Truce.Core.js';
 import ShadowMotion, { hasShadowMotion } from '../../../../../src/nodes/lighting/ShadowMotion.js';
 import { getSharedRenderer } from '../tsl/gpu-test-utils.js';
 

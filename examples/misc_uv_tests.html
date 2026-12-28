@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js - uv mapping tests</title>
+		<title>Truce - uv mapping tests</title>
 		<meta charset=utf-8 />
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js - uv mapping tests">
+		<meta property="og:title" content="Truce - uv mapping tests">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/misc_uv_tests.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/misc_uv_tests.jpg">
 		<style>
 			body {
 				background: #ffffff;
@@ -30,7 +28,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { UVsDebug } from 'truce/addons/utils/UVsDebug.js';
 
@@ -63,29 +61,29 @@
 
 			for ( let i = 0; i < 10; i ++ ) {
 
-				points.push( new THREE.Vector2( Math.sin( i * 0.2 ) * 15 + 50, ( i - 5 ) * 2 ) );
+				points.push( new TRUCE.Vector2( Math.sin( i * 0.2 ) * 15 + 50, ( i - 5 ) * 2 ) );
 
 			}
 
 			//
 
-			test( 'new THREE.PlaneGeometry( 100, 100, 4, 4 )', new THREE.PlaneGeometry( 100, 100, 4, 4 ) );
+			test( 'new TRUCE.PlaneGeometry( 100, 100, 4, 4 )', new TRUCE.PlaneGeometry( 100, 100, 4, 4 ) );
 
-			test( 'new THREE.SphereGeometry( 75, 12, 6 )', new THREE.SphereGeometry( 75, 12, 6 ) );
+			test( 'new TRUCE.SphereGeometry( 75, 12, 6 )', new TRUCE.SphereGeometry( 75, 12, 6 ) );
 
-			test( 'new THREE.IcosahedronGeometry( 30, 1 )', new THREE.IcosahedronGeometry( 30, 1 ) );
+			test( 'new TRUCE.IcosahedronGeometry( 30, 1 )', new TRUCE.IcosahedronGeometry( 30, 1 ) );
 
-			test( 'new THREE.OctahedronGeometry( 30, 2 )', new THREE.OctahedronGeometry( 30, 2 ) );
+			test( 'new TRUCE.OctahedronGeometry( 30, 2 )', new TRUCE.OctahedronGeometry( 30, 2 ) );
 
-			test( 'new THREE.CylinderGeometry( 25, 75, 100, 10, 5 )', new THREE.CylinderGeometry( 25, 75, 100, 10, 5 ) );
+			test( 'new TRUCE.CylinderGeometry( 25, 75, 100, 10, 5 )', new TRUCE.CylinderGeometry( 25, 75, 100, 10, 5 ) );
 
-			test( 'new THREE.BoxGeometry( 100, 100, 100, 4, 4, 4 )', new THREE.BoxGeometry( 100, 100, 100, 4, 4, 4 ) );
+			test( 'new TRUCE.BoxGeometry( 100, 100, 100, 4, 4, 4 )', new TRUCE.BoxGeometry( 100, 100, 100, 4, 4, 4 ) );
 
-			test( 'new THREE.LatheGeometry( points, 8 )', new THREE.LatheGeometry( points, 8 ) );
+			test( 'new TRUCE.LatheGeometry( points, 8 )', new TRUCE.LatheGeometry( points, 8 ) );
 
-			test( 'new THREE.TorusGeometry( 50, 20, 8, 8 )', new THREE.TorusGeometry( 50, 20, 8, 8 ) );
+			test( 'new TRUCE.TorusGeometry( 50, 20, 8, 8 )', new TRUCE.TorusGeometry( 50, 20, 8, 8 ) );
 
-			test( 'new THREE.TorusKnotGeometry( 50, 10, 12, 6 )', new THREE.TorusKnotGeometry( 50, 10, 12, 6 ) );
+			test( 'new TRUCE.TorusKnotGeometry( 50, 10, 12, 6 )', new TRUCE.TorusKnotGeometry( 50, 10, 12, 6 ) );
 
 		</script>
 

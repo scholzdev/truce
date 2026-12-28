@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - geometry - text</title>
+		<title>Truce webgl - geometry - text</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - geometry - text">
+		<meta property="og:title" content="Truce webgl - geometry - text">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_geometry_text.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_geometry_text.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - procedural 3D text<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - procedural 3D text<br/>
 			type to enter new text, drag to spin the text
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,14 +26,14 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { FontLoader } from 'truce/addons/loaders/FontLoader.js';
 			import { TextGeometry } from 'truce/addons/geometries/TextGeometry.js';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
-			THREE.Cache.enabled = true;
+			TRUCE.Cache.enabled = true;
 
 			let container;
 
@@ -45,7 +43,7 @@
 
 			let firstLetter = true;
 
-			let text = 'three.js',
+			let text = 'Truce',
 
 				bevelEnabled = true,
 
@@ -107,43 +105,43 @@
 
 				// CAMERA
 
-				camera = new THREE.PerspectiveCamera( 30, window.innerWidth / window.innerHeight, 1, 1500 );
+				camera = new TRUCE.PerspectiveCamera( 30, window.innerWidth / window.innerHeight, 1, 1500 );
 				camera.position.set( 0, 400, 700 );
 
-				cameraTarget = new THREE.Vector3( 0, 150, 0 );
+				cameraTarget = new TRUCE.Vector3( 0, 150, 0 );
 
 				// SCENE
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
-				scene.fog = new THREE.Fog( 0x000000, 250, 1400 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
+				scene.fog = new TRUCE.Fog( 0x000000, 250, 1400 );
 
 				// LIGHTS
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 0.4 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 0.4 );
 				dirLight.position.set( 0, 0, 1 ).normalize();
 				scene.add( dirLight );
 
-				const pointLight = new THREE.PointLight( 0xffffff, 4.5, 0, 0 );
+				const pointLight = new TRUCE.PointLight( 0xffffff, 4.5, 0, 0 );
 				pointLight.color.setHSL( Math.random(), 1, 0.5 );
 				pointLight.position.set( 0, 100, 90 );
 				scene.add( pointLight );
 
 				materials = [
-					new THREE.MeshPhongMaterial( { color: 0xffffff, flatShading: true } ), // front
-					new THREE.MeshPhongMaterial( { color: 0xffffff } ) // side
+					new TRUCE.MeshPhongMaterial( { color: 0xffffff, flatShading: true } ), // front
+					new TRUCE.MeshPhongMaterial( { color: 0xffffff } ) // side
 				];
 
-				group = new THREE.Group();
+				group = new TRUCE.Group();
 				group.position.y = 100;
 
 				scene.add( group );
 
 				loadFont();
 
-				const plane = new THREE.Mesh(
-					new THREE.PlaneGeometry( 10000, 10000 ),
-					new THREE.MeshBasicMaterial( { color: 0xffffff, opacity: 0.5, transparent: true } )
+				const plane = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 10000, 10000 ),
+					new TRUCE.MeshBasicMaterial( { color: 0xffffff, opacity: 0.5, transparent: true } )
 				);
 				plane.position.y = 100;
 				plane.rotation.x = - Math.PI / 2;
@@ -151,7 +149,7 @@
 
 				// RENDERER
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -315,7 +313,7 @@
 
 				const centerOffset = - 0.5 * ( textGeo.boundingBox.max.x - textGeo.boundingBox.min.x );
 
-				textMesh1 = new THREE.Mesh( textGeo, materials );
+				textMesh1 = new TRUCE.Mesh( textGeo, materials );
 
 				textMesh1.position.x = centerOffset;
 				textMesh1.position.y = hover;
@@ -328,7 +326,7 @@
 
 				if ( mirror ) {
 
-					textMesh2 = new THREE.Mesh( textGeo, materials );
+					textMesh2 = new TRUCE.Mesh( textGeo, materials );
 
 					textMesh2.position.x = centerOffset;
 					textMesh2.position.y = - hover;

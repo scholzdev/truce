@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - volumetric lighting</title>
+		<title>Truce webgpu - volumetric lighting</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - volumetric lighting">
+		<meta property="og:title" content="Truce webgpu - volumetric lighting">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_volume_lighting.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_volume_lighting.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Volumetric Lighting</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Volumetric Lighting</span>
 			</div>
 
 			<small>Compatible with native lights and shadows using post-processing pass.</small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { vec3, Fn, time, texture3D, screenUV, uniform, screenCoordinate, pass, vec4 } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -88,12 +86,12 @@
 
 				}
 
-				const texture = new THREE.Data3DTexture( data, size, size, size );
-				texture.format = THREE.RedFormat;
-				texture.minFilter = THREE.LinearFilter;
-				texture.magFilter = THREE.LinearFilter;
-				texture.wrapS = THREE.RepeatWrapping;
-				texture.wrapT = THREE.RepeatWrapping;
+				const texture = new TRUCE.Data3DTexture( data, size, size, size );
+				texture.format = TRUCE.RedFormat;
+				texture.minFilter = TRUCE.LinearFilter;
+				texture.magFilter = TRUCE.LinearFilter;
+				texture.wrapS = TRUCE.RepeatWrapping;
+				texture.wrapT = TRUCE.RepeatWrapping;
 				texture.unpackAlignment = 1;
 				texture.needsUpdate = true;
 
@@ -105,19 +103,19 @@
 
 				const LAYER_VOLUMETRIC_LIGHTING = 10;
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.toneMappingExposure = 2;
 				renderer.shadowMap.enabled = true;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( - 8, 1, - 6 );
 
 				const controls = new OrbitControls( camera, renderer.domElement );
@@ -131,7 +129,7 @@
 				const smokeAmount = uniform( 2 );
 				const scatteringAnisotropy = uniform( 0 );
 
-				const volumetricMaterial = new THREE.VolumeNodeMaterial();
+				const volumetricMaterial = new TRUCE.VolumeNodeMaterial();
 				volumetricMaterial.steps = 12;
 				volumetricMaterial.offsetNode = bayer16( screenCoordinate ); // Add dithering to reduce banding
 				volumetricMaterial.scatteringAnisotropyNode = scatteringAnisotropy;
@@ -151,7 +149,7 @@
 
 				} );
 
-				volumetricMesh = new THREE.Mesh( new THREE.BoxGeometry( 20, 10, 20 ), volumetricMaterial );
+				volumetricMesh = new TRUCE.Mesh( new TRUCE.BoxGeometry( 20, 10, 20 ), volumetricMaterial );
 				volumetricMesh.receiveShadow = true;
 				volumetricMesh.position.y = 2;
 				volumetricMesh.layers.disableAll();
@@ -161,12 +159,12 @@
 
 				// Objects
 
-				teapot = new THREE.Mesh( new TeapotGeometry( .8, 18 ), new THREE.MeshStandardMaterial( { color: 0xffffff, side: THREE.DoubleSide } ) );
+				teapot = new TRUCE.Mesh( new TeapotGeometry( .8, 18 ), new TRUCE.MeshStandardMaterial( { color: 0xffffff, side: TRUCE.DoubleSide } ) );
 				teapot.castShadow = true;
 				teapot.zLayer = 0;
 				scene.add( teapot );
 
-				const floor = new THREE.Mesh( new THREE.PlaneGeometry( 100, 100 ), new THREE.MeshStandardMaterial( { color: 0xffffff } ) );
+				const floor = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 100, 100 ), new TRUCE.MeshStandardMaterial( { color: 0xffffff } ) );
 				floor.rotation.x = - Math.PI / 2;
 				floor.position.y = - 3;
 				floor.receiveShadow = true;
@@ -175,20 +173,20 @@
 
 				// Lights
 
-				pointLight = new THREE.PointLight( 0xf9bb50, 3, 100 );
+				pointLight = new TRUCE.PointLight( 0xf9bb50, 3, 100 );
 				pointLight.castShadow = true;
 				pointLight.position.set( 0, 1.4, 0 );
 				pointLight.layers.enable( LAYER_VOLUMETRIC_LIGHTING );
-				//lightBase.add( new THREE.Mesh( new THREE.SphereGeometry( 0.1, 16, 16 ), new THREE.MeshBasicMaterial( { color: 0xf9bb50 } ) ) );
+				//lightBase.add( new TRUCE.Mesh( new TRUCE.SphereGeometry( 0.1, 16, 16 ), new TRUCE.MeshBasicMaterial( { color: 0xf9bb50 } ) ) );
 				scene.add( pointLight );
 
-				spotLight = new THREE.SpotLight( 0xffffff, 100 );
+				spotLight = new TRUCE.SpotLight( 0xffffff, 100 );
 				spotLight.position.set( 2.5, 5, 2.5 );
 				spotLight.angle = Math.PI / 6;
 				spotLight.penumbra = 1;
 				spotLight.decay = 2;
 				spotLight.distance = 0;
-				spotLight.map = new THREE.TextureLoader().setPath( 'textures/' ).load( 'colors.png' );
+				spotLight.map = new TRUCE.TextureLoader().setPath( 'textures/' ).load( 'colors.png' );
 				spotLight.castShadow = true;
 				spotLight.shadow.intensity = .98;
 				spotLight.shadow.mapSize.width = 1024;
@@ -197,18 +195,18 @@
 				spotLight.shadow.camera.far = 15;
 				spotLight.shadow.focus = 1;
 				spotLight.layers.enable( LAYER_VOLUMETRIC_LIGHTING );
-				//sunLight.add( new THREE.Mesh( new THREE.SphereGeometry( 0.1, 16, 16 ), new THREE.MeshBasicMaterial( { color: 0xffffff } ) ) );
+				//sunLight.add( new TRUCE.Mesh( new TRUCE.SphereGeometry( 0.1, 16, 16 ), new TRUCE.MeshBasicMaterial( { color: 0xffffff } ) ) );
 				scene.add( spotLight );
 
 				// Post-Processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				// Layers
 
 				const volumetricLightingIntensity = uniform( 1 );
 
-				const volumetricLayer = new THREE.Layers();
+				const volumetricLayer = new TRUCE.Layers();
 				volumetricLayer.disableAll();
 				volumetricLayer.enable( LAYER_VOLUMETRIC_LIGHTING );
 

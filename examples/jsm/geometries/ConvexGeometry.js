@@ -10,13 +10,13 @@ import { ConvexHull } from '../math/ConvexHull.js';
  *
  * ```js
  * const geometry = new ConvexGeometry( points );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const mesh = new THREE.Mesh( geometry, material );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const mesh = new TRUCE.Mesh( geometry, material );
  * scene.add( mesh );
  * ```
  *
  * @augments BufferGeometry
- * @three_import import { ConvexGeometry } from 'truce/addons/geometries/ConvexGeometry.js';
+ * @truce_import import { ConvexGeometry } from 'truce/addons/geometries/ConvexGeometry.js';
  */
 class ConvexGeometry extends BufferGeometry {
 

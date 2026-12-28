@@ -3,9 +3,7 @@
     <title>Canvas Textures</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Canvas Textures">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Canvas Textures">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -67,9 +65,9 @@ function render() {
 requestAnimationFrame(render);
 </pre>
 <p>it's pretty straight forward.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/canvas-random-dots.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/canvas-random-dots.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/canvas-random-dots.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/canvas-random-dots.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -78,20 +76,20 @@ a cube from <a href="textures.html">the previous article</a>.
 We'll remove the code that loads an image and instead use
 our canvas by creating a <a href="/docs/#api/en/textures/CanvasTexture"><code class="notranslate" translate="no">CanvasTexture</code></a> and passing it the canvas we created.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const cubes = [];  // just an array we can use to rotate the cubes
--const loader = new THREE.TextureLoader();
+-const loader = new TRUCE.TextureLoader();
 -
 +const ctx = document.createElement('canvas').getContext('2d');
 +ctx.canvas.width = 256;
 +ctx.canvas.height = 256;
 +ctx.fillStyle = '#FFF';
 +ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-+const texture = new THREE.CanvasTexture(ctx.canvas);
++const texture = new TRUCE.CanvasTexture(ctx.canvas);
 
-const material = new THREE.MeshBasicMaterial({
+const material = new TRUCE.MeshBasicMaterial({
 -  map: loader.load('resources/images/wall.jpg'),
 +  map: texture,
 });
-const cube = new THREE.Mesh(geometry, material);
+const cube = new TRUCE.Mesh(geometry, material);
 scene.add(cube);
 cubes.push(cube);  // add to our list of cubes to rotate
 </pre>
@@ -121,16 +119,16 @@ cubes.push(cube);  // add to our list of cubes to rotate
 }
 </pre>
 <p>The only extra thing we need to do is set the <code class="notranslate" translate="no">needsUpdate</code> property
-of the <a href="/docs/#api/en/textures/CanvasTexture"><code class="notranslate" translate="no">CanvasTexture</code></a> to tell three.js to update the texture with
+of the <a href="/docs/#api/en/textures/CanvasTexture"><code class="notranslate" translate="no">CanvasTexture</code></a> to tell Truce to update the texture with
 the latest contents of the canvas.</p>
 <p>And with that we have a canvas textured cube</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/canvas-textured-cube.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/canvas-textured-cube.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/canvas-textured-cube.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/canvas-textured-cube.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
-<p>Note that if you want to use three.js to draw into the canvas you're
+<p>Note that if you want to use Truce to draw into the canvas you're
 better off using a <code class="notranslate" translate="no">RenderTarget</code> which is covered in <a href="rendertargets.html">this article</a>.</p>
 <p>A common use case for canvas textures is to provide text in a scene.
 For example if you wanted to put a person's name on their character's
@@ -139,13 +137,13 @@ badge you might use a canvas texture to texture the badge.</p>
 or label.</p>
 <p>Let's take the example above and remove all the cube related
 stuff. Then let's set the background to white and add two <a href="lights.html">lights</a>.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new THREE.Scene();
-+scene.background = new THREE.Color('white');
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const scene = new TRUCE.Scene();
++scene.background = new TRUCE.Color('white');
 +
 +function addLight(position) {
 +  const color = 0xFFFFFF;
 +  const intensity = 1;
-+  const light = new THREE.DirectionalLight(color, intensity);
++  const light = new TRUCE.DirectionalLight(color, intensity);
 +  light.position.set(...position);
 +  scene.add(light);
 +  scene.add(light.target);
@@ -185,50 +183,50 @@ for the head, and a plane for the label.</p>
 +const bodyRadiusBottom = .2;
 +const bodyHeight = 2;
 +const bodyRadialSegments = 6;
-+const bodyGeometry = new THREE.CylinderGeometry(
++const bodyGeometry = new TRUCE.CylinderGeometry(
 +    bodyRadiusTop, bodyRadiusBottom, bodyHeight, bodyRadialSegments);
 +
 +const headRadius = bodyRadiusTop * 0.8;
 +const headLonSegments = 12;
 +const headLatSegments = 5;
-+const headGeometry = new THREE.SphereGeometry(
++const headGeometry = new TRUCE.SphereGeometry(
 +    headRadius, headLonSegments, headLatSegments);
 +
-+const labelGeometry = new THREE.PlaneGeometry(1, 1);
++const labelGeometry = new TRUCE.PlaneGeometry(1, 1);
 </pre>
 <p>Then let's make a function to build a person from these
 parts.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">+function makePerson(x, size, name, color) {
 +  const canvas = makeLabelCanvas(size, name);
-+  const texture = new THREE.CanvasTexture(canvas);
++  const texture = new TRUCE.CanvasTexture(canvas);
 +  // because our canvas is likely not a power of 2
 +  // in both dimensions set the filtering appropriately.
-+  texture.minFilter = THREE.LinearFilter;
-+  texture.wrapS = THREE.ClampToEdgeWrapping;
-+  texture.wrapT = THREE.ClampToEdgeWrapping;
++  texture.minFilter = TRUCE.LinearFilter;
++  texture.wrapS = TRUCE.ClampToEdgeWrapping;
++  texture.wrapT = TRUCE.ClampToEdgeWrapping;
 +
-+  const labelMaterial = new THREE.MeshBasicMaterial({
++  const labelMaterial = new TRUCE.MeshBasicMaterial({
 +    map: texture,
-+    side: THREE.DoubleSide,
++    side: TRUCE.DoubleSide,
 +    transparent: true,
 +  });
-+  const bodyMaterial = new THREE.MeshPhongMaterial({
++  const bodyMaterial = new TRUCE.MeshPhongMaterial({
 +    color,
 +    flatShading: true,
 +  });
 +
-+  const root = new THREE.Object3D();
++  const root = new TRUCE.Object3D();
 +  root.position.x = x;
 +
-+  const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
++  const body = new TRUCE.Mesh(bodyGeometry, bodyMaterial);
 +  root.add(body);
 +  body.position.y = bodyHeight / 2;
 +
-+  const head = new THREE.Mesh(headGeometry, bodyMaterial);
++  const head = new TRUCE.Mesh(headGeometry, bodyMaterial);
 +  root.add(head);
 +  head.position.y = bodyHeight + headRadius * 1.1;
 +
-+  const label = new THREE.Mesh(labelGeometry, labelMaterial);
++  const label = new TRUCE.Mesh(labelGeometry, labelMaterial);
 +  root.add(label);
 +  label.position.y = bodyHeight * 4 / 5;
 +  label.position.z = bodyRadiusTop * 1.01;
@@ -256,7 +254,7 @@ tall and however wide is needed to fit the text.</p>
 </pre>
 <p>What's left is to add some <a href="/docs/#examples/controls/OrbitControls"><code class="notranslate" translate="no">OrbitControls</code></a> so we can move
 the camera.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 +import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 </pre>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const fov = 75;
@@ -264,7 +262,7 @@ const aspect = 2;  // the canvas default
 const near = 0.1;
 -const far = 5;
 +const far = 50;
-const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+const camera = new TRUCE.PerspectiveCamera(fov, aspect, near, far);
 -camera.position.z = 2;
 +camera.position.set(0, 2, 5);
 
@@ -273,9 +271,9 @@ const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
 +controls.update();
 </pre>
 <p>and we get simple labels.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/canvas-textured-labels.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/canvas-textured-labels.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/canvas-textured-labels.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/canvas-textured-labels.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -350,9 +348,9 @@ width like this</p>
 +makePerson(+3, 150, 32, 'Red Menace', 'red');
 </pre>
 <p>and we get labels where the text is centered and scaled to fit</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/canvas-textured-labels-scale-to-fit.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/canvas-textured-labels-scale-to-fit.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/canvas-textured-labels-scale-to-fit.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/canvas-textured-labels-scale-to-fit.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -360,7 +358,7 @@ width like this</p>
 canvas per texture is up to you. If you need to update them often then
 having one canvas per texture is probably the best option. If they are
 rarely or never updated then you can choose to use a single canvas
-for multiple textures by forcing three.js to use the texture.
+for multiple textures by forcing Truce to use the texture.
 Let's change the code above to do just that.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const ctx = document.createElement('canvas').getContext('2d');
 
@@ -374,11 +372,11 @@ function makeLabelCanvas(baseWidth, size, name) {
 }
 
 +const forceTextureInitialization = function() {
-+  const material = new THREE.MeshBasicMaterial();
-+  const geometry = new THREE.PlaneGeometry();
-+  const scene = new THREE.Scene();
-+  scene.add(new THREE.Mesh(geometry, material));
-+  const camera = new THREE.Camera();
++  const material = new TRUCE.MeshBasicMaterial();
++  const geometry = new TRUCE.PlaneGeometry();
++  const scene = new TRUCE.Scene();
++  scene.add(new TRUCE.Mesh(geometry, material));
++  const camera = new TRUCE.Camera();
 +
 +  return function forceTextureInitialization(texture) {
 +    material.map = texture;
@@ -388,19 +386,19 @@ function makeLabelCanvas(baseWidth, size, name) {
 
 function makePerson(x, labelWidth, size, name, color) {
   const canvas = makeLabelCanvas(labelWidth, size, name);
-  const texture = new THREE.CanvasTexture(canvas);
+  const texture = new TRUCE.CanvasTexture(canvas);
   // because our canvas is likely not a power of 2
   // in both dimensions set the filtering appropriately.
-  texture.minFilter = THREE.LinearFilter;
-  texture.wrapS = THREE.ClampToEdgeWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.minFilter = TRUCE.LinearFilter;
+  texture.wrapS = TRUCE.ClampToEdgeWrapping;
+  texture.wrapT = TRUCE.ClampToEdgeWrapping;
 +  forceTextureInitialization(texture);
 
   ...
 </pre>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/canvas-textured-labels-one-canvas.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/canvas-textured-labels-one-canvas.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/canvas-textured-labels-one-canvas.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/canvas-textured-labels-one-canvas.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>

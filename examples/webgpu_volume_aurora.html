@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - volumetric aurora</title>
+		<title>Truce webgpu - volumetric aurora</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - volumetric aurora">
+		<meta property="og:title" content="Truce webgpu - volumetric aurora">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_volume_aurora.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_volume_aurora.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Volumetric Aurora</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Volumetric Aurora</span>
 			</div>
 
 			<small>An emissive volume in a scene without lights.</small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, abs, cameraPosition, color, exp, float, floor, fract, interleavedGradientNoise, mix, normalWorld, normalWorldGeometry, pass, positionWorld, range, reflector, screenCoordinate, smoothstep, texture, time, uniform, uv, vec2, vec3 } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -53,14 +51,14 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.5, 1500 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.5, 1500 );
 				camera.position.set( 0, 5, 120 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const noiseTexture = await new THREE.TextureLoader().loadAsync( 'textures/noises/perlin/rgb-256x256.png' );
-				noiseTexture.wrapS = THREE.RepeatWrapping;
-				noiseTexture.wrapT = THREE.RepeatWrapping;
+				const noiseTexture = await new TRUCE.TextureLoader().loadAsync( 'textures/noises/perlin/rgb-256x256.png' );
+				noiseTexture.wrapS = TRUCE.RepeatWrapping;
+				noiseTexture.wrapT = TRUCE.RepeatWrapping;
 
 				const noise = ( position ) => texture( noiseTexture, position, 0 ).rgb;
 
@@ -70,13 +68,13 @@
 
 				scene.backgroundNode = mix( horizonColor, color( 0x02040c ), smoothstep( 0, 0.5, normalWorldGeometry.y ) );
 
-				const starMaterial = new THREE.SpriteNodeMaterial( { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending } );
-				starMaterial.positionNode = range( new THREE.Vector3( - 1, 0, - 1 ), new THREE.Vector3( 1, 1, 1 ) ).normalize().mul( 700 );
+				const starMaterial = new TRUCE.SpriteNodeMaterial( { transparent: true, depthWrite: false, blending: TRUCE.AdditiveBlending } );
+				starMaterial.positionNode = range( new TRUCE.Vector3( - 1, 0, - 1 ), new TRUCE.Vector3( 1, 1, 1 ) ).normalize().mul( 700 );
 				starMaterial.scaleNode = range( 1, 2.6 );
 				starMaterial.colorNode = mix( color( 0x9dbcff ), color( 0xffe2c4 ), range( 0, 1 ) ).mul( range( 0.1, 1 ).pow( 3 ) ).mul( 2 );
 				starMaterial.opacityNode = smoothstep( 0.5, 0, uv().distance( 0.5 ) );
 
-				const stars = new THREE.Sprite( starMaterial );
+				const stars = new TRUCE.Sprite( starMaterial );
 				stars.count = 4000;
 				stars.frustumCulled = false;
 				stars.zLayer = 0;
@@ -89,9 +87,9 @@
 
 				const BOTTOM = 55, HEIGHT = 70;
 
-				const auroraMaterial = new THREE.VolumeNodeMaterial();
+				const auroraMaterial = new TRUCE.VolumeNodeMaterial();
 				auroraMaterial.steps = 80;
-				auroraMaterial.blending = THREE.AdditiveBlending;
+				auroraMaterial.blending = TRUCE.AdditiveBlending;
 				auroraMaterial.depthTest = true;
 				auroraMaterial.offsetNode = interleavedGradientNoise( screenCoordinate );
 
@@ -129,25 +127,25 @@
 
 				} );
 
-				const aurora = new THREE.Mesh( new THREE.BoxGeometry( 700, HEIGHT, 700 ), auroraMaterial );
+				const aurora = new TRUCE.Mesh( new TRUCE.BoxGeometry( 700, HEIGHT, 700 ), auroraMaterial );
 				aurora.position.y = BOTTOM + HEIGHT / 2;
 
 				// The aurora has its own scene, rendered at a lower resolution
 
-				const auroraScene = new THREE.Scene();
+				const auroraScene = new TRUCE.Scene();
 				aurora.zLayer = 0;
 				auroraScene.add( aurora );
 
 				// Mountains
 
-				const mountainMaterial = new THREE.MeshBasicNodeMaterial();
+				const mountainMaterial = new TRUCE.MeshBasicNodeMaterial();
 
 				const snow = smoothstep( 0.55, 0.9, normalWorld.y ).mul( smoothstep( 0, 25, positionWorld.y ) );
 				const haze = smoothstep( 100, 900, positionWorld.distance( cameraPosition ) );
 
 				mountainMaterial.colorNode = mix( mix( color( 0x010306 ), color( 0x1c5a50 ), snow ), horizonColor, haze );
 
-				const mesh = new THREE.Mesh( createMountains(), mountainMaterial );
+				const mesh = new TRUCE.Mesh( createMountains(), mountainMaterial );
 				mesh.zLayer = 0;
 				scene.add( mesh );
 
@@ -164,10 +162,10 @@
 
 				const fresnel = view.normalize().y.oneMinus().pow( 4 );
 
-				const lakeMaterial = new THREE.MeshBasicNodeMaterial();
+				const lakeMaterial = new TRUCE.MeshBasicNodeMaterial();
 				lakeMaterial.colorNode = vec3( 0.001, 0.004, 0.008 ).add( reflection.rgb.mul( fresnel.mul( 0.85 ).add( 0.05 ) ) );
 
-				const lake = new THREE.Mesh( new THREE.PlaneGeometry( 1000, 1000 ), lakeMaterial );
+				const lake = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 1000, 1000 ), lakeMaterial );
 				lake.rotation.x = - Math.PI / 2;
 				lake.zLayer = 0;
 				scene.add( lake );
@@ -183,17 +181,17 @@
 
 				// Renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
 				// Render Pipeline
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				const scenePass = pass( scene, camera );
 
@@ -228,7 +226,7 @@
 
 			function createMountains() {
 
-				const geometry = new THREE.PlaneGeometry( 1000, 1000, 255, 255 ).rotateX( - Math.PI / 2 );
+				const geometry = new TRUCE.PlaneGeometry( 1000, 1000, 255, 255 ).rotateX( - Math.PI / 2 );
 				const position = geometry.attributes.position;
 				const perlin = new ImprovedNoise();
 
@@ -247,7 +245,7 @@
 
 					// Leave room for the lake
 
-					const shore = THREE.MathUtils.smoothstep( Math.hypot( x, z ), 170, 400 );
+					const shore = TRUCE.MathUtils.smoothstep( Math.hypot( x, z ), 170, 400 );
 
 					position.setY( i, shore * Math.max( ridges, 0 ) ** 1.5 * 26 - 3 );
 

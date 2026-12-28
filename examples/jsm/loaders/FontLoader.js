@@ -15,7 +15,7 @@ import {
  * ```
  *
  * @augments Loader
- * @three_import import { FontLoader } from 'truce/addons/loaders/FontLoader.js';
+ * @truce_import import { FontLoader } from 'truce/addons/loaders/FontLoader.js';
  */
 class FontLoader extends Loader {
 
@@ -187,7 +187,7 @@ function createPath( char, scale, offsetX, offsetY, data ) {
 
 	if ( ! glyph ) {
 
-		console.error( 'THREE.Font: character "' + char + '" does not exists in font family ' + data.familyName + '.' );
+		console.error( 'TRUCE.Font: character "' + char + '" does not exists in font family ' + data.familyName + '.' );
 
 		return;
 

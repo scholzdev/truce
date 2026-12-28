@@ -1135,8 +1135,8 @@ class Renderer {
 
 	/**
 	 * The coordinate system of the renderer. The value of this property
-	 * depends on the selected backend. Either `THREE.WebGLCoordinateSystem` or
-	 * `THREE.WebGPUCoordinateSystem`.
+	 * depends on the selected backend. Either `TRUCE.WebGLCoordinateSystem` or
+	 * `TRUCE.WebGPUCoordinateSystem`.
 	 *
 	 * @readonly
 	 * @type {number}
@@ -1580,7 +1580,7 @@ class Renderer {
 
 		if ( computeList.length === 0 || computeList.some( ( computeNode ) => computeNode === undefined || computeNode === null || computeNode.isComputeNode !== true ) ) {
 
-			throw new Error( 'THREE.Renderer: .compileComputeAsync() expects a ComputeNode.' );
+			throw new Error( 'TRUCE.Renderer: .compileComputeAsync() expects a ComputeNode.' );
 
 		}
 
@@ -1776,7 +1776,7 @@ class Renderer {
 	 */
 	async waitForGPU() {
 
-		throw new Error( 'THREE.Renderer: waitForGPU() has been removed. Read https://github.com/mrdoob/three.js/issues/32012 for more information.' );
+		throw new Error( 'TRUCE.Renderer: waitForGPU() has been removed, because an app can not wait for the graphics card without making it slower.' );
 
 	}
 
@@ -1927,7 +1927,7 @@ class Renderer {
 	 */
 	_onError( info ) {
 
-		let errorMessage = `THREE.WebGPURenderer: Uncaptured ${ info.api } ${ info.type }`;
+		let errorMessage = `TRUCE.WebGPURenderer: Uncaptured ${ info.api } ${ info.type }`;
 
 		if ( info.message ) {
 
@@ -2095,7 +2095,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .render() called before the backend is initialized. Use "await renderer.init();" before rendering.' );
+			throw new Error( 'TRUCE.Renderer: .render() called before the backend is initialized. Use "await renderer.init();" before rendering.' );
 
 		}
 
@@ -3075,7 +3075,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .updateFrame() called before the backend is initialized. Use "await renderer.init();" before updating the frame.' );
+			throw new Error( 'TRUCE.Renderer: .updateFrame() called before the backend is initialized. Use "await renderer.init();" before updating the frame.' );
 
 		}
 
@@ -3123,7 +3123,7 @@ class Renderer {
 
 		if ( offset % 4 !== 0 || ( count > 0 && count % 4 !== 0 ) ) {
 
-			throw new Error( 'THREE.Renderer: "getArrayBufferAsync()" offset and count must be a multiple of 4.' );
+			throw new Error( 'TRUCE.Renderer: "getArrayBufferAsync()" offset and count must be a multiple of 4.' );
 
 		}
 
@@ -3313,7 +3313,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .resetState() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .resetState() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -3473,7 +3473,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .clear() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .clear() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -3988,13 +3988,13 @@ class Renderer {
 
 		if ( computeList.length === 0 || computeList.some( computeNode => computeNode?.isComputeNode !== true ) ) {
 
-			throw new Error( 'THREE.Renderer: ".compute()" expects a "ComputeNode".' );
+			throw new Error( 'TRUCE.Renderer: ".compute()" expects a "ComputeNode".' );
 
 		}
 
 		if ( dispatchSize !== null && computeList.some( computeNode => computeNode.count !== null || computeNode.dispatchSize !== null ) ) {
 
-			throw new Error( 'THREE.Renderer: A dispatch size cannot be passed to "renderer.compute()" for nodes created with "compute( count )". Use "computeKernel()" instead.' );
+			throw new Error( 'TRUCE.Renderer: A dispatch size cannot be passed to "renderer.compute()" for nodes created with "compute( count )". Use "computeKernel()" instead.' );
 
 		}
 
@@ -4195,7 +4195,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .hasFeature() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .hasFeature() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -4245,7 +4245,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .initTexture() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .initTexture() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -4262,7 +4262,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .initRenderTarget() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .initRenderTarget() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
@@ -4304,7 +4304,7 @@ class Renderer {
 
 			} else {
 
-				throw new Error( 'THREE.Renderer: The rectangle of copyFramebufferToTexture() must be a Vector2 or a Vector4.' );
+				throw new Error( 'TRUCE.Renderer: The rectangle of copyFramebufferToTexture() must be a Vector2 or a Vector4.' );
 
 			}
 
@@ -4597,7 +4597,7 @@ class Renderer {
 
 					if ( this.shadowMap.transmitted !== true ) {
 
-						throw new Error( `THREE.Renderer: "castShadowNode" of the ${ material.type }${ material.name ? ` "${ material.name }"` : '' } needs renderer.shadowMap.transmitted = true.` );
+						throw new Error( `TRUCE.Renderer: "castShadowNode" of the ${ material.type }${ material.name ? ` "${ material.name }"` : '' } needs renderer.shadowMap.transmitted = true.` );
 
 					}
 
@@ -4923,7 +4923,7 @@ class Renderer {
 
 		if ( this._initialized === false ) {
 
-			throw new Error( 'THREE.Renderer: .hasCompatibility() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.Renderer: .hasCompatibility() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 

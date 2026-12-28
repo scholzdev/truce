@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - lines - fat - wireframe</title>
+		<title>Truce webgl - lines - fat - wireframe</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - lines - fat - wireframe">
+		<meta property="og:title" content="Truce webgl - lines - fat - wireframe">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_lines_fat_wireframe.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_lines_fat_wireframe.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
@@ -15,12 +13,12 @@
 
 		<div id="container"></div>
 
-		<div id="info"><a href="https://threejs.org" target="_blank">three.js</a> - fat lines</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank">Truce</a> - fat lines</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -52,19 +50,19 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setClearColor( 0x000000, 0.0 );
 				renderer.setAnimationLoop( animate );
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 1000 );
 				camera.position.set( - 50, 0, 50 );
 
-				camera2 = new THREE.PerspectiveCamera( 40, 1, 1, 1000 );
+				camera2 = new TRUCE.PerspectiveCamera( 40, 1, 1, 1000 );
 				camera2.position.copy( camera.position );
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -74,7 +72,7 @@
 
 				// Wireframe ( WireframeGeometry2, LineMaterial )
 
-				let geo = new THREE.IcosahedronGeometry( 20, 1 );
+				let geo = new TRUCE.IcosahedronGeometry( 20, 1 );
 
 				const geometry = new WireframeGeometry2( geo );
 
@@ -92,14 +90,14 @@
 				scene.add( wireframe );
 
 
-				// Line ( THREE.WireframeGeometry, THREE.LineBasicMaterial ) - rendered with gl.LINE
+				// Line ( TRUCE.WireframeGeometry, TRUCE.LineBasicMaterial ) - rendered with gl.LINE
 
-				geo = new THREE.WireframeGeometry( geo );
+				geo = new TRUCE.WireframeGeometry( geo );
 
-				matLineBasic = new THREE.LineBasicMaterial( { color: 0x4080ff } );
-				matLineDashed = new THREE.LineDashedMaterial( { scale: 2, dashSize: 1, gapSize: 1 } );
+				matLineBasic = new TRUCE.LineBasicMaterial( { color: 0x4080ff } );
+				matLineDashed = new TRUCE.LineDashedMaterial( { scale: 2, dashSize: 1, gapSize: 1 } );
 
-				wireframe1 = new THREE.LineSegments( geo, matLineBasic );
+				wireframe1 = new TRUCE.LineSegments( geo, matLineBasic );
 				wireframe1.computeLineDistances();
 				wireframe1.visible = false;
 				scene.add( wireframe1 );
@@ -212,7 +210,7 @@
 					matLine.dashed = val;
 
 					// dashed is implemented as a defines -- not as a uniform. this could be changed.
-					// ... or THREE.LineDashedMaterial could be implemented as a separate material
+					// ... or TRUCE.LineDashedMaterial could be implemented as a separate material
 					// temporary hack - renderer should do this eventually
 					if ( val ) matLine.defines.USE_DASH = ''; else delete matLine.defines.USE_DASH;
 					matLine.needsUpdate = true;

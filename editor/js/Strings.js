@@ -1978,7 +1978,7 @@ function Strings( config ) {
 			'menubar/help': 'ヘルプ',
 			'menubar/help/source_code': 'ソースコード',
 			'menubar/help/icons': 'アイコンパック',
-			'menubar/help/about': 'Three.js について',
+			'menubar/help/about': 'Truce について',
 			'menubar/help/manual': 'マニュアル',
 
 			'sidebar/animations': 'アニメーション',
@@ -2444,7 +2444,7 @@ function Strings( config ) {
 			'menubar/help': '도움말',
 			'menubar/help/source_code': '소스 코드',
 			'menubar/help/icons': '아이콘 팩',
-			'menubar/help/about': 'Three.js 알아보기',
+			'menubar/help/about': 'Truce 알아보기',
 			'menubar/help/manual': '매뉴얼',
 
 			'sidebar/animations': '애니메이션',

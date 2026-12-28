@@ -5,22 +5,22 @@ import { clamp } from './MathUtils.js';
  * (labeled x and y), which can be used to represent a number of things, such as:
  *
  * - A point in 2D space (i.e. a position on a plane).
- * - A direction and length across a plane. In three.js the length will
+ * - A direction and length across a plane. In Truce the length will
  * always be the Euclidean distance(straight-line distance) from `(0, 0)` to `(x, y)`
  * and the direction is also measured from `(0, 0)` towards `(x, y)`.
  * - Any arbitrary ordered pair of numbers.
  *
  * There are other things a 2D vector can be used to represent, such as
  * momentum vectors, complex numbers and so on, however these are the most
- * common uses in three.js.
+ * common uses in Truce.
  *
  * Iterating through a vector instance will yield its components `(x, y)` in
  * the corresponding order.
  * ```js
- * const a = new THREE.Vector2( 0, 1 );
+ * const a = new TRUCE.Vector2( 0, 1 );
  *
  * //no arguments; will be initialised to (0, 0)
- * const b = new THREE.Vector2( );
+ * const b = new TRUCE.Vector2( );
  *
  * const d = a.distanceTo( b );
  * ```
@@ -170,7 +170,7 @@ class Vector2 {
 
 			case 0: this.x = value; break;
 			case 1: this.y = value; break;
-			default: throw new Error( 'THREE.Vector2: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector2: index is out of range: ' + index );
 
 		}
 
@@ -190,7 +190,7 @@ class Vector2 {
 
 			case 0: return this.x;
 			case 1: return this.y;
-			default: throw new Error( 'THREE.Vector2: index is out of range: ' + index );
+			default: throw new Error( 'TRUCE.Vector2: index is out of range: ' + index );
 
 		}
 

@@ -2,7 +2,7 @@ import FightGuard from '../../../../../src/renderers/common/FightGuard.js';
 
 import {
 	BoxGeometry, DoubleSide, Group, InstancedMesh, LOD, LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, RenderTarget, Scene
-} from '../../../../../src/Three.Core.js';
+} from '../../../../../src/Truce.Core.js';
 import { getConsoleFunction, setConsoleFunction } from '../../../../../src/utils.js';
 import { getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
@@ -69,7 +69,7 @@ export default QUnit.module( 'Renderers', () => {
 			const run = createRun( new Scene().add( poster, wall, createPlane( 'far', 4, - 1 ) ) );
 
 			const message = run( 1 );
-			assert.ok( message.startsWith( 'THREE.WebGPURenderer: 1 pair of meshes flickers' ), 'In the first frame' );
+			assert.ok( message.startsWith( 'TRUCE.WebGPURenderer: 1 pair of meshes flickers' ), 'In the first frame' );
 			assert.ok( message.includes( 'Mesh "poster" in Scene' ) && message.includes( 'Mesh "wall" in Scene' ), 'Names both' );
 			assert.notOk( message.includes( 'far' ), 'Names no other mesh' );
 			assert.ok( message.includes( 'at point (' ) && message.includes( 'zLayer = 1' ), 'Says where it is and how to fix it' );

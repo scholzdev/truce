@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js xr - sculpt</title>
+		<title>Truce xr - sculpt</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 		<link type="text/css" rel="stylesheet" href="main.css">
@@ -9,14 +9,14 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> xr - sculpt<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> xr - sculpt<br/>
 			Trigger to sculpt. Squeeze to toggle negative. Thumbstick to cycle tools.
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -24,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { XRButton } from 'truce/addons/webxr/XRButton.js';
 			import { XRControllerModelFactory } from 'truce/addons/webxr/XRControllerModelFactory.js';
@@ -42,7 +42,7 @@
 			const strokeInterval = 1000 / 90;
 			const maxStrokesPerFrame = 4;
 
-			const _ray = new THREE.Ray();
+			const _ray = new TRUCE.Ray();
 
 			init();
 
@@ -50,7 +50,7 @@
 
 				// Renderer
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -61,12 +61,12 @@
 
 				// Scene
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x222222 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x222222 );
 
 				// Camera
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 50 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 50 );
 				camera.position.set( 0, 1.6, 3 );
 
 				// Controls
@@ -77,26 +77,26 @@
 
 				// Lights
 
-				scene.add( new THREE.HemisphereLight( 0x888877, 0x777788, 3 ) );
+				scene.add( new TRUCE.HemisphereLight( 0x888877, 0x777788, 3 ) );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.position.set( 1, 3, 2 );
 				scene.add( dirLight );
 
 				// Grid
 
-				const grid = new THREE.GridHelper( 4, 1, 0x111111, 0x111111 );
+				const grid = new TRUCE.GridHelper( 4, 1, 0x111111, 0x111111 );
 				scene.add( grid );
 
 				// Mesh
 
-				const geometry = new THREE.IcosahedronGeometry( 0.3, 24 );
-				const material = new THREE.MeshStandardMaterial( {
+				const geometry = new TRUCE.IcosahedronGeometry( 0.3, 24 );
+				const material = new TRUCE.MeshStandardMaterial( {
 					color: 0xcc6644,
 					roughness: 0.4,
 					metalness: 0.1
 				} );
-				mesh = new THREE.Mesh( geometry, material );
+				mesh = new TRUCE.Mesh( geometry, material );
 				mesh.position.set( 0, 1.2, - 0.8 );
 				scene.add( mesh );
 
@@ -186,30 +186,30 @@
 
 				// Controller rays
 
-				const lineGeometry = new THREE.BufferGeometry().setFromPoints( [
-					new THREE.Vector3( 0, 0, 0 ),
-					new THREE.Vector3( 0, 0, - 5 )
+				const lineGeometry = new TRUCE.BufferGeometry().setFromPoints( [
+					new TRUCE.Vector3( 0, 0, 0 ),
+					new TRUCE.Vector3( 0, 0, - 5 )
 				] );
-				const lineMaterial = new THREE.LineBasicMaterial( { color: 0xffffff, transparent: true, opacity: 0.25 } );
+				const lineMaterial = new TRUCE.LineBasicMaterial( { color: 0xffffff, transparent: true, opacity: 0.25 } );
 
-				controller1.add( new THREE.Line( lineGeometry, lineMaterial ) );
-				controller2.add( new THREE.Line( lineGeometry, lineMaterial ) );
+				controller1.add( new TRUCE.Line( lineGeometry, lineMaterial ) );
+				controller2.add( new TRUCE.Line( lineGeometry, lineMaterial ) );
 
 				// Brush cursors
 
-				const cursorGeo = new THREE.SphereGeometry( 1, 16, 12 );
-				const cursorMat = new THREE.MeshBasicMaterial( {
+				const cursorGeo = new TRUCE.SphereGeometry( 1, 16, 12 );
+				const cursorMat = new TRUCE.MeshBasicMaterial( {
 					color: 0xffffff,
 					transparent: true,
 					opacity: 0.15,
 					depthWrite: false
 				} );
 
-				cursor1 = new THREE.Mesh( cursorGeo, cursorMat );
+				cursor1 = new TRUCE.Mesh( cursorGeo, cursorMat );
 				cursor1.visible = false;
 				scene.add( cursor1 );
 
-				cursor2 = new THREE.Mesh( cursorGeo, cursorMat.clone() );
+				cursor2 = new TRUCE.Mesh( cursorGeo, cursorMat.clone() );
 				cursor2.visible = false;
 				scene.add( cursor2 );
 

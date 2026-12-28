@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - meshlets city</title>
+		<title>Truce webgpu - meshlets city</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - meshlets city">
+		<meta property="og:title" content="Truce webgpu - meshlets city">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_meshlets_city.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_meshlets_city.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Meshlets City</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Meshlets City</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, mrt, output, velocity, fog, pmremTexture, positionWorld, positionView, cameraPosition, cameraViewMatrix, cameraProjectionMatrix, modelViewProjection, overrideNodes, context, uniform, vec3, vec4, select, abs, exp, max } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -108,10 +106,10 @@
 
 			async function init() {
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( Math.min( window.devicePixelRatio, 1.5 ) ); // limit the pixel ratio to improve performance on high-DPI displays
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = parameters.meshlets ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = parameters.meshlets ? TRUCE.NoToneMapping : TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 0.13;
 				renderer.shadowMap.enabled = true;
 				renderer.inspector = new Inspector();
@@ -133,9 +131,9 @@
 
 				await renderer.init();
 
-				pmremGenerator = new THREE.PMREMGenerator( renderer );
+				pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// without irradiance probes the sky provides the fill light
 
@@ -150,10 +148,10 @@
 				sky.mieCoefficient.value = 0.032;
 				sky.mieDirectionalG.value = 0.88;
 
-				sun = new THREE.Vector3();
-				envScene = new THREE.Scene();
+				sun = new TRUCE.Vector3();
+				envScene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 55, window.innerWidth / window.innerHeight, 1, 30000 );
+				camera = new TRUCE.PerspectiveCamera( 55, window.innerWidth / window.innerHeight, 1, 30000 );
 
 				setCameraMode( parameters.camera );
 
@@ -166,13 +164,13 @@
 				window.addEventListener( 'keydown', ( event ) => keys[ event.code ] = true );
 				window.addEventListener( 'keyup', ( event ) => keys[ event.code ] = false );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 
 				city = new CityGenerator( { seed: parameters.seed } );
 
 				// a single directional key aligned with the sky's sun
 
-				sunLight = new THREE.DirectionalLight();
+				sunLight = new TRUCE.DirectionalLight();
 				sunLight.castShadow = parameters.shadows;
 				sunLight.shadow.mapSize.set( 4096, 4096 );
 				sunLight.shadow.normalBias = 0.05;
@@ -247,7 +245,7 @@
 					[ modelViewProjection, ( builder ) => builder.camera === camera && ! builder.material.vertexNode ? curvedProjection().toVar() : modelViewProjection ]
 				], context( { getBoundingSphere } ) );
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				setupPostProcessing();
 
@@ -323,7 +321,7 @@
 
 					pipelines[ 'meshlet' ].debug = value;
 					pipelines[ 'visibility-buffer' ].debug = value;
-					renderer.toneMapping = value ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+					renderer.toneMapping = value ? TRUCE.NoToneMapping : TRUCE.ACESFilmicToneMapping;
 
 				} );
 
@@ -363,7 +361,7 @@
 					} ) );
 
 					const velocityTexture = scenePass.getTexture( 'velocity' );
-					velocityTexture.format = THREE.RGFormat;
+					velocityTexture.format = TRUCE.RGFormat;
 
 					colorNode = traa( scenePass.getTextureNode( 'output' ), scenePass.getTextureNode( 'depth' ), scenePass.getTextureNode( 'velocity' ), camera );
 
@@ -395,24 +393,24 @@
 
 				sun.setFromSphericalCoords(
 					1,
-					THREE.MathUtils.degToRad( 90 - elevation ),
-					THREE.MathUtils.degToRad( azimuth )
+					TRUCE.MathUtils.degToRad( 90 - elevation ),
+					TRUCE.MathUtils.degToRad( azimuth )
 				);
 				sky.sunPosition.value.copy( sun );
 
-				const sinElevation = Math.sin( THREE.MathUtils.degToRad( elevation ) );
+				const sinElevation = Math.sin( TRUCE.MathUtils.degToRad( elevation ) );
 				const transmittance = Math.sqrt( Math.max( sinElevation, 0 ) ); // 0 at the horizon → 1 at the zenith
-				sunLight.color.set( 0xffb072 ).lerp( new THREE.Color( 0xfff4e8 ), transmittance );
+				sunLight.color.set( 0xffb072 ).lerp( new TRUCE.Color( 0xfff4e8 ), transmittance );
 				sunLight.intensity = 100 * transmittance;
 				sunLight.position.copy( sun ).multiplyScalar( 4000 );
 
 				// shrink-wrap the shadow camera around the whole city for this sun angle
 
 				const shadowCamera = sunLight.shadow.camera;
-				const lightSpace = new THREE.Quaternion().setFromRotationMatrix( new THREE.Matrix4().lookAt( sunLight.position, scene.position, THREE.Object3D.DEFAULT_UP ) ).invert();
+				const lightSpace = new TRUCE.Quaternion().setFromRotationMatrix( new TRUCE.Matrix4().lookAt( sunLight.position, scene.position, TRUCE.Object3D.DEFAULT_UP ) ).invert();
 
-				const fit = new THREE.Box3();
-				const corner = new THREE.Vector3();
+				const fit = new TRUCE.Box3();
+				const corner = new TRUCE.Vector3();
 
 				for ( let i = 0; i < 8; i ++ ) {
 
@@ -538,7 +536,7 @@
 
 					for ( const tower of skyscrapers ) {
 
-						const lod = new THREE.LOD();
+						const lod = new TRUCE.LOD();
 						lod.position.copy( tower.position );
 						lod.quaternion.copy( tower.quaternion );
 						lod.scale.copy( tower.scale );
@@ -548,7 +546,7 @@
 						tower.quaternion.identity();
 						tower.scale.set( 1, 1, 1 );
 
-						const far = new THREE.Mesh( tower.geometry, materials.buildingFar );
+						const far = new TRUCE.Mesh( tower.geometry, materials.buildingFar );
 						far.name = 'SkyscraperFar';
 						far.castShadow = tower.castShadow;
 						far.receiveShadow = tower.receiveShadow;
@@ -575,7 +573,7 @@
 
 				const gpuDriven = parameters.pipeline === 'meshlet' || parameters.pipeline === 'visibility-buffer';
 
-				tilesGroup = parameters.static && gpuDriven ? new THREE.BundleGroup() : new THREE.Group();
+				tilesGroup = parameters.static && gpuDriven ? new TRUCE.BundleGroup() : new TRUCE.Group();
 
 				for ( let x = 0; x < tiles; x ++ ) {
 
@@ -602,16 +600,16 @@
 				// the plane is subdivided, the curved world bends its vertices
 
 				const groundSegments = 10;
-				const groundGeometry = new THREE.PlaneGeometry( floorW, floorD, Math.ceil( floorW / groundSegments ), Math.ceil( floorD / groundSegments ) ).rotateX( - Math.PI / 2 );
+				const groundGeometry = new TRUCE.PlaneGeometry( floorW, floorD, Math.ceil( floorW / groundSegments ), Math.ceil( floorD / groundSegments ) ).rotateX( - Math.PI / 2 );
 
-				ground = new THREE.Mesh( groundGeometry, ground ? ground.material : createRoadMaterial( city.layout ) );
+				ground = new TRUCE.Mesh( groundGeometry, ground ? ground.material : createRoadMaterial( city.layout ) );
 				ground.receiveShadow = true;
 				ground.zLayer = 0;
 				scene.add( ground );
 
-				cityBounds = new THREE.Box3(
-					new THREE.Vector3( - floorW / 2, 0, - floorD / 2 ),
-					new THREE.Vector3( floorW / 2, 160, floorD / 2 )
+				cityBounds = new TRUCE.Box3(
+					new TRUCE.Vector3( - floorW / 2, 0, - floorD / 2 ),
+					new TRUCE.Vector3( floorW / 2, 160, floorD / 2 )
 				);
 
 				updateSun();

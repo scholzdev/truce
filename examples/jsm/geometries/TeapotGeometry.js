@@ -20,13 +20,13 @@ import {
  *
  * ```js
  * const geometry = new TeapotGeometry( 50, 18 );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const teapot = new THREE.Mesh( geometry, material );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const teapot = new TRUCE.Mesh( geometry, material );
  * scene.add( teapot );
  * ```
  *
  * @augments BufferGeometry
- * @three_import import { TeapotGeometry } from 'truce/addons/geometries/TeapotGeometry.js';
+ * @truce_import import { TeapotGeometry } from 'truce/addons/geometries/TeapotGeometry.js';
  */
 class TeapotGeometry extends BufferGeometry {
 

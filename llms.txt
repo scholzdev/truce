@@ -1,7 +1,7 @@
-# Three.js
+# Truce
 
-> Three.js is a cross-browser JavaScript library for creating 3D graphics using WebGL and WebGPU.
+> Truce is a cross-browser JavaScript library for creating 3D graphics using WebGL and WebGPU.
 
-See the full documentation for LLMs at: https://threejs.org/docs/llms.txt
+See the full documentation for LLMs at: https://github.com/scholzdev/truce
 
-For complete inline documentation including TSL: https://threejs.org/docs/llms-full.txt
+For complete inline documentation including TSL: https://github.com/scholzdev/truce

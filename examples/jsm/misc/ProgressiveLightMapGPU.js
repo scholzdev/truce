@@ -18,7 +18,7 @@ import { potpack } from '../libs/potpack.module.js';
  *
  * This class can only be used with {@link WebGPURenderer}.
  *
- * @three_import import { ProgressiveLightMap } from 'truce/addons/misc/ProgressiveLightMapGPU.js';
+ * @truce_import import { ProgressiveLightMap } from 'truce/addons/misc/ProgressiveLightMapGPU.js';
  */
 class ProgressiveLightMap {
 
@@ -98,13 +98,13 @@ class ProgressiveLightMap {
 
 			if ( object.geometry.hasAttribute( 'uv' ) === false ) {
 
-				console.warn( 'THREE.ProgressiveLightMap: All lightmap objects need uvs.' ); continue;
+				console.warn( 'TRUCE.ProgressiveLightMap: All lightmap objects need uvs.' ); continue;
 
 			}
 
 			if ( object.geometry.hasAttribute( 'normal' ) === false ) {
 
-				console.warn( 'THREE.ProgressiveLightMap: All lightmap objects need normals.' ); continue;
+				console.warn( 'TRUCE.ProgressiveLightMap: All lightmap objects need normals.' ); continue;
 
 			}
 
@@ -251,7 +251,7 @@ class ProgressiveLightMap {
 
 		if ( this._lightMapContainers.length === 0 ) {
 
-			console.warn( 'THREE.ProgressiveLightMap: Call .showDebugLightmap() after adding the objects.' );
+			console.warn( 'TRUCE.ProgressiveLightMap: Call .showDebugLightmap() after adding the objects.' );
 
 			return;
 

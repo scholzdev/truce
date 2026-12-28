@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Responsive</title>
+    <title>Truce - Responsive</title>
     <style>
     html, body {
         height: 100%;
@@ -23,38 +23,38 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const rtWidth = 512;
 	const rtHeight = 512;
-	const renderTarget = new THREE.WebGLRenderTarget( rtWidth, rtHeight );
+	const renderTarget = new TRUCE.WebGLRenderTarget( rtWidth, rtHeight );
 
 	const rtFov = 75;
 	const rtAspect = rtWidth / rtHeight;
 	const rtNear = 0.1;
 	const rtFar = 5;
-	const rtCamera = new THREE.PerspectiveCamera( rtFov, rtAspect, rtNear, rtFar );
+	const rtCamera = new TRUCE.PerspectiveCamera( rtFov, rtAspect, rtNear, rtFar );
 	rtCamera.position.z = 2;
 
-	const rtScene = new THREE.Scene();
-	rtScene.background = new THREE.Color( 'red' );
+	const rtScene = new TRUCE.Scene();
+	rtScene.background = new TRUCE.Color( 'red' );
 
 	{
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( - 1, 2, 4 );
 		rtScene.add( light );
 
@@ -63,13 +63,13 @@ function main() {
 	const boxWidth = 1;
 	const boxHeight = 1;
 	const boxDepth = 1;
-	const geometry = new THREE.BoxGeometry( boxWidth, boxHeight, boxDepth );
+	const geometry = new TRUCE.BoxGeometry( boxWidth, boxHeight, boxDepth );
 
 	function makeInstance( geometry, color, x ) {
 
-		const material = new THREE.MeshPhongMaterial( { color } );
+		const material = new TRUCE.MeshPhongMaterial( { color } );
 
-		const cube = new THREE.Mesh( geometry, material );
+		const cube = new TRUCE.Mesh( geometry, material );
 		rtScene.add( cube );
 
 		cube.position.x = x;
@@ -88,25 +88,25 @@ function main() {
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 5;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 2;
 
-	const scene = new THREE.Scene();
+	const scene = new TRUCE.Scene();
 
 	{
 
 		const color = 0xFFFFFF;
 		const intensity = 1;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( - 1, 2, 4 );
 		scene.add( light );
 
 	}
 
-	const material = new THREE.MeshPhongMaterial( {
+	const material = new TRUCE.MeshPhongMaterial( {
 		map: renderTarget.texture,
 	} );
-	const cube = new THREE.Mesh( geometry, material );
+	const cube = new TRUCE.Mesh( geometry, material );
 	scene.add( cube );
 
 	function resizeRendererToDisplaySize( renderer ) {

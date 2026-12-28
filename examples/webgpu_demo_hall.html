@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - sunlit hall</title>
+		<title>Truce webgpu - sunlit hall</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - sunlit hall">
+		<meta property="og:title" content="Truce webgpu - sunlit hall">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_demo_hall.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_demo_hall.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Sunlit Hall</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Sunlit Hall</span>
 			</div>
 
 			<small>
@@ -29,9 +27,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -39,7 +37,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import {
 				Fn, If, uniform, property, vogelDiskSample, vec2, vec3, vec4, float, color, mix, smoothstep, abs, min, max, pow, dot, fract, floor, hash, rand,
 				positionWorld, positionWorldDirection, normalView, positionViewDirection, screenUV, screenCoordinate, screenSize,
@@ -106,8 +104,8 @@
 			let temporalOffset, temporalRotation;
 			let outputTRAA, outputRaw;
 
-			const sunDirection = uniform( new THREE.Vector3() );
-			const sunIrradiance = uniform( new THREE.Color() ); // sun colour x intensity
+			const sunDirection = uniform( new TRUCE.Vector3() );
+			const sunIrradiance = uniform( new TRUCE.Color() ); // sun colour x intensity
 			const hazeDensity = uniform( params.haze );
 			const reflectionStrength = uniform( 1 );
 			const causticIntensity = uniform( 6 );
@@ -117,7 +115,7 @@
 			const interiorLights = uniform( 1 );
 			const steamAmount = uniform( 1 );
 
-			const AMBER = new THREE.Color( 1.0, 0.6, 0.3 ); // ~2200 K uplights and coves
+			const AMBER = new TRUCE.Color( 1.0, 0.6, 0.3 ); // ~2200 K uplights and coves
 			const bloomStrength = uniform( params.bloom );
 			const grainAmount = uniform( params.grain );
 			const vignetteAmount = uniform( params.vignette );
@@ -126,8 +124,8 @@
 			const keys = {};
 			const viewOnly = new Set(); // materials of what is too fine for the probes to see,
 			const bakeOnly = new Set(); // and of what stands in for it while they are baked
-			const moveVelocity = new THREE.Vector3();
-			const timer = new THREE.Timer();
+			const moveVelocity = new TRUCE.Vector3();
+			const timer = new TRUCE.Timer();
 			let frame = 0;
 			let bobPhase = 0;
 
@@ -251,7 +249,7 @@
 
 			function concreteMaterial( { tint = 0xb4b6b5, glow = null } = {} ) {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				const p = positionWorld;
 				const n = normalWorldGeometry;
@@ -341,7 +339,7 @@
 
 			function columnMaterial() {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				const p = positionWorld;
 				const local = positionLocal.xz;
@@ -400,7 +398,7 @@
 
 			function ceilingMaterial() {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				const cream = color( 0xe2d8c4 );
 				const navy = color( 0x2c4672 );
@@ -503,7 +501,7 @@
 
 			function encausticFloorMaterial() {
 
-				const material = new THREE.MeshPhysicalNodeMaterial();
+				const material = new TRUCE.MeshPhysicalNodeMaterial();
 
 				const p = positionWorld.xz;
 				const p3 = vec3( p.x, 0, p.y );
@@ -602,7 +600,7 @@
 
 			function plasterMaterial( tint ) {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				const p = positionWorld;
 				const mottling = fractal01( p.mul( 0.6 ) );
@@ -624,7 +622,7 @@
 
 			function stoneMaterial( tint, roughness, scale = 1 ) {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				const p = positionWorld.mul( scale );
 				const veins = smoothstep( 0.0, 0.05, abs( fractal01( p.mul( vec3( 0.6, 2.5, 0.6 ) ) ).mul( 2 ).sub( 1 ) ) );
@@ -644,7 +642,7 @@
 
 			function blackenedSteelMaterial() {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				const p = positionWorld;
 				const bath = fractal01( vec3( p.x.mul( 1.6 ), p.y.mul( 0.8 ), 2 ) ).mul( 0.6 ).add( fractal01( p.mul( 6 ) ).mul( 0.4 ) );
@@ -658,7 +656,7 @@
 
 			function grassMaterial() {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				const p = vec3( positionWorld.x, 0, positionWorld.z );
 				const patches = fractal01( p.mul( 0.4 ) );
@@ -671,8 +669,8 @@
 
 			}
 
-			const waterNormalMap = new THREE.TextureLoader().load( 'textures/water/Water_1_M_Normal.jpg' );
-			waterNormalMap.wrapS = waterNormalMap.wrapT = THREE.RepeatWrapping;
+			const waterNormalMap = new TRUCE.TextureLoader().load( 'textures/water/Water_1_M_Normal.jpg' );
+			waterNormalMap.wrapS = waterNormalMap.wrapT = TRUCE.RepeatWrapping;
 
 			const WATER_TRANSMISSION = vec3( 0.62, 0.9, 0.84 ); // water absorbs red first
 
@@ -692,7 +690,7 @@
 
 					const angle = i * 2.4;
 					const cycles = 4 * Math.pow( 5, i / ( WAVE_COUNT - 1 ) ); // 1.5 m to 30 cm long
-					const k = new THREE.Vector2( Math.round( Math.cos( angle ) * cycles ), Math.round( Math.sin( angle ) * cycles ) ).multiplyScalar( Math.PI * 2 / WAVE_TILE );
+					const k = new TRUCE.Vector2( Math.round( Math.cos( angle ) * cycles ), Math.round( Math.sin( angle ) * cycles ) ).multiplyScalar( Math.PI * 2 / WAVE_TILE );
 					const speed = Math.sqrt( 9.8 * k.length() ) * 0.35; // deep water waves, slowed down
 
 					const wave = cos( dot( xz, vec2( k.x, k.y ) ).sub( time.mul( speed ) ).add( i * i ) );
@@ -732,12 +730,12 @@
 
 			function createCaustics() {
 
-				causticsMap = new THREE.RenderTarget( 1024, 1024, { type: THREE.HalfFloatType, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 8 } );
-				causticsMap.texture.wrapS = causticsMap.texture.wrapT = THREE.RepeatWrapping;
+				causticsMap = new TRUCE.RenderTarget( 1024, 1024, { type: TRUCE.HalfFloatType, depthBuffer: false, generateMipmaps: true, minFilter: TRUCE.LinearMipmapLinearFilter, anisotropy: 8 } );
+				causticsMap.texture.wrapS = causticsMap.texture.wrapT = TRUCE.RepeatWrapping;
 
-				const material = new THREE.NodeMaterial();
-				material.blending = THREE.AdditiveBlending;
-				material.side = THREE.DoubleSide;
+				const material = new TRUCE.NodeMaterial();
+				material.blending = TRUCE.AdditiveBlending;
+				material.side = TRUCE.DoubleSide;
 				material.depthTest = material.depthWrite = false;
 
 				// One instance per channel: blue bends a little more than red.
@@ -757,7 +755,7 @@
 
 				material.fragmentNode = vec4( varying( channel ).mul( abs( dx.x.mul( dy.y ).sub( dx.y.mul( dy.x ) ) ) ).div( texel * texel ).min( 40 ), 1 );
 
-				caustics = new THREE.InstancedMesh( new THREE.PlaneGeometry( 1, 1, 256, 256 ), material, 3 );
+				caustics = new TRUCE.InstancedMesh( new TRUCE.PlaneGeometry( 1, 1, 256, 256 ), material, 3 );
 				caustics.name = 'Caustics';
 				caustics.frustumCulled = false;
 
@@ -839,7 +837,7 @@
 
 			function mosaicMaterial() {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				const p = positionWorld;
 				const n = normalWorldGeometry.abs();
@@ -905,7 +903,7 @@
 
 			function waterMaterial( reflection ) {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				// The waves, and the finer ripples of two normal maps drifting across
 				// each other.
@@ -948,7 +946,7 @@
 				const fresnel = float( 0.02 ).add( float( 0.98 ).mul( pow( NdotV.oneMinus(), 5 ) ) );
 
 				material.transparent = true;
-				material.shadowSide = THREE.FrontSide; // a single plane: cast from the side the sun sees
+				material.shadowSide = TRUCE.FrontSide; // a single plane: cast from the side the sun sees
 				// No direct lighting: the sun's glint comes from the mirrored sky
 				// instead, broken up by the ripples, rather than a blown-out lobe.
 				material.lights = false;
@@ -995,7 +993,7 @@
 
 			function filmMaterial( reflection, slope, gloss, wet ) {
 
-				const material = new THREE.MeshBasicNodeMaterial( { transparent: true, depthWrite: false } );
+				const material = new TRUCE.MeshBasicNodeMaterial( { transparent: true, depthWrite: false } );
 
 				// The near plane of the mirror is the deck, so its depth is the height
 				// of what is reflected over its distance, up to this scale.
@@ -1080,10 +1078,10 @@
 
 				const { cast = true, receive = true, collide = false, face = null } = options;
 
-				const geometry = new THREE.BoxGeometry( maxX - minX, maxY - minY, maxZ - minZ );
+				const geometry = new TRUCE.BoxGeometry( maxX - minX, maxY - minY, maxZ - minZ );
 				if ( face !== null ) geometry.setIndex( Array.from( geometry.index.array.slice( face * 6, face * 6 + 6 ) ) ); // the only side ever seen
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.position.set( ( minX + maxX ) / 2, ( minY + maxY ) / 2, ( minZ + maxZ ) / 2 );
 				mesh.castShadow = cast;
 				mesh.receiveShadow = receive;
@@ -1102,7 +1100,7 @@
 				const wallConcrete = concreteMaterial( { glow: 'wall' } );
 				const soffit = concreteMaterial( { tint: 0xc2c0ba, glow: 'ceiling' } );
 				const columns = columnMaterial();
-				const steelFrame = new THREE.MeshStandardNodeMaterial( { color: 0x34363a, roughness: 0.32, metalness: 0.7 } ); // blackened steel that still catches the light
+				const steelFrame = new TRUCE.MeshStandardNodeMaterial( { color: 0x34363a, roughness: 0.32, metalness: 0.7 } ); // blackened steel that still catches the light
 				const floorTiles = encausticFloorMaterial();
 				const terracotta = plasterMaterial( 0xc4bcab ); // warm lime plaster
 				const coping = stoneMaterial( 0x9e978c, 0.35 );
@@ -1145,14 +1143,14 @@
 
 				// Underwater lamps.
 
-				const lampGeometry = new THREE.CircleGeometry( 0.13, 32 );
-				const lampMaterial = new THREE.MeshBasicNodeMaterial( { color: new THREE.Color( 0.75, 0.95, 1 ).multiplyScalar( 3 ) } );
+				const lampGeometry = new TRUCE.CircleGeometry( 0.13, 32 );
+				const lampMaterial = new TRUCE.MeshBasicNodeMaterial( { color: new TRUCE.Color( 0.75, 0.95, 1 ).multiplyScalar( 3 ) } );
 
 				for ( let z = - 10; z <= 10; z += 5 ) {
 
 					for ( const side of [ - 1, 1 ] ) {
 
-						const lamp = new THREE.Mesh( lampGeometry, lampMaterial );
+						const lamp = new TRUCE.Mesh( lampGeometry, lampMaterial );
 						lamp.position.set( side * ( cx - 0.005 ), - 0.9, z );
 						lamp.rotation.y = - side * Math.PI / 2;
 						lamp.zLayer = 0;
@@ -1164,25 +1162,25 @@
 
 				// Stainless ladder on the east side.
 
-				const steel = new THREE.MeshStandardNodeMaterial( { color: 0xd4d8db, roughness: 0.18, metalness: 0.0 } );
-				const railCurve = new THREE.CatmullRomCurve3( [
-					new THREE.Vector3( - 0.12, - 1.45, 0 ),
-					new THREE.Vector3( - 0.12, - 0.2, 0 ),
-					new THREE.Vector3( - 0.06, 0.55, 0 ),
-					new THREE.Vector3( 0.18, 0.86, 0 ),
-					new THREE.Vector3( 0.42, 0.78, 0 ),
-					new THREE.Vector3( 0.52, 0.35, 0 ),
-					new THREE.Vector3( 0.53, 0.03, 0 )
+				const steel = new TRUCE.MeshStandardNodeMaterial( { color: 0xd4d8db, roughness: 0.18, metalness: 0.0 } );
+				const railCurve = new TRUCE.CatmullRomCurve3( [
+					new TRUCE.Vector3( - 0.12, - 1.45, 0 ),
+					new TRUCE.Vector3( - 0.12, - 0.2, 0 ),
+					new TRUCE.Vector3( - 0.06, 0.55, 0 ),
+					new TRUCE.Vector3( 0.18, 0.86, 0 ),
+					new TRUCE.Vector3( 0.42, 0.78, 0 ),
+					new TRUCE.Vector3( 0.52, 0.35, 0 ),
+					new TRUCE.Vector3( 0.53, 0.03, 0 )
 				] );
-				const railGeometry = new THREE.TubeGeometry( railCurve, 80, 0.022, 12 );
-				const stepGeometry = new THREE.BoxGeometry( 0.08, 0.025, 0.5 );
+				const railGeometry = new TRUCE.TubeGeometry( railCurve, 80, 0.022, 12 );
+				const stepGeometry = new TRUCE.BoxGeometry( 0.08, 0.025, 0.5 );
 
-				const ladder = new THREE.Group();
+				const ladder = new TRUCE.Group();
 				ladder.position.set( cx, 0, 8.5 );
 
 				for ( const dz of [ - 0.26, 0.26 ] ) {
 
-					const rail = new THREE.Mesh( railGeometry, steel );
+					const rail = new TRUCE.Mesh( railGeometry, steel );
 					rail.position.z = dz;
 					rail.castShadow = true;
 					ladder.add( rail );
@@ -1191,7 +1189,7 @@
 
 				for ( const y of [ - 0.3, - 0.65, - 1.0, - 1.35 ] ) {
 
-					const tread = new THREE.Mesh( stepGeometry, steel );
+					const tread = new TRUCE.Mesh( stepGeometry, steel );
 					tread.position.set( - 0.14, y, 0 );
 					tread.castShadow = true;
 					ladder.add( tread );
@@ -1265,7 +1263,7 @@
 
 				// Concealed LED coves where the long walls meet the soffit.
 
-				const led = new THREE.MeshBasicNodeMaterial();
+				const led = new TRUCE.MeshBasicNodeMaterial();
 				led.colorNode = color( AMBER ).mul( interiorLights ).mul( 4 );
 
 				for ( const side of [ - 1, 1 ] ) {
@@ -1280,14 +1278,14 @@
 
 				// Columns run 15 cm into the slab: a coplanar base leaves a bias-wide
 				// gap in the shadow map at the foot.
-				const columnGeometry = new THREE.CylinderGeometry( 0.4, 0.425, H - 0.8 + 0.15, 48 );
-				const uplightGeometry = new THREE.CircleGeometry( 0.05, 24 );
+				const columnGeometry = new TRUCE.CylinderGeometry( 0.4, 0.425, H - 0.8 + 0.15, 48 );
+				const uplightGeometry = new TRUCE.CircleGeometry( 0.05, 24 );
 
 				for ( let z = - 15; z <= 15; z += 5 ) {
 
 					for ( const x of [ - 4.5, 4.5 ] ) {
 
-						const column = new THREE.Mesh( columnGeometry, columns );
+						const column = new TRUCE.Mesh( columnGeometry, columns );
 						column.position.set( x, ( H - 0.8 - 0.15 ) / 2, z );
 						column.castShadow = true;
 						column.receiveShadow = true;
@@ -1298,7 +1296,7 @@
 
 						// The in-floor uplight that washes it.
 
-						const fixture = new THREE.Mesh( uplightGeometry, led );
+						const fixture = new TRUCE.Mesh( uplightGeometry, led );
 						fixture.rotation.x = - Math.PI / 2;
 						fixture.position.set( x - Math.sign( x ) * 0.52, 0.003, z );
 						fixture.zLayer = 0;
@@ -1334,7 +1332,7 @@
 				const edge = normalWorldGeometry.z.abs().oneMinus(); // the sides of the bar catch that light
 				ringSteel.emissiveNode = color( AMBER ).mul( edge ).mul( smoothstep( - L + 0.17, - L + 0.08, positionWorld.z ) ).mul( interiorLights ).mul( 0.5 );
 
-				const ring = new THREE.Mesh( ringGeometry(), ringSteel );
+				const ring = new TRUCE.Mesh( ringGeometry(), ringSteel );
 				ring.position.set( 0, RING.y, - L + 0.1 );
 				ring.castShadow = ring.receiveShadow = true;
 				ring.zLayer = 0;
@@ -1347,10 +1345,10 @@
 
 			function addDoor() {
 
-				const steel = new THREE.MeshStandardNodeMaterial( { color: 0x43454a, roughness: 0.35, metalness: 0.2 } );
+				const steel = new TRUCE.MeshStandardNodeMaterial( { color: 0x43454a, roughness: 0.35, metalness: 0.2 } );
 				const plates = blackenedSteelMaterial();
 
-				const pulls = new THREE.MeshStandardNodeMaterial( { color: 0xb9bcbf, roughness: 0.3 } ); // stainless, like the ladder
+				const pulls = new TRUCE.MeshStandardNodeMaterial( { color: 0xb9bcbf, roughness: 0.3 } ); // stainless, like the ladder
 
 				const L = HALL.z, W = DOOR.x, H = DOOR.height;
 
@@ -1392,10 +1390,10 @@
 
 				const half = RING.bar / 2;
 
-				const shape = new THREE.Shape().absarc( 0, 0, RING.radius + half, 0, Math.PI * 2 );
-				shape.holes.push( new THREE.Path().absarc( 0, 0, RING.radius - half, 0, Math.PI * 2 ) );
+				const shape = new TRUCE.Shape().absarc( 0, 0, RING.radius + half, 0, Math.PI * 2 );
+				shape.holes.push( new TRUCE.Path().absarc( 0, 0, RING.radius - half, 0, Math.PI * 2 ) );
 
-				return new THREE.ExtrudeGeometry( shape, { depth: 0.05, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 2, curveSegments: 128 } );
+				return new TRUCE.ExtrudeGeometry( shape, { depth: 0.05, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 2, curveSegments: 128 } );
 
 			}
 
@@ -1410,17 +1408,17 @@
 
 			}
 
-			const teak = new THREE.MeshStandardNodeMaterial( { color: 0x8a5a36, roughness: 0.55 } );
-			const linen = new THREE.MeshStandardNodeMaterial( { color: 0xebe6dc, roughness: 0.9 } );
+			const teak = new TRUCE.MeshStandardNodeMaterial( { color: 0x8a5a36, roughness: 0.55 } );
+			const linen = new TRUCE.MeshStandardNodeMaterial( { color: 0xebe6dc, roughness: 0.9 } );
 
 			function addLounger( x, z ) {
 
-				const group = new THREE.Group();
+				const group = new TRUCE.Group();
 				group.position.set( x, 0, z );
 
 				const part = ( material, w, h, d, px, py, pz, rx = 0 ) => {
 
-					const mesh = new THREE.Mesh( new THREE.BoxGeometry( w, h, d ), material );
+					const mesh = new TRUCE.Mesh( new TRUCE.BoxGeometry( w, h, d ), material );
 					mesh.position.set( px, py, pz );
 					mesh.rotation.x = rx;
 					mesh.castShadow = mesh.receiveShadow = true;
@@ -1434,7 +1432,7 @@
 				part( teak, 0.66, 0.05, 0.72, 0, 0.56, - 0.6, 0.75 );
 				part( linen, 0.62, 0.06, 0.66, 0, 0.6, - 0.57, 0.75 );
 
-				const towel = new THREE.Mesh( new THREE.CylinderGeometry( 0.075, 0.075, 0.42, 20 ), linen );
+				const towel = new TRUCE.Mesh( new TRUCE.CylinderGeometry( 0.075, 0.075, 0.42, 20 ), linen );
 				towel.rotation.z = Math.PI / 2;
 				towel.position.set( 0, 0.47, 0.72 );
 				towel.castShadow = true;
@@ -1511,7 +1509,7 @@
 
 					at( spine, t ) {
 
-						const f = THREE.MathUtils.clamp( t, 0, 1 ) * ( spine.length - 1 );
+						const f = TRUCE.MathUtils.clamp( t, 0, 1 ) * ( spine.length - 1 );
 						const i = Math.min( Math.floor( f ), spine.length - 2 );
 
 						return { p: spine[ i ].p.clone().lerp( spine[ i + 1 ].p, f - i ), d: spine[ i ].d.clone().lerp( spine[ i + 1 ].d, f - i ).normalize() };
@@ -1520,15 +1518,15 @@
 
 					tube( spine, from, to, trait, sides = 5 ) {
 
-						const side = new THREE.Vector3( 0.31, 0.12, 0.94 ).cross( spine[ 0 ].d ).normalize();
-						const up = new THREE.Vector3();
+						const side = new TRUCE.Vector3( 0.31, 0.12, 0.94 ).cross( spine[ 0 ].d ).normalize();
+						const up = new TRUCE.Vector3();
 
 						spine.forEach( ( { p, d }, i ) => {
 
 							side.addScaledVector( d, - side.dot( d ) ).normalize();
 							up.crossVectors( d, side );
 
-							const t = i / ( spine.length - 1 ), r = THREE.MathUtils.lerp( from, to, t );
+							const t = i / ( spine.length - 1 ), r = TRUCE.MathUtils.lerp( from, to, t );
 
 							for ( let j = 0; j < sides; j ++ ) {
 
@@ -1547,7 +1545,7 @@
 
 					ribbon( spine, up, { halfWidth, fold = 0, twist = 0, columns = 1 }, trait ) {
 
-						const side = new THREE.Vector3(), normal = new THREE.Vector3();
+						const side = new TRUCE.Vector3(), normal = new TRUCE.Vector3();
 
 						spine.forEach( ( { p, d }, i ) => {
 
@@ -1577,7 +1575,7 @@
 						for ( let i = 0; i < tears; i ++ ) cuts.push( 0.12 + 0.8 * random() );
 						cuts.sort( ( a, b ) => a - b );
 
-						const side = new THREE.Vector3(), normal = new THREE.Vector3();
+						const side = new TRUCE.Vector3(), normal = new TRUCE.Vector3();
 						const columns = 5, phase = random() * 6;
 
 						for ( let k = 0; k < cuts.length - 1; k ++ ) {
@@ -1588,7 +1586,7 @@
 
 							for ( let i = 0; i < rows; i ++ ) {
 
-								const v = THREE.MathUtils.lerp( from, to, i / ( rows - 1 ) );
+								const v = TRUCE.MathUtils.lerp( from, to, i / ( rows - 1 ) );
 								const w = halfWidth( v );
 
 								for ( let j = 0; j < columns; j ++ ) {
@@ -1621,7 +1619,7 @@
 
 					adjust( first, callback ) {
 
-						const p = new THREE.Vector3();
+						const p = new TRUCE.Vector3();
 
 						for ( let i = first; i < positions.length / 3; i ++ ) {
 
@@ -1635,10 +1633,10 @@
 
 					build() {
 
-						const geometry = new THREE.BufferGeometry();
-						geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
-						geometry.setAttribute( 'uv', new THREE.Float32BufferAttribute( uvs, 2 ) );
-						geometry.setAttribute( 'leaf', new THREE.Float32BufferAttribute( traits, 4 ) );
+						const geometry = new TRUCE.BufferGeometry();
+						geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
+						geometry.setAttribute( 'uv', new TRUCE.Float32BufferAttribute( uvs, 2 ) );
+						geometry.setAttribute( 'leaf', new TRUCE.Float32BufferAttribute( traits, 4 ) );
 						geometry.setIndex( indices );
 						geometry.computeVertexNormals();
 
@@ -1654,7 +1652,7 @@
 
 			function leaning( azimuth, tilt ) {
 
-				return new THREE.Vector3( Math.sin( tilt ) * Math.cos( azimuth ), Math.cos( tilt ), Math.sin( tilt ) * Math.sin( azimuth ) );
+				return new TRUCE.Vector3( Math.sin( tilt ) * Math.cos( azimuth ), Math.cos( tilt ), Math.sin( tilt ) * Math.sin( azimuth ) );
 
 			}
 
@@ -1672,7 +1670,7 @@
 						const azimuth = i * 2.4 + random() * 0.5;
 						const petiole = 0.6 + 0.25 * random(), blade = 1.15 + 0.35 * random();
 						const length = petiole + blade;
-						const tone = THREE.MathUtils.clamp( 0.85 - age * 0.75 + random() * 0.25, 0, 1 );
+						const tone = TRUCE.MathUtils.clamp( 0.85 - age * 0.75 + random() * 0.25, 0, 1 );
 						const dry = age * age * random();
 
 						const origin = soil.clone().addScaledVector( leaning( azimuth, Math.PI / 2 ), 0.02 + 0.05 * age );
@@ -1680,20 +1678,20 @@
 						plant.tube( spine, 0.0085, 0.002, [ STALK, tone, 1, 0 ] );
 
 						const pairs = 31;
-						const side = new THREE.Vector3(), up = new THREE.Vector3(), direction = new THREE.Vector3();
+						const side = new TRUCE.Vector3(), up = new TRUCE.Vector3(), direction = new TRUCE.Vector3();
 
 						for ( let j = 0; j < pairs; j ++ ) {
 
 							const t = j / ( pairs - 1 );
 							const { p, d } = plant.at( spine, ( petiole + blade * ( t * 0.985 + 0.01 ) ) / length );
-							side.crossVectors( d, THREE.Object3D.DEFAULT_UP ).normalize();
+							side.crossVectors( d, TRUCE.Object3D.DEFAULT_UP ).normalize();
 							up.crossVectors( side, d );
 
 							const reach = ( 0.2 + 0.36 * Math.pow( Math.sin( Math.PI * ( 0.1 + 0.78 * t ) ), 0.8 ) ) * ( 0.8 + 0.2 * blade );
 
 							for ( const sign of [ - 1, 1 ] ) {
 
-								const angle = THREE.MathUtils.lerp( 1.12, 0.35, t ) + ( random() - 0.5 ) * 0.14;
+								const angle = TRUCE.MathUtils.lerp( 1.12, 0.35, t ) + ( random() - 0.5 ) * 0.14;
 								direction.copy( d ).multiplyScalar( Math.cos( angle ) ).addScaledVector( side, sign * Math.sin( angle ) ).addScaledVector( up, 0.18 + ( random() - 0.5 ) * 0.16 );
 
 								const leaflet = plant.grow( p, direction, reach * ( 0.94 + 0.12 * random() ), 1.6 + 1.8 * random() + age, 7 );
@@ -1718,7 +1716,7 @@
 
 						const age = i / ( count - 1 );
 						const azimuth = i * 2.4 + ( random() - 0.5 ) * 0.7;
-						const tone = THREE.MathUtils.clamp( 0.8 - age * 0.7 + random() * 0.25, 0, 1 );
+						const tone = TRUCE.MathUtils.clamp( 0.8 - age * 0.7 + random() * 0.25, 0, 1 );
 						const dry = age * ( 0.3 + 0.7 * random() );
 
 						const origin = soil.clone().addScaledVector( leaning( azimuth, Math.PI / 2 ), 0.02 + 0.07 * age );
@@ -1743,7 +1741,7 @@
 
 						for ( const sign of [ - 1, 1 ] ) {
 
-							plant.flaps( blade, THREE.Object3D.DEFAULT_UP, sign, {
+							plant.flaps( blade, TRUCE.Object3D.DEFAULT_UP, sign, {
 								halfWidth: ( v ) => width * Math.pow( Math.sin( Math.PI * Math.pow( v, 0.82 ) ), 0.62 ) + 0.001,
 								rise: 0.55 - 0.35 * age,
 								droop: 0.3 + 0.5 * age + 0.2 * random(),
@@ -1790,7 +1788,7 @@
 			// Thin leaves let the sun through: what lights one side also glows,
 			// yellower, on the other.
 
-			class LeafLightingModel extends THREE.PhysicalLightingModel {
+			class LeafLightingModel extends TRUCE.PhysicalLightingModel {
 
 				constructor( transmittance ) {
 
@@ -1868,7 +1866,7 @@
 
 			function leafMaterial() {
 
-				const material = new THREE.MeshPhysicalNodeMaterial( { side: THREE.DoubleSide } );
+				const material = new TRUCE.MeshPhysicalNodeMaterial( { side: TRUCE.DoubleSide } );
 
 				const trait = attribute( 'leaf', 'vec4' );
 				const tone = trait.y, openness = trait.z, dryness = trait.w;
@@ -1939,7 +1937,7 @@
 
 			function potMaterial() {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				const p = positionWorld;
 				const sand = noise01( p.mul( 34 ) );
@@ -1962,7 +1960,7 @@
 
 			function soilMaterial() {
 
-				const material = new THREE.MeshStandardNodeMaterial();
+				const material = new TRUCE.MeshStandardNodeMaterial();
 
 				const stone = attribute( 'leaf', 'vec4' );
 				const grain = noise01( positionWorld.mul( 60 ) );
@@ -1979,7 +1977,7 @@
 
 				const profile = [[ 0.17, - 0.02 ], [ 0.17, 0.018 ], [ 0.196, 0.02 ], [ 0.206, 0.028 ], [ 0.245, 0.24 ], [ 0.29, 0.5 ], [ 0.297, 0.535 ], [ 0.293, 0.552 ], [ 0.281, 0.557 ], [ 0.268, 0.55 ], [ 0.263, 0.53 ], [ 0.255, 0.46 ]];
 
-				return new THREE.LatheGeometry( profile.map( ( [ r, y ] ) => new THREE.Vector2( r, y ) ), 48 );
+				return new TRUCE.LatheGeometry( profile.map( ( [ r, y ] ) => new TRUCE.Vector2( r, y ) ), 48 );
 
 			}
 
@@ -1991,15 +1989,15 @@
 
 					const traits = new Float32Array( geometry.attributes.position.count * 4 );
 					for ( let i = 0; i < traits.length; i ++ ) traits[ i ] = trait[ i % 4 ];
-					geometry.setAttribute( 'leaf', new THREE.BufferAttribute( traits, 4 ) );
+					geometry.setAttribute( 'leaf', new TRUCE.BufferAttribute( traits, 4 ) );
 					parts.push( geometry );
 
 				};
 
-				add( new THREE.CircleGeometry( 0.27, 24 ).rotateX( - Math.PI / 2 ).translate( 0, 0.492, 0 ).toNonIndexed(), [ 0, 0, 0.8, 0 ] );
+				add( new TRUCE.CircleGeometry( 0.27, 24 ).rotateX( - Math.PI / 2 ).translate( 0, 0.492, 0 ).toNonIndexed(), [ 0, 0, 0.8, 0 ] );
 
-				const pebble = new THREE.Object3D();
-				const round = new THREE.OctahedronGeometry( 1, 1 );
+				const pebble = new TRUCE.Object3D();
+				const round = new TRUCE.OctahedronGeometry( 1, 1 );
 				round.setAttribute( 'normal', round.attributes.position.clone() ); // smooth
 
 				for ( let i = 0; i < 90; i ++ ) {
@@ -2020,12 +2018,12 @@
 
 			function addPlants( plants ) {
 
-				const random = THREE.MathUtils.seededRandom;
+				const random = TRUCE.MathUtils.seededRandom;
 				random( 11 );
 
 				const builder = createPlantBuilder();
 				const pot = potGeometry(), ceramic = potMaterial(), earth = soilMaterial();
-				const soil = new THREE.Vector3();
+				const soil = new TRUCE.Vector3();
 
 				for ( const [ x, z, kind ] of plants ) {
 
@@ -2042,17 +2040,17 @@
 						const over = Math.abs( p.x ) - wall;
 						if ( over > 0 ) p.x = Math.sign( p.x ) * ( wall + 0.3 * ( 1 - Math.exp( - over / 0.3 ) ) );
 
-						return THREE.MathUtils.clamp( 0.35 + Math.hypot( p.x - x, ( p.y - soil.y ) * 0.8, p.z - z ) * 1.1, 0, 1 );
+						return TRUCE.MathUtils.clamp( 0.35 + Math.hypot( p.x - x, ( p.y - soil.y ) * 0.8, p.z - z ) * 1.1, 0, 1 );
 
 					} );
 
-					const vessel = new THREE.Mesh( pot, ceramic );
+					const vessel = new TRUCE.Mesh( pot, ceramic );
 					vessel.position.set( x, 0, z );
 					vessel.castShadow = vessel.receiveShadow = true;
 					vessel.zLayer = 0;
 					scene.add( vessel );
 
-					const dressing = new THREE.Mesh( soilGeometry( random ), earth );
+					const dressing = new TRUCE.Mesh( soilGeometry( random ), earth );
 					dressing.position.set( x, 0, z );
 					dressing.rotation.y = z;
 					dressing.receiveShadow = true;
@@ -2063,7 +2061,7 @@
 
 				}
 
-				const leaves = new THREE.Mesh( builder.build(), leafMaterial() );
+				const leaves = new TRUCE.Mesh( builder.build(), leafMaterial() );
 				leaves.castShadow = leaves.receiveShadow = true;
 				leaves.zLayer = 0;
 				scene.add( leaves );
@@ -2079,7 +2077,7 @@
 			function createTwigTexture() {
 
 				const size = 512, count = 2;
-				const random = THREE.MathUtils.seededRandom;
+				const random = TRUCE.MathUtils.seededRandom;
 				random( 5 );
 
 				const canvas = document.createElement( 'canvas' );
@@ -2275,10 +2273,10 @@
 				const { data } = g.getImageData( 0, 0, canvas.width, canvas.height );
 				for ( let i = 0; i < data.length; i += 4 ) if ( data[ i + 3 ] < 8 ) data.set( [ 60, 76, 44, 0 ], i );
 
-				const map = new THREE.DataTexture( new Uint8Array( data.buffer ), canvas.width, canvas.height );
-				map.colorSpace = THREE.SRGBColorSpace;
-				map.magFilter = THREE.LinearFilter;
-				map.minFilter = THREE.LinearMipmapLinearFilter;
+				const map = new TRUCE.DataTexture( new Uint8Array( data.buffer ), canvas.width, canvas.height );
+				map.colorSpace = TRUCE.SRGBColorSpace;
+				map.magFilter = TRUCE.LinearFilter;
+				map.minFilter = TRUCE.LinearMipmapLinearFilter;
 				map.generateMipmaps = true;
 				map.anisotropy = 4;
 				map.needsUpdate = true;
@@ -2306,13 +2304,13 @@
 
 			function foliageGeometry( crowns ) {
 
-				const random = THREE.MathUtils.seededRandom;
+				const random = TRUCE.MathUtils.seededRandom;
 				random( 23 );
 
 				const positions = [], normals = [], uvs = [], inside = [], indices = [];
 
-				const outward = new THREE.Vector3(), facing = new THREE.Vector3(), along = new THREE.Vector3(), across = new THREE.Vector3();
-				const centre = new THREE.Vector3(), p = new THREE.Vector3(), jitter = new THREE.Vector3();
+				const outward = new TRUCE.Vector3(), facing = new TRUCE.Vector3(), along = new TRUCE.Vector3(), across = new TRUCE.Vector3();
+				const centre = new TRUCE.Vector3(), p = new TRUCE.Vector3(), jitter = new TRUCE.Vector3();
 
 				for ( const { position, radii, kind, card, count, tone = 0.5 } of crowns ) {
 
@@ -2333,7 +2331,7 @@
 						const size = card * ( 0.7 + 0.6 * random() );
 						const width = random() < 0.5 ? size : - size; // mirrored, half of the time
 						const first = positions.length / 3;
-						const shade = THREE.MathUtils.clamp( tone + ( random() - 0.5 ) * 0.5, 0, 1 );
+						const shade = TRUCE.MathUtils.clamp( tone + ( random() - 0.5 ) * 0.5, 0, 1 );
 
 						for ( let j = 0; j < 3; j ++ ) {
 
@@ -2358,11 +2356,11 @@
 
 				}
 
-				const geometry = new THREE.BufferGeometry();
-				geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'normal', new THREE.Float32BufferAttribute( normals, 3 ) );
-				geometry.setAttribute( 'uv', new THREE.Float32BufferAttribute( uvs, 2 ) );
-				geometry.setAttribute( 'crown', new THREE.Float32BufferAttribute( inside, 4 ) );
+				const geometry = new TRUCE.BufferGeometry();
+				geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'normal', new TRUCE.Float32BufferAttribute( normals, 3 ) );
+				geometry.setAttribute( 'uv', new TRUCE.Float32BufferAttribute( uvs, 2 ) );
+				geometry.setAttribute( 'crown', new TRUCE.Float32BufferAttribute( inside, 4 ) );
 				geometry.setIndex( indices );
 
 				return geometry;
@@ -2385,7 +2383,7 @@
 
 			function foliageMaterial() {
 
-				const material = new THREE.MeshBasicNodeMaterial( { side: THREE.DoubleSide, alphaTest: 0.5 } );
+				const material = new TRUCE.MeshBasicNodeMaterial( { side: TRUCE.DoubleSide, alphaTest: 0.5 } );
 
 				const map = createTwigTexture();
 				const twig = texture( map );
@@ -2445,7 +2443,7 @@
 				// would otherwise eclipse every sun patch on the deck and the pool.
 
 				const crowns = [];
-				const plant = ( x, y, z, rx, ry, rz, options ) => crowns.push( { position: new THREE.Vector3( x, y, z ), radii: new THREE.Vector3( rx, ry, rz ), ...options } );
+				const plant = ( x, y, z, rx, ry, rz, options ) => crowns.push( { position: new TRUCE.Vector3( x, y, z ), radii: new TRUCE.Vector3( rx, ry, rz ), ...options } );
 
 				// Cypresses.
 
@@ -2486,7 +2484,7 @@
 
 				for ( const [ x, z ] of [[ 13.5, - 17 ], [ 14.5, - 8 ], [ 13, 0 ], [ 15, 8 ], [ 13.5, 17 ]] ) {
 
-					const trunk = wood.grow( new THREE.Vector3( x, - 0.1, z ), leaning( z, 0.07 ), 3.4, 0.15, 8 );
+					const trunk = wood.grow( new TRUCE.Vector3( x, - 0.1, z ), leaning( z, 0.07 ), 3.4, 0.15, 8 );
 					wood.tube( trunk, 0.2, 0.12, [ STALK, 0, 1, 0 ], 9 );
 					const fork = trunk[ trunk.length - 1 ].p;
 
@@ -2496,24 +2494,24 @@
 						const cx = x + Math.sin( j * 2.1 ) * 1.2, cy = 4.6 + ( j % 3 ) * 0.7, cz = z + Math.cos( j * 2.1 ) * 1.2;
 						plant( cx, cy, cz, r, r, r, { kind: SMALL, card: 0.8, count: 240, tone: 0.45 + 0.1 * ( j % 3 ) } );
 
-						const limb = new THREE.Vector3( cx, cy, cz ).sub( fork );
+						const limb = new TRUCE.Vector3( cx, cy, cz ).sub( fork );
 						wood.tube( wood.grow( fork, limb, limb.length(), - 0.2, 6 ), 0.1, 0.03, [ STALK, 0, 1, 0 ], 6 );
 
 					}
 
 				}
 
-				const bark = new THREE.MeshStandardNodeMaterial( { roughness: 0.95 } );
+				const bark = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.95 } );
 				const ridges = noise01( positionWorld.mul( vec3( 16, 2.2, 16 ) ) );
 				bark.colorNode = mix( color( 0x3a3025 ), color( 0x857561 ), ridges );
 				bark.normalNode = bumpNormal( ridges.mul( 0.02 ), false );
 
-				const trunks = new THREE.Mesh( wood.build(), bark );
+				const trunks = new TRUCE.Mesh( wood.build(), bark );
 				trunks.receiveShadow = true;
 				trunks.zLayer = 0;
 				scene.add( trunks );
 
-				const foliage = new THREE.Mesh( foliageGeometry( crowns ), foliageMaterial() );
+				const foliage = new TRUCE.Mesh( foliageGeometry( crowns ), foliageMaterial() );
 				foliage.renderOrder = 1; // after the walls, which hide most of it
 				foliage.zLayer = 0;
 				scene.add( foliage );
@@ -2522,12 +2520,12 @@
 				// Solid crowns stand in for the cards while the probes are baked: at
 				// 16 pixels a face, thousands of leaves only cost time.
 
-				const solid = new THREE.MeshLambertNodeMaterial( { color: 0x55702f } );
-				const solidGeometry = new THREE.SphereGeometry( 1, 12, 8 );
+				const solid = new TRUCE.MeshLambertNodeMaterial( { color: 0x55702f } );
+				const solidGeometry = new TRUCE.SphereGeometry( 1, 12, 8 );
 
 				for ( const { position, radii } of crowns ) {
 
-					const crown = new THREE.Mesh( solidGeometry, solid );
+					const crown = new TRUCE.Mesh( solidGeometry, solid );
 					crown.position.copy( position );
 					crown.scale.copy( radii );
 					crown.receiveShadow = true;
@@ -2589,11 +2587,11 @@
 
 				}
 
-				const texture = new THREE.Data3DTexture( data, size, size, size );
-				texture.format = THREE.RedFormat;
-				texture.minFilter = THREE.LinearFilter;
-				texture.magFilter = THREE.LinearFilter;
-				texture.wrapS = texture.wrapT = texture.wrapR = THREE.RepeatWrapping;
+				const texture = new TRUCE.Data3DTexture( data, size, size, size );
+				texture.format = TRUCE.RedFormat;
+				texture.minFilter = TRUCE.LinearFilter;
+				texture.magFilter = TRUCE.LinearFilter;
+				texture.wrapS = texture.wrapT = texture.wrapR = TRUCE.RepeatWrapping;
 				texture.unpackAlignment = 1;
 				texture.needsUpdate = true;
 
@@ -2610,10 +2608,10 @@
 				temporalOffset = uniform( 0 );
 				temporalRotation = uniform( 0 );
 
-				const material = new THREE.VolumeNodeMaterial();
+				const material = new TRUCE.VolumeNodeMaterial();
 				material.steps = 40;
 				material.transparent = true;
-				material.blending = THREE.AdditiveBlending;
+				material.blending = TRUCE.AdditiveBlending;
 				material.depthNode = sceneDepth.sample( screenUV ); // the rays end at the first surface
 
 				// Jittered start per pixel and frame; TRAA integrates the samples.
@@ -2665,7 +2663,7 @@
 
 				material.scatteringEmissiveNode = Fn( () => vec3( 2.2, 2.15, 2.1 ).mul( steam ) );
 
-				hazeMesh = new THREE.Mesh( new THREE.BoxGeometry( HALL.x * 2 - 0.02, HALL.height - WATER_Y - 0.02, HALL.z * 2 - 0.02 ), material );
+				hazeMesh = new TRUCE.Mesh( new TRUCE.BoxGeometry( HALL.x * 2 - 0.02, HALL.height - WATER_Y - 0.02, HALL.z * 2 - 0.02 ), material );
 				hazeMesh.position.y = ( HALL.height + WATER_Y ) / 2;
 				hazeMesh.receiveShadow = true;
 				hazeMesh.layers.set( LAYER_HAZE );
@@ -2680,7 +2678,7 @@
 				reflection.target.rotateX( - Math.PI / 2 ); // at the level of the deck, the pool corrects the difference
 				scene.add( reflection.target );
 
-				water = new THREE.Mesh( new THREE.PlaneGeometry( CHANNEL.x * 2, CHANNEL.z * 2 ), waterMaterial( reflection ) );
+				water = new TRUCE.Mesh( new TRUCE.PlaneGeometry( CHANNEL.x * 2, CHANNEL.z * 2 ), waterMaterial( reflection ) );
 				water.rotation.x = - Math.PI / 2;
 				water.position.y = WATER_Y;
 				water.receiveShadow = true;
@@ -2694,10 +2692,10 @@
 				const addFilm = ( material, y, inner, outerX, outerZ ) => {
 
 					const ix = CHANNEL.x + inner, iz = CHANNEL.z + inner;
-					const shape = new THREE.Shape().moveTo( - outerX, - outerZ ).lineTo( outerX, - outerZ ).lineTo( outerX, outerZ ).lineTo( - outerX, outerZ );
-					shape.holes.push( new THREE.Path().moveTo( - ix, - iz ).lineTo( - ix, iz ).lineTo( ix, iz ).lineTo( ix, - iz ) );
+					const shape = new TRUCE.Shape().moveTo( - outerX, - outerZ ).lineTo( outerX, - outerZ ).lineTo( outerX, outerZ ).lineTo( - outerX, outerZ );
+					shape.holes.push( new TRUCE.Path().moveTo( - ix, - iz ).lineTo( - ix, iz ).lineTo( ix, iz ).lineTo( ix, - iz ) );
 
-					const film = new THREE.Mesh( new THREE.ShapeGeometry( shape ), material );
+					const film = new TRUCE.Mesh( new TRUCE.ShapeGeometry( shape ), material );
 					film.rotation.x = - Math.PI / 2;
 					film.position.y = y;
 					film.layers.set( LAYER_WATER );
@@ -2720,7 +2718,7 @@
 				// volumetric haze can scatter it (the volume model needs a light
 				// with a position). Zero decay keeps the irradiance uniform.
 
-				sun = new THREE.SpotLight( 0xffd2a1, 7.5 );
+				sun = new TRUCE.SpotLight( 0xffd2a1, 7.5 );
 				sun.decay = 0;
 				sun.distance = 0;
 				sun.angle = 0.4;
@@ -2732,7 +2730,7 @@
 				sun.shadow.bias = - 0.0004;
 				sun.shadow.normalBias = 0.03;
 				sun.shadow.radius = 2;
-				sun.shadow.mapType = THREE.HalfFloatType; // caustic light can exceed 1
+				sun.shadow.mapType = TRUCE.HalfFloatType; // caustic light can exceed 1
 
 				// Five taps on a disk that turns from pixel to pixel and, unlike
 				// PCFShadowFilter's, from frame to frame, so TRAA dissolves the pattern
@@ -2757,7 +2755,7 @@
 				// shadow bias then opens a bright gap along the joint.
 				scene.traverse( ( { material, castShadow } ) => {
 
-					if ( castShadow && material && material.side === THREE.FrontSide ) material.shadowSide = THREE.FrontSide;
+					if ( castShadow && material && material.side === TRUCE.FrontSide ) material.shadowSide = TRUCE.FrontSide;
 
 				} );
 
@@ -2771,8 +2769,8 @@
 
 			function updateSun() {
 
-				const el = THREE.MathUtils.degToRad( params.sunElevation );
-				const az = THREE.MathUtils.degToRad( params.sunAzimuth );
+				const el = TRUCE.MathUtils.degToRad( params.sunElevation );
+				const az = TRUCE.MathUtils.degToRad( params.sunAzimuth );
 
 				sunDirection.value.set( Math.cos( el ) * Math.cos( az ), Math.sin( el ), Math.cos( el ) * Math.sin( az ) ).normalize();
 
@@ -2781,7 +2779,7 @@
 
 				// Warmer and dimmer as the sun drops, but still close to white in the
 				// afternoon: the warm accents belong to the coves and uplights.
-				const t = THREE.MathUtils.smoothstep( params.sunElevation, 4, 35 );
+				const t = TRUCE.MathUtils.smoothstep( params.sunElevation, 4, 35 );
 				sun.color.setRGB( 1.0, 0.74 + 0.2 * t, 0.55 + 0.33 * t );
 				sun.intensity = 6.5 + 4 * t;
 
@@ -2853,7 +2851,7 @@
 				for ( let i = 0; i < 8 * 6; i ++ ) {
 
 					const [ x, y, z ] = directions[ i % 6 ];
-					const face = new THREE.PerspectiveCamera( 90, 1, 0.05, 80 );
+					const face = new TRUCE.PerspectiveCamera( 90, 1, 0.05, 80 );
 					face.position.set( 0, HALL.height / 2, 0 );
 					face.lookAt( x, HALL.height / 2 + y, z );
 					face.updateMatrixWorld();
@@ -2861,7 +2859,7 @@
 
 				}
 
-				const capture = new THREE.ArrayCamera( faces );
+				const capture = new TRUCE.ArrayCamera( faces );
 
 				renderer.setRenderTarget( target );
 				const compiled = renderer.compileAsync( scene, capture );
@@ -3003,7 +3001,7 @@
 
 					const { material, castShadow, receiveShadow, layers, renderOrder, visible } = meshes[ 0 ];
 
-					const merged = new THREE.Mesh( geometry, material );
+					const merged = new TRUCE.Mesh( geometry, material );
 					merged.castShadow = castShadow;
 					merged.receiveShadow = receiveShadow;
 					merged.layers.mask = layers.mask;
@@ -3039,21 +3037,21 @@
 
 			async function init() {
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 62, window.innerWidth / window.innerHeight, 0.05, 150 );
+				camera = new TRUCE.PerspectiveCamera( 62, window.innerWidth / window.innerHeight, 0.05, 150 );
 				camera.position.set( - 3.4, EYE, 17.5 );
 				camera.lookAt( 0.5, 2.2, 4 );
 				camera.layers.enable( LAYER_HAZE );
 				camera.layers.enable( LAYER_WATER );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( Math.min( window.devicePixelRatio, 1.5 ) );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.shadowMap.enabled = true;
-				renderer.shadowMap.type = THREE.PCFShadowMap;
+				renderer.shadowMap.type = TRUCE.PCFShadowMap;
 				renderer.shadowMap.transmitted = true;
-				renderer.toneMapping = THREE.AgXToneMapping;
+				renderer.toneMapping = TRUCE.AgXToneMapping;
 				renderer.toneMappingExposure = params.exposure;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
@@ -3074,7 +3072,7 @@
 				// Render pipeline:
 				// scene (+mirror) -> haze -> TRAA -> bloom -> grade -> AgX -> grain
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputColorTransform = false;
 
 				const scenePass = pass( scene, camera );
@@ -3082,7 +3080,7 @@
 				scenePass.setMRT( mrt( { output, velocity } ) );
 
 				const velocityTexture = scenePass.getTexture( 'velocity' );
-				velocityTexture.format = THREE.RGFormat; // velocity is a vec2, save bandwidth
+				velocityTexture.format = TRUCE.RGFormat; // velocity is a vec2, save bandwidth
 
 				const sceneDepth = scenePass.getTextureNode( 'depth' );
 
@@ -3094,7 +3092,7 @@
 				// back with a depth-aware upsample, so shafts keep crisp edges against
 				// columns and mullions. TRAA still integrates its per-frame jitter.
 
-				const hazeLayers = new THREE.Layers();
+				const hazeLayers = new TRUCE.Layers();
 				hazeLayers.set( LAYER_HAZE );
 
 				// Lights are filtered by layers too; the volume needs the same ones.
@@ -3104,7 +3102,7 @@
 
 				} );
 
-				const solidLayers = new THREE.Layers();
+				const solidLayers = new TRUCE.Layers();
 				solidLayers.enable( LAYER_WATER );
 
 				scenePass.setLayers( solidLayers );
@@ -3218,7 +3216,7 @@
 
 				renderCaustics();
 				createProbes();
-				const target = new THREE.RenderTarget( 1, 1, { type: THREE.HalfFloatType } );
+				const target = new TRUCE.RenderTarget( 1, 1, { type: TRUCE.HalfFloatType } );
 				showBakeProxies( true );
 				const bakeCompiled = compileBake( target );
 				showBakeProxies( false );
@@ -3334,9 +3332,9 @@
 
 			}
 
-			const _forward = new THREE.Vector3();
-			const _right = new THREE.Vector3();
-			const _input = new THREE.Vector2();
+			const _forward = new TRUCE.Vector3();
+			const _right = new TRUCE.Vector3();
+			const _input = new TRUCE.Vector2();
 
 			function walk( delta ) {
 

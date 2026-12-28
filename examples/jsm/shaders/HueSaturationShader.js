@@ -1,6 +1,6 @@
 /**
  * @module HueSaturationShader
- * @three_import import { HueSaturationShader } from 'truce/addons/shaders/HueSaturationShader.js';
+ * @truce_import import { HueSaturationShader } from 'truce/addons/shaders/HueSaturationShader.js';
  */
 
 /**

@@ -3,7 +3,7 @@ import { UIElement, UIPanel, UIText } from './libs/ui.js';
 import { SetScriptValueCommand } from './commands/SetScriptValueCommand.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
-import buildThreeDefs from './libs/tern-threejs/build-defs.js';
+import buildTruceDefs from './libs/tern-truce/build-defs.js';
 
 function Script( editor ) {
 
@@ -296,27 +296,27 @@ function Script( editor ) {
 		caseInsensitive: true
 	} );
 
-	// The three.js API definitions are built lazily from the JSDoc in the library
+	// The Truce API definitions are built lazily from the JSDoc in the library
 	// build the first time the script editor is opened.
 
-	let threeDefsRequested = false;
+	let truceDefsRequested = false;
 
-	async function loadThreeDefs() {
+	async function loadTruceDefs() {
 
-		if ( threeDefsRequested ) return;
-		threeDefsRequested = true;
+		if ( truceDefsRequested ) return;
+		truceDefsRequested = true;
 
 		try {
 
-			const url = new URL( '../build/three.core.js', document.baseURI ).href;
+			const url = new URL( '../build/truce.core.js', document.baseURI ).href;
 			const source = await ( await fetch( url ) ).text();
 
-			server.server.defs.push( buildThreeDefs( source ) );
+			server.server.defs.push( buildTruceDefs( source ) );
 			server.server.reset();
 
 		} catch ( error ) {
 
-			console.warn( 'Script: Failed to build three.js autocomplete defs.', error );
+			console.warn( 'Script: Failed to build Truce autocomplete defs.', error );
 
 		}
 
@@ -475,7 +475,7 @@ function Script( editor ) {
 		currentScript = script;
 		currentObject = object;
 
-		if ( mode === 'javascript' ) loadThreeDefs();
+		if ( mode === 'javascript' ) loadTruceDefs();
 
 		container.setDisplay( '' );
 		codemirror.setValue( source );

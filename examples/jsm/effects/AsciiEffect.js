@@ -3,7 +3,7 @@
  *
  * The ASCII generation is based on [jsascii](https://github.com/hassadee/jsascii/blob/master/jsascii.js).
  *
- * @three_import import { AsciiEffect } from 'truce/addons/effects/AsciiEffect.js';
+ * @truce_import import { AsciiEffect } from 'truce/addons/effects/AsciiEffect.js';
  */
 class AsciiEffect {
 

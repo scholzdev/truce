@@ -2,7 +2,7 @@ import {
 	ArrayCamera, BoxGeometry, BufferGeometry, CubeCamera, DataTexture, DirectionalLight, DoubleSide, EquirectangularReflectionMapping, Group, LinearSRGBColorSpace, LOD, Line, LineBasicMaterial, LineSegments,
 	Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, OrthographicCamera, PerspectiveCamera, PlaneGeometry, Points, PointsMaterial,
 	RenderTarget, Scene, Sprite, SpriteMaterial, Vector3, Vector4
-} from '../../../../../src/Three.Core.js';
+} from '../../../../../src/Truce.Core.js';
 import { BundleGroup, CubeRenderTarget, MeshBasicNodeMaterial, PMREMGenerator, RenderPipeline, WebGPURenderer } from 'truce/webgpu';
 import { modelViewProjection, pass, positionLocal } from 'truce/tsl';
 import { countBuiltPrograms, getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
@@ -117,7 +117,7 @@ async function testTouchingObjects( assert, renderer, { scene, camera, getColor 
 
 			const draw = () => renderer.render( scene, viewCamera );
 
-			// Two different shaders can round the logarithmic depth of a tie differently, in three.js as well.
+			// Two different shaders can round the logarithmic depth of a tie differently.
 			if ( renderer.logarithmicDepthBuffer === false || name !== 'vertexNode' || view !== 'perspective' ) {
 
 				poster.zLayer = 0;
@@ -247,7 +247,7 @@ export default QUnit.module( 'Renderers', () => {
 				} );
 
 				assert.deepEqual( message.split( '\n' ).slice( 0, - 1 ), [
-					'THREE.WebGPURenderer: 5 objects have no zLayer, so nothing was drawn:',
+					'TRUCE.WebGPURenderer: 5 objects have no zLayer, so nothing was drawn:',
 					'- Mesh "poster" in Group "room"',
 					'- Mesh "outside" in Scene',
 					'- Line with a PlaneGeometry, children[ 2 ] in Scene',
@@ -287,7 +287,7 @@ export default QUnit.module( 'Renderers', () => {
 				scene.add( model, createMesh( 'floor', 0xff0000 ), helper, new Group().add( broken ) );
 
 				assert.deepEqual( getMessage( () => renderer.render( scene, camera ) ).split( '\n' ).slice( 0, - 1 ), [
-					'THREE.WebGPURenderer: 65 objects have no zLayer, so nothing was drawn:',
+					'TRUCE.WebGPURenderer: 65 objects have no zLayer, so nothing was drawn:',
 					'- 60 objects in the tree of Group "Sketchfab_Scene" in Scene: Mesh "Object_0", Mesh "Object_1", Mesh "Object_2", Mesh "Object_3", Mesh "Object_4", ...',
 					'- Mesh "floor" in Scene',
 					'- 2 objects in the tree of Object3D, children[ 2 ] in Scene: Mesh, Mesh "X"',

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - lights - hemisphere light</title>
+		<title>Truce webgl - lights - hemisphere light</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - lights - hemisphere light">
+		<meta property="og:title" content="Truce webgl - lights - hemisphere light">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_lights_hemisphere.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_lights_hemisphere.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,7 +20,7 @@
 
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl hemisphere light example<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl hemisphere light example<br/>
 			flamingo by <a href="https://mirada.com/" target="_blank" rel="noopener">mirada</a> from <a href="https://rome.mrdoob.com" target="_blank" rel="noopener">ro.me</a>
 		</div>
 
@@ -62,7 +60,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -70,7 +68,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -81,7 +79,7 @@
 			const mixers = [];
 			let stats;
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			init();
@@ -90,27 +88,27 @@
 
 				const container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 30, window.innerWidth / window.innerHeight, 1, 5000 );
+				camera = new TRUCE.PerspectiveCamera( 30, window.innerWidth / window.innerHeight, 1, 5000 );
 				camera.position.set( 0, 0, 250 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color().setHSL( 0.6, 0, 1 );
-				scene.fog = new THREE.Fog( scene.background, 1, 5000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color().setHSL( 0.6, 0, 1 );
+				scene.fog = new TRUCE.Fog( scene.background, 1, 5000 );
 
 				// LIGHTS
 
-				const hemiLight = new THREE.HemisphereLight( 0xffffff, 0xffffff, 2 );
+				const hemiLight = new TRUCE.HemisphereLight( 0xffffff, 0xffffff, 2 );
 				hemiLight.color.setHSL( 0.6, 1, 0.6 );
 				hemiLight.groundColor.setHSL( 0.095, 1, 0.75 );
 				hemiLight.position.set( 0, 50, 0 );
 				scene.add( hemiLight );
 
-				const hemiLightHelper = new THREE.HemisphereLightHelper( hemiLight, 10 );
+				const hemiLightHelper = new TRUCE.HemisphereLightHelper( hemiLight, 10 );
 				scene.add( hemiLightHelper );
 
 				//
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.color.setHSL( 0.1, 1, 0.95 );
 				dirLight.position.set( - 1, 1.75, 1 );
 				dirLight.position.multiplyScalar( 30 );
@@ -131,16 +129,16 @@
 				dirLight.shadow.camera.far = 3500;
 				dirLight.shadow.bias = - 0.0001;
 
-				const dirLightHelper = new THREE.DirectionalLightHelper( dirLight, 10 );
+				const dirLightHelper = new TRUCE.DirectionalLightHelper( dirLight, 10 );
 				scene.add( dirLightHelper );
 
 				// GROUND
 
-				const groundGeo = new THREE.PlaneGeometry( 10000, 10000 );
-				const groundMat = new THREE.MeshLambertMaterial( { color: 0xffffff } );
+				const groundGeo = new TRUCE.PlaneGeometry( 10000, 10000 );
+				const groundMat = new TRUCE.MeshLambertMaterial( { color: 0xffffff } );
 				groundMat.color.setHSL( 0.095, 1, 0.75 );
 
-				const ground = new THREE.Mesh( groundGeo, groundMat );
+				const ground = new TRUCE.Mesh( groundGeo, groundMat );
 				ground.position.y = - 33;
 				ground.rotation.x = - Math.PI / 2;
 				ground.receiveShadow = true;
@@ -151,8 +149,8 @@
 				const vertexShader = document.getElementById( 'vertexShader' ).textContent;
 				const fragmentShader = document.getElementById( 'fragmentShader' ).textContent;
 				const uniforms = {
-					'topColor': { value: new THREE.Color( 0x0077ff ) },
-					'bottomColor': { value: new THREE.Color( 0xffffff ) },
+					'topColor': { value: new TRUCE.Color( 0x0077ff ) },
+					'bottomColor': { value: new TRUCE.Color( 0xffffff ) },
 					'offset': { value: 33 },
 					'exponent': { value: 0.6 }
 				};
@@ -160,15 +158,15 @@
 
 				scene.fog.color.copy( uniforms[ 'bottomColor' ].value );
 
-				const skyGeo = new THREE.SphereGeometry( 4000, 32, 15 );
-				const skyMat = new THREE.ShaderMaterial( {
+				const skyGeo = new TRUCE.SphereGeometry( 4000, 32, 15 );
+				const skyMat = new TRUCE.ShaderMaterial( {
 					uniforms: uniforms,
 					vertexShader: vertexShader,
 					fragmentShader: fragmentShader,
-					side: THREE.BackSide
+					side: TRUCE.BackSide
 				} );
 
-				const sky = new THREE.Mesh( skyGeo, skyMat );
+				const sky = new TRUCE.Mesh( skyGeo, skyMat );
 				scene.add( sky );
 
 				// MODEL
@@ -189,7 +187,7 @@
 
 					scene.add( mesh );
 
-					const mixer = new THREE.AnimationMixer( mesh );
+					const mixer = new TRUCE.AnimationMixer( mesh );
 					mixer.clipAction( gltf.animations[ 0 ] ).setDuration( 1 ).play();
 					mixers.push( mixer );
 
@@ -197,7 +195,7 @@
 
 				// RENDERER
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

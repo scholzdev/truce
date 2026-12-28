@@ -25,7 +25,7 @@ let _rendererState, _sceneState;
  * MRT outputs since a pixel may accumulate multiple transparent surfaces.
  *
  * ```js
- * const renderPipeline = new THREE.RenderPipeline( renderer );
+ * const renderPipeline = new TRUCE.RenderPipeline( renderer );
  * renderPipeline.outputNode = oitPass( scene, camera );
  * ```
  *
@@ -34,7 +34,7 @@ let _rendererState, _sceneState;
  * - {@link https://casual-effects.blogspot.com/2014/03/weighted-blended-order-independent.html}
  *
  * @augments PassNode
- * @three_import import { oitPass } from 'truce/addons/tsl/display/OITPassNode.js';
+ * @truce_import import { oitPass } from 'truce/addons/tsl/display/OITPassNode.js';
  */
 class OITPassNode extends PassNode {
 

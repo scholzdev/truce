@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - video frames</title>
+		<title>Truce webgpu - video frames</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - video frames">
+		<meta property="og:title" content="Truce webgpu - video frames">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_video_frame.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_video_frame.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Video Frames</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Video Frames</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { MP4Demuxer } from 'truce/addons/libs/demuxer_mp4.js';
 
@@ -48,15 +46,15 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, .25, 10 );
+				camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, .25, 10 );
 				camera.position.set( 0, 0, 1 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const geometry = new THREE.PlaneGeometry();
+				const geometry = new TRUCE.PlaneGeometry();
 
-				const videoTexture = new THREE.VideoFrameTexture();
-				videoTexture.colorSpace = THREE.SRGBColorSpace;
+				const videoTexture = new TRUCE.VideoFrameTexture();
+				videoTexture.colorSpace = TRUCE.SRGBColorSpace;
 
 				const decoder = new VideoDecoder( {
 					output( frame ) {
@@ -109,13 +107,13 @@
 					}
 				} );
 			
-				const material = new THREE.MeshBasicMaterial( { map: videoTexture } );
+				const material = new TRUCE.MeshBasicMaterial( { map: videoTexture } );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.zLayer = 0;
 				scene.add( mesh );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

@@ -23,7 +23,7 @@ import { Fn, vec2, viewportSafeUV, viewportSharedTexture, reflector, float, abs,
  * - {@link http://graphicsrunner.blogspot.de/2010/08/water-using-flow-maps.html}
  *
  * @augments Mesh
- * @three_import import { WaterMesh } from 'truce/addons/objects/Water2Mesh.js';
+ * @truce_import import { WaterMesh } from 'truce/addons/objects/Water2Mesh.js';
  */
 class WaterMesh extends Mesh {
 

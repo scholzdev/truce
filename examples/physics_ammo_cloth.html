@@ -5,8 +5,6 @@
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 		<meta property="og:title" content="Ammo.js softbody cloth demo">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/physics_ammo_cloth.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/physics_ammo_cloth.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -23,7 +21,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -31,7 +29,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -41,7 +39,7 @@
 			let container, stats;
 			let camera, controls, scene, renderer;
 			let textureLoader;
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			// Physics variables
@@ -80,14 +78,14 @@
 
 				container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.2, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.2, 2000 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xbfd1e5 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xbfd1e5 );
 
 				camera.position.set( - 12, 7, 4 );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -98,12 +96,12 @@
 				controls.target.set( 0, 2, 0 );
 				controls.update();
 
-				textureLoader = new THREE.TextureLoader();
+				textureLoader = new TRUCE.TextureLoader();
 
-				const ambientLight = new THREE.AmbientLight( 0xbbbbbb );
+				const ambientLight = new TRUCE.AmbientLight( 0xbbbbbb );
 				scene.add( ambientLight );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				light.position.set( - 7, 10, 15 );
 				light.castShadow = true;
 				const d = 10;
@@ -149,20 +147,20 @@
 
 			function createObjects() {
 
-				const pos = new THREE.Vector3();
-				const quat = new THREE.Quaternion();
+				const pos = new TRUCE.Vector3();
+				const quat = new TRUCE.Quaternion();
 
 				// Ground
 				pos.set( 0, - 0.5, 0 );
 				quat.set( 0, 0, 0, 1 );
-				const ground = createParalellepiped( 40, 1, 40, 0, pos, quat, new THREE.MeshPhongMaterial( { color: 0xFFFFFF } ) );
+				const ground = createParalellepiped( 40, 1, 40, 0, pos, quat, new TRUCE.MeshPhongMaterial( { color: 0xFFFFFF } ) );
 				ground.castShadow = true;
 				ground.receiveShadow = true;
 				textureLoader.load( 'textures/grid.png', function ( texture ) {
 
-					texture.colorSpace = THREE.SRGBColorSpace;
-					texture.wrapS = THREE.RepeatWrapping;
-					texture.wrapT = THREE.RepeatWrapping;
+					texture.colorSpace = TRUCE.SRGBColorSpace;
+					texture.wrapS = TRUCE.RepeatWrapping;
+					texture.wrapT = TRUCE.RepeatWrapping;
 					texture.repeat.set( 40, 40 );
 					ground.material.map = texture;
 					ground.material.needsUpdate = true;
@@ -231,22 +229,22 @@
 				const clothHeight = 3;
 				const clothNumSegmentsZ = clothWidth * 5;
 				const clothNumSegmentsY = clothHeight * 5;
-				const clothPos = new THREE.Vector3( - 3, 3, 2 );
+				const clothPos = new TRUCE.Vector3( - 3, 3, 2 );
 
-				const clothGeometry = new THREE.PlaneGeometry( clothWidth, clothHeight, clothNumSegmentsZ, clothNumSegmentsY );
+				const clothGeometry = new TRUCE.PlaneGeometry( clothWidth, clothHeight, clothNumSegmentsZ, clothNumSegmentsY );
 				clothGeometry.rotateY( Math.PI * 0.5 );
 				clothGeometry.translate( clothPos.x, clothPos.y + clothHeight * 0.5, clothPos.z - clothWidth * 0.5 );
 
-				const clothMaterial = new THREE.MeshLambertMaterial( { color: 0xFFFFFF, side: THREE.DoubleSide } );
-				cloth = new THREE.Mesh( clothGeometry, clothMaterial );
+				const clothMaterial = new TRUCE.MeshLambertMaterial( { color: 0xFFFFFF, side: TRUCE.DoubleSide } );
+				cloth = new TRUCE.Mesh( clothGeometry, clothMaterial );
 				cloth.castShadow = true;
 				cloth.receiveShadow = true;
 				scene.add( cloth );
 				textureLoader.load( 'textures/grid.png', function ( texture ) {
 
-					texture.colorSpace = THREE.SRGBColorSpace;
-					texture.wrapS = THREE.RepeatWrapping;
-					texture.wrapT = THREE.RepeatWrapping;
+					texture.colorSpace = TRUCE.SRGBColorSpace;
+					texture.wrapS = TRUCE.RepeatWrapping;
+					texture.wrapT = TRUCE.RepeatWrapping;
 					texture.repeat.set( clothNumSegmentsZ, clothNumSegmentsY );
 					cloth.material.map = texture;
 					cloth.material.needsUpdate = true;
@@ -275,7 +273,7 @@
 				const armMass = 2;
 				const armLength = 3 + clothWidth;
 				const pylonHeight = clothPos.y + clothHeight;
-				const baseMaterial = new THREE.MeshPhongMaterial( { color: 0x606060 } );
+				const baseMaterial = new TRUCE.MeshPhongMaterial( { color: 0x606060 } );
 				pos.set( clothPos.x, 0.1, clothPos.z - armLength );
 				quat.set( 0, 0, 0, 1 );
 				const base = createParalellepiped( 1, 0.2, 1, 0, pos, quat, baseMaterial );
@@ -306,20 +304,20 @@
 
 			function createParalellepiped( sx, sy, sz, mass, pos, quat, material ) {
 
-				const threeObject = new THREE.Mesh( new THREE.BoxGeometry( sx, sy, sz, 1, 1, 1 ), material );
+				const truceObject = new TRUCE.Mesh( new TRUCE.BoxGeometry( sx, sy, sz, 1, 1, 1 ), material );
 				const shape = new Ammo.btBoxShape( new Ammo.btVector3( sx * 0.5, sy * 0.5, sz * 0.5 ) );
 				shape.setMargin( margin );
 
-				createRigidBody( threeObject, shape, mass, pos, quat );
+				createRigidBody( truceObject, shape, mass, pos, quat );
 
-				return threeObject;
+				return truceObject;
 
 			}
 
-			function createRigidBody( threeObject, physicsShape, mass, pos, quat ) {
+			function createRigidBody( truceObject, physicsShape, mass, pos, quat ) {
 
-				threeObject.position.copy( pos );
-				threeObject.quaternion.copy( quat );
+				truceObject.position.copy( pos );
+				truceObject.quaternion.copy( quat );
 
 				const transform = new Ammo.btTransform();
 				transform.setIdentity();
@@ -333,13 +331,13 @@
 				const rbInfo = new Ammo.btRigidBodyConstructionInfo( mass, motionState, physicsShape, localInertia );
 				const body = new Ammo.btRigidBody( rbInfo );
 
-				threeObject.userData.physicsBody = body;
+				truceObject.userData.physicsBody = body;
 
-				scene.add( threeObject );
+				scene.add( truceObject );
 
 				if ( mass > 0 ) {
 
-					rigidBodies.push( threeObject );
+					rigidBodies.push( truceObject );
 
 					// Disable deactivation
 					body.setActivationState( 4 );
@@ -358,7 +356,7 @@
 
 			function createMaterial() {
 
-				return new THREE.MeshPhongMaterial( { color: createRandomColor() } );
+				return new TRUCE.MeshPhongMaterial( { color: createRandomColor() } );
 
 			}
 
@@ -450,16 +448,16 @@
 				// Update rigid bodies
 				for ( let i = 0, il = rigidBodies.length; i < il; i ++ ) {
 
-					const objThree = rigidBodies[ i ];
-					const objPhys = objThree.userData.physicsBody;
+					const objTruce = rigidBodies[ i ];
+					const objPhys = objTruce.userData.physicsBody;
 					const ms = objPhys.getMotionState();
 					if ( ms ) {
 
 						ms.getWorldTransform( transformAux1 );
 						const p = transformAux1.getOrigin();
 						const q = transformAux1.getRotation();
-						objThree.position.set( p.x(), p.y(), p.z() );
-						objThree.quaternion.set( q.x(), q.y(), q.z(), q.w() );
+						objTruce.position.set( p.x(), p.y(), p.z() );
+						objTruce.quaternion.set( q.x(), q.y(), q.z(), q.w() );
 
 					}
 

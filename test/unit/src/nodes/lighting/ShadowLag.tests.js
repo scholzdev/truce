@@ -1,6 +1,6 @@
 import {
 	BatchedMesh, BoxGeometry, DirectionalLight, Group, InstancedMesh, Matrix4, Mesh, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Scene, SpotLight, Vector3
-} from '../../../../../src/Three.Core.js';
+} from '../../../../../src/Truce.Core.js';
 import ShadowMotion from '../../../../../src/nodes/lighting/ShadowMotion.js';
 import { isShadowLate } from '../../../../../src/nodes/lighting/ShadowLag.js';
 

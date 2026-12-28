@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - vertex baking</title>
+		<title>Truce webgpu - vertex baking</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - vertex baking">
+		<meta property="og:title" content="Truce webgpu - vertex baking">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_baking_vertex.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_baking_vertex.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 
@@ -34,10 +32,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Vertex Baking</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Vertex Baking</span>
 			</div>
 
 			<small>Light baked into the vertices (<a href="https://www.ppsloan.org/publications/vb-egsr11.pdf" target="_blank" rel="noopener">vertex baking</a>) with compute shaders and <a href="https://github.com/gkjohnson/three-mesh-bvh" target="_blank" rel="noopener">three-mesh-bvh</a>.</small>
@@ -51,14 +49,14 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/",
 
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
+					"three": "../build/truce.webgpu.js",
+					"three/webgpu": "../build/truce.webgpu.js",
+					"three/tsl": "../build/truce.tsl.js",
 					"three/addons/": "./jsm/",
 					"three-mesh-bvh/webgpu": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.18/src/webgpu/index.js"
 				}
@@ -67,7 +65,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, If, Loop, attributeArray, cos, float, hash, instanceIndex, length, max, select, sin, sqrt, storage, uint, uniform, vec3, vec4 } from 'truce/tsl';
 
 			import { BVHComputeData, rayIntersectionResultStruct, rayStruct, wgslTagFn } from 'three-mesh-bvh/webgpu';
@@ -107,7 +105,7 @@
 				const materials = [];
 				const outputs = [];
 
-				const normalMatrix = new THREE.Matrix3();
+				const normalMatrix = new TRUCE.Matrix3();
 
 				scene.updateMatrixWorld();
 
@@ -152,7 +150,7 @@
 
 							if ( a === b || b === c || c === a ) continue;
 
-							if ( material.side === THREE.BackSide ) indices.push( a, c, b );
+							if ( material.side === TRUCE.BackSide ) indices.push( a, c, b );
 							else indices.push( a, b, c );
 
 							materials.push( material );
@@ -161,7 +159,7 @@
 
 					}
 
-					const color = new THREE.StorageBufferAttribute( position.count, 4 );
+					const color = new TRUCE.StorageBufferAttribute( position.count, 4 );
 					mesh.geometry.setAttribute( 'color', color );
 
 					outputs.push( { color, vertices } );
@@ -174,27 +172,27 @@
 				// the triangles for the rays, which do not share their vertices, so that a vertex also
 				// tells its triangle. "face" is the normal of the triangle times its area
 
-				const geometry = new THREE.BufferGeometry();
-				geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'normal', new THREE.Float32BufferAttribute( normals, 3 ) );
+				const geometry = new TRUCE.BufferGeometry();
+				geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'normal', new TRUCE.Float32BufferAttribute( normals, 3 ) );
 				geometry.setIndex( indices );
 
 				const triangles = geometry.toNonIndexed();
-				triangles.setAttribute( 'face', new THREE.Float32BufferAttribute( indices.length * 3, 3 ) );
+				triangles.setAttribute( 'face', new TRUCE.Float32BufferAttribute( indices.length * 3, 3 ) );
 
 				// the surface of each triangle: its color, and whether it receives light ( 1 ) and has two sides ( 2 )
 
 				const surfaces = new Float32Array( triangleCount * 4 );
 
-				const triangle = new THREE.Triangle();
-				const face = new THREE.Vector3();
+				const triangle = new TRUCE.Triangle();
+				const face = new TRUCE.Vector3();
 
 				for ( let t = 0; t < triangleCount; t ++ ) {
 
 					const { color, vertexColors, side } = materials[ t ];
 
 					color.toArray( surfaces, t * 4 );
-					surfaces[ t * 4 + 3 ] = ( vertexColors ? 1 : 0 ) + ( side === THREE.DoubleSide ? 2 : 0 );
+					surfaces[ t * 4 + 3 ] = ( vertexColors ? 1 : 0 ) + ( side === TRUCE.DoubleSide ? 2 : 0 );
 
 					triangle.setFromAttributeAndIndices( triangles.attributes.position, t * 3, t * 3 + 1, t * 3 + 2 );
 					triangle.getNormal( face ).multiplyScalar( triangle.getArea() );
@@ -491,14 +489,14 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.z = 4.5;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// torus knot
 
-				torusKnot = new THREE.Mesh( new THREE.BufferGeometry(), new THREE.MeshBasicMaterial( { vertexColors: true } ) );
+				torusKnot = new TRUCE.Mesh( new TRUCE.BufferGeometry(), new TRUCE.MeshBasicMaterial( { vertexColors: true } ) );
 				torusKnot.zLayer = 0;
 				scene.add( torusKnot );
 
@@ -506,20 +504,20 @@
 
 				for ( let i = 0; i < 6; i ++ ) {
 
-					materials.push( new THREE.MeshBasicMaterial( { vertexColors: i !== 2, side: THREE.BackSide } ) );
+					materials.push( new TRUCE.MeshBasicMaterial( { vertexColors: i !== 2, side: TRUCE.BackSide } ) );
 
 				}
 
-				const boxGeometry = new THREE.BoxGeometry( 3, 3, 3, 16, 16, 16 ); // enough vertices to hold the light
+				const boxGeometry = new TRUCE.BoxGeometry( 3, 3, 3, 16, 16, 16 ); // enough vertices to hold the light
 
-				const box = new THREE.Mesh( boxGeometry, materials );
+				const box = new TRUCE.Mesh( boxGeometry, materials );
 				box.zLayer = 0;
 				scene.add( box );
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
@@ -548,7 +546,7 @@
 				if ( baker !== undefined ) baker.dispose();
 
 				torusKnot.geometry.dispose();
-				torusKnot.geometry = new THREE.TorusKnotGeometry( 0.75, ...knot );
+				torusKnot.geometry = new TRUCE.TorusKnotGeometry( 0.75, ...knot );
 
 				for ( const material of materials ) {
 

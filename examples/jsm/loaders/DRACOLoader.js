@@ -51,7 +51,7 @@ const DRACO_GLTF_CONFIG = {
  * ```
  *
  * @augments Loader
- * @three_import import { DRACOLoader } from 'truce/addons/loaders/DRACOLoader.js';
+ * @truce_import import { DRACOLoader } from 'truce/addons/loaders/DRACOLoader.js';
  */
 class DRACOLoader extends Loader {
 
@@ -129,7 +129,7 @@ class DRACOLoader extends Loader {
 	 */
 	setDecoderConfig( config ) {
 
-		console.warn( 'THREE.DRACOLoader: setDecoderConfig to has been deprecated and will be removed in r194.' );
+		console.warn( 'TRUCE.DRACOLoader: setDecoderConfig to has been deprecated and will be removed in r194.' );
 		this.decoderConfig = config;
 
 		return this;
@@ -229,7 +229,7 @@ class DRACOLoader extends Loader {
 				// different ways, so this is left unimplemented.
 				throw new Error(
 
-					'THREE.DRACOLoader: Unable to re-decode a buffer with different ' +
+					'TRUCE.DRACOLoader: Unable to re-decode a buffer with different ' +
 					'settings. Buffer has already been transferred.'
 
 				);
@@ -393,7 +393,7 @@ class DRACOLoader extends Loader {
 
 			if ( decoderPaths.dep_js === null ) {
 
-				throw new Error( 'THREE.DRACOLoader: WebAssembly is required when using a custom decoder paths.' );
+				throw new Error( 'TRUCE.DRACOLoader: WebAssembly is required when using a custom decoder paths.' );
 
 			}
 
@@ -464,7 +464,7 @@ class DRACOLoader extends Loader {
 							break;
 
 						default:
-							console.error( 'THREE.DRACOLoader: Unexpected message, "' + message.type + '"' );
+							console.error( 'TRUCE.DRACOLoader: Unexpected message, "' + message.type + '"' );
 
 					}
 
@@ -615,13 +615,13 @@ function DRACOWorker() {
 
 		} else {
 
-			throw new Error( 'THREE.DRACOLoader: Unexpected geometry type.' );
+			throw new Error( 'TRUCE.DRACOLoader: Unexpected geometry type.' );
 
 		}
 
 		if ( ! decodingStatus.ok() || dracoGeometry.ptr === 0 ) {
 
-			throw new Error( 'THREE.DRACOLoader: Decoding failed: ' + decodingStatus.error_msg() );
+			throw new Error( 'TRUCE.DRACOLoader: Decoding failed: ' + decodingStatus.error_msg() );
 
 		}
 
@@ -717,13 +717,13 @@ function DRACOWorker() {
 
 		if ( srcByteStride === dstByteStride ) {
 
-			// THREE.BufferAttribute
+			// TRUCE.BufferAttribute
 
 			dstArray = srcArray.slice();
 
 		} else {
 
-			// THREE.InterleavedBufferAttribute
+			// TRUCE.InterleavedBufferAttribute
 
 			dstArray = new TypedArray( dstByteLength / TypedArray.BYTES_PER_ELEMENT );
 

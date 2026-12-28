@@ -11,7 +11,7 @@ import { cameraPosition, color, float, Fn, If, mix, mx_noise_float, normalView, 
 import { ImprovedNoise } from '../math/ImprovedNoise.js';
 
 /**
- * Bakes a procedural mountain range into a single mesh, returned in a `THREE.Group`.
+ * Bakes a procedural mountain range into a single mesh, returned in a `TRUCE.Group`.
  * Domain-warped, derivative-damped noise shapes the ridges; thermal erosion relaxes
  * steep slopes. A TSL material shades grass, rock and snow from altitude and slope.
  *

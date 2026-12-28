@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - compute particles</title>
+		<title>Truce webgpu - compute particles</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - compute particles">
+		<meta property="og:title" content="Truce webgpu - compute particles">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compute_particles.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compute_particles.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Compute Particles</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Compute Particles</span>
 			</div>
 
 			<small>500k Particles.</small>
@@ -24,9 +22,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -34,7 +32,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, If, uniform, float, uv, vec3, hash, shapeCircle,
 				instancedArray, instanceIndex } from 'truce/tsl';
 
@@ -49,7 +47,7 @@
 			const friction = uniform( .99 );
 			const size = uniform( .12 );
 
-			const clickPosition = uniform( new THREE.Vector3() );
+			const clickPosition = uniform( new TRUCE.Vector3() );
 
 			let camera, scene, renderer;
 			let controls;
@@ -63,11 +61,11 @@
 
 				const { innerWidth, innerHeight } = window;
 
-				camera = new THREE.PerspectiveCamera( 50, innerWidth / innerHeight, .1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 50, innerWidth / innerHeight, .1, 1000 );
 				camera.position.set( 0, 5, 20 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
 
 				//
 
@@ -129,7 +127,7 @@
 
 				// create particles
 
-				const material = new THREE.SpriteNodeMaterial();
+				const material = new TRUCE.SpriteNodeMaterial();
 				material.colorNode = uv().mul( colors.element( instanceIndex ) );
 				material.positionNode = positions.toAttribute();
 				material.scaleNode = size;
@@ -137,7 +135,7 @@
 				material.alphaToCoverage = true;
 				material.transparent = true;
 
-				const particles = new THREE.Sprite( material );
+				const particles = new TRUCE.Sprite( material );
 				particles.count = particleCount;
 				particles.frustumCulled = false;
 				particles.zLayer = 0;
@@ -145,23 +143,23 @@
 
 				//
 
-				const helper = new THREE.GridHelper( 90, 45, 0x303030, 0x303030 );
+				const helper = new TRUCE.GridHelper( 90, 45, 0x303030, 0x303030 );
 				helper.zLayer = 0;
 				scene.add( helper );
 
-				const geometry = new THREE.PlaneGeometry( 200, 200 );
+				const geometry = new TRUCE.PlaneGeometry( 200, 200 );
 				geometry.rotateX( - Math.PI / 2 );
 
-				const plane = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { visible: false } ) );
+				const plane = new TRUCE.Mesh( geometry, new TRUCE.MeshBasicMaterial( { visible: false } ) );
 				plane.zLayer = 0;
 				scene.add( plane );
 
-				const raycaster = new THREE.Raycaster();
-				const pointer = new THREE.Vector2();
+				const raycaster = new TRUCE.Raycaster();
+				const pointer = new TRUCE.Vector2();
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -245,7 +243,7 @@
 
 				controls.touches = {
 					ONE: null,
-					TWO: THREE.TOUCH.DOLLY_PAN
+					TWO: TRUCE.TOUCH.DOLLY_PAN
 				};
 
 				//

@@ -63,7 +63,7 @@ const _quaternion = [ 0, 0, 0, 0 ];
  * ```
  *
  * @augments Loader
- * @three_import import { SPZLoader } from 'truce/addons/loaders/SPZLoader.js';
+ * @truce_import import { SPZLoader } from 'truce/addons/loaders/SPZLoader.js';
  */
 class SPZLoader extends Loader {
 
@@ -142,7 +142,7 @@ class SPZLoader extends Loader {
 
 					if ( version !== 4 ) {
 
-						throw new Error( `THREE.SPZLoader: SPZ version ${ version } is not supported.` );
+						throw new Error( `TRUCE.SPZLoader: SPZ version ${ version } is not supported.` );
 
 					}
 
@@ -193,7 +193,7 @@ class SPZLoader extends Loader {
 
 		if ( bytes.byteLength < HEADER_SIZE_BYTES ) {
 
-			throw new Error( 'THREE.SPZLoader: Invalid SPZ header.' );
+			throw new Error( 'TRUCE.SPZLoader: Invalid SPZ header.' );
 
 		}
 
@@ -207,19 +207,19 @@ class SPZLoader extends Loader {
 
 		if ( magic !== SPZ_MAGIC ) {
 
-			throw new Error( 'THREE.SPZLoader: Invalid SPZ magic.' );
+			throw new Error( 'TRUCE.SPZLoader: Invalid SPZ magic.' );
 
 		}
 
 		if ( version < 1 || version > 3 ) {
 
-			throw new Error( `THREE.SPZLoader: SPZ version ${ version } is not supported.` );
+			throw new Error( `TRUCE.SPZLoader: SPZ version ${ version } is not supported.` );
 
 		}
 
 		if ( storedShDegree >= SH_DEGREE_TO_VECTORS.length ) {
 
-			throw new Error( `THREE.SPZLoader: Unsupported SPZ spherical harmonics degree ${ storedShDegree }.` );
+			throw new Error( `TRUCE.SPZLoader: Unsupported SPZ spherical harmonics degree ${ storedShDegree }.` );
 
 		}
 
@@ -235,7 +235,7 @@ class SPZLoader extends Loader {
 
 		if ( bytes.byteLength !== expectedSize ) {
 
-			throw new Error( 'THREE.SPZLoader: Invalid SPZ byte length.' );
+			throw new Error( 'TRUCE.SPZLoader: Invalid SPZ byte length.' );
 
 		}
 
@@ -289,7 +289,7 @@ class SPZLoader extends Loader {
 
 		if ( ( flags & FLAG_HAS_EXTENSIONS ) !== 0 ) {
 
-			console.warn( 'THREE.SPZLoader: SPZ vendor extensions are not supported and will be skipped.' );
+			console.warn( 'TRUCE.SPZLoader: SPZ vendor extensions are not supported and will be skipped.' );
 
 		}
 
@@ -403,7 +403,7 @@ function decodeZSTDStream( zstd, compressed, size ) {
 			// of them means decoding makes no progress.
 			if ( ++ emptyParts > maxEmptyParts ) {
 
-				throw new Error( 'THREE.SPZLoader: ZSTD stream decoding stalled, the data is corrupt or uses an unsupported window size.' );
+				throw new Error( 'TRUCE.SPZLoader: ZSTD stream decoding stalled, the data is corrupt or uses an unsupported window size.' );
 
 			}
 
@@ -415,7 +415,7 @@ function decodeZSTDStream( zstd, compressed, size ) {
 
 		if ( offset + part.byteLength > size ) {
 
-			throw new Error( `THREE.SPZLoader: ZSTD stream decoded to more than ${ size } bytes.` );
+			throw new Error( `TRUCE.SPZLoader: ZSTD stream decoded to more than ${ size } bytes.` );
 
 		}
 
@@ -426,7 +426,7 @@ function decodeZSTDStream( zstd, compressed, size ) {
 
 	if ( offset !== size ) {
 
-		throw new Error( `THREE.SPZLoader: ZSTD stream decoded to ${ offset } bytes, expected ${ size }.` );
+		throw new Error( `TRUCE.SPZLoader: ZSTD stream decoded to ${ offset } bytes, expected ${ size }.` );
 
 	}
 

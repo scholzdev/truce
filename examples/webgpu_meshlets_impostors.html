@@ -1,21 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - meshlets impostors</title>
+		<title>Truce webgpu - meshlets impostors</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - meshlets impostors">
+		<meta property="og:title" content="Truce webgpu - meshlets impostors">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_meshlets_impostors.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_meshlets_impostors.jpg">
 		<link rel="icon" href="data:,">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Meshlets Impostors</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Meshlets Impostors</span>
 			</div>
 			<small>
 				A pine forest of <a href="https://github.com/dgreenheck/ez-tree" target="_blank" rel="noopener">ez-tree</a> on 6 km of hills: cluster levels of detail near the camera, baked impostors far away.<br />
@@ -26,14 +24,14 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/",
 
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
+					"three": "../build/truce.webgpu.js",
+					"three/webgpu": "../build/truce.webgpu.js",
+					"three/tsl": "../build/truce.tsl.js",
 					"three/addons/": "./jsm/",
 					"@dgreenheck/ez-tree": "https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js"
 				}
@@ -41,7 +39,7 @@
 		</script>
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import {
 				Fn, abs, attribute, floor, fract, int, min, uniformArray, cameraPosition, color, distance, dot, exp, float, fog, hash, instanceIndex, length, luminance, max, mix, mx_noise_float, normalize,
 				diffuseColor, normalView, normalViewGeometry, normalWorld, pass, pmremTexture, positionViewDirection, transformNormalToView, positionGeometry, positionLocal, positionWorld, renderOutput, saturation, screenUV, sin, smoothstep,
@@ -118,7 +116,7 @@
 			const GRASS_BLOCK = 4; // metres per side
 			const GRASS_SPACING = 0.15;
 			const LAWN_TILE = 2.5; // metres of the texture of the ground under the grass
-			const LAWN_SHADE = new THREE.Color( 0.66, 0.74, 0.72 ); // the ground as dark and muted as the blades
+			const LAWN_SHADE = new TRUCE.Color( 0.66, 0.74, 0.72 ); // the ground as dark and muted as the blades
 
 			// the trees: the bark darker than the texture of ez-tree; the impostors darker and with less light through them than
 			// the meshes, whose crowns shadow themselves
@@ -133,9 +131,9 @@
 			const EYE_HEIGHT = 1.7;
 			const PLAYER_RADIUS = 0.35;
 
-			const playerCollider = new Capsule( new THREE.Vector3(), new THREE.Vector3(), PLAYER_RADIUS );
-			const playerVelocity = new THREE.Vector3();
-			const playerDirection = new THREE.Vector3();
+			const playerCollider = new Capsule( new TRUCE.Vector3(), new TRUCE.Vector3(), PLAYER_RADIUS );
+			const playerVelocity = new TRUCE.Vector3();
+			const playerDirection = new TRUCE.Vector3();
 			const keyStates = {};
 			const touches = new Map(); // the fingers on the screen: one looks around, two pinch to move
 			let pinchDistance = 0;
@@ -148,8 +146,8 @@
 
 			// the grass: the center of its blocks ( the camera, not the camera of a shadow pass ) and the mean colour of the
 			// texture of the ground, which the far blades fade to
-			const grassCenter = uniform( new THREE.Vector3() );
-			const lawnAverage = new THREE.Color();
+			const grassCenter = uniform( new TRUCE.Vector3() );
+			const lawnAverage = new TRUCE.Color();
 
 			// the shade of the grass and of the ground under it, the same on both so the edge of the blades doesn't show. It
 			// follows the land: lush and darker green down in the valleys, dry and golden on the high ground and on the slopes
@@ -182,7 +180,7 @@
 			const stats = document.getElementById( 'stats' );
 
 			if ( phone ) document.getElementById( 'info' ).remove();
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 
 			let renderer, scene, camera, pipelines, sunLight, csm, sky, skyEnvironment, environmentScene, environmentTarget, pmremGenerator, terrain, grass;
 			let meadow; // where the camera starts
@@ -195,8 +193,8 @@
 			let shrubImpostor = null;
 
 			// the air, see the fog in init() and updateSun()
-			const sunDirection = uniform( new THREE.Vector3( 0, 1, 0 ) );
-			const sunGlow = uniform( new THREE.Color() );
+			const sunDirection = uniform( new TRUCE.Vector3( 0, 1, 0 ) );
+			const sunGlow = uniform( new TRUCE.Color() );
 			const mistFloor = uniform( 0 ); // the lowest valley
 			const terrainSpan = uniform( 1 ); // from the lowest valley to the highest peak
 			const mistDensity = uniform( 0.0018 );
@@ -223,10 +221,10 @@
 				const adapter = await navigator.gpu.requestAdapter();
 				const requiredLimits = { maxStorageBufferBindingSize: adapter.limits.maxStorageBufferBindingSize, maxBufferSize: adapter.limits.maxBufferSize };
 
-				renderer = new THREE.WebGPURenderer( { antialias: true, requiredLimits } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true, requiredLimits } );
 				//renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 0.62; // the physical sky is bright
 				renderer.shadowMap.enabled = true;
 				renderer.inspector = new Inspector();
@@ -247,7 +245,7 @@
 					'Standard (slow)': renderer.drawingPipeline
 				};
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// a clear physical sky around the camera; a copy without the sun disc lights the scene ( its environment map,
 				// baked again when the hour changes )
@@ -273,16 +271,16 @@
 
 				sky.material.colorNode = vec4( saturation( skyColor.rgb.mul( skyDimming( viewDirection ) ), skySaturation ), 1 );
 
-				environmentScene = new THREE.Scene();
+				environmentScene = new TRUCE.Scene();
 				skyEnvironment.zLayer = 0;
 				environmentScene.add( skyEnvironment );
 
-				pmremGenerator = new THREE.PMREMGenerator( renderer );
+				pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 				scene.environmentIntensity = 0.16; // a dim sky fill: the sun is the key light, so the shadows read ( as webgpu_custom_fog )
 
 				// cascaded shadows: sharp near the camera, coarser up to 1.6 km away
 
-				sunLight = new THREE.DirectionalLight( 0xfff0d8, 3 );
+				sunLight = new TRUCE.DirectionalLight( 0xfff0d8, 3 );
 				sunLight.castShadow = parameters.shadows;
 				sunLight.shadow.mapSize.setScalar( parameters.shadowMapSize );
 				sunLight.shadow.bias = - 0.0002;
@@ -376,7 +374,7 @@
 
 				meadow = findMeadow();
 
-				camera = new THREE.PerspectiveCamera( 55, window.innerWidth / window.innerHeight, 0.1, 14000 );
+				camera = new TRUCE.PerspectiveCamera( 55, window.innerWidth / window.innerHeight, 0.1, 14000 );
 				camera.rotation.order = 'YXZ';
 
 				createGrass();
@@ -389,7 +387,7 @@
 
 				placePlayer( meadow.x, terrain.sampleHeight( meadow.x, meadow.y ) + 70, meadow.y );
 
-				const view = new THREE.Vector3( sunLight.position.x, 0, sunLight.position.z ).normalize().applyAxisAngle( new THREE.Vector3( 0, 1, 0 ), 0.5 );
+				const view = new TRUCE.Vector3( sunLight.position.x, 0, sunLight.position.z ).normalize().applyAxisAngle( new TRUCE.Vector3( 0, 1, 0 ), 0.5 );
 				camera.lookAt( camera.position.x + view.x, camera.position.y - Math.tan( 0.3 ), camera.position.z + view.z );
 
 				initControls();
@@ -427,7 +425,7 @@
 			// little on their side away from it. The light of the sun carries its shadow, the leaves in the shade of others
 			// don't glow
 
-			class FoliageLightingModel extends THREE.PhysicalLightingModel {
+			class FoliageLightingModel extends TRUCE.PhysicalLightingModel {
 
 				constructor( translucency ) {
 
@@ -480,7 +478,7 @@
 
 			};
 
-			class FoliageMaterial extends THREE.MeshStandardNodeMaterial {
+			class FoliageMaterial extends TRUCE.MeshStandardNodeMaterial {
 
 				constructor( parameters ) {
 
@@ -608,11 +606,11 @@
 
 				}
 
-				const map = new THREE.DataTexture( data, size, size );
-				map.colorSpace = THREE.SRGBColorSpace;
+				const map = new TRUCE.DataTexture( data, size, size );
+				map.colorSpace = TRUCE.SRGBColorSpace;
 				map.generateMipmaps = true;
-				map.minFilter = THREE.LinearMipmapLinearFilter;
-				map.magFilter = THREE.LinearFilter;
+				map.minFilter = TRUCE.LinearMipmapLinearFilter;
+				map.magFilter = TRUCE.LinearFilter;
 				map.anisotropy = 8;
 				map.needsUpdate = true;
 
@@ -664,7 +662,7 @@
 				// the attributes both parts have
 				const parts = [ branches.geometry, leaves.geometry ].map( ( part ) => {
 
-					const copy = new THREE.BufferGeometry();
+					const copy = new TRUCE.BufferGeometry();
 					for ( const name of [ 'position', 'normal', 'uv' ] ) copy.setAttribute( name, part.getAttribute( name ) );
 					copy.setIndex( part.index );
 
@@ -692,13 +690,13 @@
 
 				for ( let i = leafGroup.start; i < leafGroup.start + leafGroup.count; i ++ ) leafVertices.add( plantGeometry.index.getX( i ) );
 
-				const crownBox = new THREE.Box3();
-				const vertex = new THREE.Vector3(), card = new THREE.Vector3(), dome = new THREE.Vector3();
+				const crownBox = new TRUCE.Box3();
+				const vertex = new TRUCE.Vector3(), card = new TRUCE.Vector3(), dome = new TRUCE.Vector3();
 
 				for ( const v of leafVertices ) crownBox.expandByPoint( vertex.fromBufferAttribute( position, v ) );
 
-				const crownCenter = crownBox.getCenter( new THREE.Vector3() );
-				const crownSize = crownBox.getSize( new THREE.Vector3() ).multiplyScalar( 0.5 ).max( new THREE.Vector3( 0.1, 0.1, 0.1 ) );
+				const crownCenter = crownBox.getCenter( new TRUCE.Vector3() );
+				const crownSize = crownBox.getSize( new TRUCE.Vector3() ).multiplyScalar( 0.5 ).max( new TRUCE.Vector3( 0.1, 0.1, 0.1 ) );
 
 				for ( const v of leafVertices ) {
 
@@ -714,9 +712,9 @@
 
 				console.log( `${ preset }: ${ ( plantGeometry.index.count / 3 ).toFixed( 0 ) } triangles, ${ height.toFixed( 1 ) } m high` );
 
-				const bark = new THREE.MeshStandardNodeMaterial( { roughness: 0.9, metalness: 0 } );
+				const bark = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.9, metalness: 0 } );
 				bark.name = preset + ' bark';
-				bark.color.copy( branches.material.color ).multiply( new THREE.Color( 0.85, 0.95, 1 ) ).multiplyScalar( BARK_SHADE ); // darker and less red, weathered
+				bark.color.copy( branches.material.color ).multiply( new TRUCE.Color( 0.85, 0.95, 1 ) ).multiplyScalar( BARK_SHADE ); // darker and less red, weathered
 				bark.map = branches.material.map;
 				bark.normalMap = branches.material.normalMap;
 
@@ -743,7 +741,7 @@
 				const tone = mix( vec3( 1.08, 1.05, 0.85 ), vec3( 0.86, 0.98, 1.05 ), patch ).mul( mx_noise_float( p.mul( 1.4 ).add( 7.1 ) ).mul( 0.2 ).add( 1 ) );
 				const leaf = texture( leafMap || leaves.material.map );
 
-				const foliage = new FoliageMaterial( { roughness: 0.8, metalness: 0, side: THREE.DoubleSide } );
+				const foliage = new FoliageMaterial( { roughness: 0.8, metalness: 0, side: TRUCE.DoubleSide } );
 				foliage.name = preset + ' leaves';
 				foliage.colorNode = vec4( leaf.rgb.mul( color( leaves.material.color ) ).mul( tone ).mul( mix( 0.55, 1, depth ) ).mul( mix( 0.75, 1, bottom ) ), leaf.a );
 				foliage.aoNode = mix( 0.45, 1, depth ).mul( mix( 0.8, 1, bottom ) );
@@ -781,7 +779,7 @@
 
 			function createImpostor( kind, tileWidth ) {
 
-				const baked = new ImpostorAtlas( new THREE.Mesh( kind.geometry, kind.materials ) );
+				const baked = new ImpostorAtlas( new TRUCE.Mesh( kind.geometry, kind.materials ) );
 				baked.tileWidth = tileWidth;
 
 				// lit like the leaves. A view has no shadows of the crown on itself, which darken the inside of the crown of the
@@ -929,12 +927,12 @@
 
 				for ( let i = 0; i < pixels.length; i += 4 ) for ( let c = 0; c < 3; c ++ ) sum[ c ] += pixels[ i + c ];
 
-				lawnAverage.setRGB( sum[ 0 ] / ( size * size * 255 ), sum[ 1 ] / ( size * size * 255 ), sum[ 2 ] / ( size * size * 255 ), THREE.SRGBColorSpace );
+				lawnAverage.setRGB( sum[ 0 ] / ( size * size * 255 ), sum[ 1 ] / ( size * size * 255 ), sum[ 2 ] / ( size * size * 255 ), TRUCE.SRGBColorSpace );
 				lawnAverage.multiply( LAWN_SHADE );
 
-				const map = new THREE.CanvasTexture( canvas );
-				map.colorSpace = THREE.SRGBColorSpace;
-				map.wrapS = map.wrapT = THREE.RepeatWrapping;
+				const map = new TRUCE.CanvasTexture( canvas );
+				map.colorSpace = TRUCE.SRGBColorSpace;
+				map.wrapS = map.wrapT = TRUCE.RepeatWrapping;
 
 				return map;
 
@@ -957,7 +955,7 @@
 			function findMeadow() {
 
 				const minY = terrain.minY, span = terrain.maxY - terrain.minY;
-				const best = new THREE.Vector2();
+				const best = new TRUCE.Vector2();
 				let bestScore = - Infinity;
 
 				for ( let i = 0; i < 4000; i ++ ) {
@@ -998,7 +996,7 @@
 				const cells = Math.round( GRASS_BLOCK / GRASS_SPACING );
 				const spacing = GRASS_BLOCK / cells;
 				const positions = [], normals = [], data = [], indices = [];
-				const normal = new THREE.Vector3();
+				const normal = new TRUCE.Vector3();
 
 				for ( let iz = 0; iz < cells; iz ++ ) {
 
@@ -1039,10 +1037,10 @@
 
 				}
 
-				const block = new THREE.BufferGeometry();
-				block.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
-				block.setAttribute( 'normal', new THREE.Float32BufferAttribute( normals, 3 ) );
-				block.setAttribute( 'grass', new THREE.Float32BufferAttribute( data, 4 ) );
+				const block = new TRUCE.BufferGeometry();
+				block.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
+				block.setAttribute( 'normal', new TRUCE.Float32BufferAttribute( normals, 3 ) );
+				block.setAttribute( 'grass', new TRUCE.Float32BufferAttribute( data, 4 ) );
 				block.setIndex( indices );
 
 				// dark at the root, green, golden at the tip, a little toward the colour of the meadow in the distance. The
@@ -1050,10 +1048,10 @@
 
 				// the varyings of the blades are interpolated inside of them: with multisampling, a pixel center beyond a blade
 				// thinner than a pixel would extrapolate them far out of their range, lighting sparkles
-				const centroid = ( node ) => varying( node ).setInterpolation( THREE.InterpolationSamplingType.PERSPECTIVE, THREE.InterpolationSamplingMode.CENTROID );
+				const centroid = ( node ) => varying( node ).setInterpolation( TRUCE.InterpolationSamplingType.PERSPECTIVE, TRUCE.InterpolationSamplingMode.CENTROID );
 
 				// lit like the leaves, without the light through them: diffuse only, no highlight on the flat blades
-				const material = new FoliageMaterial( { side: THREE.DoubleSide, roughness: 0.8, metalness: 0 } );
+				const material = new FoliageMaterial( { side: TRUCE.DoubleSide, roughness: 0.8, metalness: 0 } );
 				material.translucency = 0;
 				const blade = attribute( 'grass', 'vec4' );
 				const along = blade.x;
@@ -1099,14 +1097,14 @@
 
 				const side = Math.ceil( GRASS_RADIUS * 2 / GRASS_BLOCK );
 				const slots = new Int32Array( side * side * 2 ).fill( - 2147483648 );
-				const hidden = new THREE.Matrix4().makeScale( 1e-3, 1e-3, 1e-3 ).setPosition( 0, - 1e6, 0 );
+				const hidden = new TRUCE.Matrix4().makeScale( 1e-3, 1e-3, 1e-3 ).setPosition( 0, - 1e6, 0 );
 
-				const matrix = new THREE.Matrix4();
-				const position = new THREE.Vector3();
-				const quaternion = new THREE.Quaternion();
-				const turn = new THREE.Quaternion();
-				const one = new THREE.Vector3( 1, 1, 1 );
-				const up = new THREE.Vector3( 0, 1, 0 );
+				const matrix = new TRUCE.Matrix4();
+				const position = new TRUCE.Vector3();
+				const quaternion = new TRUCE.Quaternion();
+				const turn = new TRUCE.Quaternion();
+				const one = new TRUCE.Vector3( 1, 1, 1 );
+				const up = new TRUCE.Vector3( 0, 1, 0 );
 				const e = GRASS_BLOCK / 2;
 
 				const blockMatrix = ( cellX, cellZ ) => {
@@ -1114,7 +1112,7 @@
 					const x = ( cellX + 0.5 ) * GRASS_BLOCK, z = ( cellZ + 0.5 ) * GRASS_BLOCK;
 
 					if ( Math.abs( x ) > half - GRASS_BLOCK || Math.abs( z ) > half - GRASS_BLOCK ) return hidden;
-					if ( THREE.MathUtils.smoothstep( terrain.sampleSlope( x, z ), 0.62, 0.8 ) < 0.35 ) return hidden;
+					if ( TRUCE.MathUtils.smoothstep( terrain.sampleSlope( x, z ), 0.62, 0.8 ) < 0.35 ) return hidden;
 
 					const y = terrain.sampleHeight( x, z );
 					const left = terrain.sampleHeight( x - e, z ), right = terrain.sampleHeight( x + e, z );
@@ -1141,7 +1139,7 @@
 
 				};
 
-				grass = new THREE.InstancedMesh( block, material, side * side );
+				grass = new TRUCE.InstancedMesh( block, material, side * side );
 				grass.frustumCulled = false; // the blocks move with the camera
 				grass.castShadow = false; // its shadow is the darkness at the bottom of the blades, see the occlusion above
 				grass.receiveShadow = true;
@@ -1222,7 +1220,7 @@
 
 				const minY = terrain.minY, span = terrain.maxY - terrain.minY;
 				const noise = new ImprovedNoise();
-				const patches = ( x, z ) => THREE.MathUtils.smoothstep( noise.noise( x * 0.0045, z * 0.0045, 7.3 ), - 0.02, 0.22 ) * ( 0.35 + 0.65 * THREE.MathUtils.smoothstep( noise.noise( x * 0.03, z * 0.03, 1.7 ), - 0.25, 0.3 ) );
+				const patches = ( x, z ) => TRUCE.MathUtils.smoothstep( noise.noise( x * 0.0045, z * 0.0045, 7.3 ), - 0.02, 0.22 ) * ( 0.35 + 0.65 * TRUCE.MathUtils.smoothstep( noise.noise( x * 0.03, z * 0.03, 1.7 ), - 0.25, 0.3 ) );
 				const half = TERRAIN_SIZE * 0.47;
 
 				// stands of similar trees: regional fields for the size and the tone, a few hundred metres across
@@ -1230,17 +1228,17 @@
 
 				// tints of the trees, multiplied with the needles and the bark: mild, so the bark keeps its colour. Yellow-green,
 				// green, blue-green, a few dry ones
-				const palette = [ new THREE.Color( 1.1, 1.05, 0.82 ), new THREE.Color( 1, 1, 0.95 ), new THREE.Color( 0.85, 0.95, 1.02 ) ];
-				const dry = new THREE.Color( 1.25, 1.05, 0.7 );
+				const palette = [ new TRUCE.Color( 1.1, 1.05, 0.82 ), new TRUCE.Color( 1, 1, 0.95 ), new TRUCE.Color( 0.85, 0.95, 1.02 ) ];
+				const dry = new TRUCE.Color( 1.25, 1.05, 0.7 );
 
-				const matrix = new THREE.Matrix4();
-				const position = new THREE.Vector3();
-				const quaternion = new THREE.Quaternion();
-				const scale = new THREE.Vector3();
-				const up = new THREE.Vector3( 0, 1, 0 );
-				const tint = new THREE.Color();
+				const matrix = new TRUCE.Matrix4();
+				const position = new TRUCE.Vector3();
+				const quaternion = new TRUCE.Quaternion();
+				const scale = new TRUCE.Vector3();
+				const up = new TRUCE.Vector3( 0, 1, 0 );
+				const tint = new TRUCE.Color();
 
-				forest = new THREE.InstancedMesh( geometry, materials, count );
+				forest = new TRUCE.InstancedMesh( geometry, materials, count );
 				trunks = new Map();
 				forest.castShadow = true;
 				forest.receiveShadow = true;
@@ -1256,7 +1254,7 @@
 
 					if ( altitude < 0.08 || altitude > 0.55 || terrain.sampleSlope( x, z ) < 0.65 ) continue;
 					if ( Math.hypot( x - meadow.x, z - meadow.y ) < 35 ) continue; // the meadow where the camera starts
-					if ( random() >= patches( x, z ) * ( 1 - THREE.MathUtils.smoothstep( altitude, 0.41, 0.55 ) ) ) continue;
+					if ( random() >= patches( x, z ) * ( 1 - TRUCE.MathUtils.smoothstep( altitude, 0.41, 0.55 ) ) ) continue;
 
 					const i = placed ++;
 
@@ -1312,14 +1310,14 @@
 				statueGeometry.computeBoundingBox();
 
 				const box = statueGeometry.boundingBox;
-				const size = box.getSize( new THREE.Vector3() );
+				const size = box.getSize( new TRUCE.Vector3() );
 
 				statueGeometry.translate( - ( box.min.x + box.max.x ) / 2, - box.min.y, - ( box.min.z + box.max.z ) / 2 );
 				statueGeometry.scale( 3 / size.y, 3 / size.y, 3 / size.y );
 				statueGeometry.computeBoundingBox();
 				statueGeometry.computeBoundingSphere();
 
-				const material = new THREE.MeshStandardNodeMaterial( { roughness: 0.6, metalness: 0 } );
+				const material = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.6, metalness: 0 } );
 				const p = positionGeometry;
 				const veins = smoothstep( 0.55, 0.9, mx_noise_float( p.mul( vec3( 2.1, 0.7, 2.1 ) ) ).abs().oneMinus() );
 				const stains = smoothstep( - 0.2, 0.6, mx_noise_float( p.mul( 1.3 ).add( 5.1 ) ) );
@@ -1330,14 +1328,14 @@
 
 				material.colorNode = stone.mul( normalWorld.y.mul( 0.12 ).add( 0.94 ) );
 
-				const statue = new THREE.Mesh( statueGeometry, material );
+				const statue = new TRUCE.Mesh( statueGeometry, material );
 
 				statueImpostor = new ImpostorAtlas( statue );
 				statueImpostor.tileWidth = 96;
 				statueImpostor.screenRadius = parameters.impostorRadius;
 				statueImpostor.shadowScreenRadius = parameters.shadowImpostorRadius;
 
-				statues = new THREE.InstancedMesh( statueGeometry, material, 1 );
+				statues = new TRUCE.InstancedMesh( statueGeometry, material, 1 );
 
 			}
 
@@ -1384,26 +1382,26 @@
 
 				};
 
-				const tints = [ new THREE.Color( 1, 1, 1 ), new THREE.Color( 0.82, 0.83, 0.85 ), new THREE.Color( 1.02, 0.9, 0.74 ), new THREE.Color( 0.68, 0.7, 0.66 ) ];
+				const tints = [ new TRUCE.Color( 1, 1, 1 ), new TRUCE.Color( 0.82, 0.83, 0.85 ), new TRUCE.Color( 1.02, 0.9, 0.74 ), new TRUCE.Color( 0.68, 0.7, 0.66 ) ];
 
-				const matrix = new THREE.Matrix4();
-				const position = new THREE.Vector3();
-				const quaternion = new THREE.Quaternion();
-				const scale = new THREE.Vector3();
-				const up = new THREE.Vector3( 0, 1, 0 );
-				const tint = new THREE.Color();
+				const matrix = new TRUCE.Matrix4();
+				const position = new TRUCE.Vector3();
+				const quaternion = new TRUCE.Quaternion();
+				const scale = new TRUCE.Vector3();
+				const up = new TRUCE.Vector3( 0, 1, 0 );
+				const tint = new TRUCE.Color();
 				const placed = [];
 
-				statues = new THREE.InstancedMesh( statueGeometry, material, Math.max( count, 1 ) );
+				statues = new TRUCE.InstancedMesh( statueGeometry, material, Math.max( count, 1 ) );
 				statues.castShadow = statues.receiveShadow = true;
 
-				const pedestalGeometry = new THREE.BoxGeometry( 1.3, 1.8, 1.3 );
+				const pedestalGeometry = new TRUCE.BoxGeometry( 1.3, 1.8, 1.3 );
 				pedestalGeometry.translate( 0, 0.9, 0 );
 
-				const pedestalMaterial = new THREE.MeshStandardNodeMaterial( { roughness: 0.85, metalness: 0 } );
+				const pedestalMaterial = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.85, metalness: 0 } );
 				pedestalMaterial.colorNode = mix( color( 0x8d877b ), color( 0x5f5d52 ), smoothstep( - 0.4, 0.6, mx_noise_float( positionWorld.mul( 1.7 ) ) ) );
 
-				pedestals = new THREE.InstancedMesh( pedestalGeometry, pedestalMaterial, Math.max( count, 1 ) );
+				pedestals = new TRUCE.InstancedMesh( pedestalGeometry, pedestalMaterial, Math.max( count, 1 ) );
 				pedestals.castShadow = pedestals.receiveShadow = true;
 
 				plinths = new Map();
@@ -1486,14 +1484,14 @@
 
 			function createRockGeometry() {
 
-				let rock = new THREE.IcosahedronGeometry( 1, 5 );
+				let rock = new TRUCE.IcosahedronGeometry( 1, 5 );
 				rock.deleteAttribute( 'normal' );
 				rock.deleteAttribute( 'uv' );
 				rock = mergeVertices( rock );
 
 				const noise = new ImprovedNoise();
 				const position = rock.getAttribute( 'position' );
-				const vertex = new THREE.Vector3();
+				const vertex = new TRUCE.Vector3();
 
 				for ( let i = 0; i < position.count; i ++ ) {
 
@@ -1530,23 +1528,23 @@
 				const random = seededRandom( 77 );
 				const half = TERRAIN_SIZE * 0.47;
 				const noise = new ImprovedNoise();
-				const groves = ( x, z ) => THREE.MathUtils.smoothstep( noise.noise( x * 0.0045, z * 0.0045, 7.3 ), - 0.02, 0.22 );
+				const groves = ( x, z ) => TRUCE.MathUtils.smoothstep( noise.noise( x * 0.0045, z * 0.0045, 7.3 ), - 0.02, 0.22 );
 
-				const matrix = new THREE.Matrix4();
-				const position = new THREE.Vector3();
-				const quaternion = new THREE.Quaternion();
-				const scale = new THREE.Vector3();
-				const euler = new THREE.Euler();
-				const tint = new THREE.Color();
+				const matrix = new TRUCE.Matrix4();
+				const position = new TRUCE.Vector3();
+				const quaternion = new TRUCE.Quaternion();
+				const scale = new TRUCE.Vector3();
+				const euler = new TRUCE.Euler();
+				const tint = new TRUCE.Color();
 
 				// bushes: most at the edges of the groves, some on the open meadows
 
 				if ( shrubKind !== null ) {
 
 					const count = parameters.trees;
-					const bushTints = [ new THREE.Color( 1.35, 1.2, 0.55 ), new THREE.Color( 1.6, 1.45, 0.5 ), new THREE.Color( 1.7, 0.95, 0.45 ), new THREE.Color( 0.75, 1.0, 1.05 ) ];
+					const bushTints = [ new TRUCE.Color( 1.35, 1.2, 0.55 ), new TRUCE.Color( 1.6, 1.45, 0.5 ), new TRUCE.Color( 1.7, 0.95, 0.45 ), new TRUCE.Color( 0.75, 1.0, 1.05 ) ];
 
-					shrubs = new THREE.InstancedMesh( shrubKind.geometry, shrubKind.materials, count );
+					shrubs = new TRUCE.InstancedMesh( shrubKind.geometry, shrubKind.materials, count );
 					shrubs.castShadow = shrubs.receiveShadow = true;
 
 					let placed = 0;
@@ -1589,7 +1587,7 @@
 
 				if ( rockGeometry === null ) rockGeometry = createRockGeometry();
 
-				const rockMaterial = new THREE.MeshStandardNodeMaterial( { roughness: 0.92, metalness: 0 } );
+				const rockMaterial = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.92, metalness: 0 } );
 				const p = positionGeometry;
 				const grain = mx_noise_float( p.mul( 6 ) ).mul( 0.5 ).add( 0.5 );
 				const stone = mix( color( 0x77716a ), color( 0x9b958a ), grain ).mul( mx_noise_float( p.mul( 1.5 ).add( 3 ) ).mul( 0.15 ).add( 1 ) );
@@ -1599,7 +1597,7 @@
 
 				const rockCount = Math.round( parameters.trees * 0.15 );
 
-				rocks = new THREE.InstancedMesh( rockGeometry, rockMaterial, rockCount );
+				rocks = new TRUCE.InstancedMesh( rockGeometry, rockMaterial, rockCount );
 				rocks.castShadow = rocks.receiveShadow = true;
 
 				let placed = 0;
@@ -1818,24 +1816,24 @@
 				const transmittance = Math.sqrt( Math.sin( elevation ) );
 
 				// the sky: a deep blue in the day; with a low sun paler and warmer, more haze lit around the sun
-				const high = THREE.MathUtils.smoothstep( elevation, 0.15, 0.7 );
+				const high = TRUCE.MathUtils.smoothstep( elevation, 0.15, 0.7 );
 
 				for ( const mesh of [ sky, skyEnvironment ] ) {
 
-					mesh.rayleigh.value = THREE.MathUtils.lerp( 0.9, 1.6, high );
-					mesh.mieCoefficient.value = THREE.MathUtils.lerp( 0.006, 0.0025, high );
+					mesh.rayleigh.value = TRUCE.MathUtils.lerp( 0.9, 1.6, high );
+					mesh.mieCoefficient.value = TRUCE.MathUtils.lerp( 0.006, 0.0025, high );
 
 				}
 
-				skySaturation.value = THREE.MathUtils.lerp( 0.85, 1.2, high );
-				sunLight.color.set( 0xff8a3d ).lerp( new THREE.Color( 0xfff0d8 ), transmittance );
+				skySaturation.value = TRUCE.MathUtils.lerp( 0.85, 1.2, high );
+				sunLight.color.set( 0xff8a3d ).lerp( new TRUCE.Color( 0xfff0d8 ), transmittance );
 				sunLight.intensity = 11 * transmittance + 0.3;
 
 				// the light scattered forward by the air, stronger and warmer when the sun is low
 				sunDirection.value.copy( sunLight.position ).normalize();
 				// near the horizon the sky already holds the glow of the sun, which the fog takes with the colour of the sky: the
 				// glow of its own fades out as the sun sets
-				sunGlow.value.copy( sunLight.color ).multiplyScalar( 2.6 * ( 1.4 - transmittance ) * THREE.MathUtils.smoothstep( elevation, 0.05, 0.3 ) );
+				sunGlow.value.copy( sunLight.color ).multiplyScalar( 2.6 * ( 1.4 - transmittance ) * TRUCE.MathUtils.smoothstep( elevation, 0.05, 0.3 ) );
 
 				// the eye adapts to the dimmer light of a low sun
 				renderer.toneMappingExposure = 0.62 * ( 1 + 0.75 * ( 1 - transmittance ) );
@@ -1853,8 +1851,8 @@
 			// the player of games_fps: its capsule on the heights of the terrain ( an octree of the terrain would take minutes
 			// to build ) and around the trunks of the trees
 
-			const _delta = new THREE.Vector3();
-			const _normal = new THREE.Vector3();
+			const _delta = new TRUCE.Vector3();
+			const _normal = new TRUCE.Vector3();
 
 			function placePlayer( x, ground, z ) {
 
@@ -1897,7 +1895,7 @@
 					if ( touches.size === 1 ) {
 
 						camera.rotation.y -= ( event.clientX - touch.x ) / 250;
-						camera.rotation.x = THREE.MathUtils.clamp( camera.rotation.x - ( event.clientY - touch.y ) / 250, - Math.PI / 2, Math.PI / 2 );
+						camera.rotation.x = TRUCE.MathUtils.clamp( camera.rotation.x - ( event.clientY - touch.y ) / 250, - Math.PI / 2, Math.PI / 2 );
 
 					}
 
@@ -1936,7 +1934,7 @@
 					if ( document.pointerLockElement !== renderer.domElement ) return;
 
 					camera.rotation.y -= event.movementX / 500;
-					camera.rotation.x = THREE.MathUtils.clamp( camera.rotation.x - event.movementY / 500, - Math.PI / 2, Math.PI / 2 );
+					camera.rotation.x = TRUCE.MathUtils.clamp( camera.rotation.x - event.movementY / 500, - Math.PI / 2, Math.PI / 2 );
 
 				} );
 
@@ -2105,7 +2103,7 @@
 				const amount = uniform( 1 ); // the strength of the own grade
 				const lutIntensity = uniform( 0 );
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputColorTransform = false; // the grade works on the tone mapped colors
 
 				const display = renderOutput( pass( scene, camera ) );

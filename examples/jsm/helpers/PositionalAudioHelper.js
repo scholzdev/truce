@@ -12,7 +12,7 @@ import {
  * `PositionalAudioHelper` must be added as a child of the positional audio.
  *
  * ```js
- * const positionalAudio = new THREE.PositionalAudio( listener );
+ * const positionalAudio = new TRUCE.PositionalAudio( listener );
  * positionalAudio.setDirectionalCone( 180, 230, 0.1 );
  * scene.add( positionalAudio );
  *
@@ -21,7 +21,7 @@ import {
  * ```
  *
  * @augments Line
- * @three_import import { PositionalAudioHelper } from 'truce/addons/helpers/PositionalAudioHelper.js';
+ * @truce_import import { PositionalAudioHelper } from 'truce/addons/helpers/PositionalAudioHelper.js';
  */
 class PositionalAudioHelper extends Line {
 

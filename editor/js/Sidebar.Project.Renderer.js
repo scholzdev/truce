@@ -1,8 +1,8 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { WebGPURenderer } from 'truce/webgpu';
 
 import { UINumber, UIPanel, UIRow, UISelect, UIText } from './libs/ui.js';
-import { UIBoolean } from './libs/ui.three.js';
+import { UIBoolean } from './libs/ui.truce.js';
 
 function SidebarProjectRenderer( editor ) {
 
@@ -140,7 +140,7 @@ function SidebarProjectRenderer( editor ) {
 
 		} else {
 
-			currentRenderer = new THREE.WebGLRenderer( { antialias: antialias, reversedDepthBuffer: true } );
+			currentRenderer = new TRUCE.WebGLRenderer( { antialias: antialias, reversedDepthBuffer: true } );
 
 		}
 
@@ -171,8 +171,8 @@ function SidebarProjectRenderer( editor ) {
 	signals.editorCleared.add( function () {
 
 		currentRenderer.shadowMap.enabled = true;
-		currentRenderer.shadowMap.type = THREE.PCFShadowMap;
-		currentRenderer.toneMapping = THREE.NeutralToneMapping;
+		currentRenderer.shadowMap.type = TRUCE.PCFShadowMap;
+		currentRenderer.toneMapping = TRUCE.NeutralToneMapping;
 		currentRenderer.toneMappingExposure = 1;
 
 		shadowsBoolean.setValue( currentRenderer.shadowMap.enabled );

@@ -1,6 +1,6 @@
 /**
  * @module VignetteShader
- * @three_import import { VignetteShader } from 'truce/addons/shaders/VignetteShader.js';
+ * @truce_import import { VignetteShader } from 'truce/addons/shaders/VignetteShader.js';
  */
 
 /**

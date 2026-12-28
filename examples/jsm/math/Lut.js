@@ -13,7 +13,7 @@ import {
  * const color = lut.getColor( 0.5 );
  * ```
  *
- * @three_import import { Lut } from 'truce/addons/math/Lut.js';
+ * @truce_import import { Lut } from 'truce/addons/math/Lut.js';
  */
 class Lut {
 

@@ -1119,7 +1119,7 @@ class RenderObject {
 
 		} else if ( object.count > 1 ) {
 
-			// TODO: https://github.com/mrdoob/three.js/pull/29066#issuecomment-2269400850
+			// TODO: upstream #29066
 
 			cacheKey += object.uuid + ',';
 

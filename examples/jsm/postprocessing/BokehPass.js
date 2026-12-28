@@ -25,7 +25,7 @@ import { BokehShader } from '../shaders/BokehShader.js';
  * ```
  *
  * @augments Pass
- * @three_import import { BokehPass } from 'truce/addons/postprocessing/BokehPass.js';
+ * @truce_import import { BokehPass } from 'truce/addons/postprocessing/BokehPass.js';
  */
 class BokehPass extends Pass {
 

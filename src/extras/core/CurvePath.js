@@ -130,8 +130,8 @@ class CurvePath extends Curve {
 
 	getLength() {
 
-		// We cannot use the default THREE.Curve getPoint() with getLength() because in
-		// THREE.Curve, getLength() depends on getPoint() but in THREE.CurvePath
+		// We cannot use the default TRUCE.Curve getPoint() with getLength() because in
+		// TRUCE.Curve, getLength() depends on getPoint() but in TRUCE.CurvePath
 		// getPoint() depends on getLength
 
 		const lens = this.getCurveLengths();

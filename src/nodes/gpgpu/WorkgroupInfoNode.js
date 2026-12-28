@@ -170,7 +170,7 @@ class WorkgroupInfoNode extends Node {
 
 		if ( builder.shaderStage !== 'compute' ) {
 
-			throw new NodeError( `THREE.TSL: "workgroupArray()" can't be used in the ${ builder.shaderStage } stage, only in a compute shader.`, this.stackTrace );
+			throw new NodeError( `TRUCE.TSL: "workgroupArray()" can't be used in the ${ builder.shaderStage } stage, only in a compute shader.`, this.stackTrace );
 
 		}
 

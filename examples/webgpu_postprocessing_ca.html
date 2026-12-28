@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - chromatic aberration</title>
+		<title>Truce webgpu - chromatic aberration</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - chromatic aberration">
+		<meta property="og:title" content="Truce webgpu - chromatic aberration">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_ca.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_ca.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>CA</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>CA</span>
 			</div>
 
 			<small>Chromatic Aberration effect.</small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, renderOutput, uniform } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -49,7 +47,7 @@
 				enabled: true,
 				animated: true,
 				strength: 1.5,
-				center: new THREE.Vector2( 0.5, 0.5 ),
+				center: new TRUCE.Vector2( 0.5, 0.5 ),
 				scale: 1.2,
 				autoRotate: true,
 				cameraDistance: 40
@@ -62,7 +60,7 @@
 
 			async function init() {
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -71,7 +69,7 @@
 
 				await renderer.init();
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 200 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 200 );
 				camera.position.set( 0, 15, params.cameraDistance );
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -82,17 +80,17 @@
 				controls.target.set( 0, 0.5, 0 );
 				controls.update();
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x0a0a0a );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x0a0a0a );
 
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 				scene.environment = pmremGenerator.fromScene( new RoomEnvironment(), 0.04 ).texture;
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				// Create main group
-				mainGroup = new THREE.Group();
+				mainGroup = new TRUCE.Group();
 				mainGroup.zLayer = 0;
 				scene.add( mainGroup );
 
@@ -100,13 +98,13 @@
 				createShapes();
 
 				// Add a grid for reference
-				const gridHelper = new THREE.GridHelper( 40, 20, 0x444444, 0x222222 );
+				const gridHelper = new TRUCE.GridHelper( 40, 20, 0x444444, 0x222222 );
 				gridHelper.position.y = - 10;
 				gridHelper.zLayer = 0;
 				scene.add( gridHelper );
 
 				// post processing
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputColorTransform = false;
 
 				// scene pass
@@ -115,7 +113,7 @@
 
 				// Create uniform nodes for the static version that can be updated
 				const staticStrength = uniform( params.strength );
-				const staticCenter = uniform( new THREE.Vector2( params.center.x, params.center.y ) );
+				const staticCenter = uniform( new TRUCE.Vector2( params.center.x, params.center.y ) );
 				const staticScale = uniform( params.scale );
 
 				// With static values (using uniform nodes)
@@ -174,7 +172,7 @@
 				// Create materials
 				colors.forEach( color => {
 
-					materials.push( new THREE.MeshStandardMaterial( {
+					materials.push( new TRUCE.MeshStandardMaterial( {
 						color: color,
 						roughness: 0.2,
 						metalness: 0.8
@@ -184,23 +182,23 @@
 
 				// Create geometries
 				const geometries = [
-					new THREE.BoxGeometry( 3, 3, 3 ),
-					new THREE.SphereGeometry( 2, 32, 16 ),
-					new THREE.ConeGeometry( 2, 4, 8 ),
-					new THREE.CylinderGeometry( 1.5, 1.5, 4, 8 ),
-					new THREE.TorusGeometry( 2, 0.8, 8, 16 ),
-					new THREE.OctahedronGeometry( 2.5 ),
-					new THREE.IcosahedronGeometry( 2.5 ),
-					new THREE.TorusKnotGeometry( 1.5, 0.5, 64, 8 )
+					new TRUCE.BoxGeometry( 3, 3, 3 ),
+					new TRUCE.SphereGeometry( 2, 32, 16 ),
+					new TRUCE.ConeGeometry( 2, 4, 8 ),
+					new TRUCE.CylinderGeometry( 1.5, 1.5, 4, 8 ),
+					new TRUCE.TorusGeometry( 2, 0.8, 8, 16 ),
+					new TRUCE.OctahedronGeometry( 2.5 ),
+					new TRUCE.IcosahedronGeometry( 2.5 ),
+					new TRUCE.TorusKnotGeometry( 1.5, 0.5, 64, 8 )
 				];
 
 				// Create central showcase
-				const centralGroup = new THREE.Group();
+				const centralGroup = new TRUCE.Group();
 
 				// Large central torus
-				const centralTorus = new THREE.Mesh(
-					new THREE.TorusGeometry( 5, 1.5, 16, 32 ),
-					new THREE.MeshStandardMaterial( {
+				const centralTorus = new TRUCE.Mesh(
+					new TRUCE.TorusGeometry( 5, 1.5, 16, 32 ),
+					new TRUCE.MeshStandardMaterial( {
 						color: 0xffffff,
 						roughness: 0.1,
 						metalness: 1,
@@ -215,7 +213,7 @@
 					const angle = ( i / 6 ) * Math.PI * 2;
 					const radius = 3;
 
-					const mesh = new THREE.Mesh(
+					const mesh = new TRUCE.Mesh(
 						geometries[ i % geometries.length ],
 						materials[ i % materials.length ]
 					);
@@ -242,12 +240,12 @@
 				for ( let i = 0; i < numShapes; i ++ ) {
 
 					const angle = ( i / numShapes ) * Math.PI * 2;
-					const shapesGroup = new THREE.Group();
+					const shapesGroup = new TRUCE.Group();
 
 					const geometry = geometries[ i % geometries.length ];
 					const material = materials[ i % materials.length ];
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.castShadow = true;
 					mesh.receiveShadow = true;
 
@@ -264,7 +262,7 @@
 				}
 
 				// Add floating particles
-				const particlesGeometry = new THREE.BufferGeometry();
+				const particlesGeometry = new TRUCE.BufferGeometry();
 				const particlesCount = 200;
 				const positions = new Float32Array( particlesCount * 3 );
 
@@ -280,15 +278,15 @@
 
 				}
 
-				particlesGeometry.setAttribute( 'position', new THREE.BufferAttribute( positions, 3 ) );
+				particlesGeometry.setAttribute( 'position', new TRUCE.BufferAttribute( positions, 3 ) );
 
-				const particlesMaterial = new THREE.PointsMaterial( {
+				const particlesMaterial = new TRUCE.PointsMaterial( {
 					color: 0xffffff,
 					size: 0.5,
 					sizeAttenuation: true
 				} );
 
-				const particles = new THREE.Points( particlesGeometry, particlesMaterial );
+				const particles = new TRUCE.Points( particlesGeometry, particlesMaterial );
 				mainGroup.add( particles );
 
 			}

@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - postprocessing smaa</title>
+		<title>Truce webgl - postprocessing smaa</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - postprocessing smaa">
+		<meta property="og:title" content="Truce webgl - postprocessing smaa">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_postprocessing_smaa.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_postprocessing_smaa.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener noreferrer">three.js</a> - post-processing SMAA
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener noreferrer">Truce</a> - post-processing SMAA
 		</div>
 
 		<div id="container"></div>
@@ -20,7 +18,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -52,7 +50,7 @@
 
 				const container = document.getElementById( 'container' );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -63,25 +61,25 @@
 
 				//
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 1, 1000 );
 				camera.position.z = 300;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const geometry = new THREE.BoxGeometry( 120, 120, 120 );
-				const material1 = new THREE.MeshBasicMaterial( { color: 0xffffff, wireframe: true } );
+				const geometry = new TRUCE.BoxGeometry( 120, 120, 120 );
+				const material1 = new TRUCE.MeshBasicMaterial( { color: 0xffffff, wireframe: true } );
 
-				const mesh1 = new THREE.Mesh( geometry, material1 );
+				const mesh1 = new TRUCE.Mesh( geometry, material1 );
 				mesh1.position.x = - 100;
 				scene.add( mesh1 );
 
-				const texture = new THREE.TextureLoader().load( 'textures/brick_diffuse.jpg' );
+				const texture = new TRUCE.TextureLoader().load( 'textures/brick_diffuse.jpg' );
 				texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-				texture.colorSpace = THREE.SRGBColorSpace;
+				texture.colorSpace = TRUCE.SRGBColorSpace;
 
-				const material2 = new THREE.MeshBasicMaterial( { map: texture } );
+				const material2 = new TRUCE.MeshBasicMaterial( { map: texture } );
 
-				const mesh2 = new THREE.Mesh( geometry, material2 );
+				const mesh2 = new TRUCE.Mesh( geometry, material2 );
 				mesh2.position.x = 100;
 				scene.add( mesh2 );
 

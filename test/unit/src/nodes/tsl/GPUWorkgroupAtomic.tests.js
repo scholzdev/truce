@@ -19,7 +19,7 @@ async function readUintBuffer( renderer, buffer ) {
 
 // Coverage for workgroup-scoped shared arrays and atomics
 // (`workgroupArray()`, `.toAtomic()`, `atomicAdd()`, `workgroupBarrier()`) --
-// see mrdoob/three.js#34428, which added `.toAtomic()` support to
+// see upstream #34428, which added `.toAtomic()` support to
 // `workgroupArray()`. None of this is exercised by `gpuTest`/`gpuFuzzTest`
 // (gpu-test-utils.js): those dispatch one compute invocation per assertion
 // and never rely on multiple invocations of the *same* workgroup cooperating

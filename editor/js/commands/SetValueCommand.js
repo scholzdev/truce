@@ -4,7 +4,7 @@ class SetValueCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} object
+	 * @param {TRUCE.Object3D|null} object
 	 * @param {string} attributeName
 	 * @param {number|string|boolean|Object|null} newValue
 	 * @constructor

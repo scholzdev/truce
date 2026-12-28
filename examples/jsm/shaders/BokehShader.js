@@ -1,6 +1,6 @@
 /**
  * @module BokehShader
- * @three_import import { BokehShader } from 'truce/addons/shaders/BokehShader.js';
+ * @truce_import import { BokehShader } from 'truce/addons/shaders/BokehShader.js';
  */
 
 /**

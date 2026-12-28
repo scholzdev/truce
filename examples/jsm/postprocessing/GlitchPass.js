@@ -18,7 +18,7 @@ import { DigitalGlitch } from '../shaders/DigitalGlitch.js';
  * ```
  *
  * @augments Pass
- * @three_import import { GlitchPass } from 'truce/addons/postprocessing/GlitchPass.js';
+ * @truce_import import { GlitchPass } from 'truce/addons/postprocessing/GlitchPass.js';
  */
 class GlitchPass extends Pass {
 

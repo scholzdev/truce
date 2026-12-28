@@ -1,6 +1,6 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
-class EditorControls extends THREE.EventDispatcher {
+class EditorControls extends TRUCE.EventDispatcher {
 
 	constructor( object ) {
 
@@ -9,7 +9,7 @@ class EditorControls extends THREE.EventDispatcher {
 		// API
 
 		this.enabled = true;
-		this.center = new THREE.Vector3();
+		this.center = new TRUCE.Vector3();
 		this.panSpeed = 0.002;
 		this.zoomSpeed = 0.1;
 		this.rotationSpeed = 0.005;
@@ -17,19 +17,19 @@ class EditorControls extends THREE.EventDispatcher {
 		// internals
 
 		var scope = this;
-		var vector = new THREE.Vector3();
-		var delta = new THREE.Vector3();
-		var box = new THREE.Box3();
+		var vector = new TRUCE.Vector3();
+		var delta = new TRUCE.Vector3();
+		var box = new TRUCE.Box3();
 
 		var STATE = { NONE: - 1, ROTATE: 0, ZOOM: 1, PAN: 2 };
 		var state = STATE.NONE;
 
 		var center = this.center;
-		var normalMatrix = new THREE.Matrix3();
-		var pointer = new THREE.Vector2();
-		var pointerOld = new THREE.Vector2();
-		var spherical = new THREE.Spherical();
-		var sphere = new THREE.Sphere();
+		var normalMatrix = new TRUCE.Matrix3();
+		var pointer = new TRUCE.Vector2();
+		var pointerOld = new TRUCE.Vector2();
+		var spherical = new TRUCE.Spherical();
+		var sphere = new TRUCE.Sphere();
 
 		var pointers = [];
 		var pointerPositions = {};
@@ -323,8 +323,8 @@ class EditorControls extends THREE.EventDispatcher {
 
 		// touch
 
-		var touches = [ new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3() ];
-		var prevTouches = [ new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3() ];
+		var touches = [ new TRUCE.Vector3(), new TRUCE.Vector3(), new TRUCE.Vector3() ];
+		var prevTouches = [ new TRUCE.Vector3(), new TRUCE.Vector3(), new TRUCE.Vector3() ];
 
 		var prevDistance = null;
 
@@ -388,7 +388,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 					touches[ 0 ].set( event.pageX, event.pageY, 0 ).divideScalar( window.devicePixelRatio );
 					touches[ 1 ].set( position.x, position.y, 0 ).divideScalar( window.devicePixelRatio );
-					// Divide by 10 to offset inherent over-sensitivity (https://github.com/mrdoob/three.js/issues/32442)
+					// Divide by 10 to offset inherent over-sensitivity (upstream #32442)
 					var distance = touches[ 0 ].distanceTo( touches[ 1 ] ) / 10;
 					scope.zoom( delta.set( 0, 0, prevDistance - distance ) );
 					prevDistance = distance;
@@ -451,7 +451,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			if ( position === undefined ) {
 
-				position = new THREE.Vector2();
+				position = new TRUCE.Vector2();
 				pointerPositions[ event.pointerId ] = position;
 
 			}

@@ -51,7 +51,7 @@ function filesize() {
 
 export default [
 	{
-		input: 'src/Three.js',
+		input: 'src/Truce.js',
 		plugins: [
 			resolve(),
 			terser(),
@@ -60,12 +60,12 @@ export default [
 		output: [
 			{
 				format: 'esm',
-				file: 'test/treeshake/three.module.bundle.min.js'
+				file: 'test/treeshake/truce.module.bundle.min.js'
 			}
 		]
 	},
 	{
-		input: 'src/Three.WebGPU.js',
+		input: 'src/Truce.WebGPU.js',
 		plugins: [
 			resolve(),
 			terser(),
@@ -74,7 +74,7 @@ export default [
 		output: [
 			{
 				format: 'esm',
-				file: 'test/treeshake/three.webgpu.bundle.min.js'
+				file: 'test/treeshake/truce.webgpu.bundle.min.js'
 			}
 		]
 	},

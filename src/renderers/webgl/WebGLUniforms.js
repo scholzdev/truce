@@ -174,7 +174,7 @@ function setValueV1f( gl, v ) {
 
 }
 
-// Single float vector (from flat array or THREE.VectorN)
+// Single float vector (from flat array or TRUCE.VectorN)
 
 function setValueV2f( gl, v ) {
 
@@ -272,7 +272,7 @@ function setValueV4f( gl, v ) {
 
 }
 
-// Single matrix (from flat array or THREE.MatrixN)
+// Single matrix (from flat array or TRUCE.MatrixN)
 
 function setValueM2( gl, v ) {
 
@@ -371,7 +371,7 @@ function setValueV1i( gl, v ) {
 
 }
 
-// Single integer / boolean vector (from flat array or THREE.VectorN)
+// Single integer / boolean vector (from flat array or TRUCE.VectorN)
 
 function setValueV2i( gl, v ) {
 
@@ -471,7 +471,7 @@ function setValueV1ui( gl, v ) {
 
 }
 
-// Single unsigned integer vector (from flat array or THREE.VectorN)
+// Single unsigned integer vector (from flat array or TRUCE.VectorN)
 
 function setValueV2ui( gl, v ) {
 
@@ -723,7 +723,7 @@ function setValueV1fArray( gl, v ) {
 
 }
 
-// Array of vectors (from flat array or array of THREE.VectorN)
+// Array of vectors (from flat array or array of TRUCE.VectorN)
 
 function setValueV2fArray( gl, v ) {
 
@@ -749,7 +749,7 @@ function setValueV4fArray( gl, v ) {
 
 }
 
-// Array of matrices (from flat array or array of THREE.MatrixN)
+// Array of matrices (from flat array or array of TRUCE.MatrixN)
 
 function setValueM2Array( gl, v ) {
 

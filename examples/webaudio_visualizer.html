@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webaudio - visualizer</title>
+		<title>Truce webaudio - visualizer</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webaudio - visualizer">
+		<meta property="og:title" content="Truce webaudio - visualizer">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webaudio_visualizer.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webaudio_visualizer.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 
 		<script id="vertexShader" type="x-shader/x-vertex">
@@ -51,14 +49,14 @@
 		</div>
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener noreferrer">three.js</a> webaudio - visualizer<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener noreferrer">Truce</a> webaudio - visualizer<br/>
 			music by <a href="https://www.newgrounds.com/audio/listen/376737" target="_blank" rel="noopener">skullbeatz</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -66,7 +64,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			let scene, camera, renderer, analyser, uniforms;
 
@@ -86,20 +84,20 @@
 
 				const container = document.getElementById( 'container' );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.Camera();
+				camera = new TRUCE.Camera();
 
 				//
 
-				const listener = new THREE.AudioListener();
+				const listener = new TRUCE.AudioListener();
 
-				const audio = new THREE.Audio( listener );
+				const audio = new TRUCE.Audio( listener );
 				const file = './sounds/376737_Skullbeatz___Bad_Cat_Maste.mp3';
 
 				if ( /(iPad|iPhone|iPod)/g.test( navigator.userAgent ) ) {
 
-					const loader = new THREE.AudioLoader();
+					const loader = new TRUCE.AudioLoader();
 					loader.load( file, function ( buffer ) {
 
 						audio.setBuffer( buffer );
@@ -116,17 +114,17 @@
 
 				}
 
-				analyser = new THREE.AudioAnalyser( audio, fftSize );
+				analyser = new TRUCE.AudioAnalyser( audio, fftSize );
 
 				//
 
 				uniforms = {
 
-					tAudioData: { value: new THREE.DataTexture( analyser.data, fftSize / 2, 1, THREE.RedFormat ) }
+					tAudioData: { value: new TRUCE.DataTexture( analyser.data, fftSize / 2, 1, TRUCE.RedFormat ) }
 
 				};
 
-				const material = new THREE.ShaderMaterial( {
+				const material = new TRUCE.ShaderMaterial( {
 
 					uniforms: uniforms,
 					vertexShader: document.getElementById( 'vertexShader' ).textContent,
@@ -134,14 +132,14 @@
 
 				} );
 
-				const geometry = new THREE.PlaneGeometry( 1, 1 );
+				const geometry = new TRUCE.PlaneGeometry( 1, 1 );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				scene.add( mesh );
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

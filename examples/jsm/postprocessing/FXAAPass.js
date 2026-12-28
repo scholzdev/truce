@@ -10,7 +10,7 @@ import { ShaderPass } from './ShaderPass.js';
  * ```
  *
  * @augments ShaderPass
- * @three_import import { FXAAPass } from 'truce/addons/postprocessing/FXAAPass.js';
+ * @truce_import import { FXAAPass } from 'truce/addons/postprocessing/FXAAPass.js';
  */
 class FXAAPass extends ShaderPass {
 

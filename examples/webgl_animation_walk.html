@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - animation - walk</title>
+		<title>Truce webgl - animation - walk</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - animation - walk">
+		<meta property="og:title" content="Truce webgl - animation - walk">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_animation_walk.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_animation_walk.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			a {
@@ -18,7 +16,7 @@
 	<body>
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - Skeletal Animation Walking
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - Skeletal Animation Walking
 			(model from <a href="https://www.mixamo.com/" target="_blank" rel="noopener">mixamo.com</a>)<br/>
 			use arrows to control characters
 		</div>
@@ -26,7 +24,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -34,7 +32,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -58,10 +56,10 @@
 			const controls = {
 
 				key: [ 0, 0 ],
-				ease: new THREE.Vector3(),
-				position: new THREE.Vector3(),
-				up: new THREE.Vector3( 0, 1, 0 ),
-				rotate: new THREE.Quaternion(),
+				ease: new TRUCE.Vector3(),
+				position: new TRUCE.Vector3(),
+				up: new TRUCE.Vector3( 0, 1, 0 ),
+				rotate: new TRUCE.Quaternion(),
 				current: 'Idle',
 				fadeDuration: 0.5,
 				runVelocity: 5,
@@ -78,23 +76,23 @@
 
 				const container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 0, 2, - 5 );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x5e5d5d );
-				scene.fog = new THREE.Fog( 0x5e5d5d, 2, 20 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x5e5d5d );
+				scene.fog = new TRUCE.Fog( 0x5e5d5d, 2, 20 );
 
-				group = new THREE.Group();
+				group = new TRUCE.Group();
 				scene.add( group );
 
-				followGroup = new THREE.Group();
+				followGroup = new TRUCE.Group();
 				scene.add( followGroup );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 5 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 5 );
 				dirLight.position.set( - 2, 5, - 3 );
 				dirLight.castShadow = true;
 				const cam = dirLight.shadow.camera;
@@ -106,16 +104,16 @@
 				followGroup.add( dirLight );
 				followGroup.add( dirLight.target );
 
-				//scene.add( new THREE.CameraHelper( cam ) );
+				//scene.add( new TRUCE.CameraHelper( cam ) );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 0.5;
 				renderer.shadowMap.enabled = true;
-				renderer.shadowMap.type = THREE.PCFShadowMap;
+				renderer.shadowMap.type = TRUCE.PCFShadowMap;
 				container.appendChild( renderer.domElement );
 
 				orbitControls = new OrbitControls( camera, renderer.domElement );
@@ -138,7 +136,7 @@
 					.setPath( 'textures/equirectangular/' )
 					.load( 'lobe.hdr', function ( texture ) {
 
-						texture.mapping = THREE.EquirectangularReflectionMapping;
+						texture.mapping = TRUCE.EquirectangularReflectionMapping;
 						scene.environment = texture;
 						scene.environmentIntensity = 1.5;
 
@@ -156,33 +154,33 @@
 
 				const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
 
-				const floorT = new THREE.TextureLoader().load( 'textures/floors/FloorsCheckerboard_S_Diffuse.jpg' );
-				floorT.colorSpace = THREE.SRGBColorSpace;
+				const floorT = new TRUCE.TextureLoader().load( 'textures/floors/FloorsCheckerboard_S_Diffuse.jpg' );
+				floorT.colorSpace = TRUCE.SRGBColorSpace;
 				floorT.repeat.set( repeat, repeat );
-				floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping;
+				floorT.wrapS = floorT.wrapT = TRUCE.RepeatWrapping;
 				floorT.anisotropy = maxAnisotropy;
 
-				const floorN = new THREE.TextureLoader().load( 'textures/floors/FloorsCheckerboard_S_Normal.jpg' );
+				const floorN = new TRUCE.TextureLoader().load( 'textures/floors/FloorsCheckerboard_S_Normal.jpg' );
 				floorN.repeat.set( repeat, repeat );
-				floorN.wrapS = floorN.wrapT = THREE.RepeatWrapping;
+				floorN.wrapS = floorN.wrapT = TRUCE.RepeatWrapping;
 				floorN.anisotropy = maxAnisotropy;
 
-				const mat = new THREE.MeshStandardMaterial( { map: floorT, normalMap: floorN, normalScale: new THREE.Vector2( 0.5, 0.5 ), color: 0x404040, depthWrite: false, roughness: 0.85 } );
+				const mat = new TRUCE.MeshStandardMaterial( { map: floorT, normalMap: floorN, normalScale: new TRUCE.Vector2( 0.5, 0.5 ), color: 0x404040, depthWrite: false, roughness: 0.85 } );
 
-				const g = new THREE.PlaneGeometry( size, size, 50, 50 );
+				const g = new TRUCE.PlaneGeometry( size, size, 50, 50 );
 				g.rotateX( - PI90 );
 
-				floor = new THREE.Mesh( g, mat );
+				floor = new TRUCE.Mesh( g, mat );
 				floor.receiveShadow = true;
 				scene.add( floor );
 
 				controls.floorDecale = ( size / repeat ) * 4;
 
-				const bulbGeometry = new THREE.SphereGeometry( 0.05, 16, 8 );
-				const bulbLight = new THREE.PointLight( 0xffee88, 2, 500, 2 );
+				const bulbGeometry = new TRUCE.SphereGeometry( 0.05, 16, 8 );
+				const bulbLight = new TRUCE.PointLight( 0xffee88, 2, 500, 2 );
 
-				const bulbMat = new THREE.MeshStandardMaterial( { emissive: 0xffffee, emissiveIntensity: 1, color: 0x000000 } );
-				bulbLight.add( new THREE.Mesh( bulbGeometry, bulbMat ) );
+				const bulbMat = new TRUCE.MeshStandardMaterial( { emissive: 0xffffee, emissiveIntensity: 1, color: 0x000000 } );
+				bulbLight.add( new TRUCE.Mesh( bulbGeometry, bulbMat ) );
 				bulbLight.position.set( 1, 0.1, - 3 );
 				bulbLight.castShadow = true;
 				floor.add( bulbLight );
@@ -230,8 +228,8 @@
 
 					//
 
-					skeleton = new THREE.SkeletonHelper( model );
-					skeleton.setColors( new THREE.Color( 0xe000ff ), new THREE.Color( 0x00e0ff ) );
+					skeleton = new TRUCE.SkeletonHelper( model );
+					skeleton.setColors( new TRUCE.Color( 0xe000ff ), new TRUCE.Color( 0x00e0ff ) );
 					skeleton.visible = false;
 					scene.add( skeleton );
 
@@ -243,7 +241,7 @@
 
 					const animations = gltf.animations;
 
-					mixer = new THREE.AnimationMixer( model );
+					mixer = new TRUCE.AnimationMixer( model );
 
 					actions = {
 						Idle: mixer.clipAction( animations[ 0 ] ),

@@ -23,7 +23,7 @@ import {
  * ```
  *
  * @augments Mesh
- * @three_import import { HTMLMesh } from 'truce/addons/interactive/HTMLMesh.js';
+ * @truce_import import { HTMLMesh } from 'truce/addons/interactive/HTMLMesh.js';
  */
 class HTMLMesh extends Mesh {
 

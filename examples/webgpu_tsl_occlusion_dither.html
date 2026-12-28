@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - occlusion dither</title>
+		<title>Truce webgpu - occlusion dither</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - occlusion dither">
+		<meta property="og:title" content="Truce webgpu - occlusion dither">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_tsl_occlusion_dither.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_tsl_occlusion_dither.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Occlusion Dither</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Occlusion Dither</span>
 			</div>
 
 			<small>Walls between the camera and the character are dithered away with <code>maskNode</code>.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, bool, clamp, cameraPosition, positionWorld, screenCoordinate, smoothstep, uniform } from 'truce/tsl';
 
 			import { bayer16 } from 'truce/addons/tsl/math/Bayer.js';
@@ -49,7 +47,7 @@
 			let camera, scene, renderer, controls;
 			let model, mixer;
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			const params = { paused: false };
@@ -60,7 +58,7 @@
 
 			// uniforms
 
-			const target = uniform( new THREE.Vector3( walkRadius, 1, 0 ) );
+			const target = uniform( new TRUCE.Vector3( walkRadius, 1, 0 ) );
 			const radius = uniform( 1.6 );
 			const stopDistance = uniform( 0.5 );
 			const ditherScale = uniform( 1 );
@@ -69,16 +67,16 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 4, 7, 14 );
 
-				scene = new THREE.Scene();
-				scene.fog = new THREE.Fog( '#c4d0dd', 20, 50 );
+				scene = new TRUCE.Scene();
+				scene.fog = new TRUCE.Fog( '#c4d0dd', 20, 50 );
 				scene.background = scene.fog.color;
 
 				// lights
 
-				const sun = new THREE.DirectionalLight( '#ffffff', 3 );
+				const sun = new TRUCE.DirectionalLight( '#ffffff', 3 );
 				sun.position.set( - 8, 10, 6 );
 				sun.castShadow = true;
 				sun.shadow.mapSize.set( 2048, 2048 );
@@ -93,7 +91,7 @@
 				sun.shadow.normalBias = 0.03;
 				scene.add( sun );
 
-				scene.add( new THREE.HemisphereLight( '#b4c9e4', '#ffffff', 1.5 ) );
+				scene.add( new TRUCE.HemisphereLight( '#b4c9e4', '#ffffff', 1.5 ) );
 
 				// occlusion cone from the camera to the target
 
@@ -120,9 +118,9 @@
 
 				// materials
 
-				const gradientMap = new THREE.TextureLoader().load( 'textures/gradientMaps/threeTone.jpg' );
-				gradientMap.minFilter = THREE.NearestFilter;
-				gradientMap.magFilter = THREE.NearestFilter;
+				const gradientMap = new TRUCE.TextureLoader().load( 'textures/gradientMaps/threeTone.jpg' );
+				gradientMap.minFilter = TRUCE.NearestFilter;
+				gradientMap.magFilter = TRUCE.NearestFilter;
 				gradientMap.generateMipmaps = false;
 
 				const wallParameters = {
@@ -131,14 +129,14 @@
 					maskShadowNode: bool( true ) // keep full shadows
 				};
 
-				const wallMaterials = [ '#9fb2c6', '#8aa0b8', '#b3c2d2' ].map( ( color ) => new THREE.MeshToonNodeMaterial( { ...wallParameters, color } ) );
-				const pillarMaterial = new THREE.MeshToonNodeMaterial( { ...wallParameters, color: '#5f7690' } );
+				const wallMaterials = [ '#9fb2c6', '#8aa0b8', '#b3c2d2' ].map( ( color ) => new TRUCE.MeshToonNodeMaterial( { ...wallParameters, color } ) );
+				const pillarMaterial = new TRUCE.MeshToonNodeMaterial( { ...wallParameters, color: '#5f7690' } );
 
 				// walls
 
 				function addWall( x, z, width, height, depth, rotation, material ) {
 
-					const wall = new THREE.Mesh( new RoundedBoxGeometry( width, height, depth, 3, 0.12 ), material );
+					const wall = new TRUCE.Mesh( new RoundedBoxGeometry( width, height, depth, 3, 0.12 ), material );
 					wall.position.set( x, height / 2, z );
 					wall.rotation.y = rotation;
 					wall.castShadow = true;
@@ -166,7 +164,7 @@
 
 				// ground
 
-				const ground = new THREE.Mesh( new THREE.CircleGeometry( 50, 64 ), new THREE.MeshToonNodeMaterial( { color: '#c4d0dd', gradientMap } ) );
+				const ground = new TRUCE.Mesh( new TRUCE.CircleGeometry( 50, 64 ), new TRUCE.MeshToonNodeMaterial( { color: '#c4d0dd', gradientMap } ) );
 				ground.rotation.x = - Math.PI / 2;
 				ground.receiveShadow = true;
 				ground.zLayer = 0;
@@ -184,7 +182,7 @@
 						if ( child.isMesh ) {
 
 							child.castShadow = true;
-							child.material = new THREE.MeshToonNodeMaterial( { color: characterColors[ child.name ], gradientMap } );
+							child.material = new TRUCE.MeshToonNodeMaterial( { color: characterColors[ child.name ], gradientMap } );
 
 						}
 
@@ -193,15 +191,15 @@
 					model.zLayer = 0;
 					scene.add( model );
 
-					mixer = new THREE.AnimationMixer( model );
-					mixer.clipAction( THREE.AnimationClip.findByName( gltf.animations, 'walk' ) ).play();
+					mixer = new TRUCE.AnimationMixer( model );
+					mixer.clipAction( TRUCE.AnimationClip.findByName( gltf.animations, 'walk' ) ).play();
 
 				} );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.shadowMap.enabled = true;
 				renderer.inspector = new Inspector();
 				renderer.setPixelRatio( window.devicePixelRatio );

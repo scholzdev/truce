@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - particles - soft</title>
+		<title>Truce webgpu - particles - soft</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - particles - soft">
+		<meta property="og:title" content="Truce webgpu - particles - soft">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_particles_soft.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_particles_soft.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>WebGPU Soft Particles</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>WebGPU Soft Particles</span>
 			</div>
 
 			<small>Soft particles fade smoke sprites out where they intersect solid geometry.</small>
@@ -24,9 +22,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -34,7 +32,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { float, range, texture, mix, uv, color, rotateUV, positionLocal, time, uniform } from 'truce/tsl';
 			import { softParticles } from 'truce/addons/tsl/utils/SoftParticles.js';
 
@@ -49,18 +47,18 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 6, 8, 8 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
-				scene.fog = new THREE.FogExp2( 0x000000, 0.025 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
+				scene.fog = new TRUCE.FogExp2( 0x000000, 0.025 );
 
 				// lights
 
-				scene.add( new THREE.AmbientLight( 0xffffff, 0.25 ) );
+				scene.add( new TRUCE.AmbientLight( 0xffffff, 0.25 ) );
 
-				const spotLight = new THREE.SpotLight( 0xffffff, 800 );
+				const spotLight = new TRUCE.SpotLight( 0xffffff, 800 );
 				spotLight.position.set( 10, 15, 8 );
 				spotLight.target.position.set( 0, 4, 0 );
 				spotLight.angle = 0.5;
@@ -76,8 +74,8 @@
 
 					geometry.computeVertexNormals();
 
-					const material = new THREE.MeshStandardMaterial( );
-					const mesh = new THREE.Mesh( geometry, material );
+					const material = new TRUCE.MeshStandardMaterial( );
+					const mesh = new TRUCE.Mesh( geometry, material );
 
 					mesh.position.y = 4;
 					mesh.rotation.y = Math.PI;
@@ -88,22 +86,22 @@
 
 				} );
 
-				const groundMaterial = new THREE.MeshStandardNodeMaterial( { color: 0x444444, roughness: 1 } );
-				const ground = new THREE.Mesh( new THREE.PlaneGeometry( 100, 100 ), groundMaterial );
+				const groundMaterial = new TRUCE.MeshStandardNodeMaterial( { color: 0x444444, roughness: 1 } );
+				const ground = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 100, 100 ), groundMaterial );
 				ground.rotation.x = - Math.PI / 2;
 				ground.zLayer = 0;
 				scene.add( ground );
 
 				// smoke texture
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 				const map = textureLoader.load( 'textures/opengameart/smoke1.png' );
-				map.colorSpace = THREE.SRGBColorSpace;
+				map.colorSpace = TRUCE.SRGBColorSpace;
 
 				// simple smoke particle system
 
 				const lifeRange = range( 0.1, 1 );
-				const offsetRange = range( new THREE.Vector3( - 2, 0, - 2 ), new THREE.Vector3( 2, 7, 2 ) );
+				const offsetRange = range( new TRUCE.Vector3( - 2, 0, - 2 ), new TRUCE.Vector3( 2, 7, 2 ) );
 
 				const speed = float( 0.2 );
 				const scaledTime = time.add( 20 ).mul( speed );
@@ -136,14 +134,14 @@
 
 				// instanced sprites
 
-				const smokeMaterial = new THREE.SpriteNodeMaterial();
+				const smokeMaterial = new TRUCE.SpriteNodeMaterial();
 				smokeMaterial.colorNode = smokeColor;
 				smokeMaterial.opacityNode = smokeOpacity;
 				smokeMaterial.positionNode = offsetRange.mul( lifeTime );
 				smokeMaterial.scaleNode = scaleRange.mul( lifeTime.max( 0.3 ) );
 				smokeMaterial.depthWrite = false;
 
-				const smoke = new THREE.Sprite( smokeMaterial );
+				const smoke = new TRUCE.Sprite( smokeMaterial );
 				smoke.count = 50;
 				smoke.frustumCulled = false;
 				smoke.zLayer = 0;
@@ -151,7 +149,7 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );

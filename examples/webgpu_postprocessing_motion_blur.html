@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - motion blur</title>
+		<title>Truce webgpu - motion blur</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - motion blur">
+		<meta property="og:title" content="Truce webgpu - motion blur">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_motion_blur.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_motion_blur.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Motion Blur</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Motion Blur</span>
 			</div>
 
 			<small>Motion Blur based on Velocity (Motion Vectors).</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass, texture, uniform, output, mrt, velocity, uv, screenUV, vec4 } from 'truce/tsl';
 			import { motionBlur } from 'truce/addons/tsl/display/MotionBlur.js';
 
@@ -58,13 +56,13 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.25, 30 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.25, 30 );
 				camera.position.set( 0, 1.5, 4.5 );
 
-				scene = new THREE.Scene();
-				scene.fog = new THREE.Fog( 0x0487e2, 7, 25 );
+				scene = new TRUCE.Scene();
+				scene.fog = new TRUCE.Fog( 0x0487e2, 7, 25 );
 
-				const sunLight = new THREE.DirectionalLight( 0xFFE499, 5 );
+				const sunLight = new TRUCE.DirectionalLight( 0xFFE499, 5 );
 				sunLight.castShadow = true;
 				sunLight.shadow.camera.near = .1;
 				sunLight.shadow.camera.far = 10;
@@ -76,14 +74,14 @@
 				sunLight.shadow.mapSize.height = 1024;
 				sunLight.position.set( 4, 4, 2 );
 
-				const waterAmbientLight = new THREE.HemisphereLight( 0x333366, 0x74ccf4, 5 );
-				const skyAmbientLight = new THREE.HemisphereLight( 0x74ccf4, 0, 1 );
+				const waterAmbientLight = new TRUCE.HemisphereLight( 0x333366, 0x74ccf4, 5 );
+				const skyAmbientLight = new TRUCE.HemisphereLight( 0x74ccf4, 0, 1 );
 
 				scene.add( sunLight );
 				scene.add( skyAmbientLight );
 				scene.add( waterAmbientLight );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
 				// animated model
@@ -106,7 +104,7 @@
 
 					} );
 
-					mixer = new THREE.AnimationMixer( model );
+					mixer = new TRUCE.AnimationMixer( model );
 
 					const action = mixer.clipAction( gltf.animations[ 3 ] );
 					action.play();
@@ -118,57 +116,57 @@
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				const floorColor = textureLoader.load( 'textures/floors/FloorsCheckerboard_S_Diffuse.jpg' );
-				floorColor.wrapS = THREE.RepeatWrapping;
-				floorColor.wrapT = THREE.RepeatWrapping;
-				floorColor.colorSpace = THREE.SRGBColorSpace;
+				floorColor.wrapS = TRUCE.RepeatWrapping;
+				floorColor.wrapT = TRUCE.RepeatWrapping;
+				floorColor.colorSpace = TRUCE.SRGBColorSpace;
 
 				const floorNormal = textureLoader.load( 'textures/floors/FloorsCheckerboard_S_Normal.jpg' );
-				floorNormal.wrapS = THREE.RepeatWrapping;
-				floorNormal.wrapT = THREE.RepeatWrapping;
+				floorNormal.wrapS = TRUCE.RepeatWrapping;
+				floorNormal.wrapT = TRUCE.RepeatWrapping;
 
 				// floor
 
 				const floorUV = uv().mul( 5 );
 
-				const floorMaterial = new THREE.MeshPhongNodeMaterial();
+				const floorMaterial = new TRUCE.MeshPhongNodeMaterial();
 				floorMaterial.colorNode = texture( floorColor, floorUV );
 
-				const floor = new THREE.Mesh( new THREE.BoxGeometry( 15, .001, 15 ), floorMaterial );
+				const floor = new TRUCE.Mesh( new TRUCE.BoxGeometry( 15, .001, 15 ), floorMaterial );
 				floor.receiveShadow = true;
 
 				floor.position.set( 0, 0, 0 );
 				floor.zLayer = 0;
 				scene.add( floor );
 
-				const walls = new THREE.Mesh( new THREE.BoxGeometry( 15, 15, 15 ), new THREE.MeshPhongNodeMaterial( { colorNode: floorMaterial.colorNode, side: THREE.BackSide } ) );
+				const walls = new TRUCE.Mesh( new TRUCE.BoxGeometry( 15, 15, 15 ), new TRUCE.MeshPhongNodeMaterial( { colorNode: floorMaterial.colorNode, side: TRUCE.BackSide } ) );
 				walls.zLayer = 0;
 				scene.add( walls );
 
-				const map = new THREE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
-				map.colorSpace = THREE.SRGBColorSpace;
+				const map = new TRUCE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
+				map.colorSpace = TRUCE.SRGBColorSpace;
 
-				const geometry = new THREE.TorusGeometry( .8 );
-				const material = new THREE.MeshBasicMaterial( { map } );
+				const geometry = new TRUCE.TorusGeometry( .8 );
+				const material = new TRUCE.MeshBasicMaterial( { map } );
 
-				boxRight = new THREE.Mesh( geometry, material );
+				boxRight = new TRUCE.Mesh( geometry, material );
 				boxRight.position.set( 3.5, 1.5, - 4 );
 				boxRight.zLayer = 0;
 				scene.add( boxRight );
 
-				boxLeft = new THREE.Mesh( geometry, material );
+				boxLeft = new TRUCE.Mesh( geometry, material );
 				boxLeft.position.set( - 3.5, 1.5, 4 );
 				boxLeft.zLayer = 0;
 				scene.add( boxLeft );
 
 				// morph targets
 
-				const morphGeometry = new THREE.BoxGeometry( 1.4, 1.4, 1.4, 16, 16, 16 );
+				const morphGeometry = new TRUCE.BoxGeometry( 1.4, 1.4, 1.4, 16, 16, 16 );
 				const positionAttribute = morphGeometry.attributes.position;
 				const spherePositions = new Float32Array( positionAttribute.count * 3 );
-				const vertex = new THREE.Vector3();
+				const vertex = new TRUCE.Vector3();
 
 				for ( let i = 0; i < positionAttribute.count; i ++ ) {
 
@@ -176,22 +174,22 @@
 
 				}
 
-				morphGeometry.morphAttributes.position = [ new THREE.Float32BufferAttribute( spherePositions, 3 ) ];
+				morphGeometry.morphAttributes.position = [ new TRUCE.Float32BufferAttribute( spherePositions, 3 ) ];
 
-				morphRight = new THREE.Mesh( morphGeometry, material );
+				morphRight = new TRUCE.Mesh( morphGeometry, material );
 				morphRight.morphTargetInfluences[ 0 ] = .5;
 				morphRight.position.set( 3.5, 1.5, 4 );
 				morphRight.zLayer = 0;
 				scene.add( morphRight );
 
-				morphLeft = new THREE.Mesh( morphGeometry, material );
+				morphLeft = new TRUCE.Mesh( morphGeometry, material );
 				morphLeft.position.set( - 3.5, 1.5, - 4 );
 				morphLeft.zLayer = 0;
 				scene.add( morphLeft );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -225,13 +223,13 @@
 				const vel = scenePass.getTextureNode( 'velocity' ).toInspector( 'Velocity' ).mul( blurAmount );
 
 				const velocityTexture = scenePass.getTexture( 'velocity' );
-				velocityTexture.format = THREE.RGFormat;
+				velocityTexture.format = TRUCE.RGFormat;
 
 				const mBlur = motionBlur( beauty, vel );
 
 				const vignette = screenUV.distance( .5 ).remap( .6, 1 ).mul( 2 ).clamp().oneMinus();
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputNode = vec4( mBlur.mul( vignette ).rgb, mBlur.a );
 
 				//

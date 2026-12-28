@@ -1,6 +1,6 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { GLTFLoader } from '../../examples/jsm/loaders/GLTFLoader.js';
-import { threejsLessonUtils } from './threejs-lesson-utils.js';
+import { truceLessonUtils } from './truce-lesson-utils.js';
 
 {
 
@@ -18,10 +18,10 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		const width = 4;
 		const height = 3;
 		const depth = 10;
-		const geometry = new THREE.BoxGeometry( width, height, depth );
-		const material = new THREE.MeshPhongMaterial( { color: 'hsl(130,50%,50%)' } );
+		const geometry = new TRUCE.BoxGeometry( width, height, depth );
+		const material = new TRUCE.MeshPhongMaterial( { color: 'hsl(130,50%,50%)' } );
 		return {
-			obj3D: new THREE.Mesh( geometry, material ),
+			obj3D: new TRUCE.Mesh( geometry, material ),
 			update,
 		};
 
@@ -30,7 +30,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 	function houseScene( props, fogInHouse ) {
 
 		const { scene, camera } = props;
-		scene.background = new THREE.Color( '#FFF' );
+		scene.background = new TRUCE.Color( '#FFF' );
 		camera.far = 200;
 		const loader = new GLTFLoader();
 		const settings = {
@@ -40,10 +40,10 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		};
 		loader.load( '/manual/examples/resources/models/simple_house_scene/scene.gltf', ( gltf ) => {
 
-			const hackGeometry = new THREE.CircleGeometry( 0.5, 32 );
-			const box = new THREE.Box3();
-			const size = new THREE.Vector3();
-			const center = new THREE.Vector3();
+			const hackGeometry = new TRUCE.CircleGeometry( 0.5, 32 );
+			const box = new TRUCE.Box3();
+			const size = new TRUCE.Vector3();
+			const center = new TRUCE.Vector3();
 			const materials = new Set();
 			gltf.scene.traverse( ( node ) => {
 
@@ -58,7 +58,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 						box.setFromObject( node );
 						box.getSize( size );
 						box.getCenter( center );
-						const hackMesh = new THREE.Mesh( hackGeometry, node.material );
+						const hackMesh = new TRUCE.Mesh( hackGeometry, node.material );
 						scene.add( hackMesh );
 						hackMesh.position.copy( center );
 						hackMesh.rotation.x = Math.PI * 0.5;
@@ -106,9 +106,9 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		const color = 0xFFFFFF;
 		const near = 1.5;
 		const far = 5;
-		scene.fog = new THREE.Fog( color, near, far );
+		scene.fog = new TRUCE.Fog( color, near, far );
 
-		const light = new THREE.PointLight( 0xFFFFFF, 1 );
+		const light = new TRUCE.PointLight( 0xFFFFFF, 1 );
 		light.position.copy( camera.position );
 		light.position.y += 0.2;
 		scene.add( light );
@@ -116,7 +116,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		const target = [ 1, 1, 0.7 ];
 		return {
 			trackball: false,
-			obj3D: new THREE.Object3D(),
+			obj3D: new TRUCE.Object3D(),
 			update: ( time ) => {
 
 				camera.lookAt( target[ 0 ] + Math.sin( time * .25 ) * .5, target[ 1 ], target[ 2 ] );
@@ -138,7 +138,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 	}
 
-	threejsLessonUtils.addDiagrams( {
+	truceLessonUtils.addDiagrams( {
 		fog: {
 			create( props ) {
 
@@ -146,7 +146,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const color = 0xFFFFFF;
 				const near = 12;
 				const far = 18;
-				const fog = new THREE.Fog( color, near, far );
+				const fog = new TRUCE.Fog( color, near, far );
 				return fogExample( scene, fog, createLightDarkFogUpdater( fog ) );
 
 			},
@@ -157,7 +157,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const { scene } = props;
 				const color = 0xFFFFFF;
 				const density = 0.1;
-				const fog = new THREE.FogExp2( color, density );
+				const fog = new TRUCE.FogExp2( color, density );
 				return fogExample( scene, fog, createLightDarkFogUpdater( fog ) );
 
 			},
@@ -166,11 +166,11 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 			create( props ) {
 
 				const { scene } = props;
-				scene.background = new THREE.Color( '#F00' );
+				scene.background = new TRUCE.Color( '#F00' );
 				const color = '#00F';
 				const near = 12;
 				const far = 18;
-				return fogExample( scene, new THREE.Fog( color, near, far ) );
+				return fogExample( scene, new TRUCE.Fog( color, near, far ) );
 
 			},
 		},
@@ -178,11 +178,11 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 			create( props ) {
 
 				const { scene } = props;
-				scene.background = new THREE.Color( '#00F' );
+				scene.background = new TRUCE.Color( '#00F' );
 				const color = '#00F';
 				const near = 12;
 				const far = 18;
-				return fogExample( scene, new THREE.Fog( color, near, far ) );
+				return fogExample( scene, new TRUCE.Fog( color, near, far ) );
 
 			},
 		},

@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - compute ping/pong texture</title>
+		<title>Truce webgpu - compute ping/pong texture</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - compute ping/pong texture">
+		<meta property="og:title" content="Truce webgpu - compute ping/pong texture">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compute_texture_pingpong.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compute_texture_pingpong.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a>
 				<span>Compute Ping/Pong Texture</span>
 			</div>
 
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { storageTexture, textureStore, Fn, instanceIndex, uniform, float, vec2, vec4, uvec2, ivec2, int, NodeAccess } from 'truce/tsl';
 
 			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
@@ -51,7 +49,7 @@
 
 			const width = 512, height = 512;
 
-			const seed = uniform( new THREE.Vector2() );
+			const seed = uniform( new TRUCE.Vector2() );
 
 			init();
 
@@ -66,22 +64,22 @@
 				}
 
 				const aspect = window.innerWidth / window.innerHeight;
-				camera = new THREE.OrthographicCamera( - aspect, aspect, 1, - 1, 0, 2 );
+				camera = new TRUCE.OrthographicCamera( - aspect, aspect, 1, - 1, 0, 2 );
 				camera.position.z = 1;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// texture
 
 				const hdr = true;
 
-				pingTexture = new THREE.StorageTexture( width, height );
-				pongTexture = new THREE.StorageTexture( width, height );
+				pingTexture = new TRUCE.StorageTexture( width, height );
+				pongTexture = new TRUCE.StorageTexture( width, height );
 
 				if ( hdr ) {
 
-					pingTexture.type = THREE.HalfFloatType;
-					pongTexture.type = THREE.HalfFloatType;
+					pingTexture.type = TRUCE.HalfFloatType;
+					pongTexture.type = TRUCE.HalfFloatType;
 
 				}
 
@@ -145,13 +143,13 @@
 
 				//
 
-				material = new THREE.MeshBasicMaterial( { color: 0xffffff, map: pongTexture } );
+				material = new TRUCE.MeshBasicMaterial( { color: 0xffffff, map: pongTexture } );
 
-				const plane = new THREE.Mesh( new THREE.PlaneGeometry( 1, 1 ), material );
+				const plane = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 1, 1 ), material );
 				plane.zLayer = 0;
 				scene.add( plane );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );

@@ -8,7 +8,7 @@ import {
  *
  * @deprecated since r188. Use {@link LightProbeGridHelperWebGL} instead.
  * @augments Mesh
- * @three_import import { LightProbeHelper } from 'truce/addons/helpers/LightProbeHelper.js';
+ * @truce_import import { LightProbeHelper } from 'truce/addons/helpers/LightProbeHelper.js';
  */
 class LightProbeHelper extends Mesh {
 

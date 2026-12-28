@@ -3,9 +3,7 @@
     <title>Textures</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Textures">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Textures">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,11 +24,11 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>This article is one in a series of articles about three.js.
-The first article was <a href="fundamentals.html">about three.js fundamentals</a>.
+          <p>This article is one in a series of articles about Truce.
+The first article was <a href="fundamentals.html">about Truce fundamentals</a>.
 The <a href="setup.html">previous article</a> was about setting up for this article.
 If you haven't read that yet you might want to start there.</p>
-<p>Textures are a kind of large topic in Three.js and
+<p>Textures are a kind of large topic in Truce and
 I'm not 100% sure at what level to explain them but I will try.
 There are many topics and many of them interrelate so it's hard to explain
 them all at once. Here's quick table of contents for this article.</p>
@@ -54,32 +52,32 @@ them all at once. Here's quick table of contents for this article.</p>
 <p>Textures are <em>generally</em> images that are most often created
 in some 3rd party program like Photoshop or GIMP. For example let's
 put this image on cube.</p>
-<div class="threejs_center">
+<div class="truce_center">
   <img src="../examples/resources/images/wall.jpg" style="width: 600px;" class="border">
 </div>
 
 <p>We'll modify one of our first samples. All we need to do is create a <a href="/docs/#api/en/loaders/TextureLoader"><code class="notranslate" translate="no">TextureLoader</code></a>. Call its
 <a href="/docs/#api/en/loaders/TextureLoader#load"><code class="notranslate" translate="no">load</code></a> method with the URL of an
 image and set the material's <code class="notranslate" translate="no">map</code> property to the result instead of setting its <code class="notranslate" translate="no">color</code>.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const loader = new THREE.TextureLoader();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const loader = new TRUCE.TextureLoader();
 +const texture = loader.load( 'resources/images/wall.jpg' );
-+texture.colorSpace = THREE.SRGBColorSpace;
++texture.colorSpace = TRUCE.SRGBColorSpace;
 
-const material = new THREE.MeshBasicMaterial({
+const material = new TRUCE.MeshBasicMaterial({
 -  color: 0xFF8844,
 +  map: texture,
 });
 </pre>
 <p>Note that we're using <a href="/docs/#api/en/materials/MeshBasicMaterial"><code class="notranslate" translate="no">MeshBasicMaterial</code></a> so no need for any lights.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/textured-cube.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/textured-cube.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/textured-cube.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/textured-cube.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <h2 id="-a-name-six-a-6-textures-a-different-one-on-each-face-of-a-cube"><a name="six"></a> 6 Textures, a different one on each face of a cube</h2>
 <p>How about 6 textures, one on each face of a cube?</p>
-<div class="threejs_center">
+<div class="truce_center">
   <div>
     <img src="../examples/resources/images/flower-1.jpg" style="width: 100px;" class="border">
     <img src="../examples/resources/images/flower-2.jpg" style="width: 100px;" class="border">
@@ -93,34 +91,34 @@ const material = new THREE.MeshBasicMaterial({
 </div>
 
 <p>We just make 6 materials and pass them as an array when we create the <a href="/docs/#api/en/objects/Mesh"><code class="notranslate" translate="no">Mesh</code></a></p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const loader = new THREE.TextureLoader();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const loader = new TRUCE.TextureLoader();
 -const texture = loader.load( 'resources/images/wall.jpg' );
--texture.colorSpace = THREE.SRGBColorSpace;
+-texture.colorSpace = TRUCE.SRGBColorSpace;
 
--const material = new THREE.MeshBasicMaterial({
+-const material = new TRUCE.MeshBasicMaterial({
 -  map: texture,
 -});
 +const materials = [
-+  new THREE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-1.jpg')}),
-+  new THREE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-2.jpg')}),
-+  new THREE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-3.jpg')}),
-+  new THREE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-4.jpg')}),
-+  new THREE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-5.jpg')}),
-+  new THREE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-6.jpg')}),
++  new TRUCE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-1.jpg')}),
++  new TRUCE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-2.jpg')}),
++  new TRUCE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-3.jpg')}),
++  new TRUCE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-4.jpg')}),
++  new TRUCE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-5.jpg')}),
++  new TRUCE.MeshBasicMaterial({map: loadColorTexture('resources/images/flower-6.jpg')}),
 +];
--const cube = new THREE.Mesh(geometry, material);
-+const cube = new THREE.Mesh(geometry, materials);
+-const cube = new TRUCE.Mesh(geometry, material);
++const cube = new TRUCE.Mesh(geometry, materials);
 
 +function loadColorTexture( path ) {
 +  const texture = loader.load( path );
-+  texture.colorSpace = THREE.SRGBColorSpace;
++  texture.colorSpace = TRUCE.SRGBColorSpace;
 +  return texture;
 +}
 </pre>
 <p>It works!</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/textured-cube-6-textures.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/textured-cube-6-textures.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/textured-cube-6-textures.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/textured-cube-6-textures.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -146,32 +144,32 @@ This returns a <a href="/docs/#api/en/textures/Texture"><code class="notranslate
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const texture = loader.load('resources/images/flower-1.jpg');
 </pre>
 <p>It's important to note that using this method our texture will be transparent until
-the image is loaded asynchronously by three.js at which point it will update the texture
+the image is loaded asynchronously by Truce at which point it will update the texture
 with the downloaded image.</p>
 <p>This has the big advantage that we don't have to wait for the texture to load and our
 page will start rendering immediately. That's probably okay for a great many use cases
-but if we want we can ask three.js to tell us when the texture has finished downloading.</p>
+but if we want we can ask Truce to tell us when the texture has finished downloading.</p>
 <h3 id="-a-name-wait1-a-waiting-for-a-texture-to-load"><a name="wait1"></a> Waiting for a texture to load</h3>
 <p>To wait for a texture to load the <code class="notranslate" translate="no">load</code> method of the texture loader takes a callback
 that will be called when the texture has finished loading. Going back to our top example
 we can wait for the texture to load before creating our <a href="/docs/#api/en/objects/Mesh"><code class="notranslate" translate="no">Mesh</code></a> and adding it to scene
 like this</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const loader = new THREE.TextureLoader();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const loader = new TRUCE.TextureLoader();
 loader.load('resources/images/wall.jpg', (texture) =&gt; {
-  texture.colorSpace = THREE.SRGBColorSpace;
-  const material = new THREE.MeshBasicMaterial({
+  texture.colorSpace = TRUCE.SRGBColorSpace;
+  const material = new TRUCE.MeshBasicMaterial({
     map: texture,
   });
-  const cube = new THREE.Mesh(geometry, material);
+  const cube = new TRUCE.Mesh(geometry, material);
   scene.add(cube);
   cubes.push(cube);  // add to our list of cubes to rotate
 });
 </pre>
 <p>Unless you clear your browser's cache and have a slow connection you're unlikely
 to see the any difference but rest assured it is waiting for the texture to load.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/textured-cube-wait-for-texture.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/textured-cube-wait-for-texture.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/textured-cube-wait-for-texture.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/textured-cube-wait-for-texture.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -179,20 +177,20 @@ to see the any difference but rest assured it is waiting for the texture to load
 <p>To wait until all textures have loaded you can use a <a href="/docs/#api/en/loaders/managers/LoadingManager"><code class="notranslate" translate="no">LoadingManager</code></a>. Create one
 and pass it to the <a href="/docs/#api/en/loaders/TextureLoader"><code class="notranslate" translate="no">TextureLoader</code></a> then set its  <a href="/docs/#api/en/loaders/managers/LoadingManager#onLoad"><code class="notranslate" translate="no">onLoad</code></a>
 property to a callback.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const loadManager = new THREE.LoadingManager();
-*const loader = new THREE.TextureLoader(loadManager);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const loadManager = new TRUCE.LoadingManager();
+*const loader = new TRUCE.TextureLoader(loadManager);
 
 const materials = [
-  new THREE.MeshBasicMaterial({map: loader.load('resources/images/flower-1.jpg')}),
-  new THREE.MeshBasicMaterial({map: loader.load('resources/images/flower-2.jpg')}),
-  new THREE.MeshBasicMaterial({map: loader.load('resources/images/flower-3.jpg')}),
-  new THREE.MeshBasicMaterial({map: loader.load('resources/images/flower-4.jpg')}),
-  new THREE.MeshBasicMaterial({map: loader.load('resources/images/flower-5.jpg')}),
-  new THREE.MeshBasicMaterial({map: loader.load('resources/images/flower-6.jpg')}),
+  new TRUCE.MeshBasicMaterial({map: loader.load('resources/images/flower-1.jpg')}),
+  new TRUCE.MeshBasicMaterial({map: loader.load('resources/images/flower-2.jpg')}),
+  new TRUCE.MeshBasicMaterial({map: loader.load('resources/images/flower-3.jpg')}),
+  new TRUCE.MeshBasicMaterial({map: loader.load('resources/images/flower-4.jpg')}),
+  new TRUCE.MeshBasicMaterial({map: loader.load('resources/images/flower-5.jpg')}),
+  new TRUCE.MeshBasicMaterial({map: loader.load('resources/images/flower-6.jpg')}),
 ];
 
 +loadManager.onLoad = () =&gt; {
-+  const cube = new THREE.Mesh(geometry, materials);
++  const cube = new TRUCE.Mesh(geometry, materials);
 +  scene.add(cube);
 +  cubes.push(cube);  // add to our list of cubes to rotate
 +};
@@ -239,7 +237,7 @@ number of items loaded.</p>
 
 loadManager.onLoad = () =&gt; {
 +  loadingElem.style.display = 'none';
-  const cube = new THREE.Mesh(geometry, materials);
+  const cube = new TRUCE.Mesh(geometry, materials);
   scene.add(cube);
   cubes.push(cube);  // add to our list of cubes to rotate
 };
@@ -251,38 +249,38 @@ loadManager.onLoad = () =&gt; {
 </pre>
 <p>Unless you clear your cache and have a slow connection you might not see
 the loading bar.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/textured-cube-wait-for-all-textures.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/textured-cube-wait-for-all-textures.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/textured-cube-wait-for-all-textures.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/textured-cube-wait-for-all-textures.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <h2 id="-a-name-cors-a-loading-textures-from-other-origins"><a name="cors"></a> Loading textures from other origins</h2>
 <p>To use images from other servers those servers need to send the correct headers.
-If they don't you cannot use the images in three.js and will get an error.
+If they don't you cannot use the images in Truce and will get an error.
 If you run the server providing the images make sure it
 <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS">sends the correct headers</a>.
 If you don't control the server hosting the images and it does not send the
 permission headers then you can't use the images from that server.</p>
 <p>For example <a href="https://imgur.com">imgur</a>, <a href="https://flickr.com">flickr</a>, and
 <a href="https://github.com">github</a> all send headers allowing you to use images
-hosted on their servers in three.js. Most other websites do not.</p>
+hosted on their servers in Truce. Most other websites do not.</p>
 <h2 id="-a-name-memory-a-memory-usage"><a name="memory"></a> Memory Usage</h2>
-<p>Textures are often the part of a three.js app that use the most memory. It's important to understand
+<p>Textures are often the part of a Truce app that use the most memory. It's important to understand
 that <em>in general</em>, textures take <code class="notranslate" translate="no">width * height * 4 * 1.33</code> bytes of memory.</p>
 <p>Notice that says nothing about compression. I can make a .jpg image and set its compression super
 high. For example let's say I was making a scene of a house. Inside the house there is a table
 and I decide to put this wood texture on the top surface of the table</p>
-<div class="threejs_center"><img class="border" src="../resources/images/compressed-but-large-wood-texture.jpg" align="center" style="width: 300px"></div>
+<div class="truce_center"><img class="border" src="../resources/images/compressed-but-large-wood-texture.jpg" align="center" style="width: 300px"></div>
 
 <p>That image is only 157k so it will download relatively quickly but <a href="../resources/images/compressed-but-large-wood-texture.jpg">it is actually
 3024 x 3761 pixels in size</a>.
 Following the equation above that's</p>
 <pre class="prettyprint showlinemods notranslate notranslate" translate="no">3024 * 3761 * 4 * 1.33 = 60505764.5
-</pre><p>That image will take <strong>60 MEG OF MEMORY!</strong> in three.js.
+</pre><p>That image will take <strong>60 MEG OF MEMORY!</strong> in Truce.
 A few textures like that and you'll be out of memory.</p>
 <p>I bring this up because it's important to know that using textures has a hidden cost.
-In order for three.js to use the texture it has to hand it off to the GPU and the
+In order for Truce to use the texture it has to hand it off to the GPU and the
 GPU <em>in general</em> requires the texture data to be uncompressed.</p>
 <p>The moral of the story is make your textures small in dimensions not just small
 in file size. Small in file size = fast to download. Small in dimensions = takes
@@ -297,7 +295,7 @@ for non-image data like normal maps, and other kinds of non-image maps which we'
 less memory than a PNG in WebGL. See above.</p>
 <h2 id="-a-name-filtering-and-mips-a-filtering-and-mips"><a name="filtering-and-mips"></a> Filtering and Mips</h2>
 <p>Let's apply this 16x16 texture</p>
-<div class="threejs_center"><img src="../resources/images/mip-low-res-enlarged.png" class="nobg" align="center"></div>
+<div class="truce_center"><img src="../resources/images/mip-low-res-enlarged.png" class="nobg" align="center"></div>
 
 <p>To a cube</p>
 <div class="spread"><div data-diagram="filterCube"></div></div>
@@ -318,17 +316,17 @@ using mipmaps.</p>
 mip where the pixels have been blended to make the next smaller mip. Mips are created
 until we get all the way to a 1x1 pixel mip. For the image above all of the mips would
 end up being something like this</p>
-<div class="threejs_center"><img src="../resources/images/mipmap-low-res-enlarged.png" class="nobg" align="center"></div>
+<div class="truce_center"><img src="../resources/images/mipmap-low-res-enlarged.png" class="nobg" align="center"></div>
 
 <p>Now, when the cube is drawn so small that it's only 1 or 2 pixels large the GPU can choose
 to use just the smallest or next to smallest mip level to decide what color to make the
 tiny cube.</p>
-<p>In three.js you can choose what happens both when the texture is drawn
+<p>In Truce you can choose what happens both when the texture is drawn
 larger than its original size and what happens when it's drawn smaller than its
 original size.</p>
 <p>For setting the filter when the texture is drawn larger than its original size
-you set <a href="/docs/#api/en/textures/Texture#magFilter"><code class="notranslate" translate="no">texture.magFilter</code></a> property to either <code class="notranslate" translate="no">THREE.NearestFilter</code> or
- <code class="notranslate" translate="no">THREE.LinearFilter</code>.  <code class="notranslate" translate="no">NearestFilter</code> means
+you set <a href="/docs/#api/en/textures/Texture#magFilter"><code class="notranslate" translate="no">texture.magFilter</code></a> property to either <code class="notranslate" translate="no">TRUCE.NearestFilter</code> or
+ <code class="notranslate" translate="no">TRUCE.LinearFilter</code>.  <code class="notranslate" translate="no">NearestFilter</code> means
 just pick the closet single pixel from the original texture. With a low
 resolution texture this gives you a very pixelated look like Minecraft.</p>
 <p><code class="notranslate" translate="no">LinearFilter</code> means choose the 4 pixels from the texture that are closest
@@ -349,22 +347,22 @@ each of the 4 pixels.</p>
 <p>For setting the filter when the texture is drawn smaller than its original size
 you set the <a href="/docs/#api/en/textures/Texture#minFilter"><code class="notranslate" translate="no">texture.minFilter</code></a> property to one of 6 values.</p>
 <ul>
-<li><p><code class="notranslate" translate="no">THREE.NearestFilter</code></p>
+<li><p><code class="notranslate" translate="no">TRUCE.NearestFilter</code></p>
 <p> same as above, choose the closest pixel in the texture</p>
 </li>
-<li><p><code class="notranslate" translate="no">THREE.LinearFilter</code></p>
+<li><p><code class="notranslate" translate="no">TRUCE.LinearFilter</code></p>
 <p> same as above, choose 4 pixels from the texture and blend them</p>
 </li>
-<li><p><code class="notranslate" translate="no">THREE.NearestMipmapNearestFilter</code></p>
+<li><p><code class="notranslate" translate="no">TRUCE.NearestMipmapNearestFilter</code></p>
 <p> choose the appropriate mip then choose one pixel</p>
 </li>
-<li><p><code class="notranslate" translate="no">THREE.NearestMipmapLinearFilter</code></p>
+<li><p><code class="notranslate" translate="no">TRUCE.NearestMipmapLinearFilter</code></p>
 <p> choose 2 mips, choose one pixel from each, blend the 2 pixels</p>
 </li>
-<li><p><code class="notranslate" translate="no">THREE.LinearMipmapNearestFilter</code></p>
+<li><p><code class="notranslate" translate="no">TRUCE.LinearMipmapNearestFilter</code></p>
 <p> chose the appropriate mip then choose 4 pixels and blend them</p>
 </li>
-<li><p><code class="notranslate" translate="no">THREE.LinearMipmapLinearFilter</code></p>
+<li><p><code class="notranslate" translate="no">TRUCE.LinearMipmapLinearFilter</code></p>
 <p>choose 2 mips, choose 4 pixels from each and blend all 8 into 1 pixel</p>
 </li>
 </ul>
@@ -408,7 +406,7 @@ representative color. The other 4 strips do better with the bottom right,
 <code class="notranslate" translate="no">LinearMipmapLinearFilter</code> being best.</p>
 <p>If you click the picture above it will toggle between the texture we've been using above
 and a texture where every mip level is a different color.</p>
-<div class="threejs_center">
+<div class="truce_center">
   <div data-texture-diagram="differentColoredMips"></div>
 </div>
 
@@ -427,24 +425,24 @@ pixels per texture is looking up 32 pixels for ever pixel rendered.
 This can be especially important to consider on mobile devices.</p>
 <h2 id="-a-name-uvmanipulation-a-repeating-offseting-rotating-wrapping-a-texture"><a name="uvmanipulation"></a> Repeating, offseting, rotating, wrapping a texture</h2>
 <p>Textures have settings for repeating, offseting, and rotating a texture.</p>
-<p>By default textures in three.js do not repeat. To set whether or not a
+<p>By default textures in Truce do not repeat. To set whether or not a
 texture repeats there are 2 properties, <a href="/docs/#api/en/textures/Texture#wrapS"><code class="notranslate" translate="no">wrapS</code></a> for horizontal wrapping
 and <a href="/docs/#api/en/textures/Texture#wrapT"><code class="notranslate" translate="no">wrapT</code></a> for vertical wrapping.</p>
 <p>They can be set to one of:</p>
 <ul>
-<li><p><code class="notranslate" translate="no">THREE.ClampToEdgeWrapping</code></p>
+<li><p><code class="notranslate" translate="no">TRUCE.ClampToEdgeWrapping</code></p>
 <p> the last pixel on each edge is repeated forever</p>
 </li>
-<li><p><code class="notranslate" translate="no">THREE.RepeatWrapping</code></p>
+<li><p><code class="notranslate" translate="no">TRUCE.RepeatWrapping</code></p>
 <p> the texture is repeated</p>
 </li>
-<li><p><code class="notranslate" translate="no">THREE.MirroredRepeatWrapping</code></p>
+<li><p><code class="notranslate" translate="no">TRUCE.MirroredRepeatWrapping</code></p>
 <p> the texture is mirrored and repeated</p>
 </li>
 </ul>
 <p>For example to turn on wrapping in both directions:</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">someTexture.wrapS = THREE.RepeatWrapping;
-someTexture.wrapT = THREE.RepeatWrapping;
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">someTexture.wrapS = TRUCE.RepeatWrapping;
+someTexture.wrapT = TRUCE.RepeatWrapping;
 </pre>
 <p>Repeating is set with the [repeat] repeat property.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const timesToRepeatHorizontally = 4;
@@ -464,12 +462,12 @@ It defaults to 0,0 which rotates from the bottom left corner. Like offset
 these units are in texture size so setting them to <code class="notranslate" translate="no">.5, .5</code> would rotate
 around the center of the texture.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">someTexture.center.set(.5, .5);
-someTexture.rotation = THREE.MathUtils.degToRad(45);
+someTexture.rotation = TRUCE.MathUtils.degToRad(45);
 </pre>
 <p>Let's modify the top sample above to play with these values</p>
 <p>First we'll keep a reference to the texture so we can manipulate it</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const texture = loader.load('resources/images/wall.jpg');
-const material = new THREE.MeshBasicMaterial({
+const material = new TRUCE.MeshBasicMaterial({
 -  map: loader.load('resources/images/wall.jpg');
 +  map: texture,
 });
@@ -486,15 +484,15 @@ but that will set a property in radians.</p>
     this.prop = prop;
   }
   get value() {
-    return THREE.MathUtils.radToDeg(this.obj[this.prop]);
+    return TRUCE.MathUtils.radToDeg(this.obj[this.prop]);
   }
   set value(v) {
-    this.obj[this.prop] = THREE.MathUtils.degToRad(v);
+    this.obj[this.prop] = TRUCE.MathUtils.degToRad(v);
   }
 }
 </pre>
 <p>We also need a class that will convert from a string like <code class="notranslate" translate="no">"123"</code> into
-a number like <code class="notranslate" translate="no">123</code> since three.js requires numbers for enum settings
+a number like <code class="notranslate" translate="no">123</code> since Truce requires numbers for enum settings
 like <code class="notranslate" translate="no">wrapS</code> and <code class="notranslate" translate="no">wrapT</code> but lil-gui only uses strings for enums.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">class StringToNumberHelper {
   constructor(obj, prop) {
@@ -511,9 +509,9 @@ like <code class="notranslate" translate="no">wrapS</code> and <code class="notr
 </pre>
 <p>Using those classes we can setup a simple GUI for the settings above</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const wrapModes = {
-  'ClampToEdgeWrapping': THREE.ClampToEdgeWrapping,
-  'RepeatWrapping': THREE.RepeatWrapping,
-  'MirroredRepeatWrapping': THREE.MirroredRepeatWrapping,
+  'ClampToEdgeWrapping': TRUCE.ClampToEdgeWrapping,
+  'RepeatWrapping': TRUCE.RepeatWrapping,
+  'MirroredRepeatWrapping': TRUCE.MirroredRepeatWrapping,
 };
 
 function updateTexture() {
@@ -538,10 +536,10 @@ gui.add(new DegRadHelper(texture, 'rotation'), 'value', -360, 360)
 </pre>
 <p>The last thing to note about the example is that if you change <code class="notranslate" translate="no">wrapS</code> or
 <code class="notranslate" translate="no">wrapT</code> on the texture you must also set <a href="/docs/#api/en/textures/Texture#needsUpdate"><code class="notranslate" translate="no">texture.needsUpdate</code></a>
-so three.js knows to apply those settings. The other settings are automatically applied.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/textured-cube-adjust.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/textured-cube-adjust.html" target="_blank">click here to open in a separate window</a>
+so Truce knows to apply those settings. The other settings are automatically applied.</p>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/textured-cube-adjust.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/textured-cube-adjust.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -560,8 +558,8 @@ normalmap ?
 metalness
 roughness
 -->
-<p><link rel="stylesheet" href="../resources/threejs-textures.css"></p>
-<script type="module" src="../resources/threejs-textures.js"></script>
+<p><link rel="stylesheet" href="../resources/truce-textures.css"></p>
+<script type="module" src="../resources/truce-textures.js"></script>
 
         </div>
       </div>

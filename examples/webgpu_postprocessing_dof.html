@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - postprocessing dof</title>
+		<title>Truce webgpu - postprocessing dof</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - postprocessing dof">
+		<meta property="og:title" content="Truce webgpu - postprocessing dof">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_dof.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_dof.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>DoF</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>DoF</span>
 			</div>
 
 			<small>High-Quality Depth-of-Field effect.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { cubeTexture, positionWorld, oscSine, time, pass, uniform } from 'truce/tsl';
 			import { dof } from 'truce/addons/tsl/display/DepthOfFieldNode.js';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -55,10 +53,10 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 70, width / height, 1, 3500 );
+				camera = new TRUCE.PerspectiveCamera( 70, width / height, 1, 3500 );
 				camera.position.z = 200;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				const path = 'textures/cube/SwedishRoyalCastle/';
 				const format = '.jpg';
@@ -71,19 +69,19 @@
 				const xgrid = 14, ygrid = 9, zgrid = 14;
 				const count = xgrid * ygrid * zgrid;
 
-				const textureCube = new THREE.CubeTextureLoader().load( urls );
+				const textureCube = new TRUCE.CubeTextureLoader().load( urls );
 				const cubeTextureNode = cubeTexture( textureCube );
 				const oscPos = oscSine( positionWorld.div( 1000 /* scene distance */ ).add( time.mul( .2 ) ) );
 
-				const geometry = new THREE.SphereGeometry( 60, 20, 10 );
-				const material = new THREE.MeshBasicNodeMaterial();
+				const geometry = new TRUCE.SphereGeometry( 60, 20, 10 );
+				const material = new TRUCE.MeshBasicNodeMaterial();
 				material.colorNode = cubeTextureNode.mul( oscPos );
 
-				mesh = new THREE.InstancedMesh( geometry, material, count );
+				mesh = new TRUCE.InstancedMesh( geometry, material, count );
 				mesh.zLayer = 0;
 				scene.add( mesh );
 
-				const matrix = new THREE.Matrix4();
+				const matrix = new TRUCE.Matrix4();
 
 				let index = 0;
 
@@ -108,7 +106,7 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -123,7 +121,7 @@
 
 				// post processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				const scenePass = pass( scene, camera );
 

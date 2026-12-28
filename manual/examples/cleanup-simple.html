@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Cleanup</title>
+    <title>Truce - Cleanup</title>
     <style>
     html, body {
         height: 100%;
@@ -28,13 +28,13 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 class ResourceTracker {
 
@@ -45,7 +45,7 @@ class ResourceTracker {
 	}
 	track( resource ) {
 
-		if ( resource.dispose || resource instanceof THREE.Object3D ) {
+		if ( resource.dispose || resource instanceof TRUCE.Object3D ) {
 
 			this.resources.add( resource );
 
@@ -63,7 +63,7 @@ class ResourceTracker {
 
 		for ( const resource of this.resources ) {
 
-			if ( resource instanceof THREE.Object3D ) {
+			if ( resource instanceof TRUCE.Object3D ) {
 
 				if ( resource.parent ) {
 
@@ -90,16 +90,16 @@ class ResourceTracker {
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 75;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 5;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 2;
 
-	const scene = new THREE.Scene();
+	const scene = new TRUCE.Scene();
 	const cubes = []; // an array we can use to rotate the cubes
 
 	function addStuffToScene() {
@@ -110,16 +110,16 @@ function main() {
 		const boxWidth = 1;
 		const boxHeight = 1;
 		const boxDepth = 1;
-		const geometry = track( new THREE.BoxGeometry( boxWidth, boxHeight, boxDepth ) );
+		const geometry = track( new TRUCE.BoxGeometry( boxWidth, boxHeight, boxDepth ) );
 
-		const loader = new THREE.TextureLoader();
+		const loader = new TRUCE.TextureLoader();
 		const texture = loader.load( 'resources/images/wall.jpg' );
-		texture.colorSpace = THREE.SRGBColorSpace;
+		texture.colorSpace = TRUCE.SRGBColorSpace;
 
-		const material = track( new THREE.MeshBasicMaterial( {
+		const material = track( new TRUCE.MeshBasicMaterial( {
 			map: track( texture ),
 		} ) );
-		const cube = track( new THREE.Mesh( geometry, material ) );
+		const cube = track( new TRUCE.Mesh( geometry, material ) );
 		scene.add( cube );
 		cubes.push( cube ); // add to our list of cubes to rotate
 		return resTracker;

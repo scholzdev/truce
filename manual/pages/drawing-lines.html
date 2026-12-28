@@ -3,9 +3,7 @@
     <title>Drawing Lines</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Drawing Lines">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Drawing Lines">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -34,20 +32,20 @@
     
           <p>Here is the code that we will use:</p>
 <pre class="prettyprint notranslate lang-js" translate="no">
-const renderer = new THREE.WebGLRenderer();
+const renderer = new TRUCE.WebGLRenderer();
 renderer.setSize( window.innerWidth, window.innerHeight );
 document.body.appendChild( renderer.domElement );
 
-const camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 500 );
+const camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 500 );
 camera.position.set( 0, 0, 100 );
 camera.lookAt( 0, 0, 0 );
 
-const scene = new THREE.Scene();
+const scene = new TRUCE.Scene();
 </pre>
           <p>Next thing we will do is define a material. For lines we have to use `LineBasicMaterial` or `LineDashedMaterial`.</p>
 <pre class="prettyprint notranslate lang-js" translate="no">
 //create a blue LineBasicMaterial
-const material = new THREE.LineBasicMaterial( { color: 0x0000ff } );
+const material = new TRUCE.LineBasicMaterial( { color: 0x0000ff } );
 </pre>
     
           <p>
@@ -56,18 +54,18 @@ const material = new THREE.LineBasicMaterial( { color: 0x0000ff } );
     
 <pre class="prettyprint notranslate lang-js" translate="no">
 const points = [];
-points.push( new THREE.Vector3( - 10, 0, 0 ) );
-points.push( new THREE.Vector3( 0, 10, 0 ) );
-points.push( new THREE.Vector3( 10, 0, 0 ) );
+points.push( new TRUCE.Vector3( - 10, 0, 0 ) );
+points.push( new TRUCE.Vector3( 0, 10, 0 ) );
+points.push( new TRUCE.Vector3( 10, 0, 0 ) );
 
-const geometry = new THREE.BufferGeometry().setFromPoints( points );
+const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
 </pre>
     
           <p>Note that lines are drawn between each consecutive pair of vertices, but not between the first and last (the line is not closed.)</p>
     
           <p>Now that we have points for two lines and a material, we can put them together to form a line.</p>
 <pre class="prettyprint notranslate lang-js" translate="no">
-const line = new THREE.Line( geometry, material );
+const line = new TRUCE.Line( geometry, material );
 </pre>
           <p>All that's left is to add it to the scene and call `renderer.render()`.</p>
     

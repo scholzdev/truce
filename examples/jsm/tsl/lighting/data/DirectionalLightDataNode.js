@@ -6,7 +6,7 @@ const _targetPosition = /*@__PURE__*/ new Vector3();
 
 const warn = ( message ) => {
 
-	console.warn( `THREE.DirectionalLightDataNode: ${ message }` );
+	console.warn( `TRUCE.DirectionalLightDataNode: ${ message }` );
 
 };
 

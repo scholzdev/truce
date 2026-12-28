@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - transform controls</title>
+		<title>Truce webgl - transform controls</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - transform controls">
+		<meta property="og:title" content="Truce webgl - transform controls">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/misc_controls_transform.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/misc_controls_transform.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
@@ -23,7 +21,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -31,7 +29,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { TransformControls } from 'truce/addons/controls/TransformControls.js';
@@ -44,7 +42,7 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
@@ -53,28 +51,28 @@
 
 				const frustumSize = 5;
 
-				cameraPersp = new THREE.PerspectiveCamera( 50, aspect, 0.1, 100 );
-				cameraOrtho = new THREE.OrthographicCamera( - frustumSize * aspect, frustumSize * aspect, frustumSize, - frustumSize, 0.1, 100 );
+				cameraPersp = new TRUCE.PerspectiveCamera( 50, aspect, 0.1, 100 );
+				cameraOrtho = new TRUCE.OrthographicCamera( - frustumSize * aspect, frustumSize * aspect, frustumSize, - frustumSize, 0.1, 100 );
 				currentCamera = cameraPersp;
 
 				currentCamera.position.set( 5, 2.5, 5 );
 
-				scene = new THREE.Scene();
-				scene.add( new THREE.GridHelper( 5, 10, 0x888888, 0x444444 ) );
+				scene = new TRUCE.Scene();
+				scene.add( new TRUCE.GridHelper( 5, 10, 0x888888, 0x444444 ) );
 
-				const ambientLight = new THREE.AmbientLight( 0xffffff );
+				const ambientLight = new TRUCE.AmbientLight( 0xffffff );
 				scene.add( ambientLight );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 4 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 4 );
 				light.position.set( 1, 1, 1 );
 				scene.add( light );
 
-				const texture = new THREE.TextureLoader().load( 'textures/crate.gif', render );
-				texture.colorSpace = THREE.SRGBColorSpace;
+				const texture = new TRUCE.TextureLoader().load( 'textures/crate.gif', render );
+				texture.colorSpace = TRUCE.SRGBColorSpace;
 				texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
-				const geometry = new THREE.BoxGeometry();
-				const material = new THREE.MeshLambertMaterial( { map: texture } );
+				const geometry = new TRUCE.BoxGeometry();
+				const material = new TRUCE.MeshLambertMaterial( { map: texture } );
 
 				orbit = new OrbitControls( currentCamera, renderer.domElement );
 				orbit.update();
@@ -88,7 +86,7 @@
 
 				} );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				scene.add( mesh );
 
 				control.attach( mesh );
@@ -108,7 +106,7 @@
 
 						case 'Shift':
 							control.setTranslationSnap( 1 );
-							control.setRotationSnap( THREE.MathUtils.degToRad( 15 ) );
+							control.setRotationSnap( TRUCE.MathUtils.degToRad( 15 ) );
 							control.setScaleSnap( 0.25 );
 							break;
 

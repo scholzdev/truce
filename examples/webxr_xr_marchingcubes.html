@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js xr - marching cubes</title>
+		<title>Truce xr - marching cubes</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js xr - marching cubes">
+		<meta property="og:title" content="Truce xr - marching cubes">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webxr_xr_marchingcubes.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webxr_xr_marchingcubes.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> xr - marching cubes
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> xr - marching cubes
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { MarchingCubes } from 'truce/addons/objects/MarchingCubes.js';
 			import { XRButton } from 'truce/addons/webxr/XRButton.js';
@@ -41,7 +39,7 @@
 			let points = [];
 			let needsUpdate = true;
 
-			const _position = new THREE.Vector3();
+			const _position = new TRUCE.Vector3();
 
 			init();
 			initBlob();
@@ -51,28 +49,28 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x222222 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x222222 );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 50 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 50 );
 				camera.position.set( 0, 1.6, 3 );
 
 				controls = new OrbitControls( camera, container );
 				controls.target.set( 0, 1.6, 0 );
 				controls.update();
 
-				const grid = new THREE.GridHelper( 4, 1, 0x111111, 0x111111 );
+				const grid = new TRUCE.GridHelper( 4, 1, 0x111111, 0x111111 );
 				scene.add( grid );
 
-				scene.add( new THREE.HemisphereLight( 0x888877, 0x777788, 3 ) );
+				scene.add( new TRUCE.HemisphereLight( 0x888877, 0x777788, 3 ) );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				light.position.set( 0, 6, 0 );
 				scene.add( light );
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -111,11 +109,11 @@
 
 				//
 
-				const pivot = new THREE.Mesh( new THREE.IcosahedronGeometry( 0.01, 3 ) );
+				const pivot = new TRUCE.Mesh( new TRUCE.IcosahedronGeometry( 0.01, 3 ) );
 				pivot.name = 'pivot';
 				pivot.position.z = - 0.05;
 
-				const group = new THREE.Group();
+				const group = new TRUCE.Group();
 				group.add( pivot );
 
 				controller1.add( group.clone() );
@@ -138,10 +136,10 @@
 					path + 'pz' + format, path + 'nz' + format
 				];
 
-				const reflectionCube = new THREE.CubeTextureLoader().load( urls );
+				const reflectionCube = new TRUCE.CubeTextureLoader().load( urls );
 				*/
 
-				const material = new THREE.MeshStandardMaterial( {
+				const material = new TRUCE.MeshStandardMaterial( {
 					color: 0xffffff,
 					// envMap: reflectionCube,
 					roughness: 0.9,
@@ -160,8 +158,8 @@
 			function initPoints() {
 
 				points = [
-					{ position: new THREE.Vector3(), strength: 0.04, subtract: 10 },
-					{ position: new THREE.Vector3(), strength: - 0.08, subtract: 10 }
+					{ position: new TRUCE.Vector3(), strength: 0.04, subtract: 10 },
+					{ position: new TRUCE.Vector3(), strength: - 0.08, subtract: 10 }
 				];
 
 			}

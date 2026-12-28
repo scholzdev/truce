@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Lights - Hemisphere</title>
+    <title>Truce - Lights - Hemisphere</title>
     <style>
     html, body {
         margin: 0;
@@ -23,55 +23,55 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 45;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 100;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( 0, 10, 20 );
 
 	const controls = new OrbitControls( camera, canvas );
 	controls.target.set( 0, 5, 0 );
 	controls.update();
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'black' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'black' );
 
 	{
 
 		const planeSize = 40;
 
-		const loader = new THREE.TextureLoader();
+		const loader = new TRUCE.TextureLoader();
 		const texture = loader.load( 'resources/images/checker.png' );
-		texture.wrapS = THREE.RepeatWrapping;
-		texture.wrapT = THREE.RepeatWrapping;
-		texture.magFilter = THREE.NearestFilter;
-		texture.colorSpace = THREE.SRGBColorSpace;
+		texture.wrapS = TRUCE.RepeatWrapping;
+		texture.wrapT = TRUCE.RepeatWrapping;
+		texture.magFilter = TRUCE.NearestFilter;
+		texture.colorSpace = TRUCE.SRGBColorSpace;
 		const repeats = planeSize / 2;
 		texture.repeat.set( repeats, repeats );
 
-		const planeGeo = new THREE.PlaneGeometry( planeSize, planeSize );
-		const planeMat = new THREE.MeshPhongMaterial( {
+		const planeGeo = new TRUCE.PlaneGeometry( planeSize, planeSize );
+		const planeMat = new TRUCE.MeshPhongMaterial( {
 			map: texture,
-			side: THREE.DoubleSide,
+			side: TRUCE.DoubleSide,
 		} );
-		const mesh = new THREE.Mesh( planeGeo, planeMat );
+		const mesh = new TRUCE.Mesh( planeGeo, planeMat );
 		mesh.rotation.x = Math.PI * - .5;
 		scene.add( mesh );
 
@@ -80,9 +80,9 @@ function main() {
 	{
 
 		const cubeSize = 4;
-		const cubeGeo = new THREE.BoxGeometry( cubeSize, cubeSize, cubeSize );
-		const cubeMat = new THREE.MeshPhongMaterial( { color: '#8AC' } );
-		const mesh = new THREE.Mesh( cubeGeo, cubeMat );
+		const cubeGeo = new TRUCE.BoxGeometry( cubeSize, cubeSize, cubeSize );
+		const cubeMat = new TRUCE.MeshPhongMaterial( { color: '#8AC' } );
+		const mesh = new TRUCE.Mesh( cubeGeo, cubeMat );
 		mesh.position.set( cubeSize + 1, cubeSize / 2, 0 );
 		scene.add( mesh );
 
@@ -93,9 +93,9 @@ function main() {
 		const sphereRadius = 3;
 		const sphereWidthDivisions = 32;
 		const sphereHeightDivisions = 16;
-		const sphereGeo = new THREE.SphereGeometry( sphereRadius, sphereWidthDivisions, sphereHeightDivisions );
-		const sphereMat = new THREE.MeshPhongMaterial( { color: '#CA8' } );
-		const mesh = new THREE.Mesh( sphereGeo, sphereMat );
+		const sphereGeo = new TRUCE.SphereGeometry( sphereRadius, sphereWidthDivisions, sphereHeightDivisions );
+		const sphereMat = new TRUCE.MeshPhongMaterial( { color: '#CA8' } );
+		const mesh = new TRUCE.Mesh( sphereGeo, sphereMat );
 		mesh.position.set( - sphereRadius - 1, sphereRadius + 2, 0 );
 		scene.add( mesh );
 
@@ -127,7 +127,7 @@ function main() {
 		const skyColor = 0xB1E1FF; // light blue
 		const groundColor = 0xB97A20; // brownish orange
 		const intensity = 1;
-		const light = new THREE.HemisphereLight( skyColor, groundColor, intensity );
+		const light = new TRUCE.HemisphereLight( skyColor, groundColor, intensity );
 		scene.add( light );
 
 		const gui = new GUI();

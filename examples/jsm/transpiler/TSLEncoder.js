@@ -97,19 +97,19 @@ class TSLEncoder {
 
 				this.addImport( 'texture' );
 
-				code += 'texture( /* <THREE.Texture> */ )';
+				code += 'texture( /* <TRUCE.Texture> */ )';
 
 			} else if ( node.type === 'cubeTexture' ) {
 
 				this.addImport( 'cubeTexture' );
 
-				code += 'cubeTexture( /* <THREE.CubeTexture> */ )';
+				code += 'cubeTexture( /* <TRUCE.CubeTexture> */ )';
 
 			} else if ( node.type === 'texture3D' ) {
 
 				this.addImport( 'texture3D' );
 
-				code += 'texture3D( /* <THREE.Data3DTexture> */ )';
+				code += 'texture3D( /* <TRUCE.Data3DTexture> */ )';
 
 			} else {
 
@@ -372,7 +372,7 @@ class TSLEncoder {
 
 		} else {
 
-			throw new Error( 'THREE.TSLEncoder: Unknown AST node type "' + node.constructor.name + '"' );
+			throw new Error( 'TRUCE.TSLEncoder: Unknown AST node type "' + node.constructor.name + '"' );
 
 		}
 
@@ -1028,7 +1028,7 @@ ${ this.tab }}`;
 		const imports = [ ...this.imports ];
 		const exports = [ ...this.global ];
 
-		let header = '// Three.js Transpiler r' + REVISION + '\n\n';
+		let header = '// Truce Transpiler r' + REVISION + '\n\n';
 		let footer = '';
 
 		if ( this.iife ) {

@@ -250,7 +250,7 @@ class WebGLAttributeUtils {
 
 		} else {
 
-			throw new Error( 'THREE.WebGLBackend: Unsupported buffer data format: ' + array );
+			throw new Error( 'TRUCE.WebGLBackend: Unsupported buffer data format: ' + array );
 
 		}
 
@@ -422,7 +422,7 @@ class WebGLAttributeUtils {
 
 			if ( target._mapped === true ) {
 
-				throw new Error( 'THREE.WebGPURenderer: ReadbackBuffer must be released before being used again.' );
+				throw new Error( 'TRUCE.WebGPURenderer: ReadbackBuffer must be released before being used again.' );
 
 			}
 

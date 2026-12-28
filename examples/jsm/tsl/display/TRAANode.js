@@ -21,7 +21,7 @@ let _rendererState;
  * Note: MSAA must be disabled when TRAA is in use.
  *
  * @augments Node
- * @three_import import { traa } from 'truce/addons/tsl/display/TRAANode.js';
+ * @truce_import import { traa } from 'truce/addons/tsl/display/TRAANode.js';
  */
 class TRAANode extends Node {
 

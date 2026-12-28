@@ -172,7 +172,7 @@ class WebGLTextureUtils {
 
 			if ( gl[ internalFormatName ] !== undefined ) return gl[ internalFormatName ];
 
-			throw new Error( `THREE.WebGLBackend: WebGL 2 has no internal format "${ internalFormatName }".` );
+			throw new Error( `TRUCE.WebGLBackend: WebGL 2 has no internal format "${ internalFormatName }".` );
 
 		}
 
@@ -184,7 +184,7 @@ class WebGLTextureUtils {
 
 			if ( ! extTextureNorm16 && ( glType === gl.SHORT || glType === gl.UNSIGNED_SHORT ) ) {
 
-				throw new Error( 'THREE.WebGLBackend: This device can\'t use textures with 16 bit integers and normalized = true, because it has no EXT_texture_norm16. Use HalfFloatType.' );
+				throw new Error( 'TRUCE.WebGLBackend: This device can\'t use textures with 16 bit integers and normalized = true, because it has no EXT_texture_norm16. Use HalfFloatType.' );
 
 			}
 
@@ -310,7 +310,7 @@ class WebGLTextureUtils {
 
 		if ( internalFormat === glFormat && ( glFormat === null || unsizedFormats.includes( glFormat ) ) ) {
 
-			throw new Error( 'THREE.WebGLBackend: This device has no textures with this format and type. If it is a compressed format, load another file, or use KTX2Loader.' );
+			throw new Error( 'TRUCE.WebGLBackend: This device has no textures with this format and type. If it is a compressed format, load another file, or use KTX2Loader.' );
 
 		}
 
@@ -371,7 +371,7 @@ class WebGLTextureUtils {
 
 			if ( magFilter !== NearestFilter || ( minFilter !== NearestFilter && minFilter !== NearestMipmapNearestFilter ) ) {
 
-				throw new Error( `THREE.WebGLBackend: This device can't filter the texture${ texture.name ? ` "${ texture.name }"` : '' } with 32 bit floats, because it has no OES_texture_float_linear. Use HalfFloatType, or NearestFilter.` );
+				throw new Error( `TRUCE.WebGLBackend: This device can't filter the texture${ texture.name ? ` "${ texture.name }"` : '' } with 32 bit floats, because it has no OES_texture_float_linear. Use HalfFloatType, or NearestFilter.` );
 
 			}
 
@@ -589,7 +589,7 @@ class WebGLTextureUtils {
 
 					} else {
 
-						throw new Error( `THREE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
+						throw new Error( `TRUCE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
 
 					}
 
@@ -637,7 +637,7 @@ class WebGLTextureUtils {
 
 					} else {
 
-						throw new Error( `THREE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
+						throw new Error( `TRUCE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
 
 					}
 
@@ -653,7 +653,7 @@ class WebGLTextureUtils {
 
 					} else {
 
-						throw new Error( `THREE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
+						throw new Error( `TRUCE.WebGLBackend: This device does not support the compressed format of the texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.format }.` );
 
 					}
 
@@ -778,7 +778,7 @@ class WebGLTextureUtils {
 
 			} else {
 
-				throw new Error( 'THREE.WebGLBackend: This browser can\'t draw HTML elements into a texture, so there is no HTMLTexture.' );
+				throw new Error( 'TRUCE.WebGLBackend: This browser can\'t draw HTML elements into a texture, so there is no HTMLTexture.' );
 
 			}
 
@@ -1444,7 +1444,7 @@ class WebGLTextureUtils {
 		if ( glType === gl.HALF_FLOAT ) return Uint16Array;
 		if ( glType === gl.FLOAT ) return Float32Array;
 
-		throw new Error( `THREE.WebGLTextureUtils: Unsupported WebGL type: ${glType}` );
+		throw new Error( `TRUCE.WebGLTextureUtils: Unsupported WebGL type: ${glType}` );
 
 	}
 

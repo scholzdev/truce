@@ -48,7 +48,7 @@
 		"Prevent the Canvas Being Cleared": "tips#preservedrawingbuffer",
 		"Get Keyboard Input From a Canvas": "tips#tabindex",
 		"Make the Canvas Transparent": "tips#transparent-canvas",
-		"Use three.js as Background in HTML": "tips#html-background"
+		"Use Truce as Background in HTML": "tips#html-background"
 	},
 	"Optimization": {
 		"Optimizing Lots of Objects": "optimize-lots-of-objects",

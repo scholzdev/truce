@@ -15,7 +15,7 @@ let _rendererState;
  *
  * @abstract
  * @augments PassNode
- * @three_import import { StereoCompositePassNode } from 'truce/addons/tsl/display/StereoCompositePassNode.js';
+ * @truce_import import { StereoCompositePassNode } from 'truce/addons/tsl/display/StereoCompositePassNode.js';
  */
 class StereoCompositePassNode extends PassNode {
 

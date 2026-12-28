@@ -34,14 +34,14 @@ const COLOR_SPACE_SVG = SRGBColorSpace;
  * const data = await loader.loadAsync( 'data/svgSample.svg' );
  *
  * const paths = data.paths;
- * const group = new THREE.Group();
+ * const group = new TRUCE.Group();
  *
  * for ( let i = 0; i < paths.length; i ++ ) {
  *
  * 	const path = paths[ i ];
- * 	const material = new THREE.MeshBasicMaterial( {
+ * 	const material = new TRUCE.MeshBasicMaterial( {
  * 		color: path.color,
- * 		side: THREE.DoubleSide,
+ * 		side: TRUCE.DoubleSide,
  * 		depthWrite: false
  * 	} );
  *
@@ -50,8 +50,8 @@ const COLOR_SPACE_SVG = SRGBColorSpace;
  * 	for ( let j = 0; j < shapes.length; j ++ ) {
  *
  * 		const shape = shapes[ j ];
- * 		const geometry = new THREE.ShapeGeometry( shape );
- * 		const mesh = new THREE.Mesh( geometry, material );
+ * 		const geometry = new TRUCE.ShapeGeometry( shape );
+ * 		const mesh = new TRUCE.Mesh( geometry, material );
  * 		group.add( mesh );
  *
  * 	}
@@ -62,7 +62,7 @@ const COLOR_SPACE_SVG = SRGBColorSpace;
  * ```
  *
  * @augments Loader
- * @three_import import { SVGLoader } from 'truce/addons/loaders/SVGLoader.js';
+ * @truce_import import { SVGLoader } from 'truce/addons/loaders/SVGLoader.js';
  */
 class SVGLoader extends Loader {
 
@@ -159,7 +159,7 @@ class SVGLoader extends Loader {
 
 			if ( node.hasAttribute( 'filter' ) ) {
 
-				console.warn( 'THREE.SVGLoader: Filters are not supported.' );
+				console.warn( 'TRUCE.SVGLoader: Filters are not supported.' );
 
 			}
 
@@ -2201,7 +2201,7 @@ class SVGLoader extends Loader {
 
 		if ( GRADIENT_URL_RE.test( style.stroke ) ) {
 
-			console.warn( 'THREE.SVGLoader: Gradient strokes are not supported.' );
+			console.warn( 'TRUCE.SVGLoader: Gradient strokes are not supported.' );
 
 		}
 

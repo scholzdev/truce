@@ -22,11 +22,11 @@ const _errorMap = new WeakMap();
  * Also note that unlike {@link FileLoader}, this loader will only avoid multiple concurrent requests to the same URL if {@link Cache} is enabled.
  *
  * ```js
- * const loader = new THREE.ImageBitmapLoader();
+ * const loader = new TRUCE.ImageBitmapLoader();
  * loader.setOptions( { imageOrientation: 'flipY', premultiplyAlpha: 'none' } ); // set options if needed
  * const imageBitmap = await loader.loadAsync( 'image.png' );
  *
- * const texture = new THREE.Texture( imageBitmap );
+ * const texture = new TRUCE.Texture( imageBitmap );
  * texture.needsUpdate = true;
  * ```
  *

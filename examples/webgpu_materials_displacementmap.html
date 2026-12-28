@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - displacement map</title>
+		<title>Truce webgpu - displacement map</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - displacement map">
+		<meta property="og:title" content="Truce webgpu - displacement map">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_materials_displacementmap.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_materials_displacementmap.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Displacement Map</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Displacement Map</span>
 			</div>
 
 			<small>
@@ -29,9 +27,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -39,7 +37,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
@@ -123,7 +121,7 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setAnimationLoop( animate );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
@@ -132,10 +130,10 @@
 
 				//
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				const aspect = window.innerWidth / window.innerHeight;
-				camera = new THREE.OrthographicCamera( - height * aspect, height * aspect, height, - height, 1, 10000 );
+				camera = new TRUCE.OrthographicCamera( - height * aspect, height * aspect, height, - height, 1, 10000 );
 				camera.position.z = 1500;
 				scene.add( camera );
 
@@ -145,17 +143,17 @@
 
 				// lights
 
-				ambientLight = new THREE.AmbientLight( 0xffffff, settings.ambientIntensity );
+				ambientLight = new TRUCE.AmbientLight( 0xffffff, settings.ambientIntensity );
 				scene.add( ambientLight );
 
-				pointLight = new THREE.PointLight( 0xff0000, 1.5, 0, 0 );
+				pointLight = new TRUCE.PointLight( 0xff0000, 1.5, 0, 0 );
 				pointLight.position.z = 2500;
 				scene.add( pointLight );
 
-				const pointLight2 = new THREE.PointLight( 0xff6666, 3, 0, 0 );
+				const pointLight2 = new TRUCE.PointLight( 0xff6666, 3, 0, 0 );
 				camera.add( pointLight2 );
 
-				const pointLight3 = new THREE.PointLight( 0x0000ff, 1.5, 0, 0 );
+				const pointLight3 = new TRUCE.PointLight( 0x0000ff, 1.5, 0, 0 );
 				pointLight3.position.x = - 1000;
 				pointLight3.position.z = 1000;
 				scene.add( pointLight3 );
@@ -170,25 +168,25 @@
 					path + 'pz' + format, path + 'nz' + format
 				];
 
-				const reflectionCube = new THREE.CubeTextureLoader().load( urls );
+				const reflectionCube = new TRUCE.CubeTextureLoader().load( urls );
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 				const normalMap = textureLoader.load( 'models/obj/ninja/normal.png' );
 				const aoMap = textureLoader.load( 'models/obj/ninja/ao.jpg' );
 				const displacementMap = textureLoader.load( 'models/obj/ninja/displacement.jpg' );
 
 				// material
 
-				material = new THREE.MeshStandardNodeMaterial( {
+				material = new TRUCE.MeshStandardNodeMaterial( {
 
 					color: 0xc1c1c1,
 					roughness: settings.roughness,
 					metalness: settings.metalness,
 
 					normalMap: normalMap,
-					normalScale: new THREE.Vector2( 1, - 1 ), // why does the normal map require negation in this case?
+					normalScale: new TRUCE.Vector2( 1, - 1 ), // why does the normal map require negation in this case?
 
 					aoMap: aoMap,
 					aoMapIntensity: 1,
@@ -200,7 +198,7 @@
 					envMap: reflectionCube,
 					envMapIntensity: settings.envMapIntensity,
 
-					side: THREE.DoubleSide
+					side: TRUCE.DoubleSide
 
 				} );
 
@@ -212,7 +210,7 @@
 					const geometry = group.children[ 0 ].geometry;
 					geometry.center();
 
-					mesh = new THREE.Mesh( geometry, material );
+					mesh = new TRUCE.Mesh( geometry, material );
 					mesh.scale.multiplyScalar( 25 );
 					mesh.zLayer = 0;
 					scene.add( mesh );

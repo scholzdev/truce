@@ -1,4 +1,4 @@
-/* global THREE */ /* assigned at ./app/index.html */
+/* global TRUCE */ /* assigned at ./app/index.html */
 
 const APP = {
 
@@ -6,7 +6,7 @@ const APP = {
 
 		let renderer;
 
-		const loader = new THREE.ObjectLoader();
+		const loader = new TRUCE.ObjectLoader();
 		let camera, scene;
 
 		let events = {};
@@ -41,7 +41,7 @@ const APP = {
 
 			} else {
 
-				renderer = new THREE.WebGLRenderer( { antialias: true, reversedDepthBuffer: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true, reversedDepthBuffer: true } );
 
 			}
 

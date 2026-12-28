@@ -3,7 +3,7 @@ import { Loop, NodeUpdateType, mix, normalWorld, renderGroup, uniform, uniformAr
 
 const warn = ( message ) => {
 
-	console.warn( `THREE.HemisphereLightDataNode: ${ message }` );
+	console.warn( `TRUCE.HemisphereLightDataNode: ${ message }` );
 
 };
 

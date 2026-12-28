@@ -21,12 +21,12 @@ import { unzlibSync } from '../libs/fflate.module.js';
  * const geometry = await loader.loadAsync( 'models/vtk/liver.vtk' );
  * geometry.computeVertexNormals();
  *
- * const mesh = new THREE.Mesh( geometry, new THREE.MeshLambertMaterial() );
+ * const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshLambertMaterial() );
  * scene.add( mesh );
  * ```
  *
  * @augments Loader
- * @three_import import { VTKLoader } from 'truce/addons/loaders/VTKLoader.js';
+ * @truce_import import { VTKLoader } from 'truce/addons/loaders/VTKLoader.js';
  * @deprecated since r184.
  */
 class VTKLoader extends Loader {
@@ -41,7 +41,7 @@ class VTKLoader extends Loader {
 
 		super( manager );
 
-		console.warn( 'THREE.VTKLoader: The loader has been deprecated and will be removed with r194. Export your VTK files to glTF before using them on the web.' ); // @deprecated, r184
+		console.warn( 'TRUCE.VTKLoader: The loader has been deprecated and will be removed with r194. Export your VTK files to glTF before using them on the web.' ); // @deprecated, r184
 
 	}
 

@@ -19,7 +19,7 @@ import { Vector3 } from './Vector3.js';
  * order, while internally they are stored in the {@link Matrix4#elements} array in column-major order.
  * This means that calling:
  * ```js
- * const m = new THREE.Matrix4();
+ * const m = new TRUCE.Matrix4();
  * m.set( 11, 12, 13, 14,
  *        21, 22, 23, 24,
  *        31, 32, 33, 34,
@@ -35,7 +35,7 @@ import { Vector3 } from './Vector3.js';
  * and internally all calculations are performed using column-major ordering.
  * However, as the actual ordering makes no difference mathematically and
  * most people are used to thinking about matrices in row-major order, the
- * three.js documentation shows matrices in row-major order. Just bear in
+ * Truce documentation shows matrices in row-major order. Just bear in
  * mind that if you are reading the source code, you'll have to take the
  * transpose of any matrices outlined here to make sense of the calculations.
  */
@@ -1170,7 +1170,7 @@ class Matrix4 {
 
 			} else {
 
-				throw new Error( 'THREE.Matrix4.makePerspective(): Invalid coordinate system: ' + coordinateSystem );
+				throw new Error( 'TRUCE.Matrix4.makePerspective(): Invalid coordinate system: ' + coordinateSystem );
 
 			}
 
@@ -1230,7 +1230,7 @@ class Matrix4 {
 
 			} else {
 
-				throw new Error( 'THREE.Matrix4.makeOrthographic(): Invalid coordinate system: ' + coordinateSystem );
+				throw new Error( 'TRUCE.Matrix4.makeOrthographic(): Invalid coordinate system: ' + coordinateSystem );
 
 			}
 

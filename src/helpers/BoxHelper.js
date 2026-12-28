@@ -15,9 +15,9 @@ const _box = /*@__PURE__*/ new Box3();
  * so it won't work with sprites.
  *
  * ```js
- * const sphere = new THREE.SphereGeometry();
- * const object = new THREE.Mesh( sphere, new THREE.MeshBasicMaterial( { color: 0xff0000 } ) );
- * const box = new THREE.BoxHelper( object, 0xffff00 );
+ * const sphere = new TRUCE.SphereGeometry();
+ * const object = new TRUCE.Mesh( sphere, new TRUCE.MeshBasicMaterial( { color: 0xff0000 } ) );
+ * const box = new TRUCE.BoxHelper( object, 0xffff00 );
  * scene.add( box );
  * ```
  *

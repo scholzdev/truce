@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - matcap</title>
+		<title>Truce webgl - materials - matcap</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - matcap">
+		<meta property="og:title" content="Truce webgl - materials - matcap">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_matcap.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_matcap.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl materials matcap<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl materials matcap<br />
 			Drag-and-drop JPG, PNG, WebP, AVIF, or EXR MatCap image files<br/>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -47,21 +45,21 @@
 			function init() {
 
 				// renderer
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
 
 				// tone mapping
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 			 	renderer.toneMappingExposure = API.exposure;
 
 
 				// scene
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// camera
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 100 );
 				camera.position.set( 0, 0, 13 );
 
 				// controls
@@ -71,14 +69,14 @@
 				controls.enablePan = false;
 
 				// manager
-				const manager = new THREE.LoadingManager( render );
+				const manager = new TRUCE.LoadingManager( render );
 
 				// matcap
 				const loaderEXR = new EXRLoader( manager );
 				const matcap = loaderEXR.load( 'textures/matcaps/040full.exr' );
 
 				// normalmap
-				const loader = new THREE.TextureLoader( manager );
+				const loader = new TRUCE.TextureLoader( manager );
 
 				const normalmap = loader.load( 'models/gltf/LeePerrySmith/Infinite-Level_02_Tangent_SmoothUV.jpg' );
 
@@ -88,9 +86,9 @@
 					mesh = gltf.scene.children[ 0 ];
 					mesh.position.y = - 0.25;
 
-					mesh.material = new THREE.MeshMatcapMaterial( {
+					mesh.material = new TRUCE.MeshMatcapMaterial( {
 
-						color: new THREE.Color().setHex( API.color ),
+						color: new TRUCE.Color().setHex( API.color ),
 						matcap: matcap,
 						normalMap: normalmap
 
@@ -172,9 +170,9 @@
 
 				function imgCallback( event ) {
 
-					const texture = new THREE.Texture( event.target );
+					const texture = new TRUCE.Texture( event.target );
 
-					texture.colorSpace = THREE.SRGBColorSpace;
+					texture.colorSpace = TRUCE.SRGBColorSpace;
 
 					updateMatcap( texture );
 

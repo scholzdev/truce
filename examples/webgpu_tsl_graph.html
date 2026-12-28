@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - tsl graph</title>
+		<title>Truce webgpu - tsl graph</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - tsl graph">
+		<meta property="og:title" content="Truce webgpu - tsl graph">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_tsl_graph.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_tsl_graph.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			.dg .property-name {
@@ -18,10 +16,10 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>TSL Graph</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>TSL Graph</span>
 			</div>
 
 			<small>
@@ -32,9 +30,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -42,7 +40,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Fn, abs, fract, fwidth, length, max, saturate, smoothstep, vec3, vec4, positionWorld, float } from 'truce/tsl';
 
@@ -65,23 +63,23 @@
 
 				// Create Materials
 
-				const m1 = new THREE.MeshPhysicalNodeMaterial();
+				const m1 = new TRUCE.MeshPhysicalNodeMaterial();
 				m1.userData.graphId = 'mat_1-physical';
 
-				const m2 = new THREE.MeshStandardNodeMaterial();
+				const m2 = new TRUCE.MeshStandardNodeMaterial();
 				m2.userData.graphId = 'mat_2-standard';
 
-				const m3 = new THREE.MeshPhongNodeMaterial();
+				const m3 = new TRUCE.MeshPhongNodeMaterial();
 				m3.userData.graphId = 'mat_3-phong';
 
-				const m4 = new THREE.MeshBasicNodeMaterial();
+				const m4 = new TRUCE.MeshBasicNodeMaterial();
 				m4.userData.graphId = 'mat_4-basic';
 
 				const materials = [ m1, m2, m3, m4 ];
 
 				for ( let i = 0; i < materials.length; i ++ ) {
 
-					createShaderBall( materials[ i ], new THREE.Vector3( ( i & 1 ) * 4 - 2, 0, ( i & 2 ) * 2 - 2 ) );
+					createShaderBall( materials[ i ], new TRUCE.Vector3( ( i & 1 ) * 4 - 2, 0, ( i & 2 ) * 2 - 2 ) );
 
 				}
 
@@ -121,26 +119,26 @@
 
 			async function init() {
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.toneMappingExposure = .9;
 				renderer.inspector = new Inspector();
 				renderer.setAnimationLoop( render );
 				document.body.appendChild( renderer.domElement );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 200 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.25, 200 );
 				camera.position.set( 3, 5, 8 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x444444 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x444444 );
 
 				await renderer.init();
 
 				// Ground plane
 
-				const plane = new THREE.Mesh( new THREE.CircleGeometry( 40 ), createGroudMaterial() );
+				const plane = new TRUCE.Mesh( new TRUCE.CircleGeometry( 40 ), createGroudMaterial() );
 				plane.rotation.x = - Math.PI / 2;
 				plane.renderOrder = - 1;
 				plane.zLayer = 0;
@@ -157,9 +155,9 @@
 				//
 
 				const environment = await new HDRLoader().setPath( 'textures/equirectangular/' ).loadAsync( 'monochrome_studio_02_1k.hdr' );
-				environment.mapping = THREE.EquirectangularReflectionMapping;
+				environment.mapping = TRUCE.EquirectangularReflectionMapping;
 
-				const light = new THREE.DirectionalLight( 0xffffff, 1 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 1 );
 				light.position.set( 1, 1, 1 );
 				scene.add( light );
 
@@ -180,7 +178,7 @@
 
 			}
 
-			async function createShaderBall( material, position = new THREE.Vector3() ) {
+			async function createShaderBall( material, position = new TRUCE.Vector3() ) {
 
 				const model = prefab.clone();
 				model.position.copy( position );
@@ -268,7 +266,7 @@
 
 			function createGroudMaterial() {
 
-				const material = new THREE.MeshBasicNodeMaterial();
+				const material = new TRUCE.MeshBasicNodeMaterial();
 
 				const grid = Fn( ( [ coord, lineWidth = float( 0.01 ), dotSize = float( 0.03 ) ] ) => {
 

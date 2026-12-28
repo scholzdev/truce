@@ -18,7 +18,7 @@ import {
  * When using {@link WebGPURenderer}, use {@link ReflectorNode}.
  *
  * ```js
- * const geometry = new THREE.PlaneGeometry( 100, 100 );
+ * const geometry = new TRUCE.PlaneGeometry( 100, 100 );
  *
  * const reflector = new Reflector( geometry, {
  * 	clipBias: 0.003,
@@ -31,7 +31,7 @@ import {
  * ```
  *
  * @augments Mesh
- * @three_import import { Reflector } from 'truce/addons/objects/Reflector.js';
+ * @truce_import import { Reflector } from 'truce/addons/objects/Reflector.js';
  */
 class Reflector extends Mesh {
 

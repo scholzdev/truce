@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - layers</title>
+		<title>Truce webgpu - layers</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - layers">
+		<meta property="og:title" content="Truce webgpu - layers">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_layers.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_layers.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Layers</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Layers</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
@@ -50,32 +48,32 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.layers.enable( 0 ); // enabled by default
 				camera.layers.enable( 1 );
 				camera.layers.enable( 2 );
 
 				camera.position.z = 10;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				const horizontalEffect = screenUV.x.mix( color( 0xf996ae ), color( 0xf6f0a3 ) );
 				const lightEffect = screenUV.distance( vec2( 0.5, 1.0 ) ).oneMinus().mul( color( 0xd9b6fd ) );
 
 				scene.backgroundNode = horizontalEffect.add( lightEffect );
 
-				const sprite = new THREE.TextureLoader().load( 'textures/sprites/blossom.png' );
-				sprite.colorSpace = THREE.SRGBColorSpace;
+				const sprite = new TRUCE.TextureLoader().load( 'textures/sprites/blossom.png' );
+				sprite.colorSpace = TRUCE.SRGBColorSpace;
 
 				const count = 2500;
 
-				const geometry = new THREE.PlaneGeometry( 0.25, 0.25 );
+				const geometry = new TRUCE.PlaneGeometry( 0.25, 0.25 );
 
 				const colors = [ 0xD70654, 0xFFD95F, 0xB8D576 ];
 
 				for ( let i = 0; i < 3; i ++ ) {
 
-					const particles = new THREE.Mesh( geometry, getMaterial( count, colors[ i ], sprite ) );
+					const particles = new TRUCE.Mesh( geometry, getMaterial( count, colors[ i ], sprite ) );
 					particles.layers.set( i );
 					particles.count = count;
 					particles.zLayer = 0;
@@ -83,7 +81,7 @@
 
 				}
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -133,17 +131,17 @@
 				const directions = [];
 				const timeOffsets = [];
 
-				const v = new THREE.Vector3();
+				const v = new TRUCE.Vector3();
 
 				for ( let i = 0; i < count; i ++ ) {
 
 					positions.push(
-						THREE.MathUtils.randFloat( - 25, - 20 ),
-						THREE.MathUtils.randFloat( - 10, 50 ),
-						THREE.MathUtils.randFloat( - 5, 5 )
+						TRUCE.MathUtils.randFloat( - 25, - 20 ),
+						TRUCE.MathUtils.randFloat( - 10, 50 ),
+						TRUCE.MathUtils.randFloat( - 5, 5 )
 					);
 
-					v.set( THREE.MathUtils.randFloat( 0.7, 0.9 ), THREE.MathUtils.randFloat( - 0.3, - 0.15 ), 0 ).normalize();
+					v.set( TRUCE.MathUtils.randFloat( 0.7, 0.9 ), TRUCE.MathUtils.randFloat( - 0.3, - 0.15 ), 0 ).normalize();
 
 					rotations.push( Math.random(), Math.random(), Math.random() );
 
@@ -153,19 +151,19 @@
 
 				}
 
-				const positionAttribute = new THREE.InstancedBufferAttribute( new Float32Array( positions ), 3 );
-				const rotationAttribute = new THREE.InstancedBufferAttribute( new Float32Array( rotations ), 3 );
-				const directionAttribute = new THREE.InstancedBufferAttribute( new Float32Array( directions ), 3 );
-				const timeAttribute = new THREE.InstancedBufferAttribute( new Float32Array( timeOffsets ), 1 );
+				const positionAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( positions ), 3 );
+				const rotationAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( rotations ), 3 );
+				const directionAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( directions ), 3 );
+				const timeAttribute = new TRUCE.InstancedBufferAttribute( new Float32Array( timeOffsets ), 1 );
 
 				// material
 
-				const material = new THREE.MeshBasicNodeMaterial( {
+				const material = new TRUCE.MeshBasicNodeMaterial( {
 					color: color,
 					map: sprite,
 					alphaMap: sprite,
 					alphaTest: 0.1,
-					side: THREE.DoubleSide,
+					side: TRUCE.DoubleSide,
 					forceSinglePass: true
 				} );
 

@@ -125,7 +125,7 @@ class RenderableSprite {
  * used for rendering with a 2D API. `Projector` is currently used by {@link SVGRenderer}
  * and was previously used by the legacy `CanvasRenderer`.
  *
- * @three_import import { Projector } from 'truce/addons/renderers/Projector.js';
+ * @truce_import import { Projector } from 'truce/addons/renderers/Projector.js';
  */
 class Projector {
 

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - multiple canvas</title>
+		<title>Truce webgpu - multiple canvas</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - multiple canvas">
+		<meta property="og:title" content="Truce webgpu - multiple canvas">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_multiple_canvas.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_multiple_canvas.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 
@@ -57,15 +55,15 @@
 	<body>
 
 		<div id="content">
-			<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - multiple canvas</div>
+			<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - multiple canvas</div>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -73,7 +71,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { color } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -101,17 +99,17 @@
 			function init() {
 
 				const geometries = [
-					new THREE.BoxGeometry( 1, 1, 1 ),
-					new THREE.SphereGeometry( 0.5, 12, 8 ),
-					new THREE.DodecahedronGeometry( 0.5 ),
-					new THREE.CylinderGeometry( 0.5, 0.5, 1, 12 )
+					new TRUCE.BoxGeometry( 1, 1, 1 ),
+					new TRUCE.SphereGeometry( 0.5, 12, 8 ),
+					new TRUCE.DodecahedronGeometry( 0.5 ),
+					new TRUCE.CylinderGeometry( 0.5, 0.5, 1, 12 )
 				];
 
 				const content = document.getElementById( 'content' );
 
 				for ( let i = 0; i < 40; i ++ ) {
 
-					const scene = new THREE.Scene();
+					const scene = new TRUCE.Scene();
 					scene.backgroundNode = color( 0xeeeeee );
 
 					// make a list item
@@ -125,7 +123,7 @@
 					descriptionElement.innerText = 'Scene ' + ( i + 1 );
 					element.appendChild( descriptionElement );
 
-					const canvasTarget = new THREE.CanvasTarget( sceneCanvas );
+					const canvasTarget = new TRUCE.CanvasTarget( sceneCanvas );
 					canvasTarget.setPixelRatio( window.devicePixelRatio );
 					canvasTarget.setSize( 200, 200 );
 
@@ -133,7 +131,7 @@
 					scene.userData.canvasTarget = canvasTarget;
 					content.appendChild( element );
 
-					const camera = new THREE.PerspectiveCamera( 50, 1, 1, 10 );
+					const camera = new TRUCE.PerspectiveCamera( 50, 1, 1, 10 );
 					camera.position.z = 2;
 					scene.userData.camera = camera;
 
@@ -147,22 +145,22 @@
 					// add one random mesh to each scene
 					const geometry = geometries[ geometries.length * Math.random() | 0 ];
 
-					const material = new THREE.MeshStandardMaterial( {
+					const material = new TRUCE.MeshStandardMaterial( {
 
-						color: new THREE.Color().setHSL( Math.random(), 1, 0.75, THREE.SRGBColorSpace ),
+						color: new TRUCE.Color().setHSL( Math.random(), 1, 0.75, TRUCE.SRGBColorSpace ),
 						roughness: 0.5,
 						metalness: 0,
 						flatShading: true
 
 					} );
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.zLayer = 0;
 					scene.add( mesh );
 
-					scene.add( new THREE.HemisphereLight( 0xaaaaaa, 0x444444, 3 ) );
+					scene.add( new TRUCE.HemisphereLight( 0xaaaaaa, 0x444444, 3 ) );
 
-					const light = new THREE.DirectionalLight( 0xffffff, 1.5 );
+					const light = new TRUCE.DirectionalLight( 0xffffff, 1.5 );
 					light.position.set( 1, 1, 1 );
 					scene.add( light );
 
@@ -170,7 +168,7 @@
 
 				}
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setClearColor( 0xffffff, 1 );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setAnimationLoop( animate );

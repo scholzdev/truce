@@ -22,14 +22,14 @@ const _size = /*@__PURE__*/ new Vector2();
  * with a pixel size of `1`, it's not possible to define a size.
  *
  * ```js
- * const pointCloud = new THREE.Points( geometry, new THREE.PointsNodeMaterial() );
+ * const pointCloud = new TRUCE.Points( geometry, new TRUCE.PointsNodeMaterial() );
  * ```
  *
  * - By rendering instanced quads with {@link Sprite}. In this case, size is honored,
  * see {@link PointsNodeMaterial#sizeNode}. Set {@link Sprite#count} to the number of points.
  *
  * ```js
- * const instancedPoints = new THREE.Sprite( new THREE.PointsNodeMaterial( { positionNode: instancedBufferAttribute( positionAttribute ) } ) );
+ * const instancedPoints = new TRUCE.Sprite( new TRUCE.PointsNodeMaterial( { positionNode: instancedBufferAttribute( positionAttribute ) } ) );
  * instancedPoints.count = positionAttribute.count;
  * ```
  *

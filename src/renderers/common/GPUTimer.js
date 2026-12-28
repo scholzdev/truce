@@ -42,13 +42,13 @@ class GPUTimer {
 
 		if ( this.renderer._initialized === false ) {
 
-			throw new Error( 'THREE.GPUTimer: .begin() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
+			throw new Error( 'TRUCE.GPUTimer: .begin() called before the backend is initialized. Use "await renderer.init();" before using this method.' );
 
 		}
 
 		if ( this._active ) {
 
-			throw new Error( 'THREE.GPUTimer: .begin() called while the timer is already active.' );
+			throw new Error( 'TRUCE.GPUTimer: .begin() called while the timer is already active.' );
 
 		}
 
@@ -75,7 +75,7 @@ class GPUTimer {
 
 		if ( this._active === false ) {
 
-			throw new Error( 'THREE.GPUTimer: .end() called without .begin().' );
+			throw new Error( 'TRUCE.GPUTimer: .end() called without .begin().' );
 
 		}
 

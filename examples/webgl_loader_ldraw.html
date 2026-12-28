@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - LDrawLoader</title>
+		<title>Truce webgl - LDrawLoader</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - LDrawLoader">
+		<meta property="og:title" content="Truce webgl - LDrawLoader">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_ldraw.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_ldraw.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -21,13 +19,13 @@
 
 	<body>
 		<div id="info">
-		<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - LDrawLoader
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - LDrawLoader
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -81,24 +79,24 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.set( 150, 200, 250 );
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true, outputBufferType: THREE.HalfFloatType } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true, outputBufferType: TRUCE.HalfFloatType } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				container.appendChild( renderer.domElement );
 
 				// scene
 
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xdeebed );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xdeebed );
 				scene.environment = pmremGenerator.fromScene( new RoomEnvironment(), 0.04 ).texture;
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -197,7 +195,7 @@
 
 							function convertMaterial( material ) {
 
-								const newMaterial = new THREE.MeshBasicMaterial();
+								const newMaterial = new TRUCE.MeshBasicMaterial();
 								newMaterial.color.copy( material.color );
 								newMaterial.polygonOffset = material.polygonOffset;
 								newMaterial.polygonOffsetUnits = material.polygonOffsetUnits;
@@ -245,13 +243,13 @@
 
 						// Adjust camera and light
 
-						const bbox = new THREE.Box3().setFromObject( model );
-						const size = bbox.getSize( new THREE.Vector3() );
+						const bbox = new TRUCE.Box3().setFromObject( model );
+						const size = bbox.getSize( new TRUCE.Vector3() );
 						const radius = Math.max( size.x, Math.max( size.y, size.z ) ) * 0.5;
 
 						if ( resetCamera ) {
 
-							controls.target0.copy( bbox.getCenter( new THREE.Vector3() ) );
+							controls.target0.copy( bbox.getCenter( new TRUCE.Vector3() ) );
 							controls.position0.set( - 2.3, 1, 2 ).multiplyScalar( radius ).add( controls.target0 );
 							controls.reset();
 

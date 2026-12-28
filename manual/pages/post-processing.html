@@ -3,9 +3,7 @@
     <title>Post Processing</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Post Processing">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Post Processing">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -27,7 +25,7 @@
       <div class="lesson">
         <div class="lesson-main">
           <p><em>Post processing</em> generally refers to applying some kind of effect or filter to
-a 2D image. In the case of THREE.js we have a scene with a bunch of meshes in
+a 2D image. In the case of Truce we have a scene with a bunch of meshes in
 it. We render that scene into a 2D image. Normally that image is rendered
 directly into the canvas and displayed in the browser but instead we can <a href="rendertargets.html">render
 it to a render target</a> and then apply some <em>post
@@ -35,7 +33,7 @@ processing</em> effects to the result before drawing it to the canvas. It's call
 post processing because it happens after (post) the main scene processing.</p>
 <p>Examples of post processing are Instagram like filters,
 Photoshop filters, etc...</p>
-<p>THREE.js has some example classes to help setup a post processing pipeline. The
+<p>Truce has some example classes to help setup a post processing pipeline. The
 way it works is you create an <code class="notranslate" translate="no">EffectComposer</code> and to it you add multiple <code class="notranslate" translate="no">Pass</code>
 objects. You then call <code class="notranslate" translate="no">EffectComposer.render</code> and it renders your scene to a
 <a href="rendertargets.html">render target</a> and then applies each <code class="notranslate" translate="no">Pass</code>.</p>
@@ -47,7 +45,7 @@ creates two <a href="rendertargets.html">render targets</a>. Let's call them
 <strong>rtA</strong> and <strong>rtB</strong>.</p>
 <p>Then, you call <code class="notranslate" translate="no">EffectComposer.addPass</code> to add each pass in the order you want
 to apply them. The passes are then applied <em>something like</em> this.</p>
-<div class="threejs_center"><img src="../resources/images/threejs-postprocessing.svg" style="width: 600px"></div>
+<div class="truce_center"><img src="../resources/images/truce-postprocessing.svg" style="width: 600px"></div>
 
 <p>First the scene you passed into <code class="notranslate" translate="no">RenderPass</code> is rendered to <strong>rtA</strong>, then
 <strong>rtA</strong> is passed to the next pass, whatever it is. That pass uses <strong>rtA</strong> as
@@ -141,9 +139,9 @@ the canvas.</p>
 <p><code class="notranslate" translate="no">EffectComposer.render</code> takes a <code class="notranslate" translate="no">deltaTime</code> which is the time in seconds since
 the last frame was rendered. It passes this to the various effects in case any
 of them are animated. In this case the <code class="notranslate" translate="no">FilmPass</code> is animated.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/postprocessing.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/postprocessing.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/postprocessing.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/postprocessing.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -152,7 +150,7 @@ Let's add a gui to adjust some of the parameters. Figuring out which values you
 can easily adjust and how to adjust them requires digging through the code for
 that effect.</p>
 <p>Looking inside
-<a href="https://github.com/mrdoob/three.js/blob/master/examples/jsm/postprocessing/BloomPass.js"><code class="notranslate" translate="no">BloomPass.js</code></a>
+<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/postprocessing/BloomPass.js"><code class="notranslate" translate="no">BloomPass.js</code></a>
 I found this line:</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">this.combineUniforms[ 'strength' ].value = strength;
 </pre>
@@ -160,7 +158,7 @@ I found this line:</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">bloomPass.combineUniforms.strength.value = someValue;
 </pre>
 <p>Similarly looking in
-<a href="https://github.com/mrdoob/three.js/blob/master/examples/jsm/postprocessing/FilmPass.js"><code class="notranslate" translate="no">FilmPass.js</code></a>
+<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/postprocessing/FilmPass.js"><code class="notranslate" translate="no">FilmPass.js</code></a>
 I found these lines:</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">this.uniforms.intensity.value = intensity;
 this.uniforms.grayscale.value = grayscale;
@@ -184,9 +182,9 @@ this.uniforms.grayscale.value = grayscale;
 }
 </pre>
 <p>and now we can adjust those settings</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/postprocessing-gui.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/postprocessing-gui.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/postprocessing-gui.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/postprocessing-gui.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -199,7 +197,7 @@ and maybe <a href="https://thebookofshaders.com/">the Book of Shaders</a>.</p>
 <p>I think an example to get you started would be helpful though so let's make a
 simple GLSL post processing shader. We'll make one that lets us multiply the
 image by a color.</p>
-<p>For post processing THREE.js provides a useful helper called the <code class="notranslate" translate="no">ShaderPass</code>.
+<p>For post processing Truce provides a useful helper called the <code class="notranslate" translate="no">ShaderPass</code>.
 It takes an object with info defining a vertex shader, a fragment shader, and
 the default inputs. It will handling setting up which texture to read from to
 get the previous pass's results and where to render to, either one of the
@@ -209,7 +207,7 @@ result by a color. </p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const colorShader = {
   uniforms: {
     tDiffuse: { value: null },
-    color:    { value: new THREE.Color(0x88CCFF) },
+    color:    { value: new TRUCE.Color(0x88CCFF) },
   },
   vertexShader: `
     varying vec2 vUv;
@@ -233,11 +231,11 @@ result by a color. </p>
 </pre>
 <p>Above <code class="notranslate" translate="no">tDiffuse</code> is the name that <code class="notranslate" translate="no">ShaderPass</code> uses to pass in the previous
 pass's result texture so we pretty much always need that. We then declare
-<code class="notranslate" translate="no">color</code> as a THREE.js <a href="/docs/#api/en/math/Color"><code class="notranslate" translate="no">Color</code></a>.</p>
+<code class="notranslate" translate="no">color</code> as a Truce <a href="/docs/#api/en/math/Color"><code class="notranslate" translate="no">Color</code></a>.</p>
 <p>Next we need a vertex shader. For post processing the vertex shader shown here
 is pretty much standard and rarely needs to be changed. Without going into too
 many details (see articles linked above) the variables <code class="notranslate" translate="no">uv</code>, <code class="notranslate" translate="no">projectionMatrix</code>,
-<code class="notranslate" translate="no">modelViewMatrix</code> and <code class="notranslate" translate="no">position</code> are all magically added by THREE.js.</p>
+<code class="notranslate" translate="no">modelViewMatrix</code> and <code class="notranslate" translate="no">position</code> are all magically added by Truce.</p>
 <p>Finally we create a fragment shader. In it we get a pixel color from the
 previous pass with this line</p>
 <pre class="prettyprint showlinemods notranslate lang-glsl" translate="no">vec4 previousPassColor = texture2D(tDiffuse, vUv);
@@ -254,9 +252,9 @@ gui.add(colorPass.uniforms.color.value, 'g', 0, 4).name('green');
 gui.add(colorPass.uniforms.color.value, 'b', 0, 4).name('blue');
 </pre>
 <p>Gives us a simple postprocessing effect that multiplies by a color.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/postprocessing-custom.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/postprocessing-custom.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/postprocessing-custom.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/postprocessing-custom.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -264,12 +262,12 @@ gui.add(colorPass.uniforms.color.value, 'b', 0, 4).name('blue');
 too much for these articles. If you really want to know how WebGL itself works
 then check out <a href="https://webglfundamentals.org">these articles</a>. Another great
 resources is just to
-<a href="https://github.com/mrdoob/three.js/tree/master/examples/jsm/shaders">read through the existing post processing shaders in the THREE.js repo</a>. Some
+<a href="https://github.com/scholzdev/truce/tree/main/examples/jsm/shaders">read through the existing post processing shaders in the Truce repo</a>. Some
 are more complicated than others but if you start with the smaller ones you can
 hopefully get an idea of how they work.</p>
-<p>Most of the post processing effects in the THREE.js repo are unfortunately
-undocumented so to use them you'll have to <a href="https://github.com/mrdoob/three.js/tree/master/examples">read through the examples</a> or
-<a href="https://github.com/mrdoob/three.js/tree/master/examples/jsm/postprocessing">the code for the effects themselves</a>.
+<p>Most of the post processing effects in the Truce repo are unfortunately
+undocumented so to use them you'll have to <a href="https://github.com/scholzdev/truce/tree/main/examples">read through the examples</a> or
+<a href="https://github.com/scholzdev/truce/tree/main/examples/jsm/postprocessing">the code for the effects themselves</a>.
 Hopefully these simple example and the article on
 <a href="rendertargets.html">render targets</a> provide enough context to get started.</p>
 

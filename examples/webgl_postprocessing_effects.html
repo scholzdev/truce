@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - postprocessing - effects</title>
+		<title>Truce webgl - postprocessing - effects</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - postprocessing - effects">
+		<meta property="og:title" content="Truce webgl - postprocessing - effects">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_postprocessing_effects.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_postprocessing_effects.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl postprocessing effects<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl postprocessing effects<br/>
 			<a href="https://casual-effects.com/data/" target="_blank" rel="noopener">Lee Perry-Smith</a> head
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -28,7 +26,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
@@ -91,7 +89,7 @@
 
 				'Bloom': ( gui ) => {
 
-					const pass = new UnrealBloomPass( new THREE.Vector2( window.innerWidth, window.innerHeight ), 1, 0.4, 1 );
+					const pass = new UnrealBloomPass( new TRUCE.Vector2( window.innerWidth, window.innerHeight ), 1, 0.4, 1 );
 
 					gui.add( pass, 'strength', 0, 3 );
 					gui.add( pass, 'radius', 0, 1 );
@@ -295,33 +293,33 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.z = 9;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.backgroundBlurriness = 0.1;
 				scene.backgroundRotation.y = 1; // bring the sun into view
 				scene.environmentRotation.y = 1;
 
 				new UltraHDRLoader().load( 'textures/equirectangular/spruit_sunrise_4k.hdr.jpg', function ( texture ) {
 
-					texture.mapping = THREE.EquirectangularReflectionMapping;
+					texture.mapping = TRUCE.EquirectangularReflectionMapping;
 
 					scene.background = texture;
 					scene.environment = texture;
 
 				} );
 
-				group = new THREE.Group();
+				group = new TRUCE.Group();
 				group.position.y = - 0.5;
 				scene.add( group );
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				const map = textureLoader.load( 'models/gltf/LeePerrySmith/Map-COL.jpg' );
-				map.colorSpace = THREE.SRGBColorSpace;
+				map.colorSpace = TRUCE.SRGBColorSpace;
 
-				const material = new THREE.MeshStandardMaterial( {
+				const material = new TRUCE.MeshStandardMaterial( {
 					map: map,
 					normalMap: textureLoader.load( 'models/gltf/LeePerrySmith/Infinite-Level_02_Tangent_SmoothUV.jpg' )
 				} );
@@ -338,11 +336,11 @@
 				// setEffects() requires a floating point output buffer.
 				// Tone mapping and color space conversion are applied after the effects.
 
-				renderer = new THREE.WebGLRenderer( { antialias: true, outputBufferType: THREE.HalfFloatType } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true, outputBufferType: TRUCE.HalfFloatType } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				document.body.appendChild( renderer.domElement );
 
 				//

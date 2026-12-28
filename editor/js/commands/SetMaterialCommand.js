@@ -5,8 +5,8 @@ class SetMaterialCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} object
-	 * @param {THREE.Material|null} newMaterial
+	 * @param {TRUCE.Object3D|null} object
+	 * @param {TRUCE.Material|null} newMaterial
 	 * @param {number} [materialSlot=-1]
 	 * @constructor
 	 */

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - USDZ exporter</title>
+		<title>Truce webgl - USDZ exporter</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - USDZ exporter">
+		<meta property="og:title" content="Truce webgl - USDZ exporter">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/misc_exporter_usdz.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/misc_exporter_usdz.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -30,7 +28,7 @@
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - USDZ exporter<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - USDZ exporter<br />
 			Carbon Frame Bike by
 			<a href="https://sketchfab.com/prefrontalcortex" target="_blank" rel="noopener">prefrontal cortex</a>
 		</div>
@@ -42,7 +40,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -50,7 +48,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
@@ -72,22 +70,22 @@
 
 			function init() {
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				document.body.appendChild( renderer.domElement );
 
-				camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.25, 20 );
+				camera = new TRUCE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.25, 20 );
 				camera.position.set( - 2.5, 1.6, 3.0 );
 
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xf0f0f0 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xf0f0f0 );
 				scene.environment = pmremGenerator.fromScene( new RoomEnvironment(), 0.04 ).texture;
 
 				const ktx2loader = new KTX2Loader().detectSupport( renderer );
@@ -103,9 +101,9 @@
 
 					if ( gltf.animations.length > 0 ) {
 
-						mixer = new THREE.AnimationMixer( gltf.scene );
+						mixer = new TRUCE.AnimationMixer( gltf.scene );
 						const action = mixer.clipAction( gltf.animations[ 0 ] );
-						action.setLoop( THREE.LoopRepeat, Infinity );
+						action.setLoop( TRUCE.LoopRepeat, Infinity );
 						action.play();
 
 					}

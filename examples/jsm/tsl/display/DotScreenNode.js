@@ -5,7 +5,7 @@ import { nodeObject, Fn, uv, vec2, vec3, sin, cos, add, vec4, screenSize } from 
  * Post processing node for creating dot-screen effect.
  *
  * @augments Node
- * @three_import import { dotScreen } from 'truce/addons/tsl/display/DotScreenNode.js';
+ * @truce_import import { dotScreen } from 'truce/addons/tsl/display/DotScreenNode.js';
  */
 class DotScreenNode extends Node {
 

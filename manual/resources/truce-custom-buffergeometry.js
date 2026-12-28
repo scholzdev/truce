@@ -1,30 +1,30 @@
-import * as THREE from 'truce';
-import { threejsLessonUtils } from './threejs-lesson-utils.js';
+import * as TRUCE from 'truce';
+import { truceLessonUtils } from './truce-lesson-utils.js';
 
 {
 
-	const loader = new THREE.TextureLoader();
+	const loader = new TRUCE.TextureLoader();
 	const texture = loader.load( '/manual/examples/resources/images/star-light.png' );
-	texture.wrapS = THREE.RepeatWrapping;
-	texture.wrapT = THREE.RepeatWrapping;
+	texture.wrapS = TRUCE.RepeatWrapping;
+	texture.wrapT = TRUCE.RepeatWrapping;
 	texture.repeat.set( 3, 1 );
 
 	function makeMesh( geometry ) {
 
-		const material = new THREE.MeshPhongMaterial( {
+		const material = new TRUCE.MeshPhongMaterial( {
 			color: 'hsl(300,50%,50%)',
-			side: THREE.DoubleSide,
+			side: TRUCE.DoubleSide,
 			map: texture,
 		} );
-		return new THREE.Mesh( geometry, material );
+		return new TRUCE.Mesh( geometry, material );
 
 	}
 
-	threejsLessonUtils.addDiagrams( {
+	truceLessonUtils.addDiagrams( {
 		geometryCylinder: {
 			create() {
 
-				return new THREE.Object3D();
+				return new TRUCE.Object3D();
 
 			},
 		},
@@ -60,13 +60,13 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 				const positionNumComponents = 3;
 				const uvNumComponents = 2;
-				const geometry = new THREE.BufferGeometry();
+				const geometry = new TRUCE.BufferGeometry();
 				geometry.setAttribute(
 					'position',
-					new THREE.BufferAttribute( new Float32Array( positions ), positionNumComponents ) );
+					new TRUCE.BufferAttribute( new Float32Array( positions ), positionNumComponents ) );
 				geometry.setAttribute(
 					'uv',
-					new THREE.BufferAttribute( new Float32Array( uvs ), uvNumComponents ) );
+					new TRUCE.BufferAttribute( new Float32Array( uvs ), uvNumComponents ) );
 
 				geometry.setIndex( indices );
 				geometry.computeVertexNormals();

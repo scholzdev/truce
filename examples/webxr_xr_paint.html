@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js xr - paint</title>
+		<title>Truce xr - paint</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js xr - paint">
+		<meta property="og:title" content="Truce xr - paint">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webxr_xr_paint.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webxr_xr_paint.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> xr - paint
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> xr - paint
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { TubePainter } from 'truce/addons/misc/TubePainter.js';
 			import { XRButton } from 'truce/addons/webxr/XRButton.js';
@@ -35,8 +33,8 @@
 			let camera, scene, renderer;
 			let controller1, controller2;
 
-			const cursor = new THREE.Vector3();
-			const color = new THREE.Color();
+			const cursor = new TRUCE.Vector3();
+			const color = new TRUCE.Color();
 
 			let controls;
 
@@ -47,22 +45,22 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x222222 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x222222 );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 50 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.01, 50 );
 				camera.position.set( 0, 1.6, 3 );
 
 				controls = new OrbitControls( camera, container );
 				controls.target.set( 0, 1.6, 0 );
 				controls.update();
 
-				const grid = new THREE.GridHelper( 4, 1, 0x111111, 0x111111 );
+				const grid = new TRUCE.GridHelper( 4, 1, 0x111111, 0x111111 );
 				scene.add( grid );
 
-				scene.add( new THREE.HemisphereLight( 0x888877, 0x777788, 3 ) );
+				scene.add( new TRUCE.HemisphereLight( 0x888877, 0x777788, 3 ) );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 1.5 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 1.5 );
 				light.position.set( 0, 4, 0 );
 				scene.add( light );
 
@@ -76,7 +74,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -141,11 +139,11 @@
 
 				//
 
-				const pivot = new THREE.Mesh( new THREE.IcosahedronGeometry( 0.01, 3 ) );
+				const pivot = new TRUCE.Mesh( new TRUCE.IcosahedronGeometry( 0.01, 3 ) );
 				pivot.name = 'pivot';
 				pivot.position.z = - 0.05;
 
-				const group = new THREE.Group();
+				const group = new TRUCE.Group();
 				group.add( pivot );
 
 				controller1.add( group.clone() );

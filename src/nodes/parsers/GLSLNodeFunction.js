@@ -102,7 +102,7 @@ const parse = ( source ) => {
 
 	} else {
 
-		throw new Error( 'THREE.FunctionNode: Function is not a GLSL code.' );
+		throw new Error( 'TRUCE.FunctionNode: Function is not a GLSL code.' );
 
 	}
 

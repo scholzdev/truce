@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Custom BufferGeometry - Dynamic</title>
+    <title>Truce - Custom BufferGeometry - Dynamic</title>
     <style>
     html, body {
         height: 100%;
@@ -23,33 +23,33 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 75;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 100;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 3;
 
-	const scene = new THREE.Scene();
+	const scene = new TRUCE.Scene();
 
 	function addLight( ...pos ) {
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( ...pos );
 		scene.add( light );
 
@@ -65,13 +65,13 @@ function main() {
 		const positions = new Float32Array( numVertices * numComponents );
 		const indices = [];
 
-		const longHelper = new THREE.Object3D();
-		const latHelper = new THREE.Object3D();
-		const pointHelper = new THREE.Object3D();
+		const longHelper = new TRUCE.Object3D();
+		const latHelper = new TRUCE.Object3D();
+		const pointHelper = new TRUCE.Object3D();
 		longHelper.add( latHelper );
 		latHelper.add( pointHelper );
 		pointHelper.position.z = 1;
-		const temp = new THREE.Vector3();
+		const temp = new TRUCE.Vector3();
 
 		function getPoint( lat, long ) {
 
@@ -123,29 +123,29 @@ function main() {
 
 	const normals = positions.slice();
 
-	const geometry = new THREE.BufferGeometry();
+	const geometry = new TRUCE.BufferGeometry();
 	const positionNumComponents = 3;
 	const normalNumComponents = 3;
 
-	const positionAttribute = new THREE.BufferAttribute( positions, positionNumComponents );
-	positionAttribute.setUsage( THREE.DynamicDrawUsage );
+	const positionAttribute = new TRUCE.BufferAttribute( positions, positionNumComponents );
+	positionAttribute.setUsage( TRUCE.DynamicDrawUsage );
 	geometry.setAttribute(
 		'position',
 		positionAttribute );
 	geometry.setAttribute(
 		'normal',
-		new THREE.BufferAttribute( normals, normalNumComponents ) );
+		new TRUCE.BufferAttribute( normals, normalNumComponents ) );
 	geometry.setIndex( indices );
 
 	function makeInstance( geometry, color, x ) {
 
-		const material = new THREE.MeshPhongMaterial( {
+		const material = new TRUCE.MeshPhongMaterial( {
 			color,
-			side: THREE.DoubleSide,
+			side: TRUCE.DoubleSide,
 			shininess: 100,
 		} );
 
-		const cube = new THREE.Mesh( geometry, material );
+		const cube = new TRUCE.Mesh( geometry, material );
 		scene.add( cube );
 
 		cube.position.x = x;
@@ -173,7 +173,7 @@ function main() {
 
 	}
 
-	const temp = new THREE.Vector3();
+	const temp = new TRUCE.Vector3();
 
 	function render( time ) {
 
@@ -195,7 +195,7 @@ function main() {
 			const ringU = ringQuadId / segmentsAround;
 			const angle = ringU * Math.PI * 2;
 			temp.fromArray( normals, i );
-			temp.multiplyScalar( THREE.MathUtils.lerp( 1, 1.4, Math.sin( time + ringId + angle ) * .5 + .5 ) );
+			temp.multiplyScalar( TRUCE.MathUtils.lerp( 1, 1.4, Math.sin( time + ringId + angle ) * .5 + .5 ) );
 			temp.toArray( positions, i );
 
 		}

@@ -20,13 +20,13 @@ import { CopyShader } from '../shaders/CopyShader.js';
  * A pass for rendering outlines around selected objects.
  *
  * ```js
- * const resolution = new THREE.Vector2( window.innerWidth, window.innerHeight );
+ * const resolution = new TRUCE.Vector2( window.innerWidth, window.innerHeight );
  * const outlinePass = new OutlinePass( resolution, scene, camera );
  * composer.addPass( outlinePass );
  * ```
  *
  * @augments Pass
- * @three_import import { OutlinePass } from 'truce/addons/postprocessing/OutlinePass.js';
+ * @truce_import import { OutlinePass } from 'truce/addons/postprocessing/OutlinePass.js';
  */
 class OutlinePass extends Pass {
 

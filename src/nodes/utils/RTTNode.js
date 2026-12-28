@@ -234,7 +234,7 @@ class RTTNode extends TextureNode {
 
 		if ( renderTarget && value !== renderTarget.texture ) {
 
-			throw new NodeError( 'THREE.TSL: The value of "rtt()" can\'t be replaced, it always is the texture of its render target.', this.stackTrace );
+			throw new NodeError( 'TRUCE.TSL: The value of "rtt()" can\'t be replaced, it always is the texture of its render target.', this.stackTrace );
 
 		}
 

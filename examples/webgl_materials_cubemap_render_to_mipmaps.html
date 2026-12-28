@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - cubemap mipmaps</title>
+		<title>Truce webgl - materials - cubemap mipmaps</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - cubemap mipmaps">
+		<meta property="og:title" content="Truce webgl - materials - cubemap mipmaps">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_cubemap_render_to_mipmaps.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_cubemap_render_to_mipmaps.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - rendering to cubemap mip levels demo.<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - rendering to cubemap mip levels demo.<br/>
 			Left: original cubemap<br/>
 			Right: generated cubemap<br/>
 		</div>
@@ -22,7 +20,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -30,7 +28,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 			let container;
@@ -93,7 +91,7 @@
 
 				return new Promise( function ( resolve ) {
 
-					new THREE.CubeTextureLoader().load( urls, function ( cubeTexture ) {
+					new TRUCE.CubeTextureLoader().load( urls, function ( cubeTexture ) {
 
 						resolve( cubeTexture );
 
@@ -107,42 +105,42 @@
 			function allocateCubemapRenderTarget( cubeMapSize ) {
 
 				const params = {
-					magFilter: THREE.LinearFilter,
-					minFilter: THREE.LinearMipMapLinearFilter,
+					magFilter: TRUCE.LinearFilter,
+					minFilter: TRUCE.LinearMipMapLinearFilter,
 					generateMipmaps: false,
-					type: THREE.HalfFloatType,
-					format: THREE.RGBAFormat,
-					colorSpace: THREE.LinearSRGBColorSpace,
+					type: TRUCE.HalfFloatType,
+					format: TRUCE.RGBAFormat,
+					colorSpace: TRUCE.LinearSRGBColorSpace,
 					depthBuffer: false,
 				};
 
-				const rt = new THREE.WebGLCubeRenderTarget( cubeMapSize, params );
+				const rt = new TRUCE.WebGLCubeRenderTarget( cubeMapSize, params );
 
 				const mipLevels = Math.log( cubeMapSize ) * Math.LOG2E + 1.0;
 				for ( let i = 0; i < mipLevels; i ++ ) rt.texture.mipmaps.push( {} );
 
-				rt.texture.mapping = THREE.CubeReflectionMapping;
+				rt.texture.mapping = TRUCE.CubeReflectionMapping;
 				return rt;
 
 			}
 
 			function renderToCubeTexture( cubeMapRenderTarget, sourceCubeTexture ) {
 
-				const geometry = new THREE.BoxGeometry( 5, 5, 5 );
+				const geometry = new TRUCE.BoxGeometry( 5, 5, 5 );
 
-				const material = new THREE.ShaderMaterial( {
+				const material = new TRUCE.ShaderMaterial( {
 					name: CubemapFilterShader.name,
-					uniforms: THREE.UniformsUtils.clone( CubemapFilterShader.uniforms ),
+					uniforms: TRUCE.UniformsUtils.clone( CubemapFilterShader.uniforms ),
 					vertexShader: CubemapFilterShader.vertexShader,
 					fragmentShader: CubemapFilterShader.fragmentShader,
-					side: THREE.BackSide,
-					blending: THREE.NoBlending,
+					side: TRUCE.BackSide,
+					blending: TRUCE.NoBlending,
 				} );
 
 				material.uniforms.cubeTexture.value = sourceCubeTexture;
 
-				const mesh = new THREE.Mesh( geometry, material );
-				const cubeCamera = new THREE.CubeCamera( 1, 10, cubeMapRenderTarget );
+				const mesh = new TRUCE.Mesh( geometry, material );
+				const cubeCamera = new TRUCE.CubeCamera( 1, 10, cubeMapRenderTarget );
 				const mipmapCount = Math.floor( Math.log2( Math.max( cubeMapRenderTarget.width, cubeMapRenderTarget.height ) ) );
 
 				for ( let mipmap = 0; mipmap < mipmapCount; mipmap ++ ) {
@@ -168,15 +166,15 @@
 				document.body.appendChild( container );
 
 				// Create renderer
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				container.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 500;
 
 				// Create controls
@@ -203,17 +201,17 @@
 					renderToCubeTexture( cubeMapRenderTarget, cubeTexture );
 
 					// Create geometry
-					const sphere = new THREE.SphereGeometry( 100, 128, 128 );
-					let material = new THREE.MeshBasicMaterial( { color: 0xffffff, envMap: cubeTexture } );
+					const sphere = new TRUCE.SphereGeometry( 100, 128, 128 );
+					let material = new TRUCE.MeshBasicMaterial( { color: 0xffffff, envMap: cubeTexture } );
 
-					let mesh = new THREE.Mesh( sphere, material );
+					let mesh = new TRUCE.Mesh( sphere, material );
 					mesh.position.set( - 100, 0, 0 );
 					scene.add( mesh );
 
 					material = material.clone();
 					material.envMap = cubeMapRenderTarget.texture;
 
-					mesh = new THREE.Mesh( sphere, material );
+					mesh = new TRUCE.Mesh( sphere, material );
 					mesh.position.set( 100, 0, 0 );
 					scene.add( mesh );
 

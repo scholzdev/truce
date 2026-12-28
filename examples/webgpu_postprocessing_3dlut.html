@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - 3d luts</title>
+		<title>Truce webgpu - 3d luts</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - 3d luts">
+		<meta property="og:title" content="Truce webgpu - 3d luts">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_postprocessing_3dlut.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_postprocessing_3dlut.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>3D LUTs</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>3D LUTs</span>
 			</div>
 
 			<small>
@@ -29,9 +27,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -39,7 +37,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { mix, mul, oneMinus, positionLocal, smoothstep, texture, time, rotateUV, Fn, uv, vec2, vec3, vec4, pass, texture3D, uniform, renderOutput } from 'truce/tsl';
 			import { lut3D } from 'truce/addons/tsl/display/Lut3DNode.js';
 
@@ -73,16 +71,16 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 25, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 25, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 8, 10, 12 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
 
 				// Loaders
 
 				const gltfLoader = new GLTFLoader();
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				// LUTs
 
@@ -132,19 +130,19 @@
 
 				// geometry
 
-				const smokeGeometry = new THREE.PlaneGeometry( 1, 1, 16, 64 );
+				const smokeGeometry = new TRUCE.PlaneGeometry( 1, 1, 16, 64 );
 				smokeGeometry.translate( 0, 0.5, 0 );
 				smokeGeometry.scale( 1.5, 6, 1.5 );
 
 				// texture
 
 				const noiseTexture = textureLoader.load( './textures/noises/perlin/128x128.png' );
-				noiseTexture.wrapS = THREE.RepeatWrapping;
-				noiseTexture.wrapT = THREE.RepeatWrapping;
+				noiseTexture.wrapS = TRUCE.RepeatWrapping;
+				noiseTexture.wrapT = TRUCE.RepeatWrapping;
 
 				// material
 
-				const smokeMaterial = new THREE.MeshBasicNodeMaterial( { transparent: true, side: THREE.DoubleSide, depthWrite: false } );
+				const smokeMaterial = new TRUCE.MeshBasicNodeMaterial( { transparent: true, side: TRUCE.DoubleSide, depthWrite: false } );
 
 				// position
 
@@ -198,14 +196,14 @@
 
 				// mesh
 
-				const smoke = new THREE.Mesh( smokeGeometry, smokeMaterial );
+				const smoke = new TRUCE.Mesh( smokeGeometry, smokeMaterial );
 				smoke.position.y = 1.83;
 				smoke.zLayer = 0;
 				scene.add( smoke );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -214,7 +212,7 @@
 
 				// post processing
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 
 				// ignore default output color transform ( toneMapping and outputColorSpace )
 				// use renderOutput() for control the sequence

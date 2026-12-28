@@ -1,6 +1,6 @@
 /**
  * @module BrightnessContrastShader
- * @three_import import { BrightnessContrastShader } from 'truce/addons/shaders/BrightnessContrastShader.js';
+ * @truce_import import { BrightnessContrastShader } from 'truce/addons/shaders/BrightnessContrastShader.js';
  */
 
 /**

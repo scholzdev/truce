@@ -91,7 +91,7 @@ function assertNoFights( scene, minGap = 0.001 ) {
 
 	}
 
-	if ( messages.length > 0 ) throw new Error( `THREE.assertNoFights(): ${ messages.join( '\n' ) }` );
+	if ( messages.length > 0 ) throw new Error( `TRUCE.assertNoFights(): ${ messages.join( '\n' ) }` );
 
 }
 

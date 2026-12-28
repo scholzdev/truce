@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import * as TSL from 'truce/tsl';
 import { EventDispatcher } from 'truce';
 import { generateDeclarations } from '../utils/CodeEditorUtils.js';
@@ -293,10 +293,10 @@ class CodeEditor extends EventDispatcher {
 
 					} );
 
-					// 2. Gather only methods (functions) from THREE.Node.prototype to support chaining
-					if ( THREE.Node && THREE.Node.prototype ) {
+					// 2. Gather only methods (functions) from TRUCE.Node.prototype to support chaining
+					if ( TRUCE.Node && TRUCE.Node.prototype ) {
 
-						let proto = THREE.Node.prototype;
+						let proto = TRUCE.Node.prototype;
 						while ( proto && proto !== Object.prototype ) {
 
 							Object.getOwnPropertyNames( proto ).forEach( name => {
@@ -338,7 +338,7 @@ class CodeEditor extends EventDispatcher {
 
 				}
 
-				// Register completion provider for TSL and THREE auto-imports
+				// Register completion provider for TSL and TRUCE auto-imports
 				const suggestionsTemplates = [];
 
 				const customSnippets = [
@@ -419,11 +419,11 @@ class CodeEditor extends EventDispatcher {
 				customSnippets.forEach( snippet => suggestionsTemplates.push( snippet ) );
 
 				suggestionsTemplates.push( {
-					label: 'THREE',
+					label: 'TRUCE',
 					kind: _monaco.languages.CompletionItemKind.Module,
-					detail: 'Auto-import THREE namespace',
-					insertText: 'THREE',
-					moduleName: 'three-namespace'
+					detail: 'Auto-import TRUCE namespace',
+					insertText: 'TRUCE',
+					moduleName: 'truce-namespace'
 				} );
 
 				Object.keys( TSL ).forEach( key => {
@@ -452,11 +452,11 @@ class CodeEditor extends EventDispatcher {
 
 				} );
 
-				Object.keys( THREE ).forEach( key => {
+				Object.keys( TRUCE ).forEach( key => {
 
 					if ( /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test( key ) ) {
 
-						const val = THREE[ key ];
+						const val = TRUCE[ key ];
 						let kind = _monaco.languages.CompletionItemKind.Variable;
 						if ( typeof val === 'function' ) {
 
@@ -528,15 +528,15 @@ class CodeEditor extends EventDispatcher {
 
 							const code = model.getValue();
 
-							if ( symbol === 'THREE' || moduleName === 'three-namespace' ) {
+							if ( symbol === 'TRUCE' || moduleName === 'truce-namespace' ) {
 
-								const hasThreeImport = /import\s+\*\s+as\s+THREE\s+from\s+['"](?:three|truce)(?:|\/webgpu)['"];?/.test( code );
-								if ( hasThreeImport ) return [];
+								const hasTruceImport = /import\s+\*\s+as\s+TRUCE\s+from\s+['"](?:three|truce)(?:|\/webgpu)['"];?/.test( code );
+								if ( hasTruceImport ) return [];
 
 								return [
 									{
 										range: new _monaco.Range( 1, 1, 1, 1 ),
-										text: 'import * as THREE from \'truce\';\n'
+										text: 'import * as TRUCE from \'truce\';\n'
 									}
 								];
 
@@ -636,7 +636,7 @@ class CodeEditor extends EventDispatcher {
 				} );
 
 				// Procedurally generate and register type definitions
-				const dtsContent = generateDeclarations( THREE, TSL, ADDONS_TSL_IMPORTS );
+				const dtsContent = generateDeclarations( TRUCE, TSL, ADDONS_TSL_IMPORTS );
 
 				typescriptDefaults.addExtraLib( dtsContent, 'ts:three-tsl.d.ts' );
 

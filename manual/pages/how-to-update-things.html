@@ -3,9 +3,7 @@
     <title>How to update Things</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – How to update Things">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – How to update Things">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -30,13 +28,13 @@
           <div>
             <p>All objects by default automatically update their matrices if they have been added to the scene with</p>
 <pre class="prettyprint notranslate lang-js" translate="no">
-const object = new THREE.Object3D();
+const object = new TRUCE.Object3D();
 scene.add( object );
 </pre>
             or if they are the child of another object that has been added to the scene:
 <pre class="prettyprint notranslate lang-js" translate="no">
-const object1 = new THREE.Object3D();
-const object2 = new THREE.Object3D();
+const object1 = new TRUCE.Object3D();
+const object2 = new TRUCE.Object3D();
 
 object1.add( object2 );
 scene.add( object1 ); //object1 and object2 will automatically update their matrices
@@ -76,7 +74,7 @@ object.updateMatrix();
               Dispose of the old geometry when it is no longer used to release its GPU resources.
             </p>
 <pre class="prettyprint notranslate lang-js" translate="no">
-const newGeometry = new THREE.BufferGeometry().setFromPoints( newPoints );
+const newGeometry = new TRUCE.BufferGeometry().setFromPoints( newPoints );
 line.geometry.dispose();
 line.geometry = newGeometry;
 </pre>
@@ -88,21 +86,21 @@ line.geometry = newGeometry;
 const MAX_POINTS = 500;
 
 // geometry
-const geometry = new THREE.BufferGeometry();
+const geometry = new TRUCE.BufferGeometry();
 
 // attributes
 const positions = new Float32Array( MAX_POINTS * 3 ); // 3 floats (x, y and z) per point
-geometry.setAttribute( 'position', new THREE.BufferAttribute( positions, 3 ) );
+geometry.setAttribute( 'position', new TRUCE.BufferAttribute( positions, 3 ) );
 
 // draw range
 const drawCount = 2; // draw the first 2 points, only
 geometry.setDrawRange( 0, drawCount );
 
 // material
-const material = new THREE.LineBasicMaterial( { color: 0xff0000 } );
+const material = new TRUCE.LineBasicMaterial( { color: 0xff0000 } );
 
 // line
-const line = new THREE.Line( geometry, material );
+const line = new TRUCE.Line( geometry, material );
 scene.add( line );
 </pre>
              <p>
@@ -249,7 +247,7 @@ camera.updateProjectionMatrix();
           <h2 id="instancedmesh">InstancedMesh</h2>
           <div>
             <p>
-              `InstancedMesh` is a class for conveniently access instanced rendering in `three.js`. Certain library features like view frustum culling or
+              `InstancedMesh` is a class for conveniently access instanced rendering in `Truce`. Certain library features like view frustum culling or
               ray casting rely on up-to-date bounding volumes (bounding sphere and bounding box). Because of the way how `InstancedMesh` works, the class
               has its own `boundingBox` and `boundingSphere` properties that supersede the bounding volumes on geometry level.
             </p>

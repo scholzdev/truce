@@ -200,7 +200,7 @@ function createElementNS( name ) {
  * Creates a canvas element configured for block display.
  *
  * This is a convenience function that creates a canvas element with
- * display style set to 'block', which is commonly used in three.js
+ * display style set to 'block', which is commonly used in Truce
  * rendering contexts to avoid inline element spacing issues.
  *
  * @return {HTMLCanvasElement} A canvas element with display set to 'block'.
@@ -233,7 +233,7 @@ let _setConsoleFunction = null;
  * Sets a custom function to handle console output.
  *
  * This allows external code to intercept and handle console.log, console.warn,
- * and console.error calls made by three.js, which is useful for custom logging,
+ * and console.error calls made by Truce, which is useful for custom logging,
  * testing, or debugging workflows.
  *
  * @param {Function} fn - The function to handle console output. Should accept
@@ -257,18 +257,18 @@ function getConsoleFunction() {
 }
 
 /**
- * Logs an informational message with the 'THREE.' prefix.
+ * Logs an informational message with the 'TRUCE.' prefix.
  *
  * If a custom console function is set via setConsoleFunction(), it will be used
  * instead of the native console.log. The first parameter is treated as the
- * method name and is automatically prefixed with 'THREE.'.
+ * method name and is automatically prefixed with 'TRUCE.'.
  *
  * @param {...any} params - The message components. The first param is used as
- *                          the method name and prefixed with 'THREE.'.
+ *                          the method name and prefixed with 'TRUCE.'.
  */
 function log( ...params ) {
 
-	const message = 'THREE.' + params.shift();
+	const message = 'TRUCE.' + params.shift();
 
 	if ( _setConsoleFunction ) {
 
@@ -302,7 +302,7 @@ function enhanceLogMessage( params ) {
 
 		} else {
 
-			params[ 1 ] = 'Stack trace not available. Enable "THREE.Node.captureStackTrace" to capture stack traces.';
+			params[ 1 ] = 'Stack trace not available. Enable "TRUCE.Node.captureStackTrace" to capture stack traces.';
 
 		}
 
@@ -313,20 +313,20 @@ function enhanceLogMessage( params ) {
 }
 
 /**
- * Logs a warning message with the 'THREE.' prefix.
+ * Logs a warning message with the 'TRUCE.' prefix.
  *
  * If a custom console function is set via setConsoleFunction(), it will be used
  * instead of the native console.warn. The first parameter is treated as the
- * method name and is automatically prefixed with 'THREE.'.
+ * method name and is automatically prefixed with 'TRUCE.'.
  *
  * @param {...any} params - The message components. The first param is used as
- *                          the method name and prefixed with 'THREE.'.
+ *                          the method name and prefixed with 'TRUCE.'.
  */
 function warn( ...params ) {
 
 	params = enhanceLogMessage( params );
 
-	const message = 'THREE.' + params.shift();
+	const message = 'TRUCE.' + params.shift();
 
 	if ( _setConsoleFunction ) {
 
@@ -351,20 +351,20 @@ function warn( ...params ) {
 }
 
 /**
- * Logs an error message with the 'THREE.' prefix.
+ * Logs an error message with the 'TRUCE.' prefix.
  *
  * If a custom console function is set via setConsoleFunction(), it will be used
  * instead of the native console.error. The first parameter is treated as the
- * method name and is automatically prefixed with 'THREE.'.
+ * method name and is automatically prefixed with 'TRUCE.'.
  *
  * @param {...any} params - The message components. The first param is used as
- *                          the method name and prefixed with 'THREE.'.
+ *                          the method name and prefixed with 'TRUCE.'.
  */
 function error( ...params ) {
 
 	params = enhanceLogMessage( params );
 
-	const message = 'THREE.' + params.shift();
+	const message = 'TRUCE.' + params.shift();
 
 	if ( _setConsoleFunction ) {
 

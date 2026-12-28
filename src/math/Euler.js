@@ -16,8 +16,8 @@ const _quaternion = /*@__PURE__*/ new Quaternion();
  * order) in the corresponding order.
  *
  * ```js
- * const a = new THREE.Euler( 0, 1, 1.57, 'XYZ' );
- * const b = new THREE.Vector3( 1, 0, 1 );
+ * const a = new TRUCE.Euler( 0, 1, 1.57, 'XYZ' );
+ * const b = new TRUCE.Vector3( 1, 0, 1 );
  * b.applyEuler(a);
  * ```
  */
@@ -109,7 +109,7 @@ class Euler {
 	/**
 	 * A string representing the order that the rotations are applied.
 	 *
-	 * three.js uses intrinsic rotations, meaning each rotation is performed around
+	 * Truce uses intrinsic rotations, meaning each rotation is performed around
 	 * the local axes of the already rotated object. For `'XYZ'`, the object is rotated
 	 * around its local X axis first, then its local Y axis and finally its local Z axis,
 	 * which equals the rotation matrix `Rx * Ry * Rz`.
@@ -309,7 +309,7 @@ class Euler {
 
 			default:
 
-				throw new Error( `THREE.Euler: setFromRotationMatrix() does not know the order "${ order }". Use XYZ, YZX, ZXY, XZY, YXZ or ZYX.` );
+				throw new Error( `TRUCE.Euler: setFromRotationMatrix() does not know the order "${ order }". Use XYZ, YZX, ZXY, XZY, YXZ or ZYX.` );
 
 		}
 

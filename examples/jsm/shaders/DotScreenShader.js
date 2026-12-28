@@ -4,7 +4,7 @@ import {
 
 /**
  * @module DotScreenShader
- * @three_import import { DotScreenShader } from 'truce/addons/shaders/DotScreenShader.js';
+ * @truce_import import { DotScreenShader } from 'truce/addons/shaders/DotScreenShader.js';
  */
 
 /**

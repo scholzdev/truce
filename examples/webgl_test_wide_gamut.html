@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - test - wide gamut</title>
+		<title>Truce webgl - test - wide gamut</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - test - wide gamut">
+		<meta property="og:title" content="Truce webgl - test - wide gamut">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_test_wide_gamut.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_test_wide_gamut.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			.container {
@@ -71,7 +69,7 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - wide gamut test<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - wide gamut test<br />
 		</div>
 
 		<div class="container">
@@ -83,7 +81,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -91,7 +89,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { DisplayP3ColorSpace, DisplayP3ColorSpaceImpl, LinearDisplayP3ColorSpace, LinearDisplayP3ColorSpaceImpl } from 'truce/addons/math/ColorSpaces.js';
 
@@ -106,7 +104,7 @@
 
 			const isP3Context = WebGL.isColorSpaceAvailable( DisplayP3ColorSpace );
 
-			THREE.ColorManagement.define( {
+			TRUCE.ColorManagement.define( {
 
 				[ DisplayP3ColorSpace ]: DisplayP3ColorSpaceImpl,
 				[ LinearDisplayP3ColorSpace ]: LinearDisplayP3ColorSpaceImpl
@@ -115,7 +113,7 @@
 
 			if ( isP3Context ) {
 
-				THREE.ColorManagement.workingColorSpace = LinearDisplayP3ColorSpace;
+				TRUCE.ColorManagement.workingColorSpace = LinearDisplayP3ColorSpace;
 
 			}
 
@@ -125,18 +123,18 @@
 
 				container = document.querySelector( '.container' );
 
-				sceneL = new THREE.Scene();
-				sceneR = new THREE.Scene();
+				sceneL = new TRUCE.Scene();
+				sceneR = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.z = 6;
 
-				loader = new THREE.TextureLoader();
+				loader = new TRUCE.TextureLoader();
 
 				initTextures();
 				initSlider();
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -161,11 +159,11 @@
 				textureL = await loader.loadAsync( path.replace( '{colorSpace}', 'srgb' ) );
 				textureR = await loader.loadAsync( path.replace( '{colorSpace}', 'p3' ) );
 
-				textureL.colorSpace = THREE.SRGBColorSpace;
+				textureL.colorSpace = TRUCE.SRGBColorSpace;
 				textureR.colorSpace = DisplayP3ColorSpace;
 
-				sceneL.background = THREE.TextureUtils.contain( textureL, window.innerWidth / window.innerHeight );
-				sceneR.background = THREE.TextureUtils.contain( textureR, window.innerWidth / window.innerHeight );
+				sceneL.background = TRUCE.TextureUtils.contain( textureL, window.innerWidth / window.innerHeight );
+				sceneR.background = TRUCE.TextureUtils.contain( textureR, window.innerWidth / window.innerHeight );
 
 			}
 
@@ -217,8 +215,8 @@
 
 				renderer.setSize( window.innerWidth, window.innerHeight );
 
-				THREE.TextureUtils.contain( sceneL.background, window.innerWidth / window.innerHeight );
-				THREE.TextureUtils.contain( sceneR.background, window.innerWidth / window.innerHeight );
+				TRUCE.TextureUtils.contain( sceneL.background, window.innerWidth / window.innerHeight );
+				TRUCE.TextureUtils.contain( sceneR.background, window.innerWidth / window.innerHeight );
 
 				updateSlider( sliderPos );
 
@@ -226,7 +224,7 @@
 
 			function onGamutChange( { matches } ) {
 
-				renderer.outputColorSpace = isP3Context && matches ? DisplayP3ColorSpace : THREE.SRGBColorSpace;
+				renderer.outputColorSpace = isP3Context && matches ? DisplayP3ColorSpace : TRUCE.SRGBColorSpace;
 
 				textureL.needsUpdate = true;
 				textureR.needsUpdate = true;

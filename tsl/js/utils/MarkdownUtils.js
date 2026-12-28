@@ -1,5 +1,5 @@
 import { marked } from 'marked';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import * as TSL from 'truce/tsl';
 
 marked.use( {
@@ -1376,7 +1376,7 @@ function isTslBuiltIn( name ) {
 
 		tslKeys = new Set( [
 			...Object.keys( TSL ),
-			...Object.keys( THREE )
+			...Object.keys( TRUCE )
 		] );
 
 	}

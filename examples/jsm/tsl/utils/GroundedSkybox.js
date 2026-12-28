@@ -2,7 +2,7 @@ import { Fn, If, vec3, float, min, cameraPosition, positionWorld } from 'truce/t
 
 /**
  * @module GroundedSkybox
- * @three_import import { getGroundProjectedNormal } from 'truce/addons/tsl/utils/GroundedSkybox.js';
+ * @truce_import import { getGroundProjectedNormal } from 'truce/addons/tsl/utils/GroundedSkybox.js';
  */
 
 /**

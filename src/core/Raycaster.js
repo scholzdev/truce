@@ -132,7 +132,7 @@ class Raycaster {
 
 		} else {
 
-			throw new Error( `THREE.Raycaster: setFromCamera() needs a PerspectiveCamera or an OrthographicCamera, but this is a ${ camera.type }.` );
+			throw new Error( `TRUCE.Raycaster: setFromCamera() needs a PerspectiveCamera or an OrthographicCamera, but this is a ${ camera.type }.` );
 
 		}
 
@@ -189,7 +189,7 @@ class Raycaster {
 	 * Note that for meshes, faces must be pointed towards the origin of the ray in order
 	 * to be detected; intersections of the ray passing through the back of a face will not
 	 * be detected. To raycast against both faces of an object, you'll want to set  {@link Material#side}
-	 * to `THREE.DoubleSide`.
+	 * to `TRUCE.DoubleSide`.
 	 *
 	 * Note that a ray hitting a triangle mesh exactly along an edge shared by two faces may be
 	 * reported by both faces, resulting in two coincident intersections (identical point and

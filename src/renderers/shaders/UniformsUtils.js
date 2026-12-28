@@ -27,7 +27,7 @@ export function cloneUniforms( src ) {
 
 			const property = src[ u ][ p ];
 
-			if ( isThreeObject( property ) ) {
+			if ( isTruceObject( property ) ) {
 
 				if ( property.isRenderTargetTexture ) {
 
@@ -42,7 +42,7 @@ export function cloneUniforms( src ) {
 
 			} else if ( Array.isArray( property ) ) {
 
-				if ( isThreeObject( property[ 0 ] ) ) {
+				if ( isTruceObject( property[ 0 ] ) ) {
 
 					const clonedProperty = [];
 
@@ -102,7 +102,7 @@ export function mergeUniforms( uniforms ) {
 
 }
 
-function isThreeObject( property ) {
+function isTruceObject( property ) {
 
 	return ( property && ( property.isColor ||
 		property.isMatrix3 || property.isMatrix4 ||
@@ -131,12 +131,12 @@ export function getUnlitUniformColorSpace( renderer ) {
 
 	if ( currentRenderTarget === null ) {
 
-		// https://github.com/mrdoob/three.js/pull/23937#issuecomment-1111067398
+		// upstream #23937
 		return renderer.outputColorSpace;
 
 	}
 
-	// https://github.com/mrdoob/three.js/issues/27868
+	// upstream #27868
 	if ( currentRenderTarget.isXRRenderTarget === true ) {
 
 		return currentRenderTarget.texture.colorSpace;

@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - roughness reflection</title>
+		<title>Truce webgpu - roughness reflection</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - roughness reflection">
+		<meta property="og:title" content="Truce webgpu - roughness reflection">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_reflection_roughness.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_reflection_roughness.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Roughness Reflection</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Roughness Reflection</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, vec2, vec4, texture, uv, textureBicubic, rangeFogFactor, reflector, time } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -52,15 +50,15 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.25, 30 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.25, 30 );
 				camera.position.set( - 4, 1, 4 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				const loader = new UltraHDRLoader();
 				loader.load( 'textures/equirectangular/spruit_sunrise_2k.hdr.jpg', function ( texture ) {
 
-					texture.mapping = THREE.EquirectangularReflectionMapping;
+					texture.mapping = TRUCE.EquirectangularReflectionMapping;
 					texture.needsUpdate = true;
 
 					scene.background = texture;
@@ -70,21 +68,21 @@
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				const uvMap = textureLoader.load( 'textures/uv_grid_directx.jpg' );
-				uvMap.colorSpace = THREE.SRGBColorSpace;
+				uvMap.colorSpace = TRUCE.SRGBColorSpace;
 
 				const perlinMap = textureLoader.load( './textures/noises/perlin/rgb-256x256.png' );
-				perlinMap.wrapS = THREE.RepeatWrapping;
-				perlinMap.wrapT = THREE.RepeatWrapping;
-				perlinMap.colorSpace = THREE.SRGBColorSpace;
+				perlinMap.wrapS = TRUCE.RepeatWrapping;
+				perlinMap.wrapT = TRUCE.RepeatWrapping;
+				perlinMap.colorSpace = TRUCE.SRGBColorSpace;
 
 				// uv box for debugging
 			
-				const mesh = new THREE.Mesh(
-					new THREE.BoxGeometry( 1, 1, 1 ),
-					new THREE.MeshStandardNodeMaterial( {
+				const mesh = new TRUCE.Mesh(
+					new TRUCE.BoxGeometry( 1, 1, 1 ),
+					new TRUCE.MeshStandardNodeMaterial( {
 						map: uvMap,
 						roughnessMap: uvMap,
 						emissiveMap: uvMap,
@@ -105,7 +103,7 @@
 				const animatedUV = uv().mul( 10 ).add( vec2( time.mul( .1 ), 0 ) );
 				const roughness = texture( perlinMap, animatedUV ).r.mul( 2 ).saturate();
 
-				const floorMaterial = new THREE.MeshStandardNodeMaterial();
+				const floorMaterial = new TRUCE.MeshStandardNodeMaterial();
 				floorMaterial.transparent = true;
 				floorMaterial.metalness = 1;
 				floorMaterial.roughnessNode = roughness.mul( .2 );
@@ -121,18 +119,18 @@
 
 				} )();
 
-				const floor = new THREE.Mesh( new THREE.BoxGeometry( 50, .001, 50 ), floorMaterial );
+				const floor = new TRUCE.Mesh( new TRUCE.BoxGeometry( 50, .001, 50 ), floorMaterial );
 				floor.position.set( 0, 0, 0 );
 				floor.zLayer = 0;
 				scene.add( floor );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.toneMappingExposure = 1.5;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );

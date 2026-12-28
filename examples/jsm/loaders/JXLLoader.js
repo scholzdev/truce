@@ -15,11 +15,11 @@ import {
  *
  * ```js
  * const texture = await new JXLLoader().loadAsync( 'image.jxl' );
- * const material = new THREE.MeshStandardMaterial( { emissive: 0xffffff, emissiveMap: texture } );
+ * const material = new TRUCE.MeshStandardMaterial( { emissive: 0xffffff, emissiveMap: texture } );
  * ```
  *
  * @augments Loader
- * @three_import import { JXLLoader } from 'truce/addons/loaders/JXLLoader.js';
+ * @truce_import import { JXLLoader } from 'truce/addons/loaders/JXLLoader.js';
  */
 class JXLLoader extends Loader {
 

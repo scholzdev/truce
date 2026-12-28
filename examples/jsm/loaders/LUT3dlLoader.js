@@ -21,7 +21,7 @@ import {
  * ```
  *
  * @augments Loader
- * @three_import import { LUT3dlLoader } from 'truce/addons/loaders/LUT3dlLoader.js';
+ * @truce_import import { LUT3dlLoader } from 'truce/addons/loaders/LUT3dlLoader.js';
  */
 export class LUT3dlLoader extends Loader {
 
@@ -118,7 +118,7 @@ export class LUT3dlLoader extends Loader {
 
 		if ( result === null ) {
 
-			throw new Error( 'THREE.LUT3dlLoader: Missing grid information' );
+			throw new Error( 'TRUCE.LUT3dlLoader: Missing grid information' );
 
 		}
 

@@ -2,7 +2,7 @@ import { MathUtils, SRGBColorSpace } from 'truce';
 
 /**
  * @module ColorUtils
- * @three_import import * as ColorUtils from 'truce/addons/utils/ColorUtils.js';
+ * @truce_import import * as ColorUtils from 'truce/addons/utils/ColorUtils.js';
  */
 
 /**

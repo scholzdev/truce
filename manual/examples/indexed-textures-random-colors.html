@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Indexed Textures - Random Colors</title>
+    <title>Truce - Indexed Textures - Random Colors</title>
     <style>
     html, body {
         height: 100%;
@@ -61,26 +61,26 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 60;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 10;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 2.5;
 
 	const controls = new OrbitControls( camera, canvas );
@@ -90,20 +90,20 @@ function main() {
 	controls.maxDistance = 4;
 	controls.update();
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( '#246' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( '#246' );
 
-	const pickingScene = new THREE.Scene();
-	pickingScene.background = new THREE.Color( 0 );
+	const pickingScene = new TRUCE.Scene();
+	pickingScene.background = new TRUCE.Color( 0 );
 
 	const maxNumCountries = 512;
 	const paletteTextureWidth = maxNumCountries;
 	const paletteTextureHeight = 1;
 	const palette = new Uint8Array( paletteTextureWidth * 4 );
-	const paletteTexture = new THREE.DataTexture( palette, paletteTextureWidth, paletteTextureHeight );
-	paletteTexture.minFilter = THREE.NearestFilter;
-	paletteTexture.magFilter = THREE.NearestFilter;
-	paletteTexture.colorSpace = THREE.SRGBColorSpace;
+	const paletteTexture = new TRUCE.DataTexture( palette, paletteTextureWidth, paletteTextureHeight );
+	paletteTexture.minFilter = TRUCE.NearestFilter;
+	paletteTexture.magFilter = TRUCE.NearestFilter;
+	paletteTexture.colorSpace = TRUCE.SRGBColorSpace;
 	for ( let i = 1; i < palette.length; ++ i ) {
 
 		palette[ i ] = Math.random() * 256;
@@ -116,15 +116,15 @@ function main() {
 
 	{
 
-		const loader = new THREE.TextureLoader();
-		const geometry = new THREE.SphereGeometry( 1, 64, 32 );
+		const loader = new TRUCE.TextureLoader();
+		const geometry = new TRUCE.SphereGeometry( 1, 64, 32 );
 
 		const indexTexture = loader.load( 'resources/data/world/country-index-texture.png', render );
-		indexTexture.minFilter = THREE.NearestFilter;
-		indexTexture.magFilter = THREE.NearestFilter;
+		indexTexture.minFilter = TRUCE.NearestFilter;
+		indexTexture.magFilter = TRUCE.NearestFilter;
 
-		const pickingMaterial = new THREE.MeshBasicMaterial( { map: indexTexture } );
-		pickingScene.add( new THREE.Mesh( geometry, pickingMaterial ) );
+		const pickingMaterial = new TRUCE.MeshBasicMaterial( { map: indexTexture } );
+		pickingScene.add( new TRUCE.Mesh( geometry, pickingMaterial ) );
 
 		const fragmentShaderReplacements = [
 			{
@@ -153,7 +153,7 @@ function main() {
 		];
 
 		const texture = loader.load( 'resources/data/world/country-outlines-4k.png', render );
-		const material = new THREE.MeshBasicMaterial( { map: texture } );
+		const material = new TRUCE.MeshBasicMaterial( { map: texture } );
 		material.onBeforeCompile = function ( shader ) {
 
 			fragmentShaderReplacements.forEach( ( rep ) => {
@@ -167,7 +167,7 @@ function main() {
 
 		};
 
-		scene.add( new THREE.Mesh( geometry, material ) );
+		scene.add( new TRUCE.Mesh( geometry, material ) );
 
 	}
 
@@ -182,18 +182,18 @@ function main() {
 	let countryInfos;
 	async function loadCountryData() {
 
-		countryInfos = await loadJSON( 'resources/data/world/country-info.json' ); /* threejs.org: url */
+		countryInfos = await loadJSON( 'resources/data/world/country-info.json' ); /* Truce.org: url */
 
 		const lonFudge = Math.PI * 1.5;
 		const latFudge = Math.PI;
 		// these helpers will make it easy to position the boxes
 		// We can rotate the lon helper on its Y axis to the longitude
-		const lonHelper = new THREE.Object3D();
+		const lonHelper = new TRUCE.Object3D();
 		// We rotate the latHelper on its X axis to the latitude
-		const latHelper = new THREE.Object3D();
+		const latHelper = new TRUCE.Object3D();
 		lonHelper.add( latHelper );
 		// The position helper moves the object to the edge of the sphere
-		const positionHelper = new THREE.Object3D();
+		const positionHelper = new TRUCE.Object3D();
 		positionHelper.position.z = 1;
 		latHelper.add( positionHelper );
 
@@ -203,12 +203,12 @@ function main() {
 			const { lat, lon, min, max, name } = countryInfo;
 
 			// adjust the helpers to point to the latitude and longitude
-			lonHelper.rotation.y = THREE.MathUtils.degToRad( lon ) + lonFudge;
-			latHelper.rotation.x = THREE.MathUtils.degToRad( lat ) + latFudge;
+			lonHelper.rotation.y = TRUCE.MathUtils.degToRad( lon ) + lonFudge;
+			latHelper.rotation.x = TRUCE.MathUtils.degToRad( lat ) + latFudge;
 
 			// get the position of the lat/lon
 			positionHelper.updateWorldMatrix( true, false );
-			const position = new THREE.Vector3();
+			const position = new TRUCE.Vector3();
 			positionHelper.getWorldPosition( position );
 			countryInfo.position = position;
 
@@ -232,10 +232,10 @@ function main() {
 
 	loadCountryData();
 
-	const tempV = new THREE.Vector3();
-	const cameraToPoint = new THREE.Vector3();
-	const cameraPosition = new THREE.Vector3();
-	const normalMatrix = new THREE.Matrix3();
+	const tempV = new TRUCE.Vector3();
+	const cameraToPoint = new TRUCE.Vector3();
+	const cameraPosition = new TRUCE.Vector3();
+	const normalMatrix = new TRUCE.Matrix3();
 
 	const settings = {
 		minArea: 20,
@@ -321,7 +321,7 @@ function main() {
 		constructor() {
 
 			// create a 1x1 pixel render target
-			this.pickingTexture = new THREE.WebGLRenderTarget( 1, 1 );
+			this.pickingTexture = new TRUCE.WebGLRenderTarget( 1, 1 );
 			this.pixelBuffer = new Uint8Array( 4 );
 
 		}

@@ -16,7 +16,7 @@ import {
  * A helper for visualizing the cascades of a CSM instance.
  *
  * @augments Group
- * @three_import import { CSMHelper } from 'truce/addons/csm/CSMHelper.js';
+ * @truce_import import { CSMHelper } from 'truce/addons/csm/CSMHelper.js';
  */
 class CSMHelper extends Group {
 

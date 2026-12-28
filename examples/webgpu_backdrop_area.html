@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js - WebGPU - Backdrop Area</title>
+		<title>Truce - WebGPU - Backdrop Area</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js - WebGPU - Backdrop Area">
+		<meta property="og:title" content="Truce - WebGPU - Backdrop Area">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_backdrop_area.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_backdrop_area.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Backdrop Area</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Backdrop Area</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { color, positionWorld, linearDepth, viewportLinearDepth, viewportSharedTexture, screenUV, hue, time, checker, uv, modelScale } from 'truce/tsl';
 			import { hashBlur } from 'truce/addons/tsl/display/hashBlur.js';
 
@@ -54,17 +52,17 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.25, 25 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.25, 25 );
 				camera.position.set( 3, 2, 3 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.backgroundNode = hue( screenUV.y.mix( color( 0x66bbff ), color( 0x4466ff ) ), time.mul( 0.1 ) );
 				camera.lookAt( 0, 1, 0 );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				const ambient = new THREE.AmbientLight( 0xffffff, 2.5 );
+				const ambient = new TRUCE.AmbientLight( 0xffffff, 2.5 );
 				scene.add( ambient );
 			
 				// model
@@ -73,7 +71,7 @@
 				loader.load( 'models/gltf/Michelle.glb', function ( gltf ) {
 
 					const object = gltf.scene;
-					mixer = new THREE.AnimationMixer( object );
+					mixer = new TRUCE.AnimationMixer( object );
 
 					const action = mixer.clipAction( gltf.animations[ 0 ] );
 					action.play();
@@ -93,36 +91,36 @@
 				const depthAlphaNode = depthDistance.oneMinus().smoothstep( .90, 2 ).mul( 10 ).saturate();
 				const depthBlurred = hashBlur( viewportSharedTexture(), depthDistance.smoothstep( 0, .6 ).mul( 40 ).clamp().mul( .1 ) );
 
-				const blurredBlur = new THREE.MeshBasicNodeMaterial();
+				const blurredBlur = new TRUCE.MeshBasicNodeMaterial();
 				blurredBlur.backdropNode = depthBlurred.add( depthAlphaNode.mix( color( 0x003399 ).mul( .3 ), 0 ) );
 				blurredBlur.transparent = true;
-				blurredBlur.side = THREE.DoubleSide;
+				blurredBlur.side = TRUCE.DoubleSide;
 
-				const depthMaterial = new THREE.MeshBasicNodeMaterial();
+				const depthMaterial = new TRUCE.MeshBasicNodeMaterial();
 				depthMaterial.backdropNode = depthAlphaNode;
 				depthMaterial.transparent = true;
-				depthMaterial.side = THREE.DoubleSide;
+				depthMaterial.side = TRUCE.DoubleSide;
 
-				const checkerMaterial = new THREE.MeshBasicNodeMaterial();
+				const checkerMaterial = new TRUCE.MeshBasicNodeMaterial();
 				checkerMaterial.backdropNode = hashBlur( viewportSharedTexture(), .05 );
 				checkerMaterial.backdropAlphaNode = checker( uv().mul( 3 ).mul( modelScale.xy ) );
 				checkerMaterial.opacityNode = checkerMaterial.backdropAlphaNode;
 				checkerMaterial.transparent = true;
-				checkerMaterial.side = THREE.DoubleSide;
+				checkerMaterial.side = TRUCE.DoubleSide;
 
-				const pixelMaterial = new THREE.MeshBasicNodeMaterial();
+				const pixelMaterial = new TRUCE.MeshBasicNodeMaterial();
 				pixelMaterial.backdropNode = viewportSharedTexture( screenUV.mul( 100 ).floor().div( 100 ) );
 				pixelMaterial.transparent = true;
 
 				// box / floor
 
-				const box = new THREE.Mesh( new THREE.BoxGeometry( 2, 2, 2 ), blurredBlur );
+				const box = new TRUCE.Mesh( new TRUCE.BoxGeometry( 2, 2, 2 ), blurredBlur );
 				box.position.set( 0, 1, 0 );
 				box.renderOrder = 1;
 				box.zLayer = 0;
 				scene.add( box );
 
-				const floor = new THREE.Mesh( new THREE.BoxGeometry( 5, .01, 5 ), new THREE.MeshBasicNodeMaterial( {
+				const floor = new TRUCE.Mesh( new TRUCE.BoxGeometry( 5, .01, 5 ), new TRUCE.MeshBasicNodeMaterial( {
 					color: 0xff6600,
 					opacityNode: positionWorld.xz.distance( 0 ).oneMinus().clamp(),
 					transparent: true,
@@ -134,11 +132,11 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( /*{ antialias: true }*/ );
+				renderer = new TRUCE.WebGPURenderer( /*{ antialias: true }*/ );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.toneMappingExposure = .9;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );

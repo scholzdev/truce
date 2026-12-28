@@ -2,26 +2,24 @@
 <html lang="en">
 
 <head>
-	<title>three.js vr - handinput - point and drag</title>
+	<title>Truce vr - handinput - point and drag</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js vr - handinput - point and drag">
+		<meta property="og:title" content="Truce vr - handinput - point and drag">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webxr_vr_handinput_pointerdrag.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webxr_vr_handinput_pointerdrag.jpg">
 	<link type="text/css" rel="stylesheet" href="main.css">
 </head>
 
 <body>
 
 	<div id="info">
-		<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> vr - handinput - point and drag<br />
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> vr - handinput - point and drag<br />
 	</div>
 
 	<script type="importmap">
 		{
 			"imports": {
-				"truce": "../build/three.module.js",
+				"truce": "../build/truce.module.js",
 				"truce/addons/": "./jsm/"
 			}
 		}
@@ -29,7 +27,7 @@
 
 	<script type="module">
 
-		import * as THREE from 'truce';
+		import * as TRUCE from 'truce';
 		import { VRButton } from 'truce/addons/webxr/VRButton.js';
 		import { XRControllerModelFactory } from 'truce/addons/webxr/XRControllerModelFactory.js';
 		import { OculusHandModel } from 'truce/addons/webxr/OculusHandModel.js';
@@ -54,9 +52,9 @@
 
 		function makeButtonMesh( x, y, z, color ) {
 
-			const geometry = new THREE.BoxGeometry( x, y, z );
-			const material = new THREE.MeshPhongMaterial( { color: color } );
-			const buttonMesh = new THREE.Mesh( geometry, material );
+			const geometry = new TRUCE.BoxGeometry( x, y, z );
+			const material = new TRUCE.MeshPhongMaterial( { color: color } );
+			const buttonMesh = new TRUCE.Mesh( geometry, material );
 			return buttonMesh;
 
 		}
@@ -66,15 +64,15 @@
 			const container = document.createElement( 'div' );
 			document.body.appendChild( container );
 
-			scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0x444444 );
+			scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0x444444 );
 
-			camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 10 );
+			camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 10 );
 			camera.position.set( 0, 1.2, 0.3 );
 
-			scene.add( new THREE.HemisphereLight( 0xcccccc, 0x999999, 3 ) );
+			scene.add( new TRUCE.HemisphereLight( 0xcccccc, 0x999999, 3 ) );
 
-			const light = new THREE.DirectionalLight( 0xffffff, 3 );
+			const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 			light.position.set( 0, 6, 0 );
 			light.castShadow = true;
 			light.shadow.camera.top = 2;
@@ -84,7 +82,7 @@
 			light.shadow.mapSize.set( 4096, 4096 );
 			scene.add( light );
 
-			renderer = new THREE.WebGLRenderer( { antialias: true } );
+			renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setAnimationLoop( animate );
@@ -136,19 +134,19 @@
 			handPointers = [ handPointer1, handPointer2 ];
 
 			// setup objects in scene
-			const floorGeometry = new THREE.PlaneGeometry( 4, 4 );
-			const floorMaterial = new THREE.MeshPhongMaterial( { color: 0x222222 } );
-			const floor = new THREE.Mesh( floorGeometry, floorMaterial );
+			const floorGeometry = new TRUCE.PlaneGeometry( 4, 4 );
+			const floorMaterial = new TRUCE.MeshPhongMaterial( { color: 0x222222 } );
+			const floor = new TRUCE.Mesh( floorGeometry, floorMaterial );
 			floor.rotation.x = - Math.PI / 2;
 			floor.receiveShadow = true;
 			scene.add( floor );
 
-			const menuGeometry = new THREE.PlaneGeometry( 0.24, 0.5 );
-			const menuMaterial = new THREE.MeshPhongMaterial( {
+			const menuGeometry = new TRUCE.PlaneGeometry( 0.24, 0.5 );
+			const menuMaterial = new TRUCE.MeshPhongMaterial( {
 				opacity: 0,
 				transparent: true,
 			} );
-			menuMesh = new THREE.Mesh( menuGeometry, menuMaterial );
+			menuMesh = new TRUCE.Mesh( menuGeometry, menuMaterial );
 			menuMesh.position.set( 0.4, 1, - 1 );
 			menuMesh.rotation.y = - Math.PI / 12;
 			scene.add( menuMesh );
@@ -178,7 +176,7 @@
 
 			for ( let i = 0; i < 20; i ++ ) {
 
-				const object = new THREE.Mesh( new THREE.BoxGeometry( 0.15, 0.15, 0.15 ), new THREE.MeshLambertMaterial( { color: 0xffffff } ) );
+				const object = new TRUCE.Mesh( new TRUCE.BoxGeometry( 0.15, 0.15, 0.15 ), new TRUCE.MeshLambertMaterial( { color: 0xffffff } ) );
 				scene.add( object );
 
 				intersectables.push( object );

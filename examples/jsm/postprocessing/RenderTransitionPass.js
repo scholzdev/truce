@@ -16,7 +16,7 @@ import { FullScreenQuad, Pass } from './Pass.js';
  * ```
  *
  * @augments Pass
- * @three_import import { RenderTransitionPass } from 'truce/addons/postprocessing/RenderTransitionPass.js';
+ * @truce_import import { RenderTransitionPass } from 'truce/addons/postprocessing/RenderTransitionPass.js';
  */
 class RenderTransitionPass extends Pass {
 

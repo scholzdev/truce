@@ -10,15 +10,15 @@ const _offsetMatrix = /*@__PURE__*/ new Matrix4();
 const _identityMatrix = /*@__PURE__*/ new Matrix4();
 
 /**
- * Class for representing the armatures in `three.js`. The skeleton
+ * Class for representing the armatures in `Truce`. The skeleton
  * is defined by a hierarchy of bones.
  *
  * ```js
  * const bones = [];
  *
- * const shoulder = new THREE.Bone();
- * const elbow = new THREE.Bone();
- * const hand = new THREE.Bone();
+ * const shoulder = new TRUCE.Bone();
+ * const elbow = new TRUCE.Bone();
+ * const hand = new TRUCE.Bone();
  *
  * shoulder.add( elbow );
  * elbow.add( hand );
@@ -29,7 +29,7 @@ const _identityMatrix = /*@__PURE__*/ new Matrix4();
  * elbow.position.y = 0;
  * hand.position.y = 5;
  *
- * const armSkeleton = new THREE.Skeleton( bones );
+ * const armSkeleton = new TRUCE.Skeleton( bones );
  * ```
  */
 class Skeleton {
@@ -123,7 +123,7 @@ class Skeleton {
 
 			if ( bones.length !== boneInverses.length ) {
 
-				throw new Error( `THREE.Skeleton: There are ${ bones.length } bones, but ${ boneInverses.length } inverse matrices.` );
+				throw new Error( `TRUCE.Skeleton: There are ${ bones.length } bones, but ${ boneInverses.length } inverse matrices.` );
 
 			}
 
@@ -344,7 +344,7 @@ class Skeleton {
 			const uuid = json.bones[ i ];
 			const bone = bones[ uuid ];
 
-			if ( bone === undefined ) throw new Error( `THREE.Skeleton: The bone ${ uuid } does not exist.` );
+			if ( bone === undefined ) throw new Error( `TRUCE.Skeleton: The bone ${ uuid } does not exist.` );
 
 			this.bones.push( bone );
 			this.boneInverses.push( new Matrix4().fromArray( json.boneInverses[ i ] ) );

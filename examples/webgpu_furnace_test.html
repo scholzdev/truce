@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - white furnace test</title>
+		<title>Truce webgpu - white furnace test</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - white furnace test">
+		<meta property="og:title" content="Truce webgpu - white furnace test">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_furnace_test.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_furnace_test.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info" class="invert">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>White Furnace Energy Conservation Test</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>White Furnace Energy Conservation Test</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -56,7 +54,7 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setSize( width, height );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				document.body.appendChild( renderer.domElement );
@@ -65,11 +63,11 @@
 
 				// scene
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// camera
 
-				camera = new THREE.PerspectiveCamera( 40, aspect, 1, 30 );
+				camera = new TRUCE.PerspectiveCamera( 40, aspect, 1, 30 );
 				camera.position.set( 0, 0, 18 );
 
 				//
@@ -82,13 +80,13 @@
 
 			function createObjects() {
 
-				const geometry = new THREE.SphereGeometry( 0.4, 32, 16 );
+				const geometry = new TRUCE.SphereGeometry( 0.4, 32, 16 );
 
 				for ( let x = 0; x <= 10; x ++ ) {
 
 					for ( let y = 0; y <= 10; y ++ ) {
 
-						const material = new THREE.MeshPhysicalMaterial( {
+						const material = new TRUCE.MeshPhysicalMaterial( {
 							roughness: x / 10,
 							metalness: y / 10,
 							color: 0xffffff,
@@ -98,7 +96,7 @@
 							ior: 1.5
 						} );
 
-						const mesh = new THREE.Mesh( geometry, material );
+						const mesh = new TRUCE.Mesh( geometry, material );
 						mesh.position.x = x - 5;
 						mesh.position.y = 5 - y;
 						mesh.zLayer = 0;
@@ -112,10 +110,10 @@
 
 			function createEnvironment() {
 
-				const envScene = new THREE.Scene();
-				envScene.background = new THREE.Color( COLOR );
+				const envScene = new TRUCE.Scene();
+				envScene.background = new TRUCE.Color( COLOR );
 
-				const pmremGenerator = new THREE.PMREMGenerator( renderer );
+				const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 				radianceMap = pmremGenerator.fromScene( envScene ).texture;
 				pmremGenerator.dispose();
 

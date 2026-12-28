@@ -3,7 +3,7 @@
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
  */
-import { Color, Vector2, Vector3, Vector4, Matrix2, Matrix3, Matrix4, error, UnsignedIntType, IntType, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, AlphaFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, EventDispatcher, generateUUID, warn, WebGLCoordinateSystem, WebGPUCoordinateSystem, ColorManagement, SRGBTransfer, NoToneMapping, StaticDrawUsage, InterleavedBufferAttribute, InterleavedBuffer, DynamicDrawUsage, NoColorSpace, log as log$1, warnOnce, NormalBlending, SrcAlphaFactor, OneMinusSrcAlphaFactor, AddEquation, MaterialBlending, NoBlending, Sphere, Texture, Compatibility, LessCompare, LessEqualCompare, GreaterCompare, GreaterEqualCompare, NearestFilter, DataTexture, RGBAFormat, FloatType, BackSide, DoubleSide, FramebufferTexture, LinearMipmapLinearFilter, DepthTexture, RenderTarget, Object3D, HalfFloatType, LinearMipMapLinearFilter, Plane, CubeTexture, CubeReflectionMapping, CubeRefractionMapping, TangentSpaceNormalMap, NoNormalPacking, NormalRGPacking, NormalGAPacking, ObjectSpaceNormalMap, RED_GREEN_RGTC2_Format, RG11_EAC_Format, nthDecal, getZLayer, InstancedBufferAttribute, DataArrayTexture, Layers, VSMShadowMap, hasCallback, RenderObjectRefreshType, Material, Mesh, OrthographicCamera, BufferGeometry, Float32BufferAttribute, BufferAttribute, UVMapping, LinearSRGBColorSpace, UnsignedInt248Type, Frustum, Box3, PCFShadowMap, LinearFilter, BasicShadowMap, CubeDepthTexture, ClampToEdgeWrapping } from './three.core.js';
+import { Color, Vector2, Vector3, Vector4, Matrix2, Matrix3, Matrix4, UnsignedIntType, IntType, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, AlphaFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, EventDispatcher, generateUUID, WebGLCoordinateSystem, WebGPUCoordinateSystem, ColorManagement, SRGBTransfer, NoToneMapping, StaticDrawUsage, InterleavedBufferAttribute, InterleavedBuffer, DynamicDrawUsage, warn, NoColorSpace, log as log$1, warnOnce, NormalBlending, SrcAlphaFactor, OneMinusSrcAlphaFactor, AddEquation, MaterialBlending, NoBlending, Sphere, Texture, Compatibility, LessCompare, LessEqualCompare, GreaterCompare, GreaterEqualCompare, NearestFilter, DataTexture, RGBAFormat, FloatType, BackSide, DoubleSide, FramebufferTexture, LinearMipmapLinearFilter, DepthTexture, RenderTarget, Object3D, HalfFloatType, LinearMipMapLinearFilter, Plane, CubeTexture, CubeReflectionMapping, CubeRefractionMapping, TangentSpaceNormalMap, NoNormalPacking, NormalRGPacking, NormalGAPacking, ObjectSpaceNormalMap, RED_GREEN_RGTC2_Format, RG11_EAC_Format, nthDecal, getZLayer, InstancedBufferAttribute, DataArrayTexture, Layers, VSMShadowMap, hasCallback, RenderObjectRefreshType, Material, Mesh, OrthographicCamera, BufferGeometry, Float32BufferAttribute, BufferAttribute, UVMapping, LinearSRGBColorSpace, UnsignedInt248Type, Frustum, Box3, PCFShadowMap, LinearFilter, BasicShadowMap, CubeDepthTexture, ClampToEdgeWrapping } from './truce.core.js';
 
 /**
  * Possible shader stages.
@@ -74,12 +74,47 @@ const defaultBuildStages = [ 'setup', 'analyze', 'generate' ];
 const shaderStages = [ ...defaultShaderStages, 'compute' ];
 const vectorComponents = [ 'x', 'y', 'z', 'w' ];
 
+/**
+ * Custom error class for node-related errors, including stack trace information.
+ */
+class NodeError extends Error {
+
+	/**
+	 * Constructs a new node error.
+	 *
+	 * @param {string} message - The message.
+	 * @param {?StackTrace} [stackTrace=null] - The stack trace of the code that created the node. Its location is added to the message, if it is known.
+	 */
+	constructor( message, stackTrace = null ) {
+
+		super( stackTrace !== null && stackTrace.stack.length > 0 ? `${ message } (${ stackTrace.getLocation() })` : message );
+
+		/**
+		 * The name of the error.
+		 *
+		 * @type {string}
+		 */
+		this.name = 'NodeError';
+
+		/**
+		 * The stack trace associated with the error.
+		 *
+		 * @type {?StackTrace}
+		 */
+		this.stackTrace = stackTrace;
+
+	}
+
+}
+
 // Pre-compiled RegExp patterns for ignored files
 const IGNORED_FILES = [
 	/^StackTrace\.js$/,
 	/^TSLCore\.js$/,
+	/^TSLBase\.js$/,
+	/^Discard\.js$/,
 	/^.*Node\.js$/,
-	/^three\.webgpu.*\.js$/
+	/^(three|truce)\.(webgpu|nodes|core|tsl)(\.min)?\.js$/
 ];
 
 /**
@@ -337,7 +372,7 @@ function getTypedArrayFromType( type ) {
 	if ( /uint/.test( type ) ) return Uint32Array;
 	if ( /int/.test( type ) ) return Int32Array;
 
-	throw new Error( `THREE.NodeUtils: Unsupported type: ${type}` );
+	throw new Error( `TRUCE.NodeUtils: Unsupported type: ${type}` );
 
 }
 
@@ -359,7 +394,7 @@ function getLengthFromType( type ) {
 	if ( /mat3/.test( type ) ) return 9;
 	if ( /mat4/.test( type ) ) return 16;
 
-	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
+	throw new NodeError( `TRUCE.TSL: Unsupported type "${ type }".`, new StackTrace() );
 
 }
 
@@ -381,7 +416,7 @@ function getMemoryLengthFromType( type ) {
 	if ( /mat3/.test( type ) ) return 12;
 	if ( /mat4/.test( type ) ) return 16;
 
-	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
+	throw new NodeError( `TRUCE.TSL: Unsupported type "${ type }".`, new StackTrace() );
 
 }
 
@@ -403,7 +438,7 @@ function getAlignmentFromType( type ) {
 	if ( /mat3/.test( type ) ) return 4;
 	if ( /mat4/.test( type ) ) return 4;
 
-	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
+	throw new NodeError( `TRUCE.TSL: Unsupported type "${ type }".`, new StackTrace() );
 
 }
 
@@ -1865,7 +1900,7 @@ class Node extends EventDispatcher {
 	 */
 	updateBefore( /*frame*/ ) {
 
-		warn( 'Abstract function.' );
+		throw new Error( `TRUCE.Node: "${ this.type }" wants an update, but it does not implement updateBefore().` );
 
 	}
 
@@ -1879,7 +1914,7 @@ class Node extends EventDispatcher {
 	 */
 	updateAfter( /*frame*/ ) {
 
-		warn( 'Abstract function.' );
+		throw new Error( `TRUCE.Node: "${ this.type }" wants an update, but it does not implement updateAfter().` );
 
 	}
 
@@ -1893,7 +1928,7 @@ class Node extends EventDispatcher {
 	 */
 	update( /*frame*/ ) {
 
-		warn( 'Abstract function.' );
+		throw new Error( `TRUCE.Node: "${ this.type }" wants an update, but it does not implement update().` );
 
 	}
 
@@ -2053,6 +2088,7 @@ class Node extends EventDispatcher {
 				// for all requested output types.
 
 				const isGenerateOnce = this.generate.length < 2;
+				const needsValue = generateOutput !== null && generateOutput !== 'void' && generateOutput !== 'OutputType';
 
 				if ( isGenerateOnce ) {
 
@@ -2062,25 +2098,17 @@ class Node extends EventDispatcher {
 
 					if ( result === undefined ) {
 
-						if ( nodeData.generated === undefined ) {
+						if ( nodeData.generated === true ) throw new NodeError( `TRUCE.TSL: A node of the type "${ this.type }" depends on itself.`, this.stackTrace );
 
-							nodeData.generated = true;
+						nodeData.generated = true;
 
-							result = this.generate( builder ) || '';
+						result = this.generate( builder ) || '';
 
-							nodeData.snippet = result;
-
-						} else {
-
-							warn( 'Node: Recursion detected.', this );
-
-							result = '/* Recursion detected. */';
-
-						}
+						nodeData.snippet = result;
 
 					}
 
-					result = builder.format( result, type, generateOutput );
+					if ( result !== '' || needsValue === false ) result = builder.format( result, type, generateOutput );
 
 				} else {
 
@@ -2088,13 +2116,9 @@ class Node extends EventDispatcher {
 
 				}
 
-				if ( result === '' && generateOutput !== null && generateOutput !== 'void' && generateOutput !== 'OutputType' ) {
+				if ( result === '' && needsValue === true ) {
 
-					// if no snippet is generated, return a default value
-
-					error( `TSL: Invalid generated code, expected a "${ generateOutput }".` );
-
-					result = builder.generateConst( generateOutput );
+					throw new NodeError( `TRUCE.TSL: A value of the type "${ generateOutput }" is needed, but this node of the type "${ this.type }" has none. Does a Fn() return nothing?`, this.stackTrace );
 
 				}
 
@@ -2181,7 +2205,15 @@ class Node extends EventDispatcher {
 
 		if ( json.inputNodes !== undefined ) {
 
-			const nodes = json.meta.nodes;
+			const { nodes } = json.meta;
+
+			const getNode = ( uuid ) => {
+
+				if ( nodes[ uuid ] === undefined ) throw new Error( `TRUCE.Node: A ${ this.type } uses the node ${ uuid }, but it does not exist.` );
+
+				return nodes[ uuid ];
+
+			};
 
 			for ( const property in json.inputNodes ) {
 
@@ -2191,7 +2223,7 @@ class Node extends EventDispatcher {
 
 					for ( const uuid of json.inputNodes[ property ] ) {
 
-						inputArray.push( nodes[ uuid ] );
+						inputArray.push( getNode( uuid ) );
 
 					}
 
@@ -2205,7 +2237,7 @@ class Node extends EventDispatcher {
 
 						const uuid = json.inputNodes[ property ][ subProperty ];
 
-						inputObject[ subProperty ] = nodes[ uuid ];
+						inputObject[ subProperty ] = getNode( uuid );
 
 					}
 
@@ -2215,7 +2247,7 @@ class Node extends EventDispatcher {
 
 					const uuid = json.inputNodes[ property ];
 
-					this[ property ] = nodes[ uuid ];
+					this[ property ] = getNode( uuid );
 
 				}
 
@@ -2226,7 +2258,7 @@ class Node extends EventDispatcher {
 	}
 
 	/**
-	 * Serializes the node into the three.js JSON Object/Scene format.
+	 * Serializes the node into the Truce JSON Object/Scene format.
 	 *
 	 * @param {?Object} meta - An optional JSON object that already holds serialized data from other scene objects.
 	 * @return {Object} The serialized node.
@@ -2712,23 +2744,15 @@ class JoinNode extends Node {
 
 		for ( const input of nodes ) {
 
-			if ( length >= maxLength ) {
-
-				error( `TSL: Length of parameters exceeds maximum length of function '${ type }()' type.`, this.stackTrace );
-				break;
-
-			}
-
-			let inputType = input.getNodeType( builder );
-			let inputTypeLength = builder.getTypeLength( inputType );
+			const inputType = input.getNodeType( builder );
+			const inputTypeLength = builder.getTypeLength( inputType );
 			let inputSnippet;
 
 			if ( length + inputTypeLength > maxLength ) {
 
-				error( `TSL: Length of '${ type }()' data exceeds maximum length of output type.`, this.stackTrace );
+				const types = nodes.map( ( node ) => node.getNodeType( builder ) ).join( ', ' );
 
-				inputTypeLength = maxLength - length;
-				inputType = builder.getTypeFromLength( inputTypeLength );
+				throw new NodeError( `TRUCE.TSL: "${ type }( ${ types } )" has too many values, "${ type }" only takes ${ maxLength }.`, this.stackTrace );
 
 			}
 
@@ -2874,6 +2898,16 @@ class SplitNode extends Node {
 			let type = null;
 
 			const componentsLength = this.getVectorLength();
+
+			// a color without alpha is opaque, so only the fourth component of a vector with three is allowed
+
+			const lastComponent = Math.max( ...Array.from( this.components, ( component ) => vectorComponents.indexOf( component ) ) );
+
+			if ( lastComponent >= nodeTypeLength && ! ( nodeTypeLength === 3 && lastComponent === 3 ) ) {
+
+				throw new NodeError( `TRUCE.TSL: ".${ this.components }" does not exist, because the type of this node is "${ node.getNodeType( builder ) }".`, this.stackTrace );
+
+			}
 
 			if ( componentsLength >= nodeTypeLength ) {
 
@@ -3150,7 +3184,7 @@ class InputNode extends Node {
 	/**
 	 * Constructs a new input node.
 	 *
-	 * @param {any} value - The value of this node. This can be any JS primitive, functions, array buffers or even three.js objects (vector, matrices, colors).
+	 * @param {any} value - The value of this node. This can be any JS primitive, functions, array buffers or even Truce objects (vector, matrices, colors).
 	 * @param {?string} nodeType - The node type. If no explicit type is defined, the node tries to derive the type from its value.
 	 */
 	constructor( value, nodeType = null ) {
@@ -3167,7 +3201,7 @@ class InputNode extends Node {
 		this.isInputNode = true;
 
 		/**
-		 * The value of this node. This can be any JS primitive, functions, array buffers or even three.js objects (vector, matrices, colors).
+		 * The value of this node. This can be any JS primitive, functions, array buffers or even Truce objects (vector, matrices, colors).
 		 *
 		 * @type {any}
 		 */
@@ -3265,7 +3299,7 @@ class InputNode extends Node {
 
 	generate( /*builder, output*/ ) {
 
-		warn( 'Abstract function.' );
+		throw new Error( `TRUCE.InputNode: "${ this.type }" does not implement generate().` );
 
 	}
 
@@ -3289,7 +3323,7 @@ class ConstNode extends InputNode {
 	/**
 	 * Constructs a new const node.
 	 *
-	 * @param {any} value - The value of this node. Usually a JS primitive or three.js object (vector, matrix, color).
+	 * @param {any} value - The value of this node. Usually a JS primitive or Truce object (vector, matrix, color).
 	 * @param {?string} nodeType - The node type. If no explicit type is defined, the node tries to derive the type from its value.
 	 */
 	constructor( value, nodeType = null ) {
@@ -3471,11 +3505,7 @@ class MemberNode extends Node {
 
 		if ( this.hasMember( builder ) === false ) {
 
-			warn( `TSL: Member "${ this.property }" does not exist in struct.`, this.stackTrace );
-
-			const type = this.getNodeType( builder );
-
-			return builder.generateConst( type );
+			throw new NodeError( `TRUCE.TSL: The struct has no member "${ this.property }".`, this.stackTrace );
 
 		}
 
@@ -3506,14 +3536,9 @@ function addMethodChaining( name, nodeElement ) {
 
 	// No require StackTrace because this is internal API
 
-	if ( NodeElements.has( name ) ) {
+	if ( typeof nodeElement !== 'function' ) throw new Error( `TRUCE.TSL: Node element ${ name } is not a function` );
 
-		warn( `TSL: Redefinition of method chaining '${ name }'.` );
-		return;
-
-	}
-
-	if ( typeof nodeElement !== 'function' ) throw new Error( `THREE.TSL: Node element ${ name } is not a function` );
+	if ( NodeElements.has( name ) ) throw new Error( `TRUCE.TSL: The method "${ name }()" of the nodes already exists. Use another name.` );
 
 	NodeElements.set( name, nodeElement );
 
@@ -3552,7 +3577,7 @@ NodeChaining.assign = function ( ...params ) {
 
 		} else {
 
-			error( 'TSL: No stack defined for assign operation. Make sure the assign is inside a Fn().', new StackTrace() );
+			throw new NodeError( 'TRUCE.TSL: A value can only be assigned inside of a Fn().', new StackTrace() );
 
 		}
 
@@ -3874,15 +3899,17 @@ const ShaderNodeProxy = function ( NodeClass, scope = null, factor = null, setti
 
 		if ( minParams !== undefined && params.length < minParams ) {
 
-			error( `TSL: "${ tslName }" parameter length is less than minimum required.`, new StackTrace() );
-
-			return params.concat( new Array( minParams - params.length ).fill( 0 ) );
+			throw new NodeError( `TRUCE.TSL: "${ tslName }" needs at least ${ minParams } parameters, but it got ${ params.length }.`, new StackTrace() );
 
 		} else if ( maxParams !== undefined && params.length > maxParams ) {
 
-			error( `TSL: "${ tslName }" parameter length exceeds limit.`, new StackTrace() );
+			throw new NodeError( `TRUCE.TSL: "${ tslName }" takes at most ${ maxParams } parameters, but it got ${ params.length }.`, new StackTrace() );
 
-			return params.slice( 0, maxParams );
+		}
+
+		for ( let i = 0; i < params.length && ( i < minParams || maxParams === Infinity ); i ++ ) {
+
+			if ( params[ i ] === undefined ) throw new NodeError( `TRUCE.TSL: Parameter ${ i + 1 } of "${ tslName }" is undefined. Is it a property or a swizzle that does not exist?`, new StackTrace() );
 
 		}
 
@@ -4110,9 +4137,17 @@ class ShaderCallNodeInternal extends Node {
 			const previousFunctionStack = currentFunctionStack;
 			currentFunctionStack = shaderNode.isCode === true ? currentStack : null;
 
-			const outputNode = hasParameters || jsFunc.length > 1 ? jsFunc( inputs, secureNodeBuilder ) : jsFunc( secureNodeBuilder );
+			let outputNode;
 
-			currentFunctionStack = previousFunctionStack;
+			try {
+
+				outputNode = hasParameters || jsFunc.length > 1 ? jsFunc( inputs, secureNodeBuilder ) : jsFunc( secureNodeBuilder );
+
+			} finally {
+
+				currentFunctionStack = previousFunctionStack;
+
+			}
 
 			result = nodeObject( outputNode );
 
@@ -4527,11 +4562,19 @@ const ConvertType = function ( type, cacheMap = null ) {
 
 		for ( const param of params ) {
 
-			if ( param === undefined ) {
+			if ( param === undefined || param === null ) {
 
-				error( `TSL: Invalid parameter for the type "${ type }".`, new StackTrace() );
+				throw new NodeError( `TRUCE.TSL: A parameter of "${ type }()" is ${ param }. Is it a property or a swizzle that does not exist?`, new StackTrace() );
 
-				return new ConstNode( 0, type );
+			}
+
+			const paramType = typeof param;
+
+			if ( ( paramType === 'object' || paramType === 'function' ) && param.isNode !== true && param.x === undefined && param.r === undefined && param.elements === undefined ) {
+
+				const description = paramType === 'function' ? 'a function. Call it like "Fn( () => { ... } )()"' : Array.isArray( param ) || ArrayBuffer.isView( param ) ? `an array. Use "${ type }( ...array )"` : 'neither a node nor a number, a vector, a color or a matrix';
+
+				throw new NodeError( `TRUCE.TSL: A parameter of "${ type }()" is ${ description }.`, new StackTrace() );
 
 			}
 
@@ -4685,7 +4728,7 @@ class FnNode extends Node {
 
 				} else {
 
-					error( 'TSL: Invalid layout type.', new StackTrace() );
+					throw new NodeError( 'TRUCE.TSL: Invalid layout of a Fn(). It must be a type like "vec3", or an object with the types of the inputs and of the return value.', new StackTrace() );
 
 				}
 
@@ -4772,13 +4815,9 @@ class FnNode extends Node {
 
 	}
 
-	generate( builder ) {
+	generate( /*builder*/ ) {
 
-		const type = this.getNodeType( builder );
-
-		error( 'TSL: "Fn()" was declared but not invoked. Try calling it like "Fn()( ...params )".', this.stackTrace );
-
-		return builder.generateConst( type );
+		throw new NodeError( 'TRUCE.TSL: A Fn() is used as a value, but it was not called. Call it like "Fn( () => { ... } )()".', this.stackTrace );
 
 	}
 
@@ -4834,6 +4873,22 @@ const setCurrentStack = ( stack ) => {
 const getCurrentStack = () => currentStack;
 
 /**
+ * Returns the current stack for a statement.
+ *
+ * @private
+ * @param {string} name - The name of the statement.
+ * @returns {StackNode} The current stack.
+ * @throws {NodeError} If there is none, so the statement would get lost.
+ */
+const getStatementStack = ( name ) => {
+
+	if ( currentStack === null ) throw new NodeError( `TRUCE.TSL: "${ name }()" can only be used inside of a Fn().`, new StackTrace() );
+
+	return currentStack;
+
+};
+
+/**
  * Represent a conditional node using if/else statements.
  *
  * ```js
@@ -4846,7 +4901,7 @@ const getCurrentStack = () => currentStack;
  * @param {...any} params - The parameters for the conditional node.
  * @returns {StackNode} The conditional node.
  */
-const If = ( ...params ) => currentStack.If( ...params );
+const If = ( ...params ) => getStatementStack( 'If' ).If( ...params );
 
 /**
  * Represent a conditional node using switch/case statements.
@@ -4862,7 +4917,7 @@ const If = ( ...params ) => currentStack.If( ...params );
  * @param {...any} params - The parameters for the conditional node.
  * @returns {StackNode} The conditional node.
  */
-const Switch = ( ...params ) => currentStack.Switch( ...params );
+const Switch = ( ...params ) => getStatementStack( 'Switch' ).Switch( ...params );
 
 /**
  * Add the given node to the current stack.
@@ -5559,7 +5614,7 @@ class UniformNode extends InputNode {
 	/**
 	 * Constructs a new uniform node.
 	 *
-	 * @param {any} value - The value of this node. Usually a JS primitive or three.js object (vector, matrix, color, texture).
+	 * @param {any} value - The value of this node. Usually a JS primitive or Truce object (vector, matrix, color, texture).
 	 * @param {?string} nodeType - The node type. If no explicit type is defined, the node tries to derive the type from its value.
 	 */
 	constructor( value, nodeType = null ) {
@@ -5755,7 +5810,7 @@ class UniformNode extends InputNode {
  *
  * @tsl
  * @function
- * @param {any|string} value - The value of this uniform or your type. Usually a JS primitive or three.js object (vector, matrix, color, texture).
+ * @param {any|string} value - The value of this uniform or your type. Usually a JS primitive or Truce object (vector, matrix, color, texture).
  * @param {string} [type] - The node type. If no explicit type is defined, the node tries to derive the type from its value.
  * @returns {UniformNode}
  */
@@ -6385,21 +6440,9 @@ class FunctionCallNode extends Node {
 
 		if ( Array.isArray( parameters ) ) {
 
-			if ( parameters.length > inputs.length ) {
+			if ( parameters.length !== inputs.length ) {
 
-				error( 'TSL: The number of provided parameters exceeds the expected number of inputs in \'Fn()\'.' );
-
-				parameters.length = inputs.length;
-
-			} else if ( parameters.length < inputs.length ) {
-
-				error( 'TSL: The number of provided parameters is less than the expected number of inputs in \'Fn()\'.' );
-
-				while ( parameters.length < inputs.length ) {
-
-					parameters.push( float( 0 ) );
-
-				}
+				throw new NodeError( `TRUCE.TSL: A function with ${ inputs.length } inputs${ inputs.length > 0 ? ` (${ inputs.map( ( { name } ) => name ).join( ', ' ) })` : '' } got ${ parameters.length } parameters.`, this.stackTrace );
 
 			}
 
@@ -6415,17 +6458,9 @@ class FunctionCallNode extends Node {
 
 				const node = parameters[ inputNode.name ];
 
-				if ( node !== undefined ) {
+				if ( node === undefined ) throw new NodeError( `TRUCE.TSL: The input "${ inputNode.name }" of a function is missing.`, this.stackTrace );
 
-					params.push( generateInput( node, inputNode ) );
-
-				} else {
-
-					error( `TSL: Input '${ inputNode.name }' not found in \'Fn()\'.` );
-
-					params.push( generateInput( float( 0 ), inputNode ) );
-
-				}
+				params.push( generateInput( node, inputNode ) );
 
 			}
 
@@ -7486,9 +7521,7 @@ class MathNode extends Node {
 
 				if ( builder.shaderStage !== 'fragment' && ( method === MathNode.DFDX || method === MathNode.DFDY ) ) {
 
-					error( `TSL: '${ method }' is not supported in the ${ builder.shaderStage } stage.`, this.stackTrace );
-
-					method = '/*' + method + '*/';
+					throw new NodeError( `TRUCE.TSL: "${ method }()" can't be used in the ${ builder.shaderStage } stage, only in the fragment stage.`, this.stackTrace );
 
 				}
 
@@ -8442,32 +8475,7 @@ addMethodChaining( 'determinant', determinant );
 addMethodChaining( 'inverse', inverse );
 addMethodChaining( 'rand', rand );
 
-/**
- * Custom error class for node-related errors, including stack trace information.
- */
-class NodeError extends Error {
-
-	constructor( message, stackTrace = null ) {
-
-		super( message );
-
-		/**
-		 * The name of the error.
-		 *
-		 * @type {string}
-		 */
-		this.name = 'NodeError';
-
-		/**
-		 * The stack trace associated with the error.
-		 *
-		 * @type {?StackTrace}
-		 */
-		this.stackTrace = stackTrace;
-
-	}
-
-}
+const _returnError = 'TRUCE.TSL: An If() can only return a value if its Fn() has a layout. Assign the value to a variable that the Fn() returns instead.';
 
 /**
  * Represents a logical `if/else` statement. Can be used as an alternative
@@ -8720,15 +8728,9 @@ class ConditionalNode extends Node {
 
 			} else {
 
+				if ( functionNode === null ) throw new NodeError( _returnError, this.stackTrace );
+
 				ifSnippet = 'return ' + ifSnippet + ';';
-
-				if ( functionNode === null ) {
-
-					warn( 'TSL: Return statement used in an inline \'Fn()\'. Define a layout struct to allow return values.', this.stackTrace );
-
-					ifSnippet = '// ' + ifSnippet;
-
-				}
 
 			}
 
@@ -8754,15 +8756,9 @@ class ConditionalNode extends Node {
 
 				} else {
 
+					if ( functionNode === null ) throw new NodeError( _returnError, this.stackTrace );
+
 					elseSnippet = 'return ' + elseSnippet + ';';
-
-					if ( functionNode === null ) {
-
-						warn( 'TSL: Return statement used in an inline \'Fn()\'. Define a layout struct to allow return values.', this.stackTrace );
-
-						elseSnippet = '// ' + elseSnippet;
-
-					}
 
 				}
 
@@ -9130,7 +9126,7 @@ class VarNode extends Node {
 
 		if ( addressSpace !== null && addressSpace !== 'private' ) {
 
-			throw new Error( `THREE.TSL: Address space "${ addressSpace }" is not supported by ".toVar()".` );
+			throw new Error( `TRUCE.TSL: Address space "${ addressSpace }" is not supported by ".toVar()".` );
 
 		}
 
@@ -9331,7 +9327,7 @@ class VarNode extends Node {
 
 			if ( this.isAssignable( builder ) !== true ) {
 
-				error( 'TSL: ".toVar()" can not be used with void type.', this.stackTrace );
+				throw new NodeError( 'TRUCE.TSL: "toVar()" needs a value, but this node has none (type "void").', this.stackTrace );
 
 			}
 
@@ -10382,23 +10378,15 @@ class ToneMappingNode extends Node {
 
 		if ( toneMapping === NoToneMapping ) return colorNode;
 
-		let outputNode = null;
-
 		const toneMappingFn = builder.renderer.library.getToneMappingFunction( toneMapping );
 
-		if ( toneMappingFn !== null ) {
+		if ( toneMappingFn === null ) {
 
-			outputNode = vec4( toneMappingFn( colorNode.rgb, this.exposureNode ), colorNode.a );
-
-		} else {
-
-			error( 'ToneMappingNode: Unsupported Tone Mapping configuration.', toneMapping );
-
-			outputNode = colorNode;
+			throw new Error( `TRUCE.ToneMappingNode: Unsupported toneMapping: ${ toneMapping }. Use one of the constants like NeutralToneMapping, or add the function with renderer.library.addToneMapping().` );
 
 		}
 
-		return outputNode;
+		return vec4( toneMappingFn( colorNode.rgb, this.exposureNode ), colorNode.a );
 
 	}
 
@@ -10459,11 +10447,11 @@ function _getBufferAttribute( value, itemSize ) {
 }
 
 /**
- * In earlier `three.js` versions it was only possible to define attribute data
+ * In earlier `Truce` versions it was only possible to define attribute data
  * on geometry level. With `BufferAttributeNode`, it is also possible to do this
  * on the node level.
  * ```js
- * const geometry = new THREE.PlaneGeometry();
+ * const geometry = new TRUCE.PlaneGeometry();
  * const positionAttribute = geometry.getAttribute( 'position' );
  *
  * const colors = [];
@@ -10471,7 +10459,7 @@ function _getBufferAttribute( value, itemSize ) {
  * 	colors.push( 1, 0, 0 );
  * }
  *
- * material.colorNode = bufferAttribute( new THREE.Float32BufferAttribute( colors, 3 ) );
+ * material.colorNode = bufferAttribute( new TRUCE.Float32BufferAttribute( colors, 3 ) );
  * ```
  * This new approach is especially interesting when geometry data are generated via
  * compute shaders. The below line converts a storage buffer into an attribute node.
@@ -10534,7 +10522,7 @@ class BufferAttributeNode extends InputNode {
 		this.bufferOffset = bufferOffset;
 
 		/**
-		 * The usage property. Set this to `THREE.DynamicDrawUsage` via `.setUsage()`,
+		 * The usage property. Set this to `TRUCE.DynamicDrawUsage` via `.setUsage()`,
 		 * if you are planning to update the attribute data per frame.
 		 *
 		 * @type {number}
@@ -10972,7 +10960,7 @@ class IndexNode extends Node {
 
 		} else {
 
-			throw new Error( 'THREE.IndexNode: Unknown scope: ' + scope );
+			throw new Error( 'TRUCE.IndexNode: Unknown scope: ' + scope );
 
 		}
 
@@ -11020,9 +11008,9 @@ const vertexIndex = /*@__PURE__*/ nodeImmutable( IndexNode, IndexNode.VERTEX );
  *
  * ```js
  * // instanceIndex will equal the current mesh's instance index between 0-499
- * const material = new THREE.MeshBasicNodeMaterial();
+ * const material = new TRUCE.MeshBasicNodeMaterial();
  * material.positionNode = vec3( instanceIndex.mod( 10 ), instanceIndex.div( 10 ), 0 );
- * const mesh = new THREE.InstancedMesh( geometry, material, 500 );
+ * const mesh = new TRUCE.InstancedMesh( geometry, material, 500 );
  * ```
  *
  * Within the compute stage, `instanceIndex` will represent the global index of a compute invocation within the 3-dimensional compute workgroup load.
@@ -11363,7 +11351,7 @@ const computeKernel = ( node, workgroupSize = [ 64 ] ) => {
 
 	if ( workgroupSize.length === 0 || workgroupSize.length > 3 ) {
 
-		error( 'TSL: compute() workgroupSize must have 1, 2, or 3 elements', new StackTrace() );
+		throw new NodeError( `TRUCE.TSL: The workgroupSize of a compute shader must have 1, 2 or 3 elements, but it has ${ workgroupSize.length }.`, new StackTrace() );
 
 	}
 
@@ -11373,7 +11361,7 @@ const computeKernel = ( node, workgroupSize = [ 64 ] ) => {
 
 		if ( typeof val !== 'number' || val <= 0 || ! Number.isInteger( val ) ) {
 
-			error( `TSL: compute() workgroupSize element at index [ ${ i } ] must be a positive integer`, new StackTrace() );
+			throw new NodeError( `TRUCE.TSL: The elements of the workgroupSize of a compute shader must be positive integers, but one of [ ${ workgroupSize.join( ', ' ) } ] is not.`, new StackTrace() );
 
 		}
 
@@ -11780,7 +11768,13 @@ const expression = /*@__PURE__*/ nodeProxy( ExpressionNode ).setParameterLength(
  * @param {?ConditionalNode} conditional - An optional conditional node. It allows to decide whether the discard should be executed or not.
  * @return {Node} The `discard` expression.
  */
-const Discard = ( conditional ) => ( conditional ? select( conditional, expression( 'discard' ) ) : expression( 'discard' ) ).toStack();
+const Discard = ( conditional ) => {
+
+	getStatementStack( 'Discard' );
+
+	return ( conditional ? select( conditional, expression( 'discard' ) ) : expression( 'discard' ) ).toStack();
+
+};
 
 /**
  * Represents a `return` shader operation in TSL.
@@ -11789,7 +11783,13 @@ const Discard = ( conditional ) => ( conditional ? select( conditional, expressi
  * @function
  * @return {ExpressionNode} The `return` expression.
  */
-const Return = () => expression( 'return' ).toStack();
+const Return = () => {
+
+	getStatementStack( 'Return' );
+
+	return expression( 'return' ).toStack();
+
+};
 
 addMethodChaining( 'discard', Discard );
 
@@ -12408,11 +12408,31 @@ function inspect( node, name = '', callback = null ) {
 
 addMethodChaining( 'toInspector', inspect );
 
+// Non-PURE exports list, side-effects are required here.
+// TSL Base Syntax
+
+
 function addNodeElement( name/*, nodeElement*/ ) {
 
-	warn( 'TSL: AddNodeElement has been removed in favor of tree-shaking. Trying add', name );
+	throw new Error( `TRUCE.TSL: addNodeElement() has been removed in favor of tree-shaking, so "${ name }" can't be added. Use addMethodChaining() instead.` );
 
 }
+
+const _hints = {
+	normal: 'Call geometry.computeVertexNormals(), or set material.flatShading = true.',
+	tangent: 'Call geometry.computeTangents().',
+	color: 'Add it, or set material.vertexColors = false.',
+	lineDistance: 'Call line.computeLineDistances().'
+};
+
+/**
+ * Returns the message of the error for a missing vertex attribute.
+ *
+ * @private
+ * @param {string} name - The name of the attribute.
+ * @return {string} The message.
+ */
+const getMissingAttributeMessage = ( name ) => `TRUCE.AttributeNode: The shader needs the vertex attribute "${ name }", but the geometry has no attribute "${ name }". ${ _hints[ name ] || 'Add it with geometry.setAttribute().' }`;
 
 /**
  * Base class for representing shader attributes as nodes.
@@ -12554,32 +12574,33 @@ class AttributeNode extends Node {
 
 		const attributeName = this.getAttributeName( builder );
 		const nodeType = this.getNodeType( builder );
-		const geometryAttribute = builder.hasGeometryAttribute( attributeName );
 
-		if ( geometryAttribute === true ) {
+		if ( builder.geometry === null ) {
 
-			const attribute = builder.geometry.getAttribute( attributeName );
-			const attributeType = builder.getTypeFromAttribute( attribute );
+			throw new NodeError( `TRUCE.AttributeNode: A compute shader has no vertex attribute "${ attributeName }". Use a storage buffer, for example with storage( geometry.attributes.${ attributeName } ).`, this.stackTrace );
 
-			const nodeAttribute = builder.getAttribute( attributeName, attributeType );
+		}
 
-			if ( builder.shaderStage === 'vertex' ) {
+		if ( builder.hasGeometryAttribute( attributeName ) === false ) {
 
-				return builder.format( nodeAttribute.name, attributeType, nodeType );
+			throw new NodeError( getMissingAttributeMessage( attributeName ), this.stackTrace );
 
-			} else {
+		}
 
-				const nodeVarying = varying( this );
+		const attribute = builder.geometry.getAttribute( attributeName );
+		const attributeType = builder.getTypeFromAttribute( attribute );
 
-				return nodeVarying.build( builder, nodeType );
+		const nodeAttribute = builder.getAttribute( attributeName, attributeType );
 
-			}
+		if ( builder.shaderStage === 'vertex' ) {
+
+			return builder.format( nodeAttribute.name, attributeType, nodeType );
 
 		} else {
 
-			warn( `AttributeNode: Vertex attribute "${ attributeName }" not found on geometry.` );
+			const nodeVarying = varying( this );
 
-			return builder.generateConst( nodeType );
+			return nodeVarying.build( builder, nodeType );
 
 		}
 
@@ -12812,21 +12833,13 @@ class ParameterNode extends PropertyNode {
 		const type = this.getNodeType( builder );
 		const struct = builder.getStructTypeNode( type );
 
-		let memberType;
+		if ( struct === null ) {
 
-		if ( struct !== null ) {
-
-			memberType = struct.getMemberType( builder, name );
-
-		} else {
-
-			error( `TSL: Member "${ name }" not found in struct "${ type }".`, new StackTrace() );
-
-			memberType = 'float';
+			throw new NodeError( `TRUCE.TSL: The parameter "${ this.name }" has no member "${ name }", because its type "${ type }" is not a struct.`, this.stackTrace );
 
 		}
 
-		return memberType;
+		return struct.getMemberType( builder, name );
 
 	}
 
@@ -13082,13 +13095,7 @@ class StackNode extends Node {
 	 */
 	addToStack( node, index = -1 ) {
 
-		if ( node.isNode !== true ) {
-
-			error( 'TSL: Invalid node added to stack.', new StackTrace() );
-			return this;
-
-		}
-
+		if ( node.isNode !== true ) throw new NodeError( 'TRUCE.TSL: A Fn() contains a statement that is not a node.', new StackTrace() );
 
 		if ( index === -1 ) {
 
@@ -13268,17 +13275,11 @@ class StackNode extends Node {
 
 		// extract case nodes from the parameter list
 
-		if ( params.length >= 2 ) {
+		if ( params.length < 2 ) throw new NodeError( 'TRUCE.TSL: "Case()" needs at least one value and a function.', new StackTrace() );
 
-			for ( let i = 0; i < params.length - 1; i ++ ) {
+		for ( let i = 0; i < params.length - 1; i ++ ) {
 
-				caseNodes.push( this._expressionNode.equal( nodeObject( params[ i ] ) ) );
-
-			}
-
-		} else {
-
-			error( 'TSL: Invalid parameter length. Case() requires at least two parameters.', new StackTrace() );
+			caseNodes.push( this._expressionNode.equal( nodeObject( params[ i ] ) ) );
 
 		}
 
@@ -14068,6 +14069,33 @@ class BlendMode {
 	}
 
 	/**
+	 * The value of {@link BlendMode#premultiplyAlpha}, with the same name as in {@link Material#premultipliedAlpha}.
+	 *
+	 * @type {boolean}
+	 * @readonly
+	 */
+	get premultipliedAlpha() {
+
+		return this.premultiplyAlpha;
+
+	}
+
+	/**
+	 * Returns a key that identifies the blending in pipelines.
+	 *
+	 * @return {string} The cache key.
+	 */
+	getCacheKey() {
+
+		return [
+			this.blending, this.premultiplyAlpha,
+			this.blendSrc, this.blendDst, this.blendEquation,
+			this.blendSrcAlpha, this.blendDstAlpha, this.blendEquationAlpha
+		].join();
+
+	}
+
+	/**
 	 * Copies the blending properties from the given source to this instance.
 	 *
 	 * @param {BlendMode} source - The blending configuration to copy from.
@@ -14113,7 +14141,7 @@ class Color4 extends Color {
 
 	/**
 	 * Constructs a new four-component color.
-	 * You can also pass a single THREE.Color, hex or
+	 * You can also pass a single TRUCE.Color, hex or
 	 * string argument to this constructor.
 	 *
 	 * @param {number|string} [r=1] - The red value.
@@ -14131,7 +14159,7 @@ class Color4 extends Color {
 
 	/**
 	 * Overwrites the default to honor alpha.
-	 * You can also pass a single THREE.Color, hex or
+	 * You can also pass a single TRUCE.Color, hex or
 	 * string argument to this method.
 	 *
 	 * @param {number|string|Color} r - The red value.
@@ -14366,7 +14394,14 @@ class MRTNode extends OutputStructNode {
 
 		for ( let i = 0; i < textures.length; i ++ ) {
 
-			const outputNode = outputNodes[ textures[ i ].name ] || vec4( 0 );
+			const { name } = textures[ i ];
+			const outputNode = outputNodes[ name ];
+
+			if ( outputNode === undefined ) {
+
+				throw new NodeError( `TRUCE.TSL: The texture ${ i } of the render target has the name "${ name }", but mrt() has no output with this name. It has: ${ Object.keys( outputNodes ).join( ', ' ) }.`, this.stackTrace );
+
+			}
 
 			members[ i ] = outputNode.convert( builder.getOutputType( i ) );
 
@@ -16004,17 +16039,9 @@ class LoopNode extends Node {
 
 						default:
 
-							if ( update.isNode ) {
+							if ( update.isNode !== true ) throw new NodeError( 'TRUCE.TSL: "update" of a Loop() must be a number, a node, a string or a function.', this.stackTrace );
 
-								updateSnippet = name + ' ' + deltaOperator() + ' ' + update.build( builder );
-
-							} else {
-
-								error( 'TSL: \'Loop( { update: ... } )\' is not a function, string or number.', this.stackTrace );
-
-								updateSnippet = 'break /* invalid update */';
-
-							}
+							updateSnippet = name + ' ' + deltaOperator() + ' ' + update.build( builder );
 
 					}
 
@@ -16077,7 +16104,13 @@ class LoopNode extends Node {
  * @param {...(LoopNode~Params|loopBodyCallback)} params - Any number of loop parameters followed by the loop body.
  * @returns {LoopNode}
  */
-const Loop = ( ...params ) => new LoopNode( nodeArray( params, 'int' ) ).toStack();
+const Loop = ( ...params ) => {
+
+	getStatementStack( 'Loop' );
+
+	return new LoopNode( nodeArray( params, 'int' ) ).toStack();
+
+};
 
 /**
  * TSL function for inserting a `continue` expression into the shader.
@@ -16086,7 +16119,13 @@ const Loop = ( ...params ) => new LoopNode( nodeArray( params, 'int' ) ).toStack
  * @function
  * @returns {ExpressionNode}
  */
-const Continue = () => expression( 'continue' ).toStack();
+const Continue = () => {
+
+	getStatementStack( 'Continue' );
+
+	return expression( 'continue' ).toStack();
+
+};
 
 /**
  * TSL function for inserting a `break` expression into the shader.
@@ -16095,7 +16134,13 @@ const Continue = () => expression( 'continue' ).toStack();
  * @function
  * @returns {ExpressionNode}
  */
-const Break = () => expression( 'break' ).toStack();
+const Break = () => {
+
+	getStatementStack( 'Break' );
+
+	return expression( 'break' ).toStack();
+
+};
 
 /**
  * The parameters of a loop. A number or int/uint node defines the loop's end value,
@@ -16632,7 +16677,7 @@ const buffer = ( value, type, count ) => new BufferNode( value, type, count );
 /**
  * Similar to {@link BufferNode} this module represents array-like data as
  * uniform buffers. Unlike {@link BufferNode}, it can handle more common
- * data types in the array (e.g `three.js` primitives) and automatically
+ * data types in the array (e.g `Truce` primitives) and automatically
  * manage buffer padding. It should be the first choice when working with
  * uniforms buffers.
  * ```js
@@ -16666,7 +16711,7 @@ class UniformArrayNode extends BufferNode {
 
 		/**
 		 * Array holding the buffer data. Unlike {@link BufferNode}, the array can
-		 * hold number primitives as well as three.js objects like vectors, matrices
+		 * hold number primitives as well as Truce objects like vectors, matrices
 		 * or colors.
 		 *
 		 * @type {?Array<any>}
@@ -17756,9 +17801,7 @@ class DeferredNode extends Node {
 
 			if ( properties.outputNode === null ) {
 
-				error( `TSL: Method "${ name }()" is not available in the resolved node.`, this.stackTrace );
-
-				properties.outputNode = this.node;
+				throw new NodeError( `TRUCE.TSL: The method "${ name }()" does not exist for this node.`, this.stackTrace );
 
 			}
 
@@ -17784,12 +17827,7 @@ class DeferredNode extends Node {
  */
 function addDeferredMethod( name ) {
 
-	if ( Node.prototype[ name ] !== undefined ) {
-
-		warn( `TSL: Redefinition of method '${ name }'.` );
-		return;
-
-	}
+	if ( Node.prototype[ name ] !== undefined ) throw new Error( `TRUCE.TSL: The method "${ name }()" of the nodes already exists.` );
 
 	Node.prototype[ name ] = function ( ...params ) {
 
@@ -18122,17 +18160,14 @@ class TextureNode extends UniformNode {
 	}
 
 	/**
-	 * This method has no effect.
+	 * This method has been removed.
 	 *
 	 * @deprecated Use {@link textureMatrix} to transform explicit UVs instead.
-	 * @param {boolean} value - The previous UV matrix setting.
-	 * @return {TextureNode} A reference to this node.
+	 * @throws {Error} Always, because the texture would not look as intended.
 	 */
 	setUpdateMatrix( /* value */ ) {
 
-		warnOnce( 'TSL: "TextureNode.setUpdateMatrix()" is deprecated and has no effect. Use "textureMatrix()" to transform explicit UVs instead.' ); // @deprecated r188
-
-		return this;
+		throw new NodeError( 'TRUCE.TSL: "setUpdateMatrix()" of a texture node has been removed. Use "textureMatrix()" to transform explicit UVs.', new StackTrace() ); // @deprecated r188
 
 	}
 
@@ -18215,7 +18250,7 @@ class TextureNode extends UniformNode {
 
 		if ( ! texture || texture.isTexture !== true ) {
 
-			throw new NodeError( 'THREE.TSL: `texture( value )` function expects a valid instance of THREE.Texture().', this.stackTrace );
+			throw new NodeError( 'TRUCE.TSL: `texture( value )` function expects a valid instance of TRUCE.Texture().', this.stackTrace );
 
 		}
 
@@ -18276,9 +18311,7 @@ class TextureNode extends UniformNode {
 
 				} else {
 
-					compareNode = this.compareNode;
-
-					warnOnce( 'TSL: Only "LessCompare", "LessEqualCompare", "GreaterCompare" and "GreaterEqualCompare" are supported for depth texture comparison fallback.' );
+					throw new NodeError( 'TRUCE.TSL: This device can only compare the values of a depth texture with LessCompare, LessEqualCompare, GreaterCompare or GreaterEqualCompare.', this.stackTrace );
 
 				}
 
@@ -18603,9 +18636,7 @@ class TextureNode extends UniformNode {
 
 		if ( textureNode.generateMipmaps === false && ( map && map.generateMipmaps === false || map.minFilter === NearestFilter || map.magFilter === NearestFilter ) ) {
 
-			warn( 'TSL: texture().blur() requires mipmaps and sampling. Use .generateMipmaps=true and .minFilter/.magFilter=THREE.LinearFilter in the Texture.' );
-
-			textureNode.biasNode = null;
+			throw new NodeError( 'TRUCE.TSL: texture().blur() needs mipmaps and a linear filter. Set generateMipmaps = true, and minFilter and magFilter to LinearFilter.', new StackTrace() );
 
 		}
 
@@ -18875,7 +18906,7 @@ const texture = ( value = EmptyTexture$1, uvNode = null, levelNode = null, biasN
 const textureMatrix = ( value ) => {
 
 	if ( value?.isTextureNode === true ) value = value.getBase();
-	else if ( value?.isTexture !== true ) throw new TypeError( 'THREE.TSL: "textureMatrix()" expects a Texture or a TextureNode.' );
+	else if ( value?.isTexture !== true ) throw new TypeError( 'TRUCE.TSL: "textureMatrix()" expects a Texture or a TextureNode.' );
 
 	let matrix = _uvMatrices.get( value );
 
@@ -19403,9 +19434,7 @@ const clipSpace = /*@__PURE__*/ ( Fn( ( builder ) => {
 
 	if ( builder.shaderStage !== 'fragment' ) {
 
-		warnOnce( 'TSL: `clipSpace` is only available in fragment stage.' );
-
-		return vec4();
+		throw new NodeError( 'TRUCE.TSL: "clipSpace" can only be used in the fragment stage.' );
 
 	}
 
@@ -19668,7 +19697,7 @@ class FunctionOverloadingNode extends Node {
 
 				if ( layout === null ) {
 
-					throw new Error( 'THREE.FunctionOverloadingNode: FunctionNode must be a layout.' );
+					throw new Error( 'TRUCE.FunctionOverloadingNode: FunctionNode must be a layout.' );
 
 				}
 
@@ -19881,19 +19910,7 @@ const normalGeometry = /*@__PURE__*/ attribute( 'normal', 'vec3' );
  * @tsl
  * @type {Node<vec3>}
  */
-const normalLocal = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	if ( builder.geometry.hasAttribute( 'normal' ) === false ) {
-
-		warn( 'TSL: Vertex attribute "normal" not found on geometry.' );
-
-		return vec3( 0, 1, 0 );
-
-	}
-
-	return normalGeometry;
-
-}, 'vec3' ).once() )().toVar( 'normalLocal' );
+const normalLocal = /*@__PURE__*/ normalGeometry.toVar( 'normalLocal' );
 
 /**
  * TSL object that represents the flat vertex normal of the current rendered object in view space.
@@ -21398,7 +21415,7 @@ const viewDepth = /*@__PURE__*/ Fn( ( [ value = null, camera = null ], builder )
 
 	if ( isCurrentCamera && ( builder.camera === null || builder.object.isQuadMesh === true ) ) {
 
-		warnOnce( 'TSL: "viewDepth()" has no camera in a full-screen pass or a compute shader. Use "getViewDepthNode()" of the scene pass or "viewDepth( depth, camera )".' );
+		throw new NodeError( 'TRUCE.TSL: "viewDepth()" has no camera in a full-screen pass or a compute shader. Use "getViewDepthNode()" of the scene pass or "viewDepth( depth, camera )".' );
 
 	}
 
@@ -21910,7 +21927,7 @@ class ReflectorNode extends TextureNode {
 
 			if ( this._reflectorBaseNode.depth !== true ) {
 
-				throw new Error( 'THREE.ReflectorNode: Depth node can only be requested when the reflector is created with { depth: true }. ' );
+				throw new Error( 'TRUCE.ReflectorNode: Depth node can only be requested when the reflector is created with { depth: true }. ' );
 
 			}
 
@@ -22177,6 +22194,7 @@ class ReflectorBaseNode extends Node {
 		if ( virtualCamera === undefined ) {
 
 			virtualCamera = camera.clone();
+			virtualCamera._isReflection = true;
 
 			this.virtualCameras.set( camera, virtualCamera );
 
@@ -22401,7 +22419,7 @@ class ReflectorBaseNode extends Node {
 
 		_inReflector = false;
 
-		this.forceUpdate = false;
+		if ( renderer._hasErrors() === false ) this.forceUpdate = false;
 
 	}
 
@@ -22622,9 +22640,7 @@ class CubeTextureNode extends TextureNode {
 
 		} else {
 
-			error( 'CubeTextureNode: Mapping "%s" not supported.', texture.mapping );
-
-			return vec3( 0, 0, 0 );
+			throw new Error( `TRUCE.CubeTextureNode: Unsupported mapping of the cube texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.mapping }. Use CubeReflectionMapping or CubeRefractionMapping.` );
 
 		}
 
@@ -23440,7 +23456,7 @@ class NormalMapNode extends Node {
 
 			} else if ( unpackNormalMode !== NoNormalPacking ) {
 
-				error( `THREE.NodeMaterial: Unexpected unpack normal mode: ${ unpackNormalMode }` );
+				throw new Error( `TRUCE.NodeMaterial: Unsupported packing of a normal map: ${ unpackNormalMode }. Use NoNormalPacking, NormalRGPacking or NormalGAPacking.` );
 
 			}
 
@@ -23462,7 +23478,7 @@ class NormalMapNode extends Node {
 
 			if ( unpackNormalMode !== NoNormalPacking ) {
 
-				error( `THREE.NodeMaterial: Normal map type '${ normalMapType }' is not compatible with unpack normal mode '${ unpackNormalMode }'` );
+				throw new Error( `TRUCE.NodeMaterial: A normal map with the packing "${ unpackNormalMode }" needs the type TangentSpaceNormalMap.` );
 
 			}
 
@@ -23480,9 +23496,7 @@ class NormalMapNode extends Node {
 
 		} else {
 
-			error( `NodeMaterial: Unsupported normal map type: ${ normalMapType }` );
-
-			output = normalView; // Fallback to default normal view
+			throw new Error( `TRUCE.NodeMaterial: Unsupported normalMapType: ${ normalMapType }. Use TangentSpaceNormalMap or ObjectSpaceNormalMap.` );
 
 		}
 
@@ -24726,7 +24740,7 @@ const OnAfterRenderPipeline = ( callback ) => createEvent( EventNode.AFTER_RENDE
  *
  * } )().compute( particleCount );
  *
- * const particleMaterial = new THREE.SpriteNodeMaterial();
+ * const particleMaterial = new TRUCE.SpriteNodeMaterial();
  * particleMaterial.positionNode = positionBuffer.toAttribute();
  *
  * renderer.computeAsync( computeInit );
@@ -25263,7 +25277,7 @@ class ReferenceAttributeNode extends Node {
 
 		const attribute = this.getAttribute( builder.object );
 
-		if ( ! attribute ) throw new Error( `THREE.ReferenceAttributeNode: Attribute "${ this.property }" not found.` );
+		if ( ! attribute ) throw new Error( `TRUCE.ReferenceAttributeNode: Attribute "${ this.property }" not found.` );
 
 		const type = this.getNodeType( builder );
 
@@ -30217,7 +30231,7 @@ class NodeMaterial extends Material {
 
 		if ( this.fragmentNode !== null && nthDecal( builder.object, 0 ) !== null ) {
 
-			throw new Error( 'THREE.NodeMaterial: A material with "fragmentNode" replaces the whole surface color, so decals can not be drawn. Use "colorNode" instead.' );
+			throw new Error( 'TRUCE.NodeMaterial: A material with "fragmentNode" replaces the whole surface color, so decals can not be drawn. Use "colorNode" instead.' );
 
 		}
 
@@ -30614,6 +30628,10 @@ class NodeMaterial extends Material {
 		if ( vertexColorNode !== null ) {
 
 			colorNode = colorNode.mul( vertexColorNode );
+
+		} else if ( this.vertexColors === true && geometry.hasAttribute( 'instanceColorStart' ) === false ) {
+
+			throw new NodeError( getMissingAttributeMessage( 'color' ) );
 
 		}
 
@@ -31154,7 +31172,7 @@ const _camera = /*@__PURE__*/ new OrthographicCamera( -1, 1, 1, -1, 0, 1 );
 /**
  * The purpose of this special geometry is to fill the entire viewport with a single triangle.
  *
- * Reference: {@link https://github.com/mrdoob/three.js/pull/21358}
+ * Reference: upstream #21358
  *
  * @private
  * @augments BufferGeometry
@@ -31246,6 +31264,8 @@ class QuadMesh extends Mesh {
 		await renderer.init();
 
 		renderer.render( this, _camera );
+
+		await renderer._checkDevice();
 
 	}
 
@@ -31496,7 +31516,7 @@ class RTTNode extends TextureNode {
 
 		if ( renderTarget && value !== renderTarget.texture ) {
 
-			error( 'TSL: "rtt()" does not allow overwriting the value.' );
+			throw new NodeError( 'TRUCE.TSL: The value of "rtt()" can\'t be replaced, it always is the texture of its render target.', this.stackTrace );
 
 		}
 
@@ -31574,6 +31594,8 @@ class RTTNode extends TextureNode {
 		this._quadMesh.render( renderer );
 
 		restoreRendererState( renderer, this._rendererState );
+
+		if ( renderer._hasErrors() === true ) this.textureNeedsUpdate = true;
 
 	}
 
@@ -31976,7 +31998,7 @@ const sample = ( callback, uv = null ) => new SampleNode( callback, nodeObject( 
 
 /**
  * This special type of instanced buffer attribute is intended for compute shaders.
- * In earlier three.js versions it was only possible to update attribute data
+ * In earlier Truce versions it was only possible to update attribute data
  * on the CPU via JavaScript and then upload the data to the GPU. With the
  * new material system and renderer it is now possible to use compute shaders
  * to compute the data for an attribute more efficiently on the GPU.
@@ -32019,7 +32041,7 @@ class StorageInstancedBufferAttribute extends InstancedBufferAttribute {
 
 /**
  * This special type of buffer attribute is intended for compute shaders.
- * In earlier three.js versions it was only possible to update attribute data
+ * In earlier Truce versions it was only possible to update attribute data
  * on the CPU via JavaScript and then upload the data to the GPU. With the
  * new material system and renderer it is now possible to use compute shaders
  * to compute the data for an attribute more efficiently on the GPU.
@@ -32387,7 +32409,7 @@ const backgroundRotation = /*@__PURE__*/ uniform( new Matrix4() ).setGroup( rend
  * 	elements: 'array<u32>'
  * }, 'Queue' );
  *
- * const queue = storageStruct( new THREE.StorageBufferAttribute( new Uint32Array( count + 1 ), 1 ), Queue );
+ * const queue = storageStruct( new TRUCE.StorageBufferAttribute( new Uint32Array( count + 1 ), 1 ), Queue );
  * ```
  *
  * The node is only supported with the WebGPU backend.
@@ -32441,7 +32463,7 @@ const storageStruct = ( value, structType ) => new StorageStructNode( value, str
  * write data into a storage texture with a compute shader.
  *
  * ```js
- * const storageTexture = new THREE.StorageTexture( width, height );
+ * const storageTexture = new TRUCE.StorageTexture( width, height );
  *
  * const computeTexture = Fn( ( { storageTexture } ) => {
  *
@@ -33063,7 +33085,7 @@ const texture3DLevel = ( value, uvNode, levelNode ) => texture3D( value, uvNode 
  * ```js
  * sprite.userData.rotation = 1; // stores individual rotation per sprite
  *
- * const material = new THREE.SpriteNodeMaterial();
+ * const material = new TRUCE.SpriteNodeMaterial();
  * material.rotationNode = userData( 'rotation', 'float' );
  * ```
  * Since `UserDataNode` is extended from {@link ReferenceNode}, the node value
@@ -33422,7 +33444,7 @@ const blendOverlay = /*@__PURE__*/ Fn( ( [ base, blend ] ) => {
 }, { base: 'vec3', blend: 'vec3', return: 'vec3' } );
 
 /**
- * This function blends two color based on their alpha values by replicating the behavior of `THREE.NormalBlending`.
+ * This function blends two color based on their alpha values by replicating the behavior of `TRUCE.NormalBlending`.
  * It assumes both input colors have non-premultiplied alpha.
  *
  * @tsl
@@ -34307,7 +34329,7 @@ class PassNode extends Node {
 
 			if ( name === 'depth' ) {
 
-				throw new Error( 'THREE.PassNode: Depth texture is not available for this pass.' );
+				throw new Error( 'TRUCE.PassNode: Depth texture is not available for this pass.' );
 
 			}
 
@@ -35948,7 +35970,7 @@ class RangeNode extends Node {
 
 		if ( output === null ) {
 
-			throw new NodeError( 'THREE.TSL: No "ConstNode" found in node graph.', this.stackTrace );
+			throw new NodeError( 'TRUCE.TSL: No "ConstNode" found in node graph.', this.stackTrace );
 
 		}
 
@@ -36113,16 +36135,13 @@ class ComputeBuiltinNode extends Node {
 		const builtinName = this.getBuiltinName( builder );
 		const nodeType = this.getNodeType( builder );
 
-		if ( builder.shaderStage === 'compute' ) {
+		if ( builder.shaderStage !== 'compute' ) {
 
-			return builder.format( builtinName, nodeType, output );
-
-		} else {
-
-			warn( `TSL: Compute built-in value "${builtinName}" can not be accessed in the ${builder.shaderStage} stage` );
-			return builder.generateConst( nodeType );
+			throw new NodeError( `TRUCE.TSL: "${ builtinName }" can't be used in the ${ builder.shaderStage } stage, only in a compute shader.`, this.stackTrace );
 
 		}
+
+		return builder.format( builtinName, nodeType, output );
 
 	}
 
@@ -36278,7 +36297,7 @@ class BarrierNode extends Node {
 
 		if ( shaderStage !== 'compute' ) {
 
-			error( `TSL: "${barrierMethod}" is not supported in the ${shaderStage} stage and can only be executed in compute.` );
+			throw new NodeError( `TRUCE.TSL: "${ barrierMethod }()" can't be used in the ${ shaderStage } stage, only in a compute shader.`, this.stackTrace );
 
 		}
 
@@ -36508,7 +36527,7 @@ class WorkgroupInfoNode extends Node {
 
 		if ( builder.shaderStage !== 'compute' ) {
 
-			error( 'TSL: "workgroupArray()" can only be executed within the compute shader stage' );
+			throw new NodeError( `TRUCE.TSL: "workgroupArray()" can't be used in the ${ builder.shaderStage } stage, only in a compute shader.`, this.stackTrace );
 
 		}
 
@@ -36671,7 +36690,7 @@ class AtomicFunctionNode extends Node {
 
 		if ( builder.shaderStage === 'vertex' ) {
 
-			error( `TSL: "${this.method}" is not supported in the vertex stage.` );
+			throw new NodeError( `TRUCE.TSL: "${ this.method }()" can't be used in the vertex stage.`, this.stackTrace );
 
 		}
 
@@ -37017,7 +37036,7 @@ class SubgroupFunctionNode extends Node {
 
 		// Subgroup operations must be called from subgroup uniform control flow, so the
 		// compute bounds check cannot be injected as an early return before them.
-		// See https://github.com/mrdoob/three.js/pull/33319
+		// See upstream #33319
 		builder.allowEarlyReturns = false;
 		builder.enableSubGroups();
 
@@ -37051,7 +37070,7 @@ class SubgroupFunctionNode extends Node {
 
 		if ( builder.shaderStage === 'vertex' ) {
 
-			error( `TSL: "${this.method}" is not supported in the vertex shader stage.` );
+			throw new NodeError( `TRUCE.TSL: "${ this.method }()" can't be used in the vertex stage.`, this.stackTrace );
 
 		}
 
@@ -37953,8 +37972,9 @@ class LightsNode extends Node {
 
 					if ( lightNodeClass === undefined ) {
 
-						warn( `LightsNode.setupNodeLights: Light node not found for ${ light.constructor.name }` );
-						continue;
+						const solution = light.isLightProbe === true ? 'Use a LightProbeGrid or scene.environment instead.' : 'Assign a node to its class with registerNode().';
+
+						throw new Error( `TRUCE.LightsNode: The renderer does not know how a ${ light.type }${ light.name ? ` "${ light.name }"` : '' } shines. ${ solution }` );
 
 					}
 
@@ -39543,7 +39563,7 @@ class ShadowBaseNode extends Node {
 
 			this.updateShadow( frame );
 
-			shadow.needsUpdate = false;
+			if ( frame.renderer._hasErrors() === false ) shadow.needsUpdate = false;
 
 		}
 
@@ -40235,7 +40255,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		if ( filterFn === null ) {
 
-			throw new Error( 'THREE.WebGPURenderer: Shadow map type not supported yet.' );
+			throw new Error( 'TRUCE.WebGPURenderer: Shadow map type not supported yet.' );
 
 		}
 
@@ -40559,7 +40579,6 @@ class ShadowNode extends ShadowBaseNode {
  */
 const shadow = ( light, shadow ) => new ShadowNode( light, shadow );
 
-const _clearColor = /*@__PURE__*/ new Color();
 const _projScreenMatrix = /*@__PURE__*/ new Matrix4();
 const _lightPositionWorld = /*@__PURE__*/ new Vector3();
 const _lookTarget = /*@__PURE__*/ new Vector3();
@@ -40845,11 +40864,7 @@ class PointShadowNode extends ShadowNode {
 
 		const previousAutoClear = renderer.autoClear;
 
-		const previousClearColor = renderer.getClearColor( _clearColor );
-		const previousClearAlpha = renderer.getClearAlpha();
-
 		renderer.autoClear = false;
-		renderer.setClearColor( shadow.clearColor, shadow.clearAlpha );
 
 		// Render each cube face
 		for ( let face = 0; face < 6; face ++ ) {
@@ -40898,7 +40913,6 @@ class PointShadowNode extends ShadowNode {
 		//
 
 		renderer.autoClear = previousAutoClear;
-		renderer.setClearColor( previousClearColor, previousClearAlpha );
 
 	}
 
@@ -41628,7 +41642,7 @@ function _getPMREMFromTexture( texture, renderer ) {
 
 		}
 
-		renderTarget.texture.pmremVersion = texture.pmremVersion;
+		renderTarget.texture.pmremVersion = renderer._hasErrors() === false ? texture.pmremVersion : -1;
 
 		// add dispose event listener for new PMREMs
 
@@ -44302,19 +44316,19 @@ const getShIrradianceAt = /*@__PURE__*/ Fn( ( [ normal, shCoefficients ] ) => {
 
 if ( typeof window !== 'undefined' ) {
 
-	if ( window.__THREE_NODES__ ) {
+	if ( window.__TRUCE_NODES__ ) {
 
 		warn( 'WARNING: Multiple instances of TSL being imported.' );
 
 	} else {
 
-		window.__THREE_NODES__ = true;
+		window.__TRUCE_NODES__ = true;
 
 	}
 
 }
 
-var Three_Nodes = /*#__PURE__*/Object.freeze({
+var Truce_Nodes = /*#__PURE__*/Object.freeze({
 	__proto__: null,
 	BRDF_EON: BRDF_EON,
 	BRDF_GGX: BRDF_GGX,
@@ -44547,6 +44561,7 @@ var Three_Nodes = /*#__PURE__*/Object.freeze({
 	getCurrentStack: getCurrentStack,
 	getDistanceAttenuation: getDistanceAttenuation,
 	getGeometryRoughness: getGeometryRoughness,
+	getMissingAttributeMessage: getMissingAttributeMessage,
 	getNormalFromDepth: getNormalFromDepth,
 	getParallaxCorrectNormal: getParallaxCorrectNormal,
 	getRoughness: getRoughness,
@@ -44554,6 +44569,7 @@ var Three_Nodes = /*#__PURE__*/Object.freeze({
 	getScreenPositionAndDepth: getScreenPositionAndDepth,
 	getScreenPositionFromClip: getScreenPositionFromClip,
 	getShIrradianceAt: getShIrradianceAt,
+	getStatementStack: getStatementStack,
 	getViewPosition: getViewPosition,
 	globalId: globalId,
 	glsl: glsl,
@@ -45023,4 +45039,4 @@ var Three_Nodes = /*#__PURE__*/Object.freeze({
 	xor: xor
 });
 
-export { AONode, AnalyticLightNode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BRDF_EON, BRDF_GGX, BRDF_Lambert, BRDF_Sheen, BarrierNode, BasicPointShadowFilter, BasicShadowFilter, BitcastNode, BitcountNode, BlendMode, Break, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ChainMap, ClippingNode, CodeNode, Color4, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, Const, ConstNode, ContextNode, Continue, ConvertNode, CubeTextureNode, DFGLUT, D_GGX, D_GGX_Anisotropic, DebugNode, DeferredNode, Discard, EON_DirectionalAlbedo, EPSILON, EnvironmentBRDF, EnvironmentBRDF_MultiScattering, EventNode, ExpressionNode, F_Schlick, FlipNode, Fn, FrontFacingNode, FunctionCallNode, FunctionNode, FunctionOverloadingNode, HALF_PI, INFINITY, If, IndexNode, InputNode, InspectorBase, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LTC_Evaluate, LTC_Evaluate_Volume, LTC_Uv, LightingContextNode, LightingNode, LightsNode, Loop, LoopNode, MATRICES_PER_LINE, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, MotionTableNode, Node, NodeAccess, NodeError, NodeMaterial, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUpdateType, NodeUtils, NormalMapNode, OBJECTS_PER_LINE, Object3DNode, ObjectTableNode, OnAfterObjectUpdate, OnAfterRenderPipeline, OnBeforeFrameUpdate, OnBeforeMaterialUpdate, OnBeforeObjectUpdate, OnBeforeRenderPipeline, OnFrameUpdate, OnMaterialUpdate, OnObjectUpdate, OperatorNode, OutputStructNode, OverrideContextNode, PCFShadowFilter, PI, PI2, PMREMNode, PackFloatNode, Packed4x8IntegerNode, ParameterNode, PassNode, PointLightNode, PointShadowFilter, PointShadowNode, PointUVNode, PropertyNode, QuadMesh, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, Return, RotateNode, SampleNode, Schlick_to_F0, SetNode, ShaderNode, ShadowBaseNode, ShadowNode, SplitNode, Stack, StackNode, StackTrace, StorageBufferAttribute, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Switch, TBNViewMatrix, TEXELS_PER_OBJECT, TWO_PI, Texture3DNode, TextureNode, TextureSizeNode, Three_Nodes, ToneMappingNode, ToonOutlinePassNode, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VSMShadowFilter, V_GGX_SmithCorrelated, V_GGX_SmithCorrelated_Anisotropic, Var, VarNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, abs, acesFilmicToneMapping, acos, acosh, add, addMethodChaining, addNodeElement, agxToneMapping, all, alphaT, ambientOcclusion, and, anisotropy, anisotropyB, anisotropyT, any, array, asin, asinh, assign, atan, atanh, atomicAdd, atomicAnd, atomicCompareExchangeWeak, atomicExchange, atomicFunc, atomicLoad, atomicMax, atomicMin, atomicOr, atomicStore, atomicSub, atomicXor, attenuationColor, attenuationDistance, attribute, attributeArray, backgroundBlurriness, backgroundIntensity, backgroundRotation, batch, batchColor, batchIndirectIndex, bentNormalView, billboarding, bitAnd, bitNot, bitOr, bitXor, bitangentGeometry, bitangentLocal, bitangentView, bitangentViewFrame, bitangentWorld, bitcast, blendBurn, blendColor, blendDodge, blendOverlay, blendScreen, bool, buffer, bufferAttribute, builtin, builtinAOContext, builtinIndirectDiffuseContext, builtinIndirectSpecularContext, builtinShadowContext, bumpMap, bvec2, bvec3, bvec4, bypass, cache, call, cameraFar, cameraIndex, cameraNear, cameraNormalMatrix, cameraPosition, cameraProjectionMatrix, cameraProjectionMatrixInverse, cameraViewMatrix, cameraViewport, cameraWorldMatrix, cbrt, cdl, ceil, checker, cineonToneMapping, clamp, clearcoat, clearcoatNormalView, clearcoatRoughness, clipSpace, clipping, clippingAlpha, code, color, colorSpaceToWorking, colorToDirection, compute, computeKernel, computeSkinning, context, convert, convertColorSpace, convertToTexture, cos, cosh, countLeadingZeros, countOneBits, countTrailingZeros, cross, cubeTexture, cubeTextureBase, dFdx, dFdy, dashSize, debug, decrement, decrementBefore, defaultBuildStages, defaultShaderStages, defined, degrees, deltaTime, densityFogFactor, depth, depthPass, depthToViewZ, determinant, difference, diffuseColor, diffuseContribution, diffuseRoughness, directPointLight, directionToColor, directionToFaceDirection, dispersion, distance, dither, div, dot, dot4I8Packed, dot4U8Packed, drawIndex, dynamicBufferAttribute, element, emissive, equal, equirectDirection, equirectUV, exp, exp2, exponentialHeightFogFactor, expression, faceDirection, faceForward, faceforward, float, floatBitsToInt, floatBitsToUint, floor, fog, fract, frameGroup, frameId, frontFacing, fwidth, gain, gapSize, getConstNodeType, getCurrentStack, getDistanceAttenuation, getGeometryRoughness, getMotionMatrix, getNormalFromDepth, getParallaxCorrectNormal, getRoughness, getScreenPosition, getScreenPositionAndDepth, getScreenPositionFromClip, getShIrradianceAt, getShadowMotionVersion, getTextureType, getTypeFromLength, getViewPosition, getZLayerShift, ggxConvolution, ggxIntegration, globalId, glsl, glslFn, grayscale, greaterThan, greaterThanEqual, hardwareClipping, hasNodeProperty, hasZLayerShift, hash, hashArray, hashString, highpModelNormalViewMatrix, highpModelViewMatrix, hue, increment, incrementBefore, inspect, instance, instanceColor, instanceIndex, instancedArray, instancedBufferAttribute, instancedDynamicBufferAttribute, instancedMesh, int, intBitsToFloat, interleavedGradientNoise, inverse, inverseSqrt, inversesqrt, invocationLocalIndex, invocationSubgroupIndex, ior, iridescence, iridescenceIOR, iridescenceThickness, isArrayAsParameter, isBackgroundDepth, isDepthInFront, isInDistance, isolate, ivec2, ivec3, ivec4, js, length, lengthSq, lessThan, lessThanEqual, lightPosition, lightProjectionUV, lightShadowMatrix, lightTargetDirection, lightTargetPosition, lightViewPosition, lightingContext, lights, linearDepth, linearToneMapping, localId, lodDither, lodTransition, lodTransitionState, log, log2, logarithmicDepthToViewZ, luminance, mat2, mat3, mat4, matcapUV, materialAO, materialAlphaTest, materialAnisotropy, materialAnisotropyVector, materialAttenuationColor, materialAttenuationDistance, materialClearcoat, materialClearcoatNormal, materialClearcoatRoughness, materialColor, materialDiffuseRoughness, materialDispersion, materialEmissive, materialEnvIntensity, materialEnvRotation, materialIOR, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialLightMap, materialLineDashOffset, materialLineDashSize, materialLineGapSize, materialLineScale, materialLineWidth, materialMetalness, materialNormal, materialOpacity, materialPointSize, materialReference, materialReflectivity, materialRefractionRatio, materialRetroreflectivity, materialRotation, materialRoughness, materialSheen, materialSheenRoughness, materialShininess, materialSpecular, materialSpecularColor, materialSpecularIntensity, materialSpecularStrength, materialThickness, materialTransmission, max, maxMipLevel, mediumpModelViewMatrix, mergeContext, metalness, min, mix, mixElement, mod, modelDirection, modelNormalMatrix, modelPosition, modelRadius, modelScale, modelViewMatrix, modelViewPosition, modelViewProjection, modelWorldMatrix, modelWorldMatrixInverse, morphColor, morphReference, mrt, mul, mx_aastep, mx_add, mx_atan2, mx_cell_noise_float, mx_cell_noise_vec3, mx_contrast, mx_divide, mx_fractal_noise_float, mx_fractal_noise_float_2d, mx_fractal_noise_vec2, mx_fractal_noise_vec3, mx_fractal_noise_vec4, mx_frame, mx_heighttonormal, mx_hsvtorgb, mx_ifequal, mx_ifgreater, mx_ifgreatereq, mx_invert, mx_modulo, mx_multiply, mx_noise_float, mx_noise_vec3, mx_noise_vec4, mx_place2d, mx_power, mx_ramp4, mx_ramplr, mx_ramptb, mx_rgbtohsv, mx_rotate2d, mx_rotate3d, mx_safepower, mx_separate, mx_smoothstep, mx_splitlr, mx_splittb, mx_srgb_texture_to_lin_rec709, mx_subtract, mx_timer, mx_transform_uv, mx_unifiednoise2d, mx_unifiednoise3d, mx_worley_noise_float, mx_worley_noise_float_2d, mx_worley_noise_float_3d, mx_worley_noise_vec2, mx_worley_noise_vec3, mx_worley_noise_vec3_style, negate, negateOnBackSide, neutralToneMapping, nodeArray, nodeImmutable, nodeObject, nodeObjectAssignable, nodeObjects, nodeProxy, nodeProxyAssignable, nodeProxyConstructor, normalFlat, normalGeometry, normalLocal, normalMap, normalView, normalViewGeometry, normalWorld, normalWorldGeometry, normalize, not, notEqual, numWorkgroups, objectDirection, objectGroup, objectIndex, objectPosition, objectRadius, objectScale, objectViewPosition, objectWorldMatrix, oneMinus, or, orthographicDepthToViewZ, orthonormalBasis, oscSawtooth, oscSine, oscSquare, oscTriangle, output, outputStruct, overloadingFn, overrideNode, overrideNodes, pack4xI8, pack4xI8Clamp, pack4xU8, pack4xU8Clamp, packHalf2x16, packNormalToOctahedral, packNormalToRGB, packSnorm2x16, packSnorm4x8, packUnorm2x16, packUnorm4x8, parabola, parallaxDirection, parallaxUV, parameter, pass, passTexture, pcurve, perspectiveDepthToViewZ, pmremTexture, pointShadow, pointUV, pointWidth, positionGeometry, positionLocal, positionPrevious, positionView, positionViewDirection, positionWorld, positionWorldDirection, posterize, pow, pow2, pow3, pow4, premultiplyAlpha, projectionDepth, property, quadBroadcast, quadSwapDiagonal, quadSwapX, quadSwapY, radians, rand, range, rangeFogFactor, reciprocal, reference, reference$1, referenceAttribute, referenceBuffer, reflect, reflectVector, reflectView, reflector, refract, refractVector, refractView, reinhardToneMapping, remap, remapClamp, renderGroup, renderOutput, rendererReference, replaceDefaultUV, retroreflectivity, rotate, rotateUV, roughness, round, rtt, sRGBTransferEOTF, sRGBTransferOETF, safeHalfFloat, sample, sampler, samplerComparison, saturate, saturation, screenCoordinate, screenDPR, screenSize, screenUV, select, setCurrentStack, setName, shaderStages, shadow, shadowPositionWorld, shapeCircle, sharedUniformGroup, sheen, sheenRoughness, shiftLeft, shiftRight, shininess, sign, sin, sinc, sinh, skinning, smoothstep, smoothstepElement, specularColor, specularColorBlended, specularF90, sphericalGaussianBlur, spherizeUV, split, spritesheetUV, sqrt, stack, step, stepElement, storage, storageBarrier, storageStruct, storageTexture, storageTexture3D, struct, sub, subBuild, subgroupAdd, subgroupAll, subgroupAnd, subgroupAny, subgroupBallot, subgroupBroadcast, subgroupBroadcastFirst, subgroupElect, subgroupExclusiveAdd, subgroupExclusiveMul, subgroupInclusiveAdd, subgroupInclusiveMul, subgroupIndex, subgroupMax, subgroupMin, subgroupMul, subgroupOr, subgroupShuffle, subgroupShuffleDown, subgroupShuffleUp, subgroupShuffleXor, subgroupSize, subgroupXor, tan, tangentGeometry, tangentLocal, tangentView, tangentViewFrame, tangentWorld, tanh, texture, texture3D, texture3DLevel, texture3DLoad, textureBarrier, textureBicubic, textureBicubicLevel, textureLevel, textureLoad, textureMatrix, textureSize, textureStore, thickness, time, toneMapping, toneMappingExposure, toonOutlinePass, transformDirection, transformNormal, transformNormalByInverseViewMatrix, transformNormalByViewMatrix, transformNormalToView, transmission, transpose, triNoise3D, triplanarTexture, triplanarTextures, trunc, uint, uintBitsToFloat, uniform, uniformArray, uniformCubeTexture, uniformFlow, uniformGroup, uniformTexture, unpack4xI8, unpack4xU8, unpackHalf2x16, unpackNormal, unpackOctahedralToNormal, unpackRGBToNormal, unpackSnorm2x16, unpackSnorm4x8, unpackUnorm2x16, unpackUnorm4x8, unpremultiplyAlpha, updatePipelineState, userData, uv$1 as uv, uvec2, uvec3, uvec4, varying, varyingProperty, vec2, vec3, vec4, vectorComponents, velocity, velocityViewZ, vertexColor, vertexIndex, vertexStage, vibrance, viewDepth, viewZToLogarithmicDepth, viewZToOrthographicDepth, viewZToPerspectiveDepth, viewZToReversedOrthographicDepth, viewZToReversedPerspectiveDepth, viewport, viewportCoordinate, viewportDepthTexture, viewportLinearDepth, viewportMipTexture, viewportOpaqueMipTexture, viewportSafeUV, viewportSharedTexture, viewportSize, viewportTexture, viewportUV, vogelDiskSample, wgsl, wgslFn, workgroupArray, workgroupBarrier, workgroupId, workingLuminanceCoefficients, workingToColorSpace, xor };
+export { AONode, AnalyticLightNode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BRDF_EON, BRDF_GGX, BRDF_Lambert, BRDF_Sheen, BarrierNode, BasicPointShadowFilter, BasicShadowFilter, BitcastNode, BitcountNode, BlendMode, Break, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ChainMap, ClippingNode, CodeNode, Color4, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, Const, ConstNode, ContextNode, Continue, ConvertNode, CubeTextureNode, DFGLUT, D_GGX, D_GGX_Anisotropic, DebugNode, DeferredNode, Discard, EON_DirectionalAlbedo, EPSILON, EnvironmentBRDF, EnvironmentBRDF_MultiScattering, EventNode, ExpressionNode, F_Schlick, FlipNode, Fn, FrontFacingNode, FunctionCallNode, FunctionNode, FunctionOverloadingNode, HALF_PI, INFINITY, If, IndexNode, InputNode, InspectorBase, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LTC_Evaluate, LTC_Evaluate_Volume, LTC_Uv, LightingContextNode, LightingNode, LightsNode, Loop, LoopNode, MATRICES_PER_LINE, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, MotionTableNode, Node, NodeAccess, NodeError, NodeMaterial, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUpdateType, NodeUtils, NormalMapNode, OBJECTS_PER_LINE, Object3DNode, ObjectTableNode, OnAfterObjectUpdate, OnAfterRenderPipeline, OnBeforeFrameUpdate, OnBeforeMaterialUpdate, OnBeforeObjectUpdate, OnBeforeRenderPipeline, OnFrameUpdate, OnMaterialUpdate, OnObjectUpdate, OperatorNode, OutputStructNode, OverrideContextNode, PCFShadowFilter, PI, PI2, PMREMNode, PackFloatNode, Packed4x8IntegerNode, ParameterNode, PassNode, PointLightNode, PointShadowFilter, PointShadowNode, PointUVNode, PropertyNode, QuadMesh, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, Return, RotateNode, SampleNode, Schlick_to_F0, SetNode, ShaderNode, ShadowBaseNode, ShadowNode, SplitNode, Stack, StackNode, StackTrace, StorageBufferAttribute, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Switch, TBNViewMatrix, TEXELS_PER_OBJECT, TWO_PI, Texture3DNode, TextureNode, TextureSizeNode, ToneMappingNode, ToonOutlinePassNode, Truce_Nodes, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VSMShadowFilter, V_GGX_SmithCorrelated, V_GGX_SmithCorrelated_Anisotropic, Var, VarNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, abs, acesFilmicToneMapping, acos, acosh, add, addMethodChaining, addNodeElement, agxToneMapping, all, alphaT, ambientOcclusion, and, anisotropy, anisotropyB, anisotropyT, any, array, asin, asinh, assign, atan, atanh, atomicAdd, atomicAnd, atomicCompareExchangeWeak, atomicExchange, atomicFunc, atomicLoad, atomicMax, atomicMin, atomicOr, atomicStore, atomicSub, atomicXor, attenuationColor, attenuationDistance, attribute, attributeArray, backgroundBlurriness, backgroundIntensity, backgroundRotation, batch, batchColor, batchIndirectIndex, bentNormalView, billboarding, bitAnd, bitNot, bitOr, bitXor, bitangentGeometry, bitangentLocal, bitangentView, bitangentViewFrame, bitangentWorld, bitcast, blendBurn, blendColor, blendDodge, blendOverlay, blendScreen, bool, buffer, bufferAttribute, builtin, builtinAOContext, builtinIndirectDiffuseContext, builtinIndirectSpecularContext, builtinShadowContext, bumpMap, bvec2, bvec3, bvec4, bypass, cache, call, cameraFar, cameraIndex, cameraNear, cameraNormalMatrix, cameraPosition, cameraProjectionMatrix, cameraProjectionMatrixInverse, cameraViewMatrix, cameraViewport, cameraWorldMatrix, cbrt, cdl, ceil, checker, cineonToneMapping, clamp, clearcoat, clearcoatNormalView, clearcoatRoughness, clipSpace, clipping, clippingAlpha, code, color, colorSpaceToWorking, colorToDirection, compute, computeKernel, computeSkinning, context, convert, convertColorSpace, convertToTexture, cos, cosh, countLeadingZeros, countOneBits, countTrailingZeros, cross, cubeTexture, cubeTextureBase, dFdx, dFdy, dashSize, debug, decrement, decrementBefore, defaultBuildStages, defaultShaderStages, defined, degrees, deltaTime, densityFogFactor, depth, depthPass, depthToViewZ, determinant, difference, diffuseColor, diffuseContribution, diffuseRoughness, directPointLight, directionToColor, directionToFaceDirection, dispersion, distance, dither, div, dot, dot4I8Packed, dot4U8Packed, drawIndex, dynamicBufferAttribute, element, emissive, equal, equirectDirection, equirectUV, exp, exp2, exponentialHeightFogFactor, expression, faceDirection, faceForward, faceforward, float, floatBitsToInt, floatBitsToUint, floor, fog, fract, frameGroup, frameId, frontFacing, fwidth, gain, gapSize, getConstNodeType, getCurrentStack, getDistanceAttenuation, getGeometryRoughness, getMissingAttributeMessage, getMotionMatrix, getNormalFromDepth, getParallaxCorrectNormal, getRoughness, getScreenPosition, getScreenPositionAndDepth, getScreenPositionFromClip, getShIrradianceAt, getShadowMotionVersion, getStatementStack, getTextureType, getTypeFromLength, getValueType, getViewPosition, getZLayerShift, ggxConvolution, ggxIntegration, globalId, glsl, glslFn, grayscale, greaterThan, greaterThanEqual, hardwareClipping, hasNodeProperty, hasZLayerShift, hash, hashArray, hashString, highpModelNormalViewMatrix, highpModelViewMatrix, hue, increment, incrementBefore, inspect, instance, instanceColor, instanceIndex, instancedArray, instancedBufferAttribute, instancedDynamicBufferAttribute, instancedMesh, int, intBitsToFloat, interleavedGradientNoise, inverse, inverseSqrt, inversesqrt, invocationLocalIndex, invocationSubgroupIndex, ior, iridescence, iridescenceIOR, iridescenceThickness, isArrayAsParameter, isBackgroundDepth, isDepthInFront, isInDistance, isolate, ivec2, ivec3, ivec4, js, length, lengthSq, lessThan, lessThanEqual, lightPosition, lightProjectionUV, lightShadowMatrix, lightTargetDirection, lightTargetPosition, lightViewPosition, lightingContext, lights, linearDepth, linearToneMapping, localId, lodDither, lodTransition, lodTransitionState, log, log2, logarithmicDepthToViewZ, luminance, mat2, mat3, mat4, matcapUV, materialAO, materialAlphaTest, materialAnisotropy, materialAnisotropyVector, materialAttenuationColor, materialAttenuationDistance, materialClearcoat, materialClearcoatNormal, materialClearcoatRoughness, materialColor, materialDiffuseRoughness, materialDispersion, materialEmissive, materialEnvIntensity, materialEnvRotation, materialIOR, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialLightMap, materialLineDashOffset, materialLineDashSize, materialLineGapSize, materialLineScale, materialLineWidth, materialMetalness, materialNormal, materialOpacity, materialPointSize, materialReference, materialReflectivity, materialRefractionRatio, materialRetroreflectivity, materialRotation, materialRoughness, materialSheen, materialSheenRoughness, materialShininess, materialSpecular, materialSpecularColor, materialSpecularIntensity, materialSpecularStrength, materialThickness, materialTransmission, max, maxMipLevel, mediumpModelViewMatrix, mergeContext, metalness, min, mix, mixElement, mod, modelDirection, modelNormalMatrix, modelPosition, modelRadius, modelScale, modelViewMatrix, modelViewPosition, modelViewProjection, modelWorldMatrix, modelWorldMatrixInverse, morphColor, morphReference, mrt, mul, mx_aastep, mx_add, mx_atan2, mx_cell_noise_float, mx_cell_noise_vec3, mx_contrast, mx_divide, mx_fractal_noise_float, mx_fractal_noise_float_2d, mx_fractal_noise_vec2, mx_fractal_noise_vec3, mx_fractal_noise_vec4, mx_frame, mx_heighttonormal, mx_hsvtorgb, mx_ifequal, mx_ifgreater, mx_ifgreatereq, mx_invert, mx_modulo, mx_multiply, mx_noise_float, mx_noise_vec3, mx_noise_vec4, mx_place2d, mx_power, mx_ramp4, mx_ramplr, mx_ramptb, mx_rgbtohsv, mx_rotate2d, mx_rotate3d, mx_safepower, mx_separate, mx_smoothstep, mx_splitlr, mx_splittb, mx_srgb_texture_to_lin_rec709, mx_subtract, mx_timer, mx_transform_uv, mx_unifiednoise2d, mx_unifiednoise3d, mx_worley_noise_float, mx_worley_noise_float_2d, mx_worley_noise_float_3d, mx_worley_noise_vec2, mx_worley_noise_vec3, mx_worley_noise_vec3_style, negate, negateOnBackSide, neutralToneMapping, nodeArray, nodeImmutable, nodeObject, nodeObjectAssignable, nodeObjects, nodeProxy, nodeProxyAssignable, nodeProxyConstructor, normalFlat, normalGeometry, normalLocal, normalMap, normalView, normalViewGeometry, normalWorld, normalWorldGeometry, normalize, not, notEqual, numWorkgroups, objectDirection, objectGroup, objectIndex, objectPosition, objectRadius, objectScale, objectViewPosition, objectWorldMatrix, oneMinus, or, orthographicDepthToViewZ, orthonormalBasis, oscSawtooth, oscSine, oscSquare, oscTriangle, output, outputStruct, overloadingFn, overrideNode, overrideNodes, pack4xI8, pack4xI8Clamp, pack4xU8, pack4xU8Clamp, packHalf2x16, packNormalToOctahedral, packNormalToRGB, packSnorm2x16, packSnorm4x8, packUnorm2x16, packUnorm4x8, parabola, parallaxDirection, parallaxUV, parameter, pass, passTexture, pcurve, perspectiveDepthToViewZ, pmremTexture, pointShadow, pointUV, pointWidth, positionGeometry, positionLocal, positionPrevious, positionView, positionViewDirection, positionWorld, positionWorldDirection, posterize, pow, pow2, pow3, pow4, premultiplyAlpha, projectionDepth, property, quadBroadcast, quadSwapDiagonal, quadSwapX, quadSwapY, radians, rand, range, rangeFogFactor, reciprocal, reference, reference$1, referenceAttribute, referenceBuffer, reflect, reflectVector, reflectView, reflector, refract, refractVector, refractView, reinhardToneMapping, remap, remapClamp, renderGroup, renderOutput, rendererReference, replaceDefaultUV, restoreRendererState, retroreflectivity, rotate, rotateUV, roughness, round, rtt, sRGBTransferEOTF, sRGBTransferOETF, safeHalfFloat, sample, sampler, samplerComparison, saturate, saturation, saveRendererState, screenCoordinate, screenDPR, screenSize, screenUV, select, setCurrentStack, setName, shaderStages, shadow, shadowPositionWorld, shapeCircle, sharedUniformGroup, sheen, sheenRoughness, shiftLeft, shiftRight, shininess, sign, sin, sinc, sinh, skinning, smoothstep, smoothstepElement, specularColor, specularColorBlended, specularF90, sphericalGaussianBlur, spherizeUV, split, spritesheetUV, sqrt, stack, step, stepElement, storage, storageBarrier, storageStruct, storageTexture, storageTexture3D, struct, sub, subBuild, subgroupAdd, subgroupAll, subgroupAnd, subgroupAny, subgroupBallot, subgroupBroadcast, subgroupBroadcastFirst, subgroupElect, subgroupExclusiveAdd, subgroupExclusiveMul, subgroupInclusiveAdd, subgroupInclusiveMul, subgroupIndex, subgroupMax, subgroupMin, subgroupMul, subgroupOr, subgroupShuffle, subgroupShuffleDown, subgroupShuffleUp, subgroupShuffleXor, subgroupSize, subgroupXor, tan, tangentGeometry, tangentLocal, tangentView, tangentViewFrame, tangentWorld, tanh, texture, texture3D, texture3DLevel, texture3DLoad, textureBarrier, textureBicubic, textureBicubicLevel, textureLevel, textureLoad, textureMatrix, textureSize, textureStore, thickness, time, toneMapping, toneMappingExposure, toonOutlinePass, transformDirection, transformNormal, transformNormalByInverseViewMatrix, transformNormalByViewMatrix, transformNormalToView, transmission, transpose, triNoise3D, triplanarTexture, triplanarTextures, trunc, uint, uintBitsToFloat, uniform, uniformArray, uniformCubeTexture, uniformFlow, uniformGroup, uniformTexture, unpack4xI8, unpack4xU8, unpackHalf2x16, unpackNormal, unpackOctahedralToNormal, unpackRGBToNormal, unpackSnorm2x16, unpackSnorm4x8, unpackUnorm2x16, unpackUnorm4x8, unpremultiplyAlpha, updatePipelineState, userData, uv$1 as uv, uvec2, uvec3, uvec4, varying, varyingProperty, vec2, vec3, vec4, vectorComponents, velocity, velocityViewZ, vertexColor, vertexIndex, vertexStage, vibrance, viewDepth, viewZToLogarithmicDepth, viewZToOrthographicDepth, viewZToPerspectiveDepth, viewZToReversedOrthographicDepth, viewZToReversedPerspectiveDepth, viewport, viewportCoordinate, viewportDepthTexture, viewportLinearDepth, viewportMipTexture, viewportOpaqueMipTexture, viewportSafeUV, viewportSharedTexture, viewportSize, viewportTexture, viewportUV, vogelDiskSample, wgsl, wgslFn, workgroupArray, workgroupBarrier, workgroupId, workingLuminanceCoefficients, workingToColorSpace, xor };

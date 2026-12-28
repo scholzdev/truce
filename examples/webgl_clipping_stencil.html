@@ -1,30 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - clipping stencil</title>
+		<title>Truce webgl - clipping stencil</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - clipping stencil">
+		<meta property="og:title" content="Truce webgl - clipping stencil">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_clipping_stencil.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_clipping_stencil.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - solid geometry with clip planes and stencil materials</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - solid geometry with clip planes and stencil materials</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 			import Stats from 'truce/addons/libs/stats.module.js';
@@ -65,35 +63,35 @@
 
 			function createPlaneStencilGroup( geometry, plane, renderOrder ) {
 
-				const group = new THREE.Group();
-				const baseMat = new THREE.MeshBasicMaterial();
+				const group = new TRUCE.Group();
+				const baseMat = new TRUCE.MeshBasicMaterial();
 				baseMat.depthWrite = false;
 				baseMat.depthTest = false;
 				baseMat.colorWrite = false;
 				baseMat.stencilWrite = true;
-				baseMat.stencilFunc = THREE.AlwaysStencilFunc;
+				baseMat.stencilFunc = TRUCE.AlwaysStencilFunc;
 
 				// back faces
 				const mat0 = baseMat.clone();
-				mat0.side = THREE.BackSide;
+				mat0.side = TRUCE.BackSide;
 				mat0.clippingPlanes = [ plane ];
-				mat0.stencilFail = THREE.IncrementWrapStencilOp;
-				mat0.stencilZFail = THREE.IncrementWrapStencilOp;
-				mat0.stencilZPass = THREE.IncrementWrapStencilOp;
+				mat0.stencilFail = TRUCE.IncrementWrapStencilOp;
+				mat0.stencilZFail = TRUCE.IncrementWrapStencilOp;
+				mat0.stencilZPass = TRUCE.IncrementWrapStencilOp;
 
-				const mesh0 = new THREE.Mesh( geometry, mat0 );
+				const mesh0 = new TRUCE.Mesh( geometry, mat0 );
 				mesh0.renderOrder = renderOrder;
 				group.add( mesh0 );
 
 				// front faces
 				const mat1 = baseMat.clone();
-				mat1.side = THREE.FrontSide;
+				mat1.side = TRUCE.FrontSide;
 				mat1.clippingPlanes = [ plane ];
-				mat1.stencilFail = THREE.DecrementWrapStencilOp;
-				mat1.stencilZFail = THREE.DecrementWrapStencilOp;
-				mat1.stencilZPass = THREE.DecrementWrapStencilOp;
+				mat1.stencilFail = TRUCE.DecrementWrapStencilOp;
+				mat1.stencilZFail = TRUCE.DecrementWrapStencilOp;
+				mat1.stencilZPass = TRUCE.DecrementWrapStencilOp;
 
-				const mesh1 = new THREE.Mesh( geometry, mat1 );
+				const mesh1 = new TRUCE.Mesh( geometry, mat1 );
 				mesh1.renderOrder = renderOrder;
 
 				group.add( mesh1 );
@@ -104,17 +102,17 @@
 
 			function init() {
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 36, window.innerWidth / window.innerHeight, 1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 36, window.innerWidth / window.innerHeight, 1, 100 );
 				camera.position.set( 2, 2, 2 );
 
-				scene.add( new THREE.AmbientLight( 0xffffff, 1.5 ) );
+				scene.add( new TRUCE.AmbientLight( 0xffffff, 1.5 ) );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.position.set( 5, 10, 7.5 );
 				dirLight.castShadow = true;
 				dirLight.shadow.camera.right = 2;
@@ -127,12 +125,12 @@
 				scene.add( dirLight );
 
 				planes = [
-					new THREE.Plane( new THREE.Vector3( - 1, 0, 0 ), 0 ),
-					new THREE.Plane( new THREE.Vector3( 0, - 1, 0 ), 0 ),
-					new THREE.Plane( new THREE.Vector3( 0, 0, - 1 ), 0 )
+					new TRUCE.Plane( new TRUCE.Vector3( - 1, 0, 0 ), 0 ),
+					new TRUCE.Plane( new TRUCE.Vector3( 0, - 1, 0 ), 0 ),
+					new TRUCE.Plane( new TRUCE.Vector3( 0, 0, - 1 ), 0 )
 				];
 
-				planeHelpers = planes.map( p => new THREE.PlaneHelper( p, 2, 0xffffff ) );
+				planeHelpers = planes.map( p => new TRUCE.PlaneHelper( p, 2, 0xffffff ) );
 				planeHelpers.forEach( ph => {
 
 					ph.visible = false;
@@ -140,23 +138,23 @@
 
 				} );
 
-				const geometry = new THREE.TorusKnotGeometry( 0.4, 0.15, 220, 60 );
-				object = new THREE.Group();
+				const geometry = new TRUCE.TorusKnotGeometry( 0.4, 0.15, 220, 60 );
+				object = new TRUCE.Group();
 				scene.add( object );
 
 				// Set up clip plane rendering
 				planeObjects = [];
-				const planeGeom = new THREE.PlaneGeometry( 4, 4 );
+				const planeGeom = new TRUCE.PlaneGeometry( 4, 4 );
 
 				for ( let i = 0; i < 3; i ++ ) {
 
-					const poGroup = new THREE.Group();
+					const poGroup = new TRUCE.Group();
 					const plane = planes[ i ];
 					const stencilGroup = createPlaneStencilGroup( geometry, plane, i + 1 );
 
 					// plane is clipped by the other clipping planes
 					const planeMat =
-						new THREE.MeshStandardMaterial( {
+						new TRUCE.MeshStandardMaterial( {
 
 							color: 0xE91E63,
 							metalness: 0.1,
@@ -165,13 +163,13 @@
 
 							stencilWrite: true,
 							stencilRef: 0,
-							stencilFunc: THREE.NotEqualStencilFunc,
-							stencilFail: THREE.ReplaceStencilOp,
-							stencilZFail: THREE.ReplaceStencilOp,
-							stencilZPass: THREE.ReplaceStencilOp,
+							stencilFunc: TRUCE.NotEqualStencilFunc,
+							stencilFail: TRUCE.ReplaceStencilOp,
+							stencilZFail: TRUCE.ReplaceStencilOp,
+							stencilZPass: TRUCE.ReplaceStencilOp,
 
 						} );
-					const po = new THREE.Mesh( planeGeom, planeMat );
+					const po = new TRUCE.Mesh( planeGeom, planeMat );
 					po.onAfterRender = function ( renderer ) {
 
 						renderer.clearStencil();
@@ -187,27 +185,27 @@
 
 				}
 
-				const material = new THREE.MeshStandardMaterial( {
+				const material = new TRUCE.MeshStandardMaterial( {
 
 					color: 0xFFC107,
 					metalness: 0.1,
 					roughness: 0.75,
 					clippingPlanes: planes,
 					clipShadows: true,
-					shadowSide: THREE.DoubleSide,
+					shadowSide: TRUCE.DoubleSide,
 
 				} );
 
 				// add the color
-				const clippedColorFront = new THREE.Mesh( geometry, material );
+				const clippedColorFront = new TRUCE.Mesh( geometry, material );
 				clippedColorFront.castShadow = true;
 				clippedColorFront.renderOrder = 6;
 				object.add( clippedColorFront );
 
 
-				const ground = new THREE.Mesh(
-					new THREE.PlaneGeometry( 9, 9, 1, 1 ),
-					new THREE.ShadowMaterial( { color: 0x000000, opacity: 0.25, side: THREE.DoubleSide } )
+				const ground = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 9, 9, 1, 1 ),
+					new TRUCE.ShadowMaterial( { color: 0x000000, opacity: 0.25, side: TRUCE.DoubleSide } )
 				);
 
 				ground.rotation.x = - Math.PI / 2; // rotates X/Y to X/Z
@@ -216,7 +214,7 @@
 				scene.add( ground );
 
 				// Renderer
-				renderer = new THREE.WebGLRenderer( { antialias: true, stencil: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true, stencil: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setClearColor( 0x263238 );

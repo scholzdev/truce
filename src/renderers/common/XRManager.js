@@ -423,7 +423,7 @@ class XRManager extends EventDispatcher {
 	}
 
 	/**
-	 * Returns an instance of `THREE.Group` that represents the transformation
+	 * Returns an instance of `TRUCE.Group` that represents the transformation
 	 * of a XR controller in target ray space. The requested controller is defined
 	 * by the given index.
 	 *
@@ -439,7 +439,7 @@ class XRManager extends EventDispatcher {
 	}
 
 	/**
-	 * Returns an instance of `THREE.Group` that represents the transformation
+	 * Returns an instance of `TRUCE.Group` that represents the transformation
 	 * of a XR controller in grip space. The requested controller is defined
 	 * by the given index.
 	 *
@@ -455,7 +455,7 @@ class XRManager extends EventDispatcher {
 	}
 
 	/**
-	 * Returns an instance of `THREE.Group` that represents the transformation
+	 * Returns an instance of `TRUCE.Group` that represents the transformation
 	 * of a XR controller in hand space. The requested controller is defined
 	 * by the given index.
 	 *
@@ -526,7 +526,7 @@ class XRManager extends EventDispatcher {
 	 */
 	setFramebufferScaleFactor( factor ) {
 
-		if ( this.isPresenting === true ) throw new Error( 'THREE.XRManager: The framebuffer scale can\'t be changed during a session.' );
+		if ( this.isPresenting === true ) throw new Error( 'TRUCE.XRManager: The framebuffer scale can\'t be changed during a session.' );
 
 		this._framebufferScaleFactor = factor;
 
@@ -553,7 +553,7 @@ class XRManager extends EventDispatcher {
 	 */
 	setReferenceSpaceType( type ) {
 
-		if ( this.isPresenting === true ) throw new Error( 'THREE.XRManager: The reference space type can\'t be changed during a session. See setReferenceSpace().' );
+		if ( this.isPresenting === true ) throw new Error( 'TRUCE.XRManager: The reference space type can\'t be changed during a session. See setReferenceSpace().' );
 
 		this._referenceSpaceType = type;
 
@@ -745,7 +745,7 @@ class XRManager extends EventDispatcher {
 
 		if ( this._session.enabledFeatures.includes( 'webgpu' ) === false ) {
 
-			throw new Error( 'THREE.XRManager: WebGPU XR sessions require the "webgpu" session feature. Use VRButtonGPU/XRButton with "webgpu" enabled or use a WebGL backend.' );
+			throw new Error( 'TRUCE.XRManager: WebGPU XR sessions require the "webgpu" session feature. Use VRButtonGPU/XRButton with "webgpu" enabled or use a WebGL backend.' );
 
 		}
 
@@ -826,7 +826,7 @@ class XRManager extends EventDispatcher {
 
 		if ( this._useMultiviewIfPossible === true ) {
 
-			warnOnce( 'THREE.XRManager: WebGPU XR does not support multiview yet. Disabling multiview for this XR session.' );
+			warnOnce( 'TRUCE.XRManager: WebGPU XR does not support multiview yet. Disabling multiview for this XR session.' );
 
 		}
 

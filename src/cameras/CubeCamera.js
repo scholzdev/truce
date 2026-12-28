@@ -12,15 +12,15 @@ const aspect = 1;
  *
  * ```js
  * // Create cube render target
- * const cubeRenderTarget = new THREE.WebGLCubeRenderTarget( 256, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter } );
+ * const cubeRenderTarget = new TRUCE.WebGLCubeRenderTarget( 256, { generateMipmaps: true, minFilter: TRUCE.LinearMipmapLinearFilter } );
  *
  * // Create cube camera
- * const cubeCamera = new THREE.CubeCamera( 1, 100000, cubeRenderTarget );
+ * const cubeCamera = new TRUCE.CubeCamera( 1, 100000, cubeRenderTarget );
  * scene.add( cubeCamera );
  *
  * // Create car
- * const chromeMaterial = new THREE.MeshLambertMaterial( { color: 0xffffff, envMap: cubeRenderTarget.texture } );
- * const car = new THREE.Mesh( carGeometry, chromeMaterial );
+ * const chromeMaterial = new TRUCE.MeshLambertMaterial( { color: 0xffffff, envMap: cubeRenderTarget.texture } );
+ * const car = new TRUCE.Mesh( carGeometry, chromeMaterial );
  * scene.add( car );
  *
  * // Update the render target cube
@@ -154,7 +154,7 @@ class CubeCamera extends Object3D {
 
 		} else {
 
-			throw new Error( 'THREE.CubeCamera.updateCoordinateSystem(): Invalid coordinate system: ' + coordinateSystem );
+			throw new Error( 'TRUCE.CubeCamera.updateCoordinateSystem(): Invalid coordinate system: ' + coordinateSystem );
 
 		}
 
@@ -203,7 +203,7 @@ class CubeCamera extends Object3D {
 
 		renderTarget.texture.mipmapsAutoUpdate = false;
 
-		// https://github.com/mrdoob/three.js/issues/31413#issuecomment-3095966812
+		// upstream #31413
 
 		let reversedDepthBuffer = false;
 

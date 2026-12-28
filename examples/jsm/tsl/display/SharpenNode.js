@@ -12,7 +12,7 @@ let _rendererState;
  * Reference: {@link https://gpuopen.com/fidelityfx-superresolution/}.
  *
  * @augments Node
- * @three_import import { sharpen } from 'truce/addons/tsl/display/SharpenNode.js';
+ * @truce_import import { sharpen } from 'truce/addons/tsl/display/SharpenNode.js';
  */
 class SharpenNode extends Node {
 

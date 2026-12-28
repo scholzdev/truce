@@ -1,26 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - watch</title>
+		<title>Truce webgl - watch</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - watch">
+		<meta property="og:title" content="Truce webgl - watch">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_watch.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_watch.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="container"></div>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - Rolex + aomap - 1200 ko
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - Rolex + aomap - 1200 ko
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/",
 					"tween": "./jsm/libs/tween.module.js"
 				}
@@ -29,7 +27,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import * as TWEEN from 'tween';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -66,16 +64,16 @@
 
 				const container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 55, window.innerWidth / window.innerHeight, 0.1, 20 );
+				camera = new TRUCE.PerspectiveCamera( 55, window.innerWidth / window.innerHeight, 0.1, 20 );
 				camera.position.set( 0.8, 0.5, - 1.5 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				renderer = new THREE.WebGLRenderer( { antialias: true, outputBufferType: THREE.HalfFloatType } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true, outputBufferType: TRUCE.HalfFloatType } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.toneMappingExposure = 0.7;
 				renderer.shadowMap.enabled = true;
 				container.appendChild( renderer.domElement );
@@ -83,7 +81,7 @@
 				ssaaPass = new SSAARenderPass( scene, camera );
 				ssaaPass.sampleLevel = 2;
 
-				bloomPass = new UnrealBloomPass( new THREE.Vector2( window.innerWidth, window.innerHeight ), 1.5, 0.4, 0.85 );
+				bloomPass = new UnrealBloomPass( new TRUCE.Vector2( window.innerWidth, window.innerHeight ), 1.5, 0.4, 0.85 );
 				bloomPass.threshold = setting.threshold;
 				bloomPass.strength = setting.strength;
 				bloomPass.radius = setting.radius;
@@ -92,7 +90,7 @@
 					.setPath( 'textures/equirectangular/' )
 					.load( 'lobe.hdr', function ( texture ) {
 
-						texture.mapping = THREE.EquirectangularReflectionMapping;
+						texture.mapping = TRUCE.EquirectangularReflectionMapping;
 						scene.background = texture;
 						scene.environment = texture;
 						scene.backgroundBlurriness = 0.5;
@@ -133,13 +131,13 @@
 
 							scene.add( gltf.scene );
 
-							meshes.glass.material = new THREE.MeshPhysicalMaterial( {
+							meshes.glass.material = new TRUCE.MeshPhysicalMaterial( {
 								color: 0x020205,
 								transparent: true, opacity: setting.opacity,
 								metalness: 0, roughness: 0,
 								iridescence: 0.3,
 								clearcoat: 1.0,
-								blending: THREE.AdditiveBlending
+								blending: TRUCE.AdditiveBlending
 							} );
 
 							ready = true;
@@ -160,7 +158,7 @@
 				controls.dampingFactor = 0.05;
 				controls.update();
 
-				dirLight = new THREE.DirectionalLight( 0xFFFFFF, 6 );
+				dirLight = new TRUCE.DirectionalLight( 0xFFFFFF, 6 );
 				dirLight.position.set( 0.2, 0.6, 0.4 );
 				dirLight.castShadow = true;
 				scene.add( dirLight );
@@ -174,9 +172,9 @@
 				shadowCam.right = shadowCam.top	= s;
 				shadowCam.left = shadowCam.bottom = - s;
 				// debug shadow
-				//scene.add(  new THREE.CameraHelper(shadowCam) );
+				//scene.add(  new TRUCE.CameraHelper(shadowCam) );
 
-				pointLight = new THREE.PointLight( 0x7b8cad, 1, 0, 2 );
+				pointLight = new TRUCE.PointLight( 0x7b8cad, 1, 0, 2 );
 				pointLight.position.set( - 0.3, - 0.2, - 0.2 );
 				scene.add( pointLight );
 
@@ -191,7 +189,7 @@
 				controls.enabled = false;
 				controls.enableDamping = false;
 
-				const sph = new THREE.Spherical();
+				const sph = new TRUCE.Spherical();
 				const target = controls.target;
 				const tmp = {
 				    distance: controls.getDistance(),

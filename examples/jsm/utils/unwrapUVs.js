@@ -9,7 +9,7 @@ import { potpack } from '../libs/potpack.module.js';
  * Excluded faces collapse onto the UV of a neighboring chart vertex, or (0, 0) if
  * isolated, and get a faceCharts entry of -1.
  *
- * @three_import import { unwrapUVs } from 'truce/addons/utils/unwrapUVs.js';
+ * @truce_import import { unwrapUVs } from 'truce/addons/utils/unwrapUVs.js';
  *
  * @param {Object3D} root - A mesh or hierarchy to unwrap.
  * @param {Object} [options] - Atlas and chart options.
@@ -44,7 +44,7 @@ function unwrapUVs( root, options = {} ) {
 		if ( ! mesh.isMesh ) return;
 		if ( mesh.isInstancedMesh || mesh.isBatchedMesh ) {
 
-			console.warn( 'THREE.unwrapUVs(): InstancedMesh and BatchedMesh are not supported. Skipping mesh.', mesh );
+			console.warn( 'TRUCE.unwrapUVs(): InstancedMesh and BatchedMesh are not supported. Skipping mesh.', mesh );
 			return;
 
 		}
@@ -568,7 +568,7 @@ function packCharts( charts, settings ) {
 	}
 
 	let density = settings.texelsPerUnit, boxes = density > 0 ? pack( density ) : null;
-	if ( density > 0 && ! boxes ) console.warn( 'THREE.unwrapUVs(): Charts do not fit at the requested texelsPerUnit. Fitting the atlas instead.' );
+	if ( density > 0 && ! boxes ) console.warn( 'TRUCE.unwrapUVs(): Charts do not fit at the requested texelsPerUnit. Fitting the atlas instead.' );
 
 	if ( ! boxes ) {
 
@@ -592,7 +592,7 @@ function packCharts( charts, settings ) {
 		density = low;
 		if ( ! boxes ) {
 
-			console.error( 'THREE.unwrapUVs(): Charts do not fit the atlas. Increase the resolution, reduce the padding or partition the hierarchy.' );
+			console.error( 'TRUCE.unwrapUVs(): Charts do not fit the atlas. Increase the resolution, reduce the padding or partition the hierarchy.' );
 			return null;
 
 		}

@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - interactive - buffergeometry</title>
+		<title>Truce webgl - interactive - buffergeometry</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - interactive - buffergeometry">
+		<meta property="og:title" content="Truce webgl - interactive - buffergeometry">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_interactive_buffergeometry.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_interactive_buffergeometry.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - interactive - buffergeometry</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - interactive - buffergeometry</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -46,22 +44,22 @@
 
 				//
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 3500 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 3500 );
 				camera.position.z = 2750;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x050505 );
-				scene.fog = new THREE.Fog( 0x050505, 2000, 3500 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x050505 );
+				scene.fog = new TRUCE.Fog( 0x050505, 2000, 3500 );
 
 				//
 
-				scene.add( new THREE.AmbientLight( 0x444444, 3 ) );
+				scene.add( new TRUCE.AmbientLight( 0x444444, 3 ) );
 
-				const light1 = new THREE.DirectionalLight( 0xffffff, 1.5 );
+				const light1 = new TRUCE.DirectionalLight( 0xffffff, 1.5 );
 				light1.position.set( 1, 1, 1 );
 				scene.add( light1 );
 
-				const light2 = new THREE.DirectionalLight( 0xffffff, 4.5 );
+				const light2 = new TRUCE.DirectionalLight( 0xffffff, 4.5 );
 				light2.position.set( 0, - 1, 0 );
 				scene.add( light2 );
 
@@ -69,23 +67,23 @@
 
 				const triangles = 5000;
 
-				let geometry = new THREE.BufferGeometry();
+				let geometry = new TRUCE.BufferGeometry();
 
 				const positions = new Float32Array( triangles * 3 * 3 );
 				const normals = new Float32Array( triangles * 3 * 3 );
 				const colors = new Float32Array( triangles * 3 * 3 );
 
-				const color = new THREE.Color();
+				const color = new TRUCE.Color();
 
 				const n = 800, n2 = n / 2;	// triangles spread in the cube
 				const d = 120, d2 = d / 2;	// individual triangle size
 
-				const pA = new THREE.Vector3();
-				const pB = new THREE.Vector3();
-				const pC = new THREE.Vector3();
+				const pA = new TRUCE.Vector3();
+				const pB = new TRUCE.Vector3();
+				const pC = new TRUCE.Vector3();
 
-				const cb = new THREE.Vector3();
-				const ab = new THREE.Vector3();
+				const cb = new TRUCE.Vector3();
+				const ab = new TRUCE.Vector3();
 
 				for ( let i = 0; i < positions.length; i += 9 ) {
 
@@ -169,37 +167,37 @@
 
 				}
 
-				geometry.setAttribute( 'position', new THREE.BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'normal', new THREE.BufferAttribute( normals, 3 ) );
-				geometry.setAttribute( 'color', new THREE.BufferAttribute( colors, 3 ) );
+				geometry.setAttribute( 'position', new TRUCE.BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'normal', new TRUCE.BufferAttribute( normals, 3 ) );
+				geometry.setAttribute( 'color', new TRUCE.BufferAttribute( colors, 3 ) );
 
 				geometry.computeBoundingSphere();
 
-				let material = new THREE.MeshPhongMaterial( {
+				let material = new TRUCE.MeshPhongMaterial( {
 					color: 0xaaaaaa, specular: 0xffffff, shininess: 250,
-					side: THREE.DoubleSide, vertexColors: true
+					side: TRUCE.DoubleSide, vertexColors: true
 				} );
 
-				mesh = new THREE.Mesh( geometry, material );
+				mesh = new TRUCE.Mesh( geometry, material );
 				scene.add( mesh );
 
 				//
 
-				raycaster = new THREE.Raycaster();
+				raycaster = new TRUCE.Raycaster();
 
-				pointer = new THREE.Vector2();
+				pointer = new TRUCE.Vector2();
 
-				geometry = new THREE.BufferGeometry();
-				geometry.setAttribute( 'position', new THREE.BufferAttribute( new Float32Array( 4 * 3 ), 3 ) );
+				geometry = new TRUCE.BufferGeometry();
+				geometry.setAttribute( 'position', new TRUCE.BufferAttribute( new Float32Array( 4 * 3 ), 3 ) );
 
-				material = new THREE.LineBasicMaterial( { color: 0xffffff, transparent: true } );
+				material = new TRUCE.LineBasicMaterial( { color: 0xffffff, transparent: true } );
 
-				line = new THREE.Line( geometry, material );
+				line = new TRUCE.Line( geometry, material );
 				scene.add( line );
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

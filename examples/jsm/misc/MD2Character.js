@@ -14,7 +14,7 @@ import { MD2Loader } from '../loaders/MD2Loader.js';
  * This class represents a management component for animated MD2
  * character assets.
  *
- * @three_import import { MD2Character } from 'truce/addons/misc/MD2Character.js';
+ * @truce_import import { MD2Character } from 'truce/addons/misc/MD2Character.js';
  */
 class MD2Character {
 

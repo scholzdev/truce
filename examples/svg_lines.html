@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js svg - lines</title>
+		<title>Truce svg - lines</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js svg - lines">
+		<meta property="og:title" content="Truce svg - lines">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/svg_lines.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/svg_lines.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			svg {
@@ -18,13 +16,13 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> svg - lines
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> svg - lines
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -32,11 +30,11 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { SVGRenderer } from 'truce/addons/renderers/SVGRenderer.js';
 
-			THREE.ColorManagement.enabled = false;
+			TRUCE.ColorManagement.enabled = false;
 
 			let camera, scene, renderer;
 
@@ -45,11 +43,11 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 33, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 33, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.z = 10;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0, 0, 0 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0, 0, 0 );
 
 				renderer = new SVGRenderer();
 				renderer.setSize( window.innerWidth, window.innerHeight );
@@ -71,30 +69,30 @@
 
 				}
 
-				const geometry = new THREE.BufferGeometry();
-				geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( vertices, 3 ) );
+				const geometry = new TRUCE.BufferGeometry();
+				geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices, 3 ) );
 
 				//
 
 				for ( let i = 1; i <= 3; i ++ ) {
 
-					const material = new THREE.LineBasicMaterial( {
+					const material = new TRUCE.LineBasicMaterial( {
 						color: Math.random() * 0xffffff,
 						linewidth: 10
 					} );
-					const line = new THREE.Line( geometry, material );
+					const line = new TRUCE.Line( geometry, material );
 					line.scale.setScalar( i / 3 );
 					scene.add( line );
 
 				}
 
-				const material = new THREE.LineDashedMaterial( {
+				const material = new TRUCE.LineDashedMaterial( {
 					color: 'blue',
 					linewidth: 1,
 					dashSize: 10,
 					gapSize: 10
 				} );
-				const line = new THREE.Line( geometry, material );
+				const line = new TRUCE.Line( geometry, material );
 				line.scale.setScalar( 2 );
 				scene.add( line );
 

@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - postprocessing procedural effects</title>
+		<title>Truce webgl - postprocessing procedural effects</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - postprocessing procedural effects">
+		<meta property="og:title" content="Truce webgl - postprocessing procedural effects">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_postprocessing_procedural.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_postprocessing_procedural.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - Procedural Effects Example by <a href="https://ben3d.ca/" target="_blank" rel="noopener">Ben Houston</a><br/><br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - Procedural Effects Example by <a href="https://ben3d.ca/" target="_blank" rel="noopener">Ben Houston</a><br/><br/>
 		</div>
 
 		<script id="procedural-vert" type="x-shader/x-vertex">
@@ -61,7 +59,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -69,7 +67,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -86,7 +84,7 @@
 
 				const container = document.getElementById( 'container' );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -96,23 +94,23 @@
 				container.appendChild( stats.dom );
 
 				// Setup post processing stage
-				postCamera = new THREE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
-				noiseRandom1DMaterial = new THREE.ShaderMaterial( {
+				postCamera = new TRUCE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
+				noiseRandom1DMaterial = new TRUCE.ShaderMaterial( {
 					vertexShader: document.querySelector( '#procedural-vert' ).textContent.trim(),
 					fragmentShader: document.querySelector( '#noiseRandom1D-frag' ).textContent.trim()
 				} );
-				noiseRandom2DMaterial = new THREE.ShaderMaterial( {
+				noiseRandom2DMaterial = new TRUCE.ShaderMaterial( {
 					vertexShader: document.querySelector( '#procedural-vert' ).textContent.trim(),
 					fragmentShader: document.querySelector( '#noiseRandom2D-frag' ).textContent.trim()
 				} );
-				noiseRandom3DMaterial = new THREE.ShaderMaterial( {
+				noiseRandom3DMaterial = new TRUCE.ShaderMaterial( {
 					vertexShader: document.querySelector( '#procedural-vert' ).textContent.trim(),
 					fragmentShader: document.querySelector( '#noiseRandom3D-frag' ).textContent.trim()
 				} );
 				postMaterial = noiseRandom3DMaterial;
-				const postPlane = new THREE.PlaneGeometry( 2, 2 );
-				postQuad = new THREE.Mesh( postPlane, postMaterial );
-				postScene = new THREE.Scene();
+				const postPlane = new TRUCE.PlaneGeometry( 2, 2 );
+				postQuad = new TRUCE.Mesh( postPlane, postMaterial );
+				postScene = new TRUCE.Scene();
 				postScene.add( postQuad );
 
 				window.addEventListener( 'resize', onWindowResize );

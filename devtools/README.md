@@ -1,14 +1,14 @@
-# Three.js DevTools
+# Truce DevTools
 
-A Chrome DevTools extension for inspecting three.js applications: the scene graph, the objects in it and the renderers drawing it.
+A Chrome DevTools extension for inspecting Truce applications: the scene graph, the objects in it and the renderers drawing it.
 
 ## Installation
 
 1. Open `chrome://extensions/` and enable "Developer mode".
 2. Click "Load unpacked" and select this `devtools` directory.
-3. Open DevTools on a page that uses three.js and select the "Three.js" tab.
+3. Open DevTools on a page that uses Truce and select the "Truce" tab.
 
-The toolbar icon shows the three.js revision found on the page. Clicking it scrolls the page to the first canvas.
+The toolbar icon shows the Truce revision found on the page. Clicking it scrolls the page to the first canvas.
 
 ## Features
 
@@ -19,24 +19,24 @@ The toolbar icon shows the three.js revision found on the page. Clicking it scro
 
 ## How it works
 
-three.js has built-in support for the extension: when `window.__THREE_DEVTOOLS__` exists, it dispatches a `register` event with its revision and an `observe` event for the objects it creates, of which the bridge picks the renderers and scenes.
+Truce has built-in support for the extension: when `window.__TRUCE_DEVTOOLS__` exists, it dispatches a `register` event with its revision and an `observe` event for the objects it creates, of which the bridge picks the renderers and scenes.
 
 ### Files
 
 - `manifest.json`: injects the page scripts into every frame at `document_start`.
-- `bridge.js`: runs in the page's main world. Creates `window.__THREE_DEVTOOLS__`, collects data from the observed renderers and scenes, and answers the panel's requests.
+- `bridge.js`: runs in the page's main world. Creates `window.__TRUCE_DEVTOOLS__`, collects data from the observed renderers and scenes, and answers the panel's requests.
 - `highlight.js`: runs alongside the bridge. Draws a box around the expanded and hovered objects, or the shape of a light, in an overlay above the page, projected through the camera and viewport the scene is shown with (one per sub camera of an ArrayCamera) and clipped at its near plane.
-- `preview.js`: runs alongside the bridge. Draws an expanded object into a 2D canvas: its triangles flat shaded in its material's color and painted back to front, or its lines or points. Nothing is rendered by three.js, so the page's renderer, materials and lights are left alone.
+- `preview.js`: runs alongside the bridge. Draws an expanded object into a 2D canvas: its triangles flat shaded in its material's color and painted back to front, or its lines or points. Nothing is rendered by Truce, so the page's renderer, materials and lights are left alone.
 - `content-script.js`: runs in the isolated world. Relays messages between the bridge and the background script.
 - `background.js`: service worker. Routes messages between the panel and the content script of the inspected tab, and manages the toolbar badge.
-- `devtools.js`: creates the "Three.js" panel.
+- `devtools.js`: creates the "Truce" panel.
 - `panel/`: the panel UI. Keeps the state received from the bridge and renders it.
 - `constants.js`: the message names, shared by every script except `content-script.js` (see Development).
 
 ### Message flow
 
 ```
-three.js ──dispatchEvent──▶ bridge.js ──postMessage──▶ content-script.js ──runtime.sendMessage──▶ background.js ──port──▶ panel.js
+Truce ──dispatchEvent──▶ bridge.js ──postMessage──▶ content-script.js ──runtime.sendMessage──▶ background.js ──port──▶ panel.js
                             bridge.js ◀──postMessage── content-script.js ◀──tabs.sendMessage──── background.js ◀──port── panel.js
 ```
 
@@ -50,7 +50,7 @@ The highlight needs the renderer, camera and viewport a scene is shown with, whi
 
 ### State
 
-The panel requests the state when it opens and then once a second, along with the details of the expanded objects. While there is nothing to show it says whether three.js was found, so the bridge repeats the revision three.js registered with on every request (versions before r106 do not register). Drawing a preview takes the page time for large geometries, so it is only asked for when a row is expanded and when its geometry or material changes. On each request the bridge resends every renderer (their stats change every frame), and a scene only when its object count changed. Scenes have no `dispose()`, so a scene that stays empty for several requests is removed from the panel, and brought back if it gains children again.
+The panel requests the state when it opens and then once a second, along with the details of the expanded objects. While there is nothing to show it says whether Truce was found, so the bridge repeats the revision Truce registered with on every request (versions before r106 do not register). Drawing a preview takes the page time for large geometries, so it is only asked for when a row is expanded and when its geometry or material changes. On each request the bridge resends every renderer (their stats change every frame), and a scene only when its object count changed. Scenes have no `dispose()`, so a scene that stays empty for several requests is removed from the panel, and brought back if it gains children again.
 
 The background script tags every message with the frame it came from and reports navigations, so the panel drops the renderers and scenes of a navigated frame (all of them for a top-level navigation).
 

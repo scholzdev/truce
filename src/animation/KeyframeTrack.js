@@ -28,8 +28,8 @@ class KeyframeTrack {
 	 */
 	constructor( name, times, values, interpolation ) {
 
-		if ( name === undefined ) throw new Error( 'THREE.KeyframeTrack: track name is undefined' );
-		if ( times === undefined || times.length === 0 ) throw new Error( 'THREE.KeyframeTrack: no keyframes in track named ' + name );
+		if ( name === undefined ) throw new Error( 'TRUCE.KeyframeTrack: track name is undefined' );
+		if ( times === undefined || times.length === 0 ) throw new Error( 'TRUCE.KeyframeTrack: no keyframes in track named ' + name );
 
 		/**
 		 * The track's name can refer to morph targets or bones or
@@ -219,7 +219,7 @@ class KeyframeTrack {
 
 		if ( factoryMethod === undefined ) {
 
-			throw new Error( `THREE.KeyframeTrack: The track "${ this.name }" has values of the type "${ this.ValueTypeName }", which can't be interpolated with ${ interpolation }.` );
+			throw new Error( `TRUCE.KeyframeTrack: The track "${ this.name }" has values of the type "${ this.ValueTypeName }", which can't be interpolated with ${ interpolation }.` );
 
 		}
 

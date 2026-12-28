@@ -15,7 +15,7 @@ const _clearColor = /*@__PURE__*/ new Color();
  * Reference: {@link https://en.wikipedia.org/wiki/Supersampling}
  *
  * @augments PassNode
- * @three_import import { ssaaPass } from 'truce/addons/tsl/display/SSAAPassNode.js';
+ * @truce_import import { ssaaPass } from 'truce/addons/tsl/display/SSAAPassNode.js';
  */
 class SSAAPassNode extends PassNode {
 

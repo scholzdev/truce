@@ -8,7 +8,7 @@ import { texture, uv } from 'truce/tsl';
 
 /**
  * @module WebGPUTextureUtils
- * @three_import import * as WebGPUTextureUtils from 'truce/addons/utils/WebGPUTextureUtils.js';
+ * @truce_import import * as WebGPUTextureUtils from 'truce/addons/utils/WebGPUTextureUtils.js';
  */
 
 let _renderer;

@@ -1,21 +1,19 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - sandbox</title>
+		<title>Truce webgpu - sandbox</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - sandbox">
+		<meta property="og:title" content="Truce webgpu - sandbox">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_sandbox.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_sandbox.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>WebGPU sandbox</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>WebGPU sandbox</span>
 			</div>
 
 			<small>A sandbox for testing basic scene setups.</small>
@@ -24,9 +22,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -34,7 +32,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { time, vec2, uv, texture, mix, checker, normalLocal, positionLocal, color, oscSine, attribute } from 'truce/tsl';
 
 			import { KTX2Loader } from 'truce/addons/loaders/KTX2Loader.js';
@@ -49,15 +47,15 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 10 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 10 );
 				camera.position.z = 4;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x222222 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x222222 );
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -68,15 +66,15 @@
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 				const uvTexture = textureLoader.load( './textures/uv_grid_opengl.jpg' );
-				uvTexture.wrapS = THREE.RepeatWrapping;
-				uvTexture.wrapT = THREE.RepeatWrapping;
+				uvTexture.wrapS = TRUCE.RepeatWrapping;
+				uvTexture.wrapT = TRUCE.RepeatWrapping;
 				uvTexture.name = 'uv_grid';
 
 				const textureDisplace = textureLoader.load( './textures/transition/transition1.png' );
-				textureDisplace.wrapS = THREE.RepeatWrapping;
-				textureDisplace.wrapT = THREE.RepeatWrapping;
+				textureDisplace.wrapS = TRUCE.RepeatWrapping;
+				textureDisplace.wrapT = TRUCE.RepeatWrapping;
 
 				const ktxLoader = await new KTX2Loader()
 					.detectSupport( renderer );
@@ -85,8 +83,8 @@
 
 				// box mesh
 
-				const geometryBox = new THREE.BoxGeometry();
-				const materialBox = new THREE.MeshBasicNodeMaterial();
+				const geometryBox = new TRUCE.BoxGeometry();
+				const materialBox = new TRUCE.MeshBasicNodeMaterial();
 
 				// birection speed
 
@@ -101,15 +99,15 @@
 				//geometryBox.setAttribute( 'uv1', geometryBox.getAttribute( 'uv' ) );
 				//materialBox.colorNode = texture( uvTexture, uv( 1 ) );
 
-				box = new THREE.Mesh( geometryBox, materialBox );
+				box = new TRUCE.Mesh( geometryBox, materialBox );
 				box.position.set( - 1, 1, 0 );
 				box.zLayer = 0;
 				scene.add( box );
 
 				// displace example
 
-				const geometrySphere = new THREE.SphereGeometry( .5, 64, 64 );
-				const materialSphere = new THREE.MeshBasicNodeMaterial();
+				const geometrySphere = new TRUCE.SphereGeometry( .5, 64, 64 );
+				const materialSphere = new TRUCE.MeshBasicNodeMaterial();
 
 				const displaceY = texture( textureDisplace ).x.mul( 0.25 );
 
@@ -118,33 +116,33 @@
 				materialSphere.colorNode = displaceY;
 				materialSphere.positionNode = positionLocal.add( displace );
 
-				const sphere = new THREE.Mesh( geometrySphere, materialSphere );
+				const sphere = new TRUCE.Mesh( geometrySphere, materialSphere );
 				sphere.position.set( - 3, - 1, 0 );
 				sphere.zLayer = 0;
 				scene.add( sphere );
 
 				// data texture
 
-				const geometryPlane = new THREE.PlaneGeometry();
-				const materialPlane = new THREE.MeshBasicNodeMaterial();
+				const geometryPlane = new TRUCE.PlaneGeometry();
+				const materialPlane = new TRUCE.MeshBasicNodeMaterial();
 				materialPlane.colorNode = texture( createDataTexture() ).add( color( 0x0000FF ) );
 				materialPlane.transparent = true;
 
-				const plane = new THREE.Mesh( geometryPlane, materialPlane );
+				const plane = new TRUCE.Mesh( geometryPlane, materialPlane );
 				plane.position.set( - 1, - 1, 0 );
 				plane.zLayer = 0;
 				scene.add( plane );
 
 				// compressed texture
 
-				const materialCompressed = new THREE.MeshBasicNodeMaterial();
+				const materialCompressed = new TRUCE.MeshBasicNodeMaterial();
 				materialCompressed.colorNode = texture( ktxTexture );
 				materialCompressed.emissiveNode = oscSine().mix( color( 0x663300 ), color( 0x0000FF ) );
 				materialCompressed.alphaTestNode = oscSine();
 				materialCompressed.transparent = true;
 
-				const geo = flipY( new THREE.PlaneGeometry() );
-				const planeCompressed = new THREE.Mesh( geo, materialCompressed );
+				const geo = flipY( new TRUCE.PlaneGeometry() );
+				const planeCompressed = new TRUCE.Mesh( geo, materialCompressed );
 				planeCompressed.position.set( - 3, 1, 0 );
 				planeCompressed.zLayer = 0;
 				scene.add( planeCompressed );
@@ -155,51 +153,51 @@
 
 				for ( let i = 0; i < 1000; i ++ ) {
 
-					const point = new THREE.Vector3().random().subScalar( 0.5 );
+					const point = new TRUCE.Vector3().random().subScalar( 0.5 );
 					points.push( point );
 
 				}
 
-				const geometryPoints = new THREE.BufferGeometry().setFromPoints( points );
-				const materialPoints = new THREE.PointsNodeMaterial();
+				const geometryPoints = new TRUCE.BufferGeometry().setFromPoints( points );
+				const materialPoints = new TRUCE.PointsNodeMaterial();
 
 				materialPoints.colorNode = positionLocal.mul( 3 );
 
-				const pointCloud = new THREE.Points( geometryPoints, materialPoints );
+				const pointCloud = new TRUCE.Points( geometryPoints, materialPoints );
 				pointCloud.position.set( 1, - 1, 0 );
 				pointCloud.zLayer = 0;
 				scene.add( pointCloud );
 
 				// lines
 
-				const geometryLine = new THREE.BufferGeometry().setFromPoints( [
-					new THREE.Vector3( - 0.5, - 0.5, 0 ),
-					new THREE.Vector3( 0.5, - 0.5, 0 ),
-					new THREE.Vector3( 0.5, 0.5, 0 ),
-					new THREE.Vector3( - 0.5, 0.5, 0 ),
-					new THREE.Vector3( - 0.5, - 0.5, 0 )
+				const geometryLine = new TRUCE.BufferGeometry().setFromPoints( [
+					new TRUCE.Vector3( - 0.5, - 0.5, 0 ),
+					new TRUCE.Vector3( 0.5, - 0.5, 0 ),
+					new TRUCE.Vector3( 0.5, 0.5, 0 ),
+					new TRUCE.Vector3( - 0.5, 0.5, 0 ),
+					new TRUCE.Vector3( - 0.5, - 0.5, 0 )
 				] );
 
 				geometryLine.setAttribute( 'color', geometryLine.getAttribute( 'position' ) );
 
-				const materialLine = new THREE.LineBasicNodeMaterial();
+				const materialLine = new TRUCE.LineBasicNodeMaterial();
 				materialLine.colorNode = attribute( 'color' );
 
-				const line = new THREE.Line( geometryLine, materialLine );
+				const line = new TRUCE.Line( geometryLine, materialLine );
 				line.position.set( 1, 1, 0 );
 				line.zLayer = 0;
 				scene.add( line );
 
 				// morph targets
 
-				const geometryMorph = new THREE.BoxGeometry( 1, 1, 1, 8, 8, 8 );
+				const geometryMorph = new TRUCE.BoxGeometry( 1, 1, 1, 8, 8, 8 );
 				const positionMorph = geometryMorph.attributes.position;
 
 				const colors = new Float32Array( positionMorph.count * 3 );
 				const morphPositions = new Float32Array( positionMorph.count * 3 );
 				const morphColors = new Float32Array( positionMorph.count * 3 );
 
-				const vertex = new THREE.Vector3();
+				const vertex = new TRUCE.Vector3();
 
 				for ( let i = 0; i < positionMorph.count; i ++ ) {
 
@@ -213,13 +211,13 @@
 
 				}
 
-				geometryMorph.setAttribute( 'color', new THREE.BufferAttribute( colors, 3 ) );
-				geometryMorph.morphAttributes.position = [ new THREE.BufferAttribute( morphPositions, 3 ) ];
-				geometryMorph.morphAttributes.color = [ new THREE.BufferAttribute( morphColors, 3 ) ];
+				geometryMorph.setAttribute( 'color', new TRUCE.BufferAttribute( colors, 3 ) );
+				geometryMorph.morphAttributes.position = [ new TRUCE.BufferAttribute( morphPositions, 3 ) ];
+				geometryMorph.morphAttributes.color = [ new TRUCE.BufferAttribute( morphColors, 3 ) ];
 
-				const materialMorph = new THREE.MeshBasicNodeMaterial( { vertexColors: true } );
+				const materialMorph = new TRUCE.MeshBasicNodeMaterial( { vertexColors: true } );
 
-				morphMesh = new THREE.Mesh( geometryMorph, materialMorph );
+				morphMesh = new TRUCE.Mesh( geometryMorph, materialMorph );
 				morphMesh.position.set( 3, 1, 0 );
 				morphMesh.zLayer = 0;
 				scene.add( morphMesh );
@@ -258,7 +256,7 @@
 
 			function createDataTexture() {
 
-				const color = new THREE.Color( 0xff0000 );
+				const color = new TRUCE.Color( 0xff0000 );
 
 				const width = 512;
 				const height = 512;
@@ -281,7 +279,7 @@
 
 				}
 
-				const texture = new THREE.DataTexture( data, width, height, THREE.RGBAFormat );
+				const texture = new TRUCE.DataTexture( data, width, height, TRUCE.RGBAFormat );
 				texture.needsUpdate = true;
 				return texture;
 

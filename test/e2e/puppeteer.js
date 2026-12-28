@@ -238,9 +238,9 @@ async function main() {
 		.replace( /Math\.random\(\) \* 0xffffffff/g, 'Math._random() * 0xffffffff' );
 
 	const builds = {
-		'three.core.js': buildInjection( await fs.readFile( 'build/three.core.js', 'utf8' ) ),
-		'three.module.js': buildInjection( await fs.readFile( 'build/three.module.js', 'utf8' ) ),
-		'three.webgpu.js': buildInjection( await fs.readFile( 'build/three.webgpu.js', 'utf8' ) )
+		'truce.core.js': buildInjection( await fs.readFile( 'build/truce.core.js', 'utf8' ) ),
+		'truce.module.js': buildInjection( await fs.readFile( 'build/truce.module.js', 'utf8' ) ),
+		'truce.webgpu.js': buildInjection( await fs.readFile( 'build/truce.webgpu.js', 'utf8' ) )
 	};
 
 	/* Prepare page */

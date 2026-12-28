@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 
@@ -57,7 +57,7 @@ function GeometryParametersPanel( editor, object ) {
 	// arc
 
 	const arcRow = new UIRow();
-	const arc = new UINumber( parameters.arc * THREE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
+	const arc = new UINumber( parameters.arc * TRUCE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
 
 	arcRow.add( new UIText( strings.getKey( 'sidebar/geometry/torus_geometry/arc' ) ).setClass( 'Label' ) );
 	arcRow.add( arc );
@@ -74,7 +74,7 @@ function GeometryParametersPanel( editor, object ) {
 		tube.setValue( parameters.tube );
 		radialSegments.setValue( parameters.radialSegments );
 		tubularSegments.setValue( parameters.tubularSegments );
-		arc.setValue( parameters.arc * THREE.MathUtils.RAD2DEG );
+		arc.setValue( parameters.arc * TRUCE.MathUtils.RAD2DEG );
 
 	}
 
@@ -92,12 +92,12 @@ function GeometryParametersPanel( editor, object ) {
 
 	function update() {
 
-		editor.execute( new SetGeometryCommand( editor, object, new THREE.TorusGeometry(
+		editor.execute( new SetGeometryCommand( editor, object, new TRUCE.TorusGeometry(
 			radius.getValue(),
 			tube.getValue(),
 			radialSegments.getValue(),
 			tubularSegments.getValue(),
-			arc.getValue() * THREE.MathUtils.DEG2RAD
+			arc.getValue() * TRUCE.MathUtils.DEG2RAD
 		) ) );
 
 	}

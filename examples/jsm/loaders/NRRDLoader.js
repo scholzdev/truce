@@ -16,7 +16,7 @@ import { Volume } from '../misc/Volume.js';
  * ```
  *
  * @augments Loader
- * @three_import import { NRRDLoader } from 'truce/addons/loaders/NRRDLoader.js';
+ * @truce_import import { NRRDLoader } from 'truce/addons/loaders/NRRDLoader.js';
  */
 class NRRDLoader extends Loader {
 
@@ -225,13 +225,13 @@ class NRRDLoader extends Loader {
 
 			if ( ! headerObject.isNrrd ) {
 
-				throw new Error( 'THREE.NRRDLoader: Not an NRRD file' );
+				throw new Error( 'TRUCE.NRRDLoader: Not an NRRD file' );
 
 			}
 
 			if ( headerObject.encoding === 'bz2' || headerObject.encoding === 'bzip2' ) {
 
-				throw new Error( 'THREE.NRRDLoader: Bzip is not supported' );
+				throw new Error( 'TRUCE.NRRDLoader: Bzip is not supported' );
 
 			}
 
@@ -602,7 +602,7 @@ const _fieldFunctions = {
 				this.__array = Float64Array;
 				break;
 			default:
-				throw new Error( 'THREE.NRRDLoader: Unsupported NRRD data type: ' + data );
+				throw new Error( 'TRUCE.NRRDLoader: Unsupported NRRD data type: ' + data );
 
 		}
 

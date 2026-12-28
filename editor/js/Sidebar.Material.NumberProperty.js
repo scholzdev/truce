@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UINumber, UIRow, UIText } from './libs/ui.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
@@ -13,7 +13,7 @@ function SidebarMaterialNumberProperty( editor, property, name, range = [ - Infi
 	const number = new UINumber().setWidth( '60px' ).setRange( range[ 0 ], range[ 1 ] ).setPrecision( precision ).setStep( step ).setNudge( nudge ).setUnit( unit ).onChange( onChange );
 	container.add( number );
 
-	const scale = ( unit === '°' ) ? THREE.MathUtils.RAD2DEG : 1;
+	const scale = ( unit === '°' ) ? TRUCE.MathUtils.RAD2DEG : 1;
 
 	let object = null;
 	let materialSlot = null;

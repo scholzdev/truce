@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Picking - RayCaster w/Transparency</title>
+    <title>Truce - Picking - RayCaster w/Transparency</title>
     <style>
     html, body {
         height: 100%;
@@ -23,34 +23,34 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const fov = 60;
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 200;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.z = 30;
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'white' );
-	const pickingScene = new THREE.Scene();
-	pickingScene.background = new THREE.Color( 0 );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'white' );
+	const pickingScene = new TRUCE.Scene();
+	pickingScene.background = new TRUCE.Color( 0 );
 
 	// put the camera on a pole (parent it to an object)
 	// so we can spin the pole to move the camera around the scene
-	const cameraPole = new THREE.Object3D();
+	const cameraPole = new TRUCE.Object3D();
 	scene.add( cameraPole );
 	cameraPole.add( camera );
 
@@ -58,7 +58,7 @@ function main() {
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( - 1, 2, 4 );
 		camera.add( light );
 
@@ -67,7 +67,7 @@ function main() {
 	const boxWidth = 1;
 	const boxHeight = 1;
 	const boxDepth = 1;
-	const geometry = new THREE.BoxGeometry( boxWidth, boxHeight, boxDepth );
+	const geometry = new TRUCE.BoxGeometry( boxWidth, boxHeight, boxDepth );
 
 	function rand( min, max ) {
 
@@ -88,7 +88,7 @@ function main() {
 
 	}
 
-	const loader = new THREE.TextureLoader();
+	const loader = new TRUCE.TextureLoader();
 	const texture = loader.load( 'resources/images/frame.png' );
 
 	const idToObject = {};
@@ -96,15 +96,15 @@ function main() {
 	for ( let i = 0; i < numObjects; ++ i ) {
 
 		const id = i + 1;
-		const material = new THREE.MeshPhongMaterial( {
+		const material = new TRUCE.MeshPhongMaterial( {
 			color: randomColor(),
 			map: texture,
 			transparent: true,
-			side: THREE.DoubleSide,
+			side: TRUCE.DoubleSide,
 			alphaTest: 0.5,
 		} );
 
-		const cube = new THREE.Mesh( geometry, material );
+		const cube = new TRUCE.Mesh( geometry, material );
 		scene.add( cube );
 		idToObject[ id ] = cube;
 
@@ -112,17 +112,17 @@ function main() {
 		cube.rotation.set( rand( Math.PI ), rand( Math.PI ), 0 );
 		cube.scale.set( rand( 3, 6 ), rand( 3, 6 ), rand( 3, 6 ) );
 
-		const pickingMaterial = new THREE.MeshPhongMaterial( {
-			emissive: new THREE.Color().setHex( id, THREE.NoColorSpace ),
-			color: new THREE.Color( 0, 0, 0 ),
-			specular: new THREE.Color( 0, 0, 0 ),
+		const pickingMaterial = new TRUCE.MeshPhongMaterial( {
+			emissive: new TRUCE.Color().setHex( id, TRUCE.NoColorSpace ),
+			color: new TRUCE.Color( 0, 0, 0 ),
+			specular: new TRUCE.Color( 0, 0, 0 ),
 			map: texture,
 			transparent: true,
-			side: THREE.DoubleSide,
+			side: TRUCE.DoubleSide,
 			alphaTest: 0.5,
-			blending: THREE.NoBlending,
+			blending: TRUCE.NoBlending,
 		} );
-		const pickingCube = new THREE.Mesh( geometry, pickingMaterial );
+		const pickingCube = new TRUCE.Mesh( geometry, pickingMaterial );
 		pickingScene.add( pickingCube );
 		pickingCube.position.copy( cube.position );
 		pickingCube.rotation.copy( cube.rotation );
@@ -151,7 +151,7 @@ function main() {
 		constructor() {
 
 			// create a 1x1 pixel render target
-			this.pickingTexture = new THREE.WebGLRenderTarget( 1, 1 );
+			this.pickingTexture = new TRUCE.WebGLRenderTarget( 1, 1 );
 			this.pixelBuffer = new Uint8Array( 4 );
 			this.pickedObject = null;
 			this.pickedObjectSavedColor = 0;

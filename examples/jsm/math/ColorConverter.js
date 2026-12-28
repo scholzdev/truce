@@ -6,7 +6,7 @@ const _hsl = {};
  * A utility class with helper functions for color conversion.
  *
  * @hideconstructor
- * @three_import import { ColorConverter } from 'truce/addons/math/ColorConverter.js';
+ * @truce_import import { ColorConverter } from 'truce/addons/math/ColorConverter.js';
  */
 class ColorConverter {
 

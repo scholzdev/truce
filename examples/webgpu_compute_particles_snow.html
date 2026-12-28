@@ -1,22 +1,20 @@
 <html lang="en">
 	<head>
-		<title>three.js webgpu - compute snow</title>
+		<title>Truce webgpu - compute snow</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - compute snow">
+		<meta property="og:title" content="Truce webgpu - compute snow">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compute_particles_snow.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compute_particles_snow.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<!-- <link type="text/css" rel="stylesheet" href="main.css"> -->
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a>
 				<span>Compute Snow</span>
 			</div>
 
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { Fn, texture, vec3, pass, color, uint, screenUV, instancedArray, positionWorld, positionLocal, time, vec2, hash, instanceIndex, If } from 'truce/tsl';
 			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
 
@@ -63,36 +61,36 @@
 
 				const { innerWidth, innerHeight } = window;
 
-				camera = new THREE.PerspectiveCamera( 60, innerWidth / innerHeight, .1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, innerWidth / innerHeight, .1, 100 );
 				camera.position.set( 20, 2, 20 );
 				camera.layers.enable( 2 );
 				camera.lookAt( 0, 40, 0 );
 
-				scene = new THREE.Scene();
-				scene.fog = new THREE.Fog( 0x0f3c37, 5, 40 );
+				scene = new TRUCE.Scene();
+				scene.fog = new TRUCE.Fog( 0x0f3c37, 5, 40 );
 
-				const dirLight = new THREE.DirectionalLight( 0xf9ff9b, 9 );
+				const dirLight = new TRUCE.DirectionalLight( 0xf9ff9b, 9 );
 				dirLight.position.set( 10, 10, 0 );
 				scene.add( dirLight );
 
-				scene.add( new THREE.HemisphereLight( 0x0f3c37, 0x080d10, 100 ) );
+				scene.add( new TRUCE.HemisphereLight( 0x0f3c37, 0x080d10, 100 ) );
 
 				//
 
-				collisionCamera = new THREE.OrthographicCamera( - 50, 50, 50, - 50, .1, 50 );
+				collisionCamera = new TRUCE.OrthographicCamera( - 50, 50, 50, - 50, .1, 50 );
 				collisionCamera.position.y = 50;
 				collisionCamera.lookAt( 0, 0, 0 );
 				collisionCamera.layers.enable( 1 );
 
-				collisionPosRT = new THREE.RenderTarget( 1024, 1024 );
-				collisionPosRT.texture.format = THREE.RedFormat;
-				collisionPosRT.texture.type = THREE.HalfFloatType;
-				collisionPosRT.texture.magFilter = THREE.NearestFilter;
-				collisionPosRT.texture.minFilter = THREE.NearestFilter;
+				collisionPosRT = new TRUCE.RenderTarget( 1024, 1024 );
+				collisionPosRT.texture.format = TRUCE.RedFormat;
+				collisionPosRT.texture.type = TRUCE.HalfFloatType;
+				collisionPosRT.texture.magFilter = TRUCE.NearestFilter;
+				collisionPosRT.texture.minFilter = TRUCE.NearestFilter;
 				collisionPosRT.texture.generateMipmaps = false;
 
-				collisionPosMaterial = new THREE.MeshBasicNodeMaterial();
-				collisionPosMaterial.blending = THREE.NoBlending;
+				collisionPosMaterial = new TRUCE.MeshBasicNodeMaterial();
+				collisionPosMaterial.blending = TRUCE.NoBlending;
 				collisionPosMaterial.fog = false;
 				collisionPosMaterial.toneMapped = false;
 				collisionPosMaterial.colorNode = positionWorld.y;
@@ -178,14 +176,14 @@
 
 				// rain
 
-				const geometry = new THREE.SphereGeometry( surfaceOffset, 5, 5 );
+				const geometry = new TRUCE.SphereGeometry( surfaceOffset, 5, 5 );
 
 				function particle( staticParticles ) {
 
 					const posBuffer = staticParticles ? staticPositionBuffer : positionBuffer;
 					const layer = staticParticles ? 1 : 2;
 
-					const staticMaterial = new THREE.MeshStandardNodeMaterial( {
+					const staticMaterial = new TRUCE.MeshStandardNodeMaterial( {
 						color: 0xeeeeee,
 						roughness: .9,
 						metalness: 0
@@ -193,7 +191,7 @@
 
 					staticMaterial.positionNode = positionLocal.mul( scaleBuffer.toAttribute() ).add( posBuffer.toAttribute() );
 
-					const rainParticles = new THREE.Mesh( geometry, staticMaterial );
+					const rainParticles = new TRUCE.Mesh( geometry, staticMaterial );
 					rainParticles.count = maxParticleCount;
 					rainParticles.layers.disableAll();
 					rainParticles.layers.enable( layer );
@@ -212,10 +210,10 @@
 
 				// floor geometry
 
-				const floorGeometry = new THREE.PlaneGeometry( 100, 100 );
+				const floorGeometry = new TRUCE.PlaneGeometry( 100, 100 );
 				floorGeometry.rotateX( - Math.PI / 2 );
 
-				const plane = new THREE.Mesh( floorGeometry, new THREE.MeshStandardNodeMaterial( {
+				const plane = new TRUCE.Mesh( floorGeometry, new TRUCE.MeshStandardNodeMaterial( {
 					color: 0x0c1e1e,
 					roughness: .5,
 					metalness: 0,
@@ -231,28 +229,28 @@
 
 				function tree( count = 8 ) {
 
-					const coneMaterial = new THREE.MeshStandardNodeMaterial( {
+					const coneMaterial = new TRUCE.MeshStandardNodeMaterial( {
 						color: 0x0d492c,
 						roughness: .6,
 						metalness: 0
 					} );
 
-					const object = new THREE.Group();
+					const object = new TRUCE.Group();
 
 					for ( let i = 0; i < count; i ++ ) {
 
 						const radius = 1 + i;
 
-						const coneGeometry = new THREE.ConeGeometry( radius * 0.95, radius * 1.25, 32 );
+						const coneGeometry = new TRUCE.ConeGeometry( radius * 0.95, radius * 1.25, 32 );
 
-						const cone = new THREE.Mesh( coneGeometry, coneMaterial );
+						const cone = new TRUCE.Mesh( coneGeometry, coneMaterial );
 						cone.position.y = ( ( count - i ) * 1.5 ) + ( count * .6 );
 						object.add( cone );
 
 					}
 
-					const geometry = new THREE.CylinderGeometry( 1, 1, count, 32 );
-					const cone = new THREE.Mesh( geometry, coneMaterial );
+					const geometry = new TRUCE.CylinderGeometry( 1, 1, count, 32 );
+					const cone = new TRUCE.Mesh( geometry, coneMaterial );
 					cone.position.y = count / 2;
 					object.add( cone );
 
@@ -260,7 +258,7 @@
 
 				}
 
-				const teapotTree = new THREE.Mesh( new TeapotGeometry( .5, 18 ), new THREE.MeshBasicNodeMaterial( {
+				const teapotTree = new TRUCE.Mesh( new TeapotGeometry( .5, 18 ), new TRUCE.MeshBasicNodeMaterial( {
 					color: 0xfcfb9e
 				} ) );
 
@@ -279,8 +277,8 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setClearColor( 0x000000 );
@@ -322,7 +320,7 @@
 				totalPass = totalPass.mul( vignette );
 				totalPass = totalPass.add( teapotTreePass.mul( 10 ).add( teapotTreePassBlurred ).toInspector( 'Teapot Blur' ) );
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputNode = totalPass;
 
 				//

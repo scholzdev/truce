@@ -18,7 +18,7 @@ const blackbody = /*@__PURE__*/ Fn( ( [ kelvin ] ) => {
  * heat in the range `[0, 1]`.
  *
  * @augments VolumetricParticlesMaterial
- * @three_import import { VolumetricFireMaterial } from 'truce/addons/materials/VolumetricFireMaterial.js';
+ * @truce_import import { VolumetricFireMaterial } from 'truce/addons/materials/VolumetricFireMaterial.js';
  */
 class VolumetricFireMaterial extends VolumetricParticlesMaterial {
 

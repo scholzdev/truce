@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - 2D texture array framebuffer attachment</title>
+		<title>Truce webgl - 2D texture array framebuffer attachment</title>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - 2D texture array framebuffer attachment">
+		<meta property="og:title" content="Truce webgl - 2D texture array framebuffer attachment">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_rendertarget_texture2darray.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_rendertarget_texture2darray.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
@@ -82,8 +80,8 @@
 	</script>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">
-				three.js
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">
+				Truce
 			</a>
 			- 2D Texture array framebuffer color attachment
 			<br />
@@ -100,7 +98,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -108,7 +106,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { unzipSync } from 'truce/addons/libs/fflate.module.js';
@@ -126,13 +124,13 @@
 
 			/** Post-processing objects */
 
-			const postProcessScene = new THREE.Scene();
-			const postProcessCamera = new THREE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
+			const postProcessScene = new TRUCE.Scene();
+			const postProcessCamera = new TRUCE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 );
 
-			const renderTarget = new THREE.WebGLArrayRenderTarget( DIMENSIONS.width, DIMENSIONS.height, DIMENSIONS.depth );
-			renderTarget.texture.format = THREE.RedFormat;
+			const renderTarget = new TRUCE.WebGLArrayRenderTarget( DIMENSIONS.width, DIMENSIONS.height, DIMENSIONS.depth );
+			renderTarget.texture.format = TRUCE.RedFormat;
 
-			const postProcessMaterial = new THREE.ShaderMaterial( {
+			const postProcessMaterial = new TRUCE.ShaderMaterial( {
 				uniforms: {
 					uTexture: { value: null },
 					uDepth: { value: 55 },
@@ -156,20 +154,20 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 2000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 2000 );
 				camera.position.z = 70;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				/** Post-processing scene */
 
-				const planeGeometry = new THREE.PlaneGeometry( 2, 2 );
-				const screenQuad = new THREE.Mesh( planeGeometry, postProcessMaterial );
+				const planeGeometry = new TRUCE.PlaneGeometry( 2, 2 );
+				const screenQuad = new TRUCE.Mesh( planeGeometry, postProcessMaterial );
 				postProcessScene.add( screenQuad );
 
 				// 2D Texture array is available on WebGL 2.0
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				container.appendChild( renderer.domElement );
@@ -186,30 +184,30 @@
 
 				// width 256, height 256, depth 109, 8-bit, zip archived raw data
 
-				new THREE.FileLoader()
+				new TRUCE.FileLoader()
 					.setResponseType( 'arraybuffer' )
 					.load( 'textures/3d/head256x256x109.zip', function ( data ) {
 
 						const zip = unzipSync( new Uint8Array( data ) );
 						const array = new Uint8Array( zip[ 'head256x256x109' ].buffer );
 
-						const texture = new THREE.DataArrayTexture( array, DIMENSIONS.width, DIMENSIONS.height, DIMENSIONS.depth );
-						texture.format = THREE.RedFormat;
+						const texture = new TRUCE.DataArrayTexture( array, DIMENSIONS.width, DIMENSIONS.height, DIMENSIONS.depth );
+						texture.format = TRUCE.RedFormat;
 						texture.needsUpdate = true;
 
-						const material = new THREE.ShaderMaterial( {
+						const material = new TRUCE.ShaderMaterial( {
 							uniforms: {
 								diffuse: { value: renderTarget.texture },
 								depth: { value: 55 },
-								size: { value: new THREE.Vector2( planeWidth, planeHeight ) }
+								size: { value: new TRUCE.Vector2( planeWidth, planeHeight ) }
 							},
 							vertexShader: document.getElementById( 'vs' ).textContent.trim(),
 							fragmentShader: document.getElementById( 'fs' ).textContent.trim()
 						} );
 
-						const geometry = new THREE.PlaneGeometry( planeWidth, planeHeight );
+						const geometry = new TRUCE.PlaneGeometry( planeWidth, planeHeight );
 
-						mesh = new THREE.Mesh( geometry, material );
+						mesh = new TRUCE.Mesh( geometry, material );
 
 						scene.add( mesh );
 

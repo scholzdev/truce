@@ -1,32 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl2 - volume</title>
+		<title>Truce webgl2 - volume</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl2 - volume">
+		<meta property="og:title" content="Truce webgl2 - volume">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_volume_perlin.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_volume_perlin.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl2 - volume
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl2 - volume
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { ImprovedNoise } from 'truce/addons/math/ImprovedNoise.js';
 
@@ -39,15 +37,15 @@
 
 			function init() {
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 0, 0, 2 );
 
 				new OrbitControls( camera, renderer.domElement );
@@ -59,7 +57,7 @@
 
 				let i = 0;
 				const perlin = new ImprovedNoise();
-				const vector = new THREE.Vector3();
+				const vector = new TRUCE.Vector3();
 
 				for ( let z = 0; z < size; z ++ ) {
 
@@ -79,10 +77,10 @@
 
 				}
 
-				const texture = new THREE.Data3DTexture( data, size, size, size );
-				texture.format = THREE.RedFormat;
-				texture.minFilter = THREE.LinearFilter;
-				texture.magFilter = THREE.LinearFilter;
+				const texture = new TRUCE.Data3DTexture( data, size, size, size );
+				texture.format = TRUCE.RedFormat;
+				texture.minFilter = TRUCE.LinearFilter;
+				texture.magFilter = TRUCE.LinearFilter;
 				texture.unpackAlignment = 1;
 				texture.needsUpdate = true;
 
@@ -220,22 +218,22 @@
 					}
 				`;
 
-				const geometry = new THREE.BoxGeometry( 1, 1, 1 );
-				const material = new THREE.RawShaderMaterial( {
-					glslVersion: THREE.GLSL3,
+				const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+				const material = new TRUCE.RawShaderMaterial( {
+					glslVersion: TRUCE.GLSL3,
 					uniforms: {
 						map: { value: texture },
-						cameraPos: { value: new THREE.Vector3() },
+						cameraPos: { value: new TRUCE.Vector3() },
 						threshold: { value: 0.6 },
 						steps: { value: 200 },
 						refine: { value: true }
 					},
 					vertexShader,
 					fragmentShader,
-					side: THREE.BackSide,
+					side: TRUCE.BackSide,
 				} );
 
-				mesh = new THREE.Mesh( geometry, material );
+				mesh = new TRUCE.Mesh( geometry, material );
 				scene.add( mesh );
 
 				//

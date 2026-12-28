@@ -3,9 +3,7 @@
     <title>Loading 3D Models</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Loading 3D Models">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Loading 3D Models">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -30,8 +28,8 @@
           <p>
             3D models are available in hundreds of file formats, each with different
             purposes, assorted features, and varying complexity. Although
-            <a href="https://github.com/mrdoob/three.js/tree/dev/examples/jsm/loaders" target="_blank" rel="noopener">
-            three.js provides many loaders</a>, choosing the right format and
+            <a href="https://github.com/scholzdev/truce/tree/main/examples/jsm/loaders" target="_blank" rel="noopener">
+            Truce provides many loaders</a>, choosing the right format and
             workflow will save time and frustration later on. Some formats are
             difficult to work with, inefficient for realtime experiences, or simply not
             fully supported at this time.
@@ -96,7 +94,7 @@
         
           <p>
             Only a few loaders (e.g. `ObjectLoader`) are included by default with
-            three.js — others should be added to your app individually.
+            Truce — others should be added to your app individually.
           </p>
         
 <pre class="prettyprint notranslate lang-js" translate="no">
@@ -139,10 +137,10 @@ loader.load( 'path/to/model.glb', function ( gltf ) {
             <li>
               View the model in another application. For glTF, drag-and-drop viewers
               are available for
-              <a href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener">three.js</a> and
+              <a href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener">Truce</a> and
               <a href="https://sandbox.babylonjs.com/" target="_blank" rel="noopener">babylon.js</a>. If the model
               appears correctly in one or more applications,
-              <a href="https://github.com/mrdoob/three.js/issues/new" target="_blank" rel="noopener">file a bug against three.js</a>.
+              <a href="https://github.com/scholzdev/truce/issues/new" target="_blank" rel="noopener">file a bug against Truce</a>.
               If the model cannot be shown in any application, we strongly encourage
               filing a bug with the application used to create the model.
             </li>
@@ -168,7 +166,7 @@ loader.load( 'path/to/model.glb', function ( gltf ) {
             If you've gone through the troubleshooting process above and your model
             still isn't working, the right approach to asking for help will get you to
             a solution faster. Post a question on the
-            <a href="https://discourse.threejs.org/" target="_blank" rel="noopener">three.js forum</a> and, whenever possible,
+            <a href="https://github.com/scholzdev/truce/issues" target="_blank" rel="noopener">Truce forum</a> and, whenever possible,
             include your model (or a simpler model with the same problem) in any formats
             you have available. Include enough information for someone else to reproduce
             the issue quickly — ideally, a live demo.

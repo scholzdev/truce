@@ -3,9 +3,7 @@
     <title>Optimize Lots of Objects Animated</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Optimize Lots of Objects Animated">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Optimize Lots of Objects Animated">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -197,16 +195,16 @@ showFileInfo(fileInfos, fileInfos[0]);
   ...
 
     // compute a color
--    const hue = THREE.MathUtils.lerp(0.7, 0.3, amount);
-+    const hue = THREE.MathUtils.lerp(...hueRange, amount);
+-    const hue = TRUCE.MathUtils.lerp(0.7, 0.3, amount);
++    const hue = TRUCE.MathUtils.lerp(...hueRange, amount);
 
   ...
 </pre>
 <p>and with that we should be able to show 4 sets of data. Hover the mouse over the labels
 or touch them to switch sets</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lots-of-objects-multiple-data-sets.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lots-of-objects-multiple-data-sets.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lots-of-objects-multiple-data-sets.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lots-of-objects-multiple-data-sets.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -248,10 +246,10 @@ the <code class="notranslate" translate="no">position</code> attribute from each
 
 -  const mergedGeometry = BufferGeometryUtils.mergeGeometries(
 -      geometries, false);
--  const material = new THREE.MeshBasicMaterial({
+-  const material = new TRUCE.MeshBasicMaterial({
 -    vertexColors: true,
 -  });
--  const mesh = new THREE.Mesh(mergedGeometry, material);
+-  const mesh = new TRUCE.Mesh(mergedGeometry, material);
 -  scene.add(mesh);
 -  return mesh;
 +  return BufferGeometryUtils.mergeGeometries(
@@ -314,10 +312,10 @@ and setup morphtargets</p>
 +  attribute.name = name;
 +  return attribute;
 +});
-+const material = new THREE.MeshBasicMaterial({
++const material = new TRUCE.MeshBasicMaterial({
 +  vertexColors: true,
 +});
-+const mesh = new THREE.Mesh(baseGeometry, material);
++const mesh = new TRUCE.Mesh(baseGeometry, material);
 +scene.add(mesh);
 
 const uiElem = document.querySelector('#ui');
@@ -350,7 +348,7 @@ have. We could also write some custom animation code which would be easy but
 because the original webgl globe uses
 <a href="https://github.com/tweenjs/tween.js/">an animation library</a> let's use the same one here.</p>
 <p>We need to include the library</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as THREE from 'truce';
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">import * as TRUCE from 'truce';
 import * as BufferGeometryUtils from 'truce/addons/utils/BufferGeometryUtils.js';
 import {OrbitControls} from 'truce/addons/controls/OrbitControls.js';
 +import TWEEN from 'truce/addons/libs/tween.module.js';
@@ -416,7 +414,7 @@ if we need to call it again and <code class="notranslate" translate="no">false</
 <p>To use it we'll create one </p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">function main() {
   const canvas = document.querySelector('#c');
-  const renderer = new THREE.WebGLRenderer({antialias: true, canvas});
+  const renderer = new TRUCE.WebGLRenderer({antialias: true, canvas});
 +  const tweenManager = new TweenManger();
 
   ...
@@ -459,9 +457,9 @@ if there are still animations running.</p>
 render();
 </pre>
 <p>And with that we should be animating between data sets.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lots-of-objects-morphtargets.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/lots-of-objects-morphtargets.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/lots-of-objects-morphtargets.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/lots-of-objects-morphtargets.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>

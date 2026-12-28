@@ -60,7 +60,7 @@ const _restPropertyPattern = /^f_rest_\d+$/;
  * ```
  *
  * @augments Loader
- * @three_import import { GaussianSplatPLYLoader } from 'truce/addons/loaders/GaussianSplatPLYLoader.js';
+ * @truce_import import { GaussianSplatPLYLoader } from 'truce/addons/loaders/GaussianSplatPLYLoader.js';
  */
 class GaussianSplatPLYLoader extends Loader {
 
@@ -156,7 +156,7 @@ function detectSphericalHarmonicsDegree( data ) {
 
 	if ( headerMatch === null ) {
 
-		throw new Error( 'THREE.GaussianSplatPLYLoader: Missing PLY header.' );
+		throw new Error( 'TRUCE.GaussianSplatPLYLoader: Missing PLY header.' );
 
 	}
 
@@ -177,7 +177,7 @@ function detectSphericalHarmonicsDegree( data ) {
 
 	if ( REQUIRED_PLY_PROPERTIES.some( name => ! propertyNames.has( name ) ) ) {
 
-		throw new Error( 'THREE.GaussianSplatPLYLoader: PLY file requires position, scale, rotation, f_dc and opacity properties.' );
+		throw new Error( 'TRUCE.GaussianSplatPLYLoader: PLY file requires position, scale, rotation, f_dc and opacity properties.' );
 
 	}
 
@@ -185,7 +185,7 @@ function detectSphericalHarmonicsDegree( data ) {
 
 	if ( degree === - 1 ) {
 
-		throw new Error( `THREE.GaussianSplatPLYLoader: Unsupported number of f_rest spherical harmonics coefficients (${ restComponentCount }).` );
+		throw new Error( `TRUCE.GaussianSplatPLYLoader: Unsupported number of f_rest spherical harmonics coefficients (${ restComponentCount }).` );
 
 	}
 
@@ -269,7 +269,7 @@ function convertPLYGeometry( geometry ) {
 
 	if ( position === undefined || scale === undefined || rotation === undefined || sh0 === undefined || opacity === undefined ) {
 
-		throw new Error( 'THREE.GaussianSplatPLYLoader: PLY file requires position, scale, rotation, f_dc and opacity properties.' );
+		throw new Error( 'TRUCE.GaussianSplatPLYLoader: PLY file requires position, scale, rotation, f_dc and opacity properties.' );
 
 	}
 
@@ -277,13 +277,13 @@ function convertPLYGeometry( geometry ) {
 
 	if ( position.itemSize !== 3 || scale.itemSize !== 3 || rotation.itemSize !== 4 || sh0.itemSize !== 3 || opacity.itemSize !== 1 ) {
 
-		throw new Error( 'THREE.GaussianSplatPLYLoader: Invalid Gaussian splat PLY property itemSize.' );
+		throw new Error( 'TRUCE.GaussianSplatPLYLoader: Invalid Gaussian splat PLY property itemSize.' );
 
 	}
 
 	if ( scale.count !== count || rotation.count !== count || sh0.count !== count || opacity.count !== count ) {
 
-		throw new Error( 'THREE.GaussianSplatPLYLoader: Gaussian splat PLY property counts must match position.' );
+		throw new Error( 'TRUCE.GaussianSplatPLYLoader: Gaussian splat PLY property counts must match position.' );
 
 	}
 
@@ -349,7 +349,7 @@ function getRestSphericalHarmonicsDegree( shRest ) {
 
 	if ( degree === - 1 ) {
 
-		throw new Error( 'THREE.GaussianSplatPLYLoader: Unsupported number of f_rest spherical harmonics coefficients.' );
+		throw new Error( 'TRUCE.GaussianSplatPLYLoader: Unsupported number of f_rest spherical harmonics coefficients.' );
 
 	}
 

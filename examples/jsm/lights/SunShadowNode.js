@@ -22,7 +22,7 @@ let _vsmWarned = false;
  * cascades back to front, blending across the fade bands between them.
  *
  * @augments ShadowNode
- * @three_import import { sunShadow } from 'truce/addons/lights/SunShadowNode.js';
+ * @truce_import import { sunShadow } from 'truce/addons/lights/SunShadowNode.js';
  */
 class SunShadowNode extends ShadowNode {
 
@@ -174,7 +174,7 @@ class SunShadowNode extends ShadowNode {
 
 			if ( _vsmWarned === false ) {
 
-				console.warn( 'THREE.SunShadowNode: VSM is not supported, falling back to PCF.' );
+				console.warn( 'TRUCE.SunShadowNode: VSM is not supported, falling back to PCF.' );
 				_vsmWarned = true;
 
 			}
@@ -187,7 +187,7 @@ class SunShadowNode extends ShadowNode {
 
 		if ( filterFn === null ) {
 
-			throw new Error( 'THREE.SunShadowNode: Shadow map type not supported.' );
+			throw new Error( 'TRUCE.SunShadowNode: Shadow map type not supported.' );
 
 		}
 

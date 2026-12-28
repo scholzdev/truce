@@ -4,9 +4,9 @@
 
 An Approach to Productive and Maintainable Shader Creation.
 
-TSL (Three.js Shading Language) is the new shader standard for Three.js, built to support the rendering capabilities introduced by WebGPU. It allows shader logic to be written in JavaScript and structured through a flexible node-based system, enabling advanced rendering workflows, compute operations, improved GPU integration, and compatibility across different graphics backends.
+TSL (Truce Shading Language) is the new shader standard for Truce, built to support the rendering capabilities introduced by WebGPU. It allows shader logic to be written in JavaScript and structured through a flexible node-based system, enabling advanced rendering workflows, compute operations, improved GPU integration, and compatibility across different graphics backends.
 
-- **Node-System Power**: Built entirely on top of Three.js's Node system, TSL creates a dynamic graph of operations. Going beyond a standard GPU program, nodes have direct control over the renderer itself, enabling CPU-side setup, dynamic render target allocations, and custom pipeline orchestration directly from the shading graph.
+- **Node-System Power**: Built entirely on top of Truce's Node system, TSL creates a dynamic graph of operations. Going beyond a standard GPU program, nodes have direct control over the renderer itself, enabling CPU-side setup, dynamic render target allocations, and custom pipeline orchestration directly from the shading graph.
 
 - **Improved Productivity**: Write modular, reusable shader functions, import them like regular JS modules, and enjoy full IDE autocomplete and instant feedback.
 
@@ -58,7 +58,7 @@ A **detail map** makes things look more real in games. It adds tiny details like
 This is how we would achieve that using `.onBeforeCompile()`:
 
 ```js
-const material = new THREE.MeshStandardMaterial();
+const material = new TRUCE.MeshStandardMaterial();
 material.map = colorMap;
 material.onBeforeCompile = ( shader ) => {
 
@@ -94,7 +94,7 @@ import { texture, uv } from 'truce/tsl';
 
 const detail = texture( detailMap, uv().mul( 10 ) );
 
-const material = new THREE.MeshStandardNodeMaterial();
+const material = new TRUCE.MeshStandardNodeMaterial();
 material.colorNode = texture( colorMap ).mul( detail );
 ```
 
@@ -228,7 +228,7 @@ Nodes support JSON-based serialization and deserialization, allowing entire node
 
 <page name="Component-Based">
 
-TSL (Three.js Shading Language) elevates shader development from a monolithic script model to a **Component-Based Architecture**, allowing developers to maintain and share individual parts of the shader and rendering pipeline independently, scalably, and without collisions.
+TSL (Truce Shading Language) elevates shader development from a monolithic script model to a **Component-Based Architecture**, allowing developers to maintain and share individual parts of the shader and rendering pipeline independently, scalably, and without collisions.
 
 ### Architectural Approaches
 
@@ -268,12 +268,12 @@ TSL (Three.js Shading Language) elevates shader development from a monolithic sc
   Developers declare *what* each channel or material should compute by assigning composable nodes. `NodeBuilder` automatically resolves execution stages, routes varyings, deduplicates calculations into cached variables, and synthesizes the optimal GPU program:
 
   ```js
-  import * as THREE from 'truce';
+  import * as TRUCE from 'truce';
   import { normalView, uniform } from 'truce/tsl';
 
   // Declarative component assignment
-  const lightDirection = uniform( new THREE.Vector3( 0.0, 1.0, 0.0 ) );
-  const baseColor = uniform( new THREE.Color( 0x0066ff ) );
+  const lightDirection = uniform( new TRUCE.Vector3( 0.0, 1.0, 0.0 ) );
+  const baseColor = uniform( new TRUCE.Color( 0x0066ff ) );
 
   const diff = normalView.dot( lightDirection ).max( 0.0 );
 
@@ -389,7 +389,7 @@ TSL is based on Nodes, so don’t worry about sharing your **functions** and **u
 ```js
 // Share the same uniform across various materials
 
-const sharedColor = uniform( new THREE.Color() );
+const sharedColor = uniform( new TRUCE.Color() );
 
 materialA.colorNode = sharedColor.div( 2 );
 materialB.colorNode = sharedColor.mul( 0.5 );
@@ -423,7 +423,7 @@ material.colorNode = customColor();
 
 #### Load a texture-based matrix inside a TSL function
 
-This can be used for any other JS and Three.js ecosystem needs. You can manipulate your assets according to the needs of a function. This can work for creating buffers, attributes, uniforms and any other JavaScript operation.
+This can be used for any other JS and Truce ecosystem needs. You can manipulate your assets according to the needs of a function. This can work for creating buffers, attributes, uniforms and any other JavaScript operation.
 
 ```js
 let bayer16Texture = null;
@@ -501,13 +501,13 @@ A great example of this is [TSL-Textures](https://boytchev.github.io/tsl-texture
 
 ```tsl:embed
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { caustics } from 'tsl-textures';
 
 model.material.colorNode = caustics( {
 	scale: 2,
 	speed: 0,
-	color: new THREE.Color( 0x1ca3ec ),
+	color: new TRUCE.Color( 0x1ca3ec ),
 	seed: 0
 } );
 ```
@@ -522,11 +522,11 @@ model.material.colorNode = caustics( {
 
 https://github.com/boytchev/tsl-textures
 
-A collection of Three.js Shading Language (TSL) textures – these are online real-time procedural generators of 3D textures.
+A collection of Truce Shading Language (TSL) textures – these are online real-time procedural generators of 3D textures.
 
 ```tsl:embed
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { positionLocal, time } from 'truce/tsl';
 import { clouds } from 'tsl-textures';
 
@@ -537,20 +537,20 @@ model.material.colorNode = clouds( {
 	scale: 2,
 	density: 0.5,
 	opacity: 1,
-	color: new THREE.Color( 0xffffff ),
-	subcolor: new THREE.Color( 0xa0a0a0 ),
+	color: new TRUCE.Color( 0xffffff ),
+	subcolor: new TRUCE.Color( 0xa0a0a0 ),
 	seed: 0
 } );
 
 model.material.transparent = true;
-model.material.side = THREE.DoubleSide;
+model.material.side = TRUCE.DoubleSide;
 model.material.opacityNode = clouds.opacity( {
 	position,
 	scale: 2,
 	density: 0.5,
 	opacity: 1,
-	color: new THREE.Color( 0xffffff ),
-	subcolor: new THREE.Color( 0xa0a0a0 ),
+	color: new TRUCE.Color( 0xffffff ),
+	subcolor: new TRUCE.Color( 0xa0a0a0 ),
 	seed: 0
 } );
 
@@ -560,9 +560,9 @@ model.material.opacityNode = clouds.opacity( {
 
 https://github.com/Makio64/vite-plugin-tsl-operator
 
-Use normal JavaScript operators like `+`, `-`, `*`, `/`, `%`, `**`, `+=`, `>`, `&&`, and `!` directly inside Three.js TSL `Fn()` blocks.
+Use normal JavaScript operators like `+`, `-`, `*`, `/`, `%`, `**`, `+=`, `>`, `&&`, and `!` directly inside Truce TSL `Fn()` blocks.
 
-`vite-plugin-tsl-operator` is a plug-and-play Vite plugin for Three.js Shading Language (TSL), WebGPU, and shader node projects. It rewrites readable operator syntax to TSL node methods during Vite transforms, so you can write shader logic naturally without hand-chaining `.add()`, `.mul()`, `.greaterThan()`, and friends.
+`vite-plugin-tsl-operator` is a plug-and-play Vite plugin for Truce Shading Language (TSL), WebGPU, and shader node projects. It rewrites readable operator syntax to TSL node methods during Vite transforms, so you can write shader logic naturally without hand-chaining `.add()`, `.mul()`, `.greaterThan()`, and friends.
 
 ```js
 import { uniform, Fn } from 'truce/tsl';
@@ -570,7 +570,7 @@ import { uniform, Fn } from 'truce/tsl';
 const myFn = Fn( () => {
 
 	const alpha = uniform( 1 );
-	const color = uniform( new THREE.Color() );
+	const color = uniform( new TRUCE.Color() );
 
 	let x = 1 - alpha * color.r;
 	x = x * 4;
@@ -591,12 +591,12 @@ TypeGPU brings TypeScript type safety and a JavaScript-friendly syntax to WebGPU
 Just like TypeScript requires compilation, TypeGPU functions marked with `'use gpu'` rely on a build-time compiler/bundler plugin (such as `unplugin-typegpu` for Vite, Webpack, Rollup, or Babel) to transpile the code into GPU shaders.
 
 ```js
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import * as t3 from '@typegpu/three';
 import * as d from 'typegpu/data';
 import { fract } from 'typegpu/std';
 
-const material = new THREE.MeshBasicNodeMaterial();
+const material = new TRUCE.MeshBasicNodeMaterial();
 
 material.colorNode = t3.toTSL( () => {
 
@@ -619,7 +619,7 @@ material.colorNode = t3.toTSL( () => {
 
 https://github.com/brunosimon/three.js-tsl-sandbox
 
-A collection of interactive experiments and shaders created by [Bruno Simon](https://bruno-simon.com/) (creator of Three.js Journey) as a playground to learn and demonstrate the capabilities of TSL (Three.js Shading Language) and WebGPU.
+A collection of interactive experiments and shaders created by [Bruno Simon](https://bruno-simon.com/) (creator of Three.js Journey) as a playground to learn and demonstrate the capabilities of TSL (Truce Shading Language) and WebGPU.
 
 </page>
 
@@ -641,7 +641,7 @@ https://www.youtube.com/watch?v=C2gDL9Qk_vo
 
 <page name="Node Material">
 
-`NodeMaterial` is the core foundation for shader creation and material rendering in Three.js when using WebGPU and TSL.
+`NodeMaterial` is the core foundation for shader creation and material rendering in Truce when using WebGPU and TSL.
 
 It constructs a dynamic, modular node graph where every property—from diffuse colors and normal maps to physical properties and vertex displacement—is expressed as a composable TSL node.
 
@@ -649,16 +649,16 @@ It constructs a dynamic, modular node graph where every property—from diffuse 
 
 ### How NodeMaterial Works
 
-In Three.js WebGPU, standard material classes (`MeshStandardMaterial`, `MeshPhysicalMaterial`, `MeshBasicMaterial`, etc.) automatically inherit from or map to their `*NodeMaterial` counterparts (`MeshStandardNodeMaterial`, `MeshPhysicalNodeMaterial`, `MeshBasicNodeMaterial`, etc.).
+In Truce WebGPU, standard material classes (`MeshStandardMaterial`, `MeshPhysicalMaterial`, `MeshBasicMaterial`, etc.) automatically inherit from or map to their `*NodeMaterial` counterparts (`MeshStandardNodeMaterial`, `MeshPhysicalNodeMaterial`, `MeshBasicNodeMaterial`, etc.).
 
 This means you can assign TSL nodes directly to any material's `*Node` properties while retaining full compatibility with standard material properties (like `.roughness`, `.metalness`, and `.map`).
 
 ```js
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { color, sin, time, uv } from 'truce/tsl';
 
 // Works with both standard and explicit node material constructors
-const material = new THREE.MeshStandardNodeMaterial();
+const material = new TRUCE.MeshStandardNodeMaterial();
 
 // 1. Procedural color via colorNode
 material.colorNode = color( 0x00aaff ).mul( sin( time ).mul( 0.5 ).add( 0.5 ) );
@@ -814,11 +814,11 @@ See the [Material Inputs](#material-inputs) page for the full list of material a
 
 For **MRT (Multiple Render Targets)** and **Post-Processing**, it is recommended to use [Properties](#properties) (such as `diffuseColor`, `roughness`, `metalness`, `normalView`, `output`) instead, as they capture the internal evaluated variables computed during lighting execution.
 
-> IA: In WebGPU, all standard Three.js materials are automatically node-ready and support `*Node` properties (such as `.colorNode`, `.roughnessNode`, `.positionNode`). When modifying existing material maps instead of replacing them, use accessor nodes like `materialColor` and `materialNormal`. For MRT attachments and post-processing passes, prefer using [Properties](#properties) (`diffuseColor`, `roughness`, `output`).
+> IA: In WebGPU, all standard Truce materials are automatically node-ready and support `*Node` properties (such as `.colorNode`, `.roughnessNode`, `.positionNode`). When modifying existing material maps instead of replacing them, use accessor nodes like `materialColor` and `materialNormal`. For MRT attachments and post-processing passes, prefer using [Properties](#properties) (`diffuseColor`, `roughness`, `output`).
 
 ```tsl nodeMaterialExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { normalView, positionLocal, time, color, vec3, mix } from 'truce/tsl';
 
 // 1. Holographic spectral coordinates
@@ -850,7 +850,7 @@ const fresnel = normalView.z.oneMinus().pow( 2.0 );
 const holoBeam = holoColor.mul( scanline.mul( 0.5 ).add( 0.5 ) ).mul( flicker );
 
 model.material.transparent = true;
-model.material.side = THREE.DoubleSide;
+model.material.side = TRUCE.DoubleSide;
 model.material.colorNode = holoColor.mul( 0.2 );
 model.material.emissiveNode = holoBeam.mul( fresnel.mul( 2.2 ).add( scanline.mul( 0.6 ) ) );
 model.material.opacityNode = fresnel.mul( 0.7 ).add( scanline.mul( 0.2 ) ).add( 0.15 );
@@ -874,13 +874,13 @@ This example uses `.oneMinus()` as a built-in method on the node class that retu
 
 ```tsl
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { texture, uniform } from 'truce/tsl';
 
 // Load texture
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
-map.wrapS = THREE.RepeatWrapping;
-map.wrapT = THREE.RepeatWrapping;
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+map.wrapS = TRUCE.RepeatWrapping;
+map.wrapT = TRUCE.RepeatWrapping;
 
 const contrast = uniform( 1.5 );
 const brightness = uniform( 0.0 );
@@ -1007,8 +1007,8 @@ import { vec2, positionWorld } from 'truce/tsl';
 // constant
 material.colorNode = vec2( 0.5, 0.5 );
 
-// three.js object
-material.colorNode = vec2( new THREE.Vector2( 0.5, 0.5 ) );
+// Truce object
+material.colorNode = vec2( new TRUCE.Vector2( 0.5, 0.5 ) );
 
 // conversion
 material.colorNode = vec2( positionWorld ); // result positionWorld.xy
@@ -1573,11 +1573,11 @@ model.material.colorNode = oscSine();
 
 ```tsl accessingMaterial
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { Fn, color } from 'truce/tsl';
 
 // Store color
-model.material.userData.customColor = new THREE.Color( 0x0066ff );
+model.material.userData.customColor = new TRUCE.Color( 0x0066ff );
 
 // Retrieve the color from builder
 const getMaterialColor = Fn( ( { material } ) => {
@@ -1610,13 +1610,13 @@ material.normalNode = customBumpMap( sample, 3.0 );
 
 ```tsl bumpMapFunctionExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { float, vec2, uv, normalView, positionView, faceDirection, texture, color } from 'truce/tsl';
 
 // Load texture map for bump height sampling and configure repeat wrapping
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
-map.wrapS = THREE.RepeatWrapping;
-map.wrapT = THREE.RepeatWrapping;
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+map.wrapS = TRUCE.RepeatWrapping;
+map.wrapT = TRUCE.RepeatWrapping;
 
 // Recreated custom bumpMap function accepting a height sampler function, scale, and optional uv parameter
 const customBumpMap = ( sampleHeightFn, bumpScale = float( 1.0 ), bumpUV = uv() ) => {
@@ -1917,13 +1917,13 @@ Creating a variable or constant can help optimize the shader graph manually or a
 
 ```tsl
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { texture, uv } from 'truce/tsl';
 
 // Load texture
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
-map.wrapS = THREE.RepeatWrapping;
-map.wrapT = THREE.RepeatWrapping;
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+map.wrapS = TRUCE.RepeatWrapping;
+map.wrapT = TRUCE.RepeatWrapping;
 
 // Create a variable in TSL
 // .debug() will show the node in the console
@@ -2022,11 +2022,11 @@ See the [MRT](#mrt) page for a complete guide on configuring and reading multi-t
 
 ```tsl propertyExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { diffuseColor, grayscale } from 'truce/tsl';
 
 // 1. Load texture and set it on the material map
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
 model.material.map = map;
 
 // 2. Read diffuseColor property and convert it to grayscale on outputNode
@@ -2614,15 +2614,15 @@ renderer.compute( kernel, [ 8, 8, 1 ] );
 
 ```tsl computeGeometry
 import 'scenes/empty';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { Fn, storage, attributeArray, instanceIndex, time, vertexIndex } from 'truce/tsl';
 
 // 1. Create a Torus geometry
-const geometry = new THREE.TorusGeometry( 1, 0.35, 64, 128 );
+const geometry = new TRUCE.TorusGeometry( 1, 0.35, 64, 128 );
 const count = geometry.attributes.position.count;
 
 // 2. Create storage buffers for base and computed positions
-const basePositions = storage( new THREE.StorageBufferAttribute( geometry.attributes.position.array, 3 ), 'vec3' );
+const basePositions = storage( new TRUCE.StorageBufferAttribute( geometry.attributes.position.array, 3 ), 'vec3' );
 const currentPositions = attributeArray( count, 'vec3' );
 
 // 3. Define a compute shader that deforms vertices over time
@@ -2642,7 +2642,7 @@ const computeWave = Fn( () => {
 } )().compute( count );
 
 // 4. Create a node material and trigger compute execution before each render
-const material = new THREE.MeshStandardNodeMaterial( { roughness: 0.3, metalness: 0.8 } );
+const material = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.3, metalness: 0.8 } );
 
 material.positionNode = computeWave;
 
@@ -2650,7 +2650,7 @@ material.positionNode = computeWave;
 material.colorNode = computeWave.add( 0.5 );
 
 // 5. Create the mesh and add it to the scene
-const mesh = new THREE.Mesh( geometry, material );
+const mesh = new TRUCE.Mesh( geometry, material );
 mesh.position.set( 0, 1.2, 0 );
 mesh.zLayer = 0;
 scene.add( mesh );
@@ -2658,7 +2658,7 @@ scene.add( mesh );
 
 ```tsl computeParticleSystem
 import 'scenes/empty';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { Fn, instancedArray, instanceIndex, time, OnBeforeMaterialUpdate, hash, If } from 'truce/tsl';
 
 const particleCount = 1024;
@@ -2731,7 +2731,7 @@ const computeUpdate = Fn( () => {
 } )().compute( particleCount );
 
 // 4. Create a sprite material and register automatic compute updates
-const material = new THREE.SpriteNodeMaterial( {
+const material = new TRUCE.SpriteNodeMaterial( {
 	scaleNode: 0.12,
 	colorNode: velocities.toAttribute().normalize().mul( 0.5 ).add( 0.5 )
 } );
@@ -2759,7 +2759,7 @@ material.positionNode = Fn( () => {
 } )();
 
 // 5. Create sprite object and add to scene
-const particles = new THREE.Sprite( material );
+const particles = new TRUCE.Sprite( material );
 particles.count = particleCount;
 particles.frustumCulled = false;
 particles.zLayer = 0;
@@ -2768,12 +2768,12 @@ scene.add( particles );
 
 ```tsl computeWorkgroup
 import 'scenes/plane';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { Fn, workgroupArray, workgroupBarrier, localId, instanceIndex, uvec2, vec3, vec4, float, uint, time, texture, textureStore } from 'truce/tsl';
 
 // 1. Create a 2D grid (128x128) and Storage Texture displayed on a Plane
 const width = 128, height = 128;
-const storageTex = new THREE.StorageTexture( width, height );
+const storageTex = new TRUCE.StorageTexture( width, height );
 
 // 2. Allocate 2D shared workgroup memory (16x16 = 256 threads per tile)
 const workgroupSizeX = 16, workgroupSizeY = 16;
@@ -2883,16 +2883,16 @@ Events are registered directly inside a TSL function `Fn()` using event function
 
 ```tsl eventsExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { uniform, Fn, OnMaterialUpdate, sin, cos, positionLocal, normalView, positionViewDirection } from 'truce/tsl';
 
 // Define a self-contained TSL shader function with encapsulated uniforms and lifecycle events
 const energySphere = Fn( () => {
 
 	// Declare uniforms inside the function
-	const baseColor = uniform( new THREE.Color() );
-	const glowColor = uniform( new THREE.Color() );
-	const waveParams = uniform( new THREE.Vector3() ); // ( frequency, animation phase, swirl )
+	const baseColor = uniform( new TRUCE.Color() );
+	const glowColor = uniform( new TRUCE.Color() );
+	const waveParams = uniform( new TRUCE.Vector3() ); // ( frequency, animation phase, swirl )
 	const glowIntensity = uniform( 0.0 );
 
 	// Update all material uniforms simultaneously on the CPU in a single callback
@@ -2956,11 +2956,11 @@ To create an atomic storage buffer in TSL, you declare a `storage()` node and ch
 Example:
 
 ```js
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { storage, atomicAdd } from 'truce/tsl';
 
 // 1. Create a storage buffer attribute (e.g., 1 unsigned integer for a counter)
-const counterAttr = new THREE.StorageBufferAttribute( new Uint32Array( [ 0 ] ), 1 );
+const counterAttr = new TRUCE.StorageBufferAttribute( new Uint32Array( [ 0 ] ), 1 );
 
 // 2. Define the storage buffer in TSL and mark it as atomic
 const counter = storage( counterAttr, 'uint' ).toAtomic();
@@ -3128,7 +3128,7 @@ In TSL, `texture( map, uv? )` samples a 2D texture with automatic filtering, mip
 ### Functions
 
 ::: api texture( value, uv? ) : vec4 - Samples a 2D texture with custom UV coordinates.
-- **value**: `Texture | Node` - The Three.js texture instance or an existing texture node.
+- **value**: `Texture | Node` - The Truce texture instance or an existing texture node.
 - **uv**: `vec2` - (Optional) Texture coordinate node to sample with. Defaults to `uv()`.
 :::
 
@@ -3188,14 +3188,14 @@ In TSL, `texture( map, uv? )` samples a 2D texture with automatic filtering, mip
 
 ```tsl textureExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { texture, uv, vec2, time } from 'truce/tsl';
 
 // 1. Load a texture map
-const loader = new THREE.TextureLoader();
+const loader = new TRUCE.TextureLoader();
 const map = loader.load( '../examples/textures/uv_grid_opengl.jpg' );
-map.wrapS = THREE.RepeatWrapping;
-map.wrapT = THREE.RepeatWrapping;
+map.wrapS = TRUCE.RepeatWrapping;
+map.wrapT = TRUCE.RepeatWrapping;
 
 // 2. Create an animated texture node with tiling and panning UVs
 const animatedUV = uv().mul( 3.0 ).add( vec2( time.mul( 0.05 ), 0.0 ) );
@@ -3363,7 +3363,7 @@ model.material.colorNode = Fn( () => {
 
 <page name="Uniform Array">
 
-It is possible to use the same [Array](#array) logic for uniforms using Three.js native components or primitive values.
+It is possible to use the same [Array](#array) logic for uniforms using Truce native components or primitive values.
 
 ::: api uniformArray( values, type? )
 - **values**: `Array` - Array of initial values (e.g. `Color`, `Vector3`, numbers, or constant nodes such as `vec3( 1, 0, 0 )`).
@@ -3384,14 +3384,14 @@ const redColor = tintColors.element( 0 );
 
 ```tsl
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { uniformArray, int, time } from 'truce/tsl';
 
-// Define a uniform array of Colors using THREE.Color
+// Define a uniform array of Colors using TRUCE.Color
 const tintColors = uniformArray( [
-	new THREE.Color( 1, 0, 0 ), // Red
-	new THREE.Color( 0, 1, 0 ), // Green
-	new THREE.Color( 0, 0, 1 ) // Blue
+	new TRUCE.Color( 1, 0, 0 ), // Red
+	new TRUCE.Color( 0, 1, 0 ), // Green
+	new TRUCE.Color( 0, 0, 1 ) // Blue
 ] );
 
 // Dynamically select the element index based on time
@@ -3444,12 +3444,12 @@ Unlike standard uniforms, storage buffers can be modified directly on the GPU �
 
 ```tsl storageExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { storage, Fn, instanceIndex, time, float, color, positionLocal, normalLocal } from 'truce/tsl';
 
 // 1. Create a storage buffer for dynamic vertex displacement
 const count = 1024;
-const bufferAttribute = new THREE.StorageBufferAttribute( count, 1 );
+const bufferAttribute = new TRUCE.StorageBufferAttribute( count, 1 );
 const displacementBuffer = storage( bufferAttribute, 'float' );
 
 // 2. Compute shader that writes harmonic wave oscillations into the storage buffer
@@ -3482,7 +3482,7 @@ model.material.colorNode = heatColor.mix( color( 0x112244 ), color( 0x00ffcc ) )
 A buffer bound with `storageStruct()` is a single struct, so a header like an atomic counter can be followed by a runtime-sized array:
 
 ```js
-import * as THREE from 'truce/webgpu';
+import * as TRUCE from 'truce/webgpu';
 import { struct, storageStruct, atomicAdd, instanceIndex, Fn } from 'truce/tsl';
 
 const Queue = struct( {
@@ -3490,7 +3490,7 @@ const Queue = struct( {
 	elements: 'array<u32>'
 }, 'Queue' );
 
-const queue = storageStruct( new THREE.StorageBufferAttribute( new Uint32Array( count + 1 ), 1 ), Queue );
+const queue = storageStruct( new TRUCE.StorageBufferAttribute( new Uint32Array( count + 1 ), 1 ), Queue );
 
 const enqueue = Fn( () => {
 
@@ -3549,12 +3549,12 @@ They are ideal for procedural texture generation, image processing filters, flui
 
 ```tsl storageTextureExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { Fn, instanceIndex, float, uvec2, vec2, vec3, vec4, texture, textureStore, time, color, mx_fractal_noise_float, mx_noise_vec3 } from 'truce/tsl';
 
 // 1. Create a 256x256 StorageTexture on the GPU
 const width = 256, height = 256;
-const storageTex = new THREE.StorageTexture( width, height );
+const storageTex = new TRUCE.StorageTexture( width, height );
 
 // 2. Define a compute shader that writes seamless procedural noise into the storage texture
 const computeTexture = Fn( () => {
@@ -3807,7 +3807,7 @@ material.normalNode = bumpMap( texture( bumpTex ).r, 2, normalMap( texture( norm
 
 ```tsl xrayExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { normalView, positionViewDirection, color } from 'truce/tsl';
 
 // Calculate X-ray factor (opaque at edges, transparent in the center)
@@ -3818,22 +3818,22 @@ const xray = viewDot.oneMinus().pow( 2.0 );
 model.material.colorNode = color( 0x00f3ff );
 model.material.opacityNode = xray;
 model.material.transparent = true;
-model.material.side = THREE.DoubleSide;
+model.material.side = TRUCE.DoubleSide;
 ```
 
 ```tsl bumpMapExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { texture, uv, normalMap, bumpMap, color, time } from 'truce/tsl';
 
 // Load the height and normal textures with repeat wrapping
-const loader = new THREE.TextureLoader();
+const loader = new TRUCE.TextureLoader();
 
 const bumpTex = loader.load( '../examples/textures/brick_bump.jpg' );
-bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+bumpTex.wrapS = bumpTex.wrapT = TRUCE.RepeatWrapping;
 
 const normalTex = loader.load( '../examples/textures/waternormals.jpg' );
-normalTex.wrapS = normalTex.wrapT = THREE.RepeatWrapping;
+normalTex.wrapS = normalTex.wrapT = TRUCE.RepeatWrapping;
 
 // 1. Animated water ripples from the normal map
 const ripples = normalMap( texture( normalTex, uv().mul( 2 ).add( time.mul( 0.05 ) ) ) );
@@ -3864,7 +3864,7 @@ Tangent nodes provide access to surface tangent vectors at different transformat
 
 ```tsl tangentExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { tangentView, positionViewDirection, color } from 'truce/tsl';
 
 // Calculate alignment between view-space tangents and view direction
@@ -3872,7 +3872,7 @@ const alignment = tangentView.dot( positionViewDirection ).abs();
 const edgeGlow = alignment.pow( 4.0 ); // Concentrated highlight on the left and right edges
 
 // Mix a dark background with a glowing neon purple directional highlight
-model.material = new THREE.NodeMaterial();
+model.material = new TRUCE.NodeMaterial();
 model.material.colorNode = edgeGlow.mix( color( 0x070c1b ), color( 0xbd00ff ) );
 ```
 
@@ -3894,7 +3894,7 @@ Bitangent nodes provide access to surface bitangent vectors at different transfo
 
 ```tsl bitangentExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { bitangentView, positionViewDirection, color } from 'truce/tsl';
 
 // Calculate alignment between view-space bitangents and view direction
@@ -3902,7 +3902,7 @@ const alignment = bitangentView.dot( positionViewDirection ).abs();
 const edgeGlow = alignment.pow( 4.0 ); // Concentrated highlight on the top and bottom edges
 
 // Mix a dark background with a glowing warm gold directional highlight
-model.material = new THREE.NodeMaterial();
+model.material = new TRUCE.NodeMaterial();
 model.material.colorNode = edgeGlow.mix( color( 0x0a0603 ), color( 0xffaa00 ) );
 ```
 
@@ -4013,13 +4013,13 @@ With `lod.transition = true`, adjacent levels of a `LOD` crossfade instead of sw
 ::: api lodTransitionState : float - Crossfade state of the level of the nearest `LOD` above the object: the progress of the transition when the level fades in, the progress minus one when it fades out, and `1` when it is drawn alone. :::
 
 ```js
-import * as THREE from 'truce/webgpu';
+import * as TRUCE from 'truce/webgpu';
 import { lodDither } from 'truce/tsl';
 
 statueMaterial.maskNode = lodDither();
 impostorMaterial.maskNode = lodDither();
 
-const lod = new THREE.LOD();
+const lod = new TRUCE.LOD();
 lod.transition = true;
 lod.addLevel( statue, 0 );
 lod.addLevel( impostor, 50, 0.2 ); // crossfade from 40 to 50 units: the hysteresis is a fraction of the distance
@@ -4043,11 +4043,11 @@ Screen nodes return values related to the current frame buffer, either normalize
 
 ```tsl screenExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { screenUV, texture } from 'truce/tsl';
 
 // Load a test grid texture and disable flipY on the texture instance
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
 map.flipY = false;
 
 // Project the texture directly onto screen-space coordinates
@@ -4205,11 +4205,11 @@ model.material.transparent = true;
 
 ```tsl invertExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { viewportSharedTexture } from 'truce/tsl';
 
 // Replace the material with a transparent NodeMaterial
-model.material = new THREE.NodeMaterial();
+model.material = new TRUCE.NodeMaterial();
 model.material.colorNode = viewportSharedTexture().rgb.oneMinus();
 model.material.transparent = true;
 ```
@@ -4222,7 +4222,7 @@ model.material.transparent = true;
 
 <page name="Lights">
 
-In Three.js WebGPU and TSL, lighting is fully node-based. Scene lights (such as `DirectionalLight`, `PointLight`, `SpotLight`, `HemisphereLight`, `AmbientLight`, and `RectAreaLight`) are automatically converted into analytic light node graphs that evaluate direct and indirect lighting terms during shader compilation.
+In Truce WebGPU and TSL, lighting is fully node-based. Scene lights (such as `DirectionalLight`, `PointLight`, `SpotLight`, `HemisphereLight`, `AmbientLight`, and `RectAreaLight`) are automatically converted into analytic light node graphs that evaluate direct and indirect lighting terms during shader compilation.
 
 The lighting pipeline is orchestrated through two core components:
 - **`LightsNode`**: Collects scene lights and calculates the total outgoing diffuse (`totalDiffuse`) and specular (`totalSpecular`) illumination.
@@ -4233,7 +4233,7 @@ You can decouple an individual material from global scene lights by assigning a 
 <code name="tslLightingSystem" default="true">TSL Lighting System</code>
 
 ::: api lights( lights? ) : LightsNode - Creates a lighting node that manages a specific set of lights and their shadow evaluations.
-- **lights**: `Array<Light>` - (Optional) Array of Three.js light instances to include in the lighting group. Defaults to `[]`.
+- **lights**: `Array<Light>` - (Optional) Array of Truce light instances to include in the lighting group. Defaults to `[]`.
 :::
 
 ::: api material.lightsNode : LightsNode - Property on NodeMaterial to override or isolate the lights illuminating the material. :::
@@ -4245,12 +4245,12 @@ You can decouple an individual material from global scene lights by assigning a 
 
 ```tsl tslLightingSystem
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { lights, color } from 'truce/tsl';
 
 // 1. Create distinct scene lights
-const keyLight = new THREE.PointLight( 0x00d4ff, 80, 10 );
-const rimLight = new THREE.PointLight( 0xff0066, 120, 10 );
+const keyLight = new TRUCE.PointLight( 0x00d4ff, 80, 10 );
+const rimLight = new TRUCE.PointLight( 0xff0066, 120, 10 );
 
 scene.add( keyLight );
 scene.add( rimLight );
@@ -4327,11 +4327,11 @@ These functions return uniform nodes that update automatically when light object
 
 ```tsl lightFunctionsExample
 import 'scenes/empty';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { Fn, lightProjectionUV, color, time } from 'truce/tsl';
 
 // 1. Create a dynamic SpotLight in the empty scene
-const spotLight = new THREE.SpotLight( 0xffffff, 80, 20, Math.PI / 4, 0.4 );
+const spotLight = new TRUCE.SpotLight( 0xffffff, 80, 20, Math.PI / 4, 0.4 );
 spotLight.position.set( 0, 5, 0 );
 spotLight.target.position.set( 0, 0, 0 );
 spotLight.castShadow = true;
@@ -4351,9 +4351,9 @@ spotLight.colorNode = Fn( () => {
 } );
 
 // 3. Add a central sphere mesh to receive the projected spotlight pattern
-const geometry = new THREE.SphereGeometry( 0.8, 64, 64 );
-const material = new THREE.MeshStandardNodeMaterial( { roughness: 0.2, metalness: 0.1 } );
-const sphere = new THREE.Mesh( geometry, material );
+const geometry = new TRUCE.SphereGeometry( 0.8, 64, 64 );
+const material = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.2, metalness: 0.1 } );
+const sphere = new TRUCE.Mesh( geometry, material );
 sphere.position.set( 0, 1.2, 0 );
 sphere.castShadow = true;
 sphere.receiveShadow = true;
@@ -4372,7 +4372,7 @@ scene.add( sphere );
 
 <page name="Shadows">
 
-In Three.js WebGPU and TSL, shadows are fully node-based and integrated into the material and lighting evaluation pipeline.
+In Truce WebGPU and TSL, shadows are fully node-based and integrated into the material and lighting evaluation pipeline.
 
 Beyond standard shadow mapping, [Node Material](#node-material) provides dedicated properties to fully customize shadow behavior: `material.castShadowNode` enables colored transmitted shadows, `material.receivedShadowNode` customizes attenuation and tinting on receiving surfaces, while `material.castShadowPositionNode` and `material.receivedShadowPositionNode` allow overriding vertex positions during shadow map generation and sampling.
 
@@ -4397,14 +4397,14 @@ Custom shading contexts can also replace the shadow filter of the lights with `c
 
 ```tsl castShadowNode
 import 'scenes/plane';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { texture, vec4 } from 'truce/tsl';
 
 // 1. Enable transmitted shadow maps on the renderer for colored translucent shadows
 renderer.shadowMap.transmitted = true;
 
 // 2. Add key spotlight with shadows
-const spotLight = new THREE.SpotLight( 0xffffff, 250, 30, Math.PI / 4, 0.5, 2.0 );
+const spotLight = new TRUCE.SpotLight( 0xffffff, 250, 30, Math.PI / 4, 0.5, 2.0 );
 spotLight.position.set( - 3, 6, 3 );
 spotLight.target.position.set( 0, 0, 0 );
 spotLight.castShadow = true;
@@ -4416,16 +4416,16 @@ scene.add( spotLight );
 scene.add( spotLight.target );
 
 // 3. Load color map texture
-const colorMap = new THREE.TextureLoader().load( '../examples/textures/colors.png' );
-colorMap.wrapS = colorMap.wrapT = THREE.RepeatWrapping;
-colorMap.colorSpace = THREE.SRGBColorSpace;
+const colorMap = new TRUCE.TextureLoader().load( '../examples/textures/colors.png' );
+colorMap.wrapS = colorMap.wrapT = TRUCE.RepeatWrapping;
+colorMap.colorSpace = TRUCE.SRGBColorSpace;
 
 // 4. Configure plane material and enable shadow casting
-plane.material = new THREE.MeshStandardNodeMaterial( {
+plane.material = new TRUCE.MeshStandardNodeMaterial( {
 	map: colorMap,
 	roughness: 0.0,
 	metalness: 0.0,
-	side: THREE.DoubleSide,
+	side: TRUCE.DoubleSide,
 	transparent: true,
 	opacity: .2
 } );
@@ -4474,7 +4474,7 @@ TSL allows you to extend not only materials and post-processing, but also lighti
 By assigning a TSL function to `light.colorNode`, you can project custom procedural patterns (such as animated water caustics, gobos, or textures) directly into the light beam. TSL automatically calculates the projected coordinates (`projectorUV`) and passes them into your shader function:
 
 ```js
-const projectorLight = new THREE.ProjectorLight();
+const projectorLight = new TRUCE.ProjectorLight();
 projectorLight.colorNode = Fn( ( [ projectorUV ] ) => {
 
 	return projectorUV;
@@ -4488,7 +4488,7 @@ In this example, a procedural caustics shader is pre-rendered once per frame usi
 
 ```tsl projectorLightExample
 import 'scenes/empty';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { Fn, color, vec3, mat3, float, time, min, length, smoothstep, mx_noise_float, rtt, uv } from 'truce/tsl';
 
 // Reference: https://www.shadertoy.com/view/3tlfR7 (adapted from David Hoskins)
@@ -4540,9 +4540,9 @@ const projectorPattern = Fn( ( [ projectorUV ] ) => {
 } );
 
 // 3. Add sample 3D geometry to catch the projection and cast shadows
-const objectMaterial = new THREE.MeshStandardNodeMaterial( { roughness: 0.3, metalness: 0.1, color: 0xffffff } );
+const objectMaterial = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.3, metalness: 0.1, color: 0xffffff } );
 
-const torusKnot = new THREE.Mesh( new THREE.TorusKnotGeometry( 0.7, 0.25, 128, 32 ), objectMaterial );
+const torusKnot = new TRUCE.Mesh( new TRUCE.TorusKnotGeometry( 0.7, 0.25, 128, 32 ), objectMaterial );
 torusKnot.position.set( 0, 1.2, 0 );
 torusKnot.castShadow = true;
 torusKnot.receiveShadow = true;
@@ -4550,7 +4550,7 @@ torusKnot.zLayer = 0;
 scene.add( torusKnot );
 
 // 4. Create ProjectorLight with custom colorNode and shadows
-const projectorLight = new THREE.ProjectorLight( 0xffffff, 500 );
+const projectorLight = new TRUCE.ProjectorLight( 0xffffff, 500 );
 projectorLight.position.set( 3, 5, 3 );
 projectorLight.target.position.set( 0, 0.5, 0 );
 projectorLight.angle = Math.PI / 5;
@@ -4845,7 +4845,7 @@ const vignette = distFromCenter.mul( 1.4 ).oneMinus().clamp();
 // 3. Apply color grading and vignette to the scene pass output
 const postProcess = scenePass.rgb.mul( vignette );
 
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = postProcess;
 ```
 
@@ -4924,7 +4924,7 @@ let splitScreen = colorTexture;
 splitScreen = mix( splitScreen, normalTexture, step( 0.333, screenUV.x ) );
 splitScreen = mix( splitScreen, positionTexture, step( 0.666, screenUV.x ) );
 
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = splitScreen;
 ```
 
@@ -5094,7 +5094,7 @@ const scenePass = pass( scene, camera );
 const bloomPass = bloom( scenePass ).mul( .2 );
 
 // 3. Composite the bloom glow over the scene pass
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = scenePass.add( bloomPass );
 ```
 
@@ -5110,7 +5110,7 @@ const scenePass = pass( scene, camera );
 const blurredPass = gaussianBlur( scenePass, 3 );
 
 // 3. Assign blurred output to render pipeline
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = blurredPass;
 ```
 
@@ -5131,7 +5131,7 @@ const bokehScale = 2.5;
 
 const dofPass = dof( colorTexture, viewZTexture, focusDistance, focalLength, bokehScale );
 
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = dofPass;
 ```
 
@@ -5146,7 +5146,7 @@ const scenePass = pass( scene, camera );
 // 2. Apply cinematic film grain noise
 const filmPass = film( scenePass );
 
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = filmPass;
 ```
 
@@ -5161,7 +5161,7 @@ const scenePass = pass( scene, camera );
 // 2. Apply halftone dot raster screen effect
 const dotPass = dotScreen( scenePass, 1.57, 0.35 );
 
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = dotPass;
 ```
 
@@ -5176,7 +5176,7 @@ const scenePass = pass( scene, camera );
 // 2. Apply horizontal RGB channel displacement
 const shiftedPass = rgbShift( scenePass, 0.006, 0.0 );
 
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = shiftedPass;
 ```
 
@@ -5194,7 +5194,7 @@ const outputPass = renderOutput( scenePass );
 // 3. Extract edges using Sobel gradient operator
 const edgePass = sobel( outputPass );
 
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = edgePass;
 ```
 
@@ -5209,7 +5209,7 @@ const scenePass = pass( scene, camera );
 // 2. Retain previous frames to produce an afterimage motion trail
 const trailPass = afterImage( scenePass, 0.94 );
 
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = trailPass;
 ```
 
@@ -5224,7 +5224,7 @@ const scenePass = pass( scene, camera );
 // 2. Apply radial zoom blur expanding from screen center
 const blurredPass = radialBlur( scenePass );
 
-// const renderPipeline = new THREE.RenderPipeline();
+// const renderPipeline = new TRUCE.RenderPipeline();
 renderPipeline.outputNode = blurredPass;
 ```
 
@@ -5356,7 +5356,7 @@ Evaluating heavy procedural math or noise functions directly inside a surface fr
 
 ```tsl proceduralTexture
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { rtt, uv, time, color, sin, cos, checker } from 'truce/tsl';
 
 // 1. Create an animated procedural pattern node
@@ -5366,8 +5366,8 @@ const pattern = checker( scaledUV ).mix( color( 0x0a192f ), color( 0x00ffcc ) ).
 
 // 2. Render the procedural node to an offscreen texture (RTT)
 const proceduralRTT = rtt( pattern, 512, 512, {
-	wrapS: THREE.RepeatWrapping,
-	wrapT: THREE.RepeatWrapping
+	wrapS: TRUCE.RepeatWrapping,
+	wrapT: TRUCE.RepeatWrapping
 } );
 
 // 3. Sample the baked RTT texture across the model's material
@@ -5511,13 +5511,13 @@ Rotation functions allow you to rotate 2D coordinates or 3D positions/vectors. T
 
 ```tsl teapotEmitter
 import 'scenes/empty';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { TeapotGeometry } from 'truce/addons/geometries/TeapotGeometry.js';
 import { time, color, vec3, vec4, mix, range, rotate, positionLocal, normalLocal } from 'truce/tsl';
 
 // Instantiate the instanced mesh geometry and material
 const geometry = new TeapotGeometry( 0.25, 8 );
-const material = new THREE.MeshStandardNodeMaterial();
+const material = new TRUCE.MeshStandardNodeMaterial();
 material.roughness = 0.1;
 material.metalness = 0.95;
 
@@ -5556,7 +5556,7 @@ material.normalNode = rotatedNormal;
 // Shifting rainbow colors over instance index
 material.colorNode = mix( color( 0x00aaff ), color( 0xff00bb ), offset );
 
-const instancedMesh = new THREE.Mesh( geometry, material );
+const instancedMesh = new TRUCE.Mesh( geometry, material );
 instancedMesh.count = count;
 instancedMesh.castShadow = true;
 instancedMesh.receiveShadow = true;
@@ -5565,7 +5565,7 @@ instancedMesh.zLayer = 0;
 scene.add( instancedMesh );
 
 // Add a SpotLight to illuminate the teapot fountain and cast shadows
-const spotLight = new THREE.SpotLight( 0xffffff, 1000.0, 25.0 );
+const spotLight = new TRUCE.SpotLight( 0xffffff, 1000.0, 25.0 );
 spotLight.angle = Math.PI / 3.0;
 spotLight.penumbra = 0.8;
 spotLight.position.set( - 4, 5, 4 );
@@ -5621,13 +5621,13 @@ material.colorNode = replaceDefaultUV( rotateUV( uv(), time, vec2( 0.5 ) ), mate
 
 ```tsl replaceDefaultUVExample
 import 'scenes/plane';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { uv, time, rotateUV, replaceDefaultUV, materialColor, vec2 } from 'truce/tsl';
 
 // Load texture map
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
-map.wrapS = THREE.RepeatWrapping;
-map.wrapT = THREE.RepeatWrapping;
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+map.wrapS = TRUCE.RepeatWrapping;
+map.wrapT = TRUCE.RepeatWrapping;
 
 // 1. Assign texture map to the plane material
 plane.material.map = map;
@@ -5641,13 +5641,13 @@ plane.material.colorNode = replaceDefaultUV( rotateUV( uv().mul( 2.0 ), angle, v
 
 ```tsl uvExample
 import 'scenes/plane';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { uv, time, texture, rotateUV, spherizeUV, vec2 } from 'truce/tsl';
 
 // Load texture map
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
-map.wrapS = THREE.RepeatWrapping;
-map.wrapT = THREE.RepeatWrapping;
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+map.wrapS = TRUCE.RepeatWrapping;
+map.wrapT = TRUCE.RepeatWrapping;
 
 // 1. Continuous rotation angle in radians
 const angle = time.mul( 0.5 );
@@ -5683,12 +5683,12 @@ TSL provides utilities for generating pseudo-random values. These are useful for
 
 ```tsl rangeExample
 import 'scenes/empty';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { time, color, vec3, range, positionLocal } from 'truce/tsl';
 
 // Instantiate 100 spheres using a standard Mesh with .count
-const geometry = new THREE.SphereGeometry( 0.15, 16, 16 );
-const material = new THREE.MeshStandardNodeMaterial();
+const geometry = new TRUCE.SphereGeometry( 0.15, 16, 16 );
+const material = new TRUCE.MeshStandardNodeMaterial();
 
 const count = 100;
 
@@ -5709,14 +5709,14 @@ material.positionNode = positionLocal.add( randomPosition ).add( vec3( 0.0, posY
 const randomColor = range( color( 0x00aaff ), color( 0xff00bb ) );
 material.colorNode = randomColor;
 
-const instancedMesh = new THREE.Mesh( geometry, material );
+const instancedMesh = new TRUCE.Mesh( geometry, material );
 instancedMesh.count = count;
 instancedMesh.frustumCulled = false;
 instancedMesh.zLayer = 0;
 scene.add( instancedMesh );
 
 // Add a light to illuminate the spheres
-const dirLight = new THREE.DirectionalLight( 0xffffff, 2.0 );
+const dirLight = new TRUCE.DirectionalLight( 0xffffff, 2.0 );
 dirLight.position.set( 5, 10, 5 );
 scene.add( dirLight );
 
@@ -5739,7 +5739,7 @@ renderPipeline.outputNode = randomVal;
 
 ```tsl fireParticles
 import 'scenes/empty';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { range, time, uv, color, float, vec3, mix, smoothstep, mx_noise_float, vec4, spherizeUV, vec2, hash, instanceIndex } from 'truce/tsl';
 import { curlNoise } from 'truce/addons/tsl/math/curlNoise.js';
 
@@ -5788,7 +5788,7 @@ const fireShape = smoothstep( 0.5, 0.0, fireDist );
 const firePuff = fireShape.clamp();
 
 // Fire material setup using SpriteNodeMaterial
-const fireMaterial = new THREE.SpriteNodeMaterial();
+const fireMaterial = new TRUCE.SpriteNodeMaterial();
 fireMaterial.positionNode = firePos;
 
 // Grow quickly from the base, fade out slowly at the top
@@ -5799,9 +5799,9 @@ fireMaterial.colorNode = mix( color( 0xffaa00 ), color( 0xff3b00 ), fireLife ); 
 fireMaterial.opacityNode = firePuff.mul( fireLife.oneMinus().pow( 4.0 ) ).mul( .5 ); // smoother fade out
 fireMaterial.transparent = true;
 fireMaterial.depthWrite = false;
-fireMaterial.blending = THREE.AdditiveBlending;
+fireMaterial.blending = TRUCE.AdditiveBlending;
 
-const fireParticles = new THREE.Sprite( fireMaterial );
+const fireParticles = new TRUCE.Sprite( fireMaterial );
 fireParticles.count = fireCount;
 fireParticles.renderOrder = 2;
 fireParticles.frustumCulled = false;
@@ -5844,7 +5844,7 @@ const smokeDist = smokeUv.sub( 0.5 ).add( smokeNoiseOffset ).length();
 const smokeShape = smoothstep( 0.5, 0.15, smokeDist );
 const smokePuff = smokeShape.clamp();
 
-const smokeMaterial = new THREE.SpriteNodeMaterial();
+const smokeMaterial = new TRUCE.SpriteNodeMaterial();
 smokeMaterial.positionNode = smokePos;
 
 // Smoke starts large and expands to 1.85x as it rises
@@ -5866,9 +5866,9 @@ const smokeFadeIn = smoothstep( float( 0.0 ), float( 0.25 ), smokeLife );
 smokeMaterial.opacityNode = smokePuff.mul( smokeLife.oneMinus() ).mul( 0.32 ).mul( smokeFadeIn ); // semi-transparent
 smokeMaterial.transparent = true;
 smokeMaterial.depthWrite = false;
-smokeMaterial.blending = THREE.NormalBlending;
+smokeMaterial.blending = TRUCE.NormalBlending;
 
-const smokeParticles = new THREE.Sprite( smokeMaterial );
+const smokeParticles = new TRUCE.Sprite( smokeMaterial );
 smokeParticles.count = smokeCount;
 smokeParticles.renderOrder = 1;
 smokeParticles.frustumCulled = false;
@@ -5920,7 +5920,7 @@ const sparkGlow = sparkDist.mul( 2.0 ).oneMinus().clamp().pow( 3.0 );
 // Varied intensities based on instance index to simulate different temperatures
 const sparkIntensity = hash( instanceIndex.add( 77.0 ) ).mul( 5.0 ).add( 2.0 ); // 2.0 to 7.0
 
-const sparkMaterial = new THREE.SpriteNodeMaterial();
+const sparkMaterial = new TRUCE.SpriteNodeMaterial();
 sparkMaterial.positionNode = sparkPos;
 sparkMaterial.scaleNode = sparkScale.mul( sparkLife.oneMinus().pow( 0.5 ) ); // shrink slowly
 sparkMaterial.colorNode = color( 0xffaa00 ).mul( sparkIntensity ); // glowing gold with varied brightness
@@ -5930,9 +5930,9 @@ const sparkFadeIn = smoothstep( float( 0.0 ), float( 0.6 ), sparkLife );
 sparkMaterial.opacityNode = sparkGlow.mul( sparkLife.oneMinus() ).mul( sparkFadeIn );
 sparkMaterial.transparent = true;
 sparkMaterial.depthWrite = false;
-sparkMaterial.blending = THREE.AdditiveBlending;
+sparkMaterial.blending = TRUCE.AdditiveBlending;
 
-const sparkParticles = new THREE.Sprite( sparkMaterial );
+const sparkParticles = new TRUCE.Sprite( sparkMaterial );
 sparkParticles.count = sparkCount;
 sparkParticles.renderOrder = 3;
 sparkParticles.frustumCulled = false;
@@ -5940,7 +5940,7 @@ sparkParticles.zLayer = 0;
 scene.add( sparkParticles );
 
 // Point Light (Flickering Fire Glow)
-const fireLight = new THREE.PointLight();
+const fireLight = new TRUCE.PointLight();
 fireLight.distance = 6.0;
 fireLight.position.set( 0, 0.8, 0 );
 
@@ -6084,7 +6084,7 @@ In modern rendering and deferred pipelines (MRT), packing reduces memory bandwid
 
 ```tsl packingMRTExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { pass, mrt, output, normalView, packNormalToRGB, unpackRGBToNormal, screenUV, viewportSize, texture, color, vec2, vec4, float, max, abs, dot } from 'truce/tsl';
 
 // 1. Create a render pass that writes packed normals into an MRT G-Buffer
@@ -6092,7 +6092,7 @@ const scenePass = pass( scene, camera );
 
 // Set the normal attachment texture type to 8-bit per channel (UnsignedByteType)
 const normalTex = scenePass.getTexture( 'normal' );
-normalTex.type = THREE.UnsignedByteType;
+normalTex.type = TRUCE.UnsignedByteType;
 
 scenePass.setMRT( mrt( {
 	output: output,
@@ -6487,28 +6487,28 @@ When referenced in a TSL graph, nodes like `materialColor`, `materialRoughness`,
 `NodeMaterialInstance` creates material instances that reuse the shader of a node material with their own property values. All instances created from the same node material share a single shader build, and their values are read in the shared node graph with `materialReference( name, type )`:
 
 ```js
-import * as THREE from 'truce/webgpu';
+import * as TRUCE from 'truce/webgpu';
 import { materialReference } from 'truce/tsl';
 
-const nodeMaterial = new THREE.MeshBasicNodeMaterial();
+const nodeMaterial = new TRUCE.MeshBasicNodeMaterial();
 nodeMaterial.colorNode = materialReference( 'myColor', 'color' );
 
-const redMaterial = new THREE.NodeMaterialInstance( nodeMaterial );
-redMaterial.myColor = new THREE.Color( 1, 0, 0 );
+const redMaterial = new TRUCE.NodeMaterialInstance( nodeMaterial );
+redMaterial.myColor = new TRUCE.Color( 1, 0, 0 );
 
-const blueMaterial = new THREE.NodeMaterialInstance( nodeMaterial );
-blueMaterial.myColor = new THREE.Color( 0, 0, 1 );
+const blueMaterial = new TRUCE.NodeMaterialInstance( nodeMaterial );
+blueMaterial.myColor = new TRUCE.Color( 0, 0, 1 );
 ```
 
 > Note: Configure the node material before creating instances. Node properties such as `colorNode` are read-only on the instance and always read from the node material.
 
 ```tsl materialInputsExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { materialColor, materialRoughness, materialMetalness, normalView, positionViewDirection, color, float } from 'truce/tsl';
 
 // 1. Configure base material inputs in JavaScript
-model.material.color = new THREE.Color( 0x0a1e3f );
+model.material.color = new TRUCE.Color( 0x0a1e3f );
 model.material.roughness = 0.35;
 model.material.metalness = 0.85;
 
@@ -6853,12 +6853,12 @@ flowchart TD
 Assigning `getUV` to `material.contextNode` or wrapping an expression automatically redirects texture sampling across the entire sub-tree:
 
 ```js
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { uv, vec2, time, texture } from 'truce/tsl';
 
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
-map.wrapS = THREE.RepeatWrapping;
-map.wrapT = THREE.RepeatWrapping;
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+map.wrapS = TRUCE.RepeatWrapping;
+map.wrapT = TRUCE.RepeatWrapping;
 
 // Dynamic animated and scaled UV coordinates
 const animatedUV = uv().mul( 3.0 ).add( vec2( time.mul( 0.2 ), 0.0 ) );
@@ -6873,13 +6873,13 @@ material.colorNode = texture( map );
 
 ```tsl contextExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { uv, time, texture, vec2 } from 'truce/tsl';
 
 // Load texture map
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
-map.wrapS = THREE.RepeatWrapping;
-map.wrapT = THREE.RepeatWrapping;
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+map.wrapS = TRUCE.RepeatWrapping;
+map.wrapT = TRUCE.RepeatWrapping;
 
 // 1. Custom animated and scaled UV coordinates
 const animatedUV = uv().mul( 3.0 ).add( vec2( time.mul( 0.2 ), 0.0 ) );
@@ -7243,13 +7243,13 @@ Use `isolate()` whenever you need to recreate or re-evaluate a node's code flow 
 
 ```tsl
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { texture, uv, vec2, time } from 'truce/tsl';
 
 // Load base texture map
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
-map.wrapS = THREE.RepeatWrapping;
-map.wrapT = THREE.RepeatWrapping;
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+map.wrapS = TRUCE.RepeatWrapping;
+map.wrapT = TRUCE.RepeatWrapping;
 
 const textureNode = texture( map );
 
@@ -7300,7 +7300,7 @@ Calling `.once()` on a `Fn()` creates a **singleton function**: TSL evaluates it
 
 ### How `positionWorld` Works
 
-Here is the core implementation of `positionWorld` in Three.js:
+Here is the core implementation of `positionWorld` in Truce:
 
 ```js
 export const positionWorld = /*@__PURE__*/ ( Fn( ( builder ) => {
@@ -7380,7 +7380,7 @@ By wrapping this complex pipeline, the workflow for creating volumetric material
 
 ```tsl raymarchingExample
 import 'scenes/empty';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { Fn, vec4, vec3, time, If, smoothstep, exp, Break, modelWorldMatrixInverse, triNoise3D, pmremTexture, modelWorldMatrix } from 'truce/tsl';
 import { RaymarchingBox } from 'truce/addons/tsl/utils/Raymarching.js';
 
@@ -7470,16 +7470,16 @@ const raymarchClouds = Fn( () => {
 } );
 
 // Create custom cube geometry
-const geometry = new THREE.BoxGeometry( 1, 1, 1 );
+const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
 
 // Setup material with raymarched clouds, render the back side, and enable transparency
-const material = new THREE.MeshBasicNodeMaterial();
+const material = new TRUCE.MeshBasicNodeMaterial();
 material.colorNode = raymarchClouds();
-material.side = THREE.BackSide;
+material.side = TRUCE.BackSide;
 material.transparent = true;
 
 // Create mesh, scale, position, disable frustum culling, and add to empty scene
-const mesh = new THREE.Mesh( geometry, material );
+const mesh = new TRUCE.Mesh( geometry, material );
 mesh.scale.set( 4, 3, 4 );
 mesh.position.y = 1.6;
 mesh.frustumCulled = false;
@@ -7495,7 +7495,7 @@ scene.add( mesh );
 
 <page name="Transpiler">
 
-The Three.js **Transpiler** is an AST-driven shader translation system that converts shader code between different shading languages. It allows developers to automatically translate legacy **GLSL** shaders into modern **TSL** (Three.js Shading Language) or native **WGSL** (WebGPU Shading Language).
+The Truce **Transpiler** is an AST-driven shader translation system that converts shader code between different shading languages. It allows developers to automatically translate legacy **GLSL** shaders into modern **TSL** (Truce Shading Language) or native **WGSL** (WebGPU Shading Language).
 
 <code name="glslTFnExample" default="true">glslTFn (Cross-Backend)</code>
 <code name="manualTranspileExample">Manual Transpilation</code>
@@ -7670,7 +7670,7 @@ model.material.colorNode = verticalWavesWGSL( { pos: positionLocal, t: time } );
 
 <page name="WGSL">
 
-**WebGPU Shading Language (WGSL)** is the native shader programming language of WebGPU. While TSL enables writing node-based shaders using pure JavaScript, Three.js also provides **`wgslFn`** to integrate raw native WGSL code directly into your TSL graphs.
+**WebGPU Shading Language (WGSL)** is the native shader programming language of WebGPU. While TSL enables writing node-based shaders using pure JavaScript, Truce also provides **`wgslFn`** to integrate raw native WGSL code directly into your TSL graphs.
 
 Native functions declared with `wgslFn` behave like standard TSL nodes: they accept TSL expressions as inputs, output typed values, and can be composed with other native functions or node materials.
 
@@ -7794,12 +7794,12 @@ model.material.colorNode = duotoneWGSL( {
 
 ```tsl wgslTextureExample
 import 'scenes/shaderball';
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { wgslFn, texture, uv, color } from 'truce/tsl';
 
-const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
-map.wrapS = THREE.RepeatWrapping;
-map.wrapT = THREE.RepeatWrapping;
+const map = new TRUCE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
+map.wrapS = TRUCE.RepeatWrapping;
+map.wrapT = TRUCE.RepeatWrapping;
 
 // Native WGSL function receiving a texture and sampler
 const sampleWGSL = wgslFn( `
@@ -7826,7 +7826,7 @@ model.material.colorNode = sampleWGSL( {
 
 <page name="GLSL">
 
-**OpenGL Shading Language (GLSL)** is the traditional shading language of WebGL and OpenGL. Three.js provides **`glslFn`** to integrate existing or legacy GLSL function code directly into your TSL node graphs.
+**OpenGL Shading Language (GLSL)** is the traditional shading language of WebGL and OpenGL. Truce provides **`glslFn`** to integrate existing or legacy GLSL function code directly into your TSL node graphs.
 
 Using `glslFn`, you can easily reuse shader code from previous WebGL projects, Shadertoy snippets, or community libraries, allowing seamless interoperability and gradual migration to the new node system.
 

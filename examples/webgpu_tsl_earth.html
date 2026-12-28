@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - earth</title>
+		<title>Truce webgpu - earth</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - earth">
+		<meta property="og:title" content="Truce webgpu - earth">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_tsl_earth.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_tsl_earth.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Earth</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Earth</span>
 			</div>
 
 			<small>
@@ -29,9 +27,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -39,7 +37,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { step, normalWorldGeometry, output, texture, vec3, vec4, normalize, positionWorld, bumpMap, cameraPosition, color, uniform, mix, uv, max } from 'truce/tsl';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
@@ -52,18 +50,18 @@
 
 			function init() {
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				camera = new THREE.PerspectiveCamera( 25, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 25, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 4.5, 2, 3 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
 
 				// sun
 
-				const sun = new THREE.DirectionalLight( '#ffffff', 2 );
+				const sun = new TRUCE.DirectionalLight( '#ffffff', 2 );
 				sun.position.set( 0, 0, 3 );
 				scene.add( sun );
 
@@ -76,14 +74,14 @@
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				const dayTexture = textureLoader.load( './textures/planets/earth_day_4096.jpg' );
-				dayTexture.colorSpace = THREE.SRGBColorSpace;
+				dayTexture.colorSpace = TRUCE.SRGBColorSpace;
 				dayTexture.anisotropy = 8;
 
 				const nightTexture = textureLoader.load( './textures/planets/earth_night_4096.jpg' );
-				nightTexture.colorSpace = THREE.SRGBColorSpace;
+				nightTexture.colorSpace = TRUCE.SRGBColorSpace;
 				nightTexture.anisotropy = 8;
 
 				const bumpRoughnessCloudsTexture = textureLoader.load( './textures/planets/earth_bump_roughness_clouds_4096.jpg' );
@@ -104,7 +102,7 @@
 
 				// globe
 
-				const globeMaterial = new THREE.MeshStandardNodeMaterial();
+				const globeMaterial = new TRUCE.MeshStandardNodeMaterial();
 
 				const cloudsStrength = texture( bumpRoughnessCloudsTexture, uv() ).b.smoothstep( 0.2, 1 );
 
@@ -133,26 +131,26 @@
 				);
 				globeMaterial.normalNode = bumpMap( bumpElevation );
 
-				const sphereGeometry = new THREE.SphereGeometry( 1, 64, 64 );
-				globe = new THREE.Mesh( sphereGeometry, globeMaterial );
+				const sphereGeometry = new TRUCE.SphereGeometry( 1, 64, 64 );
+				globe = new TRUCE.Mesh( sphereGeometry, globeMaterial );
 				globe.zLayer = 0;
 				scene.add( globe );
 
 				// atmosphere
 
-				const atmosphereMaterial = new THREE.MeshBasicNodeMaterial( { side: THREE.BackSide, transparent: true } );
+				const atmosphereMaterial = new TRUCE.MeshBasicNodeMaterial( { side: TRUCE.BackSide, transparent: true } );
 				let alpha = fresnel.remap( 0.73, 1, 1, 0 ).pow( 3 );
 				alpha = alpha.mul( sunOrientation.smoothstep( - 0.5, 1 ) );
 				atmosphereMaterial.outputNode = vec4( atmosphereColor, alpha );
 
-				const atmosphere = new THREE.Mesh( sphereGeometry, atmosphereMaterial );
+				const atmosphere = new TRUCE.Mesh( sphereGeometry, atmosphereMaterial );
 				atmosphere.scale.setScalar( 1.04 );
 				atmosphere.zLayer = 0;
 				scene.add( atmosphere );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -175,7 +173,7 @@
 				const gui = renderer.inspector.createParameters( 'Parameters' );
 
 				gui
-					.addColor( { color: atmosphereDayColor.value.getHex( THREE.SRGBColorSpace ) }, 'color' )
+					.addColor( { color: atmosphereDayColor.value.getHex( TRUCE.SRGBColorSpace ) }, 'color' )
 					.onChange( ( value ) => {
 
 						atmosphereDayColor.value.set( value );
@@ -184,7 +182,7 @@
 					.name( 'atmosphereDayColor' );
 
 				gui
-					.addColor( { color: atmosphereTwilightColor.value.getHex( THREE.SRGBColorSpace ) }, 'color' )
+					.addColor( { color: atmosphereTwilightColor.value.getHex( TRUCE.SRGBColorSpace ) }, 'color' )
 					.onChange( ( value ) => {
 
 						atmosphereTwilightColor.value.set( value );

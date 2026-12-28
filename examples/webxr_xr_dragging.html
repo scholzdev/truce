@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js xr - dragging</title>
+		<title>Truce xr - dragging</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js xr - dragging">
+		<meta property="og:title" content="Truce xr - dragging">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webxr_xr_dragging.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webxr_xr_dragging.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> xr - dragging
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> xr - dragging
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { XRButton } from 'truce/addons/webxr/XRButton.js';
 			import { XRControllerModelFactory } from 'truce/addons/webxr/XRControllerModelFactory.js';
@@ -50,26 +48,26 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x808080 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x808080 );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 10 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 10 );
 				camera.position.set( 0, 1.6, 3 );
 
 				controls = new OrbitControls( camera, container );
 				controls.target.set( 0, 1.6, 0 );
 				controls.update();
 
-				const floorGeometry = new THREE.PlaneGeometry( 6, 6 );
-				const floorMaterial = new THREE.ShadowMaterial( { opacity: 0.25, blending: THREE.CustomBlending, transparent: false } );
-				const floor = new THREE.Mesh( floorGeometry, floorMaterial );
+				const floorGeometry = new TRUCE.PlaneGeometry( 6, 6 );
+				const floorMaterial = new TRUCE.ShadowMaterial( { opacity: 0.25, blending: TRUCE.CustomBlending, transparent: false } );
+				const floor = new TRUCE.Mesh( floorGeometry, floorMaterial );
 				floor.rotation.x = - Math.PI / 2;
 				floor.receiveShadow = true;
 				scene.add( floor );
 
-				scene.add( new THREE.HemisphereLight( 0xbcbcbc, 0xa5a5a5, 3 ) );
+				scene.add( new TRUCE.HemisphereLight( 0xbcbcbc, 0xa5a5a5, 3 ) );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				light.position.set( 0, 6, 0 );
 				light.castShadow = true;
 				light.shadow.camera.top = 3;
@@ -79,27 +77,27 @@
 				light.shadow.mapSize.set( 4096, 4096 );
 				scene.add( light );
 
-				group = new THREE.Group();
+				group = new TRUCE.Group();
 				scene.add( group );
 
 				const geometries = [
-					new THREE.BoxGeometry( 0.2, 0.2, 0.2 ),
-					new THREE.ConeGeometry( 0.2, 0.2, 64 ),
-					new THREE.CylinderGeometry( 0.2, 0.2, 0.2, 64 ),
-					new THREE.IcosahedronGeometry( 0.2, 8 ),
-					new THREE.TorusGeometry( 0.2, 0.04, 64, 32 )
+					new TRUCE.BoxGeometry( 0.2, 0.2, 0.2 ),
+					new TRUCE.ConeGeometry( 0.2, 0.2, 64 ),
+					new TRUCE.CylinderGeometry( 0.2, 0.2, 0.2, 64 ),
+					new TRUCE.IcosahedronGeometry( 0.2, 8 ),
+					new TRUCE.TorusGeometry( 0.2, 0.04, 64, 32 )
 				];
 
 				for ( let i = 0; i < 50; i ++ ) {
 
 					const geometry = geometries[ Math.floor( Math.random() * geometries.length ) ];
-					const material = new THREE.MeshStandardMaterial( {
+					const material = new TRUCE.MeshStandardMaterial( {
 						color: Math.random() * 0xffffff,
 						roughness: 0.7,
 						metalness: 0.0
 					} );
 
-					const object = new THREE.Mesh( geometry, material );
+					const object = new TRUCE.Mesh( geometry, material );
 
 					object.position.x = Math.random() * 4 - 2;
 					object.position.y = Math.random() * 2;
@@ -120,7 +118,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -157,16 +155,16 @@
 
 				//
 
-				const geometry = new THREE.BufferGeometry().setFromPoints( [ new THREE.Vector3( 0, 0, 0 ), new THREE.Vector3( 0, 0, - 1 ) ] );
+				const geometry = new TRUCE.BufferGeometry().setFromPoints( [ new TRUCE.Vector3( 0, 0, 0 ), new TRUCE.Vector3( 0, 0, - 1 ) ] );
 
-				const line = new THREE.Line( geometry );
+				const line = new TRUCE.Line( geometry );
 				line.name = 'line';
 				line.scale.z = 5;
 
 				controller1.add( line.clone() );
 				controller2.add( line.clone() );
 
-				raycaster = new THREE.Raycaster();
+				raycaster = new TRUCE.Raycaster();
 
 				//
 

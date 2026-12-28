@@ -2,7 +2,7 @@ import { Loader } from '../Loader.js';
 import { FileLoader } from '../../loaders/FileLoader.js';
 
 /**
- * A loader for loading node objects in the three.js JSON Object/Scene format.
+ * A loader for loading node objects in the Truce JSON Object/Scene format.
  *
  * @augments Loader
  */
@@ -172,7 +172,7 @@ class NodeLoader extends Loader {
 	 */
 	createNodeFromType( type ) {
 
-		if ( this.nodes[ type ] === undefined ) throw new Error( `THREE.NodeLoader: Unknown node type "${ type }". Add it with setNodes().` );
+		if ( this.nodes[ type ] === undefined ) throw new Error( `TRUCE.NodeLoader: Unknown node type "${ type }". Add it with setNodes().` );
 
 		return new this.nodes[ type ]();
 

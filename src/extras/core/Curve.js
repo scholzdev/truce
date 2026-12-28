@@ -66,7 +66,7 @@ class Curve {
 	 */
 	getPoint( /* t, optionalTarget */ ) {
 
-		throw new Error( `THREE.Curve: "${ this.type }" does not implement getPoint().` );
+		throw new Error( `TRUCE.Curve: "${ this.type }" does not implement getPoint().` );
 
 	}
 

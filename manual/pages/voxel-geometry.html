@@ -3,9 +3,7 @@
     <title>Voxel(Minecraft Like) Geometry</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Voxel(Minecraft Like) Geometry">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Voxel(Minecraft Like) Geometry">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -53,8 +51,8 @@ sine waves like this</p>
 </pre>
 <p>I then walked through all the cells and if they were not
 0 I created a mesh with a cube.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshPhongMaterial({color: 'green'});
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const geometry = new TRUCE.BoxGeometry(1, 1, 1);
+const material = new TRUCE.MeshPhongMaterial({color: 'green'});
 
 for (let y = 0; y &lt; cellSize; ++y) {
   for (let z = 0; z &lt; cellSize; ++z) {
@@ -63,7 +61,7 @@ for (let y = 0; y &lt; cellSize; ++y) {
                      z * cellSize +
                      x;
       const block = cell[offset];
-      const mesh = new THREE.Mesh(geometry, material);
+      const mesh = new TRUCE.Mesh(geometry, material);
       mesh.position.set(x, y, z);
       scene.add(mesh);
     }
@@ -72,9 +70,9 @@ for (let y = 0; y &lt; cellSize; ++y) {
 </pre>
 <p>The rest of the code is based on the example from
 <a href="rendering-on-demand.html">the article on rendering on demand</a>.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/voxel-geometry-separate-cubes.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/voxel-geometry-separate-cubes.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/voxel-geometry-separate-cubes.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/voxel-geometry-separate-cubes.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -341,9 +339,9 @@ the <code class="notranslate" translate="no">getVoxel</code> function. Let's sta
 +      return 0;
 +    }
 +    const {cellSize} = this;
-+    const voxelX = THREE.MathUtils.euclideanModulo(x, cellSize) | 0;
-+    const voxelY = THREE.MathUtils.euclideanModulo(y, cellSize) | 0;
-+    const voxelZ = THREE.MathUtils.euclideanModulo(z, cellSize) | 0;
++    const voxelX = TRUCE.MathUtils.euclideanModulo(x, cellSize) | 0;
++    const voxelY = TRUCE.MathUtils.euclideanModulo(y, cellSize) | 0;
++    const voxelZ = TRUCE.MathUtils.euclideanModulo(z, cellSize) | 0;
 +    const voxelOffset = voxelY * cellSize * cellSize +
 +                        voxelZ * cellSize +
 +                        voxelX;
@@ -377,9 +375,9 @@ so we can set some data.</p>
 +      return;  // TODO: add a new cell?
 +    }
 +    const {cellSize} = this;
-+    const voxelX = THREE.MathUtils.euclideanModulo(x, cellSize) | 0;
-+    const voxelY = THREE.MathUtils.euclideanModulo(y, cellSize) | 0;
-+    const voxelZ = THREE.MathUtils.euclideanModulo(z, cellSize) | 0;
++    const voxelX = TRUCE.MathUtils.euclideanModulo(x, cellSize) | 0;
++    const voxelY = TRUCE.MathUtils.euclideanModulo(y, cellSize) | 0;
++    const voxelZ = TRUCE.MathUtils.euclideanModulo(z, cellSize) | 0;
 +    const voxelOffset = voxelY * cellSize * cellSize +
 +                        voxelZ * cellSize +
 +                        voxelX;
@@ -391,9 +389,9 @@ so we can set some data.</p>
       return 0;
     }
     const {cellSize} = this;
-    const voxelX = THREE.MathUtils.euclideanModulo(x, cellSize) | 0;
-    const voxelY = THREE.MathUtils.euclideanModulo(y, cellSize) | 0;
-    const voxelZ = THREE.MathUtils.euclideanModulo(z, cellSize) | 0;
+    const voxelX = TRUCE.MathUtils.euclideanModulo(x, cellSize) | 0;
+    const voxelY = TRUCE.MathUtils.euclideanModulo(y, cellSize) | 0;
+    const voxelZ = TRUCE.MathUtils.euclideanModulo(z, cellSize) | 0;
     const voxelOffset = voxelY * cellSize * cellSize +
                         voxelZ * cellSize +
                         voxelX;
@@ -423,9 +421,9 @@ so we can set some data.</p>
   }
 +  computeVoxelOffset(x, y, z) {
 +    const {cellSize, cellSliceSize} = this;
-+    const voxelX = THREE.MathUtils.euclideanModulo(x, cellSize) | 0;
-+    const voxelY = THREE.MathUtils.euclideanModulo(y, cellSize) | 0;
-+    const voxelZ = THREE.MathUtils.euclideanModulo(z, cellSize) | 0;
++    const voxelX = TRUCE.MathUtils.euclideanModulo(x, cellSize) | 0;
++    const voxelY = TRUCE.MathUtils.euclideanModulo(y, cellSize) | 0;
++    const voxelZ = TRUCE.MathUtils.euclideanModulo(z, cellSize) | 0;
 +    return voxelY * cellSliceSize +
 +           voxelZ * cellSize +
 +           voxelX;
@@ -436,9 +434,9 @@ so we can set some data.</p>
       return;  // TODO: add a new cell?
     }
 -    const {cellSize} = this;
--    const voxelX = THREE.MathUtils.euclideanModulo(x, cellSize) | 0;
--    const voxelY = THREE.MathUtils.euclideanModulo(y, cellSize) | 0;
--    const voxelZ = THREE.MathUtils.euclideanModulo(z, cellSize) | 0;
+-    const voxelX = TRUCE.MathUtils.euclideanModulo(x, cellSize) | 0;
+-    const voxelY = TRUCE.MathUtils.euclideanModulo(y, cellSize) | 0;
+-    const voxelZ = TRUCE.MathUtils.euclideanModulo(z, cellSize) | 0;
 -    const voxelOffset = voxelY * cellSize * cellSize +
 -                        voxelZ * cellSize +
 -                        voxelX;
@@ -451,9 +449,9 @@ so we can set some data.</p>
       return 0;
     }
 -    const {cellSize} = this;
--    const voxelX = THREE.MathUtils.euclideanModulo(x, cellSize) | 0;
--    const voxelY = THREE.MathUtils.euclideanModulo(y, cellSize) | 0;
--    const voxelZ = THREE.MathUtils.euclideanModulo(z, cellSize) | 0;
+-    const voxelX = TRUCE.MathUtils.euclideanModulo(x, cellSize) | 0;
+-    const voxelY = TRUCE.MathUtils.euclideanModulo(y, cellSize) | 0;
+-    const voxelZ = TRUCE.MathUtils.euclideanModulo(z, cellSize) | 0;
 -    const voxelOffset = voxelY * cellSize * cellSize +
 -                        voxelZ * cellSize +
 -                        voxelX;
@@ -484,25 +482,25 @@ for (let y = 0; y &lt; cellSize; ++y) {
 <p>and some code to actually generate geometry like we covered in
 <a href="custom-buffergeometry.html">the article on custom BufferGeometry</a>.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const {positions, normals, indices} = world.generateGeometryDataForCell(0, 0, 0);
-const geometry = new THREE.BufferGeometry();
-const material = new THREE.MeshLambertMaterial({color: 'green'});
+const geometry = new TRUCE.BufferGeometry();
+const material = new TRUCE.MeshLambertMaterial({color: 'green'});
 
 const positionNumComponents = 3;
 const normalNumComponents = 3;
 geometry.setAttribute(
     'position',
-    new THREE.BufferAttribute(new Float32Array(positions), positionNumComponents));
+    new TRUCE.BufferAttribute(new Float32Array(positions), positionNumComponents));
 geometry.setAttribute(
     'normal',
-    new THREE.BufferAttribute(new Float32Array(normals), normalNumComponents));
+    new TRUCE.BufferAttribute(new Float32Array(normals), normalNumComponents));
 geometry.setIndex(indices);
-const mesh = new THREE.Mesh(geometry, material);
+const mesh = new TRUCE.Mesh(geometry, material);
 scene.add(mesh);
 </pre>
 <p>let's try it</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/voxel-geometry-culled-faces.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/voxel-geometry-culled-faces.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/voxel-geometry-culled-faces.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/voxel-geometry-culled-faces.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -511,7 +509,7 @@ scene.add(mesh);
 of <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC-BY-NC-SA</a> licensed minecraft textures
 by <a href="https://www.minecraftforum.net/members/Joshtimus">Joshtimus</a>.
 I picked a few at random and built this <a href="https://www.google.com/search?q=texture+atlas">texture atlas</a>.</p>
-<div class="threejs_center"><img class="checkerboard" src="../examples/resources/images/minecraft/flourish-cc-by-nc-sa.png" style="width: 512px; image-rendering: pixelated;"></div>
+<div class="truce_center"><img class="checkerboard" src="../examples/resources/images/minecraft/flourish-cc-by-nc-sa.png" style="width: 512px; image-rendering: pixelated;"></div>
 
 <p>To make things simple they are arranged a voxel type per column
 where the top row is the side of a voxel. The 2nd row is
@@ -683,11 +681,11 @@ of the texture.</p>
 }
 </pre>
 <p>We then need to <a href="textures.html">load the texture</a></p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const loader = new THREE.TextureLoader();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const loader = new TRUCE.TextureLoader();
 const texture = loader.load('resources/images/minecraft/flourish-cc-by-nc-sa.png', render);
-texture.magFilter = THREE.NearestFilter;
-texture.minFilter = THREE.NearestFilter;
-texture.colorSpace = THREE.SRGBColorSpace;
+texture.magFilter = TRUCE.NearestFilter;
+texture.minFilter = TRUCE.NearestFilter;
+texture.colorSpace = TRUCE.SRGBColorSpace;
 </pre>
 <p>and pass the settings to the <code class="notranslate" translate="no">VoxelWorld</code> class</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const tileSize = 16;
@@ -705,11 +703,11 @@ texture.colorSpace = THREE.SRGBColorSpace;
 and the texture when we make the material</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">-const {positions, normals, indices} = world.generateGeometryDataForCell(0, 0, 0);
 +const {positions, normals, uvs, indices} = world.generateGeometryDataForCell(0, 0, 0);
-const geometry = new THREE.BufferGeometry();
--const material = new THREE.MeshLambertMaterial({color: 'green'});
-+const material = new THREE.MeshLambertMaterial({
+const geometry = new TRUCE.BufferGeometry();
+-const material = new TRUCE.MeshLambertMaterial({color: 'green'});
++const material = new TRUCE.MeshLambertMaterial({
 +  map: texture,
-+  side: THREE.DoubleSide,
++  side: TRUCE.DoubleSide,
 +  alphaTest: 0.1,
 +  transparent: true,
 +});
@@ -719,15 +717,15 @@ const normalNumComponents = 3;
 +const uvNumComponents = 2;
 geometry.setAttribute(
     'position',
-    new THREE.BufferAttribute(new Float32Array(positions), positionNumComponents));
+    new TRUCE.BufferAttribute(new Float32Array(positions), positionNumComponents));
 geometry.setAttribute(
     'normal',
-    new THREE.BufferAttribute(new Float32Array(normals), normalNumComponents));
+    new TRUCE.BufferAttribute(new Float32Array(normals), normalNumComponents));
 +geometry.setAttribute(
 +    'uv',
-+    new THREE.BufferAttribute(new Float32Array(uvs), uvNumComponents));
++    new TRUCE.BufferAttribute(new Float32Array(uvs), uvNumComponents));
 geometry.setIndex(indices);
-const mesh = new THREE.Mesh(geometry, material);
+const mesh = new TRUCE.Mesh(geometry, material);
 scene.add(mesh);
 </pre>
 <p>One last thing, we actually need to set some voxels
@@ -749,9 +747,9 @@ to use different textures.</p>
 +}
 </pre>
 <p>and with that we get textures!</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/voxel-geometry-culled-faces-with-textures.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/voxel-geometry-culled-faces-with-textures.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/voxel-geometry-culled-faces-with-textures.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/voxel-geometry-culled-faces-with-textures.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -928,8 +926,8 @@ function placeVoxel(event) {
   const x = (pos.x / canvas.width ) *  2 - 1;
   const y = (pos.y / canvas.height) * -2 + 1;  // note we flip Y
 
-  const start = new THREE.Vector3();
-  const end = new THREE.Vector3();
+  const start = new TRUCE.Vector3();
+  const end = new TRUCE.Vector3();
   start.setFromMatrixPosition(camera.matrixWorld);
   end.set(x, y, 1).unproject(camera);
 
@@ -993,7 +991,7 @@ the right 10 you'll have moved 20 units. In that case the user likely
 was just rotating the model back and forth and does not want to
 place a block. I didn't do any testing to see if <code class="notranslate" translate="no">5</code> is a good range or not. </p>
 <p>In the code we call <code class="notranslate" translate="no">world.setVoxel</code> to set a voxel and
-then <code class="notranslate" translate="no">updateVoxelGeometry</code> to update the three.js geometry
+then <code class="notranslate" translate="no">updateVoxelGeometry</code> to update the Truce geometry
 based on what's changed.</p>
 <p>Let's make that now. If the user clicks a
 voxel on the edge of a cell then the geometry for the voxel
@@ -1024,7 +1022,7 @@ function updateVoxelGeometry(x, y, z) {
 }
 </pre>
 <p>I thought about checking for adjacent cells like </p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const voxelX = THREE.MathUtils.euclideanModulo(x, cellSize) | 0;
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const voxelX = TRUCE.MathUtils.euclideanModulo(x, cellSize) | 0;
 if (voxelX === 0) {
   // update cell to the left
 } else if (voxelX === cellSize - 1) {
@@ -1047,20 +1045,20 @@ function updateCellGeometry(x, y, z) {
   const cellZ = Math.floor(z / cellSize);
   const cellId = world.computeCellId(x, y, z);
   let mesh = cellIdToMesh[cellId];
-  const geometry = mesh ? mesh.geometry : new THREE.BufferGeometry();
+  const geometry = mesh ? mesh.geometry : new TRUCE.BufferGeometry();
 
   const {positions, normals, uvs, indices} = world.generateGeometryDataForCell(cellX, cellY, cellZ);
   const positionNumComponents = 3;
-  geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions), positionNumComponents));
+  geometry.setAttribute('position', new TRUCE.BufferAttribute(new Float32Array(positions), positionNumComponents));
   const normalNumComponents = 3;
-  geometry.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(normals), normalNumComponents));
+  geometry.setAttribute('normal', new TRUCE.BufferAttribute(new Float32Array(normals), normalNumComponents));
   const uvNumComponents = 2;
-  geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uvs), uvNumComponents));
+  geometry.setAttribute('uv', new TRUCE.BufferAttribute(new Float32Array(uvs), uvNumComponents));
   geometry.setIndex(indices);
   geometry.computeBoundingSphere();
 
   if (!mesh) {
-    mesh = new THREE.Mesh(geometry, material);
+    mesh = new TRUCE.Mesh(geometry, material);
     mesh.name = cellId;
     cellIdToMesh[cellId] = mesh;
     scene.add(mesh);
@@ -1072,9 +1070,9 @@ function updateCellGeometry(x, y, z) {
 we ask for a cell that doesn't exist a new <a href="/docs/#api/en/objects/Mesh"><code class="notranslate" translate="no">Mesh</code></a> is made
 and added to the correct place in world space.
 At the end we update the attributes and indices with the new data.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/voxel-geometry-culled-faces-ui.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/voxel-geometry-culled-faces-ui.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/voxel-geometry-culled-faces-ui.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/voxel-geometry-culled-faces-ui.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -1113,11 +1111,11 @@ voxel whether it's a cube or some other geometry. If it's
 not a cube the neighbor check when generating the geometry
 would also need to change. A flower voxel next to another
 voxel should not remove the faces between them.</p>
-<p>If you want to make some minecraft like thing using three.js
+<p>If you want to make some minecraft like thing using Truce
 I hope this has given you some ideas where to start and how
 to generate some what efficient geometry.</p>
 <p><canvas id="c"></canvas></p>
-<script type="module" src="../resources/threejs-voxel-geometry.js"></script>
+<script type="module" src="../resources/truce-voxel-geometry.js"></script>
 
 
         </div>

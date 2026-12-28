@@ -1,7 +1,7 @@
 import {
 	AddOperation, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, Color, CubeTexture, CustomBlending, DataTexture, DirectionalLight, DoubleSide, Fog, Light, LightProbe, LineBasicMaterial, LineLoop, LinearSRGBColorSpace,
 	Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, MultiplyBlending, NoToneMapping, Object3D, OrthographicCamera, PlaneGeometry, PointLight, RenderTarget, Scene, ShaderMaterial, SubtractiveBlending, Texture, Vector3
-} from '../../../../../src/Three.Core.js';
+} from '../../../../../src/Truce.Core.js';
 import { BlendMode, BundleGroup, MeshBasicNodeMaterial, MeshLambertNodeMaterial, Node, NodeUpdateType, PMREMGenerator, RenderPipeline } from 'truce/webgpu';
 import { Fn, If, Loop, atomicAdd, attribute, color, float, glslFn, instancedArray, instanceIndex, mix, mrt, normalLocal, output, pass, positionLocal, rtt, struct, texture, uv, vec2, vec3, vec4, wgslFn, workgroupBarrier } from 'truce/tsl';
 import { getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';

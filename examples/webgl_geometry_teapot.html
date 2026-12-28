@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - teapot buffer geometry</title>
+		<title>Truce webgl - teapot buffer geometry</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - teapot buffer geometry">
+		<meta property="og:title" content="Truce webgl - teapot buffer geometry">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_geometry_teapot.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_geometry_teapot.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - the Utah Teapot<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - the Utah Teapot<br />
 			from <a href="https://www.udacity.com/course/interactive-3d-graphics--cs291" target="_blank" rel="noopener">Udacity Interactive 3D Graphics</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
@@ -63,17 +61,17 @@
 				const canvasHeight = window.innerHeight;
 
 				// CAMERA
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 80000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 80000 );
 				camera.position.set( - 600, 550, 1300 );
 
 				// LIGHTS
-				ambientLight = new THREE.AmbientLight( 0x7c7c7c, 2.0 );
+				ambientLight = new TRUCE.AmbientLight( 0x7c7c7c, 2.0 );
 
-				light = new THREE.DirectionalLight( 0xFFFFFF, 2.0 );
+				light = new TRUCE.DirectionalLight( 0xFFFFFF, 2.0 );
 				light.position.set( 0.32, 0.39, 0.7 );
 
 				// RENDERER
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( canvasWidth, canvasHeight );
 				container.appendChild( renderer.domElement );
@@ -86,27 +84,27 @@
 				cameraControls.addEventListener( 'change', render );
 
 				// TEXTURE MAP
-				const textureMap = new THREE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
-				textureMap.wrapS = textureMap.wrapT = THREE.RepeatWrapping;
+				const textureMap = new TRUCE.TextureLoader().load( 'textures/uv_grid_opengl.jpg' );
+				textureMap.wrapS = textureMap.wrapT = TRUCE.RepeatWrapping;
 				textureMap.anisotropy = 16;
-				textureMap.colorSpace = THREE.SRGBColorSpace;
+				textureMap.colorSpace = TRUCE.SRGBColorSpace;
 
 				// REFLECTION MAP
 				const path = 'textures/cube/pisa/';
 				const urls = [ 'px.png', 'nx.png', 'py.png', 'ny.png', 'pz.png', 'nz.png' ];
 
-				textureCube = new THREE.CubeTextureLoader().setPath( path ).load( urls );
+				textureCube = new TRUCE.CubeTextureLoader().setPath( path ).load( urls );
 
-				materials[ 'wireframe' ] = new THREE.MeshBasicMaterial( { wireframe: true } );
-				materials[ 'flat' ] = new THREE.MeshPhongMaterial( { specular: 0x000000, flatShading: true, side: THREE.DoubleSide } );
-				materials[ 'smooth' ] = new THREE.MeshLambertMaterial( { side: THREE.DoubleSide } );
-				materials[ 'glossy' ] = new THREE.MeshPhongMaterial( { color: 0xc0c0c0, specular: 0x404040, shininess: 300, side: THREE.DoubleSide } );
-				materials[ 'textured' ] = new THREE.MeshPhongMaterial( { map: textureMap, side: THREE.DoubleSide } );
-				materials[ 'reflective' ] = new THREE.MeshPhongMaterial( { envMap: textureCube, side: THREE.DoubleSide } );
+				materials[ 'wireframe' ] = new TRUCE.MeshBasicMaterial( { wireframe: true } );
+				materials[ 'flat' ] = new TRUCE.MeshPhongMaterial( { specular: 0x000000, flatShading: true, side: TRUCE.DoubleSide } );
+				materials[ 'smooth' ] = new TRUCE.MeshLambertMaterial( { side: TRUCE.DoubleSide } );
+				materials[ 'glossy' ] = new TRUCE.MeshPhongMaterial( { color: 0xc0c0c0, specular: 0x404040, shininess: 300, side: TRUCE.DoubleSide } );
+				materials[ 'textured' ] = new TRUCE.MeshPhongMaterial( { map: textureMap, side: TRUCE.DoubleSide } );
+				materials[ 'reflective' ] = new TRUCE.MeshPhongMaterial( { envMap: textureCube, side: TRUCE.DoubleSide } );
 
 				// scene itself
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xAAAAAA );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xAAAAAA );
 
 				scene.add( ambientLight );
 				scene.add( light );
@@ -213,7 +211,7 @@
 					effectController.fitLid,
 					! effectController.nonblinn );
 
-				teapot = new THREE.Mesh( geometry, materials[ shading ] );
+				teapot = new TRUCE.Mesh( geometry, materials[ shading ] );
 
 				scene.add( teapot );
 

@@ -18,8 +18,8 @@ const _color2 = /*@__PURE__*/ new Color();
  * it's necessary to call the `update()` method of the respective helper.
  *
  * ```js
- * const light = new THREE.HemisphereLight( 0xffffbb, 0x080820, 1 );
- * const helper = new THREE.HemisphereLightHelper( light, 5 );
+ * const light = new TRUCE.HemisphereLight( 0xffffbb, 0x080820, 1 );
+ * const helper = new TRUCE.HemisphereLightHelper( light, 5 );
  * scene.add( helper );
  * ```
  *

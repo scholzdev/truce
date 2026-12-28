@@ -314,7 +314,7 @@ function compactDirtyVertices( vertices, vertexCount ) {
  * attributes may be replaced as capacity changes; do not cache them. Use
  * {@link Sculptor#getGeometry} for a compact copy for export or geometry processing.
  *
- * @three_import import { Sculptor } from 'truce/addons/misc/Sculptor.js';
+ * @truce_import import { Sculptor } from 'truce/addons/misc/Sculptor.js';
  */
 class Sculptor extends EventDispatcher {
 

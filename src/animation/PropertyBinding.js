@@ -213,7 +213,7 @@ class PropertyBinding {
 
 		if ( matches === null ) {
 
-			throw new Error( 'THREE.PropertyBinding: Cannot parse trackName: ' + trackName );
+			throw new Error( 'TRUCE.PropertyBinding: Cannot parse trackName: ' + trackName );
 
 		}
 
@@ -247,7 +247,7 @@ class PropertyBinding {
 
 		if ( results.propertyName === null || results.propertyName.length === 0 ) {
 
-			throw new Error( 'THREE.PropertyBinding: can not parse propertyName from trackName: ' + trackName );
+			throw new Error( 'TRUCE.PropertyBinding: can not parse propertyName from trackName: ' + trackName );
 
 		}
 
@@ -512,7 +512,7 @@ class PropertyBinding {
 
 		}
 
-		const createError = ( reason ) => new Error( `THREE.PropertyBinding: The track "${ this.path }" can't be played, because ${ reason }.` );
+		const createError = ( reason ) => new Error( `TRUCE.PropertyBinding: The track "${ this.path }" can't be played, because ${ reason }.` );
 
 		// ensure there is a value node
 		if ( ! targetObject ) {

@@ -19,7 +19,7 @@ const _viewport = new Vector4();
  * import the class from `lines/webgpu/Wireframe.js`.
  *
  * ```js
- * const geometry = new THREE.IcosahedronGeometry();
+ * const geometry = new TRUCE.IcosahedronGeometry();
  * const wireframeGeometry = new WireframeGeometry2( geo );
  *
  * const wireframe = new Wireframe( wireframeGeometry, material );
@@ -27,7 +27,7 @@ const _viewport = new Vector4();
  * ```
  *
  * @augments Mesh
- * @three_import import { Wireframe } from 'truce/addons/lines/Wireframe.js';
+ * @truce_import import { Wireframe } from 'truce/addons/lines/Wireframe.js';
  */
 class Wireframe extends Mesh {
 

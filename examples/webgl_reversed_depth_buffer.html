@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - reverse depth buffer</title>
+		<title>Truce webgl - reverse depth buffer</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - reverse depth buffer">
+		<meta property="og:title" content="Truce webgl - reverse depth buffer">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_reversed_depth_buffer.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_reversed_depth_buffer.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -86,7 +84,7 @@
 		</div>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - reverse depth buffer<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - reverse depth buffer<br/>
 		</div>
 
 		<div id="info_note">
@@ -96,7 +94,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -104,7 +102,7 @@
 
 		<script type="module">
 			// https://webgpu.github.io/webgpu-samples/?sample=reversedZ
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
@@ -116,9 +114,9 @@
 			let normalComposer, logarithmicComposer, reverseComposer;
 			const meshes = [];
 
-			const renderTarget = new THREE.WebGLRenderTarget();
-			renderTarget.depthTexture = new THREE.DepthTexture();
-			renderTarget.depthTexture.type = THREE.FloatType;
+			const renderTarget = new TRUCE.WebGLRenderTarget();
+			renderTarget.depthTexture = new TRUCE.DepthTexture();
+			renderTarget.depthTexture.type = TRUCE.FloatType;
 
 			init();
 			animate();
@@ -130,12 +128,12 @@
 				stats = new Stats();
 				container.appendChild( stats.dom );
 
-				camera = new THREE.PerspectiveCamera( 72, 0.33 * window.innerWidth / window.innerHeight, 5, 9999 );
+				camera = new TRUCE.PerspectiveCamera( 72, 0.33 * window.innerWidth / window.innerHeight, 5, 9999 );
 				camera.position.z = 12;
 
 				reversedCamera = camera.clone();
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				const xCount = 1;
 				const yCount = 5;
@@ -176,15 +174,15 @@
 					0, 1, 0,
 				] );
 
-				const geometry = new THREE.BufferGeometry();
-				geometry.setAttribute( 'position', new THREE.BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'color', new THREE.BufferAttribute( colors, 3 ) );
+				const geometry = new TRUCE.BufferGeometry();
+				geometry.setAttribute( 'position', new TRUCE.BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'color', new TRUCE.BufferAttribute( colors, 3 ) );
 
-				const material = new THREE.MeshBasicMaterial( { vertexColors: true } );
+				const material = new TRUCE.MeshBasicMaterial( { vertexColors: true } );
 
 				for ( let i = 0; i < numInstances; i ++ ) {
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					meshes.push( mesh );
 					scene.add( mesh );
 
@@ -213,7 +211,7 @@
 				}
 
 				const normalContainer = document.getElementById( 'container_normal' );
-				normalRenderer = new THREE.WebGLRenderer();
+				normalRenderer = new TRUCE.WebGLRenderer();
 				normalRenderer.setPixelRatio( window.devicePixelRatio );
 				normalRenderer.setSize( 0.33 * window.innerWidth, window.innerHeight );
 				normalRenderer.domElement.style.position = 'relative';
@@ -224,7 +222,7 @@
 				normalComposer.addPass( new OutputPass() );
 
 				const logarithmicContainer = document.getElementById( 'container_logarithmic' );
-				logarithmicRenderer = new THREE.WebGLRenderer( { logarithmicDepthBuffer: true } );
+				logarithmicRenderer = new TRUCE.WebGLRenderer( { logarithmicDepthBuffer: true } );
 				logarithmicRenderer.setPixelRatio( window.devicePixelRatio );
 				logarithmicRenderer.setSize( 0.33 * window.innerWidth, window.innerHeight );
 				logarithmicRenderer.domElement.style.position = 'relative';
@@ -235,7 +233,7 @@
 				logarithmicComposer.addPass( new OutputPass() );
 
 				const reverseContainer = document.getElementById( 'container_reverse' );
-				reverseRenderer = new THREE.WebGLRenderer( { reversedDepthBuffer: true } );
+				reverseRenderer = new TRUCE.WebGLRenderer( { reversedDepthBuffer: true } );
 				reverseRenderer.setPixelRatio( window.devicePixelRatio );
 				reverseRenderer.setSize( 0.33 * window.innerWidth, window.innerHeight );
 				reverseRenderer.domElement.style.position = 'relative';
@@ -258,8 +256,8 @@
 
 				for ( let i = 0; i < meshes.length; i ++ ) {
 
-					const angle = THREE.MathUtils.degToRad( 30 );
-					const axis = new THREE.Vector3( Math.sin( now ), Math.cos( now ), 0 );
+					const angle = TRUCE.MathUtils.degToRad( 30 );
+					const axis = new TRUCE.Vector3( Math.sin( now ), Math.cos( now ), 0 );
 					meshes[ i ].quaternion.setFromAxisAngle( axis, angle );
 
 				}

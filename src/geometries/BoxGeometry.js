@@ -8,9 +8,9 @@ import { Vector3 } from '../math/Vector3.js';
  * of the axes.
  *
  * ```js
- * const geometry = new THREE.BoxGeometry( 1, 1, 1 );
- * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
- * const cube = new THREE.Mesh( geometry, material );
+ * const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+ * const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const cube = new TRUCE.Mesh( geometry, material );
  * scene.add( cube );
  * ```
  *

@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 
@@ -57,7 +57,7 @@ function GeometryParametersPanel( editor, object ) {
 	// thetaStart
 
 	const thetaStartRow = new UIRow();
-	const thetaStart = new UINumber( parameters.thetaStart * THREE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
+	const thetaStart = new UINumber( parameters.thetaStart * TRUCE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
 
 	thetaStartRow.add( new UIText( strings.getKey( 'sidebar/geometry/ring_geometry/thetastart' ) ).setClass( 'Label' ) );
 	thetaStartRow.add( thetaStart );
@@ -67,7 +67,7 @@ function GeometryParametersPanel( editor, object ) {
 	// thetaLength
 
 	const thetaLengthRow = new UIRow();
-	const thetaLength = new UINumber( parameters.thetaLength * THREE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
+	const thetaLength = new UINumber( parameters.thetaLength * TRUCE.MathUtils.RAD2DEG ).setUnit( '°' ).setStep( 10 ).onChange( update );
 
 	thetaLengthRow.add( new UIText( strings.getKey( 'sidebar/geometry/ring_geometry/thetalength' ) ).setClass( 'Label' ) );
 	thetaLengthRow.add( thetaLength );
@@ -84,8 +84,8 @@ function GeometryParametersPanel( editor, object ) {
 		outerRadius.setValue( parameters.outerRadius );
 		thetaSegments.setValue( parameters.thetaSegments );
 		phiSegments.setValue( parameters.phiSegments );
-		thetaStart.setValue( parameters.thetaStart * THREE.MathUtils.RAD2DEG );
-		thetaLength.setValue( parameters.thetaLength * THREE.MathUtils.RAD2DEG );
+		thetaStart.setValue( parameters.thetaStart * TRUCE.MathUtils.RAD2DEG );
+		thetaLength.setValue( parameters.thetaLength * TRUCE.MathUtils.RAD2DEG );
 
 	}
 
@@ -103,13 +103,13 @@ function GeometryParametersPanel( editor, object ) {
 
 	function update() {
 
-		editor.execute( new SetGeometryCommand( editor, object, new THREE.RingGeometry(
+		editor.execute( new SetGeometryCommand( editor, object, new TRUCE.RingGeometry(
 			innerRadius.getValue(),
 			outerRadius.getValue(),
 			thetaSegments.getValue(),
 			phiSegments.getValue(),
-			thetaStart.getValue() * THREE.MathUtils.DEG2RAD,
-			thetaLength.getValue() * THREE.MathUtils.DEG2RAD
+			thetaStart.getValue() * TRUCE.MathUtils.DEG2RAD,
+			thetaLength.getValue() * TRUCE.MathUtils.DEG2RAD
 		) ) );
 
 	}

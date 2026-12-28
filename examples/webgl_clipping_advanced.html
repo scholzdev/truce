@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - clipping planes - advanced</title>
+		<title>Truce webgl - clipping planes - advanced</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - clipping planes - advanced">
+		<meta property="og:title" content="Truce webgl - clipping planes - advanced">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_clipping_advanced.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_clipping_advanced.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -22,7 +20,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
@@ -43,7 +41,7 @@
 						b = vertices[ indices[ j + 1 ] ],
 						c = vertices[ indices[ j + 2 ] ];
 
-					result[ i ] = new THREE.Plane().
+					result[ i ] = new TRUCE.Plane().
 						setFromCoplanarPoints( a, b, c );
 
 				}
@@ -59,7 +57,7 @@
 				const result = new Array( n );
 
 				for ( let i = 0; i !== n; ++ i )
-					result[ i ] = new THREE.Plane();
+					result[ i ] = new TRUCE.Plane();
 
 				return result;
 
@@ -99,14 +97,14 @@
 				// creates a matrix that aligns X/Y to a given plane
 
 				// temporaries:
-				const xAxis = new THREE.Vector3(),
-					yAxis = new THREE.Vector3(),
-					trans = new THREE.Vector3();
+				const xAxis = new TRUCE.Vector3(),
+					yAxis = new TRUCE.Vector3(),
+					trans = new TRUCE.Vector3();
 
 				return function planeToMatrix( plane ) {
 
 					const zAxis = plane.normal,
-						matrix = new THREE.Matrix4();
+						matrix = new TRUCE.Matrix4();
 
 					// Hughes & Moeller '99
 					// "Building an Orthonormal Basis from a Unit Vector."
@@ -138,10 +136,10 @@
 			// A regular tetrahedron for the clipping volume:
 
 			const Vertices = [
-					new THREE.Vector3( + 1, 0, + Math.SQRT1_2 ),
-					new THREE.Vector3( - 1, 0, + Math.SQRT1_2 ),
-					new THREE.Vector3( 0, + 1, - Math.SQRT1_2 ),
-					new THREE.Vector3( 0, - 1, - Math.SQRT1_2 )
+					new TRUCE.Vector3( + 1, 0, + Math.SQRT1_2 ),
+					new TRUCE.Vector3( - 1, 0, + Math.SQRT1_2 ),
+					new TRUCE.Vector3( 0, + 1, - Math.SQRT1_2 ),
+					new TRUCE.Vector3( 0, - 1, - Math.SQRT1_2 )
 				],
 
 				Indices = [
@@ -164,18 +162,18 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera(
+				camera = new TRUCE.PerspectiveCamera(
 					36, window.innerWidth / window.innerHeight, 0.25, 16 );
 
 				camera.position.set( 0, 1.5, 3 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				// Lights
 
-				scene.add( new THREE.AmbientLight( 0xffffff ) );
+				scene.add( new TRUCE.AmbientLight( 0xffffff ) );
 
-				const spotLight = new THREE.SpotLight( 0xffffff, 60 );
+				const spotLight = new TRUCE.SpotLight( 0xffffff, 60 );
 				spotLight.angle = Math.PI / 5;
 				spotLight.penumbra = 0.2;
 				spotLight.position.set( 2, 3, 3 );
@@ -186,7 +184,7 @@
 				spotLight.shadow.mapSize.height = 1024;
 				scene.add( spotLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 1.5 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 1.5 );
 				dirLight.position.set( 0, 2, 0 );
 				dirLight.castShadow = true;
 				dirLight.shadow.camera.near = 1;
@@ -203,22 +201,22 @@
 
 				// Geometry
 
-				clipMaterial = new THREE.MeshPhongMaterial( {
+				clipMaterial = new TRUCE.MeshPhongMaterial( {
 					color: 0xee0a10,
 					shininess: 100,
-					side: THREE.DoubleSide,
+					side: TRUCE.DoubleSide,
 					// Clipping setup:
 					clippingPlanes: createPlanes( Planes.length ),
 					clipShadows: true
 				} );
 
 				const count = 5 * 5 * 5;
-				const geometry = new THREE.BoxGeometry( 0.18, 0.18, 0.18 );
-				object = new THREE.InstancedMesh( geometry, clipMaterial, count );
+				const geometry = new TRUCE.BoxGeometry( 0.18, 0.18, 0.18 );
+				object = new TRUCE.InstancedMesh( geometry, clipMaterial, count );
 				object.castShadow = true;
 
 				let i = 0;
-				const matrix = new THREE.Matrix4();
+				const matrix = new TRUCE.Matrix4();
 
 				for ( let z = - 2; z <= 2; ++ z )
 					for ( let y = - 2; y <= 2; ++ y )
@@ -232,18 +230,18 @@
 				scene.add( object );
 
 
-				const planeGeometry = new THREE.PlaneGeometry( 3, 3, 1, 1 ),
+				const planeGeometry = new TRUCE.PlaneGeometry( 3, 3, 1, 1 ),
 
-					color = new THREE.Color();
+					color = new TRUCE.Color();
 
-				volumeVisualization = new THREE.Group();
+				volumeVisualization = new TRUCE.Group();
 				volumeVisualization.visible = false;
 
 				for ( let i = 0, n = Planes.length; i !== n; ++ i ) {
 
-					const material = new THREE.MeshBasicMaterial( {
+					const material = new TRUCE.MeshBasicMaterial( {
 						color: color.setHSL( i / n, 0.5, 0.5 ).getHex(),
-						side: THREE.DoubleSide,
+						side: TRUCE.DoubleSide,
 
 						opacity: 0.2,
 						transparent: true,
@@ -262,7 +260,7 @@
 
 					} );
 
-					const mesh = new THREE.Mesh( planeGeometry, material );
+					const mesh = new TRUCE.Mesh( planeGeometry, material );
 					mesh.matrixAutoUpdate = false;
 
 					volumeVisualization.add( mesh );
@@ -272,8 +270,8 @@
 				scene.add( volumeVisualization );
 
 
-				const ground = new THREE.Mesh( planeGeometry,
-					new THREE.MeshPhongMaterial( {
+				const ground = new TRUCE.Mesh( planeGeometry,
+					new TRUCE.MeshPhongMaterial( {
 						color: 0xa0adaf, shininess: 10 } ) );
 				ground.rotation.x = - Math.PI / 2;
 				ground.scale.multiplyScalar( 3 );
@@ -284,7 +282,7 @@
 
 				const container = document.body;
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -397,8 +395,8 @@
 
 			}
 
-			const transform = new THREE.Matrix4(),
-				tmpMatrix = new THREE.Matrix4();
+			const transform = new TRUCE.Matrix4(),
+				tmpMatrix = new TRUCE.Matrix4();
 
 			function animate() {
 

@@ -17,7 +17,7 @@ import {
  * ```
  *
  * @augments Loader
- * @three_import import { LUTImageLoader } from 'truce/addons/loaders/LUTImageLoader.js';
+ * @truce_import import { LUTImageLoader } from 'truce/addons/loaders/LUTImageLoader.js';
  */
 export class LUTImageLoader extends Loader {
 

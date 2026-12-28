@@ -59,11 +59,11 @@ function glsl() {
 const builds = [
 	{
 		input: {
-			'three.core.js': 'src/Three.Core.js',
-			'three.module.js': 'src/Three.js',
-			'three.nodes.js': 'src/Three.Nodes.js',
-			'three.webgpu.js': 'src/Three.WebGPU.js',
-			'three.tsl.js': 'src/Three.TSL.js',
+			'truce.core.js': 'src/Truce.Core.js',
+			'truce.module.js': 'src/Truce.js',
+			'truce.nodes.js': 'src/Truce.Nodes.js',
+			'truce.webgpu.js': 'src/Truce.WebGPU.js',
+			'truce.tsl.js': 'src/Truce.TSL.js',
 		},
 		plugins: [
 			glsl()

@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - order-independent transparency</title>
+		<title>Truce webgpu - order-independent transparency</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - order-independent transparency">
+		<meta property="og:title" content="Truce webgpu - order-independent transparency">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_oit.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_oit.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Order-Independent Transparency</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Order-Independent Transparency</span>
 			</div>
 
 			<small>Weighted Blended OIT resolves intersecting and overlapping transparent surfaces per pixel.</small>
@@ -25,9 +23,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -35,7 +33,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { pass } from 'truce/tsl';
 			import { oitPass } from 'truce/addons/tsl/display/OITPassNode.js';
 
@@ -58,26 +56,26 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( 8, 4, 10 );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x202020 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x202020 );
 
 				// lights
 
-				const hemiLight = new THREE.HemisphereLight( 0xffffff, 0x444444, 1.5 );
+				const hemiLight = new TRUCE.HemisphereLight( 0xffffff, 0x444444, 1.5 );
 				scene.add( hemiLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 2.5 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 2.5 );
 				dirLight.position.set( 4, 10, 6 );
 				scene.add( dirLight );
 
 				// opaque center object
 
-				const torusKnot = new THREE.Mesh(
-					new THREE.TorusKnotGeometry( 1, 0.4, 128, 32 ),
-					new THREE.MeshStandardMaterial( { color: 0xffffff, roughness: 0.2 } )
+				const torusKnot = new TRUCE.Mesh(
+					new TRUCE.TorusKnotGeometry( 1, 0.4, 128, 32 ),
+					new TRUCE.MeshStandardMaterial( { color: 0xffffff, roughness: 0.2 } )
 				);
 				torusKnot.zLayer = 0;
 				scene.add( torusKnot );
@@ -85,21 +83,21 @@
 				// intersecting transparent planes. no draw order can resolve them correctly
 				// with sorting-based transparency
 
-				const planeGeometry = new THREE.PlaneGeometry( 6, 6 );
+				const planeGeometry = new TRUCE.PlaneGeometry( 6, 6 );
 				const planeColors = [ 0xff4030, 0x30d060, 0x3070ff ];
 
 				for ( let i = 0; i < planeColors.length; i ++ ) {
 
-					const material = new THREE.MeshStandardMaterial( {
+					const material = new TRUCE.MeshStandardMaterial( {
 						color: planeColors[ i ],
 						roughness: 0.5,
 						transparent: true,
 						opacity: params.opacity,
-						side: THREE.DoubleSide
+						side: TRUCE.DoubleSide
 					} );
 					transparentMaterials.push( material );
 
-					const plane = new THREE.Mesh( planeGeometry, material );
+					const plane = new TRUCE.Mesh( planeGeometry, material );
 					plane.rotation.y = ( i / planeColors.length ) * Math.PI;
 					plane.zLayer = 0;
 					scene.add( plane );
@@ -109,14 +107,14 @@
 				// orbiting transparent spheres. their sort order flips while they rotate
 				// which results in popping with sorting-based transparency
 
-				spheres = new THREE.Group();
+				spheres = new TRUCE.Group();
 
-				const sphereGeometry = new THREE.SphereGeometry( 0.8, 32, 16 );
+				const sphereGeometry = new TRUCE.SphereGeometry( 0.8, 32, 16 );
 				const sphereColors = [ 0xffc020, 0xd040d0, 0x40c0d0, 0xa0d040 ];
 
 				for ( let i = 0; i < sphereColors.length; i ++ ) {
 
-					const material = new THREE.MeshStandardMaterial( {
+					const material = new TRUCE.MeshStandardMaterial( {
 						color: sphereColors[ i ],
 						roughness: 0.3,
 						transparent: true,
@@ -124,7 +122,7 @@
 					} );
 					transparentMaterials.push( material );
 
-					const sphere = new THREE.Mesh( sphereGeometry, material );
+					const sphere = new TRUCE.Mesh( sphereGeometry, material );
 
 					const angle = ( i / sphereColors.length ) * Math.PI * 2;
 					sphere.position.set( Math.cos( angle ) * 2.5, 0, Math.sin( angle ) * 2.5 );
@@ -138,7 +136,7 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer();
+				renderer = new TRUCE.WebGPURenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -150,7 +148,7 @@
 				scenePassOIT = oitPass( scene, camera );
 				scenePass = pass( scene, camera );
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputNode = scenePassOIT;
 
 				//

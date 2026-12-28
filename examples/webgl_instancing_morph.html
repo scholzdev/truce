@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - instancing - Morph Target Animations</title>
+		<title>Truce webgl - instancing - Morph Target Animations</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - instancing - Morph Target Animations">
+		<meta property="og:title" content="Truce webgl - instancing - Morph Target Animations">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_instancing_morph.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_instancing_morph.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -22,7 +20,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { SunLight } from 'truce/addons/lights/SunLight.js';
 			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
@@ -41,20 +39,20 @@
 
 			}
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			init();
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 100, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 100, 10000 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				scene.background = new THREE.Color( 0x99DDFF );
+				scene.background = new TRUCE.Color( 0x99DDFF );
 
-				scene.fog = new THREE.Fog( 0x99DDFF, 5000, 10000 );
+				scene.fog = new TRUCE.Fog( 0x99DDFF, 5000, 10000 );
 
 				const light = new SunLight( 0xffffff, 2 );
 
@@ -68,13 +66,13 @@
 
 				scene.add( light );
 
-				const hemi = new THREE.HemisphereLight( 0x99DDFF, 0x669933, 0.5 );
+				const hemi = new TRUCE.HemisphereLight( 0x99DDFF, 0x669933, 0.5 );
 
 				scene.add( hemi );
 
-				const ground = new THREE.Mesh(
-					new THREE.PlaneGeometry( 1000000, 1000000 ),
-					new THREE.MeshStandardMaterial( { color: 0x669933, depthWrite: true } )
+				const ground = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 1000000, 1000000 ),
+					new TRUCE.MeshStandardMaterial( { color: 0x669933, depthWrite: true } )
 				);
 
 				ground.rotation.x = - Math.PI / 2;
@@ -89,7 +87,7 @@
 
 					dummy = glb.scene.children[ 0 ];
 
-					mesh = new THREE.InstancedMesh( dummy.geometry, dummy.material, 1024 );
+					mesh = new TRUCE.InstancedMesh( dummy.geometry, dummy.material, 1024 );
 
 					mesh.castShadow = true;
 
@@ -103,7 +101,7 @@
 
 							mesh.setMatrixAt( i, dummy.matrix );
 
-							mesh.setColorAt( i, new THREE.Color( `hsl(${Math.random() * 360}, 50%, 66%)` ) );
+							mesh.setColorAt( i, new TRUCE.Color( `hsl(${Math.random() * 360}, 50%, 66%)` ) );
 
 							i ++;
 			
@@ -114,7 +112,7 @@
 
 					scene.add( mesh );
 
-					mixer = new THREE.AnimationMixer( glb.scene );
+					mixer = new TRUCE.AnimationMixer( glb.scene );
 
 					const action = mixer.clipAction( glb.animations[ 0 ] );
 
@@ -124,7 +122,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

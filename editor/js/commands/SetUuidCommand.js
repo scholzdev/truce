@@ -4,7 +4,7 @@ class SetUuidCommand extends Command {
 
 	/**
 	 * @param {Editor} editor
-	 * @param {THREE.Object3D|null} object
+	 * @param {TRUCE.Object3D|null} object
 	 * @param {string|null} newUuid
 	 * @constructor
 	 */

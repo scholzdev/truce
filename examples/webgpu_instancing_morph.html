@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - instancing morph target animations</title>
+		<title>Truce webgpu - instancing morph target animations</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - instancing morph target animations">
+		<meta property="og:title" content="Truce webgpu - instancing morph target animations">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_instancing_morph.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_instancing_morph.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Instancing Morph</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Instancing Morph</span>
 			</div>
 
 			<small>
@@ -27,9 +25,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { SunLight } from 'truce/addons/lights/SunLight.js';
 			import { SunLightNode } from 'truce/addons/lights/SunLightNode.js';
@@ -56,7 +54,7 @@
 
 			}
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 
@@ -64,13 +62,13 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 100, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 100, 10000 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				scene.background = new THREE.Color( 0x99DDFF );
+				scene.background = new TRUCE.Color( 0x99DDFF );
 
-				scene.fog = new THREE.Fog( 0x99DDFF, 5000, 10000 );
+				scene.fog = new TRUCE.Fog( 0x99DDFF, 5000, 10000 );
 
 				//
 
@@ -85,13 +83,13 @@
 
 				scene.add( light );
 
-				const hemi = new THREE.HemisphereLight( 0x99DDFF, 0x669933, 1 / 3 );
+				const hemi = new TRUCE.HemisphereLight( 0x99DDFF, 0x669933, 1 / 3 );
 
 				scene.add( hemi );
 
-				const ground = new THREE.Mesh(
-					new THREE.PlaneGeometry( 1000000, 1000000 ),
-					new THREE.MeshStandardMaterial( { color: 0x669933 } )
+				const ground = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 1000000, 1000000 ),
+					new TRUCE.MeshStandardMaterial( { color: 0x669933 } )
 				);
 
 				ground.rotation.x = - Math.PI / 2;
@@ -107,7 +105,7 @@
 
 					dummy = glb.scene.children[ 0 ];
 
-					mesh = new THREE.InstancedMesh( dummy.geometry, new THREE.MeshStandardNodeMaterial( {
+					mesh = new TRUCE.InstancedMesh( dummy.geometry, new TRUCE.MeshStandardNodeMaterial( {
 						flatShading: true,
 					} ), 1024 );
 
@@ -123,7 +121,7 @@
 
 							mesh.setMatrixAt( i, dummy.matrix );
 
-							mesh.setColorAt( i, new THREE.Color( `hsl(${Math.random() * 360}, 50%, 66%)` ) );
+							mesh.setColorAt( i, new TRUCE.Color( `hsl(${Math.random() * 360}, 50%, 66%)` ) );
 
 							i ++;
 			
@@ -135,7 +133,7 @@
 					mesh.zLayer = 0;
 					scene.add( mesh );
 
-					mixer = new THREE.AnimationMixer( glb.scene );
+					mixer = new TRUCE.AnimationMixer( glb.scene );
 
 					const action = mixer.clipAction( glb.animations[ 0 ] );
 
@@ -146,7 +144,7 @@
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				SunLight.registerNode( SunLightNode );
 				renderer.setAnimationLoop( animate );
 				renderer.setPixelRatio( window.devicePixelRatio );

@@ -22,12 +22,12 @@ import {
  *
  * References:
  *
- * - [Flat mirror for three.js](https://github.com/Slayvin)
+ * - [Flat mirror for Truce](https://github.com/Slayvin)
  * - [An implementation of water shader based on the flat mirror](https://home.adelphi.edu/~stemkoski/)
  * - [Water shader explanations in WebGL](http://29a.ch/slides/2012/webglwater/ )
  *
  * @augments Mesh
- * @three_import import { Water } from 'truce/addons/objects/Water.js';
+ * @truce_import import { Water } from 'truce/addons/objects/Water.js';
  */
 class Water extends Mesh {
 

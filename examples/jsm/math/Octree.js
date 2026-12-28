@@ -99,7 +99,7 @@ function lineToLineClosestPoints( line1, line2, target1 = null, target2 = null )
  * const result = octree.capsuleIntersect( playerCollider ); // collision detection
  * ```
  *
- * @three_import import { Octree } from 'truce/addons/math/Octree.js';
+ * @truce_import import { Octree } from 'truce/addons/math/Octree.js';
  */
 class Octree {
 

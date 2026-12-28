@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js ar - camera access</title>
+		<title>Truce ar - camera access</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-		<meta property="og:title" content="three.js ar - camera access">
+		<meta property="og:title" content="Truce ar - camera access">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webxr_ar_camera_access.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webxr_ar_camera_access.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> ar - camera access<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> ar - camera access<br/>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,10 +25,10 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 			import { ARButton } from 'truce/addons/webxr/ARButton.js';
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			let camera, scene, renderer;
@@ -43,17 +41,17 @@
 				const container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.01, 20 );
+				camera = new TRUCE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.01, 20 );
 
-				const defaultLight = new THREE.HemisphereLight( 0xffffff, 0xbbbbff, 3 );
+				const defaultLight = new TRUCE.HemisphereLight( 0xffffff, 0xbbbbff, 3 );
 				defaultLight.position.set( 0.5, 1, 0.25 );
 				scene.add( defaultLight );
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true, alpha: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true, alpha: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -66,9 +64,9 @@
 
 				//
 
-				const boxGeometry = new THREE.BoxGeometry( 1, 1, 1 );
-				const boxMaterial = new THREE.MeshStandardMaterial();
-				cube = new THREE.Mesh( boxGeometry, boxMaterial );
+				const boxGeometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+				const boxMaterial = new TRUCE.MeshStandardMaterial();
+				cube = new TRUCE.Mesh( boxGeometry, boxMaterial );
 				cube.position.z = - 3;
 
 				scene.add( cube );

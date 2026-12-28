@@ -46,7 +46,7 @@ let _rendererState;
  * Reference: This Node is a part of [three-good-godrays](https://github.com/Ameobea/three-good-godrays).
  *
  * @augments Node
- * @three_import import { godrays } from 'truce/addons/tsl/display/GodraysNode.js';
+ * @truce_import import { godrays } from 'truce/addons/tsl/display/GodraysNode.js';
  */
 class GodraysNode extends Node {
 
@@ -427,7 +427,7 @@ class GodraysNode extends Node {
 
 			} else {
 
-				throw new Error( 'THREE.GodraysNode: Unsupported light type.' );
+				throw new Error( 'TRUCE.GodraysNode: Unsupported light type.' );
 
 			}
 

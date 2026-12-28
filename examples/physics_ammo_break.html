@@ -5,8 +5,6 @@
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 		<meta property="og:title" content="Convex object breaking example">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/physics_ammo_break.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/physics_ammo_break.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -16,7 +14,7 @@
 	</head>
 	<body>
 
-	<div id="info">Physics threejs demo with convex objects breaking in real time<br />Press mouse to throw balls and move the camera.</div>
+	<div id="info">Physics Truce demo with convex objects breaking in real time<br />Press mouse to throw balls and move the camera.</div>
 	<div id="container"></div>
 
 	<script src="https://cdn.jsdelivr.net/gh/kripken/ammo.js@79190a1f03845794b1bba1777f30037349967658/builds/ammo.wasm.js"></script>
@@ -24,14 +22,14 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"truce": "../build/three.module.js",
+				"truce": "../build/truce.module.js",
 				"truce/addons/": "./jsm/"
 			}
 		}
 	</script>
 
 	<script type="module">
-		import * as THREE from 'truce';
+		import * as TRUCE from 'truce';
 
 		import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -45,12 +43,12 @@
 		let container, stats;
 		let camera, controls, scene, renderer;
 		let textureLoader;
-		const timer = new THREE.Timer();
+		const timer = new TRUCE.Timer();
 		timer.connect( document );
 
-		const mouseCoords = new THREE.Vector2();
-		const raycaster = new THREE.Raycaster();
-		const ballMaterial = new THREE.MeshPhongMaterial( { color: 0x202020 } );
+		const mouseCoords = new TRUCE.Vector2();
+		const raycaster = new TRUCE.Raycaster();
+		const ballMaterial = new TRUCE.MeshPhongMaterial( { color: 0x202020 } );
 
 		// Physics variables
 		const gravityConstant = 7.8;
@@ -66,8 +64,8 @@
 		// Rigid bodies include all movable objects
 		const rigidBodies = [];
 
-		const pos = new THREE.Vector3();
-		const quat = new THREE.Quaternion();
+		const pos = new TRUCE.Vector3();
+		const quat = new TRUCE.Quaternion();
 		let transformAux1;
 		let tempBtVec3_1;
 
@@ -81,8 +79,8 @@
 
 		let numObjectsToRemove = 0;
 
-		const impactPoint = new THREE.Vector3();
-		const impactNormal = new THREE.Vector3();
+		const impactPoint = new TRUCE.Vector3();
+		const impactNormal = new TRUCE.Vector3();
 
 		// - Main code -
 
@@ -113,14 +111,14 @@
 
 			container = document.getElementById( 'container' );
 
-			camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.2, 2000 );
+			camera = new TRUCE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 0.2, 2000 );
 
-			scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0xbfd1e5 );
+			scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0xbfd1e5 );
 
 			camera.position.set( - 14, 8, 16 );
 
-			renderer = new THREE.WebGLRenderer( { antialias: true } );
+			renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setAnimationLoop( animate );
@@ -131,12 +129,12 @@
 			controls.target.set( 0, 2, 0 );
 			controls.update();
 
-			textureLoader = new THREE.TextureLoader();
+			textureLoader = new TRUCE.TextureLoader();
 
-			const ambientLight = new THREE.AmbientLight( 0xbbbbbb );
+			const ambientLight = new TRUCE.AmbientLight( 0xbbbbbb );
 			scene.add( ambientLight );
 
-			const light = new THREE.DirectionalLight( 0xffffff, 3 );
+			const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 			light.position.set( - 10, 18, 5 );
 			light.castShadow = true;
 			const d = 14;
@@ -182,10 +180,10 @@
 
 		function createObject( mass, halfExtents, pos, quat, material ) {
 
-			const object = new THREE.Mesh( new THREE.BoxGeometry( halfExtents.x * 2, halfExtents.y * 2, halfExtents.z * 2 ), material );
+			const object = new TRUCE.Mesh( new TRUCE.BoxGeometry( halfExtents.x * 2, halfExtents.y * 2, halfExtents.z * 2 ), material );
 			object.position.copy( pos );
 			object.quaternion.copy( quat );
-			convexBreaker.prepareBreakableObject( object, mass, new THREE.Vector3(), new THREE.Vector3(), true );
+			convexBreaker.prepareBreakableObject( object, mass, new TRUCE.Vector3(), new TRUCE.Vector3(), true );
 			createDebrisFromBreakableObject( object );
 
 		}
@@ -195,12 +193,12 @@
 			// Ground
 			pos.set( 0, - 0.5, 0 );
 			quat.set( 0, 0, 0, 1 );
-			const ground = createParalellepipedWithPhysics( 40, 1, 40, 0, pos, quat, new THREE.MeshPhongMaterial( { color: 0xFFFFFF } ) );
+			const ground = createParalellepipedWithPhysics( 40, 1, 40, 0, pos, quat, new TRUCE.MeshPhongMaterial( { color: 0xFFFFFF } ) );
 			ground.receiveShadow = true;
 			textureLoader.load( 'textures/grid.png', function ( texture ) {
 
-				texture.wrapS = THREE.RepeatWrapping;
-				texture.wrapT = THREE.RepeatWrapping;
+				texture.wrapS = TRUCE.RepeatWrapping;
+				texture.wrapT = TRUCE.RepeatWrapping;
 				texture.repeat.set( 40, 40 );
 				ground.material.map = texture;
 				ground.material.needsUpdate = true;
@@ -209,7 +207,7 @@
 
 			// Tower 1
 			const towerMass = 1000;
-			const towerHalfExtents = new THREE.Vector3( 2, 5, 2 );
+			const towerHalfExtents = new TRUCE.Vector3( 2, 5, 2 );
 			pos.set( - 8, 5, 0 );
 			quat.set( 0, 0, 0, 1 );
 			createObject( towerMass, towerHalfExtents, pos, quat, createMaterial( 0xB03014 ) );
@@ -221,14 +219,14 @@
 
 			//Bridge
 			const bridgeMass = 100;
-			const bridgeHalfExtents = new THREE.Vector3( 7, 0.2, 1.5 );
+			const bridgeHalfExtents = new TRUCE.Vector3( 7, 0.2, 1.5 );
 			pos.set( 0, 10.2, 0 );
 			quat.set( 0, 0, 0, 1 );
 			createObject( bridgeMass, bridgeHalfExtents, pos, quat, createMaterial( 0xB3B865 ) );
 
 			// Stones
 			const stoneMass = 120;
-			const stoneHalfExtents = new THREE.Vector3( 1, 2, 0.15 );
+			const stoneHalfExtents = new TRUCE.Vector3( 1, 2, 0.15 );
 			const numStones = 8;
 			quat.set( 0, 0, 0, 1 );
 			for ( let i = 0; i < numStones; i ++ ) {
@@ -241,26 +239,26 @@
 
 			// Mountain
 			const mountainMass = 860;
-			const mountainHalfExtents = new THREE.Vector3( 4, 5, 4 );
+			const mountainHalfExtents = new TRUCE.Vector3( 4, 5, 4 );
 			pos.set( 5, mountainHalfExtents.y * 0.5, - 7 );
 			quat.set( 0, 0, 0, 1 );
 			const mountainPoints = [];
-			mountainPoints.push( new THREE.Vector3( mountainHalfExtents.x, - mountainHalfExtents.y, mountainHalfExtents.z ) );
-			mountainPoints.push( new THREE.Vector3( - mountainHalfExtents.x, - mountainHalfExtents.y, mountainHalfExtents.z ) );
-			mountainPoints.push( new THREE.Vector3( mountainHalfExtents.x, - mountainHalfExtents.y, - mountainHalfExtents.z ) );
-			mountainPoints.push( new THREE.Vector3( - mountainHalfExtents.x, - mountainHalfExtents.y, - mountainHalfExtents.z ) );
-			mountainPoints.push( new THREE.Vector3( 0, mountainHalfExtents.y, 0 ) );
-			const mountain = new THREE.Mesh( new ConvexGeometry( mountainPoints ), createMaterial( 0xB03814 ) );
+			mountainPoints.push( new TRUCE.Vector3( mountainHalfExtents.x, - mountainHalfExtents.y, mountainHalfExtents.z ) );
+			mountainPoints.push( new TRUCE.Vector3( - mountainHalfExtents.x, - mountainHalfExtents.y, mountainHalfExtents.z ) );
+			mountainPoints.push( new TRUCE.Vector3( mountainHalfExtents.x, - mountainHalfExtents.y, - mountainHalfExtents.z ) );
+			mountainPoints.push( new TRUCE.Vector3( - mountainHalfExtents.x, - mountainHalfExtents.y, - mountainHalfExtents.z ) );
+			mountainPoints.push( new TRUCE.Vector3( 0, mountainHalfExtents.y, 0 ) );
+			const mountain = new TRUCE.Mesh( new ConvexGeometry( mountainPoints ), createMaterial( 0xB03814 ) );
 			mountain.position.copy( pos );
 			mountain.quaternion.copy( quat );
-			convexBreaker.prepareBreakableObject( mountain, mountainMass, new THREE.Vector3(), new THREE.Vector3(), true );
+			convexBreaker.prepareBreakableObject( mountain, mountainMass, new TRUCE.Vector3(), new TRUCE.Vector3(), true );
 			createDebrisFromBreakableObject( mountain );
 
 		}
 
 		function createParalellepipedWithPhysics( sx, sy, sz, mass, pos, quat, material ) {
 
-			const object = new THREE.Mesh( new THREE.BoxGeometry( sx, sy, sz, 1, 1, 1 ), material );
+			const object = new TRUCE.Mesh( new TRUCE.BoxGeometry( sx, sy, sz, 1, 1, 1 ), material );
 			const shape = new Ammo.btBoxShape( new Ammo.btVector3( sx * 0.5, sy * 0.5, sz * 0.5 ) );
 			shape.setMargin( margin );
 
@@ -280,9 +278,9 @@
 
 			const body = createRigidBody( object, shape, object.userData.mass, null, null, object.userData.velocity, object.userData.angularVelocity );
 
-			// Set pointer back to the three object only in the debris objects
+			// Set pointer back to the Truce object only in the debris objects
 			const btVecUserData = new Ammo.btVector3( 0, 0, 0 );
-			btVecUserData.threeObject = object;
+			btVecUserData.truceObject = object;
 			body.setUserPointer( btVecUserData );
 
 		}
@@ -389,7 +387,7 @@
 		function createMaterial( color ) {
 
 			color = color || createRandomColor();
-			return new THREE.MeshPhongMaterial( { color: color } );
+			return new TRUCE.MeshPhongMaterial( { color: color } );
 
 		}
 
@@ -408,7 +406,7 @@
 				const ballMass = 35;
 				const ballRadius = 0.4;
 
-				const ball = new THREE.Mesh( new THREE.SphereGeometry( ballRadius, 14, 10 ), ballMaterial );
+				const ball = new TRUCE.Mesh( new TRUCE.SphereGeometry( ballRadius, 14, 10 ), ballMaterial );
 				ball.castShadow = true;
 				ball.receiveShadow = true;
 				const ballShape = new Ammo.btSphereShape( ballRadius );
@@ -462,8 +460,8 @@
 			// Update rigid bodies
 			for ( let i = 0, il = rigidBodies.length; i < il; i ++ ) {
 
-				const objThree = rigidBodies[ i ];
-				const objPhys = objThree.userData.physicsBody;
+				const objTruce = rigidBodies[ i ];
+				const objPhys = objTruce.userData.physicsBody;
 				const ms = objPhys.getMotionState();
 
 				if ( ms ) {
@@ -471,10 +469,10 @@
 					ms.getWorldTransform( transformAux1 );
 					const p = transformAux1.getOrigin();
 					const q = transformAux1.getRotation();
-					objThree.position.set( p.x(), p.y(), p.z() );
-					objThree.quaternion.set( q.x(), q.y(), q.z(), q.w() );
+					objTruce.position.set( p.x(), p.y(), p.z() );
+					objTruce.quaternion.set( q.x(), q.y(), q.z(), q.w() );
 
-					objThree.userData.collided = false;
+					objTruce.userData.collided = false;
 
 				}
 
@@ -486,17 +484,17 @@
 				const rb0 = Ammo.castObject( contactManifold.getBody0(), Ammo.btRigidBody );
 				const rb1 = Ammo.castObject( contactManifold.getBody1(), Ammo.btRigidBody );
 
-				const threeObject0 = Ammo.castObject( rb0.getUserPointer(), Ammo.btVector3 ).threeObject;
-				const threeObject1 = Ammo.castObject( rb1.getUserPointer(), Ammo.btVector3 ).threeObject;
+				const truceObject0 = Ammo.castObject( rb0.getUserPointer(), Ammo.btVector3 ).truceObject;
+				const truceObject1 = Ammo.castObject( rb1.getUserPointer(), Ammo.btVector3 ).truceObject;
 
-				if ( ! threeObject0 && ! threeObject1 ) {
+				if ( ! truceObject0 && ! truceObject1 ) {
 
 					continue;
 
 				}
 
-				const userData0 = threeObject0 ? threeObject0.userData : null;
-				const userData1 = threeObject1 ? threeObject1.userData : null;
+				const userData0 = truceObject0 ? truceObject0.userData : null;
+				const userData1 = truceObject1 ? truceObject1.userData : null;
 
 				const breakable0 = userData0 ? userData0.breakable : false;
 				const breakable1 = userData1 ? userData1.breakable : false;
@@ -546,7 +544,7 @@
 
 				if ( breakable0 && ! collided0 && maxImpulse > fractureImpulse ) {
 
-					const debris = convexBreaker.subdivideByImpact( threeObject0, impactPoint, impactNormal, 1, 2 );
+					const debris = convexBreaker.subdivideByImpact( truceObject0, impactPoint, impactNormal, 1, 2 );
 
 					const numObjects = debris.length;
 					for ( let j = 0; j < numObjects; j ++ ) {
@@ -561,14 +559,14 @@
 
 					}
 
-					objectsToRemove[ numObjectsToRemove ++ ] = threeObject0;
+					objectsToRemove[ numObjectsToRemove ++ ] = truceObject0;
 					userData0.collided = true;
 
 				}
 
 				if ( breakable1 && ! collided1 && maxImpulse > fractureImpulse ) {
 
-					const debris = convexBreaker.subdivideByImpact( threeObject1, impactPoint, impactNormal, 1, 2 );
+					const debris = convexBreaker.subdivideByImpact( truceObject1, impactPoint, impactNormal, 1, 2 );
 
 					const numObjects = debris.length;
 					for ( let j = 0; j < numObjects; j ++ ) {
@@ -583,7 +581,7 @@
 
 					}
 
-					objectsToRemove[ numObjectsToRemove ++ ] = threeObject1;
+					objectsToRemove[ numObjectsToRemove ++ ] = truceObject1;
 					userData1.collided = true;
 
 				}

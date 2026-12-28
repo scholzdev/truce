@@ -57,7 +57,7 @@ const NS_BEAM_LATTICE_BALLS = 'http://schemas.microsoft.com/3dmanufacturing/beam
  * ```
  *
  * @augments Loader
- * @three_import import { ThreeMFLoader } from 'truce/addons/loaders/3MFLoader.js';
+ * @truce_import import { ThreeMFLoader } from 'truce/addons/loaders/3MFLoader.js';
  */
 class ThreeMFLoader extends Loader {
 
@@ -162,7 +162,7 @@ class ThreeMFLoader extends Loader {
 
 				if ( e instanceof ReferenceError ) {
 
-					console.error( 'THREE.3MFLoader: fflate missing and file is compressed.' );
+					console.error( 'TRUCE.3MFLoader: fflate missing and file is compressed.' );
 					return null;
 
 				}
@@ -199,7 +199,7 @@ class ThreeMFLoader extends Loader {
 
 			modelPartNames.push( rootModelFile ); // push root model at the end so it is processed after the sub models
 
-			if ( relsName === undefined ) throw new Error( 'THREE.ThreeMFLoader: Cannot find relationship file `rels` in 3MF archive.' );
+			if ( relsName === undefined ) throw new Error( 'TRUCE.ThreeMFLoader: Cannot find relationship file `rels` in 3MF archive.' );
 
 			//
 
@@ -229,7 +229,7 @@ class ThreeMFLoader extends Loader {
 
 				if ( xmlData.documentElement.nodeName.toLowerCase() !== 'model' ) {
 
-					console.error( 'THREE.3MFLoader: Error loading 3MF - no 3MF document found: ', modelPart );
+					console.error( 'TRUCE.3MFLoader: Error loading 3MF - no 3MF document found: ', modelPart );
 
 				}
 
@@ -647,7 +647,7 @@ class ThreeMFLoader extends Loader {
 
 			if ( clippingMode !== null && clippingMode !== 'none' ) {
 
-				console.warn( 'THREE.3MFLoader: Beam lattice clipping is not supported. The lattice is rendered unclipped.' );
+				console.warn( 'TRUCE.3MFLoader: Beam lattice clipping is not supported. The lattice is rendered unclipped.' );
 
 			}
 
@@ -1442,7 +1442,7 @@ class ThreeMFLoader extends Loader {
 						break;
 
 					default:
-						console.error( 'THREE.3MFLoader: Unsupported resource type.' );
+						console.error( 'TRUCE.3MFLoader: Unsupported resource type.' );
 
 				}
 
@@ -1700,7 +1700,7 @@ class ThreeMFLoader extends Loader {
 
 			if ( modelData.resources.implicitfunction ) {
 
-				console.warn( 'THREE.ThreeMFLoader: Implicit Functions are implemented in data-only.', modelData.resources.implicitfunction );
+				console.warn( 'TRUCE.ThreeMFLoader: Implicit Functions are implemented in data-only.', modelData.resources.implicitfunction );
 
 			}
 

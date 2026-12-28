@@ -20,7 +20,7 @@ import { mergeGeometries } from '../utils/BufferGeometryUtils.js';
  *
  * @private
  * @augments Mesh
- * @three_import import { TextureHelper } from 'truce/addons/helpers/TextureHelperGPU.js';
+ * @truce_import import { TextureHelper } from 'truce/addons/helpers/TextureHelperGPU.js';
  */
 class TextureHelper extends Mesh {
 

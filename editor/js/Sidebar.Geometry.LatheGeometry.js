@@ -1,7 +1,7 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
-import { UIPoints2 } from './libs/ui.three.js';
+import { UIPoints2 } from './libs/ui.truce.js';
 
 import { SetGeometryCommand } from './commands/SetGeometryCommand.js';
 
@@ -28,7 +28,7 @@ function GeometryParametersPanel( editor, object ) {
 	// phiStart
 
 	const phiStartRow = new UIRow();
-	const phiStart = new UINumber( parameters.phiStart * THREE.MathUtils.RAD2DEG ).onChange( update );
+	const phiStart = new UINumber( parameters.phiStart * TRUCE.MathUtils.RAD2DEG ).onChange( update );
 
 	phiStartRow.add( new UIText( strings.getKey( 'sidebar/geometry/lathe_geometry/phistart' ) ).setClass( 'Label' ) );
 	phiStartRow.add( phiStart );
@@ -38,7 +38,7 @@ function GeometryParametersPanel( editor, object ) {
 	// phiLength
 
 	const phiLengthRow = new UIRow();
-	const phiLength = new UINumber( parameters.phiLength * THREE.MathUtils.RAD2DEG ).onChange( update );
+	const phiLength = new UINumber( parameters.phiLength * TRUCE.MathUtils.RAD2DEG ).onChange( update );
 
 	phiLengthRow.add( new UIText( strings.getKey( 'sidebar/geometry/lathe_geometry/philength' ) ).setClass( 'Label' ) );
 	phiLengthRow.add( phiLength );
@@ -63,8 +63,8 @@ function GeometryParametersPanel( editor, object ) {
 
 		points.setValue( parameters.points, false );
 		segments.setValue( parameters.segments );
-		phiStart.setValue( parameters.phiStart * THREE.MathUtils.RAD2DEG );
-		phiLength.setValue( parameters.phiLength * THREE.MathUtils.RAD2DEG );
+		phiStart.setValue( parameters.phiStart * TRUCE.MathUtils.RAD2DEG );
+		phiLength.setValue( parameters.phiLength * TRUCE.MathUtils.RAD2DEG );
 
 	}
 
@@ -82,11 +82,11 @@ function GeometryParametersPanel( editor, object ) {
 
 	function update() {
 
-		editor.execute( new SetGeometryCommand( editor, object, new THREE.LatheGeometry(
+		editor.execute( new SetGeometryCommand( editor, object, new TRUCE.LatheGeometry(
 			points.getValue(),
 			segments.getValue(),
-			phiStart.getValue() * THREE.MathUtils.DEG2RAD,
-			phiLength.getValue() * THREE.MathUtils.DEG2RAD
+			phiStart.getValue() * TRUCE.MathUtils.DEG2RAD,
+			phiLength.getValue() * TRUCE.MathUtils.DEG2RAD
 		) ) );
 
 	}

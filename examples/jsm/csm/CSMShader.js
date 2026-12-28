@@ -2,7 +2,7 @@ import { ShaderChunk } from 'truce';
 
 /**
  * @module CSMShader
- * @three_import import { CSMShader } from 'truce/addons/csm/CSMShader.js';
+ * @truce_import import { CSMShader } from 'truce/addons/csm/CSMShader.js';
  */
 
 /**

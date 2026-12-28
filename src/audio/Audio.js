@@ -8,14 +8,14 @@ import { warn } from '../utils.js';
  *
  * ```js
  * // create an AudioListener and add it to the camera
- * const listener = new THREE.AudioListener();
+ * const listener = new TRUCE.AudioListener();
  * camera.add( listener );
  *
  * // create a global audio source
- * const sound = new THREE.Audio( listener );
+ * const sound = new TRUCE.Audio( listener );
  *
  * // load a sound and set it as the Audio object's buffer
- * const audioLoader = new THREE.AudioLoader();
+ * const audioLoader = new TRUCE.AudioLoader();
  * audioLoader.load( 'sounds/ambient.ogg', function( buffer ) {
  * 	sound.setBuffer( buffer );
  * 	sound.setLoop( true );
@@ -323,7 +323,7 @@ class Audio extends Object3D {
 
 		this._checkPlaybackControl();
 
-		if ( this.buffer === null ) throw new Error( 'THREE.Audio: There is nothing to play. Call setBuffer() before.' );
+		if ( this.buffer === null ) throw new Error( 'TRUCE.Audio: There is nothing to play. Call setBuffer() before.' );
 
 		this._startedAt = this.context.currentTime + delay;
 
@@ -722,7 +722,7 @@ class Audio extends Object3D {
 
 		if ( this.hasPlaybackControl === false ) {
 
-			throw new Error( `THREE.Audio: The playback can't be controlled, because the source is a "${ this.sourceType }". Control this source instead.` );
+			throw new Error( `TRUCE.Audio: The playback can't be controlled, because the source is a "${ this.sourceType }". Control this source instead.` );
 
 		}
 
@@ -734,7 +734,7 @@ class Audio extends Object3D {
 
 		if ( source.sourceType !== 'buffer' ) {
 
-			throw new Error( `THREE.Audio: Only an Audio with a buffer can be copied, but the source of this one is "${ source.sourceType }".` );
+			throw new Error( `TRUCE.Audio: Only an Audio with a buffer can be copied, but the source of this one is "${ source.sourceType }".` );
 
 		}
 

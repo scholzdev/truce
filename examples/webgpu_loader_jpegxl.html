@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - JPEG XL loader</title>
+		<title>Truce webgpu - JPEG XL loader</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - JPEG XL loader">
+		<meta property="og:title" content="Truce webgpu - JPEG XL loader">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_loader_jpegxl.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_loader_jpegxl.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 		<style>
 			.lbl {
@@ -23,9 +21,9 @@
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>JPEG XL loader</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>JPEG XL loader</span>
 			</div>
 			<small>
 				Natively load a 32-bit float linear JPEG XL image into a 16-bit float texture, compared with its Radiance HDR source, by <a href="https://ben3d.ca" target="_blank" rel="noopener">Ben Houston</a>.<br>
@@ -36,9 +34,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -46,36 +44,36 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 			import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
 			import { JXLLoader } from 'truce/addons/loaders/JXLLoader.js';
 
-			const renderer = new THREE.WebGPURenderer();
+			const renderer = new TRUCE.WebGPURenderer();
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
-			renderer.toneMapping = THREE.ACESFilmicToneMapping;
+			renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 			renderer.toneMappingExposure = 1;
 			renderer.inspector = new Inspector();
 			document.body.appendChild( renderer.domElement );
 			await renderer.init();
 
-			const scene = new THREE.Scene();
-			scene.background = new THREE.Color( 0x17191e );
-			const camera = new THREE.OrthographicCamera( - 4, 4, 2, - 2, 0.1, 10 );
+			const scene = new TRUCE.Scene();
+			scene.background = new TRUCE.Color( 0x17191e );
+			const camera = new TRUCE.OrthographicCamera( - 4, 4, 2, - 2, 0.1, 10 );
 			camera.position.z = 2;
-			const geometry = new THREE.PlaneGeometry( 2.8, 1.4 );
+			const geometry = new TRUCE.PlaneGeometry( 2.8, 1.4 );
 			const labels = [];
 
 			const gui = renderer.inspector.createParameters( 'JPEG XL' );
 			gui.add( renderer, 'toneMapping', {
-				Linear: THREE.LinearToneMapping,
-				Reinhard: THREE.ReinhardToneMapping,
-				Cineon: THREE.CineonToneMapping,
-				ACES: THREE.ACESFilmicToneMapping,
-				AgX: THREE.AgXToneMapping,
-				Neutral: THREE.NeutralToneMapping
+				Linear: TRUCE.LinearToneMapping,
+				Reinhard: TRUCE.ReinhardToneMapping,
+				Cineon: TRUCE.CineonToneMapping,
+				ACES: TRUCE.ACESFilmicToneMapping,
+				AgX: TRUCE.AgXToneMapping,
+				Neutral: TRUCE.NeutralToneMapping
 			} ).name( 'Tone mapping' );
 			gui.add( renderer, 'toneMappingExposure', 0, 2, 0.01 ).name( 'Exposure' );
 
@@ -95,8 +93,8 @@
 
 			async function addImage( loader, name, url, x ) {
 
-				const material = new THREE.MeshStandardNodeMaterial( { color: 0x000000, emissive: 0xffffff } );
-				const mesh = new THREE.Mesh( geometry, material );
+				const material = new TRUCE.MeshStandardNodeMaterial( { color: 0x000000, emissive: 0xffffff } );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.name = name + ' HDR';
 				mesh.position.x = x;
 				mesh.zLayer = 0;
@@ -145,7 +143,7 @@
 
 				for ( const { label, x, y } of labels ) {
 
-					const position = new THREE.Vector3( x, y, 0 ).project( camera );
+					const position = new TRUCE.Vector3( x, y, 0 ).project( camera );
 					label.style.left = ( position.x + 1 ) / 2 * window.innerWidth + 'px';
 					label.style.top = ( 1 - position.y ) / 2 * window.innerHeight + 'px';
 

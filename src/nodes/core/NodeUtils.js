@@ -148,7 +148,7 @@ export function getTypedArrayFromType( type ) {
 	if ( /uint/.test( type ) ) return Uint32Array;
 	if ( /int/.test( type ) ) return Int32Array;
 
-	throw new Error( `THREE.NodeUtils: Unsupported type: ${type}` );
+	throw new Error( `TRUCE.NodeUtils: Unsupported type: ${type}` );
 
 }
 
@@ -170,7 +170,7 @@ export function getLengthFromType( type ) {
 	if ( /mat3/.test( type ) ) return 9;
 	if ( /mat4/.test( type ) ) return 16;
 
-	throw new NodeError( `THREE.TSL: Unsupported type "${ type }".`, new StackTrace() );
+	throw new NodeError( `TRUCE.TSL: Unsupported type "${ type }".`, new StackTrace() );
 
 }
 
@@ -192,7 +192,7 @@ export function getMemoryLengthFromType( type ) {
 	if ( /mat3/.test( type ) ) return 12;
 	if ( /mat4/.test( type ) ) return 16;
 
-	throw new NodeError( `THREE.TSL: Unsupported type "${ type }".`, new StackTrace() );
+	throw new NodeError( `TRUCE.TSL: Unsupported type "${ type }".`, new StackTrace() );
 
 }
 
@@ -214,7 +214,7 @@ export function getAlignmentFromType( type ) {
 	if ( /mat3/.test( type ) ) return 4;
 	if ( /mat4/.test( type ) ) return 4;
 
-	throw new NodeError( `THREE.TSL: Unsupported type "${ type }".`, new StackTrace() );
+	throw new NodeError( `TRUCE.TSL: Unsupported type "${ type }".`, new StackTrace() );
 
 }
 

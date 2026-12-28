@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - materials arrays and geometry groups</title>
+		<title>Truce webgpu - materials arrays and geometry groups</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - materials arrays and geometry groups">
+		<meta property="og:title" content="Truce webgpu - materials arrays and geometry groups">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_materials_arrays.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_materials_arrays.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Material Array</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Material Array</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -46,7 +44,7 @@
 			let renderer, scene, camera, controls;
 			let materials;
 
-			const _a = new THREE.Vector3(), _b = new THREE.Vector3();
+			const _a = new TRUCE.Vector3(), _b = new TRUCE.Vector3();
 
 			init();
 
@@ -54,7 +52,7 @@
 
 				// renderer
 			
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.shadowMap.enabled = true;
@@ -64,12 +62,12 @@
 
 				// scene
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x222222 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x222222 );
 
 				// camera
 
-				camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.set( - 6, 7, 14 );
 
 				// controls
@@ -83,12 +81,12 @@
 
 				// environment
 
-				const hemiLight = new THREE.HemisphereLight( 0xffffff, 0x0e696c );
+				const hemiLight = new TRUCE.HemisphereLight( 0xffffff, 0x0e696c );
 				scene.add( hemiLight );
 
 				// lights
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 6 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 6 );
 				dirLight.position.set( 5, 10, 6 );
 				dirLight.castShadow = true;
 				dirLight.shadow.camera.left = - 10;
@@ -100,27 +98,27 @@
 				dirLight.shadow.radius = 10;
 				scene.add( dirLight );
 
-				// scene.add( new THREE.CameraHelper( dirLight.shadow.camera ) );
+				// scene.add( new TRUCE.CameraHelper( dirLight.shadow.camera ) );
 
 				// materials, one per paper color, shared across all solids
 
 				const palette = [ 0xe4002b, 0xff7f11, 0xffd100, 0x00a651, 0x0072ce, 0x8a2be2 ];
 
-				materials = palette.map( color => new THREE.MeshStandardMaterial( { color, roughness: 0.8, side: THREE.DoubleSide } ) );
+				materials = palette.map( color => new TRUCE.MeshStandardMaterial( { color, roughness: 0.8, side: TRUCE.DoubleSide } ) );
 
 				const geometries = [
-					makeHoleyGeometry( new THREE.TetrahedronGeometry( 1.2 ), 3 ), // 4 faces, 1 triangle each
-					makeHoleyGeometry( new THREE.BoxGeometry( 1.5, 1.5, 1.5 ), 6 ), // 6 faces, 2 triangles each (indexed)
-					makeHoleyGeometry( new THREE.OctahedronGeometry( 1.2 ), 3 ), // 8 faces, 1 triangle each
-					makeHoleyGeometry( new THREE.DodecahedronGeometry( 1.1 ), 9 ), // 12 faces, 3 triangles each
-					makeHoleyGeometry( new THREE.IcosahedronGeometry( 1.1 ), 3 ) // 20 faces, 1 triangle each
+					makeHoleyGeometry( new TRUCE.TetrahedronGeometry( 1.2 ), 3 ), // 4 faces, 1 triangle each
+					makeHoleyGeometry( new TRUCE.BoxGeometry( 1.5, 1.5, 1.5 ), 6 ), // 6 faces, 2 triangles each (indexed)
+					makeHoleyGeometry( new TRUCE.OctahedronGeometry( 1.2 ), 3 ), // 8 faces, 1 triangle each
+					makeHoleyGeometry( new TRUCE.DodecahedronGeometry( 1.1 ), 9 ), // 12 faces, 3 triangles each
+					makeHoleyGeometry( new TRUCE.IcosahedronGeometry( 1.1 ), 3 ) // 20 faces, 1 triangle each
 				];
 
 				// table
 
-				const table = new THREE.Mesh(
-					new THREE.BoxGeometry( 17, 0.5, 17 ),
-					new THREE.MeshStandardMaterial( { color: 0x0e696c, roughness: 0.5 } )
+				const table = new TRUCE.Mesh(
+					new TRUCE.BoxGeometry( 17, 0.5, 17 ),
+					new TRUCE.MeshStandardMaterial( { color: 0x0e696c, roughness: 0.5 } )
 				);
 				table.position.y = - 0.25;
 				table.receiveShadow = true;
@@ -141,13 +139,13 @@
 					const row = Math.floor( i / 4 );
 					const col = i % 4;
 
-					const mesh = new THREE.Mesh( geometries[ order[ i ] ], materials );
+					const mesh = new TRUCE.Mesh( geometries[ order[ i ] ], materials );
 					mesh.castShadow = true;
 
 					mesh.scale.setScalar( 0.5 + row * 0.25 );
 					mesh.position.set( ( col - 1.5 ) * 3.5, 0, ( 1.5 - row ) * 3.5 );
 			
-					mesh.position.y = - new THREE.Box3().setFromObject( mesh, true ).min.y - 0.01;
+					mesh.position.y = - new TRUCE.Box3().setFromObject( mesh, true ).min.y - 0.01;
 
 					mesh.zLayer = 0;
 					scene.add( mesh );
@@ -169,7 +167,7 @@
 				const position = geometry.getAttribute( 'position' );
 
 				const positions = [];
-				const holey = new THREE.BufferGeometry();
+				const holey = new TRUCE.BufferGeometry();
 
 				for ( let face = 0; face < position.count / verticesPerFace; face ++ ) {
 
@@ -180,7 +178,7 @@
 
 					for ( let i = 0; i < verticesPerFace; i ++ ) {
 
-						const v = new THREE.Vector3().fromBufferAttribute( position, face * verticesPerFace + i );
+						const v = new TRUCE.Vector3().fromBufferAttribute( position, face * verticesPerFace + i );
 						const key = v.toArray().join( ',' );
 
 						if ( keys.has( key ) === false ) {
@@ -194,18 +192,18 @@
 
 					// sort the corners counterclockwise around the face centroid
 
-					const centroid = corners.reduce( ( c, v ) => c.add( v ), new THREE.Vector3() ).divideScalar( corners.length );
+					const centroid = corners.reduce( ( c, v ) => c.add( v ), new TRUCE.Vector3() ).divideScalar( corners.length );
 
-					const normal = new THREE.Vector3().crossVectors( _a.subVectors( corners[ 1 ], corners[ 0 ] ), _b.subVectors( corners[ 2 ], corners[ 0 ] ) ).normalize();
-					const tangent = new THREE.Vector3().subVectors( corners[ 0 ], centroid ).normalize();
-					const bitangent = new THREE.Vector3().crossVectors( normal, tangent );
+					const normal = new TRUCE.Vector3().crossVectors( _a.subVectors( corners[ 1 ], corners[ 0 ] ), _b.subVectors( corners[ 2 ], corners[ 0 ] ) ).normalize();
+					const tangent = new TRUCE.Vector3().subVectors( corners[ 0 ], centroid ).normalize();
+					const bitangent = new TRUCE.Vector3().crossVectors( normal, tangent );
 
 					const angleOf = ( v ) => Math.atan2( _b.subVectors( v, centroid ).dot( bitangent ), _b.dot( tangent ) );
 					corners.sort( ( p, q ) => angleOf( p ) - angleOf( q ) );
 
 					// bridge each outer edge with its scaled-down inner edge
 
-					const inner = corners.map( v => new THREE.Vector3().lerpVectors( centroid, v, holeScale ) );
+					const inner = corners.map( v => new TRUCE.Vector3().lerpVectors( centroid, v, holeScale ) );
 
 					holey.addGroup( positions.length / 3, corners.length * 6, face % materials.length );
 
@@ -222,7 +220,7 @@
 
 				}
 
-				holey.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
+				holey.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
 				holey.computeVertexNormals();
 
 				return holey;

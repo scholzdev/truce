@@ -313,7 +313,7 @@ class WebGPUTextureUtils {
 
 			}
 
-			throw new Error( 'THREE.WebGPUTextureUtils: Texture already initialized.' );
+			throw new Error( 'TRUCE.WebGPUTextureUtils: Texture already initialized.' );
 
 		}
 
@@ -414,7 +414,7 @@ class WebGPUTextureUtils {
 
 		} catch ( error ) {
 
-			throw new Error( `THREE.WebGPURenderer: This device can't create the texture${ texture.name ? ` "${ texture.name }"` : '' } with ${ width } x ${ height } pixels and the format "${ format }": ${ error.message }`, { cause: error } );
+			throw new Error( `TRUCE.WebGPURenderer: This device can't create the texture${ texture.name ? ` "${ texture.name }"` : '' } with ${ width } x ${ height } pixels and the format "${ format }": ${ error.message }`, { cause: error } );
 
 		}
 
@@ -724,7 +724,7 @@ class WebGPUTextureUtils {
 
 			if ( typeof device.queue.drawElementImageToTexture !== 'function' ) {
 
-				throw new Error( 'THREE.WebGPURenderer: This browser can\'t draw HTML elements into a texture, so there is no HTMLTexture.' );
+				throw new Error( 'TRUCE.WebGPURenderer: This browser can\'t draw HTML elements into a texture, so there is no HTMLTexture.' );
 
 			}
 
@@ -1017,7 +1017,7 @@ class WebGPUTextureUtils {
 
 			// certain devices have bad video frame data, see #32391
 
-			if ( isVideo( image ) === false ) throw new Error( `THREE.WebGPURenderer: The image of a texture can't be uploaded: ${ error.message }`, { cause: error } );
+			if ( isVideo( image ) === false ) throw new Error( `TRUCE.WebGPURenderer: The image of a texture can't be uploaded: ${ error.message }`, { cause: error } );
 
 		} finally {
 
@@ -1238,10 +1238,10 @@ class WebGPUTextureUtils {
 	}
 
 	/**
-	 * Converts the three.js uv wrapping constants to GPU address mode constants.
+	 * Converts the Truce uv wrapping constants to GPU address mode constants.
 	 *
 	 * @private
-	 * @param {number} value - The three.js constant defining a uv wrapping mode.
+	 * @param {number} value - The Truce constant defining a uv wrapping mode.
 	 * @return {string} The GPU address mode.
 	 */
 	_convertAddressMode( value ) {
@@ -1263,10 +1263,10 @@ class WebGPUTextureUtils {
 	}
 
 	/**
-	 * Converts the three.js filter constants to GPU filter constants.
+	 * Converts the Truce filter constants to GPU filter constants.
 	 *
 	 * @private
-	 * @param {number} value - The three.js constant defining a filter mode.
+	 * @param {number} value - The Truce constant defining a filter mode.
 	 * @return {string} The GPU filter mode.
 	 */
 	_convertFilterMode( value ) {
@@ -1284,12 +1284,12 @@ class WebGPUTextureUtils {
 	}
 
 	/**
-	 * Converts the three.js filter constants to a GPU mipmap filter constant.
+	 * Converts the Truce filter constants to a GPU mipmap filter constant.
 	 * Unlike `_convertFilterMode`, this extracts the between-mip-level filtering
-	 * axis from the combined three.js constant rather than the within-level axis.
+	 * axis from the combined Truce constant rather than the within-level axis.
 	 *
 	 * @private
-	 * @param {number} value - The three.js constant defining a filter mode.
+	 * @param {number} value - The Truce constant defining a filter mode.
 	 * @return {string} The GPU mipmap filter mode.
 	 */
 	_convertMipmapFilterMode( value ) {
@@ -1497,11 +1497,11 @@ export function getFormat( texture, device ) {
 
 	if ( normalized === true && textureFormatsTier1 === false && ( type === ShortType || type === UnsignedShortType ) ) {
 
-		throw new Error( 'THREE.WebGPURenderer: This device can\'t use textures with 16 bit integers and normalized = true, because it has no feature "texture-formats-tier1". Use HalfFloatType.' );
+		throw new Error( 'TRUCE.WebGPURenderer: This device can\'t use textures with 16 bit integers and normalized = true, because it has no feature "texture-formats-tier1". Use HalfFloatType.' );
 
 	}
 
-	const createTypeError = () => new Error( `THREE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a type (${ type }) that does not work with its format (${ format }) in WebGPU.${ format === RGBFormat ? ' Use RGBAFormat, because there are no textures with only red, green and blue.' : '' }` );
+	const createTypeError = () => new Error( `TRUCE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a type (${ type }) that does not work with its format (${ format }) in WebGPU.${ format === RGBFormat ? ' Use RGBAFormat, because there are no textures with only red, green and blue.' : '' }` );
 
 	if ( texture.isCompressedTexture === true || texture.isCompressedArrayTexture === true ) {
 
@@ -1644,7 +1644,7 @@ export function getFormat( texture, device ) {
 				break;
 
 			default:
-				throw new Error( `THREE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a format that WebGPU does not have: ${ format }.` );
+				throw new Error( `TRUCE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a format that WebGPU does not have: ${ format }.` );
 
 		}
 
@@ -1912,7 +1912,7 @@ export function getFormat( texture, device ) {
 				break;
 
 			default:
-				throw new Error( `THREE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a format that WebGPU does not have: ${ format }.` );
+				throw new Error( `TRUCE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a format that WebGPU does not have: ${ format }.` );
 
 		}
 

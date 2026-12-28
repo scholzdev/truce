@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - loaders - OBJ/MTL loader</title>
+		<title>Truce webgl - loaders - OBJ/MTL loader</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - loaders - OBJ/MTL loader">
+		<meta property="og:title" content="Truce webgl - loaders - OBJ/MTL loader">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_obj.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_obj.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 
 	<body>
 		<div id="info">
-		<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - OBJ/MTL loader
+		<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - OBJ/MTL loader
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { MTLLoader } from 'truce/addons/loaders/MTLLoader.js';
 			import { OBJLoader } from 'truce/addons/loaders/OBJLoader.js';
@@ -39,17 +37,17 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 20 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 20 );
 				camera.position.z = 2.5;
 
 				// scene
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const ambientLight = new THREE.AmbientLight( 0xffffff );
+				const ambientLight = new TRUCE.AmbientLight( 0xffffff );
 				scene.add( ambientLight );
 
-				const pointLight = new THREE.PointLight( 0xffffff, 15 );
+				const pointLight = new TRUCE.PointLight( 0xffffff, 15 );
 				camera.add( pointLight );
 				scene.add( camera );
 
@@ -70,7 +68,7 @@
 
 				//
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

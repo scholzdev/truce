@@ -49,7 +49,7 @@ import chevrotain from '../libs/chevrotain.module.min.js';
  * ```
  *
  * @augments Loader
- * @three_import import { VRMLLoader } from 'truce/addons/loaders/VRMLLoader.js';
+ * @truce_import import { VRMLLoader } from 'truce/addons/loaders/VRMLLoader.js';
  */
 class VRMLLoader extends Loader {
 
@@ -145,7 +145,7 @@ class VRMLLoader extends Loader {
 
 				console.error( parser.errors );
 
-				throw Error( 'THREE.VRMLLoader: Parsing errors detected.' );
+				throw Error( 'TRUCE.VRMLLoader: Parsing errors detected.' );
 
 			}
 
@@ -789,7 +789,7 @@ class VRMLLoader extends Loader {
 					break;
 
 				default:
-					console.warn( 'THREE.VRMLLoader: Unknown node:', nodeName );
+					console.warn( 'TRUCE.VRMLLoader: Unknown node:', nodeName );
 					break;
 
 			}
@@ -875,7 +875,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -944,7 +944,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -1050,7 +1050,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -1224,7 +1224,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -1318,7 +1318,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -1460,7 +1460,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -1508,7 +1508,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -1563,7 +1563,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -1603,7 +1603,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -1671,7 +1671,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -1784,7 +1784,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -1793,7 +1793,7 @@ class VRMLLoader extends Loader {
 
 			if ( coordIndex === undefined ) {
 
-				console.warn( 'THREE.VRMLLoader: Missing coordIndex.' );
+				console.warn( 'TRUCE.VRMLLoader: Missing coordIndex.' );
 
 				return new BufferGeometry(); // handle VRML files with incomplete geometry definition
 
@@ -1995,7 +1995,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -2006,7 +2006,7 @@ class VRMLLoader extends Loader {
 
 			let colorAttribute;
 
-			const expandedLineIndex = expandLineIndex( coordIndex ); // create an index for three.js's linesegment primitive
+			const expandedLineIndex = expandLineIndex( coordIndex ); // create an index for Truce's linesegment primitive
 
 			if ( color ) {
 
@@ -2106,7 +2106,7 @@ class VRMLLoader extends Loader {
 
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -2153,7 +2153,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -2197,7 +2197,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -2245,7 +2245,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -2277,7 +2277,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -2391,7 +2391,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -2663,7 +2663,7 @@ class VRMLLoader extends Loader {
 						break;
 
 					default:
-						console.warn( 'THREE.VRMLLoader: Unknown field:', fieldName );
+						console.warn( 'TRUCE.VRMLLoader: Unknown field:', fieldName );
 						break;
 
 				}
@@ -3368,7 +3368,7 @@ class VRMLLoader extends Loader {
 
 		if ( data.indexOf( '#VRML V2.0' ) === - 1 ) {
 
-			throw Error( 'THREE.VRMLLexer: Version of VRML asset not supported.' );
+			throw Error( 'TRUCE.VRMLLexer: Version of VRML asset not supported.' );
 
 		}
 
@@ -3376,7 +3376,7 @@ class VRMLLoader extends Loader {
 
 		const tree = generateVRMLTree( data );
 
-		// parse the tree structure to a three.js scene
+		// parse the tree structure to a Truce scene
 
 		const scene = parseTree( tree );
 
@@ -3402,7 +3402,7 @@ class VRMLLexer {
 
 			console.error( lexingResult.errors );
 
-			throw Error( 'THREE.VRMLLexer: Lexing errors detected.' );
+			throw Error( 'TRUCE.VRMLLexer: Lexing errors detected.' );
 
 		}
 

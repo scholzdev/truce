@@ -4,7 +4,7 @@ import {
 
 /**
  * @module ColorCorrectionShader
- * @three_import import { ColorCorrectionShader } from 'truce/addons/shaders/ColorCorrectionShader.js';
+ * @truce_import import { ColorCorrectionShader } from 'truce/addons/shaders/ColorCorrectionShader.js';
  */
 
 /**

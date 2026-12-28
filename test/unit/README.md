@@ -13,7 +13,7 @@ You can run the unit tests in two ways:
   While the headful mode is running you can also use any browser to navigate to http://localhost:8080/test/unit/UnitTests.html or http://localhost:8080/test/unit/UnitTestsAddons.html to run the tests in that browser.  
   Further changes to the library will not be reflected until the page is refreshed.
 
-See [Installation](https://threejs.org/docs/#manual/introduction/Installation) for more information.
+See [Installation](https://github.com/scholzdev/truce) for more information.
 
 ## Notes
 

@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - buffergeometry - lines - indexed</title>
+		<title>Truce webgl - buffergeometry - lines - indexed</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - buffergeometry - lines - indexed">
+		<meta property="og:title" content="Truce webgl - buffergeometry - lines - indexed">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_buffergeometry_lines_indexed.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_buffergeometry_lines_indexed.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 
 		<div id="container"></div>
-		<div id="info"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> webgl - buffergeometry - lines - indexed</div>
+		<div id="info"><a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> webgl - buffergeometry - lines - indexed</div>
 
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -43,13 +41,13 @@
 
 				container = document.getElementById( 'container' );
 
-				camera = new THREE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera = new TRUCE.PerspectiveCamera( 27, window.innerWidth / window.innerHeight, 1, 10000 );
 				camera.position.z = 9000;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				const geometry = new THREE.BufferGeometry();
-				const material = new THREE.LineBasicMaterial( { vertexColors: true } );
+				const geometry = new TRUCE.BufferGeometry();
+				const material = new TRUCE.LineBasicMaterial( { vertexColors: true } );
 
 				const indices = [];
 				const positions = [];
@@ -134,8 +132,8 @@
 
 				snowflake(
 					[
-						new THREE.Vector3( 0, y, 0 ),
-						new THREE.Vector3( 500, y, 0 )
+						new TRUCE.Vector3( 0, y, 0 ),
+						new TRUCE.Vector3( 500, y, 0 )
 					],
 					false, 600
 				);
@@ -143,9 +141,9 @@
 				y += 600;
 				snowflake(
 					[
-						new THREE.Vector3( 0, y, 0 ),
-						new THREE.Vector3( 250, y + 400, 0 ),
-						new THREE.Vector3( 500, y, 0 )
+						new TRUCE.Vector3( 0, y, 0 ),
+						new TRUCE.Vector3( 250, y + 400, 0 ),
+						new TRUCE.Vector3( 500, y, 0 )
 					],
 					true, 600
 				);
@@ -153,10 +151,10 @@
 				y += 600;
 				snowflake(
 					[
-						new THREE.Vector3( 0, y, 0 ),
-						new THREE.Vector3( 500, y, 0 ),
-						new THREE.Vector3( 500, y + 500, 0 ),
-						new THREE.Vector3( 0, y + 500, 0 )
+						new TRUCE.Vector3( 0, y, 0 ),
+						new TRUCE.Vector3( 500, y, 0 ),
+						new TRUCE.Vector3( 500, y + 500, 0 ),
+						new TRUCE.Vector3( 0, y + 500, 0 )
 					],
 					true, 600
 				);
@@ -164,15 +162,15 @@
 				y += 1000;
 				snowflake(
 					[
-						new THREE.Vector3( 250, y, 0 ),
-						new THREE.Vector3( 500, y, 0 ),
-						new THREE.Vector3( 250, y, 0 ),
-						new THREE.Vector3( 250, y + 250, 0 ),
-						new THREE.Vector3( 250, y, 0 ),
-						new THREE.Vector3( 0, y, 0 ),
-						new THREE.Vector3( 250, y, 0 ),
-						new THREE.Vector3( 250, y - 250, 0 ),
-						new THREE.Vector3( 250, y, 0 )
+						new TRUCE.Vector3( 250, y, 0 ),
+						new TRUCE.Vector3( 500, y, 0 ),
+						new TRUCE.Vector3( 250, y, 0 ),
+						new TRUCE.Vector3( 250, y + 250, 0 ),
+						new TRUCE.Vector3( 250, y, 0 ),
+						new TRUCE.Vector3( 0, y, 0 ),
+						new TRUCE.Vector3( 250, y, 0 ),
+						new TRUCE.Vector3( 250, y - 250, 0 ),
+						new TRUCE.Vector3( 250, y, 0 )
 					],
 					false, 600
 				);
@@ -180,20 +178,20 @@
 				//
 
 				geometry.setIndex( indices );
-				geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( positions, 3 ) );
-				geometry.setAttribute( 'color', new THREE.Float32BufferAttribute( colors, 3 ) );
+				geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( positions, 3 ) );
+				geometry.setAttribute( 'color', new TRUCE.Float32BufferAttribute( colors, 3 ) );
 				geometry.computeBoundingSphere();
 
-				const lineSegments = new THREE.LineSegments( geometry, material );
+				const lineSegments = new TRUCE.LineSegments( geometry, material );
 				lineSegments.position.x -= 1200;
 				lineSegments.position.y -= 1200;
 
-				parent_node = new THREE.Object3D();
+				parent_node = new TRUCE.Object3D();
 				parent_node.add( lineSegments );
 
 				scene.add( parent_node );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

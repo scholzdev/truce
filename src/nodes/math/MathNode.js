@@ -299,7 +299,7 @@ class MathNode extends Node {
 
 				if ( builder.shaderStage !== 'fragment' && ( method === MathNode.DFDX || method === MathNode.DFDY ) ) {
 
-					throw new NodeError( `THREE.TSL: "${ method }()" can't be used in the ${ builder.shaderStage } stage, only in the fragment stage.`, this.stackTrace );
+					throw new NodeError( `TRUCE.TSL: "${ method }()" can't be used in the ${ builder.shaderStage } stage, only in the fragment stage.`, this.stackTrace );
 
 				}
 

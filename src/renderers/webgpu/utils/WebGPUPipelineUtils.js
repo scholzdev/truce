@@ -161,7 +161,7 @@ class WebGPUPipelineUtils {
 
 						if ( targetBlending !== MaterialBlending && ( targetBlending !== NoBlending || materialBlending !== undefined ) ) {
 
-							throw new Error( `THREE.WebGPURenderer: This device can't blend the textures of a render target (MRT) in different ways, but "${ texture.name }" does not use the blending of the material. Set material.transparent = false, or a BlendMode( MaterialBlending ) for "${ texture.name }".` );
+							throw new Error( `TRUCE.WebGPURenderer: This device can't blend the textures of a render target (MRT) in different ways, but "${ texture.name }" does not use the blending of the material. Set material.transparent = false, or a BlendMode( MaterialBlending ) for "${ texture.name }".` );
 
 						}
 
@@ -238,7 +238,7 @@ class WebGPUPipelineUtils {
 
 				depthStencil.depthBias = ( this.backend.renderer.reversedDepthBuffer ) ? - material.polygonOffsetUnits : material.polygonOffsetUnits;
 				depthStencil.depthBiasSlopeScale = ( this.backend.renderer.reversedDepthBuffer ) ? - material.polygonOffsetFactor : material.polygonOffsetFactor;
-				depthStencil.depthBiasClamp = 0; // three.js does not provide an API to configure this value
+				depthStencil.depthBiasClamp = 0; // Truce does not provide an API to configure this value
 
 			}
 
@@ -279,7 +279,7 @@ class WebGPUPipelineUtils {
 
 			pipelineData.pipeline = null; // it is not ready
 
-			renderer._deviceErrors.addPipeline( pipeline, cause, `THREE.WebGPURenderer: The graphics card can't use a shader: ${ message }`, this._getShaderErrors( stages ) );
+			renderer._deviceErrors.addPipeline( pipeline, cause, `TRUCE.WebGPURenderer: The graphics card can't use a shader: ${ message }`, this._getShaderErrors( stages ) );
 
 		};
 
@@ -422,7 +422,7 @@ class WebGPUPipelineUtils {
 
 			}
 
-			if ( errors.length > 0 ) return `THREE.WebGPURenderer: The ${ program.stage } shader does not compile: ${ errors.slice( 0, 3 ).join( '\n' ) }`;
+			if ( errors.length > 0 ) return `TRUCE.WebGPURenderer: The ${ program.stage } shader does not compile: ${ errors.slice( 0, 3 ).join( '\n' ) }`;
 
 		}
 
@@ -512,10 +512,10 @@ class WebGPUPipelineUtils {
 						break;
 
 					case SubtractiveBlending:
-						throw new Error( `THREE.WebGPURenderer: SubtractiveBlending needs ${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true.` );
+						throw new Error( `TRUCE.WebGPURenderer: SubtractiveBlending needs ${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true.` );
 
 					case MultiplyBlending:
-						throw new Error( `THREE.WebGPURenderer: MultiplyBlending needs ${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true.` );
+						throw new Error( `TRUCE.WebGPURenderer: MultiplyBlending needs ${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true.` );
 
 				}
 
@@ -525,7 +525,7 @@ class WebGPUPipelineUtils {
 
 		if ( color === undefined || alpha === undefined ) {
 
-			throw new Error( `THREE.WebGPURenderer: Unsupported blending: ${ blending }. Use one of the constants like NormalBlending.` );
+			throw new Error( `TRUCE.WebGPURenderer: Unsupported blending: ${ blending }. Use one of the constants like NormalBlending.` );
 
 		}
 
@@ -562,7 +562,7 @@ class WebGPUPipelineUtils {
 	 * Returns the GPU blend factor which is required for the pipeline creation.
 	 *
 	 * @private
-	 * @param {number} blend - The blend factor as a three.js constant.
+	 * @param {number} blend - The blend factor as a Truce constant.
 	 * @return {string} The GPU blend factor.
 	 */
 	_getBlendFactor( blend ) {
@@ -626,7 +626,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				throw new Error( `THREE.WebGPURenderer: Unsupported blendSrc or blendDst: ${ blend }. Use one of the constants like SrcAlphaFactor.` );
+				throw new Error( `TRUCE.WebGPURenderer: Unsupported blendSrc or blendDst: ${ blend }. Use one of the constants like SrcAlphaFactor.` );
 
 		}
 
@@ -682,7 +682,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				throw new Error( `THREE.WebGPURenderer: Unsupported stencilFunc: ${ stencilFunc }. Use one of the constants like EqualStencilFunc.` );
+				throw new Error( `TRUCE.WebGPURenderer: Unsupported stencilFunc: ${ stencilFunc }. Use one of the constants like EqualStencilFunc.` );
 
 		}
 
@@ -694,7 +694,7 @@ class WebGPUPipelineUtils {
 	 * Returns the GPU stencil operation which is required for the pipeline creation.
 	 *
 	 * @private
-	 * @param {number} op - A three.js constant defining the stencil operation.
+	 * @param {number} op - A Truce constant defining the stencil operation.
 	 * @return {string} The GPU stencil operation.
 	 */
 	_getStencilOperation( op ) {
@@ -736,7 +736,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				throw new Error( `THREE.WebGPURenderer: Unsupported stencilFail, stencilZFail or stencilZPass: ${ op }. Use one of the constants like ReplaceStencilOp.` );
+				throw new Error( `TRUCE.WebGPURenderer: Unsupported stencilFail, stencilZFail or stencilZPass: ${ op }. Use one of the constants like ReplaceStencilOp.` );
 
 		}
 
@@ -748,7 +748,7 @@ class WebGPUPipelineUtils {
 	 * Returns the GPU blend operation which is required for the pipeline creation.
 	 *
 	 * @private
-	 * @param {number} blendEquation - A three.js constant defining the blend equation.
+	 * @param {number} blendEquation - A Truce constant defining the blend equation.
 	 * @return {string} The GPU blend operation.
 	 */
 	_getBlendOperation( blendEquation ) {
@@ -778,7 +778,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				throw new Error( `THREE.WebGPURenderer: Unsupported blendEquation: ${ blendEquation }. Use one of the constants like AddEquation.` );
+				throw new Error( `TRUCE.WebGPURenderer: Unsupported blendEquation: ${ blendEquation }. Use one of the constants like AddEquation.` );
 
 		}
 
@@ -889,7 +889,7 @@ class WebGPUPipelineUtils {
 					break;
 
 				default:
-					throw new Error( `THREE.WebGPURenderer: Unsupported depthFunc: ${ material.depthFunc }. Use one of the constants like LessEqualDepth.` );
+					throw new Error( `TRUCE.WebGPURenderer: Unsupported depthFunc: ${ material.depthFunc }. Use one of the constants like LessEqualDepth.` );
 
 			}
 

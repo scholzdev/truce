@@ -314,7 +314,7 @@ class SkinnedMesh extends Mesh {
 
 		} else {
 
-			throw new Error( `THREE.SkinnedMesh: Unsupported bindMode${ this.name ? ` of "${ this.name }"` : '' }: ${ this.bindMode }. Use AttachedBindMode or DetachedBindMode.` );
+			throw new Error( `TRUCE.SkinnedMesh: Unsupported bindMode${ this.name ? ` of "${ this.name }"` : '' }: ${ this.bindMode }. Use AttachedBindMode or DetachedBindMode.` );
 
 		}
 

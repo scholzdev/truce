@@ -109,7 +109,7 @@ class DeferredNode extends Node {
 
 			if ( properties.outputNode === null ) {
 
-				throw new NodeError( `THREE.TSL: The method "${ name }()" does not exist for this node.`, this.stackTrace );
+				throw new NodeError( `TRUCE.TSL: The method "${ name }()" does not exist for this node.`, this.stackTrace );
 
 			}
 
@@ -137,7 +137,7 @@ export default DeferredNode;
  */
 export function addDeferredMethod( name ) {
 
-	if ( Node.prototype[ name ] !== undefined ) throw new Error( `THREE.TSL: The method "${ name }()" of the nodes already exists.` );
+	if ( Node.prototype[ name ] !== undefined ) throw new Error( `TRUCE.TSL: The method "${ name }()" of the nodes already exists.` );
 
 	Node.prototype[ name ] = function ( ...params ) {
 

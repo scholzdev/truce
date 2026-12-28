@@ -72,7 +72,7 @@ function deprecateValue( uniform, message ) {
  * ```
  *
  * @augments Mesh
- * @three_import import { Sky } from 'truce/addons/objects/Sky.js';
+ * @truce_import import { Sky } from 'truce/addons/objects/Sky.js';
  */
 class Sky extends Mesh {
 

@@ -3,9 +3,7 @@
     <title>Scene Graph</title>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@threejs">
-    <meta name="twitter:title" content="Three.js – Scene Graph">
-    <meta property="og:image" content="https://threejs.org/files/share.png">
+    <meta name="twitter:title" content="Truce – Scene Graph">
     <link rel="shortcut icon" href="../../files/favicon_white.ico" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="../../files/favicon.ico" media="(prefers-color-scheme: light)">
 
@@ -14,7 +12,7 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js"
+    "truce": "../../build/truce.module.js"
   }
 }
 </script>
@@ -26,10 +24,10 @@
       </div>
       <div class="lesson">
         <div class="lesson-main">
-          <p>This article is part of a series of articles about three.js. The
-first article is <a href="fundamentals.html">three.js fundamentals</a>. If
+          <p>This article is part of a series of articles about Truce. The
+first article is <a href="fundamentals.html">Truce fundamentals</a>. If
 you haven't read that yet you might want to consider starting there.</p>
-<p>Three.js's core is arguably its scene graph. A scene graph in a 3D
+<p>Truce's core is arguably its scene graph. A scene graph in a 3D
 engine is a hierarchy of nodes in a graph where each node represents
 a local space.</p>
 <p><img src="../resources/images/scenegraph-generic.svg" align="center"></p>
@@ -42,8 +40,8 @@ view it's rotating in the "local space" of the Earth. Even though
 its motion relative to the Sun is some crazy spirograph like
 curve from the Moon's point of view it just has to concern itself with rotating
 around the Earth's local space.</p>
-<p></p><div class="threejs_diagram_container">
-  <iframe class="threejs_diagram " style="width: 400px; height: 300px;" src="/manual/foo/../resources/moon-orbit.html"></iframe>
+<p></p><div class="truce_diagram_container">
+  <iframe class="truce_diagram " style="width: 400px; height: 300px;" src="/manual/foo/../resources/moon-orbit.html"></iframe>
 </div>
 
 <p></p>
@@ -70,11 +68,11 @@ const objects = [];
 const radius = 1;
 const widthSegments = 6;
 const heightSegments = 6;
-const sphereGeometry = new THREE.SphereGeometry(
+const sphereGeometry = new TRUCE.SphereGeometry(
     radius, widthSegments, heightSegments);
 
-const sunMaterial = new THREE.MeshPhongMaterial({emissive: 0xFFFF00});
-const sunMesh = new THREE.Mesh(sphereGeometry, sunMaterial);
+const sunMaterial = new TRUCE.MeshPhongMaterial({emissive: 0xFFFF00});
+const sunMesh = new TRUCE.Mesh(sphereGeometry, sunMaterial);
 sunMesh.scale.set(5, 5, 5);  // make the sun large
 scene.add(sunMesh);
 objects.push(sunMesh);
@@ -92,7 +90,7 @@ represents light that emanates from a single point.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">{
   const color = 0xFFFFFF;
   const intensity = 500;
-  const light = new THREE.PointLight(color, intensity);
+  const light = new TRUCE.PointLight(color, intensity);
   scene.add(light);
 }
 </pre>
@@ -103,7 +101,7 @@ we pass to <code class="notranslate" translate="no">lookAt</code>. Before we do 
 which way the top of the camera is facing or rather which way is "up" for the
 camera. For most situations positive Y being up is good enough but since
 we are looking straight down we need to tell the camera that positive Z is up.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const camera = new TRUCE.PerspectiveCamera(fov, aspect, near, far);
 camera.position.set(0, 50, 0);
 camera.up.set(0, 0, 1);
 camera.lookAt(0, 0, 0);
@@ -115,15 +113,15 @@ objects in our <code class="notranslate" translate="no">objects</code> array wit
 });
 </pre>
 <p>Since we added the <code class="notranslate" translate="no">sunMesh</code> to the <code class="notranslate" translate="no">objects</code> array it will rotate.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/scenegraph-sun.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/scenegraph-sun.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>Now let's add in the earth.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const earthMaterial = new THREE.MeshPhongMaterial({color: 0x2233FF, emissive: 0x112244});
-const earthMesh = new THREE.Mesh(sphereGeometry, earthMaterial);
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const earthMaterial = new TRUCE.MeshPhongMaterial({color: 0x2233FF, emissive: 0x112244});
+const earthMesh = new TRUCE.Mesh(sphereGeometry, earthMaterial);
 earthMesh.position.x = 10;
 scene.add(earthMesh);
 objects.push(earthMesh);
@@ -134,9 +132,9 @@ so that it will show up against our black background.</p>
 an <code class="notranslate" translate="no">earthMesh</code>. We position that 10 units to the left of the sun
 and add it to the scene.  Since we added it to our <code class="notranslate" translate="no">objects</code> array it will
 rotate too.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/scenegraph-sun-earth.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/scenegraph-sun-earth.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -146,9 +144,9 @@ going around the sun. Let's make the earth a child of the sun</p>
 +sunMesh.add(earthMesh);
 </pre>
 <p>and...</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth-orbit.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/scenegraph-sun-earth-orbit.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth-orbit.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/scenegraph-sun-earth-orbit.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -164,19 +162,19 @@ its scale set to 5x with <code class="notranslate" translate="no">sunMesh.scale.
 <p><img src="../resources/images/scenegraph-sun-earth.svg" align="center"></p>
 <p>To fix it let's add an empty scene graph node. We'll parent both the sun and the earth
 to that node.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const solarSystem = new THREE.Object3D();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const solarSystem = new TRUCE.Object3D();
 +scene.add(solarSystem);
 +objects.push(solarSystem);
 
-const sunMaterial = new THREE.MeshPhongMaterial({emissive: 0xFFFF00});
-const sunMesh = new THREE.Mesh(sphereGeometry, sunMaterial);
+const sunMaterial = new TRUCE.MeshPhongMaterial({emissive: 0xFFFF00});
+const sunMesh = new TRUCE.Mesh(sphereGeometry, sunMaterial);
 sunMesh.scale.set(5, 5, 5);
 -scene.add(sunMesh);
 +solarSystem.add(sunMesh);
 objects.push(sunMesh);
 
-const earthMaterial = new THREE.MeshPhongMaterial({color: 0x2233FF, emissive: 0x112244});
-const earthMesh = new THREE.Mesh(sphereGeometry, earthMaterial);
+const earthMaterial = new TRUCE.MeshPhongMaterial({color: 0x2233FF, emissive: 0x112244});
+const earthMesh = new TRUCE.Mesh(sphereGeometry, earthMaterial);
 earthMesh.position.x = 10;
 -sunMesh.add(earthMesh);
 +solarSystem.add(earthMesh);
@@ -189,33 +187,33 @@ but unlike a <a href="/docs/#api/en/objects/Mesh"><code class="notranslate" tran
 <p>Both the <code class="notranslate" translate="no">sunMesh</code> and the <code class="notranslate" translate="no">earthMesh</code> are children of the <code class="notranslate" translate="no">solarSystem</code>. All 3
 are being rotated and now because the <code class="notranslate" translate="no">earthMesh</code> is not a child of the <code class="notranslate" translate="no">sunMesh</code>
 it is no longer scaled by 5x.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth-orbit-fixed.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/scenegraph-sun-earth-orbit-fixed.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth-orbit-fixed.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/scenegraph-sun-earth-orbit-fixed.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>Much better. The earth is smaller than the sun and it's rotating around the sun
 and rotating itself.</p>
 <p>Continuing that same pattern let's add a moon.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const earthOrbit = new THREE.Object3D();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">+const earthOrbit = new TRUCE.Object3D();
 +earthOrbit.position.x = 10;
 +solarSystem.add(earthOrbit);
 +objects.push(earthOrbit);
 
-const earthMaterial = new THREE.MeshPhongMaterial({color: 0x2233FF, emissive: 0x112244});
-const earthMesh = new THREE.Mesh(sphereGeometry, earthMaterial);
--earthMesh.position.x = 10; // note that this offset is already set in its parent's THREE.Object3D object "earthOrbit"
+const earthMaterial = new TRUCE.MeshPhongMaterial({color: 0x2233FF, emissive: 0x112244});
+const earthMesh = new TRUCE.Mesh(sphereGeometry, earthMaterial);
+-earthMesh.position.x = 10; // note that this offset is already set in its parent's TRUCE.Object3D object "earthOrbit"
 -solarSystem.add(earthMesh);
 +earthOrbit.add(earthMesh);
 objects.push(earthMesh);
 
-+const moonOrbit = new THREE.Object3D();
++const moonOrbit = new TRUCE.Object3D();
 +moonOrbit.position.x = 2;
 +earthOrbit.add(moonOrbit);
 
-+const moonMaterial = new THREE.MeshPhongMaterial({color: 0x888888, emissive: 0x222222});
-+const moonMesh = new THREE.Mesh(sphereGeometry, moonMaterial);
++const moonMaterial = new TRUCE.MeshPhongMaterial({color: 0x888888, emissive: 0x222222});
++const moonMesh = new TRUCE.Mesh(sphereGeometry, moonMaterial);
 +moonMesh.scale.set(.5, .5, .5);
 +moonOrbit.add(moonMesh);
 +objects.push(moonMesh);
@@ -225,9 +223,9 @@ and added both the <code class="notranslate" translate="no">earthMesh</code> and
 to the <code class="notranslate" translate="no">moonOrbit</code>. The new scene graph looks like this.</p>
 <p><img src="../resources/images/scenegraph-sun-earth-moon.svg" align="center"></p>
 <p>and here's that</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth-moon.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/scenegraph-sun-earth-moon.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth-moon.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/scenegraph-sun-earth-moon.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -235,7 +233,7 @@ to the <code class="notranslate" translate="no">moonOrbit</code>. The new scene 
 of this article but we didn't have to manually compute it. We just
 setup our scene graph to do it for us.</p>
 <p>It is often useful to draw something to visualize the nodes in the scene graph.
-Three.js has some helpful ummmm, helpers to ummm, ... help with this.</p>
+Truce has some helpful ummmm, helpers to ummm, ... help with this.</p>
 <p>One is called an <a href="/docs/#api/en/helpers/AxesHelper"><code class="notranslate" translate="no">AxesHelper</code></a>. It draws 3 lines representing the local
 <span style="color:red">X</span>,
 <span style="color:green">Y</span>, and
@@ -243,7 +241,7 @@ Three.js has some helpful ummmm, helpers to ummm, ... help with this.</p>
 created.</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">// add an AxesHelper to each node
 objects.forEach((node) =&gt; {
-  const axes = new THREE.AxesHelper();
+  const axes = new TRUCE.AxesHelper();
   axes.material.depthTest = false;
   axes.renderOrder = 1;
   node.add(axes);
@@ -254,9 +252,9 @@ To do this we set their material's <code class="notranslate" translate="no">dept
 not check to see if they are drawing behind something else. We also
 set their <code class="notranslate" translate="no">renderOrder</code> to 1 (the default is 0) so that they get drawn after
 all the spheres. Otherwise a sphere might draw over them and cover them up.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth-moon-axes.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/scenegraph-sun-earth-moon-axes.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth-moon-axes.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/scenegraph-sun-earth-moon-axes.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -272,7 +270,7 @@ to turn them on/off for each node.
 While we're at it let's also add another helper called the <a href="/docs/#api/en/helpers/GridHelper"><code class="notranslate" translate="no">GridHelper</code></a>. It
 makes a 2D grid on the X,Z plane. By default the grid is 10x10 units.</p>
 <p>We're also going to use <a href="https://github.com/georgealways/lil-gui">lil-gui</a> which is
-a UI library that is very popular with three.js projects. lil-gui takes an
+a UI library that is very popular with Truce projects. lil-gui takes an
 object and a property name on that object and based on the type of the property
 automatically makes a UI to manipulate that property.</p>
 <p>We want to make both a <a href="/docs/#api/en/helpers/GridHelper"><code class="notranslate" translate="no">GridHelper</code></a> and an <a href="/docs/#api/en/helpers/AxesHelper"><code class="notranslate" translate="no">AxesHelper</code></a> for each node. We need
@@ -280,7 +278,7 @@ a label for each node so we'll get rid of the old loop and switch to calling
 some function to add the helpers for each node</p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">-// add an AxesHelper to each node
 -objects.forEach((node) =&gt; {
--  const axes = new THREE.AxesHelper();
+-  const axes = new TRUCE.AxesHelper();
 -  axes.material.depthTest = false;
 -  axes.renderOrder = 1;
 -  node.add(axes);
@@ -315,12 +313,12 @@ the visible property of both the <a href="/docs/#api/en/helpers/AxesHelper"><cod
 // to look at.
 class AxisGridHelper {
   constructor(node, units = 10) {
-    const axes = new THREE.AxesHelper();
+    const axes = new TRUCE.AxesHelper();
     axes.material.depthTest = false;
     axes.renderOrder = 2;  // after the grid
     node.add(axes);
 
-    const grid = new THREE.GridHelper(units, units);
+    const grid = new TRUCE.GridHelper(units, units);
     grid.material.depthTest = false;
     grid.renderOrder = 1;
     node.add(grid);
@@ -342,9 +340,9 @@ class AxisGridHelper {
 <p>One thing to notice is we set the <code class="notranslate" translate="no">renderOrder</code> of the <a href="/docs/#api/en/helpers/AxesHelper"><code class="notranslate" translate="no">AxesHelper</code></a>
 to 2 and for the <a href="/docs/#api/en/helpers/GridHelper"><code class="notranslate" translate="no">GridHelper</code></a> to 1 so that the axes get drawn after the grid.
 Otherwise the grid might overwrite the axes.</p>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth-moon-axes-grids.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/scenegraph-sun-earth-moon-axes-grids.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-sun-earth-moon-axes-grids.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/scenegraph-sun-earth-moon-axes-grids.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
@@ -370,7 +368,7 @@ moves around and the tank will target the sphere.</p>
 <p>Here's the scene graph. The meshes are colored in green, the <a href="/docs/#api/en/core/Object3D"><code class="notranslate" translate="no">Object3D</code></a>s in blue,
 the lights in gold, and the cameras in purple. One camera has not been added
 to the scene graph.</p>
-<div class="threejs_center"><img src="../resources/images/scenegraph-tank.svg" style="width: 800px;"></div>
+<div class="truce_center"><img src="../resources/images/scenegraph-tank.svg" style="width: 800px;"></div>
 
 <p>Look in the code to see the setup of all of these nodes.</p>
 <p>For the target, the thing the tank is aiming at, there is a <code class="notranslate" translate="no">targetOrbit</code>
@@ -394,8 +392,8 @@ along that curve. 0.0 is the start of the curve. 1.0 is the end of the curve. It
 asks for the current position where it puts the tank. It then asks for a
 position slightly further down the curve and uses that to point the tank in that
 direction using <a href="/docs/#api/en/core/Object3D.lookAt"><code class="notranslate" translate="no">Object3D.lookAt</code></a>.</p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const tankPosition = new THREE.Vector2();
-const tankTarget = new THREE.Vector2();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const tankPosition = new TRUCE.Vector2();
+const tankTarget = new TRUCE.Vector2();
 
 ...
 
@@ -409,7 +407,7 @@ tank.lookAt(tankTarget.x, 0, tankTarget.y);
 <p>The turret on top of the tank is moved automatically by being a child
 of the tank. To point it at the target we just ask for the target's world position
 and then again use <a href="/docs/#api/en/core/Object3D.lookAt"><code class="notranslate" translate="no">Object3D.lookAt</code></a></p>
-<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const targetPosition = new THREE.Vector3();
+<pre class="prettyprint showlinemods notranslate lang-js" translate="no">const targetPosition = new TRUCE.Vector3();
 
 ...
 
@@ -451,15 +449,15 @@ const infoElem = document.querySelector('#info');
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">const camera = cameras[time * .25 % cameras.length | 0];
 infoElem.textContent = camera.desc;
 </pre>
-<p></p><div translate="no" class="threejs_example_container notranslate">
-  <div><iframe class="threejs_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-tank.html"></iframe></div>
-  <a class="threejs_center" href="/manual/examples/scenegraph-tank.html" target="_blank">click here to open in a separate window</a>
+<p></p><div translate="no" class="truce_example_container notranslate">
+  <div><iframe class="truce_example notranslate" translate="no" style=" " src="/manual/examples/resources/editor.html?url=/manual/examples/scenegraph-tank.html"></iframe></div>
+  <a class="truce_center" href="/manual/examples/scenegraph-tank.html" target="_blank">click here to open in a separate window</a>
 </div>
 
 <p></p>
 <p>I hope this gives some idea of how scene graphs work and how you might use them.
 Making <a href="/docs/#api/en/core/Object3D"><code class="notranslate" translate="no">Object3D</code></a> nodes and parenting things to them is an important step to using
-a 3D engine like three.js well. Often it might seem like some complex math is necessary
+a 3D engine like Truce well. Often it might seem like some complex math is necessary
 to make something move and rotate the way you want. For example without a scene graph
 computing the motion of the moon or where to put the wheels of the car relative to its
 body would be very complicated but using a scene graph it becomes much easier.</p>

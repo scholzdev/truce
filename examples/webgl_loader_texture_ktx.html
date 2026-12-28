@@ -1,33 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>three.js webgl - materials - compressed textures</title>
+	<title>Truce webgl - materials - compressed textures</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - compressed textures">
+		<meta property="og:title" content="Truce webgl - materials - compressed textures">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_texture_ktx.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_texture_ktx.jpg">
 	<link type="text/css" rel="stylesheet" href="main.css">
 </head>
 <body>
 
 <div id="info">
-	<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - webgl - compressed KTX textures<br />
+	<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - webgl - compressed KTX textures<br />
 	<a href="https://www.khronos.org/opengles/sdk/tools/KTX/file_format_spec/">Khronos Texture</a> is a lightweight file format for OpenGL
 </div>
 
 <script type="importmap">
 	{
 		"imports": {
-			"truce": "../build/three.module.js",
+			"truce": "../build/truce.module.js",
 			"truce/addons/": "./jsm/"
 		}
 	}
 </script>
 
 <script type="module">
-	import * as THREE from 'truce';
+	import * as TRUCE from 'truce';
 
 	import { KTXLoader } from 'truce/addons/loaders/KTXLoader.js';
 
@@ -53,7 +51,7 @@
 
 	function init() {
 
-		renderer = new THREE.WebGLRenderer( { antialias: true } );
+		renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 		renderer.setPixelRatio( window.devicePixelRatio );
 		renderer.setSize( window.innerWidth, window.innerHeight );
 		renderer.setAnimationLoop( animate );
@@ -67,19 +65,19 @@
 			pvrtc: renderer.extensions.has( 'WEBGL_compressed_texture_pvrtc' )
 		};
 
-		camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 2000 );
+		camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 2000 );
 		camera.position.z = 1000;
 
-		scene = new THREE.Scene();
+		scene = new TRUCE.Scene();
 
-		const ambientLight = new THREE.AmbientLight( 0xffffff, 0.02 );
+		const ambientLight = new TRUCE.AmbientLight( 0xffffff, 0.02 );
 		scene.add( ambientLight );
 
-		const pointLight = new THREE.PointLight( 0xffffff, 2, 0, 0 );
+		const pointLight = new TRUCE.PointLight( 0xffffff, 2, 0, 0 );
 		pointLight.position.z = 300;
 		scene.add( pointLight );
 
-		const geometry = new THREE.BoxGeometry( 200, 200, 200 );
+		const geometry = new TRUCE.BoxGeometry( 200, 200, 200 );
 		let material1, material2, material3;
 
 		// TODO: add cubemap support
@@ -87,82 +85,82 @@
 
 		if ( formats.pvrtc ) {
 
-			material1 = new THREE.MeshBasicMaterial( {
+			material1 = new TRUCE.MeshBasicMaterial( {
 				map: loader.load( 'textures/compressed/disturb_PVR2bpp.ktx' )
 			} );
-			material1.map.colorSpace = THREE.SRGBColorSpace;
-			material2 = new THREE.MeshBasicMaterial( {
+			material1.map.colorSpace = TRUCE.SRGBColorSpace;
+			material2 = new TRUCE.MeshBasicMaterial( {
 				map: loader.load( 'textures/compressed/lensflare_PVR4bpp.ktx' ),
 				depthTest: false,
 				transparent: true,
-				side: THREE.DoubleSide
+				side: TRUCE.DoubleSide
 			} );
-			material2.map.colorSpace = THREE.SRGBColorSpace;
+			material2.map.colorSpace = TRUCE.SRGBColorSpace;
 
-			meshes.push( new THREE.Mesh( geometry, material1 ) );
-			meshes.push( new THREE.Mesh( geometry, material2 ) );
+			meshes.push( new TRUCE.Mesh( geometry, material1 ) );
+			meshes.push( new TRUCE.Mesh( geometry, material2 ) );
 
 		}
 
 		if ( formats.s3tc ) {
 
-			material1 = new THREE.MeshBasicMaterial( {
+			material1 = new TRUCE.MeshBasicMaterial( {
 				map: loader.load( 'textures/compressed/disturb_BC1.ktx' )
 			} );
-			material1.map.colorSpace = THREE.SRGBColorSpace;
-			material2 = new THREE.MeshBasicMaterial( {
+			material1.map.colorSpace = TRUCE.SRGBColorSpace;
+			material2 = new TRUCE.MeshBasicMaterial( {
 				map: loader.load( 'textures/compressed/lensflare_BC3.ktx' ),
 				depthTest: false,
 				transparent: true,
-				side: THREE.DoubleSide
+				side: TRUCE.DoubleSide
 			} );
-			material2.map.colorSpace = THREE.SRGBColorSpace;
-			material3 = new THREE.MeshStandardMaterial( {
+			material2.map.colorSpace = TRUCE.SRGBColorSpace;
+			material3 = new TRUCE.MeshStandardMaterial( {
 				normalMap: loader.load( 'textures/compressed/normal.bc5.ktx' )
 			} );
 
-			meshes.push( new THREE.Mesh( geometry, material1 ) );
-			meshes.push( new THREE.Mesh( geometry, material2 ) );
-			meshes.push( new THREE.Mesh( geometry, material3 ) );
+			meshes.push( new TRUCE.Mesh( geometry, material1 ) );
+			meshes.push( new TRUCE.Mesh( geometry, material2 ) );
+			meshes.push( new TRUCE.Mesh( geometry, material3 ) );
 
 		}
 
 		if ( formats.etc1 ) {
 
-			material1 = new THREE.MeshBasicMaterial( {
+			material1 = new TRUCE.MeshBasicMaterial( {
 				map: loader.load( 'textures/compressed/disturb_ETC1.ktx' )
 			} );
 
-			meshes.push( new THREE.Mesh( geometry, material1 ) );
+			meshes.push( new TRUCE.Mesh( geometry, material1 ) );
 
 		}
 
 		if ( formats.etc2 ) {
 
-			material1 = new THREE.MeshStandardMaterial( {
+			material1 = new TRUCE.MeshStandardMaterial( {
 				normalMap: loader.load( 'textures/compressed/normal.eac_rg.ktx' )
 			} );
 
-			meshes.push( new THREE.Mesh( geometry, material1 ) );
+			meshes.push( new TRUCE.Mesh( geometry, material1 ) );
 
 		}
 
 		if ( formats.astc ) {
 
-			material1 = new THREE.MeshBasicMaterial( {
+			material1 = new TRUCE.MeshBasicMaterial( {
 				map: loader.load( 'textures/compressed/disturb_ASTC4x4.ktx' )
 			} );
-			material1.map.colorSpace = THREE.SRGBColorSpace;
-			material2 = new THREE.MeshBasicMaterial( {
+			material1.map.colorSpace = TRUCE.SRGBColorSpace;
+			material2 = new TRUCE.MeshBasicMaterial( {
 				map: loader.load( 'textures/compressed/lensflare_ASTC8x8.ktx' ),
 				depthTest: false,
 				transparent: true,
-				side: THREE.DoubleSide
+				side: TRUCE.DoubleSide
 			} );
-			material2.map.colorSpace = THREE.SRGBColorSpace;
+			material2.map.colorSpace = TRUCE.SRGBColorSpace;
 
-			meshes.push( new THREE.Mesh( geometry, material1 ) );
-			meshes.push( new THREE.Mesh( geometry, material2 ) );
+			meshes.push( new TRUCE.Mesh( geometry, material1 ) );
+			meshes.push( new TRUCE.Mesh( geometry, material2 ) );
 
 		}
 

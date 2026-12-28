@@ -26,7 +26,7 @@ import { BufferGeometry, Object3D, Sphere, StorageInstancedBufferAttribute, Vect
  * const smoke = new VolumetricParticles( material );
  * smoke.maxCount = 1000;
  * smoke.emitRate = 200;
- * smoke.bounds.set( new THREE.Vector3( 0, 2, 0 ), 3 );
+ * smoke.bounds.set( new TRUCE.Vector3( 0, 2, 0 ), 3 );
  * scene.add( smoke );
  *
  * const smokePass = volumetricParticlesPass( scene, camera );
@@ -45,7 +45,7 @@ import { BufferGeometry, Object3D, Sphere, StorageInstancedBufferAttribute, Vect
  * If `visible` is `false`, the particles are paused.
  *
  * @augments Object3D
- * @three_import import { VolumetricParticles } from 'truce/addons/objects/VolumetricParticles.js';
+ * @truce_import import { VolumetricParticles } from 'truce/addons/objects/VolumetricParticles.js';
  */
 class VolumetricParticles extends Object3D {
 

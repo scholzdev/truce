@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIButton, UIInput, UIPanel, UIRow, UISelect, UIText, UITextArea } from './libs/ui.js';
 
@@ -56,7 +56,7 @@ function SidebarMaterial( editor ) {
 	const materialUUIDRenew = new UIButton( strings.getKey( 'sidebar/material/new' ) ).setMarginLeft( '7px' );
 	materialUUIDRenew.onClick( function () {
 
-		materialUUID.setValue( THREE.MathUtils.generateUUID() );
+		materialUUID.setValue( TRUCE.MathUtils.generateUUID() );
 		update();
 
 	} );
@@ -229,8 +229,8 @@ function SidebarMaterial( editor ) {
 	// depth packing
 
 	const materialDepthPackingOptions = {
-		[ THREE.BasicDepthPacking ]: 'Basic',
-		[ THREE.RGBADepthPacking ]: 'RGBA'
+		[ TRUCE.BasicDepthPacking ]: 'Basic',
+		[ TRUCE.RGBADepthPacking ]: 'RGBA'
 	};
 
 	const materialDepthPacking = new SidebarMaterialConstantProperty( editor, 'depthPacking', strings.getKey( 'sidebar/material/depthPacking' ), materialDepthPackingOptions );
@@ -755,22 +755,22 @@ function SidebarMaterial( editor ) {
 }
 
 const materialClasses = {
-	'LineBasicMaterial': THREE.LineBasicMaterial,
-	'LineDashedMaterial': THREE.LineDashedMaterial,
-	'MeshBasicMaterial': THREE.MeshBasicMaterial,
-	'MeshDepthMaterial': THREE.MeshDepthMaterial,
-	'MeshNormalMaterial': THREE.MeshNormalMaterial,
-	'MeshLambertMaterial': THREE.MeshLambertMaterial,
-	'MeshMatcapMaterial': THREE.MeshMatcapMaterial,
-	'MeshPhongMaterial': THREE.MeshPhongMaterial,
-	'MeshToonMaterial': THREE.MeshToonMaterial,
-	'MeshStandardMaterial': THREE.MeshStandardMaterial,
-	'MeshPhysicalMaterial': THREE.MeshPhysicalMaterial,
-	'RawShaderMaterial': THREE.RawShaderMaterial,
-	'ShaderMaterial': THREE.ShaderMaterial,
-	'ShadowMaterial': THREE.ShadowMaterial,
-	'SpriteMaterial': THREE.SpriteMaterial,
-	'PointsMaterial': THREE.PointsMaterial
+	'LineBasicMaterial': TRUCE.LineBasicMaterial,
+	'LineDashedMaterial': TRUCE.LineDashedMaterial,
+	'MeshBasicMaterial': TRUCE.MeshBasicMaterial,
+	'MeshDepthMaterial': TRUCE.MeshDepthMaterial,
+	'MeshNormalMaterial': TRUCE.MeshNormalMaterial,
+	'MeshLambertMaterial': TRUCE.MeshLambertMaterial,
+	'MeshMatcapMaterial': TRUCE.MeshMatcapMaterial,
+	'MeshPhongMaterial': TRUCE.MeshPhongMaterial,
+	'MeshToonMaterial': TRUCE.MeshToonMaterial,
+	'MeshStandardMaterial': TRUCE.MeshStandardMaterial,
+	'MeshPhysicalMaterial': TRUCE.MeshPhysicalMaterial,
+	'RawShaderMaterial': TRUCE.RawShaderMaterial,
+	'ShaderMaterial': TRUCE.ShaderMaterial,
+	'ShadowMaterial': TRUCE.ShadowMaterial,
+	'SpriteMaterial': TRUCE.SpriteMaterial,
+	'PointsMaterial': TRUCE.PointsMaterial
 };
 
 const vertexShaderVariables = [

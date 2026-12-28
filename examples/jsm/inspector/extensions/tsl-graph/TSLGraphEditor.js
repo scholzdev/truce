@@ -302,7 +302,7 @@ class TSLGraphEditor extends Extension {
 
 				if ( ! this._pending.has( requestId ) ) return;
 				this._pending.delete( requestId );
-				reject( new Error( `THREE.TSLGraphEditor: Timeout for ${type}` ) );
+				reject( new Error( `TRUCE.TSLGraphEditor: Timeout for ${type}` ) );
 
 			}, 5000 );
 

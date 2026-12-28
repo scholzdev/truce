@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { FullScreenQuad } from 'truce/addons/postprocessing/Pass.js';
 
@@ -101,7 +101,7 @@ class UITexture extends UISpan {
 					const loader = new TGALoader();
 					loader.load( event.target.result, function ( texture ) {
 
-						texture.colorSpace = THREE.SRGBColorSpace;
+						texture.colorSpace = TRUCE.SRGBColorSpace;
 						texture.sourceFile = file.name;
 
 						deliver( texture );
@@ -126,7 +126,7 @@ class UITexture extends UISpan {
 
 					ktx2Loader.load( blobURL, function ( texture ) {
 
-						texture.colorSpace = THREE.SRGBColorSpace;
+						texture.colorSpace = TRUCE.SRGBColorSpace;
 						texture.sourceFile = file.name;
 						texture.needsUpdate = true;
 
@@ -169,7 +169,7 @@ class UITexture extends UISpan {
 					const image = document.createElement( 'img' );
 					image.addEventListener( 'load', function () {
 
-						const texture = new THREE.Texture( this );
+						const texture = new TRUCE.Texture( this );
 						texture.sourceFile = file.name;
 						texture.needsUpdate = true;
 
@@ -689,7 +689,7 @@ class UIPoints2 extends UIPoints {
 
 			if ( ! pointUI ) continue;
 
-			points.push( new THREE.Vector2( pointUI.x.getValue(), pointUI.y.getValue() ) );
+			points.push( new TRUCE.Vector2( pointUI.x.getValue(), pointUI.y.getValue() ) );
 			++ count;
 			pointUI.lbl.setValue( count );
 
@@ -785,7 +785,7 @@ class UIPoints3 extends UIPoints {
 
 			if ( ! pointUI ) continue;
 
-			points.push( new THREE.Vector3( pointUI.x.getValue(), pointUI.y.getValue(), pointUI.z.getValue() ) );
+			points.push( new TRUCE.Vector3( pointUI.x.getValue(), pointUI.y.getValue(), pointUI.z.getValue() ) );
 			++ count;
 			pointUI.lbl.setValue( count );
 
@@ -876,13 +876,13 @@ function renderToCanvas( texture ) {
 
 	if ( renderer === undefined ) {
 
-		renderer = new THREE.WebGLRenderer();
+		renderer = new TRUCE.WebGLRenderer();
 
 	}
 
 	if ( fsQuad === undefined ) {
 
-		fsQuad = new FullScreenQuad( new THREE.MeshBasicMaterial() );
+		fsQuad = new FullScreenQuad( new TRUCE.MeshBasicMaterial() );
 
 	}
 

@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<title>ThreeJS Unit Tests - Using Files in /src</title>
+		<title>Truce Unit Tests - Using Files in /src</title>
 		<!-- if we don't set favicon here, we have to intercept the request for it in puppeteer page to prevent console error -->
 		<link rel="icon" type="image/x-icon" href="/files/favicon.ico" />
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qunit@2.25.0/qunit/qunit.css">
@@ -17,9 +17,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../../src/Three.js",
-					"truce/webgpu": "../../src/Three.WebGPU.js",
-					"truce/tsl": "../../src/Three.TSL.js"
+					"truce": "../../src/Truce.js",
+					"truce/webgpu": "../../src/Truce.WebGPU.js",
+					"truce/tsl": "../../src/Truce.TSL.js"
 				}
 			}
 		</script>
@@ -34,7 +34,7 @@
 		</script>
 
 		<!-- add sources to test below -->
-		<script src="./three.source.unit.js" type="module"></script>
+		<script src="./truce.source.unit.js" type="module"></script>
 	</body>
 </html>
 

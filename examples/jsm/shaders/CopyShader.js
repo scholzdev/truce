@@ -1,6 +1,6 @@
 /**
  * @module CopyShader
- * @three_import import { CopyShader } from 'truce/addons/shaders/CopyShader.js';
+ * @truce_import import { CopyShader } from 'truce/addons/shaders/CopyShader.js';
  */
 
 /**

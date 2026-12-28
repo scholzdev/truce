@@ -39,22 +39,22 @@ jobs:
         run: |
           # minify core to measure its size; the other full builds are
           # bundled self-contained by test-treeshake
-          npx terser build/three.core.js --module --compress --mangle --output build/three.core.min.js
+          npx terser build/truce.core.js --module --compress --mangle --output build/truce.core.min.js
 
-          CORE_FILESIZE=$(stat --format=%s build/three.core.min.js)
-          gzip -k build/three.core.min.js
-          CORE_FILESIZE_GZIP=$(stat --format=%s build/three.core.min.js.gz)
+          CORE_FILESIZE=$(stat --format=%s build/truce.core.min.js)
+          gzip -k build/truce.core.min.js
+          CORE_FILESIZE_GZIP=$(stat --format=%s build/truce.core.min.js.gz)
 
-          WEBGL_FILESIZE=$(stat --format=%s test/treeshake/three.module.bundle.min.js)
-          gzip -k test/treeshake/three.module.bundle.min.js
-          WEBGL_FILESIZE_GZIP=$(stat --format=%s test/treeshake/three.module.bundle.min.js.gz)
+          WEBGL_FILESIZE=$(stat --format=%s test/treeshake/truce.module.bundle.min.js)
+          gzip -k test/treeshake/truce.module.bundle.min.js
+          WEBGL_FILESIZE_GZIP=$(stat --format=%s test/treeshake/truce.module.bundle.min.js.gz)
           WEBGL_TREESHAKEN=$(stat --format=%s test/treeshake/index.bundle.min.js)
           gzip -k test/treeshake/index.bundle.min.js
           WEBGL_TREESHAKEN_GZIP=$(stat --format=%s test/treeshake/index.bundle.min.js.gz)
 
-          WEBGPU_FILESIZE=$(stat --format=%s test/treeshake/three.webgpu.bundle.min.js)
-          gzip -k test/treeshake/three.webgpu.bundle.min.js
-          WEBGPU_FILESIZE_GZIP=$(stat --format=%s test/treeshake/three.webgpu.bundle.min.js.gz)
+          WEBGPU_FILESIZE=$(stat --format=%s test/treeshake/truce.webgpu.bundle.min.js)
+          gzip -k test/treeshake/truce.webgpu.bundle.min.js
+          WEBGPU_FILESIZE_GZIP=$(stat --format=%s test/treeshake/truce.webgpu.bundle.min.js.gz)
           WEBGPU_TREESHAKEN=$(stat --format=%s test/treeshake/index.webgpu.bundle.min.js)
           gzip -k test/treeshake/index.webgpu.bundle.min.js
           WEBGPU_TREESHAKEN_GZIP=$(stat --format=%s test/treeshake/index.webgpu.bundle.min.js.gz)

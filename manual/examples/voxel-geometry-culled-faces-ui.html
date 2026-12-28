@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Three.js - Voxel Geometry - UI</title>
+    <title>Truce - Voxel Geometry - UI</title>
     <style>
     html, body {
         height: 100%;
@@ -74,14 +74,14 @@
 <script type="importmap">
 {
   "imports": {
-    "truce": "../../build/three.module.js",
+    "truce": "../../build/truce.module.js",
     "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 class VoxelWorld {
@@ -100,9 +100,9 @@ class VoxelWorld {
 	computeVoxelOffset( x, y, z ) {
 
 		const { cellSize, cellSliceSize } = this;
-		const voxelX = THREE.MathUtils.euclideanModulo( x, cellSize ) | 0;
-		const voxelY = THREE.MathUtils.euclideanModulo( y, cellSize ) | 0;
-		const voxelZ = THREE.MathUtils.euclideanModulo( z, cellSize ) | 0;
+		const voxelX = TRUCE.MathUtils.euclideanModulo( x, cellSize ) | 0;
+		const voxelY = TRUCE.MathUtils.euclideanModulo( y, cellSize ) | 0;
+		const voxelZ = TRUCE.MathUtils.euclideanModulo( z, cellSize ) | 0;
 		return voxelY * cellSliceSize +
            voxelZ * cellSize +
            voxelX;
@@ -414,7 +414,7 @@ VoxelWorld.faces = [
 function main() {
 
 	const canvas = document.querySelector( '#c' );
-	const renderer = new THREE.WebGLRenderer( { antialias: true, canvas } );
+	const renderer = new TRUCE.WebGLRenderer( { antialias: true, canvas } );
 
 	const cellSize = 32;
 
@@ -422,30 +422,30 @@ function main() {
 	const aspect = 2; // the canvas default
 	const near = 0.1;
 	const far = 1000;
-	const camera = new THREE.PerspectiveCamera( fov, aspect, near, far );
+	const camera = new TRUCE.PerspectiveCamera( fov, aspect, near, far );
 	camera.position.set( - cellSize * .3, cellSize * .8, - cellSize * .3 );
 
 	const controls = new OrbitControls( camera, canvas );
 	controls.target.set( cellSize / 2, cellSize / 3, cellSize / 2 );
 	controls.update();
 
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 'lightblue' );
+	const scene = new TRUCE.Scene();
+	scene.background = new TRUCE.Color( 'lightblue' );
 
 	const tileSize = 16;
 	const tileTextureWidth = 256;
 	const tileTextureHeight = 64;
-	const loader = new THREE.TextureLoader();
+	const loader = new TRUCE.TextureLoader();
 	const texture = loader.load( 'resources/images/minecraft/flourish-cc-by-nc-sa.png', render );
-	texture.magFilter = THREE.NearestFilter;
-	texture.minFilter = THREE.NearestFilter;
-	texture.colorSpace = THREE.SRGBColorSpace;
+	texture.magFilter = TRUCE.NearestFilter;
+	texture.minFilter = TRUCE.NearestFilter;
+	texture.colorSpace = TRUCE.SRGBColorSpace;
 
 	function addLight( x, y, z ) {
 
 		const color = 0xFFFFFF;
 		const intensity = 3;
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.position.set( x, y, z );
 		scene.add( light );
 
@@ -461,9 +461,9 @@ function main() {
 		tileTextureHeight,
 	} );
 
-	const material = new THREE.MeshLambertMaterial( {
+	const material = new TRUCE.MeshLambertMaterial( {
 		map: texture,
-		side: THREE.DoubleSide,
+		side: TRUCE.DoubleSide,
 		alphaTest: 0.1,
 		transparent: true,
 	} );
@@ -476,21 +476,21 @@ function main() {
 		const cellZ = Math.floor( z / cellSize );
 		const cellId = world.computeCellId( x, y, z );
 		let mesh = cellIdToMesh[ cellId ];
-		const geometry = mesh ? mesh.geometry : new THREE.BufferGeometry();
+		const geometry = mesh ? mesh.geometry : new TRUCE.BufferGeometry();
 
 		const { positions, normals, uvs, indices } = world.generateGeometryDataForCell( cellX, cellY, cellZ );
 		const positionNumComponents = 3;
-		geometry.setAttribute( 'position', new THREE.BufferAttribute( new Float32Array( positions ), positionNumComponents ) );
+		geometry.setAttribute( 'position', new TRUCE.BufferAttribute( new Float32Array( positions ), positionNumComponents ) );
 		const normalNumComponents = 3;
-		geometry.setAttribute( 'normal', new THREE.BufferAttribute( new Float32Array( normals ), normalNumComponents ) );
+		geometry.setAttribute( 'normal', new TRUCE.BufferAttribute( new Float32Array( normals ), normalNumComponents ) );
 		const uvNumComponents = 2;
-		geometry.setAttribute( 'uv', new THREE.BufferAttribute( new Float32Array( uvs ), uvNumComponents ) );
+		geometry.setAttribute( 'uv', new TRUCE.BufferAttribute( new Float32Array( uvs ), uvNumComponents ) );
 		geometry.setIndex( indices );
 		geometry.computeBoundingSphere();
 
 		if ( ! mesh ) {
 
-			mesh = new THREE.Mesh( geometry, material );
+			mesh = new TRUCE.Mesh( geometry, material );
 			mesh.name = cellId;
 			cellIdToMesh[ cellId ] = mesh;
 			scene.add( mesh );
@@ -646,8 +646,8 @@ function main() {
 		const x = ( pos.x / canvas.width ) * 2 - 1;
 		const y = ( pos.y / canvas.height ) * - 2 + 1; // note we flip Y
 
-		const start = new THREE.Vector3();
-		const end = new THREE.Vector3();
+		const start = new TRUCE.Vector3();
+		const end = new TRUCE.Vector3();
 		start.setFromMatrixPosition( camera.matrixWorld );
 		end.set( x, y, 1 ).unproject( camera );
 

@@ -114,7 +114,7 @@ class AnimationObjectGroup {
 
 			if ( known !== undefined && known !== object ) {
 
-				throw new Error( `THREE.AnimationObjectGroup: There already is another object with the UUID ${ uuid }. Create a new group when a scene is loaded again.` );
+				throw new Error( `TRUCE.AnimationObjectGroup: There already is another object with the UUID ${ uuid }. Create a new group when a scene is loaded again.` );
 
 			}
 

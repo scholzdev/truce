@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - building generator</title>
+		<title>Truce webgpu - building generator</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - building generator">
+		<meta property="og:title" content="Truce webgpu - building generator">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_generator_building.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_generator_building.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Building Generator</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Building Generator</span>
 			</div>
 
 			<small>
@@ -26,9 +24,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -36,7 +34,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { uniform } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -49,13 +47,13 @@
 
 			// reused by updateSun(): the current sun direction and the key-light
 			// colours it blends between as the sun nears the horizon or climbs high
-			const sun = new THREE.Vector3();
-			const sunHorizonColor = new THREE.Color( 0xffb072 );
-			const sunMiddayColor = new THREE.Color( 0xfff4e8 );
+			const sun = new TRUCE.Vector3();
+			const sunHorizonColor = new TRUCE.Color( 0xffb072 );
+			const sunMiddayColor = new TRUCE.Color( 0xfff4e8 );
 
 			// every building takes one flat masonry colour; a uniform lets the seed
 			// repick it without recompiling the shared material
-			const baseColor = uniform( new THREE.Color( 0xc6c0b2 ) );
+			const baseColor = uniform( new TRUCE.Color( 0xc6c0b2 ) );
 
 			const parameters = {
 				seed: 7,
@@ -73,11 +71,11 @@
 
 			async function init() {
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 0.25;
 				renderer.shadowMap.enabled = true;
 				renderer.inspector = new Inspector();
@@ -85,9 +83,9 @@
 
 				await renderer.init();
 
-				pmremGenerator = new THREE.PMREMGenerator( renderer );
+				pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 				scene.environmentIntensity = 0.25; // sky as a soft fill; the sun is the key
 
 				// a physical sky drives both the backdrop and the image-based lighting;
@@ -101,9 +99,9 @@
 
 				// the sky is baked into the environment map from this scene, then moved
 				// to the main scene as the backdrop ( see updateSun )
-				envScene = new THREE.Scene();
+				envScene = new TRUCE.Scene();
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 20000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 20000 );
 				camera.position.set( 120, 95, 155 );
 
 				controls = new OrbitControls( camera, renderer.domElement );
@@ -120,7 +118,7 @@
 				// relief shadows the IBL alone can't give. updateSun() and
 				// fitShadowCamera() drive its colour, intensity and shadow frustum
 
-				sunLight = new THREE.DirectionalLight();
+				sunLight = new TRUCE.DirectionalLight();
 				sunLight.castShadow = true;
 				sunLight.shadow.mapSize.set( 2048, 2048 );
 				sunLight.shadow.bias = - 0.0004;
@@ -132,9 +130,9 @@
 
 				// an invisible ground that only catches the tower's shadow, large
 				// enough to hold the long shadow the low sun casts
-				const ground = new THREE.Mesh(
-					new THREE.PlaneGeometry( 2000, 2000 ).rotateX( - Math.PI / 2 ),
-					new THREE.ShadowMaterial( { color: 0x000000, opacity: 0.35 } )
+				const ground = new TRUCE.Mesh(
+					new TRUCE.PlaneGeometry( 2000, 2000 ).rotateX( - Math.PI / 2 ),
+					new TRUCE.ShadowMaterial( { color: 0x000000, opacity: 0.35 } )
 				);
 				ground.receiveShadow = true;
 				ground.zLayer = 0;
@@ -197,7 +195,7 @@
 				const elevation = Math.max( 0, 1 - u * u ) * 72; // degrees above the horizon, peaks at noon
 				const azimuth = 90 - u * 55; // the sun swings east → west across the day
 
-				sun.setFromSphericalCoords( 1, THREE.MathUtils.degToRad( 90 - elevation ), THREE.MathUtils.degToRad( azimuth ) );
+				sun.setFromSphericalCoords( 1, TRUCE.MathUtils.degToRad( 90 - elevation ), TRUCE.MathUtils.degToRad( azimuth ) );
 				sky.sunPosition.value.copy( sun );
 
 				// physically-motivated key light: real sunlight is far brighter than the
@@ -205,7 +203,7 @@
 				// against the soft sky fill. the longer air path near the horizon dims and
 				// warms it ( the fill dims with it, as the environment is re-baked below ).
 
-				const sinElevation = Math.sin( THREE.MathUtils.degToRad( elevation ) );
+				const sinElevation = Math.sin( TRUCE.MathUtils.degToRad( elevation ) );
 				const transmittance = Math.sqrt( Math.max( sinElevation, 0 ) ); // 0 at the horizon → 1 at the zenith
 				sunLight.color.copy( sunHorizonColor ).lerp( sunMiddayColor, transmittance );
 				sunLight.intensity = 6 * transmittance; // illuminance perpendicular to the rays; the renderer applies N·L per surface

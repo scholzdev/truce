@@ -9,12 +9,12 @@ import { DotScreenShader } from '../shaders/DotScreenShader.js';
  * Pass for creating a dot-screen effect.
  *
  * ```js
- * const pass = new DotScreenPass( new THREE.Vector2( 0, 0 ), 0.5, 0.8 );
+ * const pass = new DotScreenPass( new TRUCE.Vector2( 0, 0 ), 0.5, 0.8 );
  * composer.addPass( pass );
  * ```
  *
  * @augments Pass
- * @three_import import { DotScreenPass } from 'truce/addons/postprocessing/DotScreenPass.js';
+ * @truce_import import { DotScreenPass } from 'truce/addons/postprocessing/DotScreenPass.js';
  */
 class DotScreenPass extends Pass {
 

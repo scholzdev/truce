@@ -5,16 +5,16 @@ It is assumed that you know a little about Node.js and Git. If not, [here's some
 
 * Install [Node.js](https://nodejs.org/)
 * Install [Git](https://git-scm.com/)
-* [Fork](https://help.github.com/en/github/getting-started-with-github/fork-a-repo) three.js
+* [Fork](https://help.github.com/en/github/getting-started-with-github/fork-a-repo) Truce
 * Open your OS’s terminal
 * Change into the directory you’d like
 * Clone your forked repo
 
-      git clone https://github.com/[yourgithubname]/three.js.git
+      git clone https://github.com/[yourgithubname]/truce.git
 
-* Go into the three.js directory.
+* Go into the Truce directory.
 
-      cd ./three.js
+      cd ./truce
 
 * Install the dependencies
 
@@ -26,7 +26,7 @@ As per the npm standard, ‘start’ is the place to begin the package.
 
     npm start
 
-This script will start a local server similar to [threejs.org](https://threejs.org/), but instead will be hosted on your local machine. Browse to https://localhost:8080/ to check it out. It also automatically creates the `build/three.module.js` script anytime there is a change `src` directory.
+This script will start a local server with the documentation, the examples and the editor. Browse to https://localhost:8080/ to check it out. It also automatically creates the `build/truce.module.js` script anytime there is a change `src` directory.
 
 Next scripts run all the appropriate testing.
 
@@ -39,7 +39,7 @@ Most linting errors can be fixed automatically by running
 
     npm run lint-fix
 
-If you’d like to make a build of the source files (e.g. `build/three.module.js`) run:
+If you’d like to make a build of the source files (e.g. `build/truce.module.js`) run:
 
     npm run build
 
@@ -49,7 +49,7 @@ When you’ve decided to make changes, start with the following:
 
 * Update your local repo
 
-      git pull https://github.com/mrdoob/three.js.git
+      git pull https://github.com/scholzdev/truce.git
       git push
 
 * Make a new branch from the dev branch
@@ -80,7 +80,7 @@ This project is currently contributed mostly via everyone's spare time. Please k
 
 ## AI Policy
 
-We welcome the thoughtful use of AI tools when contributing to three.js, provided you follow these guidelines:
+We welcome the thoughtful use of AI tools when contributing to Truce, provided you follow these guidelines:
 
 1. **Understand and review your changes** — Only submit code you have personally reviewed, tested, and can explain.
 2. **Keep PR descriptions concise** — Using AI to help write a PR description is fine, as long as it is clear and concise. Avoid pasting verbose, unedited AI output.

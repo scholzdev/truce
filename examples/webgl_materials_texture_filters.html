@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - texture filtering</title>
+		<title>Truce webgl - materials - texture filtering</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - texture filtering">
+		<meta property="og:title" content="Truce webgl - materials - texture filtering">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_materials_texture_filters.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_materials_texture_filters.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 
@@ -23,7 +21,7 @@
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - texture filtering example<br/>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - texture filtering example<br/>
 			painting by <a href="https://en.wikipedia.org/wiki/Basket_of_Fruit_%28Caravaggio%29">Caravaggio</a>
 		</div>
 
@@ -50,7 +48,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -58,7 +56,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			const SCREEN_WIDTH = window.innerWidth;
 			const SCREEN_HEIGHT = window.innerHeight;
@@ -79,16 +77,16 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 35, SCREEN_WIDTH / SCREEN_HEIGHT, 1, 5000 );
+				camera = new TRUCE.PerspectiveCamera( 35, SCREEN_WIDTH / SCREEN_HEIGHT, 1, 5000 );
 				camera.position.z = 1500;
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0x000000 );
-				scene.fog = new THREE.Fog( 0x000000, 1500, 4000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0x000000 );
+				scene.fog = new TRUCE.Fog( 0x000000, 1500, 4000 );
 
-				scene2 = new THREE.Scene();
-				scene2.background = new THREE.Color( 0x000000 );
-				scene2.fog = new THREE.Fog( 0x000000, 1500, 4000 );
+				scene2 = new TRUCE.Scene();
+				scene2.background = new TRUCE.Color( 0x000000 );
+				scene2.fog = new TRUCE.Fog( 0x000000, 1500, 4000 );
 
 				// GROUND
 
@@ -104,27 +102,27 @@
 				context.fillRect( 0, 0, 64, 64 );
 				context.fillRect( 64, 64, 64, 64 );
 
-				const textureCanvas = new THREE.CanvasTexture( imageCanvas );
-				textureCanvas.colorSpace = THREE.SRGBColorSpace;
+				const textureCanvas = new TRUCE.CanvasTexture( imageCanvas );
+				textureCanvas.colorSpace = TRUCE.SRGBColorSpace;
 				textureCanvas.repeat.set( 1000, 1000 );
-				textureCanvas.wrapS = THREE.RepeatWrapping;
-				textureCanvas.wrapT = THREE.RepeatWrapping;
+				textureCanvas.wrapS = TRUCE.RepeatWrapping;
+				textureCanvas.wrapT = TRUCE.RepeatWrapping;
 
 				const textureCanvas2 = textureCanvas.clone();
-				textureCanvas2.magFilter = THREE.NearestFilter;
-				textureCanvas2.minFilter = THREE.NearestFilter;
+				textureCanvas2.magFilter = TRUCE.NearestFilter;
+				textureCanvas2.minFilter = TRUCE.NearestFilter;
 				textureCanvas2.generateMipmaps = false;
 
-				const materialCanvas = new THREE.MeshBasicMaterial( { map: textureCanvas } );
-				const materialCanvas2 = new THREE.MeshBasicMaterial( { color: 0xffccaa, map: textureCanvas2 } );
+				const materialCanvas = new TRUCE.MeshBasicMaterial( { map: textureCanvas } );
+				const materialCanvas2 = new TRUCE.MeshBasicMaterial( { color: 0xffccaa, map: textureCanvas2 } );
 
-				const geometry = new THREE.PlaneGeometry( 100, 100 );
+				const geometry = new TRUCE.PlaneGeometry( 100, 100 );
 
-				const meshCanvas = new THREE.Mesh( geometry, materialCanvas );
+				const meshCanvas = new TRUCE.Mesh( geometry, materialCanvas );
 				meshCanvas.rotation.x = - Math.PI / 2;
 				meshCanvas.scale.set( 1000, 1000, 1000 );
 
-				const meshCanvas2 = new THREE.Mesh( geometry, materialCanvas2 );
+				const meshCanvas2 = new TRUCE.Mesh( geometry, materialCanvas2 );
 				meshCanvas2.rotation.x = - Math.PI / 2;
 				meshCanvas2.scale.set( 1000, 1000, 1000 );
 
@@ -141,9 +139,9 @@
 					scene.add( meshCanvas );
 					scene2.add( meshCanvas2 );
 
-					const geometry = new THREE.PlaneGeometry( 100, 100 );
-					const mesh = new THREE.Mesh( geometry, materialPainting );
-					const mesh2 = new THREE.Mesh( geometry, materialPainting2 );
+					const geometry = new TRUCE.PlaneGeometry( 100, 100 );
+					const mesh = new TRUCE.Mesh( geometry, materialPainting );
+					const mesh2 = new TRUCE.Mesh( geometry, materialPainting2 );
 
 					addPainting( scene, mesh );
 					addPainting( scene2, mesh2 );
@@ -155,13 +153,13 @@
 
 						zscene.add( zmesh );
 
-						const meshFrame = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { color: 0x000000 } ) );
+						const meshFrame = new TRUCE.Mesh( geometry, new TRUCE.MeshBasicMaterial( { color: 0x000000 } ) );
 						meshFrame.position.z = - 10.0;
 						meshFrame.scale.x = 1.1 * image.width / 100;
 						meshFrame.scale.y = 1.1 * image.height / 100;
 						zscene.add( meshFrame );
 
-						const meshShadow = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { color: 0x000000, opacity: 0.75, transparent: true } ) );
+						const meshShadow = new TRUCE.Mesh( geometry, new TRUCE.MeshBasicMaterial( { color: 0x000000, opacity: 0.75, transparent: true } ) );
 						meshShadow.position.y = - 1.1 * image.height / 2;
 						meshShadow.position.z = - 1.1 * image.height / 2;
 						meshShadow.rotation.x = - Math.PI / 2;
@@ -177,20 +175,20 @@
 
 				};
 
-				const texturePainting = new THREE.TextureLoader().load( 'textures/758px-Canestra_di_frutta_(Caravaggio).jpg', callbackPainting );
-				const texturePainting2 = new THREE.Texture();
+				const texturePainting = new TRUCE.TextureLoader().load( 'textures/758px-Canestra_di_frutta_(Caravaggio).jpg', callbackPainting );
+				const texturePainting2 = new TRUCE.Texture();
 
-				const materialPainting = new THREE.MeshBasicMaterial( { color: 0xffffff, map: texturePainting } );
-				const materialPainting2 = new THREE.MeshBasicMaterial( { color: 0xffccaa, map: texturePainting2 } );
+				const materialPainting = new TRUCE.MeshBasicMaterial( { color: 0xffffff, map: texturePainting } );
+				const materialPainting2 = new TRUCE.MeshBasicMaterial( { color: 0xffccaa, map: texturePainting2 } );
 
-				texturePainting.colorSpace = THREE.SRGBColorSpace;
-				texturePainting2.colorSpace = THREE.SRGBColorSpace;
-				texturePainting2.minFilter = texturePainting2.magFilter = THREE.NearestFilter;
-				texturePainting.minFilter = texturePainting.magFilter = THREE.LinearFilter;
-				texturePainting.mapping = THREE.UVMapping;
+				texturePainting.colorSpace = TRUCE.SRGBColorSpace;
+				texturePainting2.colorSpace = TRUCE.SRGBColorSpace;
+				texturePainting2.minFilter = texturePainting2.magFilter = TRUCE.NearestFilter;
+				texturePainting.minFilter = texturePainting.magFilter = TRUCE.LinearFilter;
+				texturePainting.mapping = TRUCE.UVMapping;
 
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( SCREEN_WIDTH, SCREEN_HEIGHT );
 				renderer.setAnimationLoop( animate );

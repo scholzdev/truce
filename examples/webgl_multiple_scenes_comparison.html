@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - scene - multiple - compare</title>
+		<title>Truce webgl - scene - multiple - compare</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - scene - multiple - compare">
+		<meta property="og:title" content="Truce webgl - scene - multiple - compare">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_multiple_scenes_comparison.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_multiple_scenes_comparison.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			.container {
@@ -35,7 +33,7 @@
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - multiple scenes comparison<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - multiple scenes comparison<br />
 		</div>
 
 		<div class="container">
@@ -45,7 +43,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -53,7 +51,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
@@ -68,18 +66,18 @@
 
 				container = document.querySelector( '.container' );
 
-				sceneL = new THREE.Scene();
-				sceneL.background = new THREE.Color( 0xBCD48F );
+				sceneL = new TRUCE.Scene();
+				sceneL.background = new TRUCE.Color( 0xBCD48F );
 
-				sceneR = new THREE.Scene();
-				sceneR.background = new THREE.Color( 0x8FBCD4 );
+				sceneR = new TRUCE.Scene();
+				sceneR.background = new TRUCE.Color( 0x8FBCD4 );
 
-				camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera = new TRUCE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 100 );
 				camera.position.z = 6;
 
 				controls = new OrbitControls( camera, container );
 
-				const light = new THREE.HemisphereLight( 0xffffff, 0x444444, 3 );
+				const light = new TRUCE.HemisphereLight( 0xffffff, 0x444444, 3 );
 				light.position.set( - 2, 2, 2 );
 				sceneL.add( light.clone() );
 				sceneR.add( light.clone() );
@@ -87,7 +85,7 @@
 				initMeshes();
 				initSlider();
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setScissorTest( true );
@@ -100,12 +98,12 @@
 
 			function initMeshes() {
 
-				const geometry = new THREE.IcosahedronGeometry( 1, 3 );
+				const geometry = new TRUCE.IcosahedronGeometry( 1, 3 );
 
-				const meshL = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+				const meshL = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 				sceneL.add( meshL );
 
-				const meshR = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial( { wireframe: true } ) );
+				const meshR = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial( { wireframe: true } ) );
 				sceneR.add( meshR );
 
 			}

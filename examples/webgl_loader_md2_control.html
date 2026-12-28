@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - morphtargets - MD2 controls</title>
+		<title>Truce webgl - morphtargets - MD2 controls</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - morphtargets - MD2 controls">
+		<meta property="og:title" content="Truce webgl - morphtargets - MD2 controls">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_md2_control.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_md2_control.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 		<style>
 			body {
@@ -22,14 +20,14 @@
 
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - MD2 Loader<br />
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - MD2 Loader<br />
 			use arrows to control characters, mouse for camera
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -37,7 +35,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import Stats from 'truce/addons/libs/stats.module.js';
 
@@ -66,7 +64,7 @@
 
 			};
 
-			const timer = new THREE.Timer();
+			const timer = new TRUCE.Timer();
 			timer.connect( document );
 
 			init();
@@ -78,20 +76,20 @@
 
 				// CAMERA
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 4000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 4000 );
 				camera.position.set( 0, 150, 1300 );
 
 				// SCENE
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xffffff );
-				scene.fog = new THREE.Fog( 0xffffff, 1000, 4000 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xffffff );
+				scene.fog = new TRUCE.Fog( 0xffffff, 1000, 4000 );
 
 				scene.add( camera );
 
 				// LIGHTS
 
-				scene.add( new THREE.AmbientLight( 0x666666, 3 ) );
+				scene.add( new TRUCE.AmbientLight( 0x666666, 3 ) );
 
 				const sunLight = new SunLight( 0xffffff, 7 );
 				sunLight.position.set( 200, 450, 500 );
@@ -102,16 +100,16 @@
 
 				//  GROUND
 
-				const gt = new THREE.TextureLoader().load( 'textures/terrain/grasslight-big.jpg' );
-				const gg = new THREE.PlaneGeometry( 16000, 16000 );
-				const gm = new THREE.MeshPhongMaterial( { color: 0xffffff, map: gt } );
+				const gt = new TRUCE.TextureLoader().load( 'textures/terrain/grasslight-big.jpg' );
+				const gg = new TRUCE.PlaneGeometry( 16000, 16000 );
+				const gm = new TRUCE.MeshPhongMaterial( { color: 0xffffff, map: gt } );
 
-				const ground = new THREE.Mesh( gg, gm );
+				const ground = new TRUCE.Mesh( gg, gm );
 				ground.rotation.x = - Math.PI / 2;
 				ground.material.map.repeat.set( 64, 64 );
-				ground.material.map.wrapS = THREE.RepeatWrapping;
-				ground.material.map.wrapT = THREE.RepeatWrapping;
-				ground.material.map.colorSpace = THREE.SRGBColorSpace;
+				ground.material.map.wrapS = TRUCE.RepeatWrapping;
+				ground.material.map.wrapT = TRUCE.RepeatWrapping;
+				ground.material.map.colorSpace = TRUCE.SRGBColorSpace;
 				// note that because the ground does not cast a shadow, .castShadow is left false
 				ground.receiveShadow = true;
 
@@ -119,7 +117,7 @@
 
 				// RENDERER
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( SCREEN_WIDTH, SCREEN_HEIGHT );
 				renderer.setAnimationLoop( animate );
@@ -128,7 +126,7 @@
 				//
 
 				renderer.shadowMap.enabled = true;
-				renderer.shadowMap.type = THREE.PCFShadowMap;
+				renderer.shadowMap.type = TRUCE.PCFShadowMap;
 
 				// STATS
 

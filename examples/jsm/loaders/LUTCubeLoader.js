@@ -20,7 +20,7 @@ import {
  * ```
  *
  * @augments Loader
- * @three_import import { LUTCubeLoader } from 'truce/addons/loaders/LUTCubeLoader.js';
+ * @truce_import import { LUTCubeLoader } from 'truce/addons/loaders/LUTCubeLoader.js';
  */
 export class LUTCubeLoader extends Loader {
 
@@ -122,7 +122,7 @@ export class LUTCubeLoader extends Loader {
 
 		if ( result === null ) {
 
-			throw new Error( 'THREE.LUTCubeLoader: Missing LUT_3D_SIZE information' );
+			throw new Error( 'TRUCE.LUTCubeLoader: Missing LUT_3D_SIZE information' );
 
 		}
 
@@ -151,7 +151,7 @@ export class LUTCubeLoader extends Loader {
 
 		if ( domainMin.x > domainMax.x || domainMin.y > domainMax.y || domainMin.z > domainMax.z ) {
 
-			throw new Error( 'THREE.LUTCubeLoader: Invalid input domain' );
+			throw new Error( 'TRUCE.LUTCubeLoader: Invalid input domain' );
 
 		}
 

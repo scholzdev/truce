@@ -6,8 +6,6 @@
 		<meta content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" name="viewport">
 		<meta property="og:title" content="Multiple animated skinned meshes">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_animation_multiple.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_animation_multiple.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
@@ -19,7 +17,7 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -27,7 +25,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 			import * as SkeletonUtils from 'truce/addons/utils/SkeletonUtils.js';
@@ -46,22 +44,22 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 1000 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 1000 );
 				camera.position.set( 2, 3, - 6 );
 				camera.lookAt( 0, 1, 0 );
 
-				timer = new THREE.Timer();
+				timer = new TRUCE.Timer();
 				timer.connect( document );
 
-				scene = new THREE.Scene();
-				scene.background = new THREE.Color( 0xa0a0a0 );
-				scene.fog = new THREE.Fog( 0xa0a0a0, 10, 50 );
+				scene = new TRUCE.Scene();
+				scene.background = new TRUCE.Color( 0xa0a0a0 );
+				scene.fog = new TRUCE.Fog( 0xa0a0a0, 10, 50 );
 
-				const hemiLight = new THREE.HemisphereLight( 0xffffff, 0x8d8d8d, 3 );
+				const hemiLight = new TRUCE.HemisphereLight( 0xffffff, 0x8d8d8d, 3 );
 				hemiLight.position.set( 0, 20, 0 );
 				scene.add( hemiLight );
 
-				const dirLight = new THREE.DirectionalLight( 0xffffff, 3 );
+				const dirLight = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				dirLight.position.set( - 3, 10, - 10 );
 				dirLight.castShadow = true;
 				dirLight.shadow.camera.top = 4;
@@ -72,11 +70,11 @@
 				dirLight.shadow.camera.far = 40;
 				scene.add( dirLight );
 
-				// scene.add( new THREE.CameraHelper( dirLight.shadow.camera ) );
+				// scene.add( new TRUCE.CameraHelper( dirLight.shadow.camera ) );
 
 				// ground
 
-				const mesh = new THREE.Mesh( new THREE.PlaneGeometry( 200, 200 ), new THREE.MeshPhongMaterial( { color: 0xcbcbcb, depthWrite: false } ) );
+				const mesh = new TRUCE.Mesh( new TRUCE.PlaneGeometry( 200, 200 ), new TRUCE.MeshPhongMaterial( { color: 0xcbcbcb, depthWrite: false } ) );
 				mesh.rotation.x = - Math.PI / 2;
 				mesh.receiveShadow = true;
 				scene.add( mesh );
@@ -97,7 +95,7 @@
 
 				} );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
@@ -166,9 +164,9 @@
 				model2.position.x = 0;
 				model3.position.x = 2;
 
-				const mixer1 = new THREE.AnimationMixer( model1 );
-				const mixer2 = new THREE.AnimationMixer( model2 );
-				const mixer3 = new THREE.AnimationMixer( model3 );
+				const mixer1 = new TRUCE.AnimationMixer( model1 );
+				const mixer2 = new TRUCE.AnimationMixer( model2 );
+				const mixer3 = new TRUCE.AnimationMixer( model3 );
 
 				mixer1.clipAction( animations[ 0 ] ).play(); // idle
 				mixer2.clipAction( animations[ 1 ] ).play(); // run
@@ -196,11 +194,11 @@
 				const model2 = shareSkinnedMesh.clone();
 				const model3 = shareSkinnedMesh.clone();
 
-				model1.bindMode = THREE.DetachedBindMode;
-				model2.bindMode = THREE.DetachedBindMode;
-				model3.bindMode = THREE.DetachedBindMode;
+				model1.bindMode = TRUCE.DetachedBindMode;
+				model2.bindMode = TRUCE.DetachedBindMode;
+				model3.bindMode = TRUCE.DetachedBindMode;
 
-				const identity = new THREE.Matrix4();
+				const identity = new TRUCE.Matrix4();
 
 				model1.bind( sharedSkeleton, identity );
 				model2.bind( sharedSkeleton, identity );
@@ -221,7 +219,7 @@
 
 				//
 
-				const mixer = new THREE.AnimationMixer( sharedParentBone );
+				const mixer = new TRUCE.AnimationMixer( sharedParentBone );
 				mixer.clipAction( animations[ 1 ] ).play();
 
 				scene.add( sharedParentBone, model1, model2, model3 );

@@ -1,5 +1,5 @@
-import * as THREE from 'truce';
-import { threejsLessonUtils } from './threejs-lesson-utils.js';
+import * as TRUCE from 'truce';
+import { truceLessonUtils } from './truce-lesson-utils.js';
 import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 {
@@ -14,12 +14,12 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 		}
 		get value() {
 
-			return THREE.MathUtils.radToDeg( this.obj[ this.prop ] );
+			return TRUCE.MathUtils.radToDeg( this.obj[ this.prop ] );
 
 		}
 		set value( v ) {
 
-			this.obj[ this.prop ] = THREE.MathUtils.degToRad( v );
+			this.obj[ this.prop ] = TRUCE.MathUtils.degToRad( v );
 
 		}
 
@@ -27,25 +27,25 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 	function scaleCube( zOffset ) {
 
-		const root = new THREE.Object3D();
+		const root = new TRUCE.Object3D();
 
 		const size = 3;
-		const geometry = new THREE.BoxGeometry( size, size, size );
-		geometry.applyMatrix4( new THREE.Matrix4().makeTranslation( 0, 0, zOffset * size ) );
-		const material = new THREE.MeshBasicMaterial( {
+		const geometry = new TRUCE.BoxGeometry( size, size, size );
+		geometry.applyMatrix4( new TRUCE.Matrix4().makeTranslation( 0, 0, zOffset * size ) );
+		const material = new TRUCE.MeshBasicMaterial( {
 			color: 'red',
 		} );
-		const cube = new THREE.Mesh( geometry, material );
+		const cube = new TRUCE.Mesh( geometry, material );
 		root.add( cube );
-		cube.add( new THREE.LineSegments(
-			new THREE.EdgesGeometry( geometry ),
-			new THREE.LineBasicMaterial( { color: 'white' } ) ) );
+		cube.add( new TRUCE.LineSegments(
+			new TRUCE.EdgesGeometry( geometry ),
+			new TRUCE.LineBasicMaterial( { color: 'white' } ) ) );
 
 		[[ 0, 0 ], [ 1, 0 ], [ 0, 1 ]].forEach( ( rot ) => {
 
 			const size = 10;
 			const divisions = 10;
-			const gridHelper = new THREE.GridHelper( size, divisions );
+			const gridHelper = new TRUCE.GridHelper( size, divisions );
 			root.add( gridHelper );
 			gridHelper.rotation.x = rot[ 0 ] * Math.PI * .5;
 			gridHelper.rotation.z = rot[ 1 ] * Math.PI * .5;
@@ -56,7 +56,7 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 			obj3D: root,
 			update: ( time ) => {
 
-				const s = THREE.MathUtils.lerp( 0.5, 2, Math.sin( time ) * .5 + .5 );
+				const s = TRUCE.MathUtils.lerp( 0.5, 2, Math.sin( time ) * .5 + .5 );
 				cube.scale.set( s, s, s );
 
 			},
@@ -64,7 +64,7 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 	}
 
-	threejsLessonUtils.addDiagrams( {
+	truceLessonUtils.addDiagrams( {
 		scaleCenter: {
 			create() {
 
@@ -85,21 +85,21 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 				const { scene, camera, renderInfo } = info;
 				const size = 10;
 				const divisions = 10;
-				const gridHelper = new THREE.GridHelper( size, divisions );
+				const gridHelper = new TRUCE.GridHelper( size, divisions );
 				scene.add( gridHelper );
 
-				const geometry = new THREE.BoxGeometry( 1, 1, 1 );
+				const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
 
-				const lonHelper = new THREE.Object3D();
+				const lonHelper = new TRUCE.Object3D();
 				scene.add( lonHelper );
-				const latHelper = new THREE.Object3D();
+				const latHelper = new TRUCE.Object3D();
 				lonHelper.add( latHelper );
-				const positionHelper = new THREE.Object3D();
+				const positionHelper = new TRUCE.Object3D();
 				latHelper.add( positionHelper );
 
 				{
 
-					const lonMesh = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { color: 'green' } ) );
+					const lonMesh = new TRUCE.Mesh( geometry, new TRUCE.MeshBasicMaterial( { color: 'green' } ) );
 					lonMesh.scale.set( 0.2, 1, 0.2 );
 					lonHelper.add( lonMesh );
 
@@ -107,7 +107,7 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 				{
 
-					const latMesh = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { color: 'blue' } ) );
+					const latMesh = new TRUCE.Mesh( geometry, new TRUCE.MeshBasicMaterial( { color: 'blue' } ) );
 					latMesh.scale.set( 1, 0.25, 0.25 );
 					latHelper.add( latMesh );
 
@@ -115,8 +115,8 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 				{
 
-					const geometry = new THREE.SphereGeometry( 0.1, 24, 12 );
-					const posMesh = new THREE.Mesh( geometry, new THREE.MeshBasicMaterial( { color: 'red' } ) );
+					const geometry = new TRUCE.SphereGeometry( 0.1, 24, 12 );
+					const posMesh = new TRUCE.Mesh( geometry, new TRUCE.MeshBasicMaterial( { color: 'red' } ) );
 					posMesh.position.z = 1;
 					positionHelper.add( posMesh );
 

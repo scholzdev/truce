@@ -4,7 +4,7 @@ import {
 
 /**
  * @module ConvolutionShader
- * @three_import import { ConvolutionShader } from 'truce/addons/shaders/ConvolutionShader.js';
+ * @truce_import import { ConvolutionShader } from 'truce/addons/shaders/ConvolutionShader.js';
  */
 
 /**

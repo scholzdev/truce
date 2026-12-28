@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - arraycamera</title>
+		<title>Truce webgl - arraycamera</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - arraycamera">
+		<meta property="og:title" content="Truce webgl - arraycamera">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_camera_array.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_camera_array.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -22,7 +20,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			let camera, scene, renderer;
 			let mesh;
@@ -43,8 +41,8 @@
 
 					for ( let x = 0; x < AMOUNT; x ++ ) {
 
-						const subcamera = new THREE.PerspectiveCamera( 40, ASPECT_RATIO, 0.1, 10 );
-						subcamera.viewport = new THREE.Vector4( Math.floor( x * WIDTH ), Math.floor( y * HEIGHT ), Math.ceil( WIDTH ), Math.ceil( HEIGHT ) );
+						const subcamera = new TRUCE.PerspectiveCamera( 40, ASPECT_RATIO, 0.1, 10 );
+						subcamera.viewport = new TRUCE.Vector4( Math.floor( x * WIDTH ), Math.floor( y * HEIGHT ), Math.ceil( WIDTH ), Math.ceil( HEIGHT ) );
 						subcamera.position.x = ( x / AMOUNT ) - 0.5;
 						subcamera.position.y = 0.5 - ( y / AMOUNT );
 						subcamera.position.z = 1.5;
@@ -57,36 +55,36 @@
 
 				}
 
-				camera = new THREE.ArrayCamera( cameras );
+				camera = new TRUCE.ArrayCamera( cameras );
 				camera.position.z = 3;
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				scene.add( new THREE.AmbientLight( 0x999999 ) );
+				scene.add( new TRUCE.AmbientLight( 0x999999 ) );
 
-				const light = new THREE.DirectionalLight( 0xffffff, 3 );
+				const light = new TRUCE.DirectionalLight( 0xffffff, 3 );
 				light.position.set( 0.5, 0.5, 1 );
 				light.castShadow = true;
 				light.shadow.camera.zoom = 4; // tighter shadow map
 				scene.add( light );
 
-				const geometryBackground = new THREE.PlaneGeometry( 100, 100 );
-				const materialBackground = new THREE.MeshPhongMaterial( { color: 0x000066 } );
+				const geometryBackground = new TRUCE.PlaneGeometry( 100, 100 );
+				const materialBackground = new TRUCE.MeshPhongMaterial( { color: 0x000066 } );
 
-				const background = new THREE.Mesh( geometryBackground, materialBackground );
+				const background = new TRUCE.Mesh( geometryBackground, materialBackground );
 				background.receiveShadow = true;
 				background.position.set( 0, 0, - 1 );
 				scene.add( background );
 
-				const geometryCylinder = new THREE.CylinderGeometry( 0.5, 0.5, 1, 32 );
-				const materialCylinder = new THREE.MeshPhongMaterial( { color: 0xff0000 } );
+				const geometryCylinder = new TRUCE.CylinderGeometry( 0.5, 0.5, 1, 32 );
+				const materialCylinder = new TRUCE.MeshPhongMaterial( { color: 0xff0000 } );
 
-				mesh = new THREE.Mesh( geometryCylinder, materialCylinder );
+				mesh = new TRUCE.Mesh( geometryCylinder, materialCylinder );
 				mesh.castShadow = true;
 				mesh.receiveShadow = true;
 				scene.add( mesh );
 
-				renderer = new THREE.WebGLRenderer();
+				renderer = new TRUCE.WebGLRenderer();
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );

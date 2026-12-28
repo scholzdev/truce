@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 
 import { UIPanel, UIRow } from './libs/ui.js';
 
@@ -31,7 +31,7 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/group' ) );
 	option.onClick( function () {
 
-		const mesh = new THREE.Group();
+		const mesh = new TRUCE.Group();
 		mesh.name = 'Group';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -69,8 +69,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/box' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.BoxGeometry( 1, 1, 1, 1, 1, 1 );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.BoxGeometry( 1, 1, 1, 1, 1, 1 );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Box';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -85,9 +85,9 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/capsule' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.CapsuleGeometry( 1, 1, 4, 8, 1 );
-		const material = new THREE.MeshStandardMaterial();
-		const mesh = new THREE.Mesh( geometry, material );
+		const geometry = new TRUCE.CapsuleGeometry( 1, 1, 4, 8, 1 );
+		const material = new TRUCE.MeshStandardMaterial();
+		const mesh = new TRUCE.Mesh( geometry, material );
 		mesh.name = 'Capsule';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -102,8 +102,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/circle' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.CircleGeometry( 1, 32, 0, Math.PI * 2 );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.CircleGeometry( 1, 32, 0, Math.PI * 2 );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Circle';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -118,8 +118,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/cylinder' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.CylinderGeometry( 1, 1, 1, 32, 1, false, 0, Math.PI * 2 );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.CylinderGeometry( 1, 1, 1, 32, 1, false, 0, Math.PI * 2 );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Cylinder';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -134,8 +134,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/dodecahedron' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.DodecahedronGeometry( 1, 0 );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.DodecahedronGeometry( 1, 0 );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Dodecahedron';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -150,8 +150,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/icosahedron' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.IcosahedronGeometry( 1, 0 );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.IcosahedronGeometry( 1, 0 );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Icosahedron';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -166,8 +166,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/lathe' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.LatheGeometry();
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial( { side: THREE.DoubleSide } ) );
+		const geometry = new TRUCE.LatheGeometry();
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial( { side: TRUCE.DoubleSide } ) );
 		mesh.name = 'Lathe';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -182,8 +182,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/octahedron' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.OctahedronGeometry( 1, 0 );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.OctahedronGeometry( 1, 0 );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Octahedron';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -198,9 +198,9 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/plane' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.PlaneGeometry( 1, 1, 1, 1 );
-		const material = new THREE.MeshStandardMaterial();
-		const mesh = new THREE.Mesh( geometry, material );
+		const geometry = new TRUCE.PlaneGeometry( 1, 1, 1, 1 );
+		const material = new TRUCE.MeshStandardMaterial();
+		const mesh = new TRUCE.Mesh( geometry, material );
 		mesh.name = 'Plane';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -215,8 +215,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/ring' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.RingGeometry( 0.5, 1, 32, 1, 0, Math.PI * 2 );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.RingGeometry( 0.5, 1, 32, 1, 0, Math.PI * 2 );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Ring';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -231,8 +231,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/sphere' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.SphereGeometry( 1, 32, 16, 0, Math.PI * 2, 0, Math.PI );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.SphereGeometry( 1, 32, 16, 0, Math.PI * 2, 0, Math.PI );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Sphere';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -247,7 +247,7 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/sprite' ) );
 	option.onClick( function () {
 
-		const sprite = new THREE.Sprite( new THREE.SpriteMaterial() );
+		const sprite = new TRUCE.Sprite( new TRUCE.SpriteMaterial() );
 		sprite.name = 'Sprite';
 
 		editor.execute( new AddObjectCommand( editor, sprite ) );
@@ -262,8 +262,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/tetrahedron' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.TetrahedronGeometry( 1, 0 );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.TetrahedronGeometry( 1, 0 );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Tetrahedron';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -281,7 +281,7 @@ function MenubarAdd( editor ) {
 		const loader = new FontLoader();
 		loader.load( '../examples/fonts/helvetiker_bold.typeface.json', function ( font ) {
 
-			const text = 'THREE.JS';
+			const text = 'TRUCE.JS';
 
 			const geometry = new TextGeometry( text, {
 				text: text,
@@ -298,7 +298,7 @@ function MenubarAdd( editor ) {
 
 			} );
 
-			const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+			const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 			mesh.name = 'Text';
 
 			editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -315,8 +315,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/torus' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.TorusGeometry( 1, 0.4, 12, 48, Math.PI * 2 );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.TorusGeometry( 1, 0.4, 12, 48, Math.PI * 2 );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Torus';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -331,8 +331,8 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/torusknot' ) );
 	option.onClick( function () {
 
-		const geometry = new THREE.TorusKnotGeometry( 1, 0.4, 64, 8, 2, 3 );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.TorusKnotGeometry( 1, 0.4, 64, 8, 2, 3 );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'TorusKnot';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -347,15 +347,15 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/tube' ) );
 	option.onClick( function () {
 
-		const path = new THREE.CatmullRomCurve3( [
-			new THREE.Vector3( 2, 2, - 2 ),
-			new THREE.Vector3( 2, - 2, - 0.6666666666666667 ),
-			new THREE.Vector3( - 2, - 2, 0.6666666666666667 ),
-			new THREE.Vector3( - 2, 2, 2 )
+		const path = new TRUCE.CatmullRomCurve3( [
+			new TRUCE.Vector3( 2, 2, - 2 ),
+			new TRUCE.Vector3( 2, - 2, - 0.6666666666666667 ),
+			new TRUCE.Vector3( - 2, - 2, 0.6666666666666667 ),
+			new TRUCE.Vector3( - 2, 2, 2 )
 		] );
 
-		const geometry = new THREE.TubeGeometry( path, 64, 1, 8, false );
-		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		const geometry = new TRUCE.TubeGeometry( path, 64, 1, 8, false );
+		const mesh = new TRUCE.Mesh( geometry, new TRUCE.MeshStandardMaterial() );
 		mesh.name = 'Tube';
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
@@ -396,7 +396,7 @@ function MenubarAdd( editor ) {
 
 		const color = 0x222222;
 
-		const light = new THREE.AmbientLight( color );
+		const light = new TRUCE.AmbientLight( color );
 		light.name = 'AmbientLight';
 
 		editor.execute( new AddObjectCommand( editor, light ) );
@@ -414,7 +414,7 @@ function MenubarAdd( editor ) {
 		const color = 0xffffff;
 		const intensity = 1;
 
-		const light = new THREE.DirectionalLight( color, intensity );
+		const light = new TRUCE.DirectionalLight( color, intensity );
 		light.name = 'DirectionalLight';
 		light.target.name = 'DirectionalLight Target';
 
@@ -439,7 +439,7 @@ function MenubarAdd( editor ) {
 		const groundColor = 0xffaa00;
 		const intensity = 1;
 
-		const light = new THREE.HemisphereLight( skyColor, groundColor, intensity );
+		const light = new TRUCE.HemisphereLight( skyColor, groundColor, intensity );
 		light.name = 'HemisphereLight';
 
 		light.position.set( 0, 10, 0 );
@@ -460,7 +460,7 @@ function MenubarAdd( editor ) {
 		const intensity = 1;
 		const distance = 0;
 
-		const light = new THREE.PointLight( color, intensity, distance );
+		const light = new TRUCE.PointLight( color, intensity, distance );
 		light.name = 'PointLight';
 
 		editor.execute( new AddObjectCommand( editor, light ) );
@@ -481,7 +481,7 @@ function MenubarAdd( editor ) {
 		const angle = Math.PI * 0.1;
 		const penumbra = 0;
 
-		const light = new THREE.SpotLight( color, intensity, distance, angle, penumbra );
+		const light = new TRUCE.SpotLight( color, intensity, distance, angle, penumbra );
 		light.name = 'SpotLight';
 		light.target.name = 'SpotLight Target';
 
@@ -529,7 +529,7 @@ function MenubarAdd( editor ) {
 		const aspect = editor.camera.isPerspectiveCamera
 			? editor.camera.aspect
 			: ( editor.camera.right - editor.camera.left ) / ( editor.camera.top - editor.camera.bottom );
-		const camera = new THREE.OrthographicCamera( - aspect, aspect );
+		const camera = new TRUCE.OrthographicCamera( - aspect, aspect );
 		camera.name = 'OrthographicCamera';
 
 		editor.execute( new AddObjectCommand( editor, camera ) );
@@ -544,7 +544,7 @@ function MenubarAdd( editor ) {
 	option.setTextContent( strings.getKey( 'menubar/add/camera/perspective' ) );
 	option.onClick( function () {
 
-		const camera = new THREE.PerspectiveCamera();
+		const camera = new TRUCE.PerspectiveCamera();
 		camera.name = 'PerspectiveCamera';
 
 		editor.execute( new AddObjectCommand( editor, camera ) );

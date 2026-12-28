@@ -51,7 +51,7 @@ const _moveDirection = new Vector3();
  * to stay "right side up".
  *
  * @augments Controls
- * @three_import import { TrackballControls } from 'truce/addons/controls/TrackballControls.js';
+ * @truce_import import { TrackballControls } from 'truce/addons/controls/TrackballControls.js';
  */
 class TrackballControls extends Controls {
 
@@ -204,9 +204,9 @@ class TrackballControls extends Controls {
 		 *
 		 * ```js
 		 * controls.mouseButtons = {
-		 * 	LEFT: THREE.MOUSE.ROTATE,
-		 * 	MIDDLE: THREE.MOUSE.DOLLY,
-		 * 	RIGHT: THREE.MOUSE.PAN
+		 * 	LEFT: TRUCE.MOUSE.ROTATE,
+		 * 	MIDDLE: TRUCE.MOUSE.DOLLY,
+		 * 	RIGHT: TRUCE.MOUSE.PAN
 		 * }
 		 * ```
 		 * @type {Object}
@@ -411,7 +411,7 @@ class TrackballControls extends Controls {
 
 		} else {
 
-			console.warn( 'THREE.TrackballControls: Unsupported camera type.' );
+			console.warn( 'TRUCE.TrackballControls: Unsupported camera type.' );
 
 		}
 
@@ -620,7 +620,7 @@ class TrackballControls extends Controls {
 
 			} else {
 
-				console.warn( 'THREE.TrackballControls: Unsupported camera type' );
+				console.warn( 'TRUCE.TrackballControls: Unsupported camera type' );
 
 			}
 
@@ -646,7 +646,7 @@ class TrackballControls extends Controls {
 
 				} else {
 
-					console.warn( 'THREE.TrackballControls: Unsupported camera type' );
+					console.warn( 'TRUCE.TrackballControls: Unsupported camera type' );
 
 				}
 

@@ -176,7 +176,7 @@ function categorizeFile( file ) {
 	if ( file.endsWith( '.js' ) && ( file.startsWith( 'src/' ) || file.startsWith( 'examples/jsm/' ) ) ) {
 
 		// Skip barrel/index files
-		if ( /\/Three(\.\w+)?\.js$/.test( file ) ) return { category: 'Global' };
+		if ( /\/Truce(\.\w+)?\.js$/.test( file ) ) return { category: 'Global' };
 
 		// Third-party libraries and shader chunks are grouped by folder
 		if ( file.startsWith( 'examples/jsm/libs/' ) ) return { category: 'Libs' };

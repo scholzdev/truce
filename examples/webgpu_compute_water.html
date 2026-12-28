@@ -1,22 +1,20 @@
  <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - compute water</title>
+		<title>Truce webgpu - compute water</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - compute water">
+		<meta property="og:title" content="Truce webgpu - compute water">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compute_water.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compute_water.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a>
 				<span>Compute Water</span>
 			</div>
 
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { instanceIndex, struct, If, uint, int, floor, float, length, clamp, vec2, cos, vec3, vertexIndex, Fn, uniform, instancedArray, min, max, positionLocal, transformNormalToView, select, globalId } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -68,13 +66,13 @@
 			let firstClick = true;
 			let updateOriginMouseDown = false;
 
-			const mouseCoords = new THREE.Vector2();
-			const raycaster = new THREE.Raycaster();
+			const mouseCoords = new TRUCE.Vector2();
+			const raycaster = new TRUCE.Raycaster();
 			let frame = 0;
 
 			const effectController = {
-				mousePos: uniform( new THREE.Vector2() ).setName( 'mousePos' ),
-				mouseSpeed: uniform( new THREE.Vector2() ).setName( 'mouseSpeed' ),
+				mousePos: uniform( new TRUCE.Vector2() ).setName( 'mousePos' ),
+				mouseSpeed: uniform( new TRUCE.Vector2() ).setName( 'mouseSpeed' ),
 				mouseDeep: uniform( .5 ).setName( 'mouseDeep' ),
 				mouseSize: uniform( 0.12 ).setName( 'mouseSize' ),
 				viscosity: uniform( 0.96 ).setName( 'viscosity' ),
@@ -130,13 +128,13 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 1, 3000 );
+				camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 1, 3000 );
 				camera.position.set( 0, 2.00, 4 );
 				camera.lookAt( 0, 0, 0 );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
-				sun = new THREE.DirectionalLight( 0xFFFFFF, 4.0 );
+				sun = new TRUCE.DirectionalLight( 0xFFFFFF, 4.0 );
  				sun.position.set( - 1, 2.6, 1.4 );
 				scene.add( sun );
 
@@ -257,15 +255,15 @@
 				computeHeightBtoA = createComputeHeight( heightStorageB, heightStorageA ).setName( 'Water / Height, B to A' );
 
 				// Water Geometry corresponds with buffered compute grid.
-				const waterGeometry = new THREE.PlaneGeometry( BOUNDS, BOUNDS, WIDTH - 1, WIDTH - 1 );
+				const waterGeometry = new TRUCE.PlaneGeometry( BOUNDS, BOUNDS, WIDTH - 1, WIDTH - 1 );
 
-				const waterMaterial = new THREE.MeshStandardNodeMaterial( {
+				const waterMaterial = new TRUCE.MeshStandardNodeMaterial( {
 					color: 0x9bd2ec,
  					metalness: 0.9,
  					roughness: 0,
  					transparent: true,
  					opacity: 0.8,
- 					side: THREE.DoubleSide
+ 					side: TRUCE.DoubleSide
 				} );
 
 				// Helper to get height from the current read buffer
@@ -307,7 +305,7 @@
 
 				} )();
 
-				waterMesh = new THREE.Mesh( waterGeometry, waterMaterial );
+				waterMesh = new TRUCE.Mesh( waterGeometry, waterMaterial );
 				waterMesh.rotation.x = - Math.PI * 0.5;
 				waterMesh.matrixAutoUpdate = false;
 				waterMesh.updateMatrix();
@@ -316,16 +314,16 @@
 				scene.add( waterMesh );
 
 				// Pool border
-				const borderGeom = new THREE.TorusGeometry( 4.2, 0.1, 12, 4 );
+				const borderGeom = new TRUCE.TorusGeometry( 4.2, 0.1, 12, 4 );
  				borderGeom.rotateX( Math.PI * 0.5 );
  				borderGeom.rotateY( Math.PI * 0.25 );
- 				poolBorder = new THREE.Mesh( borderGeom, new THREE.MeshStandardMaterial( { color: 0x908877, roughness: 0.2 } ) );
+ 				poolBorder = new TRUCE.Mesh( borderGeom, new TRUCE.MeshStandardMaterial( { color: 0x908877, roughness: 0.2 } ) );
  				poolBorder.zLayer = 0;
  				scene.add( poolBorder );
 
-				// THREE.Mesh just for mouse raycasting
-				const geometryRay = new THREE.PlaneGeometry( BOUNDS, BOUNDS, 1, 1 );
-				meshRay = new THREE.Mesh( geometryRay, new THREE.MeshBasicMaterial( { color: 0xFFFFFF, visible: false } ) );
+				// TRUCE.Mesh just for mouse raycasting
+				const geometryRay = new TRUCE.PlaneGeometry( BOUNDS, BOUNDS, 1, 1 );
+				meshRay = new TRUCE.Mesh( geometryRay, new TRUCE.MeshBasicMaterial( { color: 0xFFFFFF, visible: false } ) );
 				meshRay.rotation.x = - Math.PI / 2;
 				meshRay.matrixAutoUpdate = false;
 				meshRay.updateMatrix();
@@ -444,7 +442,7 @@
  				glbloader.setDRACOLoader( new DRACOLoader().setDecoderPath( DRACO_GLTF_CONFIG ) );
 
  				const [ env, model ] = await Promise.all( [ hdrLoader.loadAsync( 'blouberg_sunrise_2_1k.hdr' ), glbloader.loadAsync( 'duck.glb' ) ] );
- 				env.mapping = THREE.EquirectangularReflectionMapping;
+ 				env.mapping = TRUCE.EquirectangularReflectionMapping;
  				scene.environment = env;
  				scene.background = env;
  				scene.backgroundBlurriness = 0.3;
@@ -461,14 +459,14 @@
 
 				} )();
 
-				const duckMesh = new THREE.InstancedMesh( duckModel.geometry, duckModel.material, NUM_DUCKS );
+				const duckMesh = new TRUCE.InstancedMesh( duckModel.geometry, duckModel.material, NUM_DUCKS );
 				duckMesh.zLayer = 0;
 				scene.add( duckMesh );
 
-				renderer = new THREE.WebGPURenderer( { antialias: true, requiredLimits: { maxStorageBuffersInVertexStage: 2 } } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true, requiredLimits: { maxStorageBuffersInVertexStage: 2 } } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.toneMappingExposure = 0.5;
 				renderer.setAnimationLoop( render );
 				container.appendChild( renderer.domElement );

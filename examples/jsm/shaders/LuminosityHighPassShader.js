@@ -4,7 +4,7 @@ import {
 
 /**
  * @module LuminosityHighPassShader
- * @three_import import { LuminosityHighPassShader } from 'truce/addons/shaders/LuminosityHighPassShader.js';
+ * @truce_import import { LuminosityHighPassShader } from 'truce/addons/shaders/LuminosityHighPassShader.js';
  */
 
 /**

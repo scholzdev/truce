@@ -29,6 +29,6 @@ export * from '../core/InspectorNode.js'; // inspector(), .toInspector()
 
 export function addNodeElement( name/*, nodeElement*/ ) {
 
-	throw new Error( `THREE.TSL: addNodeElement() has been removed in favor of tree-shaking, so "${ name }" can't be added. Use addMethodChaining() instead.` );
+	throw new Error( `TRUCE.TSL: addNodeElement() has been removed in favor of tree-shaking, so "${ name }" can't be added. Use addMethodChaining() instead.` );
 
 }

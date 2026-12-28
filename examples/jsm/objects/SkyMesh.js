@@ -77,7 +77,7 @@ const noise = /*@__PURE__*/ Fn( ( [ p ] ) => {
  * ```
  *
  * @augments Node
- * @three_import import { sky } from 'truce/addons/objects/SkyMesh.js';
+ * @truce_import import { sky } from 'truce/addons/objects/SkyMesh.js';
  */
 class SkyNode extends Node {
 
@@ -712,7 +712,7 @@ class SkyNode extends Node {
  * ```
  *
  * @augments Mesh
- * @three_import import { SkyMesh } from 'truce/addons/objects/SkyMesh.js';
+ * @truce_import import { SkyMesh } from 'truce/addons/objects/SkyMesh.js';
  */
 class SkyMesh extends Mesh {
 

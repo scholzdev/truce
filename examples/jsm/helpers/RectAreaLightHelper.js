@@ -14,13 +14,13 @@ import {
  * `RectAreaLightHelper` must be added as a child of the light.
  *
  * ```js
- * const light = new THREE.RectAreaLight( 0xffffbb, 1.0, 5, 5 );
+ * const light = new TRUCE.RectAreaLight( 0xffffbb, 1.0, 5, 5 );
  * const helper = new RectAreaLightHelper( light );
  * light.add( helper );
  * ```
  *
  * @augments Line
- * @three_import import { RectAreaLightHelper } from 'truce/addons/helpers/RectAreaLightHelper.js';
+ * @truce_import import { RectAreaLightHelper } from 'truce/addons/helpers/RectAreaLightHelper.js';
  */
 class RectAreaLightHelper extends Line {
 

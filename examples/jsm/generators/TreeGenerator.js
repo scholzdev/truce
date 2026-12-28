@@ -349,7 +349,7 @@ function createRandom( seed ) {
  * A simple bark material for a {@link TreeGenerator} mesh: a low-saturation brown with a
  * faint, vertically-stretched grain, so trunks read near-black against bright fog.
  *
- * @param {Object} [parameters] - `barkColor` ( a hex, THREE.Color or TSL node ) and `barkScale` ( a THREE.Vector3 ).
+ * @param {Object} [parameters] - `barkColor` ( a hex, TRUCE.Color or TSL node ) and `barkScale` ( a TRUCE.Vector3 ).
  * @return {MeshStandardNodeMaterial}
  */
 function createTreeMaterial( parameters = {} ) {

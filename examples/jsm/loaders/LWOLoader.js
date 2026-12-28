@@ -49,7 +49,7 @@ let _lwoTree;
  * ```
  *
  * @augments Loader
- * @three_import import { LWOLoader } from 'truce/addons/loaders/LWOLoader.js';
+ * @truce_import import { LWOLoader } from 'truce/addons/loaders/LWOLoader.js';
  * @deprecated since r185.
  */
 class LWOLoader extends Loader {
@@ -64,7 +64,7 @@ class LWOLoader extends Loader {
 
 		super( manager );
 
-		console.warn( 'THREE.LWOLoader: The loader has been deprecated and will be removed with r195. Export your LWO files to glTF before using them on the web.' ); // @deprecated, r185
+		console.warn( 'TRUCE.LWOLoader: The loader has been deprecated and will be removed with r195. Export your LWO files to glTF before using them on the web.' ); // @deprecated, r185
 
 	}
 
@@ -489,7 +489,7 @@ class MaterialParser {
 
 		}
 
-		// LWO BSDF materials can have both spec and rough, but this is not valid in three
+		// LWO BSDF materials can have both spec and rough, but this is not valid in Truce
 		if ( maps.roughnessMap && maps.specularMap ) delete maps.specularMap;
 
 		return maps;
@@ -760,7 +760,7 @@ class MaterialParser {
 		switch ( num ) {
 
 			case 0:
-				console.warn( 'LWOLoader: "Reset" texture wrapping type is not supported in three.js' );
+				console.warn( 'LWOLoader: "Reset" texture wrapping type is not supported in Truce' );
 				return ClampToEdgeWrapping;
 			case 1: return RepeatWrapping;
 			case 2: return MirroredRepeatWrapping;

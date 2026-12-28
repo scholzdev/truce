@@ -51,7 +51,7 @@ const _taskCache = new WeakMap();
  * ```
  *
  * @augments Loader
- * @three_import import { Rhino3dmLoader } from 'truce/addons/loaders/3DMLoader.js';
+ * @truce_import import { Rhino3dmLoader } from 'truce/addons/loaders/3DMLoader.js';
  */
 class Rhino3dmLoader extends Loader {
 
@@ -371,7 +371,7 @@ class Rhino3dmLoader extends Loader {
 			mat.thickness = pbr.subsurface;
 
 			// Rhino PBR Opacity is coverage/alpha, not glass transmission, and is
-			// 1 = opaque (glTF/Disney convention, matching three.js mat.opacity — unlike
+			// 1 = opaque (glTF/Disney convention, matching Truce mat.opacity — unlike
 			// the legacy Material.transparency used above, which is 0 = opaque). Map it
 			// straight to opacity so it behaves as pure alpha; leave mat.transmission at
 			// its default (0) rather than deriving glass from opacity. (RH3DM-190)
@@ -514,7 +514,7 @@ class Rhino3dmLoader extends Loader {
 					default:
 
 						this.warnings.push( {
-							message: `THREE.3DMLoader: No conversion exists for 3dm ${texture.type}.`,
+							message: `TRUCE.3DMLoader: No conversion exists for 3dm ${texture.type}.`,
 							type: 'no conversion'
 						} );
 
@@ -1055,7 +1055,7 @@ class Rhino3dmLoader extends Loader {
 							break;
 
 						default:
-							console.error( 'THREE.Rhino3dmLoader: Unexpected message, "' + message.type + '"' );
+							console.error( 'TRUCE.Rhino3dmLoader: Unexpected message, "' + message.type + '"' );
 
 					}
 
@@ -1177,7 +1177,7 @@ function Rhino3dmWorker() {
 
 	function warn( message, type, guid ) {
 
-		self.postMessage( { type: 'warning', id: taskID, data: { message: `THREE.3DMLoader: ${message}`, type, guid } } );
+		self.postMessage( { type: 'warning', id: taskID, data: { message: `TRUCE.3DMLoader: ${message}`, type, guid } } );
 
 	}
 
@@ -1284,7 +1284,7 @@ function Rhino3dmWorker() {
 
 		const doc = rhino.File3dm.fromByteArray( bytes );
 
-		if ( ! doc ) throw new Error( 'THREE.3DMLoader: Not a 3dm file, or the file could not be read.' );
+		if ( ! doc ) throw new Error( 'TRUCE.3DMLoader: Not a 3dm file, or the file could not be read.' );
 
 		const findFile = embeddedFileLookup( doc );
 		const files = new Map();

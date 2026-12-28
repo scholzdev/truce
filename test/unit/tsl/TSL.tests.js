@@ -1,4 +1,4 @@
-import { Fn, float, glslFn, mod, packUnorm4x8, vec4, wgslFn } from '../../../src/Three.TSL.js';
+import { Fn, float, glslFn, mod, packUnorm4x8, vec4, wgslFn } from '../../../src/Truce.TSL.js';
 import { cases } from './cases.js';
 import { builders, createRenderer, generateCode, normalizeCode } from './code.js';
 import { parseReferences } from './references.js';

@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgl - materials - TIFF texture</title>
+		<title>Truce webgl - materials - TIFF texture</title>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgl - materials - TIFF texture">
+		<meta property="og:title" content="Truce webgl - materials - TIFF texture">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgl_loader_texture_tiff.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgl_loader_texture_tiff.jpg">
 		<link type="text/css" rel="stylesheet" href="main.css">
 	</head>
 	<body>
 		<div id="info">
-			<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - TIFF texture loader</a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a> - TIFF texture loader</a>
 		</div>
 
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.module.js",
+					"truce": "../build/truce.module.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -26,7 +24,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce';
+			import * as TRUCE from 'truce';
 
 			import { TIFFLoader } from 'truce/addons/loaders/TIFFLoader.js';
 
@@ -36,29 +34,29 @@
 
 			function init() {
 
-				camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 10 );
+				camera = new TRUCE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 10 );
 				camera.position.set( 0, 0, 4 );
 
-				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer = new TRUCE.WebGLRenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				document.body.appendChild( renderer.domElement );
 
-				scene = new THREE.Scene();
+				scene = new TRUCE.Scene();
 
 				const loader = new TIFFLoader();
 
-				const geometry = new THREE.PlaneGeometry();
+				const geometry = new TRUCE.PlaneGeometry();
 
 				// uncompressed
 
 				loader.load( 'textures/tiff/crate_uncompressed.tif', function ( texture ) {
 
-					texture.colorSpace = THREE.SRGBColorSpace;
+					texture.colorSpace = TRUCE.SRGBColorSpace;
 
-					const material = new THREE.MeshBasicMaterial( { map: texture } );
+					const material = new TRUCE.MeshBasicMaterial( { map: texture } );
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.position.set( - 1.5, 0, 0 );
 
 					scene.add( mesh );
@@ -71,11 +69,11 @@
 
 				loader.load( 'textures/tiff/crate_lzw.tif', function ( texture ) {
 
-					texture.colorSpace = THREE.SRGBColorSpace;
+					texture.colorSpace = TRUCE.SRGBColorSpace;
 
-					const material = new THREE.MeshBasicMaterial( { map: texture } );
+					const material = new TRUCE.MeshBasicMaterial( { map: texture } );
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.position.set( 0, 0, 0 );
 
 					scene.add( mesh );
@@ -88,11 +86,11 @@
 
 				loader.load( 'textures/tiff/crate_jpeg.tif', function ( texture ) {
 
-					texture.colorSpace = THREE.SRGBColorSpace;
+					texture.colorSpace = TRUCE.SRGBColorSpace;
 
-					const material = new THREE.MeshBasicMaterial( { map: texture } );
+					const material = new TRUCE.MeshBasicMaterial( { map: texture } );
 
-					const mesh = new THREE.Mesh( geometry, material );
+					const mesh = new TRUCE.Mesh( geometry, material );
 					mesh.position.set( 1.5, 0, 0 );
 
 					scene.add( mesh );

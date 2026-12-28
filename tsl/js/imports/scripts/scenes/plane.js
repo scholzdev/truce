@@ -1,4 +1,4 @@
-import * as THREE from 'truce';
+import * as TRUCE from 'truce';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
 import { Fn, float, fract, fwidth, abs, saturate, max, smoothstep, length, positionWorld, vec4, reflector, pass } from 'truce/tsl';
@@ -41,7 +41,7 @@ export function refresh() {
 	if ( plane ) {
 
 		plane.material.dispose();
-		plane.material = new THREE.MeshBasicNodeMaterial( { side: THREE.DoubleSide } );
+		plane.material = new TRUCE.MeshBasicNodeMaterial( { side: TRUCE.DoubleSide } );
 		plane.zLayer = 0;
 		scene.add( plane );
 
@@ -55,16 +55,16 @@ export function refresh() {
 
 export async function init() {
 
-	scene = new THREE.Scene();
+	scene = new TRUCE.Scene();
 
-	camera = new THREE.PerspectiveCamera( 45, renderer.domElement.clientWidth / renderer.domElement.clientHeight, 0.1, 100 ); // eslint-disable-line no-undef
+	camera = new TRUCE.PerspectiveCamera( 45, renderer.domElement.clientWidth / renderer.domElement.clientHeight, 0.1, 100 ); // eslint-disable-line no-undef
 	camera.position.set( 2, 3, 4 );
 	camera.lookAt( 0, 1.5, 0 );
 
 	defaultPass = pass( scene, camera );
 	defaultAA = smaa( defaultPass );
 
-	renderPipeline = new THREE.RenderPipeline( renderer ); // eslint-disable-line no-undef
+	renderPipeline = new TRUCE.RenderPipeline( renderer ); // eslint-disable-line no-undef
 
 	controls = new OrbitControls( camera, renderer.domElement ); // eslint-disable-line no-undef
 	controls.enableDamping = true;
@@ -76,7 +76,7 @@ export async function init() {
 	controls.update();
 
 	// Ground plane with procedural grid (glossy reflective showroom floor)
-	const floorMaterial = new THREE.MeshStandardNodeMaterial( { roughness: 0.6, metalness: 0.8 } );
+	const floorMaterial = new TRUCE.MeshStandardNodeMaterial( { roughness: 0.6, metalness: 0.8 } );
 
 	const fade = Fn( ( [ radius = float( 10.0 ), falloff = float( 1.0 ) ] ) => {
 
@@ -97,7 +97,7 @@ export async function init() {
 	floorMaterial.transparent = true;
 	floorMaterial.opacityNode = fade( 25.0, 15.0 );
 
-	floor = new THREE.Mesh( new THREE.CircleGeometry( 40 ), floorMaterial );
+	floor = new TRUCE.Mesh( new TRUCE.CircleGeometry( 40 ), floorMaterial );
 	floor.rotation.x = - Math.PI / 2;
 	floor.renderOrder = - 1;
 	floor.receiveShadow = true;
@@ -107,7 +107,7 @@ export async function init() {
 		.setPath( '../examples/textures/equirectangular/' )
 		.loadAsync( 'ferndale_studio_04_1k.hdr' );
 
-	texture.mapping = THREE.EquirectangularReflectionMapping;
+	texture.mapping = TRUCE.EquirectangularReflectionMapping;
 	scene.environment = texture;
 	scene.environmentIntensity = 0.25;
 
@@ -116,9 +116,9 @@ export async function init() {
 	scene.backgroundIntensity = 0.15;
 
 	// Setup Plane Mesh
-	const geometry = new THREE.PlaneGeometry( 3, 3 );
-	const material = new THREE.MeshBasicNodeMaterial( { side: THREE.DoubleSide } );
-	plane = new THREE.Mesh( geometry, material );
+	const geometry = new TRUCE.PlaneGeometry( 3, 3 );
+	const material = new TRUCE.MeshBasicNodeMaterial( { side: TRUCE.DoubleSide } );
+	plane = new TRUCE.Mesh( geometry, material );
 	plane.position.set( 0, 1.5, 0 );
 	model = plane;
 

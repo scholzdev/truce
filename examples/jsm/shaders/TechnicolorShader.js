@@ -1,6 +1,6 @@
 /**
  * @module TechnicolorShader
- * @three_import import { TechnicolorShader } from 'truce/addons/shaders/TechnicolorShader.js';
+ * @truce_import import { TechnicolorShader } from 'truce/addons/shaders/TechnicolorShader.js';
  */
 
 /**

@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - reflection</title>
+		<title>Truce webgpu - reflection</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - reflection">
+		<meta property="og:title" content="Truce webgpu - reflection">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_reflection.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_reflection.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>Reflection + Recursive Tree Cubes</span>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a><span>Reflection + Recursive Tree Cubes</span>
 			</div>
 
 			<small>
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 
 			import { abs, blendOverlay, color, float, Fn, instancedBufferAttribute, max, normalWorldGeometry, pass, positionGeometry, positionLocal, pow2, reflector, screenUV, sin, sub, texture, time, uniform, uv, vec2, vec3 } from 'truce/tsl';
 			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
@@ -62,15 +60,15 @@
 
 			async function init() {
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.25, 30 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.25, 30 );
 				camera.position.set( 4, 2, 4 );
 
-				scene = new THREE.Scene();
-				scene.fog = new THREE.Fog( 0x4195a4, 1, 20 );
+				scene = new TRUCE.Scene();
+				scene.fog = new TRUCE.Fog( 0x4195a4, 1, 20 );
 				scene.backgroundNode = normalWorldGeometry.y.mix( color( 0x4195a4 ), color( 0x0066ff ) );
 				camera.lookAt( 0, 1, 0 );
 
-				const sunLight = new THREE.DirectionalLight( 0xFFE499, 2 );
+				const sunLight = new TRUCE.DirectionalLight( 0xFFE499, 2 );
 				sunLight.position.set( 7, 5, 7 );
 				sunLight.castShadow = true;
 				sunLight.shadow.camera.zoom = 1.5;
@@ -78,23 +76,23 @@
 				sunLight.shadow.bias = - 0.0001; // remove self-shadowing artifacts
 				scene.add( sunLight );
 
-				const backLight = new THREE.DirectionalLight( 0x0487e2, 0.5 );
+				const backLight = new TRUCE.DirectionalLight( 0x0487e2, 0.5 );
 				backLight.position.set( 7, - 5, 7 );
 				scene.add( backLight );
 
 				// textures
 
-				const textureLoader = new THREE.TextureLoader();
+				const textureLoader = new TRUCE.TextureLoader();
 
 				const floorColor = await textureLoader.loadAsync( 'textures/floors/FloorsCheckerboard_S_Diffuse.jpg' );
-				floorColor.wrapS = THREE.RepeatWrapping;
-				floorColor.wrapT = THREE.RepeatWrapping;
-				floorColor.colorSpace = THREE.SRGBColorSpace;
+				floorColor.wrapS = TRUCE.RepeatWrapping;
+				floorColor.wrapT = TRUCE.RepeatWrapping;
+				floorColor.colorSpace = TRUCE.SRGBColorSpace;
 				floorColor.repeat.set( 15, 15 );
 
 				const floorNormal = await textureLoader.loadAsync( 'textures/floors/FloorsCheckerboard_S_Normal.jpg' );
-				floorNormal.wrapS = THREE.RepeatWrapping;
-				floorNormal.wrapT = THREE.RepeatWrapping;
+				floorNormal.wrapS = TRUCE.RepeatWrapping;
+				floorNormal.wrapT = TRUCE.RepeatWrapping;
 				floorNormal.repeat.set( 15, 15 );
 
 				// tree
@@ -115,25 +113,25 @@
 				reflection.uvNode = reflection.uvNode.add( floorNormalOffset );
 				scene.add( reflection.target );
 
-				const floorMaterial = new THREE.MeshPhongNodeMaterial();
+				const floorMaterial = new TRUCE.MeshPhongNodeMaterial();
 				floorMaterial.colorNode = texture( floorColor, floorUV );
 				floorMaterial.emissiveNode = reflection.mul( 0.25 );
 				floorMaterial.normalMap = floorNormal;
 				floorMaterial.normalScale.set( 0.2, - 0.2 );
 
-				const floor = new THREE.Mesh( new THREE.BoxGeometry( 50, .001, 50 ), floorMaterial );
+				const floor = new TRUCE.Mesh( new TRUCE.BoxGeometry( 50, .001, 50 ), floorMaterial );
 				floor.receiveShadow = true;
 				floor.zLayer = 0;
 				scene.add( floor );
 
 				// renderer
 
-				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( animate );
 				renderer.shadowMap.enabled = true;
-				renderer.toneMapping = THREE.ACESFilmicToneMapping;
+				renderer.toneMapping = TRUCE.ACESFilmicToneMapping;
 				renderer.inspector = new Inspector();
 				document.body.appendChild( renderer.domElement );
 
@@ -160,7 +158,7 @@
 
 				const vignette = screenUV.distance( .5 ).mul( 1.25 ).clamp().oneMinus().sub( 0.2 );
 
-				renderPipeline = new THREE.RenderPipeline( renderer );
+				renderPipeline = new TRUCE.RenderPipeline( renderer );
 				renderPipeline.outputNode = blendOverlay( scenePassColorBlurred, vignette );
 
 				// tweens
@@ -221,10 +219,10 @@
 
 				let instanceCount = 0;
 
-				const newPosition = new THREE.Vector3();
-				const position = new THREE.Vector3();
-				const normal = new THREE.Vector3();
-				const color = new THREE.Color();
+				const newPosition = new TRUCE.Vector3();
+				const position = new TRUCE.Vector3();
+				const normal = new TRUCE.Vector3();
+				const color = new TRUCE.Color();
 
 				function createTreePart( angle, x, y, z, length, count ) {
 
@@ -257,7 +255,7 @@
 
 							// position
 
-							newPosition.set( x, y, z ).lerp( new THREE.Vector3( newX, newY, newZ ), percent );
+							newPosition.set( x, y, z ).lerp( new TRUCE.Vector3( newX, newY, newZ ), percent );
 							position.copy( newPosition );
 
 							position.x += random() * size * 3;
@@ -305,19 +303,19 @@
 
 				createTreePart( angle, 0, 0, 0, 16, 0 );
 
-				const geometry = new THREE.BoxGeometry();
-				const material = new THREE.MeshStandardNodeMaterial();
-				const mesh = new THREE.Mesh( geometry, material );
+				const geometry = new TRUCE.BoxGeometry();
+				const material = new TRUCE.MeshStandardNodeMaterial();
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.scale.setScalar( 0.05 );
 				mesh.count = instanceCount;
 				mesh.frustumCulled = false;
 
 				// instanced data
 
-				const attributePosition = new THREE.InstancedBufferAttribute( new Float32Array( positions ), 3 );
-				const attributeNormal = new THREE.InstancedBufferAttribute( new Float32Array( normals ), 3 );
-				const attributeColor = new THREE.InstancedBufferAttribute( new Float32Array( colors ), 3 );
-				const attributeData = new THREE.InstancedBufferAttribute( new Float32Array( data ), 3 );
+				const attributePosition = new TRUCE.InstancedBufferAttribute( new Float32Array( positions ), 3 );
+				const attributeNormal = new TRUCE.InstancedBufferAttribute( new Float32Array( normals ), 3 );
+				const attributeColor = new TRUCE.InstancedBufferAttribute( new Float32Array( colors ), 3 );
+				const attributeData = new TRUCE.InstancedBufferAttribute( new Float32Array( data ), 3 );
 
 				// TSL
 

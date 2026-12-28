@@ -1,6 +1,6 @@
 
 import { UIButton, UIPanel, UIBreak, UIText } from './libs/ui.js';
-import { UIBoolean, UIOutliner } from './libs/ui.three.js';
+import { UIBoolean, UIOutliner } from './libs/ui.truce.js';
 
 function SidebarSettingsHistory( editor ) {
 

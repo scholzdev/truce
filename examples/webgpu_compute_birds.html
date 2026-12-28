@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>three.js webgpu - compute birds</title>
+		<title>Truce webgpu - compute birds</title>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-		<meta property="og:title" content="three.js webgpu - compute birds">
+		<meta property="og:title" content="Truce webgpu - compute birds">
 		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://threejs.org/examples/webgpu_compute_birds.html">
-		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_compute_birds.jpg">
 		<link type="text/css" rel="stylesheet" href="example.css">
 	</head>
 	<body>
 
 		<div id="info">
-			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+			<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener" class="logo-link"></a>
 
 			<div class="title-wrapper">
-				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>
+				<a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Truce</a>
 				<span>Compute Birds</span>
 			</div>
 
@@ -28,9 +26,9 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"truce": "../build/three.webgpu.js",
-					"truce/webgpu": "../build/three.webgpu.js",
-					"truce/tsl": "../build/three.tsl.js",
+					"truce": "../build/truce.webgpu.js",
+					"truce/webgpu": "../build/truce.webgpu.js",
+					"truce/tsl": "../build/truce.tsl.js",
 					"truce/addons/": "./jsm/"
 				}
 			}
@@ -38,7 +36,7 @@
 
 		<script type="module">
 
-			import * as THREE from 'truce/webgpu';
+			import * as TRUCE from 'truce/webgpu';
 			import { uniform, varying, vec4, add, sub, max, dot, sin, mat3, uint, negate, instancedArray, cameraProjectionMatrix, cameraViewMatrix, positionLocal, modelWorldMatrix, sqrt, float, Fn, If, cos, Loop, Continue, normalize, instanceIndex, length, vertexIndex } from 'truce/tsl';
 
 			import { Inspector } from 'truce/addons/inspector/Inspector.js';
@@ -60,7 +58,7 @@
 			const BOUNDS = 800, BOUNDS_HALF = BOUNDS / 2;
 
 			// Custom Geometry - using 3 triangles each. No normals currently.
-			class BirdGeometry extends THREE.BufferGeometry {
+			class BirdGeometry extends TRUCE.BufferGeometry {
 
 				constructor() {
 
@@ -68,7 +66,7 @@
 
 					const points = 3 * 3;
 
-					const vertices = new THREE.BufferAttribute( new Float32Array( points * 3 ), 3 );
+					const vertices = new TRUCE.BufferAttribute( new Float32Array( points * 3 ), 3 );
 
 					this.setAttribute( 'position', vertices );
 
@@ -128,21 +126,21 @@
 				container = document.createElement( 'div' );
 				document.body.appendChild( container );
 
-				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 5000 );
+				camera = new TRUCE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 5000 );
 				camera.position.z = 1000;
 
-				scene = new THREE.Scene();
-				scene.fog = new THREE.Fog( 0xffffff, 700, 3000 );
+				scene = new TRUCE.Scene();
+				scene.fog = new TRUCE.Fog( 0xffffff, 700, 3000 );
 
 				// Pointer
 
-				pointer = new THREE.Vector2();
-				raycaster = new THREE.Raycaster();
+				pointer = new TRUCE.Vector2();
+				raycaster = new TRUCE.Raycaster();
 
 				// Sky
 
-				const geometry = new THREE.IcosahedronGeometry( 1, 6 );
-				const material = new THREE.MeshBasicNodeMaterial( {
+				const geometry = new TRUCE.IcosahedronGeometry( 1, 6 );
+				const material = new TRUCE.MeshBasicNodeMaterial( {
 					// Use vertex positions to create atmosphere colors
 					colorNode: varying(
 						vec4(
@@ -152,10 +150,10 @@
 							1.0
 						)
 					),
-					side: THREE.BackSide
+					side: TRUCE.BackSide
 				} );
 
-				const mesh = new THREE.Mesh( geometry, material );
+				const mesh = new TRUCE.Mesh( geometry, material );
 				mesh.rotation.z = 0.75;
 				mesh.scale.setScalar( 1200 );
 				mesh.zLayer = 0;
@@ -163,11 +161,11 @@
 
 				//
 
-				renderer = new THREE.WebGPURenderer( { antialias: true, forceWebGL: false, requiredLimits: { maxStorageBuffersInVertexStage: 3 } } );
+				renderer = new TRUCE.WebGPURenderer( { antialias: true, forceWebGL: false, requiredLimits: { maxStorageBuffersInVertexStage: 3 } } );
 				renderer.setPixelRatio( window.devicePixelRatio );
 				renderer.setSize( window.innerWidth, window.innerHeight );
 				renderer.setAnimationLoop( render );
-				renderer.toneMapping = THREE.NeutralToneMapping;
+				renderer.toneMapping = TRUCE.NeutralToneMapping;
 				renderer.inspector = new Inspector();
 				container.appendChild( renderer.domElement );
 
@@ -224,14 +222,14 @@
 					freedom: uniform( 0.75 ).setName( 'freedom' ),
 					now: uniform( 0.0 ),
 					deltaTime: uniform( 0.0 ).setName( 'deltaTime' ),
-					rayOrigin: uniform( new THREE.Vector3() ).setName( 'rayOrigin' ),
-					rayDirection: uniform( new THREE.Vector3() ).setName( 'rayDirection' )
+					rayOrigin: uniform( new TRUCE.Vector3() ).setName( 'rayOrigin' ),
+					rayDirection: uniform( new TRUCE.Vector3() ).setName( 'rayDirection' )
 				};
 
 				// Create geometry
 
 				const birdGeometry = new BirdGeometry();
-				const birdMaterial = new THREE.NodeMaterial();
+				const birdMaterial = new TRUCE.NodeMaterial();
 
 				// Animate bird mesh within vertex shader, then apply position offset to vertices.
 
@@ -282,9 +280,9 @@
 				} );
 
 				birdMaterial.vertexNode = birdVertexTSL();
-				birdMaterial.side = THREE.DoubleSide;
+				birdMaterial.side = TRUCE.DoubleSide;
 
-				const birdMesh = new THREE.InstancedMesh( birdGeometry, birdMaterial, BIRDS );
+				const birdMesh = new TRUCE.InstancedMesh( birdGeometry, birdMaterial, BIRDS );
 				birdMesh.rotation.y = Math.PI / 2;
 				birdMesh.matrixAutoUpdate = false;
 				birdMesh.frustumCulled = false;

@@ -12,7 +12,7 @@ export default QUnit.module( 'Extras', () => {
 			assert.ok( DataUtils.toHalfFloat( 0 ) === 0, 'Passed!' );
 
 			// suppress the following console message during testing
-			// THREE.DataUtils.toHalfFloat(): Value out of range.
+			// TRUCE.DataUtils.toHalfFloat(): Value out of range.
 
 			console.level = CONSOLE_LEVEL.OFF;
 			assert.ok( DataUtils.toHalfFloat( 100000 ) === 31743, 'Passed!' );

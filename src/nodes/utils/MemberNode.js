@@ -107,7 +107,7 @@ class MemberNode extends Node {
 
 		if ( this.hasMember( builder ) === false ) {
 
-			throw new NodeError( `THREE.TSL: The struct has no member "${ this.property }".`, this.stackTrace );
+			throw new NodeError( `TRUCE.TSL: The struct has no member "${ this.property }".`, this.stackTrace );
 
 		}
 
