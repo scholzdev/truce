@@ -1,3 +1,4 @@
+import { DynamicDrawUsage } from '../../constants.js';
 import ChainMap from './ChainMap.js';
 import { CAST_SHADOW } from './ObjectTable.js';
 import RenderObject from './RenderObject.js';
@@ -6,7 +7,21 @@ const _chainKeys = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
 const _rejectedKeys = [ null, null, null, null ];
 
-const isInstanced = ( buffer ) => buffer.isInstancedBufferAttribute === true || buffer.isInstancedInterleavedBuffer === true;
+/**
+ * Whether objects with the given attribute need their own render objects. An instanced attribute would be read with
+ * the row of the object table, and a dynamic one is uploaded whenever an object changes, see `Attributes.update()`.
+ *
+ * @private
+ * @param {BufferAttribute|InterleavedBufferAttribute} attribute - The attribute.
+ * @return {boolean} Whether the objects can't share a render object or not.
+ */
+function isUnshareable( attribute ) {
+
+	const buffer = attribute.isInterleavedBufferAttribute === true ? attribute.data : attribute;
+
+	return buffer.isInstancedBufferAttribute === true || buffer.isInstancedInterleavedBuffer === true || buffer.usage === DynamicDrawUsage;
+
+}
 
 /**
  * This module manages the render objects of the renderer.
@@ -353,7 +368,12 @@ class RenderObjects {
 		if ( renderObject === null ) return null;
 
 		renderObject.passId = passId;
-		renderObject.isShareable = renderObject.getVertexBuffers().some( isInstanced ) === false;
+
+		// `getVertexBuffers()` still has the old buffers after an attribute was replaced
+
+		const index = renderObject.getIndex();
+
+		renderObject.isShareable = renderObject.getAttributes().some( isUnshareable ) === false && ( index === null || isUnshareable( index ) === false );
 
 		if ( renderObject.isShareable === false ) {
 

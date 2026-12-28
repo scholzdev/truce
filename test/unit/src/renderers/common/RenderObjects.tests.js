@@ -1,6 +1,7 @@
 import {
-	BoxGeometry, DataTexture, DirectionalLight, EventDispatcher, LinearSRGBColorSpace, Mesh, MeshBasicMaterial, MeshLambertMaterial, ObjectSpaceNormalMap,
-	OrthographicCamera, PerspectiveCamera, PlaneGeometry, RenderTarget, Scene, TangentSpaceNormalMap
+	BoxGeometry, DataTexture, DirectionalLight, DynamicDrawUsage, EventDispatcher, InstancedBufferAttribute, InterleavedBuffer, InterleavedBufferAttribute,
+	LinearSRGBColorSpace, Mesh, MeshBasicMaterial, MeshLambertMaterial, ObjectSpaceNormalMap, OrthographicCamera, PerspectiveCamera, PlaneGeometry,
+	RenderTarget, Scene, TangentSpaceNormalMap
 } from '../../../../../src/Three.Core.js';
 import NodeManager from '../../../../../src/renderers/common/nodes/NodeManager.js';
 import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
@@ -211,6 +212,39 @@ export default QUnit.module( 'Renderers', () => {
 
 		} );
 
+		QUnit.test( 'attributes that need a render object per mesh', ( assert ) => {
+
+			const { draw } = createDrawTest( () => false );
+			const material = new MeshBasicMaterial();
+			const { array } = new BoxGeometry().attributes.position;
+
+			const isShared = ( change ) => {
+
+				const mesh = new Mesh( new BoxGeometry(), material );
+				change( mesh.geometry );
+				return draw( [ mesh ] ) === 1;
+
+			};
+
+			assert.true( isShared( () => {} ), 'static attributes' );
+			assert.false( isShared( ( { attributes } ) => attributes.position.setUsage( DynamicDrawUsage ) ), 'dynamic attribute' );
+			assert.false( isShared( ( { index } ) => index.setUsage( DynamicDrawUsage ) ), 'dynamic index' );
+			assert.false( isShared( ( geometry ) => geometry.setAttribute( 'position', new InterleavedBufferAttribute( new InterleavedBuffer( array, 3 ).setUsage( DynamicDrawUsage ), 3, 0 ) ) ), 'dynamic interleaved buffer' );
+			assert.false( isShared( ( geometry ) => geometry.setAttribute( 'position', new InstancedBufferAttribute( array, 3 ) ) ), 'instanced attribute' );
+			assert.true( isShared( ( { attributes } ) => attributes.uv.setUsage( DynamicDrawUsage ) ), 'an attribute that the shader does not use' );
+
+			const mesh = new Mesh( new BoxGeometry(), material );
+			const { position } = mesh.geometry.attributes;
+			assert.strictEqual( draw( [ mesh ] ), 1, 'static attribute' );
+			mesh.geometry.setAttribute( 'position', new InstancedBufferAttribute( array, 3 ) );
+			assert.strictEqual( draw( [ mesh ] ), 0, 'replaced by an instanced one' );
+			mesh.geometry.setAttribute( 'position', position );
+			assert.strictEqual( draw( [ mesh ] ), 1, 'static again' );
+			mesh.geometry.setAttribute( 'position', position.clone().setUsage( DynamicDrawUsage ) );
+			assert.strictEqual( draw( [ mesh ] ), 0, 'replaced by a dynamic one' );
+
+		} );
+
 		for ( const backend of [ 'webgpu', 'webgl' ] ) {
 
 			// `draw()` returns the red values of a row of 16 pixels, which a surface of 2 x 2 units at the origin fills.
@@ -323,6 +357,29 @@ export default QUnit.module( 'Renderers', () => {
 				await check( [ 60, 0 ], 'object space again' );
 
 				normalMap.dispose();
+
+			} );
+
+			pixelTest( 'dynamic attributes of a moving mesh', async ( assert, scene, draw ) => {
+
+				const mesh = new Mesh( new PlaneGeometry( 1, 2 ), new MeshBasicMaterial() );
+				mesh.zLayer = 0;
+				scene.add( mesh );
+
+				const { position } = mesh.geometry.attributes;
+				position.setUsage( DynamicDrawUsage );
+
+				// Moves the plane to the left and its vertices to the right, without `needsUpdate`.
+
+				for ( const [ x, offset ] of [[ - 0.5, 0 ], [ - 0.75, 1 ], [ - 1, 2 ]] ) {
+
+					mesh.position.x = x;
+					for ( let i = 0; i < 4; i ++ ) position.setX( i, i % 2 - 0.5 + offset );
+
+					const start = ( x + offset + 0.5 ) * 8;
+					assert.deepEqual( await draw(), Array.from( { length: 16 }, ( _, i ) => i >= start && i < start + 8 ? 255 : 0 ), `pixels from ${ start }` );
+
+				}
 
 			} );
 
