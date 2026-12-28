@@ -16233,7 +16233,7 @@ const triNoise3D = /*@__PURE__*/ Fn( ( [ position, speed, time ] ) => {
 
 }, { position: 'vec3', speed: 'float', time: 'float', return: 'float' } );
 
-const _sphere$1 = /*@__PURE__*/ new Sphere();
+const _sphere$2 = /*@__PURE__*/ new Sphere();
 
 /**
  * This node can be used to access transformation related metrics of 3D objects.
@@ -16377,9 +16377,9 @@ class Object3DNode extends Node {
 
 			if ( geometry.boundingSphere === null ) geometry.computeBoundingSphere();
 
-			_sphere$1.copy( geometry.boundingSphere ).applyMatrix4( object.matrixWorld );
+			_sphere$2.copy( geometry.boundingSphere ).applyMatrix4( object.matrixWorld );
 
-			uniformNode.value = _sphere$1.radius;
+			uniformNode.value = _sphere$2.radius;
 
 		}
 
@@ -29577,7 +29577,9 @@ class NodeMaterialObserver {
 
 		}
 
-		const isStatic = renderObject.object.static === true;
+		// a shared render object also draws objects that are not static, and only has to be compared once for all of them
+
+		const isStatic = renderObject.kind === null && renderObject.object.static === true;
 		const isBundle = renderObject.bundle !== null && renderObject.bundle.static === true && renderObjectData.version === renderObject.bundle.version;
 
 		if ( isStatic || isBundle )
@@ -38351,8 +38353,8 @@ const _movedReceivers = [];
 
 const _box = /*@__PURE__*/ new Box3();
 const _receiverBox = /*@__PURE__*/ new Box3();
-const _sphere = /*@__PURE__*/ new Sphere();
-const _frustum = /*@__PURE__*/ new Frustum();
+const _sphere$1 = /*@__PURE__*/ new Sphere();
+const _frustum$1 = /*@__PURE__*/ new Frustum();
 const _size = /*@__PURE__*/ new Vector2();
 const _center = /*@__PURE__*/ new Vector3();
 const _direction = /*@__PURE__*/ new Vector3();
@@ -38457,7 +38459,7 @@ function isShadowLate( motion, shadow, light, frame ) {
 
 	_cameraPosition.setFromMatrixPosition( camera.matrixWorld );
 	_projection.multiplyMatrices( camera.projectionMatrix, camera.matrixWorldInverse );
-	_frustum.setFromProjectionMatrix( _projection, camera.coordinateSystem, camera.reversedDepth );
+	_frustum$1.setFromProjectionMatrix( _projection, camera.coordinateSystem, camera.reversedDepth );
 
 	const renderTarget = renderer.getRenderTarget();
 
@@ -38864,7 +38866,7 @@ function isShadeLate( object, radius, distance ) {
 	const { camera, motion } = _check;
 
 	if ( object.receiveShadow === false || object.layers.test( camera.layers ) === false ) return false;
-	if ( _frustum.intersectsSphere( _sphere.set( _center, radius ) ) === false ) return false;
+	if ( _frustum$1.intersectsSphere( _sphere$1.set( _center, radius ) ) === false ) return false;
 
 	let scale = camera.projectionMatrix.elements[ 5 ] * _size.y / 2;
 
@@ -38939,13 +38941,13 @@ function isVisible( radius ) {
 
 	} else if ( shadow.getViewportCount() === 1 ) {
 
-		if ( shadow._frustum.intersectsSphere( _sphere.set( _center, radius ) ) === false ) return false;
+		if ( shadow._frustum.intersectsSphere( _sphere$1.set( _center, radius ) ) === false ) return false;
 
 		clip( shadow._frustum, radius );
 
 	}
 
-	clip( _frustum, radius );
+	clip( _frustum$1, radius );
 
 	return _check.start <= _check.end;
 
@@ -39199,6 +39201,9 @@ const _shadowMaterialLib = /*@__PURE__*/ new WeakMap();
 const _shadowRenderObjectLibrary = /*@__PURE__*/ new ChainMap();
 const _shadowRenderObjectKeys = [];
 
+const _frustum = /*@__PURE__*/ new Frustum();
+const _sphere = /*@__PURE__*/ new Sphere();
+
 /**
  * Retrieves or creates a shadow material for the given light source.
  *
@@ -39300,6 +39305,35 @@ const _getShadowRenderObjectFunction = ( renderer, shadow, shadowType ) => {
 };
 
 /**
+ * Returns `true` if the shadow of the given light could be visible: if the light is on, and if it can reach something
+ * that the camera sees.
+ *
+ * @private
+ * @param {Light} light - The light.
+ * @param {LightShadow} shadow - The light shadow.
+ * @param {Camera} camera - The camera.
+ * @return {boolean} Whether the shadow could be visible or not.
+ */
+function isShadowVisible( light, shadow, camera ) {
+
+	// a color node replaces the intensity
+
+	if ( ( light.intensity === 0 && ! light.colorNode ) || shadow.intensity === 0 ) return false;
+
+	// the other lights reach everything, also point and spot lights with a distance of 0
+
+	if ( ( light.isPointLight !== true && light.isSpotLight !== true ) || light.distance <= 0 || camera.isArrayCamera === true ) return true;
+
+	// in view space, like in the shader
+
+	_sphere.center.setFromMatrixPosition( light.matrixWorld ).applyMatrix4( camera.matrixWorldInverse );
+	_sphere.radius = light.distance;
+
+	return _frustum.setFromProjectionMatrix( camera.projectionMatrix, camera.coordinateSystem, camera.reversedDepth ).intersectsSphere( _sphere );
+
+}
+
+/**
  * Base class for all shadow nodes.
  *
  * Shadow nodes encapsulate shadow related logic and are always coupled to lighting nodes.
@@ -39358,6 +39392,33 @@ class ShadowBaseNode extends Node {
 		 * @private
 		 */
 		this._lastUpdate = { frameId: -1, callDepth: 0, sceneId: -1, layersMask: 0 };
+
+		/**
+		 * Whether the shadow only darkens its light, on surfaces that the camera sees. Then the shadow map is not
+		 * drawn if the light lights nothing in view. The light node sets it, because other shaders can show the
+		 * shadow anywhere.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.needsLight = false;
+
+		/**
+		 * The last render call that did not need the shadow map.
+		 *
+		 * @type {number}
+		 * @private
+		 */
+		this._skippedRenderId = -1;
+
+		/**
+		 * Whether the shadow map was not drawn although {@link LightShadow#autoUpdate} is `true`. If that changes
+		 * to `false`, the shadow map has to be drawn once more.
+		 *
+		 * @type {boolean}
+		 * @private
+		 */
+		this._isOutdated = false;
 
 		/**
 		 * Remembers where the objects were when the shadow map was drawn. Only exists if the
@@ -39542,13 +39603,30 @@ class ShadowBaseNode extends Node {
 
 		if ( frame.renderer._precompilationState !== null ) return false;
 
-		const { shadow, motion } = this;
+		const { shadow, motion, light } = this;
 
 		// the materials were built for a shadow map that is drawn every frame
 
 		if ( shadow.autoUpdate === false && motion === null ) this.needsUpdate = true;
 
-		let needsUpdate = shadow.needsUpdate || shadow.autoUpdate || ( motion !== null && isShadowLate( motion, shadow, this.light, frame ) );
+		// nobody sees the shadow of a light that lights nothing in view
+
+		const isHidden = this.needsLight === true && shadow._isMapUsed === false && shadow.needsUpdate !== true &&
+			( this._skippedRenderId === frame.renderId || isShadowVisible( light, shadow, frame.camera ) === false );
+
+		if ( isHidden === true ) {
+
+			this._skippedRenderId = frame.renderId;
+
+			if ( shadow.autoUpdate === true ) this._isOutdated = this._lastUpdate.frameId !== frame.frameId;
+
+			// ask again for the next object, a new shader can need the shadow in any case
+
+			return false;
+
+		}
+
+		let needsUpdate = shadow.needsUpdate || shadow.autoUpdate || this._isOutdated || ( motion !== null && isShadowLate( motion, shadow, light, frame ) );
 
 		if ( needsUpdate ) {
 
@@ -39572,13 +39650,18 @@ class ShadowBaseNode extends Node {
 			if ( motion !== null ) {
 
 				if ( shadow.autoUpdate === true ) motion.invalidate();
-				else motion.capture( frame, shadow, this.light );
+				else motion.capture( frame, shadow, light );
 
 			}
 
 			this.updateShadow( frame );
 
-			if ( hasRenderErrors( frame.renderer ) === false ) shadow.needsUpdate = false;
+			if ( hasRenderErrors( frame.renderer ) === false ) {
+
+				shadow.needsUpdate = false;
+				this._isOutdated = false;
+
+			}
 
 		}
 
@@ -40875,18 +40958,11 @@ class PointShadowNode extends ShadowNode {
 
 		shadowMap.setSize( shadow.mapSize.width, shadow.mapSize.width );
 
-		//
-
-		const previousAutoClear = renderer.autoClear;
-
-		renderer.autoClear = false;
-
 		// Render each cube face
 		for ( let face = 0; face < 6; face ++ ) {
 
-			// Set render target to the specific cube face
+			// Set render target to the specific cube face, the render call clears it
 			renderer.setRenderTarget( shadowMap, face );
-			renderer.clear();
 
 			// Update shadow camera matrices for this face
 
@@ -40925,10 +41001,6 @@ class PointShadowNode extends ShadowNode {
 
 		}
 
-		//
-
-		renderer.autoClear = previousAutoClear;
-
 	}
 
 }
@@ -40943,6 +41015,22 @@ class PointShadowNode extends ShadowNode {
  * @return {PointShadowNode} The created point shadow node.
  */
 const pointShadow = ( light, shadow ) => new PointShadowNode( light, shadow );
+
+/**
+ * Returns `true` if the shader does not show the shadow of a light that lights nothing in view. That's not the case for a
+ * material that only consists of shadows, or if the shader lights other places than the ones the camera sees, for
+ * example to bake a light map.
+ *
+ * @private
+ * @param {NodeBuilder} builder - The current node builder.
+ * @return {boolean} Whether the shadow is hidden or not.
+ */
+function hidesUnlitShadow( { context, material, object, renderer } ) {
+
+	return context.lightingModel.isProportional === true && context.positionView === undefined && object.isQuadMesh !== true &&
+		! material.contextNode && Object.keys( renderer.contextNode.value ).length === 0;
+
+}
 
 /**
  * Base class for analytic light nodes.
@@ -41153,6 +41241,7 @@ class AnalyticLightNode extends LightingNode {
 			} else {
 
 				shadowNode = this.setupShadowNode();
+				shadowNode.needsLight = true;
 
 			}
 
@@ -41163,6 +41252,8 @@ class AnalyticLightNode extends LightingNode {
 			this.baseColorNode = this.colorNode;
 
 		}
+
+		if ( hidesUnlitShadow( builder ) === false ) this.shadowNode.needsLight = false;
 
 		//
 

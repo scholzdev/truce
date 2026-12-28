@@ -47376,13 +47376,23 @@ class LightShadow {
 		this.mapType = UnsignedByteType;
 
 		/**
-		 * The depth map generated using the internal camera; a location beyond a
-		 * pixel's depth is in shadow. Computed internally during rendering.
+		 * See {@link LightShadow#map}.
 		 *
+		 * @private
 		 * @type {?RenderTarget}
 		 * @default null
 		 */
-		this.map = null;
+		this._map = null;
+
+		/**
+		 * Whether the app or an effect has read {@link LightShadow#map}. It can need the shadow map while the light
+		 * lights nothing in view, so `WebGPURenderer` always updates it then.
+		 *
+		 * @private
+		 * @type {boolean}
+		 * @default false
+		 */
+		this._isMapUsed = false;
 
 		/**
 		 * The distribution map generated using the internal camera; an occlusion is
@@ -47405,6 +47415,8 @@ class LightShadow {
 		/**
 		 * Enables automatic updates of the light's shadow. If you do not require dynamic
 		 * lighting / shadows, you may set this to `false`.
+		 *
+		 * `WebGPURenderer` skips the updates as long as the light lights nothing in view.
 		 *
 		 * @type {boolean}
 		 * @default true
@@ -47445,6 +47457,27 @@ class LightShadow {
 			new Vector4( 0, 0, 1, 1 )
 
 		];
+
+	}
+
+	/**
+	 * The depth map generated using the internal camera; a location beyond a
+	 * pixel's depth is in shadow. Computed internally during rendering.
+	 *
+	 * @type {?RenderTarget}
+	 * @default null
+	 */
+	get map() {
+
+		this._isMapUsed = true;
+
+		return this._map;
+
+	}
+
+	set map( value ) {
+
+		this._map = value;
 
 	}
 
@@ -47574,9 +47607,9 @@ class LightShadow {
 	 */
 	dispose() {
 
-		if ( this.map ) {
+		if ( this._map ) {
 
-			this.map.dispose();
+			this._map.dispose();
 
 		}
 
