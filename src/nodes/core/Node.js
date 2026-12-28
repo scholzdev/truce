@@ -1264,6 +1264,7 @@ class Node extends EventDispatcher {
 				// for all requested output types.
 
 				const isGenerateOnce = this.generate.length < 2;
+				const needsValue = generateOutput !== null && generateOutput !== 'void' && generateOutput !== 'OutputType';
 
 				if ( isGenerateOnce ) {
 
@@ -1283,7 +1284,7 @@ class Node extends EventDispatcher {
 
 					}
 
-					result = builder.format( result, type, generateOutput );
+					if ( result !== '' || needsValue === false ) result = builder.format( result, type, generateOutput );
 
 				} else {
 
@@ -1291,7 +1292,7 @@ class Node extends EventDispatcher {
 
 				}
 
-				if ( result === '' && generateOutput !== null && generateOutput !== 'void' && generateOutput !== 'OutputType' ) {
+				if ( result === '' && needsValue === true ) {
 
 					throw new NodeError( `THREE.TSL: A value of the type "${ generateOutput }" is needed, but this node of the type "${ this.type }" has none. Does a Fn() return nothing?`, this.stackTrace );
 

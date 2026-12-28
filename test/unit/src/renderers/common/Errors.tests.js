@@ -132,6 +132,7 @@ const materialMistakes = {
 		return sum;
 
 	} )() } ), /"update" of a Loop\(\)/ ],
+	'the value of a loop': [ () => createNodeMaterial( { colorNode: Fn( () => vec4( Loop( 2, () => vec3( 1 ) ) ) )() } ), /A value of the type "vec4" is needed, but this node of the type "LoopNode" has none/ ],
 	'a return in a branch': [ () => createNodeMaterial( { colorNode: Fn( () => {
 
 		If( uv().x.greaterThan( 0 ), () => vec3( 1 ) );
