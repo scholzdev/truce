@@ -4,7 +4,7 @@ const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
 
 /**
  * Default sorting function for opaque render items. It makes neighbors of the items that the object table can
- * draw with one draw call.
+ * draw with one draw call, a batch. `RenderList._sortBatches()` then sorts the batches.
  *
  * @private
  * @function
@@ -28,9 +28,9 @@ function batchSortStable( a, b ) {
 
 			return a.zLayer - b.zLayer;
 
-		} else if ( a.material.id !== b.material.id ) {
+		} else if ( a.materialId !== b.materialId ) {
 
-			return a.material.id - b.material.id;
+			return a.materialId - b.materialId;
 
 		} else if ( a.variant !== b.variant ) {
 
@@ -41,6 +41,42 @@ function batchSortStable( a, b ) {
 	}
 
 	return a.z !== b.z ? a.z - b.z : a.id - b.id;
+
+}
+
+/**
+ * Default sorting function for the batches of opaque render items. The nearest ones come first, so that the
+ * GPU can reject the hidden pixels of the others early.
+ *
+ * @private
+ * @function
+ * @param {Object} a - The first batch.
+ * @param {Object} b - The second batch.
+ * @return {number} A numeric value which defines the sort order.
+ */
+function nearestSortStable( { nearest: a, start: startA }, { nearest: b, start: startB } ) {
+
+	if ( a.groupOrder !== b.groupOrder ) {
+
+		return a.groupOrder - b.groupOrder;
+
+	} else if ( a.renderOrder !== b.renderOrder ) {
+
+		return a.renderOrder - b.renderOrder;
+
+	} else if ( a.zLayer !== b.zLayer ) {
+
+		return a.zLayer - b.zLayer;
+
+	} else if ( a.z !== b.z ) {
+
+		return a.z - b.z;
+
+	} else {
+
+		return startA - startB;
+
+	}
 
 }
 
@@ -124,26 +160,51 @@ function needsDoublePass( material ) {
 }
 
 /**
+ * Returns `true` if the picture depends on the order in which objects with the given opaque material are drawn.
+ *
+ * @private
+ * @function
+ * @param {Material} material - The opaque material.
+ * @return {boolean} Whether the order is visible or not.
+ */
+function isOrderVisible( material ) {
+
+	return material.depthTest === false || material.depthWrite === false || material.stencilWrite === true || material.blending > NormalBlending;
+
+}
+
+/**
  * Returns a number that differs between items of the same material which need different draw calls.
  *
  * @private
  * @function
  * @param {Object3D} object - The 3D object.
  * @param {BufferGeometry} geometry - The 3D object's geometry.
- * @param {Material} material - The 3D object's material.
  * @param {?Object} group - The group of the geometry.
  * @return {number} The variant.
  */
-function getVariant( object, geometry, material, group ) {
-
-	// the order of these objects is visible, so they are only sorted by depth
-
-	if ( material.depthTest === false || material.depthWrite === false || material.stencilWrite === true || material.blending > NormalBlending ) return 0;
+function getVariant( object, geometry, group ) {
 
 	const part = geometry.id * 64 + ( group !== null ? group.materialIndex % 64 : 0 );
 	const isMirrored = object.matrixWorld.determinantAffine() < 0;
 
 	return part * 8 + ( object.receiveShadow ? 1 : 0 ) + ( object.castShadow === true ? 2 : 0 ) + ( isMirrored ? 4 : 0 );
+
+}
+
+/**
+ * Returns `true` if the given render items only differ in depth.
+ *
+ * @private
+ * @function
+ * @param {Object} a - The first render item.
+ * @param {Object} b - The second render item.
+ * @return {boolean} Whether the items belong to the same batch or not.
+ */
+function isSameBatch( a, b ) {
+
+	return a.batch === b.batch || ( a.materialId === b.materialId && a.variant === b.variant && a.zLayer === b.zLayer &&
+		a.renderOrder === b.renderOrder && a.groupOrder === b.groupOrder );
 
 }
 
@@ -279,6 +340,14 @@ class RenderList {
 		 */
 		this._lastOcclusionObject = null;
 
+		/**
+		 * The parts of the sorted opaque items that can be drawn with one draw call. They are reused.
+		 *
+		 * @private
+		 * @type {Array<{nearest: Object, start: number, end: number}>}
+		 */
+		this._batches = [];
+
 	}
 
 	/**
@@ -324,14 +393,12 @@ class RenderList {
 	getNextRenderItem( object, geometry, material, groupOrder, z, group, clippingContext ) {
 
 		const zLayer = object._effectiveZLayer || 0; // the meshes of a drawing pipeline can have none
-		const variant = getVariant( object, geometry, material, group );
 
-		// neighbors that only differ in depth share a number, which makes sorting them cheap
+		// items with a visible order are sorted by depth only, across all materials
 
-		const previous = this.renderItemsIndex > 0 ? this.renderItems[ this.renderItemsIndex - 1 ] : null;
-		const isSameBatch = previous !== null && previous.material === material && previous.variant === variant && previous.zLayer === zLayer &&
-			previous.renderOrder === object.renderOrder && previous.groupOrder === groupOrder;
-		const batch = isSameBatch ? previous.batch : this.renderItemsIndex;
+		const hasVisibleOrder = isOrderVisible( material );
+		const materialId = hasVisibleOrder ? Infinity : material.id;
+		const variant = hasVisibleOrder ? 0 : getVariant( object, geometry, group );
 
 		let renderItem = this.renderItems[ this.renderItemsIndex ];
 
@@ -346,8 +413,9 @@ class RenderList {
 				renderOrder: object.renderOrder,
 				z: z,
 				zLayer: zLayer,
+				materialId: materialId,
 				variant: variant,
-				batch: batch,
+				batch: this.renderItemsIndex,
 				group: group,
 				clippingContext: clippingContext,
 				renderObject: null // the shared render object of the last draw call, see `RenderObjects.getShared()`
@@ -365,10 +433,21 @@ class RenderList {
 			renderItem.renderOrder = object.renderOrder;
 			renderItem.z = z;
 			renderItem.zLayer = zLayer;
+			renderItem.materialId = materialId;
 			renderItem.variant = variant;
-			renderItem.batch = batch;
+			renderItem.batch = this.renderItemsIndex;
 			renderItem.group = group;
 			renderItem.clippingContext = clippingContext;
+
+		}
+
+		// neighbors that only differ in depth share a number, which makes sorting them cheap
+
+		if ( this.renderItemsIndex > 0 ) {
+
+			const previous = this.renderItems[ this.renderItemsIndex - 1 ];
+
+			if ( isSameBatch( previous, renderItem ) ) renderItem.batch = previous.batch;
 
 		}
 
@@ -483,9 +562,56 @@ class RenderList {
 	 */
 	sort( customOpaqueSort, customTransparentSort ) {
 
-		if ( this.opaque.length > 1 ) this.opaque.sort( customOpaqueSort || ( this.occlusionQueryCount > 0 ? painterSortStable : batchSortStable ) );
+		if ( this.opaque.length > 1 ) {
+
+			if ( customOpaqueSort || this.occlusionQueryCount > 0 ) this.opaque.sort( customOpaqueSort || painterSortStable );
+			else this._sortBatches();
+
+		}
+
 		if ( this.transparentDoublePass.length > 1 ) this.transparentDoublePass.sort( customTransparentSort || reversePainterSortStable );
 		if ( this.transparent.length > 1 ) this.transparent.sort( customTransparentSort || reversePainterSortStable );
+
+	}
+
+	/**
+	 * Sorts the opaque render items into batches and the batches front to back.
+	 *
+	 * @private
+	 */
+	_sortBatches() {
+
+		const { opaque, _batches: batches } = this;
+		const items = opaque.slice().sort( batchSortStable );
+
+		let batch = null;
+		let count = 0;
+
+		for ( let i = 0, l = items.length; i < l; i ++ ) {
+
+			const item = items[ i ];
+
+			if ( batch === null || item.materialId === Infinity || isSameBatch( batch.nearest, item ) === false ) {
+
+				if ( count === batches.length ) batches.push( { nearest: null, start: 0, end: 0 } );
+
+				batch = batches[ count ++ ];
+				batch.nearest = item;
+				batch.start = i;
+
+			}
+
+			batch.end = i + 1;
+
+		}
+
+		let index = 0;
+
+		for ( const { start, end } of batches.slice( 0, count ).sort( nearestSortStable ) ) {
+
+			for ( let i = start; i < end; i ++ ) opaque[ index ++ ] = items[ i ];
+
+		}
 
 	}
 
@@ -552,6 +678,7 @@ function resetRenderItem( renderItem ) {
 	renderItem.renderOrder = null;
 	renderItem.z = null;
 	renderItem.zLayer = null;
+	renderItem.materialId = null;
 	renderItem.variant = null;
 	renderItem.batch = null;
 	renderItem.group = null;

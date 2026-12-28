@@ -39,12 +39,25 @@ export default QUnit.module( 'Renderers', () => {
 			assert.strictEqual( sort( [
 				[ createMesh( 'd2', 1, second ), 5 ], [ createMesh( 'a2' ), 6 ], [ createMesh( 'b1', 1 ), 2 ], [ createMesh( 'c1', 0, second ), 1 ],
 				[ createMesh( 'a1' ), 3 ], [ createMesh( 'd1', 1, second ), 4 ], [ createMesh( 'b2', 1, first ), 8 ], [ createMesh( 'c2', 0, second ), 7 ]
-			] ), 'a1 a2 b1 b2 c1 c2 d1 d2', 'material, geometry, depth' );
+			] ), 'c1 c2 b1 b2 a1 a2 d1 d2', 'material, geometry, depth' );
 
 			assert.strictEqual( sort( [
 				[ mirrored, 1 ], [ createMesh( 'shadow2', 0, first, { receiveShadow: true } ), 4 ], [ createMesh( 'plain1' ), 3 ],
 				[ createMesh( 'shadow1', 0, first, { receiveShadow: true } ), 2 ], [ createMesh( 'plain2' ), 5 ]
-			] ), 'plain1 plain2 shadow1 shadow2 mirrored', 'kind' );
+			] ), 'mirrored shadow1 shadow2 plain1 plain2', 'kind' );
+
+		} );
+
+		QUnit.test( 'draw calls are sorted by their nearest object', ( assert ) => {
+
+			const walls = [ 3, 1, 2 ].map( ( z ) => [ createMesh( `wall${ z }`, 0, new MeshBasicMaterial() ), z ] );
+			assert.strictEqual( sort( walls ), 'wall1 wall2 wall3', 'front to back' );
+
+			const [ first, second ] = materials;
+
+			assert.strictEqual( sort( [
+				[ createMesh( 'b2', 0, second ), 1 ], [ createMesh( 'a2', 0, first ), 9 ], [ createMesh( 'b1', 0, second ), 1 ], [ createMesh( 'a1', 0, first ), 1 ], [ createMesh( 'c', 1, first ), 1 ]
+			] ), 'a1 a2 c b2 b1', 'the same depth: material, geometry, id' );
 
 		} );
 
@@ -65,10 +78,24 @@ export default QUnit.module( 'Renderers', () => {
 
 			for ( const properties of [ { depthTest: false }, { depthWrite: false }, { stencilWrite: true }, { blending: AdditiveBlending } ] ) {
 
-				const material = new MeshBasicMaterial( properties );
-				assert.strictEqual( sort( [[ createMesh( 'c', 0, material ), 3 ], [ createMesh( 'b', 1, material ), 2 ], [ createMesh( 'a', 0, material ), 1 ]] ), 'a b c', Object.keys( properties )[ 0 ] );
+				const [ first, second ] = materials.map( () => new MeshBasicMaterial( properties ) );
+				const [ d, e, f ] = [ createMesh( 'd', 0, second ), createMesh( 'e', 1, first ), createMesh( 'f', 0, second ) ];
+
+				assert.strictEqual( sort( [
+					[ f, 3 ], [ e, 3 ], [ createMesh( 'c', 0, first ), 2 ], [ createMesh( 'b', 0, second ), 1 ], [ createMesh( 'a', 0, first ), 0 ], [ d, 3 ],
+					[ createMesh( 'far' ), 4 ], [ createMesh( 'near' ), 1.5 ]
+				] ), 'a b near far c d e f', Object.keys( properties )[ 0 ] );
 
 			}
+
+			// all groups of an object have the same depth and id
+
+			const groups = createMesh( 'groups', 0, [ 0, 1, 2 ].map( () => new MeshBasicMaterial( { depthTest: false } ) ).reverse() );
+			const renderList = new RenderList( { getNode: () => null }, new Scene(), {} );
+			renderList.begin();
+			groups.geometry.groups.slice( 0, 3 ).forEach( ( group ) => renderList.push( groups, groups.geometry, groups.material[ group.materialIndex ], 0, 0, group, null ) );
+			renderList.sort( null, null );
+			assert.deepEqual( renderList.opaque.map( ( { group } ) => group.materialIndex ), [ 0, 1, 2 ], 'groups' );
 
 			const transparent = materials.map( () => new MeshBasicMaterial( { transparent: true } ) );
 			assert.strictEqual( sort( [[ createMesh( 'c', 0, transparent[ 0 ] ), 1 ], [ createMesh( 'b', 0, transparent[ 1 ] ), 2 ], [ createMesh( 'a', 0, transparent[ 0 ] ), 3 ]], 'transparent' ), 'a b c', 'transparent' );
