@@ -85,6 +85,7 @@ export default QUnit.module( 'Renderers', () => {
 			assert.false( isPlain( createItem( 0, { isSkinnedMesh: true } ) ), 'skinning' );
 			assert.false( isPlain( createItem( 0, { occlusionTest: true } ) ), 'occlusion test' );
 			assert.false( isPlain( { ...createItem( 0 ), clippingContext: { unionPlanes: [ null ], intersectionPlanes: [] } } ), 'clipping' );
+			assert.false( isPlain( { ...createItem( 0 ), clippingContext: null } ), 'background' );
 
 		} );
 

@@ -61,7 +61,7 @@ function isPlainMesh( { object, geometry, clippingContext } ) {
 		( object.children.length === 0 || nthDecal( object, 0 ) === null ) &&
 		geometry.isInstancedBufferGeometry !== true && geometry.indirect === null &&
 		morphAttributes.position === undefined && morphAttributes.normal === undefined && morphAttributes.color === undefined &&
-		clippingContext.unionPlanes.length === 0 && clippingContext.intersectionPlanes.length === 0;
+		clippingContext !== null && clippingContext.unionPlanes.length === 0 && clippingContext.intersectionPlanes.length === 0;
 
 }
 
