@@ -2328,6 +2328,7 @@ class Renderer {
 		this.drawingPipeline.begin( camera, renderContext );
 
 		this._renderLists.update( nodeFrame.frameId );
+		this._objects.update( nodeFrame.frameId );
 
 		const renderList = this._renderLists.get( scene, camera, this.lighting );
 		this.drawingPipeline.beginRenderList( renderList );

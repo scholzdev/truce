@@ -85,6 +85,43 @@ class RenderObjects {
 		 */
 		this._renderObjects = new Set();
 
+		/**
+		 * The disposed render objects that were shared, by the frame in which they were disposed: the last one
+		 * with an update and the current one.
+		 *
+		 * @private
+		 * @type {Array<Array<RenderObject>>}
+		 */
+		this._disposedObjects = [[], []];
+
+		/**
+		 * The current frame ID.
+		 *
+		 * @private
+		 * @type {number}
+		 * @default -1
+		 */
+		this._frameId = - 1;
+
+	}
+
+	/**
+	 * Must be called when a new frame begins. Frees the shared render objects that were disposed before the
+	 * last frame. Until then a draw call of an unfinished pass can use their bindings, and the render object
+	 * that replaces them can use their shader and pipeline.
+	 *
+	 * @param {number} frameId - The current frame ID.
+	 */
+	update( frameId ) {
+
+		if ( frameId === this._frameId ) return;
+
+		this._frameId = frameId;
+
+		for ( const renderObject of this._disposedObjects.shift() ) this._free( renderObject );
+
+		this._disposedObjects.push( [] );
+
 	}
 
 	/**
@@ -333,9 +370,28 @@ class RenderObjects {
 
 		}
 
+		for ( const renderObject of this._disposedObjects.flat() ) this._free( renderObject );
+
+		this._disposedObjects = [[], []];
+
 		this._renderObjects.clear();
 
 		this._chainMaps = {};
+
+	}
+
+	/**
+	 * Frees the resources of a disposed render object.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 */
+	_free( renderObject ) {
+
+		this.geometries.deleteVertexState( renderObject );
+		this.pipelines.delete( renderObject );
+		this.bindings.deleteForRender( renderObject );
+		this.nodes.delete( renderObject );
 
 	}
 
@@ -364,14 +420,12 @@ class RenderObjects {
 
 		renderObject.onDispose = () => {
 
-			this.geometries.deleteVertexState( renderObject );
-			this.pipelines.delete( renderObject );
-			this.bindings.deleteForRender( renderObject );
-			this.nodes.delete( renderObject );
-
 			chainMap.delete( renderObject.getChainArray() );
 
 			this._renderObjects.delete( renderObject );
+
+			if ( kind !== null ) this._disposedObjects[ 1 ].push( renderObject );
+			else this._free( renderObject );
 
 		};
 
