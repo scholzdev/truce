@@ -19,7 +19,7 @@ import Lighting from './Lighting.js';
 import XRManager from './XRManager.js';
 import InspectorBase from './InspectorBase.js';
 import CanvasTarget from './CanvasTarget.js';
-import ObjectTable, { PLAIN } from './ObjectTable.js';
+import { PLAIN } from './ObjectTable.js';
 import DeviceErrors from './DeviceErrors.js';
 import RenderError from './RenderError.js';
 import { restoreRendererState, saveRendererState } from './RendererUtils.js';
@@ -852,7 +852,7 @@ class Renderer {
 		this._callDepth = - 1;
 
 		/**
-		 * The object tables, one per call depth. A nested render call must not overwrite the rows of the outer one.
+		 * The object tables of the render calls in progress, one per call depth. They belong to the render lists.
 		 *
 		 * @private
 		 * @type {Array<ObjectTable>}
@@ -2862,11 +2862,11 @@ class Renderer {
 	 * @param {RenderList} renderList - The render list.
 	 * @param {Scene} scene - The scene.
 	 * @param {Camera} camera - The camera.
-	 * @param {boolean} isQuad - Whether a full-screen quad is rendered instead of the scene. It must not overwrite the rows of the scene.
+	 * @param {boolean} isQuad - Whether a full-screen quad is rendered instead of the scene. It needs no rows.
 	 */
 	_beginObjectTable( renderList, scene, camera, isQuad ) {
 
-		const objectTable = this._objectTables[ this._callDepth ] || ( this._objectTables[ this._callDepth ] = new ObjectTable( this._nodes ) );
+		const objectTable = this._objectTables[ this._callDepth ] = renderList.getObjectTable( this._nodes, this._callDepth, this._activeCubeFace );
 		const renderObjectFunction = this._renderObjectFunction;
 
 		objectTable.enabled = false;
@@ -3794,8 +3794,6 @@ class Renderer {
 			}
 
 			this._destroyCanvasTarget( this._canvasTarget );
-
-			for ( const objectTable of this._objectTables ) objectTable.dispose();
 
 			this._objectTables = [];
 

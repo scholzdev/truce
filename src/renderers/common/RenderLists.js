@@ -113,6 +113,8 @@ class RenderLists {
 	 */
 	dispose() {
 
+		for ( const list of this._activeLists ) list.clear();
+
 		this.lists = new ChainMap();
 
 		this._activeLists.clear();

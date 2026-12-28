@@ -22,6 +22,8 @@ export const PLAIN = 16;
 
 const _normalMatrix = /*@__PURE__*/ new Matrix3();
 
+let _version = 0;
+
 /**
  * Whether the object table holds everything in which an object differs from other objects with the same
  * geometry and material.
@@ -114,7 +116,8 @@ class ObjectTable {
 
 		/**
 		 * The version of the rows. Several render calls can use the same rows, so each render object
-		 * compares it with the version of its last refresh.
+		 * compares it with the version of its last refresh. It can be used by several tables, so no
+		 * version belongs to two of them.
 		 *
 		 * @type {number}
 		 * @default 0
@@ -226,7 +229,7 @@ class ObjectTable {
 
 		}
 
-		if ( changed === true ) this.version ++;
+		if ( changed === true ) this.version = ++ _version;
 
 		return changed;
 
@@ -319,7 +322,7 @@ class ObjectTable {
 
 		}
 
-		if ( changed === true ) this.version ++;
+		if ( changed === true ) this.version = ++ _version;
 
 		return { changed, valid };
 
@@ -333,6 +336,8 @@ class ObjectTable {
 		if ( this.texture !== null ) this.texture.dispose();
 
 		this.motions.dispose();
+
+		this.enabled = false;
 
 	}
 

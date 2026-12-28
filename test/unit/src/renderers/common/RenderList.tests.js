@@ -1,5 +1,6 @@
 import { AdditiveBlending, BoxGeometry, GreaterDepth, Matrix4, Mesh, MeshBasicMaterial, Scene } from '../../../../../src/Truce.Core.js';
 import RenderList from '../../../../../src/renderers/common/RenderList.js';
+import RenderLists from '../../../../../src/renderers/common/RenderLists.js';
 
 const geometries = [ new BoxGeometry(), new BoxGeometry() ];
 const materials = [ new MeshBasicMaterial(), new MeshBasicMaterial() ];
@@ -219,6 +220,47 @@ export default QUnit.module( 'Renderers', () => {
 			const [ first, second ] = materials;
 			const tested = createMesh( 'tested', 0, first, { occlusionTest: true } );
 			assert.strictEqual( sort( [[ tested, 2 ], [ createMesh( 'front', 0, second ), 1 ], [ createMesh( 'nearest', 0, first ), 0 ]] ), 'nearest front tested' );
+
+		} );
+
+		QUnit.test( 'object tables', ( assert ) => {
+
+			const lists = new RenderLists();
+			const lighting = { getNode: () => ( { setLights() {} } ) };
+			const nodes = { hasNodes: () => false };
+			const mesh = createMesh( 'mesh' );
+			let disposed = 0;
+
+			const fill = ( table ) => {
+
+				table.begin( { opaque: [ { object: mesh, geometry: mesh.geometry, material: mesh.material, group: null, clippingContext: null } ], transparentDoublePass: [], transparent: [] } );
+				table.texture.addEventListener( 'dispose', () => disposed ++ );
+				return table;
+
+			};
+
+			// each view has its own table
+
+			lists.update( 0 );
+			const list = lists.get( new Scene(), camera, lighting );
+			const table = fill( list.getObjectTable( nodes, 0, 0 ) );
+			assert.strictEqual( list.getObjectTable( nodes, 0, 0 ), table, 'the same view' );
+			assert.strictEqual( new Set( [ 0, 1, 2, 3, 4, 5 ].flatMap( ( face ) => [ 0, 1 ].map( ( callDepth ) => list.getObjectTable( nodes, callDepth, face ) ) ) ).size, 12, 'cube faces and nested render calls' );
+			assert.strictEqual( new Set( Array.from( { length: 200 }, ( _, layer ) => list.getObjectTable( nodes, 0, layer ) ) ).size, 6, 'many layers share them' );
+
+			// they are freed together with the render items
+
+			fill( list.getObjectTable( nodes, 1, 3 ) );
+			lists.update( 10 );
+			assert.strictEqual( disposed, 0, 'a list that was used a moment ago' );
+			lists.update( 11 );
+			assert.strictEqual( disposed, 2, 'a list that is not used anymore' );
+
+			assert.notStrictEqual( list.getObjectTable( nodes, 0, 0 ), table, 'a new one if it is used again' );
+
+			fill( lists.get( new Scene(), camera, lighting ).getObjectTable( nodes, 0, 0 ) );
+			lists.dispose();
+			assert.strictEqual( disposed, 3, 'dispose' );
 
 		} );
 

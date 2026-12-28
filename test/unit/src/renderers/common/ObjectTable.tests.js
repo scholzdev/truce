@@ -73,6 +73,16 @@ export default QUnit.module( 'Renderers', () => {
 
 		} );
 
+		QUnit.test( 'versions of several tables', ( assert ) => {
+
+			// render objects are shared by the tables of several views
+
+			const tables = [ createTable(), createTable() ];
+			for ( const table of tables ) table.begin( createList( createItem( 1 ) ) );
+			assert.notStrictEqual( tables[ 0 ].version, tables[ 1 ].version, 'no version belongs to two tables' );
+
+		} );
+
 		QUnit.test( 'update of the texture', ( assert ) => {
 
 			const table = createTable();

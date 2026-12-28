@@ -1,7 +1,7 @@
 import {
 	BoxGeometry, DataTexture, DirectionalLight, DoubleSide, DynamicDrawUsage, EventDispatcher, InstancedBufferAttribute, InstancedMesh, InterleavedBuffer,
 	InterleavedBufferAttribute, LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, ObjectSpaceNormalMap, OrthographicCamera, PerspectiveCamera, PlaneGeometry,
-	RenderTarget, Scene, TangentSpaceNormalMap
+	PointLight, RenderTarget, Scene, SpotLight, TangentSpaceNormalMap
 } from '../../../../../src/Truce.Core.js';
 import NodeManager from '../../../../../src/renderers/common/nodes/NodeManager.js';
 import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
@@ -1068,6 +1068,133 @@ export default QUnit.module( 'Renderers', () => {
 				}
 
 				target.dispose();
+
+			} );
+
+			pixelTest( 'a callback renders the scene again with the same camera', async ( assert, scene, draw, renderer ) => {
+
+				// The first plane is already drawn when the callback moves it for the inner picture. The outer one must not change.
+
+				const target = new RenderTarget( 16, 16 );
+				const meshes = createRow( scene );
+				const [ first, , , last ] = meshes;
+				const inner = [];
+				let isInner = false;
+
+				last.onBeforeRender = ( renderer, scene, camera ) => {
+
+					if ( isInner === true ) return;
+
+					isInner = true;
+					first.position.y = 5;
+					const previousTarget = renderer.getRenderTarget();
+					renderer.setRenderTarget( target );
+					renderer.render( scene, camera );
+					renderer.setRenderTarget( previousTarget );
+					first.position.y = 0;
+					first.updateMatrixWorld();
+					isInner = false;
+
+				};
+
+				for ( let i = 0; i < 2; i ++ ) {
+
+					assert.deepEqual( await draw(), new Array( 16 ).fill( 255 ), `outer picture ${ i }` );
+					const pixels = await renderer.readRenderTargetPixelsAsync( target, 0, 8, 16, 1 );
+					inner.push( Array.from( { length: 16 }, ( _, x ) => pixels[ x * 4 ] ) );
+
+				}
+
+				for ( const pixels of inner ) assert.deepEqual( pixels, Array.from( { length: 16 }, ( _, x ) => x < 4 ? 0 : 255 ), 'inner picture' );
+
+				target.dispose();
+
+			} );
+
+			pixelTest( 'several views of things that stand still', async ( assert, scene, draw, renderer ) => {
+
+				const material = new MeshLambertMaterial();
+
+				for ( const mesh of createRow( scene ) ) {
+
+					mesh.material = material;
+					mesh.castShadow = mesh.receiveShadow = true;
+
+				}
+
+				const lights = [ new DirectionalLight(), new SpotLight(), new PointLight() ];
+
+				for ( const light of lights ) {
+
+					light.position.set( 0.1, 0.2, 5 );
+					light.castShadow = true;
+					scene.add( light );
+
+				}
+
+				const { backend } = renderer;
+				const { updateTexture } = backend;
+				const isEnabled = renderer.shadowMap.enabled;
+				let uploads = 0;
+
+				renderer.shadowMap.enabled = true;
+				renderer.frameAutoUpdate = false; // what is not used for a few frames is freed
+				backend.updateTexture = function ( texture, options ) {
+
+					if ( texture.name === 'ObjectTable' ) uploads ++;
+					return updateTexture.call( this, texture, options );
+
+				};
+
+				const countUploads = async () => {
+
+					uploads = 0;
+					renderer.updateFrame();
+					await draw();
+					return uploads;
+
+				};
+
+				try {
+
+					assert.ok( await countUploads() > 0, 'new objects' );
+					assert.strictEqual( await countUploads(), 0, 'nothing moved, so all rows are still there' );
+
+					scene.children[ 0 ].position.y = 0.1;
+					const count = await countUploads();
+					assert.ok( count === 4, `an object moves, ${ count } views see it` );
+					assert.strictEqual( await countUploads(), 0, 'it stands still again' );
+
+					// a new camera in each frame
+
+					const { memory } = renderer.info;
+					const target = new RenderTarget( 16, 16 );
+					let textures = 0;
+
+					for ( let i = 0; i < 40; i ++ ) {
+
+						if ( i === 20 ) ( { textures } = memory );
+						const camera = new OrthographicCamera( - 1, 1, 1, - 1, 0.1, 10 );
+						camera.position.z = 5;
+						renderer.updateFrame();
+						const previousTarget = renderer.getRenderTarget();
+						renderer.setRenderTarget( target );
+						renderer.render( scene, camera );
+						renderer.setRenderTarget( previousTarget );
+
+					}
+
+					assert.strictEqual( memory.textures, textures, 'the tables of cameras that are not used anymore are freed' );
+					target.dispose();
+
+				} finally {
+
+					backend.updateTexture = updateTexture;
+					renderer.shadowMap.enabled = isEnabled;
+					renderer.frameAutoUpdate = true;
+					for ( const light of lights ) light.dispose();
+
+				}
 
 			} );
 

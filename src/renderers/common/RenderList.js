@@ -1,10 +1,13 @@
 import { DoubleSide, LessDepth, LessEqualDepth, NormalBlending } from '../../constants.js';
+import ObjectTable from './ObjectTable.js';
 import { getPipelineOrder } from './Pipelines.js';
 
 const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
 
 // the distance of a depth step is 41 % larger than the one before
 const DEPTH_STEPS_PER_OCTAVE = 2;
+
+const CUBE_FACES = 6;
 
 /**
  * Default sorting function for opaque render items. It makes neighbors of the items that the object table can
@@ -426,6 +429,14 @@ class RenderList {
 		 */
 		this._orderedItems = [];
 
+		/**
+		 * The object tables, see {@link RenderList#getObjectTable}.
+		 *
+		 * @private
+		 * @type {Map<number, ObjectTable>}
+		 */
+		this._objectTables = new Map();
+
 	}
 
 	/**
@@ -766,6 +777,35 @@ class RenderList {
 	}
 
 	/**
+	 * Returns the object table for the current view. Each view has its own one, so that the rows of objects that stand
+	 * still are only uploaded once. The faces of a cube see different objects with the same camera, and a nested render
+	 * call must not overwrite the rows of the outer one.
+	 *
+	 * @param {NodeManager} nodes - Renderer component for managing nodes related logic.
+	 * @param {number} callDepth - The call depth of the renderer.
+	 * @param {number} activeCubeFace - The active cube face, or the layer of another render target.
+	 * @return {ObjectTable} The object table.
+	 */
+	getObjectTable( nodes, callDepth, activeCubeFace ) {
+
+		// a target can have hundreds of layers, so they share a few tables
+
+		const key = callDepth * CUBE_FACES + activeCubeFace % CUBE_FACES;
+
+		let objectTable = this._objectTables.get( key );
+
+		if ( objectTable === undefined ) {
+
+			objectTable = new ObjectTable( nodes );
+			this._objectTables.set( key, objectTable );
+
+		}
+
+		return objectTable;
+
+	}
+
+	/**
 	 * This method performs finalizing tasks right after the render lists
 	 * have been generated.
 	 */
@@ -813,6 +853,10 @@ class RenderList {
 		this.transparentDoublePass.length = 0;
 		this.transparent.length = 0;
 		this.bundles.length = 0;
+
+		for ( const objectTable of this._objectTables.values() ) objectTable.dispose();
+
+		this._objectTables.clear();
 
 	}
 
