@@ -17,6 +17,8 @@ wall.zLayer = 0;
 poster.zLayer = 1; // lies on the wall
 ```
 
+**Surfaces at the same place throw, too.** If two meshes of the same layer are on the same plane, for example the frame of a door on the plane of the wall, they would flicker. The renderer finds them before the first picture, throws an error that names both and the place, and draws nothing until one of them has a higher `zLayer`. If they only get there in the running app, because two crates bump into each other, it writes the error to the console and goes on. `renderer.checkFights = false` turns the search off, for example in a published game: it takes about 1 ms per frame while there is something new to check.
+
 **Decals are painted, not placed.** The shader of the wall draws the image, so there is no second surface that could fight.
 
 ```js
@@ -30,13 +32,13 @@ wall.add( poster );
 
 **Shadows do not lag behind.** The ground cannot know that something above it has moved. So before each frame Truce measures how far the shadow of everything that moved, appeared or vanished is from its place on the screen, and draws the map again only if one could see it. The limit is `shadow.maxLag = 1`, in pixels. `Infinity` freezes the map until `shadow.needsUpdate = true`.
 
-**A check for tests.** `assertNoFights( scene )` throws and lists every pair of meshes that would still flicker, with the place and a way to fix it.
+**A check for tests.** `assertNoFights( scene )` looks for the same mistakes without a renderer, and also finds gaps that are only very small. It throws and lists every pair, with the place and a way to fix it.
 
 A poster that lies exactly on a wall, share of wrong pixels:
 
 | | three.js | Truce |
 |---|---|---|
-| Both without a layer | 31 to 35 % | 48 % |
+| Both in the same layer | 31 to 35 % | throws an error (48 % with `checkFights = false`) |
 | Poster with `zLayer = 1` | has no layers | 0.00 to 0.01 % |
 | Poster as a `Decal` | has no decals of this kind | 0.00 % (up to 0.64 % at the edge if it ends exactly with the wall) |
 
@@ -143,7 +145,7 @@ declare module 'three/src/nodes/display/ViewportDepthNode.js' {
 ## Known limits
 
 - The protection only works with `WebGPURenderer`. `WebGLRenderer` ignores `zLayer` and decals.
-- Two surfaces at the same depth need different layers. In the same layer, it can change from frame to frame which one is in front.
+- The search for surfaces at the same place does not check skinned meshes, sprites, lines and points, surfaces that a shader moves, materials with `polygonOffset` or without `depthTest`, and surfaces that face opposite directions, like a box on a floor. In a very large scene, the error can come some seconds after the first picture.
 - The raw depth in a shader is 1 at the near plane and 0 at the far plane, or logarithmic. Use `viewDepth()` from `truce/tsl`, which always returns metres, and `scenePass.getViewDepthNode()` in post-processing:
   ```js
   const water = viewDepth( viewportDepthTexture() ).sub( viewDepth() ); // metres between the surface and the ground

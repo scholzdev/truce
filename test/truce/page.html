@@ -28,6 +28,7 @@ window.measure = async ( { build, scene: name, options = {}, via = 'canvas', par
 
 	const THREE = await import( `/${ build }/three.webgpu.js` );
 	const renderer = new THREE.WebGPURenderer( { antialias: false, ...options } );
+	renderer.checkFights = false; // some scenes show what happens without a layer
 	renderer.setSize( SIZE, SIZE );
 	document.body.replaceChildren( renderer.domElement );
 	await renderer.init();

@@ -149,26 +149,28 @@ git grep -nE "polygonOffset|logarithmicDepthBuffer|reversedDepthBuffer"
 
 ## 4. Find surfaces that still flicker
 
-Two surfaces on the same plane with the same layer still flicker. This check finds them. Call it once per level, after the first update, when everything is at its place. It throws an error that lists every pair with its position, so call it in development only. With Vite:
+Two surfaces on the same plane with the same layer would flicker. `WebGPURenderer` finds them on its own, throws an error and draws nothing:
 
-```js
-if ( import.meta.env.DEV ) THREE.assertNoFights( scene );
+```
+THREE.WebGPURenderer: 1 pair of meshes flickers, because both are on the same plane and in the same zLayer, so nothing was drawn:
+- Mesh "door frame" in Group "house 0" in Scene and Mesh "wall" in ...: gap 0 at point (-1.5, 1.3, 2.5), normal (0, 0, 1)
 ```
 
-It works without a renderer, so a test in Node can call it too. It is worth keeping in the project.
+For each pair, give the one that should be visible a higher `zLayer`. If two different meshes really should not be at the same place, that is a mistake in the scene, so remove or move one. If a mesh flickers with itself, a layer can not help: the message says what to do.
 
-For each pair, give the one that should be visible a higher `zLayer`. Two copies of the same mesh at the same place are usually a mistake in the scene, so remove one. You can ignore a pair of transparent surfaces with `depthWrite = false`.
+If objects get there by moving, the renderer only writes the error to the console and goes on, because a game must not stop when two crates bump into each other. Read the console, and decide whether that can happen often. Then give one kind of object a higher layer.
 
-It only finds gaps below 1 mm. The second parameter changes that: `assertNoFights( scene, 0.01 )`. It does **not** check:
+**In a published game, turn the search off.** It takes about 1 ms per frame while there is something new to check, and players can not fix what it finds. With Vite:
 
-- instanced, batched and skinned meshes, lines, points and sprites
-- surfaces within one mesh
-- invisible objects, and everything that appears later in the game
-- materials with `polygonOffset` or `depthTest = false`, so remove `polygonOffset` first
+```js
+renderer.checkFights = import.meta.env.DEV;
+```
 
-Look at those yourself.
+The renderer does not check skinned meshes, lines, points and sprites, surfaces that a shader moves, and materials with `polygonOffset` or `depthTest = false`. So remove `polygonOffset` first, and look at the others yourself.
 
-**Check:** `assertNoFights( scene )` does not throw in any level.
+`THREE.assertNoFights( scene )` does the same without a renderer, for example in a test with Node. Call it when everything is at its place. It also finds gaps below 1 mm, and boxes with a double sided material that stand on a floor. You can ignore those.
+
+**Check:** visit every level, menu and effect again. There is no error about a plane in the console.
 
 ## 5. Code that behaves differently
 
@@ -215,7 +217,7 @@ Tell the user:
 
 - which version you started from, and the commit of Truce you use now (`git -C ../truce log -1 --format=%h`)
 - which objects got a layer other than 0, and why
-- what `assertNoFights()` found, and how you fixed it
+- which surfaces were on the same plane, and how you fixed it
 - everything that looks different from before, and whether that is intended
 - what you checked in a browser, on which backend, and what you could not check
 - everything that looks like a bug in Truce, with the full error message
@@ -225,6 +227,7 @@ Tell the user:
 | Message or symptom | Reason and fix |
 |---|---|
 | `... objects have no zLayer, so nothing was drawn` | Step 3. The message names the objects, or the root of a group. |
+| `... on the same plane and in the same zLayer` | Step 4. Give the one that should be visible a higher layer. |
 | `Failed to resolve import "three"` | An import was missed, or a library needs `npm install three@file:../truce`. |
 | `Multiple instances of Three.js being imported` | Two versions are loaded. Check `npm ls three truce` and the setting for Vite in step 2. |
 | The app still behaves like the old version after `git -C ../truce pull` | Restart the development server. Vite keeps a copy of packages in `optimizeDeps`, so start it once with `npx vite --force`. |
