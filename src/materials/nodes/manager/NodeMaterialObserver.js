@@ -221,13 +221,23 @@ class NodeMaterialObserver {
 	 * Returns `true` if the given render object is verified for the first time of this observer.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
+	 * @param {number} epoch - The current epoch.
 	 * @return {boolean} Whether the given render object is verified for the first time of this observer.
 	 */
-	firstInitialization( renderObject ) {
+	firstInitialization( renderObject, epoch ) {
 
 		if ( renderObject.monitorData === null ) {
 
-			this.getRenderObjectData( renderObject );
+			const data = this.getRenderObjectData( renderObject );
+
+			// it is drawn with the current values. the ones that all objects share can be older, then a change back to them
+			// would not be noticed
+
+			this.updateMaterialVersion( renderObject.material, data.materialData, epoch );
+			this.updateGeometryVersion( renderObject.geometry, data.geometryData, epoch );
+
+			data.materialVersion = data.materialData._version;
+			data.geometryVersion = data.geometryData._version;
 
 			return true;
 
@@ -1317,7 +1327,7 @@ class NodeMaterialObserver {
 	 */
 	needsRefresh( renderObject, nodeFrame, epoch = nodeFrame.renderId ) {
 
-		if ( this.hasUnknownNode( renderObject ) || this.hasAnimation || this.hasDynamicInstancing( renderObject.object ) || nthDecal( renderObject.object, 0 ) !== null || this.firstInitialization( renderObject ) || this.needsVelocity( nodeFrame.renderer ) )
+		if ( this.hasUnknownNode( renderObject ) || this.hasAnimation || this.hasDynamicInstancing( renderObject.object ) || nthDecal( renderObject.object, 0 ) !== null || this.firstInitialization( renderObject, epoch ) || this.needsVelocity( nodeFrame.renderer ) )
 			return RenderObjectRefreshType.FULL;
 
 		const { renderId } = nodeFrame;

@@ -1,5 +1,5 @@
 import {
-	BoxGeometry, DataTexture, DirectionalLight, DynamicDrawUsage, EventDispatcher, InstancedBufferAttribute, InterleavedBuffer, InterleavedBufferAttribute,
+	BoxGeometry, DataTexture, DirectionalLight, DoubleSide, DynamicDrawUsage, EventDispatcher, InstancedBufferAttribute, InterleavedBuffer, InterleavedBufferAttribute,
 	LinearSRGBColorSpace, Mesh, MeshBasicMaterial, MeshLambertMaterial, ObjectSpaceNormalMap, OrthographicCamera, PerspectiveCamera, PlaneGeometry,
 	RenderTarget, Scene, TangentSpaceNormalMap
 } from '../../../../../src/Three.Core.js';
@@ -514,6 +514,43 @@ export default QUnit.module( 'Renderers', () => {
 				move( [ a, c, d ] );
 				assert.deepEqual( await draw(), toPixels( [ 255, 51, 51, 51 ] ), 'the objects behind it' );
 				assert.deepEqual( await draw(), toPixels( [ 51, 51, 51, 51 ] ), 'all objects' );
+
+			} );
+
+			pixelTest( 'a value that changes back', async ( assert, scene, draw ) => {
+
+				const createMap = ( red ) => {
+
+					const map = new DataTexture( new Uint8Array( [ red, 0, 0, 255 ] ), 1, 1 );
+					map.needsUpdate = true;
+					return map;
+
+				};
+
+				const maps = [ createMap( 51 ), createMap( 102 ) ];
+				const mesh = new Mesh( new PlaneGeometry( 2, 2 ), new MeshBasicMaterial( { map: maps[ 0 ] } ) );
+				mesh.zLayer = 0;
+				scene.add( mesh );
+
+				const check = async ( red, message ) => {
+
+					mesh.position.z -= 0.01;
+					assert.deepEqual( await draw(), new Array( 16 ).fill( red ), message );
+
+				};
+
+				await check( 51, 'first map' );
+				await check( 51, 'the values to compare with are up to date' );
+
+				mesh.material.map = maps[ 1 ];
+				mesh.material.side = DoubleSide;
+				mesh.material.needsUpdate = true;
+				await check( 102, 'second map and another shader' );
+
+				mesh.material.map = maps[ 0 ];
+				await check( 51, 'first map again' );
+
+				maps.forEach( ( map ) => map.dispose() );
 
 			} );
 

@@ -42,7 +42,7 @@ export default QUnit.module( 'Materials', () => {
 			let renderId = 0;
 			const isEqual = () => observer.equals( renderObject, observer.getLights( renderObject.lightsNode, ++ renderId ), renderId );
 
-			observer.firstInitialization( renderObject );
+			observer.firstInitialization( renderObject, renderId );
 			assert.true( isEqual(), 'unchanged' );
 
 			lights.push( createLight() );
@@ -83,7 +83,6 @@ export default QUnit.module( 'Materials', () => {
 				renderObject.material.map = Object.assign( new Texture(), { isStorageTexture: true, mipmapsAutoUpdate: true, generateMipmaps: true }, properties );
 
 				const observer = createObserver( renderObject );
-				observer.firstInitialization( renderObject );
 				observer.needsRefresh( renderObject, { renderer, renderId: 1 } );
 
 				return observer.needsRefresh( renderObject, { renderer, renderId: 2 } ) === RenderObjectRefreshType.FULL;
