@@ -705,7 +705,11 @@ class NodeMaterialObserver {
 
 				const textureData = this.getTextureData( mtlValue );
 
-				if ( value.id !== mtlValue.id || value.version !== mtlValue.version || value.cacheVersion !== textureData._version || this.equalsTextureTransform( value.transform, mtlValue ) === false ) {
+				// a compute shader changes a storage texture without a new version, and a refresh updates its mipmaps
+
+				const needsMipmaps = mtlValue.isStorageTexture === true && mtlValue.generateMipmaps === true && mtlValue.mipmapsAutoUpdate === true;
+
+				if ( needsMipmaps === true || value.id !== mtlValue.id || value.version !== mtlValue.version || value.cacheVersion !== textureData._version || this.equalsTextureTransform( value.transform, mtlValue ) === false ) {
 
 					value.id = mtlValue.id;
 					value.version = mtlValue.version;

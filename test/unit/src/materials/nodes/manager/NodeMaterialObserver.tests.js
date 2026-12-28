@@ -1,4 +1,5 @@
-import { BoxGeometry, DirectionalLight, Mesh, MeshBasicMaterial, Scene } from '../../../../../../src/Three.Core.js';
+import { BoxGeometry, DirectionalLight, Mesh, MeshBasicMaterial, Scene, Texture } from '../../../../../../src/Three.Core.js';
+import { RenderObjectRefreshType } from '../../../../../../src/constants.js';
 import NodeMaterialObserver from '../../../../../../src/materials/nodes/manager/NodeMaterialObserver.js';
 
 const output = {};
@@ -71,6 +72,27 @@ export default QUnit.module( 'Materials', () => {
 
 			observer.needsRefresh( renderObject, { renderer, renderId }, 3 );
 			assert.true( observer.isUnchanged( renderObject, renderId, 3 ), 'refreshed' );
+
+		} );
+
+		QUnit.test( 'a texture that a compute shader writes', ( assert ) => {
+
+			const isRefreshed = ( properties ) => {
+
+				const renderObject = createRenderObject();
+				renderObject.material.map = Object.assign( new Texture(), { isStorageTexture: true, mipmapsAutoUpdate: true, generateMipmaps: true }, properties );
+
+				const observer = createObserver( renderObject );
+				observer.firstInitialization( renderObject );
+				observer.needsRefresh( renderObject, { renderer, renderId: 1 } );
+
+				return observer.needsRefresh( renderObject, { renderer, renderId: 2 } ) === RenderObjectRefreshType.FULL;
+
+			};
+
+			assert.true( isRefreshed( {} ), 'its mipmaps are updated in each render call' );
+			assert.false( isRefreshed( { generateMipmaps: false } ), 'no mipmaps' );
+			assert.false( isRefreshed( { mipmapsAutoUpdate: false } ), 'the app updates the mipmaps' );
 
 		} );
 
