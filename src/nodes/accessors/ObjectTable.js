@@ -1,4 +1,6 @@
+import TextureNode from './TextureNode.js';
 import { objectIndex } from '../core/IndexNode.js';
+import { renderGroup } from '../core/UniformGroupNode.js';
 import { Fn, ivec2, mat3, mat4 } from '../tsl/TSLBase.js';
 
 /**
@@ -18,12 +20,55 @@ export const TEXELS_PER_OBJECT = 7;
  */
 export const OBJECTS_PER_LINE = 128;
 
+/**
+ * The texture with the rows of the object table, see {@link ObjectTable}. The renderer replaces its value
+ * before every render call.
+ *
+ * @private
+ * @augments TextureNode
+ */
+export class ObjectTableNode extends TextureNode {
+
+	static get type() {
+
+		return 'ObjectTableNode';
+
+	}
+
+	/**
+	 * Constructs a new object table node.
+	 */
+	constructor() {
+
+		super( undefined, ivec2( 0 ) );
+
+		this.name = 'objectTable';
+		this.sampler = false;
+		this.groupNode = renderGroup;
+
+	}
+
+	/**
+	 * Overwritten because the rows are never flipped.
+	 *
+	 * @param {NodeBuilder} builder - The current node builder.
+	 * @param {Node<ivec2>} uvNode - The uv node to setup.
+	 * @return {Node<ivec2>} The unchanged uv node.
+	 */
+	setupUV( builder, uvNode ) {
+
+		return uvNode;
+
+	}
+
+}
+
 const objectTexel = ( i ) => ( Fn( ( { renderer } ) => {
 
 	const x = objectIndex.mod( OBJECTS_PER_LINE ).mul( TEXELS_PER_OBJECT ).add( i );
 	const y = objectIndex.div( OBJECTS_PER_LINE );
 
-	return renderer._objectTableNode.load( ivec2( x, y ) ).setName( 'objectTable' );
+	return renderer._objectTableNode.load( ivec2( x, y ) );
 
 } ).once() )();
 

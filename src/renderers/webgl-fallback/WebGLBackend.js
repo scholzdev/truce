@@ -1075,7 +1075,8 @@ class WebGLBackend extends Backend {
 	draw( renderObject/*, info*/ ) {
 
 		const { object, pipeline, material, context, hardwareClippingPlanes } = renderObject;
-		const { programGPU } = this.get( pipeline );
+		const pipelineData = this.get( pipeline );
+		const { programGPU } = pipelineData;
 
 		const { gl, state } = this;
 
@@ -1098,6 +1099,16 @@ class WebGLBackend extends Backend {
 		}
 
 		state.useProgram( programGPU );
+
+		// the rows of the object table, WebGL 2 has no first instance
+
+		if ( renderObject.kind !== null ) {
+
+			if ( pipelineData.firstInstanceLocation === undefined ) pipelineData.firstInstanceLocation = gl.getUniformLocation( programGPU, 'nodeUniformFirstInstance' );
+
+			gl.uniform1ui( pipelineData.firstInstanceLocation, drawParams.firstInstance );
+
+		}
 
 		// vertex state
 

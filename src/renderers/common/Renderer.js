@@ -34,13 +34,11 @@ import { Vector4 } from '../../math/Vector4.js';
 import { RenderTarget } from '../../core/RenderTarget.js';
 import { DoubleSide, BackSide, FrontSide, SRGBColorSpace, NoToneMapping, LinearFilter, HalfFloatType, RGBAFormat, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, RenderObjectRefreshType } from '../../constants.js';
 
-import { float, ivec2, vec3, vec4, Fn } from '../../nodes/tsl/TSLCore.js';
+import { float, vec3, vec4, Fn } from '../../nodes/tsl/TSLCore.js';
 import { reference } from '../../nodes/accessors/ReferenceNode.js';
 import { highpModelNormalViewMatrix, highpModelViewMatrix } from '../../nodes/accessors/ModelNode.js';
-import { TEXELS_PER_OBJECT } from '../../nodes/accessors/ObjectTable.js';
-import { textureLoad } from '../../nodes/accessors/TextureNode.js';
+import { ObjectTableNode, TEXELS_PER_OBJECT } from '../../nodes/accessors/ObjectTable.js';
 import { context } from '../../nodes/core/ContextNode.js';
-import { renderGroup } from '../../nodes/core/UniformGroupNode.js';
 import { error, warn, warnOnce, yieldToMain } from '../../utils.js';
 
 const _scene = /*@__PURE__*/ new Scene();
@@ -801,9 +799,9 @@ class Renderer {
 		 * The node with the texture of the current object table.
 		 *
 		 * @private
-		 * @type {TextureNode}
+		 * @type {ObjectTableNode}
 		 */
-		this._objectTableNode = textureLoad( undefined, ivec2( 0 ) ).setGroup( renderGroup );
+		this._objectTableNode = new ObjectTableNode();
 
 		/**
 		 * The number of `render()` calls in progress. Unlike `_callDepth`, it still counts the
@@ -2539,7 +2537,7 @@ class Renderer {
 
 		objectTable.enabled = false;
 
-		if ( this.backend.isWebGPUBackend !== true || camera.isArrayCamera === true || scene.isQuadMesh === true ) return;
+		if ( camera.isArrayCamera === true || scene.isQuadMesh === true ) return;
 		if ( renderObjectFunction !== null && renderObjectFunction.shadowType === undefined ) return;
 		if ( scene.overrideMaterial !== null && scene.overrideMaterial.isShadowPassMaterial !== true ) return;
 		if ( this._mrt !== null && this._mrt.has( 'velocity' ) ) return;
