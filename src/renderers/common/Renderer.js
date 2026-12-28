@@ -46,6 +46,9 @@ const _drawingBufferSize = /*@__PURE__*/ new Vector2();
 const _screen = /*@__PURE__*/ new Vector4();
 const _vector4 = /*@__PURE__*/ new Vector4();
 
+// Unique for all renderers, because they check the changes of shared materials and geometries once per render ID.
+let _renderId = 0;
+
 const _shadowSide = { [ FrontSide ]: BackSide, [ BackSide ]: FrontSide, [ DoubleSide ]: DoubleSide };
 
 // The maximum number of pipelines an async compilation creates at the same time.
@@ -1168,7 +1171,7 @@ class Renderer {
 
 			this._compilationPromises = compilationPromises;
 
-			nodeFrame.renderId ++;
+			nodeFrame.renderId = ++ _renderId;
 
 			//
 
@@ -2268,7 +2271,7 @@ class Renderer {
 		this.info.render.frameCalls ++;
 		this.info.beginRender( scene, camera, renderTarget, this.getActiveCubeFace(), this.getActiveMipmapLevel() );
 
-		nodeFrame.renderId = this.info.calls;
+		nodeFrame.renderId = ++ _renderId;
 
 		//
 
@@ -3656,7 +3659,7 @@ class Renderer {
 		this.info.compute.frameCalls ++;
 		this.info.beginCompute( computeNodes );
 
-		nodeFrame.renderId = this.info.calls;
+		nodeFrame.renderId = ++ _renderId;
 
 		//
 
