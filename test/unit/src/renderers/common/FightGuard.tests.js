@@ -1,9 +1,10 @@
 import FightGuard from '../../../../../src/renderers/common/FightGuard.js';
 
 import {
-	BoxGeometry, DoubleSide, Group, InstancedMesh, LOD, LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, RenderTarget, Scene
+	BoxGeometry, CubeCamera, DoubleSide, Group, InstancedMesh, LOD, LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, RenderTarget, Scene
 } from '../../../../../src/Truce.Core.js';
 import { getConsoleFunction, setConsoleFunction } from '../../../../../src/utils.js';
+import CubeRenderTarget from '../../../../../src/renderers/common/CubeRenderTarget.js';
 import { getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 function createPlane( name, size, z = 0, zLayer = 0 ) {
@@ -400,6 +401,13 @@ export default QUnit.module( 'Renderers', () => {
 
 					assert.ok( ( await render() ).includes( 'on the same plane' ), 'Error' );
 					assert.strictEqual( drawCalls, 0, 'No draw call' );
+
+					const cubeCamera = new CubeCamera( 0.1, 100, new CubeRenderTarget( 4 ) );
+					cubeCamera.position.z = 3;
+					cubeCamera.updateMatrixWorld();
+					cubeCamera.update( renderer, scene );
+					assert.ok( drawCalls > 0, 'Pictures of the surroundings are not checked' );
+					cubeCamera.renderTarget.dispose();
 
 					poster.zLayer = 1;
 					assert.strictEqual( await render(), '0,255', 'The renderer works after the fix' );

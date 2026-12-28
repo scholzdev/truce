@@ -2844,6 +2844,10 @@ class Renderer {
 
 		if ( this.checkFights === false || scene.isScene !== true || this._renderObjectFunction !== null || camera._isReflection === true ) return;
 
+		// a picture of the surroundings, for example of a light probe below the floor
+
+		if ( this._renderTarget !== null && this._renderTarget.isCubeRenderTarget === true ) return;
+
 		this._fightGuard.check( scene, camera, this._nodes.nodeFrame.frameId );
 
 	}

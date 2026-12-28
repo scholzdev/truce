@@ -607,6 +607,7 @@ class LightProbeGrid extends Light {
 		const currentAutoClear = renderer.autoClear;
 		const currentXrEnabled = renderer.xr.enabled;
 		const currentInspectorEnabled = renderer.inspector.enabled;
+		const currentCheckFights = renderer.checkFights;
 		const currentMatrixWorldAutoUpdate = scene.matrixWorldAutoUpdate;
 		const currentVisible = this.visible;
 		const renderTarget = this._renderTarget;
@@ -618,6 +619,7 @@ class LightProbeGrid extends Light {
 
 			renderer.inspector.enabled = false;
 			renderer.xr.enabled = false;
+			renderer.checkFights = false; // a probe below the floor sees the bottoms of everything
 			this.visible = false;
 
 			// Scene is static during the bake: update once, disable auto-update.
@@ -662,6 +664,7 @@ class LightProbeGrid extends Light {
 			renderer.setRenderTarget( currentRenderTarget, currentActiveCubeFace, currentActiveMipmapLevel );
 			renderer.autoClear = currentAutoClear;
 			renderer.xr.enabled = currentXrEnabled;
+			renderer.checkFights = currentCheckFights;
 			scene.matrixWorldAutoUpdate = currentMatrixWorldAutoUpdate;
 
 			for ( const { shadow, autoUpdate } of shadowStates ) shadow.autoUpdate = autoUpdate;
