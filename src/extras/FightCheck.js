@@ -28,6 +28,7 @@ function assertNoFights( scene, minGap = 0.001 ) {
 
 	const finder = new FightFinder( {
 		gap: minGap,
+		maxFights: 6, // the sides of a box
 		accept: ( a, b ) => a.zLayer === null || b.zLayer === null || a.zLayer === b.zLayer
 	} );
 
@@ -53,7 +54,7 @@ function assertNoFights( scene, minGap = 0.001 ) {
 
 		if ( entry.selfFights.length > 0 ) {
 
-			const [ fight ] = entry.selfFights;
+			const fight = getFirst( entry.selfFights );
 			const [ a, b ] = fight.items;
 			const where = a === b ? 'two surfaces of the same mesh' : `its instances ${ b.instance } and ${ a.instance }`;
 
@@ -61,9 +62,11 @@ function assertNoFights( scene, minGap = 0.001 ) {
 
 		}
 
-		for ( const [ other, [ fight ]] of entry.contacts ) {
+		for ( const [ other, fights ] of entry.contacts ) {
 
 			if ( listed.has( other ) ) continue;
+
+			const fight = getFirst( fights );
 
 			const items = fight.items[ 0 ].entry === entry ? fight.items : [ fight.items[ 1 ], fight.items[ 0 ] ];
 			const [ a, b ] = items.map( ( { entry: { object }, instance } ) => `"${ getName( object ) }"${ instance !== - 1 ? ` (instance ${ instance })` : '' }` );
@@ -89,6 +92,14 @@ function assertNoFights( scene, minGap = 0.001 ) {
 	}
 
 	if ( messages.length > 0 ) throw new Error( `THREE.assertNoFights(): ${ messages.join( '\n' ) }` );
+
+}
+
+// The one that is seen best: two crates on a floor also fight at their bottoms.
+
+function getFirst( fights ) {
+
+	return fights.reduce( ( a, b ) => b.normal.y > a.normal.y + 0.5 ? b : a );
 
 }
 

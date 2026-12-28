@@ -271,6 +271,21 @@ export default QUnit.module( 'Extras', () => {
 
 		} );
 
+		QUnit.test( 'names a place that one can see', ( assert ) => {
+
+			const crates = [ 0, 0.5 ].map( ( x, i ) => {
+
+				const crate = new Mesh( new BoxGeometry(), new MeshBasicMaterial() );
+				crate.name = `crate ${ i }`;
+				crate.position.set( x, 0.5, x );
+				return crate;
+
+			} );
+
+			assert.ok( getMessage( scene( ...crates ) ).includes( 'normal (0, 1, 0)' ), 'the tops, not the bottoms' );
+
+		} );
+
 		QUnit.test( 'without depth', ( assert ) => {
 
 			const a = plane( 'a', 1, { depthWrite: false } );

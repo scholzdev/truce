@@ -203,6 +203,13 @@ If the project used `logarithmicDepthBuffer` before, such a shader could have be
 
 **Speed** is optional and not a part of the migration. Meshes with the same geometry **and** the same material are drawn together, so an app gets faster if it creates them once and shares them. These are still drawn one by one: skinned meshes, and meshes with `onBeforeRender`, clipping planes, morph targets, decals, TSL nodes in their material, or a geometry with `DynamicDrawUsage`.
 
+**Mistakes throw.** Many things that three.js only writes to the console throw an error in Truce, and nothing is drawn: a missing vertex attribute, a texture without an image, an unknown property of a material, `undefined` as a parameter, an animation track without a target, a mistake in TSL. The message names the object and the material. Fix the cause. These are common in existing code:
+
+- `new MeshStandardMaterial( { map: textures.wall } )` throws if `textures.wall` is `undefined`. Leave the property out, or load the texture first.
+- `vertexColors: true` needs an attribute `color` in the geometry.
+- An animation clip with tracks for bones that the model does not have throws in `play()`. The message lists the tracks. Remove them from `clip.tracks`.
+- A loader without an `onError` function throws if a file is missing. `loadAsync()` rejects, as before.
+
 ## 6. Check the result
 
 Do all of this, and do not claim anything that you did not see.
@@ -235,6 +242,7 @@ Tell the user:
 | `Multiple instances of Three.js being imported` | Two versions are loaded. Check `npm ls three truce` and the setting for Vite in step 2. |
 | The app still behaves like the old version after `git -C ../truce pull` | Restart the development server. Vite keeps a copy of packages in `optimizeDeps`, so start it once with `npx vite --force`. |
 | A surface shows through another one | It has a higher layer and lies close behind it, see "How far does a layer reach?" in step 3. Give the one in front the higher layer. |
+| Another error that names an object and a material | A mistake that three.js would have ignored, see "Mistakes throw" in step 5. |
 | A decal throws an error | The parent has to be a mesh, and its material must not use `fragmentNode`. |
 | Water or fog has the wrong strength | It reads the raw depth. See step 5. |
 
