@@ -1,16 +1,18 @@
-import { float, vec2, If, Fn } from '../tsl/TSLBase.js';
+import { float, vec2, vec3, If, Fn } from '../tsl/TSLBase.js';
 import { reference } from '../accessors/ReferenceNode.js';
 import { texture } from '../accessors/TextureNode.js';
+import { cubeTexture } from '../accessors/CubeTextureNode.js';
 import { step, max, clamp } from '../math/MathNode.js';
 import { add, sub } from '../math/OperatorNode.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
 import { screenCoordinate } from '../display/ScreenNode.js';
 import { interleavedGradientNoise, vogelDiskSample } from '../utils/PostProcessingUtils.js';
 
-// the uniforms of the shadows used by the filters. the filters are called for each material, the uniforms are
-// created once per shadow so the materials share the uniforms of the render group
+// the uniforms and textures of the shadows used by the filters. the filters are called for each material, the
+// uniforms and texture nodes are created once per shadow so the materials share the bindings of the render group
 
 const _shadowUniforms = /*@__PURE__*/ new WeakMap();
+const _shadowTextures = /*@__PURE__*/ new WeakMap();
 
 function getShadowUniforms( shadow ) {
 
@@ -32,6 +34,29 @@ function getShadowUniforms( shadow ) {
 }
 
 /**
+ * Returns the texture node of a texture of a shadow map. Use `sample()` to read it.
+ *
+ * @private
+ * @param {Texture} map - The texture.
+ * @return {TextureNode} The texture node.
+ */
+export function getShadowTexture( map ) {
+
+	let node = _shadowTextures.get( map );
+
+	if ( node === undefined ) {
+
+		node = ( map.isCubeTexture ? cubeTexture( map, vec3( 0 ) ) : texture( map, vec2( 0 ) ) ).setGroup( renderGroup );
+
+		_shadowTextures.set( map, node );
+
+	}
+
+	return node;
+
+}
+
+/**
  * A shadow filtering function performing basic filtering. This is in fact an unfiltered version of the shadow map
  * with a binary `[0,1]` result.
  *
@@ -43,7 +68,7 @@ function getShadowUniforms( shadow ) {
  */
 export const BasicShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, depthLayer } ) => {
 
-	let basic = texture( depthTexture, shadowCoord.xy ).setGroup( renderGroup ).setName( 't_basic' );
+	let basic = getShadowTexture( depthTexture ).sample( shadowCoord.xy ).setName( 't_basic' );
 
 	if ( depthTexture.isArrayTexture ) {
 
@@ -73,7 +98,7 @@ export const PCFShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, 
 
 	const depthCompare = ( uv, compare ) => {
 
-		let depth = texture( depthTexture, uv ).setGroup( renderGroup );
+		let depth = getShadowTexture( depthTexture ).sample( uv );
 
 		if ( depthTexture.isArrayTexture ) {
 
@@ -115,7 +140,7 @@ export const PCFShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, 
  */
 export const VSMShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, depthLayer }, builder ) => {
 
-	let distribution = texture( depthTexture, shadowCoord.xy ).setGroup( renderGroup ).level( 0 );
+	let distribution = getShadowTexture( depthTexture ).sample( shadowCoord.xy ).level( 0 );
 
 	if ( depthTexture.isArrayTexture ) {
 
