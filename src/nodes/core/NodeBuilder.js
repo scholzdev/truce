@@ -403,6 +403,15 @@ class NodeBuilder {
 		this.objectSpecific = false;
 
 		/**
+		 * Whether the shader reads the world matrix, the normal matrix and the layer of the object
+		 * from the object table. Its instances are different objects then.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.useObjectTable = false;
+
+		/**
 		 * The generated vertex shader.
 		 *
 		 * @type {?string}
@@ -1307,6 +1316,18 @@ class NodeBuilder {
 	 * @return {string} The instanceIndex shader string.
 	 */
 	getInstanceIndex() {
+
+		warn( 'Abstract function.' );
+
+	}
+
+	/**
+	 * Returns the index of the drawn object in the object table as a native shader string.
+	 *
+	 * @abstract
+	 * @return {string} The objectIndex shader string.
+	 */
+	getObjectIndex() {
 
 		warn( 'Abstract function.' );
 

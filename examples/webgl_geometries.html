@@ -17,20 +17,20 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
-			import { plane, klein, mobius } from 'three/addons/geometries/ParametricFunctions.js';
+			import { ParametricGeometry } from 'truce/addons/geometries/ParametricGeometry.js';
+			import { plane, klein, mobius } from 'truce/addons/geometries/ParametricFunctions.js';
 
 			let camera, scene, renderer, stats;
 

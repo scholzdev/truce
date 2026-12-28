@@ -1,7 +1,8 @@
 import { RenderObjectRefreshType, DynamicDrawUsage } from '../../../constants.js';
-import { getZLayer } from '../../../core/Object3D.js';
+import { getZLayer, hasCallback } from '../../../core/Object3D.js';
 import { hasZLayerShift } from '../../../nodes/accessors/ZLayer.js';
 import { nthDecal } from '../../../objects/Decal.js';
+import { updatePipelineState } from '../../../renderers/common/PipelineState.js';
 
 const refreshUniforms = [
 	'alphaMap',
@@ -87,7 +88,7 @@ const refreshUniforms = [
 
 /**
  * A WeakMap to cache lights data for node materials.
- * Cache lights data by render ID to avoid unnecessary recalculations.
+ * Cache lights data by epoch to avoid unnecessary recalculations.
  *
  * @private
  * @type {WeakMap<LightsNode,Object>}
@@ -126,6 +127,27 @@ const _textureCache = new WeakMap();
  */
 const _outputTargetCache = new WeakMap();
 
+let _sceneVersion = 0;
+
+/**
+ * Whether a property of the given material is a node.
+ *
+ * @private
+ * @param {Material} material - The material.
+ * @return {boolean} Whether the material has nodes or not.
+ */
+export function hasNodeProperty( material ) {
+
+	for ( const property in material ) {
+
+		if ( material[ property ] && material[ property ].isNode === true ) return true;
+
+	}
+
+	return false;
+
+}
+
 /**
  * This class is used by {@link WebGPURenderer} as management component.
  * It's primary purpose is to determine whether render objects require a
@@ -141,12 +163,28 @@ class NodeMaterialObserver {
 	constructor( builder ) {
 
 		/**
-		 * A node material can be used by more than one render object so the
-		 * monitor must maintain a list of render objects.
+		 * The state of the scenes per render context, see {@link NodeMaterialObserver#updateSceneVersion}.
 		 *
-		 * @type {WeakMap<RenderObject,Object>}
+		 * @type {WeakMap<RenderContext,{key: string, version: number, outputTarget: Object}>}
 		 */
-		this.renderObjects = new WeakMap();
+		this.scenes = new WeakMap();
+
+		/**
+		 * The scene version of the current epoch.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.sceneVersion = 0;
+
+		/**
+		 * The epoch of the scene version. It is the render ID until custom code runs in a render call with an
+		 * object table, see {@link ObjectTable#epoch}.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.epoch = 0;
 
 		/**
 		 * Whether the builder's context uses node objects or not.
@@ -183,15 +221,23 @@ class NodeMaterialObserver {
 	 * Returns `true` if the given render object is verified for the first time of this observer.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
+	 * @param {number} epoch - The current epoch.
 	 * @return {boolean} Whether the given render object is verified for the first time of this observer.
 	 */
-	firstInitialization( renderObject ) {
+	firstInitialization( renderObject, epoch ) {
 
-		const hasInitialized = this.renderObjects.has( renderObject );
+		if ( renderObject.monitorData === null ) {
 
-		if ( hasInitialized === false ) {
+			const data = this.getRenderObjectData( renderObject );
 
-			this.getRenderObjectData( renderObject );
+			// it is drawn with the current values. the ones that all objects share can be older, then a change back to them
+			// would not be noticed
+
+			this.updateMaterialVersion( renderObject.material, data.materialData, epoch );
+			this.updateGeometryVersion( renderObject.geometry, data.geometryData, epoch );
+
+			data.materialVersion = data.materialData._version;
+			data.geometryVersion = data.geometryData._version;
 
 			return true;
 
@@ -237,19 +283,31 @@ class NodeMaterialObserver {
 	 */
 	getRenderObjectData( renderObject ) {
 
-		let data = this.renderObjects.get( renderObject );
+		let data = renderObject.monitorData;
 
-		if ( data === undefined ) {
+		if ( data === null ) {
 
-			const { geometry, object } = renderObject;
+			const { geometry, material, object } = renderObject;
+
+			// a callback can give each object other values of the same material, so it is compared on its own
+
+			const hasOwnMaterialData = hasCallback( object );
+			const materialData = hasOwnMaterialData === true ? this.createMaterialData( material ) : this.getMaterialData( material );
 
 			data = {
 				geometryId: geometry.id,
+				geometryData: this.getGeometryData( geometry ),
 				geometryVersion: this.getGeometryData( geometry )._version,
-				materialVersion: this.getMaterialData( renderObject.material )._version,
+				hasOwnMaterialData,
+				materialData,
+				materialVersion: materialData._version,
+				sceneVersion: 0,
+				side: renderObject.material.side,
+				transparent: renderObject.material.transparent,
 				attributesDisposeVersion: renderObject._geometries.attributes.disposeVersion,
-				worldMatrix: object.matrixWorld.clone(),
-				zLayer: hasZLayerShift( renderObject ) ? object._effectiveZLayer : null
+				// the object table of a shared render object holds the values of its objects
+				worldMatrix: renderObject.kind === null ? object.matrixWorld.clone() : null,
+				zLayer: renderObject.kind === null && hasZLayerShift( renderObject ) ? object._effectiveZLayer : null
 			};
 
 			if ( object.center ) {
@@ -302,7 +360,7 @@ class NodeMaterialObserver {
 
 			data.lights = this.getLightsData( renderObject.lightsNode.getBuiltinLights(), [] );
 
-			this.renderObjects.set( renderObject, data );
+			renderObject.monitorData = data;
 
 		}
 
@@ -393,14 +451,8 @@ class NodeMaterialObserver {
 
 		// material
 
-		const material = builder.material;
-
-		for ( const property in material ) {
-
-			if ( material[ property ] && material[ property ].isNode )
-				return true;
-
-		}
+		if ( hasNodeProperty( builder.material ) )
+			return true;
 
 		// context
 
@@ -425,7 +477,7 @@ class NodeMaterialObserver {
 		if ( data === undefined ) {
 
 			data = {
-				_renderId: - 1,
+				_epoch: - 1,
 				_version: 0,
 
 				attributes: this.getAttributesData( geometry.attributes ),
@@ -530,9 +582,7 @@ class NodeMaterialObserver {
 	}
 
 	/**
-	 * Returns a material data structure holding the material property values for
-	 * monitoring. The monitored property names and their values are kept in two
-	 * parallel arrays so the per-render check can walk them by index.
+	 * Returns the material data structure that all objects with the given material share.
 	 *
 	 * @param {Material} material - The material.
 	 * @return {Object} An object for monitoring material properties.
@@ -543,25 +593,42 @@ class NodeMaterialObserver {
 
 		if ( data === undefined ) {
 
-			const properties = [];
-			const values = [];
-
-			for ( const property of this.refreshUniforms ) {
-
-				const value = material[ property ];
-
-				if ( value === undefined ) continue;
-
-				properties.push( property );
-				values.push( value !== null && value.isTexture === true ? this.getTexturePropertyData( value, 0 ) : this.getPropertyData( value ) );
-
-			}
-
-			data = { _renderId: - 1, _version: 0, properties, values };
+			data = this.createMaterialData( material );
 
 			_materialCache.set( material, data );
 
 		}
+
+		return data;
+
+	}
+
+	/**
+	 * Creates a material data structure holding the material property values for
+	 * monitoring. The monitored property names and their values are kept in two
+	 * parallel arrays so the per-render check can walk them by index.
+	 *
+	 * @param {Material} material - The material.
+	 * @return {Object} An object for monitoring material properties.
+	 */
+	createMaterialData( material ) {
+
+		const properties = [];
+		const values = [];
+
+		for ( const property of this.refreshUniforms ) {
+
+			const value = material[ property ];
+
+			if ( value === undefined ) continue;
+
+			properties.push( property );
+			values.push( value !== null && value.isTexture === true ? this.getTexturePropertyData( value, 0 ) : this.getPropertyData( value ) );
+
+		}
+
+		const data = { _epoch: - 1, _version: 0, properties, values, pipelineState: {} };
+		updatePipelineState( data.pipelineState, material );
 
 		return data;
 
@@ -648,7 +715,11 @@ class NodeMaterialObserver {
 
 				const textureData = this.getTextureData( mtlValue );
 
-				if ( value.id !== mtlValue.id || value.version !== mtlValue.version || value.cacheVersion !== textureData._version || this.equalsTextureTransform( value.transform, mtlValue ) === false ) {
+				// a compute shader changes a storage texture without a new version, and a refresh updates its mipmaps
+
+				const needsMipmaps = mtlValue.isStorageTexture === true && mtlValue.generateMipmaps === true && mtlValue.mipmapsAutoUpdate === true;
+
+				if ( needsMipmaps === true || value.id !== mtlValue.id || value.version !== mtlValue.version || value.cacheVersion !== textureData._version || this.equalsTextureTransform( value.transform, mtlValue ) === false ) {
 
 					value.id = mtlValue.id;
 					value.version = mtlValue.version;
@@ -678,14 +749,129 @@ class NodeMaterialObserver {
 	}
 
 	/**
+	 * Increases the version of the material data if a property of the material changed. The properties are
+	 * checked just once per epoch for all render objects.
+	 *
+	 * @param {Material} material - The material.
+	 * @param {Object} materialData - The cached material data.
+	 * @param {number} epoch - The current epoch.
+	 */
+	updateMaterialVersion( material, materialData, epoch ) {
+
+		if ( materialData._epoch === epoch ) return;
+
+		materialData._epoch = epoch;
+
+		const hasNewState = updatePipelineState( materialData.pipelineState, material );
+
+		if ( this.equalsMaterialData( material, materialData ) === false || hasNewState === true ) materialData._version ++;
+
+	}
+
+	/**
+	 * Increases the version of the geometry data if an attribute, the index or the draw range of the geometry
+	 * changed. They are checked just once per epoch for all render objects.
+	 *
+	 * @param {BufferGeometry} geometry - The geometry.
+	 * @param {Object} geometryData - The cached geometry data.
+	 * @param {number} epoch - The current epoch.
+	 */
+	updateGeometryVersion( geometry, geometryData, epoch ) {
+
+		if ( geometryData._epoch === epoch ) return;
+
+		geometryData._epoch = epoch;
+
+		let changed = false;
+
+		// attributes
+
+		const attributes = geometry.attributes;
+		const storedAttributes = geometryData.attributes;
+
+		let currentAttributeCount = 0;
+		let storedAttributeCount = 0;
+
+		for ( const _ in attributes ) currentAttributeCount ++; // eslint-disable-line no-unused-vars
+
+		for ( const name in storedAttributes ) {
+
+			storedAttributeCount ++;
+
+			const storedAttributeData = storedAttributes[ name ];
+			const attribute = attributes[ name ];
+
+			if ( attribute === undefined ) {
+
+				// attribute was removed
+				delete storedAttributes[ name ];
+
+				changed = true;
+				continue;
+
+			}
+
+			const id = attribute.isInterleavedBufferAttribute ? attribute.data.uuid : attribute.id;
+			const version = attribute.isInterleavedBufferAttribute ? attribute.data.version : attribute.version;
+
+			if ( storedAttributeData.id !== id || storedAttributeData.version !== version ) {
+
+				storedAttributeData.id = id;
+				storedAttributeData.version = version;
+
+				changed = true;
+
+			}
+
+		}
+
+		if ( storedAttributeCount !== currentAttributeCount ) {
+
+			geometryData.attributes = this.getAttributesData( attributes );
+
+			changed = true;
+
+		}
+
+		// check index
+
+		const index = geometry.index;
+		const currentIndexId = index ? index.id : null;
+		const currentIndexVersion = index ? index.version : null;
+
+		if ( geometryData.indexId !== currentIndexId || geometryData.indexVersion !== currentIndexVersion ) {
+
+			geometryData.indexId = currentIndexId;
+			geometryData.indexVersion = currentIndexVersion;
+
+			changed = true;
+
+		}
+
+		// check drawRange
+
+		if ( geometryData.drawRange.start !== geometry.drawRange.start || geometryData.drawRange.count !== geometry.drawRange.count ) {
+
+			geometryData.drawRange.start = geometry.drawRange.start;
+			geometryData.drawRange.count = geometry.drawRange.count;
+
+			changed = true;
+
+		}
+
+		if ( changed === true ) geometryData._version ++;
+
+	}
+
+	/**
 	 * Returns `true` if the given render object has not changed its state.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {Array<Object>} lightsData - The lights data of the current material lights.
-	 * @param {number} renderId - The current render ID.
+	 * @param {number} epoch - The current epoch.
 	 * @return {boolean} Whether the given render object is equal to its cached state or not.
 	 */
-	equals( renderObject, lightsData, renderId ) {
+	equals( renderObject, lightsData, epoch ) {
 
 		const { object, material, geometry } = renderObject;
 
@@ -693,7 +879,7 @@ class NodeMaterialObserver {
 
 		// world matrix
 
-		if ( renderObjectData.worldMatrix.equals( object.matrixWorld ) !== true ) {
+		if ( renderObjectData.worldMatrix !== null && renderObjectData.worldMatrix.equals( object.matrixWorld ) !== true ) {
 
 			renderObjectData.worldMatrix.copy( object.matrixWorld );
 
@@ -721,17 +907,19 @@ class NodeMaterialObserver {
 
 		// material
 
-		const materialData = this.getMaterialData( renderObject.material );
+		if ( renderObjectData.hasOwnMaterialData === false && hasCallback( object ) === true ) {
 
-		// check the material properties just once per render for all render objects
+			// the object got a callback
 
-		if ( materialData._renderId !== renderId ) {
-
-			materialData._renderId = renderId;
-
-			if ( this.equalsMaterialData( material, materialData ) === false ) materialData._version ++;
+			renderObjectData.hasOwnMaterialData = true;
+			renderObjectData.materialData = this.createMaterialData( material );
+			renderObjectData.materialVersion = - 1;
 
 		}
+
+		const { materialData } = renderObjectData;
+
+		this.updateMaterialVersion( material, materialData, epoch );
 
 		// a version mismatch means the material has changed since this render object was last refreshed
 
@@ -760,100 +948,16 @@ class NodeMaterialObserver {
 		if ( renderObjectData.geometryId !== geometry.id ) {
 
 			renderObjectData.geometryId = geometry.id;
-			renderObjectData.geometryVersion = this.getGeometryData( geometry )._version;
+			renderObjectData.geometryData = this.getGeometryData( geometry );
+			renderObjectData.geometryVersion = renderObjectData.geometryData._version;
 
 			return false;
 
 		}
 
-		const geometryData = this.getGeometryData( renderObject.geometry );
+		const { geometryData } = renderObjectData;
 
-		// check the geometry properties just once per render for all render objects
-
-		if ( geometryData._renderId !== renderId ) {
-
-			geometryData._renderId = renderId;
-
-			let changed = false;
-
-			// attributes
-
-			const attributes = geometry.attributes;
-			const storedAttributes = geometryData.attributes;
-
-			let currentAttributeCount = 0;
-			let storedAttributeCount = 0;
-
-			for ( const _ in attributes ) currentAttributeCount ++; // eslint-disable-line no-unused-vars
-
-			for ( const name in storedAttributes ) {
-
-				storedAttributeCount ++;
-
-				const storedAttributeData = storedAttributes[ name ];
-				const attribute = attributes[ name ];
-
-				if ( attribute === undefined ) {
-
-					// attribute was removed
-					delete storedAttributes[ name ];
-
-					changed = true;
-					continue;
-
-				}
-
-				const id = attribute.isInterleavedBufferAttribute ? attribute.data.uuid : attribute.id;
-				const version = attribute.isInterleavedBufferAttribute ? attribute.data.version : attribute.version;
-
-				if ( storedAttributeData.id !== id || storedAttributeData.version !== version ) {
-
-					storedAttributeData.id = id;
-					storedAttributeData.version = version;
-
-					changed = true;
-
-				}
-
-			}
-
-			if ( storedAttributeCount !== currentAttributeCount ) {
-
-				geometryData.attributes = this.getAttributesData( attributes );
-
-				changed = true;
-
-			}
-
-			// check index
-
-			const index = geometry.index;
-			const currentIndexId = index ? index.id : null;
-			const currentIndexVersion = index ? index.version : null;
-
-			if ( geometryData.indexId !== currentIndexId || geometryData.indexVersion !== currentIndexVersion ) {
-
-				geometryData.indexId = currentIndexId;
-				geometryData.indexVersion = currentIndexVersion;
-
-				changed = true;
-
-			}
-
-			// check drawRange
-
-			if ( geometryData.drawRange.start !== geometry.drawRange.start || geometryData.drawRange.count !== geometry.drawRange.count ) {
-
-				geometryData.drawRange.start = geometry.drawRange.start;
-				geometryData.drawRange.count = geometry.drawRange.count;
-
-				changed = true;
-
-			}
-
-			if ( changed === true ) geometryData._version ++;
-
-		}
+		this.updateGeometryVersion( geometry, geometryData, epoch );
 
 		// a version mismatch means the geometry has changed since this render object was last refreshed
 
@@ -936,6 +1040,16 @@ class NodeMaterialObserver {
 		// lights
 
 		if ( renderObjectData.lights ) {
+
+			// the shadow passes draw with the same render objects for every number of lights
+
+			if ( renderObjectData.lights.length !== lightsData.length ) {
+
+				renderObjectData.lights = this.getLightsData( renderObject.lightsNode.getBuiltinLights(), [] );
+
+				return false;
+
+			}
 
 			for ( let i = 0; i < lightsData.length; i ++ ) {
 
@@ -1050,30 +1164,30 @@ class NodeMaterialObserver {
 	}
 
 	/**
-	 * Returns the lights for the given lights node and render ID.
+	 * Returns the lights for the given lights node and epoch.
 	 *
 	 * @param {LightsNode} lightsNode - The lights node.
-	 * @param {number} renderId - The render ID.
-	 * @return {Array<Object>} The lights for the given lights node and render ID.
+	 * @param {number} epoch - The current epoch.
+	 * @return {Array<Object>} The lights for the given lights node and epoch.
 	 */
-	getLights( lightsNode, renderId ) {
+	getLights( lightsNode, epoch ) {
 
 		let cached = _lightsCache.get( lightsNode );
 
 		if ( cached === undefined ) {
 
-			cached = { renderId: - 1, lightsData: [] };
+			cached = { epoch: - 1, lightsData: [] };
 			_lightsCache.set( lightsNode, cached );
 
 		}
 
-		if ( cached.renderId === renderId ) {
+		if ( cached.epoch === epoch ) {
 
 			return cached.lightsData;
 
 		}
 
-		cached.renderId = renderId;
+		cached.epoch = epoch;
 		this.getLightsData( lightsNode.getBuiltinLights(), cached.lightsData );
 
 		return cached.lightsData;
@@ -1109,15 +1223,111 @@ class NodeMaterialObserver {
 	}
 
 	/**
+	 * Updates the version for everything the render objects of a render call have in common. It only stays the
+	 * same if the scene, the lights and the output of a render context did not change.
+	 *
+	 * @param {RenderObject} renderObject - One of the render objects.
+	 * @param {number} epoch - The current epoch.
+	 */
+	updateSceneVersion( renderObject, epoch ) {
+
+		if ( this.epoch === epoch ) return;
+
+		this.epoch = epoch;
+
+		const { context, scene, lightsNode, renderer } = renderObject;
+		const { environment, environmentIntensity, environmentRotation } = scene;
+
+		const outputTarget = this.getOutputTarget( renderer );
+		const lightsData = this.getLights( lightsNode, epoch );
+
+		const key = [
+			scene.id, lightsNode.id, renderObject.getDynamicCacheKey(), renderObject._geometries.attributes.disposeVersion,
+			this.getOutputTargetData( outputTarget, context )._version, environmentIntensity, environmentRotation.toArray(),
+			environment !== null ? this.getTextureData( environment )._version : 0,
+			// the formats of the render pipelines
+			context.sampleCount, renderer.currentSamples, renderer.outputColorSpace,
+			...[ context.depthTexture, ...( context.textures || [] ) ].map( ( texture ) => texture && [ texture.format, texture.type, texture.internalFormat, texture.colorSpace ] ),
+			...lightsData.map( ( { map, cacheVersion, shadowMapWidth, shadowMapHeight } ) => [ map, cacheVersion, shadowMapWidth, shadowMapHeight ] )
+		].join();
+
+		let sceneData = this.scenes.get( context );
+
+		if ( sceneData === undefined ) {
+
+			sceneData = {};
+			this.scenes.set( context, sceneData );
+
+		}
+
+		if ( sceneData.key !== key || sceneData.outputTarget !== outputTarget ) {
+
+			sceneData.key = key;
+			sceneData.outputTarget = outputTarget;
+			sceneData.version = ++ _sceneVersion;
+
+		}
+
+		this.sceneVersion = sceneData.version;
+
+	}
+
+	/**
+	 * Whether the nodes of a render object can have values the observer doesn't know. The nodes of a render
+	 * object that is shared with the object table were already analyzed.
+	 *
+	 * @param {RenderObject} renderObject - The render object.
+	 * @return {boolean} Whether there can be unknown values or not.
+	 */
+	hasUnknownNode( renderObject ) {
+
+		return this.hasNode === true && ( renderObject.kind === null || renderObject.getNodeBuilderState().isObserved === false );
+
+	}
+
+	/**
+	 * Whether nothing changed since the last refresh of a render object that is shared with the object table.
+	 * This is a short version of {@link NodeMaterialObserver#needsRefresh} that only compares versions. The
+	 * first render object of a render call always has to take the long way.
+	 *
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {number} renderId - The current render ID.
+	 * @param {number} epoch - The current epoch.
+	 * @return {boolean} Whether the render object is unchanged or not.
+	 */
+	isUnchanged( renderObject, renderId, epoch ) {
+
+		if ( this.renderId !== renderId || this.hasUnknownNode( renderObject ) ) return false;
+
+		this.updateSceneVersion( renderObject, epoch );
+
+		const { material, geometry, _sourceMaterial } = renderObject;
+		const renderObjectData = renderObject.monitorData;
+
+		if ( renderObjectData === null || renderObjectData.sceneVersion !== this.sceneVersion ||
+			renderObjectData.side !== material.side || renderObjectData.transparent !== material.transparent || renderObject.version !== material.version ||
+			( _sourceMaterial !== null && renderObject.sourceMaterialVersion !== _sourceMaterial.version ) ) return false;
+
+		const { materialData, geometryData } = renderObjectData;
+
+		this.updateMaterialVersion( material, materialData, epoch );
+		this.updateGeometryVersion( geometry, geometryData, epoch );
+
+		return renderObjectData.materialVersion === materialData._version && renderObjectData.geometryVersion === geometryData._version;
+
+	}
+
+	/**
 	 * Checks if the given render object requires a refresh.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {NodeFrame} nodeFrame - The current node frame.
+	 * @param {number} [epoch=nodeFrame.renderId] - The current epoch.
 	 * @return {number} The refresh type, see {@link RenderObjectRefreshType}.
 	 */
-	needsRefresh( renderObject, nodeFrame ) {
+	needsRefresh( renderObject, nodeFrame, epoch = nodeFrame.renderId ) {
 
-		if ( this.hasNode || this.hasAnimation || this.hasDynamicInstancing( renderObject.object ) || nthDecal( renderObject.object, 0 ) !== null || this.firstInitialization( renderObject ) || this.needsVelocity( nodeFrame.renderer ) )
+		if ( this.hasUnknownNode( renderObject ) || this.hasAnimation || this.hasDynamicInstancing( renderObject.object ) || nthDecal( renderObject.object, 0 ) !== null || this.firstInitialization( renderObject, epoch ) || this.needsVelocity( nodeFrame.renderer ) )
 			return RenderObjectRefreshType.FULL;
 
 		const { renderId } = nodeFrame;
@@ -1136,6 +1346,10 @@ class NodeMaterialObserver {
 			refreshType = RenderObjectRefreshType.SHARED;
 
 		}
+
+		// only the shared render objects compare it, see `isUnchanged()`
+
+		if ( renderObject.kind !== null ) this.updateSceneVersion( renderObject, epoch );
 
 		// bindings might refer to per-target resources so a target switch needs a full refresh
 
@@ -1166,13 +1380,17 @@ class NodeMaterialObserver {
 		if ( isStatic || isBundle )
 			return refreshType;
 
-		const lightsData = this.getLights( renderObject.lightsNode, renderId );
+		const lightsData = this.getLights( renderObject.lightsNode, epoch );
 
-		if ( this.equals( renderObject, lightsData, renderId ) === false ) {
+		if ( this.equals( renderObject, lightsData, epoch ) === false ) {
 
 			refreshType = RenderObjectRefreshType.FULL;
 
 		}
+
+		renderObjectData.sceneVersion = this.sceneVersion;
+		renderObjectData.side = renderObject.material.side;
+		renderObjectData.transparent = renderObject.material.transparent;
 
 		return refreshType;
 

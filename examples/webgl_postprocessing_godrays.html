@@ -19,6 +19,9 @@
 		<script type="importmap">
 			{
 				"imports": {
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/",
+
 					"three": "../build/three.module.js",
 					"three/addons/": "./jsm/",
 					"postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.1/build/index.js",
@@ -29,12 +32,12 @@
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 			import { EffectComposer, RenderPass } from 'postprocessing';
 			import { GodraysPass } from 'goodrays';

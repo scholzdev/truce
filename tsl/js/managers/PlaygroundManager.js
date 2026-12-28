@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from 'truce';
 import { formatCode } from '../code/CodeFormatter.js';
 import { parseScript, isStandardModule, resolvePath } from '../code/CodeRunner.js';
 import { compressString, decompressString } from '../utils/GuideUtils.js';

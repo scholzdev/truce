@@ -1,4 +1,4 @@
-import { Cache, LoadingManager } from 'three';
+import { Cache, LoadingManager } from 'truce';
 import { USDLoader } from '../../../../examples/jsm/loaders/USDLoader.js';
 import { USDComposer, SpecType } from '../../../../examples/jsm/loaders/usd/USDComposer.js';
 import { USDAParser } from '../../../../examples/jsm/loaders/usd/USDAParser.js';

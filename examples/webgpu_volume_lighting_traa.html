@@ -26,27 +26,27 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { vec2, vec3, Fn, texture3D, screenUV, uniform, screenCoordinate, pass, depthPass, mrt, output, velocity, fract, interleavedGradientNoise } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { vec2, vec3, Fn, texture3D, screenUV, uniform, screenCoordinate, pass, depthPass, mrt, output, velocity, fract, interleavedGradientNoise } from 'truce/tsl';
 
-			import { traa } from 'three/addons/tsl/display/TRAANode.js';
+			import { traa } from 'truce/addons/tsl/display/TRAANode.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
-			import { TeapotGeometry } from 'three/addons/geometries/TeapotGeometry.js';
-			import { haltonSequence } from 'three/addons/math/Halton.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { ImprovedNoise } from 'truce/addons/math/ImprovedNoise.js';
+			import { TeapotGeometry } from 'truce/addons/geometries/TeapotGeometry.js';
+			import { haltonSequence } from 'truce/addons/math/Halton.js';
 
 			// Halton(2, 3) offsets, the same 32 as TRAA's jitter
 			const _haltonOffsets = haltonSequence( 2, 3, 32 );

@@ -27,26 +27,26 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass, uniform, float, int, color } from 'three/tsl';
-			import { godrays } from 'three/addons/tsl/display/GodraysNode.js';
-			import { bilateralBlur } from 'three/addons/tsl/display/BilateralBlurNode.js';
-			import { depthAwareBlend } from 'three/addons/tsl/display/depthAwareBlend.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass, uniform, float, int, color } from 'truce/tsl';
+			import { godrays } from 'truce/addons/tsl/display/GodraysNode.js';
+			import { bilateralBlur } from 'truce/addons/tsl/display/BilateralBlurNode.js';
+			import { depthAwareBlend } from 'truce/addons/tsl/display/depthAwareBlend.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			let camera, controls, scene, renderer, renderPipeline;
 

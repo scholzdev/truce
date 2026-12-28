@@ -1,0 +1,884 @@
+import {
+	BoxGeometry, DataTexture, DirectionalLight, DoubleSide, DynamicDrawUsage, EventDispatcher, InstancedBufferAttribute, InterleavedBuffer, InterleavedBufferAttribute,
+	LinearSRGBColorSpace, Mesh, MeshBasicMaterial, MeshLambertMaterial, ObjectSpaceNormalMap, OrthographicCamera, PerspectiveCamera, PlaneGeometry,
+	RenderTarget, Scene, TangentSpaceNormalMap
+} from '../../../../../src/Three.Core.js';
+import NodeManager from '../../../../../src/renderers/common/nodes/NodeManager.js';
+import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
+import RenderObjects from '../../../../../src/renderers/common/RenderObjects.js';
+import { Node, NodeUpdateType } from 'truce/webgpu';
+import { color, float, fog } from 'truce/tsl';
+import { countBuiltPrograms, getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
+
+const scene = new Scene();
+const camera = new PerspectiveCamera();
+const lightsNode = new EventDispatcher();
+const context = {};
+
+// Render objects without a GPU. All objects with the same material use the same shader.
+function createRenderObjects() {
+
+	const renderer = { _currentSourceMaterial: null, contextNode: { id: 0, version: 0 }, _openRenderCalls: 0 };
+	const shaders = new Map();
+	const freedBindings = new Set();
+
+	const getShader = ( material ) => {
+
+		if ( shaders.has( material ) === false ) shaders.set( material, { usedTimes: 0 } );
+		return shaders.get( material );
+
+	};
+
+	const nodes = {
+		getCacheKey: () => 0,
+		getCustomProgramCacheKey: () => 0,
+		get: ( { material } ) => ( { nodeBuilderState: getShader( material ) } ),
+		delete: ( { material } ) => getShader( material ).usedTimes --
+	};
+
+	const renderObjects = new RenderObjects(
+		renderer, nodes, { deleteVertexState: () => {}, deleteNodeAttributes: () => {} },
+		{ get: () => ( {} ), delete: () => {} }, { deleteForRender: ( renderObject ) => freedBindings.add( renderObject ) }, {}
+	);
+
+	const { createRenderObject } = renderObjects;
+
+	renderObjects.createRenderObject = ( ...args ) => {
+
+		const renderObject = createRenderObject.apply( renderObjects, args );
+		getShader( renderObject.material ).usedTimes ++;
+		return renderObject;
+
+	};
+
+	const get = ( mesh, kind ) => renderObjects.get( mesh, mesh.material, scene, camera, lightsNode, context, null, 'default', kind );
+	const isUsed = ( material ) => getShader( material ).usedTimes > 0;
+
+	return { renderer, renderObjects, freedBindings, get, getShader, isUsed };
+
+}
+
+// Draws meshes like the renderer with the object table, but with a fake node builder. The shaders for which
+// `readsObject( nodeBuilder )` is true read the matrix of the object in the fragment shader, which the table can't replace.
+function createDrawTest( readsObject ) {
+
+	const tableNode = { isTextureNode: true, getBase: () => tableNode };
+
+	const createNodeBuilder = ( object ) => ( {
+		object, context: {}, uniforms: { fragment: [] }, observer: { isUnchanged: () => false }, objectSpecific: false,
+		updateNodes: [], updateBeforeNodes: [], updateAfterNodes: [], getAttributesArray: () => [ { name: 'position' } ], getBindings: () => [],
+		build() {
+
+			test.builds ++;
+			if ( readsObject( this ) ) this.uniforms.fragment.push( { node: tableNode } );
+
+		}
+	} );
+
+	const onNodeBuilderCreated = ( nodeBuilder, renderObject ) => {
+
+		nodeBuilder.renderContext = renderObject.context;
+
+	};
+
+	const renderer = {
+		_currentSourceMaterial: null, _objectTableNode: tableNode, contextNode: { id: 0, version: 0 },
+		lighting: { enabled: false }, debug: { onNodeBuilderCreated }, getOutputRenderTarget: () => null
+	};
+
+	const nodes = new NodeManager( renderer, { createNodeBuilder } );
+	const geometries = { deleteVertexState: () => {}, getIndex: ( { geometry } ) => geometry.index };
+	const renderObjects = new RenderObjects( renderer, nodes, geometries, { delete: () => {} }, { deleteForRender: () => {} }, {} );
+	const renderItems = new Map();
+	const scene = new Scene();
+	let frame = 0;
+
+	const { createRenderObject } = renderObjects;
+
+	renderObjects.createRenderObject = ( ...args ) => {
+
+		test.created ++;
+		return createRenderObject.apply( renderObjects, args );
+
+	};
+
+	const test = {
+
+		scene,
+		builds: 0, // node builders
+		created: 0, // render objects, also the ones that were disposed
+		getCount: () => renderObjects._renderObjects.size,
+
+		// Draws a frame and returns how many of the meshes can share their render object with others.
+		draw( meshes, renderContext = context, shadowMaterial = null ) {
+
+			nodes.nodeFrame.renderId = ++ frame;
+
+			return meshes.filter( ( mesh ) => {
+
+				renderer._currentSourceMaterial = shadowMaterial !== null ? mesh.material : null;
+
+				if ( renderItems.has( mesh ) === false ) renderItems.set( mesh, { renderObject: null } );
+
+				const args = [ mesh, shadowMaterial || mesh.material, scene, camera, lightsNode, renderContext, null, 'default' ];
+				const run = { kind: PLAIN | ( mesh.receiveShadow ? 1 : 0 ), start: 0, list: [ renderItems.get( mesh ) ] };
+
+				if ( renderObjects.getShared( { run, epoch: frame, version: 0 }, frame, ...args ) !== null ) return true;
+
+				renderObjects.get( ...args ).getNodeBuilderState();
+				return false;
+
+			} ).length;
+
+		}
+
+	};
+
+	return test;
+
+}
+
+export default QUnit.module( 'Renderers', () => {
+
+	QUnit.module( 'RenderObjects', () => {
+
+		QUnit.test( 'dispose of shared render objects', ( assert ) => {
+
+			const { renderObjects, freedBindings, get, getShader, isUsed } = createRenderObjects();
+			const material = new MeshBasicMaterial();
+			const mesh = new Mesh( new BoxGeometry(), material );
+			const { geometry } = mesh;
+
+			const first = get( mesh, 0 );
+			assert.strictEqual( get( mesh, 0 ), first, 'reused' );
+
+			// the shader stays, because the next geometry with the material needs it
+
+			geometry.dispose();
+			assert.deepEqual( [ ...freedBindings ], [ first ], 'the bindings are freed at once' );
+			assert.true( isUsed( material ), 'the material keeps its shader' );
+			assert.deepEqual( [ first.geometry, first.object, first.scene ], [ null, null, null ], 'but no model' );
+
+			const second = get( mesh, 0 );
+			assert.notStrictEqual( second, first, 'a disposed geometry is used again' );
+
+			mesh.geometry = new BoxGeometry();
+			get( mesh, 0 );
+			geometry.dispose();
+			mesh.geometry.dispose();
+			assert.strictEqual( getShader( material ).usedTimes, 1, 'one render object is enough to keep it' );
+
+			material.dispose();
+			assert.false( isUsed( material ), 'freed with the material' );
+			assert.strictEqual( renderObjects._renderObjects.size, 0, 'nothing is left' );
+
+			// the material is disposed first
+
+			get( mesh, 0 );
+			material.dispose();
+			mesh.geometry.dispose();
+			assert.false( isUsed( material ), 'the other way round' );
+
+			// a renderer that is disposed
+
+			get( mesh, 0 );
+			mesh.geometry.dispose();
+			renderObjects.dispose();
+			assert.false( isUsed( material ), 'freed with the renderer' );
+
+		} );
+
+		QUnit.test( 'dispose of shared render objects during a render call', ( assert ) => {
+
+			const { renderer, renderObjects, freedBindings, get, isUsed } = createRenderObjects();
+			const [ a, b, c ] = [ 0, 1, 2 ].map( () => new Mesh( new BoxGeometry(), new MeshBasicMaterial() ) );
+
+			for ( const mesh of [ a, b, c ] ) get( mesh, 0 );
+
+			renderer._openRenderCalls = 1;
+			a.geometry.dispose();
+			b.material.dispose();
+			c.geometry.dispose();
+			c.material.dispose();
+			const renderObject = get( a, 0 );
+			assert.strictEqual( freedBindings.size, 0, 'a draw call can still use the bindings' );
+
+			renderer._openRenderCalls = 0;
+			renderObjects.finishRender();
+			assert.strictEqual( freedBindings.size, 3, 'freed after the render call' );
+			assert.deepEqual( [ a, b, c ].map( ( { material } ) => isUsed( material ) ), [ true, false, false ], 'shaders' );
+			assert.strictEqual( get( a, 0 ), renderObject, 'the new render object stays' );
+
+		} );
+
+		QUnit.test( 'dispose of the render object of a single object', ( assert ) => {
+
+			const { freedBindings, get, isUsed } = createRenderObjects();
+			const mesh = new Mesh( new BoxGeometry(), new MeshBasicMaterial() );
+			const renderObject = get( mesh, null );
+
+			mesh.geometry.dispose();
+			assert.strictEqual( get( mesh, null ), renderObject, 'it does not belong to the geometry' );
+
+			mesh.material.dispose();
+			assert.deepEqual( [ ...freedBindings ], [ renderObject ], 'freed with the material' );
+			assert.false( isUsed( mesh.material ), 'and its shader' );
+
+		} );
+
+		QUnit.test( 'shaders that read more of an object than the object table holds', ( assert ) => {
+
+			const test = createDrawTest( ( { object, material, fogNode, renderContext } ) =>
+				object.receiveShadow || material.normalMapType === ObjectSpaceNormalMap || fogNode !== null || renderContext.mrt === true
+			);
+			const { scene, draw } = test;
+
+			const material = new MeshLambertMaterial( { normalMapType: ObjectSpaceNormalMap } );
+			const meshes = [ 0, 1, 2 ].map( () => new Mesh( new BoxGeometry(), material ) );
+
+			assert.strictEqual( draw( meshes ), 0, 'three geometries with a material that reads the object' );
+			assert.strictEqual( test.getCount(), 3, 'one render object per mesh' );
+			assert.strictEqual( test.builds, 2, 'one shader with the object table and one without it' );
+
+			for ( let i = 0; i < 3; i ++ ) draw( meshes );
+			assert.strictEqual( test.created, 4, 'only the first mesh needed another render object to find out' );
+
+			meshes.push( new Mesh( new BoxGeometry(), material.clone() ) );
+			assert.strictEqual( draw( meshes ), 0, 'another material with the same shader' );
+			material.needsUpdate = true;
+			assert.strictEqual( draw( meshes ), 0, 'another version of the material' );
+			assert.deepEqual( [ test.getCount(), test.builds ], [ 4, 2 ], 'the shaders are known' );
+			assert.strictEqual( draw( meshes, context, new MeshBasicMaterial() ), 4, 'the shadow pass does not read the object' );
+
+			for ( const { material } of meshes ) {
+
+				material.normalMapType = TangentSpaceNormalMap;
+				material.needsUpdate = true;
+
+			}
+
+			assert.strictEqual( draw( meshes ), 4, 'the materials do not read the object anymore' );
+
+			scene.fogNode = { getCacheKey: () => 1 };
+			assert.strictEqual( draw( meshes ), 0, 'the fog reads the object' );
+			scene.fogNode = null;
+			assert.strictEqual( draw( meshes ), 4, 'without fog' );
+
+			assert.strictEqual( draw( meshes, { mrt: true, buildKey: 'mrt' } ), 0, 'the MRT reads the object' );
+			assert.strictEqual( draw( meshes ), 4, 'without MRT' );
+
+			meshes[ 0 ].receiveShadow = true;
+			assert.strictEqual( draw( meshes ), 3, 'the received shadow reads the object' );
+			meshes.push( new Mesh( new BoxGeometry(), material ) );
+			assert.strictEqual( draw( meshes ), 4, 'another mesh without a shadow' );
+
+			for ( const { material } of meshes ) material.dispose();
+			assert.strictEqual( test.getCount(), 0, 'nothing is left' );
+
+		} );
+
+		QUnit.test( 'attributes that need a render object per mesh', ( assert ) => {
+
+			const { draw } = createDrawTest( () => false );
+			const material = new MeshBasicMaterial();
+			const { array } = new BoxGeometry().attributes.position;
+
+			const isShared = ( change ) => {
+
+				const mesh = new Mesh( new BoxGeometry(), material );
+				change( mesh.geometry );
+				return draw( [ mesh ] ) === 1;
+
+			};
+
+			assert.true( isShared( () => {} ), 'static attributes' );
+			assert.false( isShared( ( { attributes } ) => attributes.position.setUsage( DynamicDrawUsage ) ), 'dynamic attribute' );
+			assert.false( isShared( ( { index } ) => index.setUsage( DynamicDrawUsage ) ), 'dynamic index' );
+			assert.false( isShared( ( geometry ) => geometry.setAttribute( 'position', new InterleavedBufferAttribute( new InterleavedBuffer( array, 3 ).setUsage( DynamicDrawUsage ), 3, 0 ) ) ), 'dynamic interleaved buffer' );
+			assert.false( isShared( ( geometry ) => geometry.setAttribute( 'position', new InstancedBufferAttribute( array, 3 ) ) ), 'instanced attribute' );
+			assert.true( isShared( ( { attributes } ) => attributes.uv.setUsage( DynamicDrawUsage ) ), 'an attribute that the shader does not use' );
+
+			const mesh = new Mesh( new BoxGeometry(), material );
+			const { position } = mesh.geometry.attributes;
+			assert.strictEqual( draw( [ mesh ] ), 1, 'static attribute' );
+			mesh.geometry.setAttribute( 'position', new InstancedBufferAttribute( array, 3 ) );
+			assert.strictEqual( draw( [ mesh ] ), 0, 'replaced by an instanced one' );
+			mesh.geometry.setAttribute( 'position', position );
+			assert.strictEqual( draw( [ mesh ] ), 1, 'static again' );
+			mesh.geometry.setAttribute( 'position', position.clone().setUsage( DynamicDrawUsage ) );
+			assert.strictEqual( draw( [ mesh ] ), 0, 'replaced by a dynamic one' );
+
+		} );
+
+		for ( const backend of [ 'webgpu', 'webgl' ] ) {
+
+			// `draw()` returns the red values of a row of 16 pixels, which a surface of 2 x 2 units at the origin fills.
+
+			const pixelTest = ( name, run ) => QUnit.test( `${ name } (${ backend })`, async ( assert ) => {
+
+				const renderer = await getSharedRenderer( backend );
+
+				if ( renderer === null ) {
+
+					assert.ok( true, `SKIPPED: "${ backend }" backend is not available in this environment.` );
+					return;
+
+				}
+
+				const scene = new Scene();
+				const camera = new OrthographicCamera( - 1, 1, 1, - 1, 0.1, 10 );
+				camera.position.z = 5;
+				const defaultTarget = new RenderTarget( 16, 16 );
+				defaultTarget.texture.colorSpace = LinearSRGBColorSpace;
+
+				const draw = async ( target = defaultTarget ) => {
+
+					const previousTarget = renderer.getRenderTarget();
+					renderer.setRenderTarget( target );
+					renderer.render( scene, camera );
+					renderer.setRenderTarget( previousTarget );
+
+					const pixels = await renderer.readRenderTargetPixelsAsync( target, 0, 8, 16, 1 );
+					return Array.from( { length: 16 }, ( _, i ) => pixels[ i * 4 ] );
+
+				};
+
+				try {
+
+					await run( assert, scene, draw, renderer );
+
+				} finally {
+
+					defaultTarget.dispose();
+
+					scene.traverse( ( { geometry, material } ) => {
+
+						if ( geometry ) geometry.dispose();
+						if ( material ) material.dispose();
+
+					} );
+
+				}
+
+			} );
+
+			pixelTest( 'object-space normal maps', async ( assert, scene, draw, renderer ) => {
+
+				const light = new DirectionalLight( 0xffffff, Math.PI );
+				light.position.z = 5;
+				scene.add( light );
+
+				// All normals point out of the plane, so both types of normal maps look the same.
+				const normalMap = new DataTexture( new Uint8Array( [ 128, 128, 255, 255 ] ), 1, 1 );
+				normalMap.needsUpdate = true;
+				const material = new MeshLambertMaterial( { normalMap, normalMapType: ObjectSpaceNormalMap } );
+
+				const add = ( x ) => {
+
+					const mesh = new Mesh( new PlaneGeometry( 1, 2 ), material );
+					mesh.position.x = x;
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				};
+
+				const left = add( - 0.5 );
+				const right = add( 0.5 );
+				let full = null;
+
+				// Turns the planes away from the light and compares their brightness with the one of a plane that faces it.
+
+				const check = async ( angles, message ) => {
+
+					[ left.rotation.y, right.rotation.y ] = angles.map( ( angle ) => angle * Math.PI / 180 );
+
+					const pixels = await draw();
+					const colors = [ pixels[ 4 ], pixels[ 12 ] ];
+					if ( full === null ) full = colors[ 0 ];
+					assert.ok( full > 200 && angles.every( ( angle, i ) => Math.abs( Math.cos( angle * Math.PI / 180 ) * full - colors[ i ] ) < 4 ), `${ message }: ${ colors }` );
+
+				};
+
+				const setType = ( type ) => {
+
+					material.normalMapType = type;
+					material.needsUpdate = true;
+
+				};
+
+				await check( [ 0, 60 ], 'object space' );
+				await check( [ 60, 30 ], 'moved' );
+
+				const count = renderer._objects._renderObjects.size;
+				add( 5 ).frustumCulled = false;
+				await check( [ 60, 30 ], 'another geometry' );
+				assert.strictEqual( renderer._objects._renderObjects.size, count + 1, 'one render object per mesh' );
+
+				setType( TangentSpaceNormalMap );
+				await check( [ 30, 60 ], 'tangent space' );
+
+				setType( ObjectSpaceNormalMap );
+				await check( [ 60, 0 ], 'object space again' );
+
+				normalMap.dispose();
+
+			} );
+
+			pixelTest( 'a shader that returns to its first render target', async ( assert, scene, draw, renderer ) => {
+
+				// Like post-processing that is switched on, and off again after the model was replaced.
+
+				const otherTarget = new RenderTarget( 16, 16, { samples: 4 } );
+				otherTarget.texture.colorSpace = LinearSRGBColorSpace;
+
+				const replace = ( color ) => {
+
+					for ( const mesh of scene.children ) {
+
+						mesh.geometry.dispose();
+						mesh.material.dispose();
+
+					}
+
+					const mesh = new Mesh( new PlaneGeometry( 2, 2 ), new MeshBasicMaterial( { color } ) );
+					mesh.zLayer = 0;
+					scene.clear();
+					scene.add( mesh );
+
+				};
+
+				const check = async ( red, message, target ) => assert.deepEqual( await draw( target ), new Array( 16 ).fill( red ), message );
+
+				replace( 0xff0000 );
+				await check( 255, 'first target' );
+				await check( 255, 'second target', otherTarget );
+
+				replace( 0x000000 );
+
+				for ( let i = 0; i < 4; i ++ ) {
+
+					renderer.updateFrame();
+					await check( 0, `second target, frame ${ i }`, otherTarget );
+
+				}
+
+				await check( 0, 'first target again' );
+				scene.children[ 0 ].material.color.set( 0xff0000 );
+				await check( 255, 'another color' );
+
+				otherTarget.dispose();
+
+			} );
+
+			// Four planes next to each other with one geometry and one material. Each one is 4 pixels wide.
+
+			const createRow = ( scene ) => {
+
+				const geometry = new PlaneGeometry( 0.5, 2 );
+				const material = new MeshBasicMaterial();
+
+				return [ - 0.75, - 0.25, 0.25, 0.75 ].map( ( x ) => {
+
+					const mesh = new Mesh( geometry, material );
+					mesh.position.x = x;
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				} );
+
+			};
+
+			const move = ( meshes ) => meshes.forEach( ( mesh ) => mesh.position.z -= 0.01 );
+			const toPixels = ( colors ) => colors.flatMap( ( color ) => new Array( 4 ).fill( color ) );
+
+			pixelTest( 'a callback colors a shared material', async ( assert, scene, draw ) => {
+
+				const [ a, b, c, d ] = createRow( scene );
+				const { color } = a.material;
+				let red = 1;
+
+				b.renderOrder = 1;
+				b.onBeforeRender = () => color.setRGB( red, 0, 0 );
+				b.onAfterRender = () => color.setRGB( 1, 1, 1 );
+
+				for ( red of [ 0.2, 0.4, 0, 0.6 ] ) {
+
+					move( [ a, c, d ] );
+					assert.deepEqual( await draw(), toPixels( [ 255, red * 255, 255, 255 ] ), `${ red }, only the others move` );
+
+				}
+
+				// a second one, and the color stays after the callback
+
+				d.renderOrder = 2;
+				d.onBeforeRender = () => color.setRGB( 1 - red, 0, 0 );
+				d.onAfterRender = () => color.setRGB( 1, 1, 1 );
+
+				for ( red of [ 0.6, 0.6, 0.2 ] ) assert.deepEqual( await draw(), toPixels( [ 255, red * 255, 255, Math.round( ( 1 - red ) * 255 ) ] ), `${ red }, two callbacks` );
+
+				delete b.onAfterRender;
+				c.renderOrder = 3;
+				assert.deepEqual( await draw(), toPixels( [ 255, 51, 255, 204 ] ), 'the second callback restores the color' );
+				delete d.onAfterRender;
+				assert.deepEqual( await draw(), toPixels( [ 255, 51, 204, 204 ] ), 'nothing restores the color' );
+				assert.deepEqual( await draw(), toPixels( [ 204, 51, 204, 204 ] ), 'the next frame begins with the last color' );
+
+			} );
+
+			pixelTest( 'a callback replaces an attribute', async ( assert, scene, draw ) => {
+
+				const [ a, b, c, d ] = createRow( scene );
+				const { geometry } = a;
+
+				b.renderOrder = 1;
+				c.renderOrder = d.renderOrder = 2;
+
+				await draw();
+
+				b.onBeforeRender = () => {
+
+					const position = geometry.attributes.position.clone();
+					for ( let i = 0; i < position.count; i ++ ) position.setX( i, position.getX( i ) / 2 );
+					geometry.setAttribute( 'position', position );
+
+				};
+
+				move( [ a, c, d ] );
+				const wide = [ 255, 255, 255, 255 ];
+				const narrow = [ 0, 255, 255, 0 ];
+				assert.deepEqual( await draw(), [ wide, narrow, narrow, narrow ].flat(), 'only the objects behind the callback' );
+
+				delete b.onBeforeRender;
+
+				for ( let i = 0; i < 2; i ++ ) {
+
+					move( [ a, c, d ] );
+					assert.deepEqual( await draw(), [ narrow, narrow, narrow, narrow ].flat(), 'all objects' );
+
+				}
+
+			} );
+
+			pixelTest( 'a callback disposes a geometry that others still use', async ( assert, scene, draw ) => {
+
+				const [ a, b, c, d ] = createRow( scene );
+
+				b.geometry = b.geometry.clone();
+				b.renderOrder = 1;
+				c.renderOrder = d.renderOrder = 2;
+
+				b.onBeforeRender = () => a.geometry.dispose();
+				await draw(); // WebGPU loses this frame, because the first object uses a destroyed buffer
+
+				delete b.onBeforeRender;
+
+				for ( let i = 0; i < 2; i ++ ) assert.deepEqual( await draw(), new Array( 16 ).fill( 255 ), `frame ${ i } after it` );
+
+			} );
+
+			pixelTest( 'a callback that removes itself', async ( assert, scene, draw ) => {
+
+				const [ a, b, c, d ] = createRow( scene );
+
+				b.renderOrder = 1;
+				c.renderOrder = d.renderOrder = 2;
+				await draw();
+
+				b.onBeforeRender = () => {
+
+					delete b.onBeforeRender;
+					a.material.color.setRGB( 0.2, 0, 0 );
+
+				};
+
+				move( [ a, c, d ] );
+				assert.deepEqual( await draw(), toPixels( [ 255, 51, 51, 51 ] ), 'the objects behind it' );
+				assert.deepEqual( await draw(), toPixels( [ 51, 51, 51, 51 ] ), 'all objects' );
+
+			} );
+
+			pixelTest( 'callbacks that need more than one copy of the bindings', async ( assert, scene, draw ) => {
+
+				// Eight planes, each one 2 pixels wide. The odd ones have callbacks that change the material of the even ones.
+
+				const geometry = new PlaneGeometry( 0.25, 2 );
+				const material = new MeshBasicMaterial();
+				const { color } = material;
+
+				const meshes = Array.from( { length: 8 }, ( _, i ) => {
+
+					const mesh = new Mesh( geometry, i % 2 ? new MeshBasicMaterial( { color: 0 } ) : material );
+					mesh.position.x = ( i - 3.5 ) / 4;
+					mesh.renderOrder = i;
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				} );
+
+				const check = async ( colors, message ) => {
+
+					color.setRGB( 1, 1, 1 );
+					assert.deepEqual( await draw(), colors.flatMap( ( red ) => [ red, red, 0, 0 ] ), message );
+
+				};
+
+				await check( [ 255, 255, 255, 255 ], 'without callbacks' );
+
+				meshes[ 1 ].onBeforeRender = () => color.setRGB( 0.2, 0, 0 );
+				meshes[ 3 ].onBeforeRender = () => {
+
+					color.setRGB( 0.4, 0, 0 );
+					material.needsUpdate = true;
+
+				};
+
+				meshes[ 5 ].onBeforeRender = () => color.setRGB( 0.6, 0, 0 );
+
+				material.side = DoubleSide; // noticed with the new version
+
+				for ( let i = 0; i < 3; i ++ ) await check( [ 255, 51, 102, 153 ], `frame ${ i }` );
+
+			} );
+
+			pixelTest( 'a value that changes back', async ( assert, scene, draw ) => {
+
+				const createMap = ( red ) => {
+
+					const map = new DataTexture( new Uint8Array( [ red, 0, 0, 255 ] ), 1, 1 );
+					map.needsUpdate = true;
+					return map;
+
+				};
+
+				const maps = [ createMap( 51 ), createMap( 102 ) ];
+				const mesh = new Mesh( new PlaneGeometry( 2, 2 ), new MeshBasicMaterial( { map: maps[ 0 ] } ) );
+				mesh.zLayer = 0;
+				scene.add( mesh );
+
+				const check = async ( red, message ) => {
+
+					mesh.position.z -= 0.01;
+					assert.deepEqual( await draw(), new Array( 16 ).fill( red ), message );
+
+				};
+
+				await check( 51, 'first map' );
+				await check( 51, 'the values to compare with are up to date' );
+
+				mesh.material.map = maps[ 1 ];
+				mesh.material.side = DoubleSide;
+				mesh.material.needsUpdate = true;
+				await check( 102, 'second map and another shader' );
+
+				mesh.material.map = maps[ 0 ];
+				await check( 51, 'first map again' );
+
+				maps.forEach( ( map ) => map.dispose() );
+
+			} );
+
+			pixelTest( 'a shadow callback changes other objects', async ( assert, scene, draw, renderer ) => {
+
+				const meshes = createRow( scene );
+				const material = new MeshLambertMaterial();
+				const light = new DirectionalLight();
+				light.position.z = 5;
+				light.castShadow = true;
+				scene.add( light );
+
+				for ( const mesh of meshes ) {
+
+					mesh.material = material;
+					mesh.castShadow = mesh.receiveShadow = true;
+
+				}
+
+				const [ a, b, c ] = meshes;
+				a.renderOrder = - 1;
+
+				const isEnabled = renderer.shadowMap.enabled;
+				renderer.shadowMap.enabled = true;
+
+				const getCasters = async () => {
+
+					renderer.updateFrame(); // a new shadow map, and the counters begin at 0
+					const pixels = draw();
+					const { triangles } = renderer.info.render;
+					await pixels;
+					return triangles / 2 - meshes.length;
+
+				};
+
+				try {
+
+					assert.strictEqual( await getCasters(), 4, 'all cast a shadow' );
+					a.onBeforeShadow = () => b.castShadow = false;
+					assert.strictEqual( await getCasters(), 3, 'without the next one' );
+					b.castShadow = true;
+					a.onBeforeShadow = () => c.castShadow = false;
+					assert.strictEqual( await getCasters(), 3, 'without a later one' );
+
+				} finally {
+
+					renderer.shadowMap.enabled = isEnabled;
+					light.dispose();
+
+				}
+
+			} );
+
+			pixelTest( 'nodes are updated after a frame with a shadow map', async ( assert, scene, draw, renderer ) => {
+
+				let count = 0;
+
+				class CounterNode extends Node {
+
+					constructor() {
+
+						super( 'float' );
+						this.updateAfterType = NodeUpdateType.FRAME;
+
+					}
+
+					updateAfter() {
+
+						count ++;
+
+					}
+
+					setup() {
+
+						return float( 0 );
+
+					}
+
+				}
+
+				const mesh = new Mesh( new PlaneGeometry( 2, 2 ), new MeshLambertMaterial() );
+				mesh.zLayer = 0;
+				mesh.castShadow = mesh.receiveShadow = true;
+				const light = new DirectionalLight();
+				light.position.z = 5;
+				light.castShadow = true;
+				scene.add( mesh, light );
+				scene.fogNode = fog( color( 0 ), new CounterNode() );
+
+				const isEnabled = renderer.shadowMap.enabled;
+				renderer.shadowMap.enabled = true;
+
+				try {
+
+					for ( let i = 1; i < 5; i ++ ) {
+
+						renderer.updateFrame();
+						mesh.position.z -= 0.01;
+						await draw();
+						assert.strictEqual( count, i, `frame ${ i }` );
+
+					}
+
+				} finally {
+
+					renderer.shadowMap.enabled = isEnabled;
+					light.dispose();
+
+				}
+
+			} );
+
+			pixelTest( 'objects that come and go', async ( assert, scene, draw, renderer ) => {
+
+				const material = new MeshLambertMaterial();
+				const { memory } = renderer.info;
+
+				const spawn = () => {
+
+					const mesh = new Mesh( new PlaneGeometry( 2, 2 ), material );
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				};
+
+				const remove = ( mesh ) => {
+
+					scene.remove( mesh );
+					mesh.geometry.dispose();
+
+				};
+
+				remove( spawn() );
+				const { uniformBuffers, programs } = memory;
+
+				const built = await countBuiltPrograms( renderer, async () => {
+
+					for ( let i = 0; i < 3; i ++ ) {
+
+						const mesh = spawn();
+						await draw();
+						remove( mesh );
+
+						for ( let k = 0; k < 4; k ++ ) {
+
+							renderer.updateFrame();
+							await draw();
+
+						}
+
+					}
+
+				} );
+
+				assert.strictEqual( built, 2, 'the shaders are only built for the first one' );
+
+				// without a new frame, like pictures for an export
+
+				const pictures = [];
+
+				for ( let i = 0; i < 20; i ++ ) {
+
+					const mesh = spawn();
+					pictures.push( draw() );
+					remove( mesh );
+
+				}
+
+				await Promise.all( pictures );
+				assert.ok( memory.uniformBuffers <= uniformBuffers + 2, `the buffers are freed: ${ uniformBuffers }, ${ memory.uniformBuffers }` );
+
+				material.dispose();
+				assert.strictEqual( memory.programs, programs, 'the shaders are freed with the material' );
+
+			} );
+
+			pixelTest( 'dynamic attributes of a moving mesh', async ( assert, scene, draw ) => {
+
+				const mesh = new Mesh( new PlaneGeometry( 1, 2 ), new MeshBasicMaterial() );
+				mesh.zLayer = 0;
+				scene.add( mesh );
+
+				const { position } = mesh.geometry.attributes;
+				position.setUsage( DynamicDrawUsage );
+
+				// Moves the plane to the left and its vertices to the right, without `needsUpdate`.
+
+				for ( const [ x, offset ] of [[ - 0.5, 0 ], [ - 0.75, 1 ], [ - 1, 2 ]] ) {
+
+					mesh.position.x = x;
+					for ( let i = 0; i < 4; i ++ ) position.setX( i, i % 2 - 0.5 + offset );
+
+					const start = ( x + offset + 0.5 ) * 8;
+					assert.deepEqual( await draw(), Array.from( { length: 16 }, ( _, i ) => i >= start && i < start + 8 ? 255 : 0 ), `pixels from ${ start }` );
+
+				}
+
+			} );
+
+		}
+
+	} );
+
+} );

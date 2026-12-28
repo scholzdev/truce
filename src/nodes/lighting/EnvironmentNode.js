@@ -9,6 +9,7 @@ import { bentNormalView } from '../accessors/AccessorsUtils.js';
 import { pmremTexture } from '../pmrem/PMREMNode.js';
 import { materialEnvIntensity } from '../accessors/MaterialProperties.js';
 import { NodeUpdateType } from '../core/constants.js';
+import { renderGroup } from '../core/UniformGroupNode.js';
 
 const _rendererCache = new WeakMap();
 
@@ -72,6 +73,10 @@ class EnvironmentNode extends LightingNode {
 
 				pmremNode = pmremTexture( this._getEnvTexture( builder ) );
 
+				// all objects without an own environment use the same texture
+				if ( envNode.isTextureNode ) pmremNode.setGroup( renderGroup );
+
+
 				cache.set( envNode, pmremNode );
 
 			}
@@ -120,6 +125,18 @@ class EnvironmentNode extends LightingNode {
 			clearcoatRadiance.addAssign( isolateClearcoatRadiance );
 
 		}
+
+	}
+
+	/**
+	 * The PMREM only depends on the material if the environment does.
+	 *
+	 * @param {NodeFrame} frame - The current node frame.
+	 * @return {(Material|EnvironmentNode)} The object the update belongs to.
+	 */
+	updateReference( frame ) {
+
+		return this.envNode.isMaterialReferenceNode ? frame.material : this;
 
 	}
 

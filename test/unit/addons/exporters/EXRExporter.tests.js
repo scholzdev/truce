@@ -1,4 +1,4 @@
-import { DataTexture, FloatType, RGBAFormat } from 'three';
+import { DataTexture, FloatType, RGBAFormat } from 'truce';
 import { EXRExporter, NO_COMPRESSION, RLE_COMPRESSION, ZIPS_COMPRESSION, ZIP_COMPRESSION, PIZ_COMPRESSION } from '../../../../examples/jsm/exporters/EXRExporter.js';
 import { EXRLoader } from '../../../../examples/jsm/loaders/EXRLoader.js';
 

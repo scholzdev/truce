@@ -26,17 +26,17 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "../examples/jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "../examples/jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 			import {
 				vec3, vec4, uvec3, float, Fn, uniform, renderGroup,
 				texture3D, textureStore, instanceIndex,
@@ -46,21 +46,21 @@
 				Loop, positionWorld, positionLocal,
 				interleavedGradientNoise, frameId, fract,
 				saturation, cos, sin, atan
-			} from 'three/tsl';
+			} from 'truce/tsl';
 
-			import { snoise, snoiseVec3 } from 'three/addons/tsl/math/curlNoise.js';
-			import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
+			import { snoise, snoiseVec3 } from 'truce/addons/tsl/math/curlNoise.js';
+			import { ImprovedNoise } from 'truce/addons/math/ImprovedNoise.js';
 
-			import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js';
-			import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
+			import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { DragControls } from 'three/addons/controls/DragControls.js';
-			import { TeapotGeometry } from 'three/addons/geometries/TeapotGeometry.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { DragControls } from 'truce/addons/controls/DragControls.js';
+			import { TeapotGeometry } from 'truce/addons/geometries/TeapotGeometry.js';
 
-			import WebGPU from 'three/addons/capabilities/WebGPU.js';
+			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
 
 			if ( WebGPU.isAvailable() === false ) {
 

@@ -21,23 +21,23 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { FontLoader } from 'three/addons/loaders/FontLoader.js';
-			import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
-			import { ShadowMapViewer } from 'three/addons/utils/ShadowMapViewer.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { FontLoader } from 'truce/addons/loaders/FontLoader.js';
+			import { TextGeometry } from 'truce/addons/geometries/TextGeometry.js';
+			import { ShadowMapViewer } from 'truce/addons/utils/ShadowMapViewer.js';
 
 			const SHADOW_MAP_WIDTH = 2048, SHADOW_MAP_HEIGHT = 1024;
 

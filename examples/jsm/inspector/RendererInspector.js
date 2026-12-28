@@ -1,6 +1,6 @@
 
-import { InspectorBase, GPUTimer, warnOnce, RendererUtils, MeshBasicNodeMaterial, AdditiveBlending, NoToneMapping, LinearSRGBColorSpace } from 'three/webgpu';
-import { vec3 } from 'three/tsl';
+import { InspectorBase, GPUTimer, warnOnce, RendererUtils, MeshBasicNodeMaterial, AdditiveBlending, NoToneMapping, LinearSRGBColorSpace } from 'truce/webgpu';
+import { vec3 } from 'truce/tsl';
 
 class ObjectStats {
 

@@ -14,9 +14,9 @@ import {
 	Vector3,
 	Vector4,
 	Node
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
-import { texture, textureLoad, uv, ivec2, vec2, vec4, positionGeometry, reference, varyingProperty, materialReference, Fn } from 'three/tsl';
+import { texture, textureLoad, uv, ivec2, vec2, vec4, positionGeometry, reference, varyingProperty, materialReference, Fn } from 'truce/tsl';
 
 const _positionView = /*@__PURE__*/ new Vector3();
 const _screenPositionPixels = /*@__PURE__*/ new Vector4( 0, 0, 16, 16 );
@@ -41,7 +41,7 @@ const _viewport = /*@__PURE__*/ new Vector4();
  * ```
  *
  * @augments Mesh
- * @three_import import { LensflareMesh } from 'three/addons/objects/LensflareMesh.js';
+ * @three_import import { LensflareMesh } from 'truce/addons/objects/LensflareMesh.js';
  */
 class LensflareMesh extends Mesh {
 

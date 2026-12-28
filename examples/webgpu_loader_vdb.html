@@ -29,6 +29,11 @@
 		<script type="importmap">
 			{
 				"imports": {
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/",
+
 					"three": "../build/three.webgpu.js",
 					"three/webgpu": "../build/three.webgpu.js",
 					"three/tsl": "../build/three.tsl.js",
@@ -41,15 +46,15 @@
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 			import {
 				Fn, If, Loop, Break, float, vec2, vec3, vec4, uniform, texture, texture3D,
 				agxToneMapping, saturation, hash, screenCoordinate, screenSize, cameraPosition, modelWorldMatrixInverse,
 				exp, sqrt, dot, clamp, max
-			} from 'three/tsl';
-			import { RaymarchingBox } from 'three/addons/tsl/utils/Raymarching.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			} from 'truce/tsl';
+			import { RaymarchingBox } from 'truce/addons/tsl/utils/Raymarching.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 			import { VDBLoader } from 'three-vdb-loader';
 			import { VDBSequenceLoader } from 'three-vdb-loader/sequence';
 

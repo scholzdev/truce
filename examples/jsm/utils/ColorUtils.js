@@ -1,8 +1,8 @@
-import { MathUtils, SRGBColorSpace } from 'three';
+import { MathUtils, SRGBColorSpace } from 'truce';
 
 /**
  * @module ColorUtils
- * @three_import import * as ColorUtils from 'three/addons/utils/ColorUtils.js';
+ * @three_import import * as ColorUtils from 'truce/addons/utils/ColorUtils.js';
  */
 
 /**

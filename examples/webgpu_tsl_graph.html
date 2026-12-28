@@ -32,28 +32,28 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { Fn, abs, fract, fwidth, length, max, saturate, smoothstep, vec3, vec4, positionWorld, float } from 'three/tsl';
+			import { Fn, abs, fract, fwidth, length, max, saturate, smoothstep, vec3, vec4, positionWorld, float } from 'truce/tsl';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
-			import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+			import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { TSLGraphLoader } from 'three/addons/inspector/extensions/tsl-graph/TSLGraphLoader.js';
+			import { TSLGraphLoader } from 'truce/addons/inspector/extensions/tsl-graph/TSLGraphLoader.js';
 
 			let camera, scene, renderer;
 			let controls;

@@ -5,6 +5,7 @@ import { GPUFeatureName, GPULoadOp, GPUStoreOp, GPUIndexFormat, GPUTextureViewDi
 
 import WGSLNodeBuilder from './nodes/WGSLNodeBuilder.js';
 import Backend from '../common/Backend.js';
+import { updatePipelineState } from '../common/PipelineState.js';
 
 import WebGPUUtils, { submit } from './utils/WebGPUUtils.js';
 import WebGPUAttributeUtils from './utils/WebGPUAttributeUtils.js';
@@ -898,6 +899,9 @@ class WebGPUBackend extends Backend {
 
 		const renderContextData = this.get( renderContext );
 
+		// they can't change during the render pass
+		renderContextData.formats = this._getFormats( renderContext );
+
 		//
 
 		const device = this.device;
@@ -1446,6 +1450,8 @@ class WebGPUBackend extends Backend {
 	finishRender( renderContext ) {
 
 		const renderContextData = this.get( renderContext );
+		renderContextData.formats = null;
+
 		const occlusionQueryCount = renderContext.occlusionQueryCount;
 		const occlusionData = this.getOcclusionData( renderContext );
 
@@ -2069,6 +2075,38 @@ class WebGPUBackend extends Backend {
 	}
 
 	/**
+	 * Returns the backend data of the bind groups and buffers of a render object. The data objects are
+	 * kept until an attribute is disposed, since every lookup is slow when all objects are different.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {Array<BindGroup>} bindings - The bind groups.
+	 * @param {Array<BufferAttribute>} vertexBuffers - The vertex buffers.
+	 * @param {?BufferAttribute} index - The index.
+	 * @return {{bindingsData: Array<Object>, vertexBuffersData: Array<Object>, indexData: ?Object}} The data.
+	 */
+	_getDrawData( renderObject, bindings, vertexBuffers, index ) {
+
+		const data = this.get( renderObject );
+		const { disposeVersion } = this.renderer._attributes;
+
+		if ( data.vertexBuffers !== vertexBuffers || data.index !== index || data.disposeVersion !== disposeVersion ) {
+
+			data.vertexBuffers = vertexBuffers;
+			data.index = index;
+			data.disposeVersion = disposeVersion;
+
+			data.bindingsData = bindings.map( ( bindGroup ) => this.get( bindGroup ) );
+			data.vertexBuffersData = vertexBuffers.map( ( vertexBuffer ) => this.get( vertexBuffer ) );
+			data.indexData = index !== null ? this.get( index ) : null;
+
+		}
+
+		return data;
+
+	}
+
+	/**
 	 * Internal draw function that performs the draw with the given pass encoder.
 	 *
 	 * @private
@@ -2089,6 +2127,8 @@ class WebGPUBackend extends Backend {
 
 		const index = renderObject.getIndex();
 		const hasIndex = ( index !== null );
+
+		const { bindingsData, vertexBuffersData, indexData } = this._getDrawData( renderObject, bindings, vertexBuffers, index );
 
 		// pipeline
 
@@ -2111,8 +2151,7 @@ class WebGPUBackend extends Backend {
 
 			// compare native bind groups
 
-			const bindGroup = bindings[ i ];
-			const bindGroupGPU = this.get( bindGroup ).group;
+			const bindGroupGPU = bindingsData[ i ].group;
 
 			if ( currentBindingGroups[ i ] !== bindGroupGPU ) {
 
@@ -2131,7 +2170,7 @@ class WebGPUBackend extends Backend {
 
 			if ( currentSets.index !== index ) {
 
-				const buffer = this.get( index ).buffer;
+				const buffer = indexData.buffer;
 				const indexFormat = ( index.array instanceof Uint16Array ) ? GPUIndexFormat.Uint16 : GPUIndexFormat.Uint32;
 
 				passEncoderGPU.setIndexBuffer( buffer, indexFormat );
@@ -2148,7 +2187,7 @@ class WebGPUBackend extends Backend {
 
 			if ( currentSets.attributes[ i ] !== vertexBuffer ) {
 
-				const buffer = this.get( vertexBuffer ).buffer;
+				const buffer = vertexBuffersData[ i ].buffer;
 				passEncoderGPU.setVertexBuffer( i, buffer );
 
 				currentSets.attributes[ i ] = vertexBuffer;
@@ -2220,7 +2259,7 @@ class WebGPUBackend extends Backend {
 
 		} else if ( hasIndex === true ) {
 
-			const { vertexCount: indexCount, instanceCount, firstVertex: firstIndex } = drawParams;
+			const { vertexCount: indexCount, instanceCount, firstVertex: firstIndex, firstInstance } = drawParams;
 
 			const indirect = renderObject.getIndirect();
 
@@ -2238,7 +2277,7 @@ class WebGPUBackend extends Backend {
 
 			} else {
 
-				passEncoderGPU.drawIndexed( indexCount, instanceCount, firstIndex, 0, 0 );
+				passEncoderGPU.drawIndexed( indexCount, instanceCount, firstIndex, 0, firstInstance );
 
 				info.update( object, indexCount, instanceCount );
 
@@ -2246,7 +2285,7 @@ class WebGPUBackend extends Backend {
 
 		} else {
 
-			const { vertexCount, instanceCount, firstVertex } = drawParams;
+			const { vertexCount, instanceCount, firstVertex, firstInstance } = drawParams;
 
 			const indirect = renderObject.getIndirect();
 
@@ -2264,7 +2303,7 @@ class WebGPUBackend extends Backend {
 
 			} else {
 
-				passEncoderGPU.draw( vertexCount, instanceCount, firstVertex, 0 );
+				passEncoderGPU.draw( vertexCount, instanceCount, firstVertex, firstInstance );
 
 				info.update( object, vertexCount, instanceCount );
 
@@ -2440,6 +2479,26 @@ class WebGPUBackend extends Backend {
 
 	}
 
+	/**
+	 * Returns the formats of a render context that are part of its render pipelines.
+	 *
+	 * @private
+	 * @param {RenderContext} renderContext - The render context.
+	 * @return {{sampleCount: number, colorSpace: string, colorFormat: string, depthStencilFormat: string}} The formats.
+	 */
+	_getFormats( renderContext ) {
+
+		const utils = this.utils;
+
+		return {
+			sampleCount: utils.getSampleCountRenderContext( renderContext ),
+			colorSpace: utils.getCurrentColorSpace( renderContext ),
+			colorFormat: utils.getCurrentColorFormats( renderContext ).join(),
+			depthStencilFormat: utils.getCurrentDepthStencilFormat( renderContext )
+		};
+
+	}
+
 	// cache key
 
 	/**
@@ -2456,26 +2515,15 @@ class WebGPUBackend extends Backend {
 
 		const utils = this.utils;
 
-		const sampleCount = utils.getSampleCountRenderContext( renderObject.context );
-		const colorSpace = utils.getCurrentColorSpace( renderObject.context );
-		const colorFormat = utils.getCurrentColorFormats( renderObject.context ).join();
-		const depthStencilFormat = utils.getCurrentDepthStencilFormat( renderObject.context );
+		const { sampleCount, colorSpace, colorFormat, depthStencilFormat } = this.get( renderObject.context ).formats || this._getFormats( renderObject.context );
 		const primitiveTopology = utils.getPrimitiveTopology( object, material );
 		const stripIndexFormat = utils.getStripIndexFormat( object, geometry );
 		const frontFaceCW = ( object.isMesh && object.matrixWorld.determinantAffine() < 0 );
 
 		let needsUpdate = false;
 
-		if ( data.material !== material || data.materialVersion !== material.version ||
-			data.transparent !== material.transparent || data.blending !== material.blending || data.premultipliedAlpha !== material.premultipliedAlpha ||
-			data.blendSrc !== material.blendSrc || data.blendDst !== material.blendDst || data.blendEquation !== material.blendEquation ||
-			data.blendSrcAlpha !== material.blendSrcAlpha || data.blendDstAlpha !== material.blendDstAlpha || data.blendEquationAlpha !== material.blendEquationAlpha ||
-			data.colorWrite !== material.colorWrite || data.depthWrite !== material.depthWrite || data.depthTest !== material.depthTest || data.depthFunc !== material.depthFunc ||
-			data.stencilWrite !== material.stencilWrite || data.stencilFunc !== material.stencilFunc ||
-			data.stencilFail !== material.stencilFail || data.stencilZFail !== material.stencilZFail || data.stencilZPass !== material.stencilZPass ||
-			data.stencilFuncMask !== material.stencilFuncMask || data.stencilWriteMask !== material.stencilWriteMask ||
-			data.polygonOffset !== material.polygonOffset || data.polygonOffsetFactor !== material.polygonOffsetFactor || data.polygonOffsetUnits !== material.polygonOffsetUnits ||
-			data.side !== material.side || data.alphaToCoverage !== material.alphaToCoverage ||
+		if ( updatePipelineState( data, material ) === true || data.material !== material || data.materialVersion !== material.version ||
+			data.side !== material.side ||
 			data.sampleCount !== sampleCount || data.colorSpace !== colorSpace ||
 			data.colorFormat !== colorFormat || data.depthStencilFormat !== depthStencilFormat ||
 			data.primitiveTopology !== primitiveTopology || data.stripIndexFormat !== stripIndexFormat ||
@@ -2485,16 +2533,7 @@ class WebGPUBackend extends Backend {
 		) {
 
 			data.material = material; data.materialVersion = material.version;
-			data.transparent = material.transparent; data.blending = material.blending; data.premultipliedAlpha = material.premultipliedAlpha;
-			data.blendSrc = material.blendSrc; data.blendDst = material.blendDst; data.blendEquation = material.blendEquation;
-			data.blendSrcAlpha = material.blendSrcAlpha; data.blendDstAlpha = material.blendDstAlpha; data.blendEquationAlpha = material.blendEquationAlpha;
-			data.colorWrite = material.colorWrite;
-			data.depthWrite = material.depthWrite; data.depthTest = material.depthTest; data.depthFunc = material.depthFunc;
-			data.stencilWrite = material.stencilWrite; data.stencilFunc = material.stencilFunc;
-			data.stencilFail = material.stencilFail; data.stencilZFail = material.stencilZFail; data.stencilZPass = material.stencilZPass;
-			data.stencilFuncMask = material.stencilFuncMask; data.stencilWriteMask = material.stencilWriteMask;
-			data.polygonOffset = material.polygonOffset; data.polygonOffsetFactor = material.polygonOffsetFactor; data.polygonOffsetUnits = material.polygonOffsetUnits;
-			data.side = material.side; data.alphaToCoverage = material.alphaToCoverage;
+			data.side = material.side;
 			data.sampleCount = sampleCount;
 			data.colorSpace = colorSpace;
 			data.colorFormat = colorFormat;

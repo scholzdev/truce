@@ -32,6 +32,14 @@ class WebGLVertexArrayUtils {
 		 */
 		this.cache = new Map();
 
+		/**
+		 * Increases when an attribute gets another GPU buffer. Owners with the same
+		 * attributes keep their VAO until then.
+		 *
+		 * @type {number}
+		 */
+		this.version = 0;
+
 	}
 
 	/**
@@ -47,8 +55,16 @@ class WebGLVertexArrayUtils {
 		const backend = this.backend;
 		const ownerData = backend.get( owner );
 
+		if ( ownerData.vaoVersion === this.version && ownerData.vaoAttributes === attributes && ownerData.vaoIndex === index ) return ownerData.vaoGPU;
+
+		ownerData.vaoVersion = this.version;
+		ownerData.vaoAttributes = attributes;
+		ownerData.vaoIndex = index;
+
 		const indexData = ( index !== null ) ? backend.get( index ) : null;
 		const indexGPU = ( indexData !== null ) ? indexData.bufferGPU : null;
+
+		ownerData.indexType = ( indexData !== null ) ? indexData.type : null;
 
 		if ( this._needsUpdate( ownerData, attributes, indexGPU ) === false ) return ownerData.vaoGPU;
 
@@ -152,6 +168,7 @@ class WebGLVertexArrayUtils {
 		this._releaseEntry( ownerData.vaoKey );
 
 		ownerData.vaoKey = undefined;
+		ownerData.vaoVersion = undefined;
 		ownerData.vaoGPU = undefined;
 		ownerData.vertexBuffers = undefined;
 		ownerData.indexBuffer = undefined;
@@ -166,6 +183,8 @@ class WebGLVertexArrayUtils {
 	 * @param {Object} bufferData - The backend data of the attribute buffer.
 	 */
 	releaseBuffer( bufferData ) {
+
+		this.version ++;
 
 		if ( bufferData.vaoKeys === undefined ) return;
 

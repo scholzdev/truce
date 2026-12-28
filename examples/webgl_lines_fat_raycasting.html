@@ -20,24 +20,24 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
 
-			import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-			import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
-			import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
-			import { Line2 } from 'three/addons/lines/Line2.js';
-			import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { LineMaterial } from 'truce/addons/lines/LineMaterial.js';
+			import { LineSegments2 } from 'truce/addons/lines/LineSegments2.js';
+			import { LineSegmentsGeometry } from 'truce/addons/lines/LineSegmentsGeometry.js';
+			import { Line2 } from 'truce/addons/lines/Line2.js';
+			import { LineGeometry } from 'truce/addons/lines/LineGeometry.js';
 
 			let line, thresholdLine, segments, thresholdSegments;
 			let renderer, scene, camera, controls;

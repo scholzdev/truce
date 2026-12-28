@@ -29,17 +29,17 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 			import {
 				Fn, If, uniform, property, vogelDiskSample, vec2, vec3, vec4, float, color, mix, smoothstep, abs, min, max, pow, dot, fract, floor, hash, rand,
 				positionWorld, positionWorldDirection, normalView, positionViewDirection, screenUV, screenCoordinate, screenSize,
@@ -51,18 +51,18 @@
 				positionGeometry, normalGeometry, normalLocal,
 				mx_noise_float, reflect, getScreenPosition, cameraViewMatrix, cameraProjectionMatrix,
 				attribute, frontFacing, normalWorld
-			} from 'three/tsl';
+			} from 'truce/tsl';
 
-			import WebGPU from 'three/addons/capabilities/WebGPU.js';
-			import { traa } from 'three/addons/tsl/display/TRAANode.js';
-			import { bloom } from 'three/addons/tsl/display/BloomNode.js';
-			import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-			import { LightProbeGrid } from 'three/addons/lighting/LightProbeGrid.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
-			import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
-			import { haltonSequence } from 'three/addons/math/Halton.js';
-			import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
+			import { traa } from 'truce/addons/tsl/display/TRAANode.js';
+			import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
+			import { PointerLockControls } from 'truce/addons/controls/PointerLockControls.js';
+			import { LightProbeGrid } from 'truce/addons/lighting/LightProbeGrid.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
+			import { ImprovedNoise } from 'truce/addons/math/ImprovedNoise.js';
+			import { haltonSequence } from 'truce/addons/math/Halton.js';
+			import { mergeGeometries } from 'truce/addons/utils/BufferGeometryUtils.js';
 
 			// Layers: 0 = solid world (baked into probes, seen by the mirror),
 			// 1 = haze volume, 2 = water. The main camera sees all of them.

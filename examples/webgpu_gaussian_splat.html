@@ -31,24 +31,24 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { SPLATLoader } from 'three/addons/loaders/SPLATLoader.js';
-			import { SPZLoader } from 'three/addons/loaders/SPZLoader.js';
-			import { GaussianSplat } from 'three/addons/objects/GaussianSplat.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { SPLATLoader } from 'truce/addons/loaders/SPLATLoader.js';
+			import { SPZLoader } from 'truce/addons/loaders/SPZLoader.js';
+			import { GaussianSplat } from 'truce/addons/objects/GaussianSplat.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
 
 			let camera, scene, renderer, controls, splats, splatRoot, hitMarker;
 			THREE.ColorManagement.workingColorSpace = THREE.SRGBColorSpace;

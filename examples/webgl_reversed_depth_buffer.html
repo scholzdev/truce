@@ -96,20 +96,20 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 			// https://webgpu.github.io/webgpu-samples/?sample=reversedZ
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
-			import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-			import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-			import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
+			import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
+			import { RenderPass } from 'truce/addons/postprocessing/RenderPass.js';
+			import { OutputPass } from 'truce/addons/postprocessing/OutputPass.js';
 
 			let stats, camera, reversedCamera, scene;
 			let normalRenderer, logarithmicRenderer, reverseRenderer;

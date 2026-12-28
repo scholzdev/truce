@@ -1,5 +1,5 @@
-import { DepthTexture, FloatType, RenderTarget, Vector2, Node, QuadMesh, NodeMaterial, SpriteNodeMaterial, RendererUtils, NodeUpdateType } from 'three/webgpu';
-import { Loop, int, exp, min, float, mul, uv, vec2, vec3, Fn, textureSize, screenUV, nodeObject, uniform, vec4, passTexture, texture, depthToViewZ, positionView, reference, color, cameraProjectionMatrix } from 'three/tsl';
+import { DepthTexture, FloatType, RenderTarget, Vector2, Node, QuadMesh, NodeMaterial, SpriteNodeMaterial, RendererUtils, NodeUpdateType } from 'truce/webgpu';
+import { Loop, int, exp, min, float, mul, uv, vec2, vec3, Fn, textureSize, screenUV, nodeObject, uniform, vec4, passTexture, texture, depthToViewZ, positionView, reference, color, cameraProjectionMatrix } from 'truce/tsl';
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 const _size = /*@__PURE__*/ new Vector2();
@@ -40,7 +40,7 @@ let _rendererState;
  * ```
  *
  * @augments Node
- * @three_import import { outline } from 'three/addons/tsl/display/OutlineNode.js';
+ * @three_import import { outline } from 'truce/addons/tsl/display/OutlineNode.js';
  */
 class OutlineNode extends Node {
 

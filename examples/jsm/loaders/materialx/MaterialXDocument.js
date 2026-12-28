@@ -7,7 +7,7 @@ import {
 	Matrix4,
 	MeshBasicNodeMaterial,
 	MeshPhysicalNodeMaterial,
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
 import {
 	float,
@@ -32,7 +32,7 @@ import {
 	tangentWorld,
 	bitangentLocal,
 	bitangentWorld,
-} from 'three/tsl';
+} from 'truce/tsl';
 
 import { MaterialXLogCodes } from './MaterialXLog.js';
 import { createMaterialXCompileRegistry, compileNodeFromRegistry } from './compile/MaterialXCompileRegistry.js';

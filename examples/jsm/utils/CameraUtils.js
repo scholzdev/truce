@@ -2,11 +2,11 @@ import {
 	MathUtils,
 	Quaternion,
 	Vector3
-} from 'three';
+} from 'truce';
 
 /**
  * @module CameraUtils
- * @three_import import * as CameraUtils from 'three/addons/utils/CameraUtils.js';
+ * @three_import import * as CameraUtils from 'truce/addons/utils/CameraUtils.js';
  */
 
 const _va = /*@__PURE__*/ new Vector3(), // from pe to pa

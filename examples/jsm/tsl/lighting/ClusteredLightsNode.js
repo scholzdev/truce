@@ -1,11 +1,11 @@
-import { DataTexture, FloatType, RGBAFormat, Vector2, Vector3, LightsNode, NodeUpdateType, NodeUtils, PointLightNode, SpotLightNode } from 'three/webgpu';
+import { DataTexture, FloatType, RGBAFormat, Vector2, Vector3, LightsNode, NodeUpdateType, NodeUtils, PointLightNode, SpotLightNode } from 'truce/webgpu';
 
 import {
 	instancedArray, nodeProxy, int, float, vec3, vec4, ivec2, ivec4, uniform, Break, Loop, positionView,
 	Fn, If, textureLoad, instanceIndex, screenCoordinate, directPointLight,
 	renderGroup,
 	min, max, pow, log, clamp, dot, smoothstep
-} from 'three/tsl';
+} from 'truce/tsl';
 
 const _vector3 = /*@__PURE__*/ new Vector3();
 const _direction = /*@__PURE__*/ new Vector3();
@@ -30,7 +30,7 @@ const ROWS = 4;
  * different depths — suitable for 3D scenes with real depth complexity.
  *
  * @augments LightsNode
- * @three_import import { clusteredLights } from 'three/addons/tsl/lighting/ClusteredLightsNode.js';
+ * @three_import import { clusteredLights } from 'truce/addons/tsl/lighting/ClusteredLightsNode.js';
  */
 class ClusteredLightsNode extends LightsNode {
 

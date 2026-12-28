@@ -17,7 +17,7 @@ import {
 	Vector4,
 	WebGLRenderTarget,
 	warnOnce
-} from 'three';
+} from 'truce';
 
 // The cloud noise is baked into a texture of NOISE_SIZE texels that tiles over NOISE_CELLS noise cells.
 const NOISE_SIZE = 512;
@@ -72,7 +72,7 @@ function deprecateValue( uniform, message ) {
  * ```
  *
  * @augments Mesh
- * @three_import import { Sky } from 'three/addons/objects/Sky.js';
+ * @three_import import { Sky } from 'truce/addons/objects/Sky.js';
  */
 class Sky extends Mesh {
 

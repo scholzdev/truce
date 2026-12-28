@@ -1,5 +1,6 @@
 import { Fn, vec2 } from '../../tsl/TSLBase.js';
 import { texture } from '../../accessors/TextureNode.js';
+import { renderGroup } from '../../core/UniformGroupNode.js';
 
 import { DataTexture } from '../../../textures/DataTexture.js';
 import { RGFormat, HalfFloatType, LinearFilter, ClampToEdgeWrapping } from '../../../constants.js';
@@ -31,13 +32,13 @@ const DATA = new Uint16Array( [
 	0x3c00, 0x0000, 0x3c00, 0x0001, 0x3bff, 0x0015, 0x3bfb, 0x0059, 0x3bf2, 0x00fd, 0x3bdd, 0x01df, 0x3bb7, 0x031c, 0x3b79, 0x047c, 0x3b1d, 0x05d4, 0x3aa0, 0x06d5, 0x3a08, 0x075a, 0x395d, 0x075e, 0x38aa, 0x06f7, 0x37f4, 0x0648, 0x36ac, 0x0576, 0x3586, 0x049f
 ] );
 
-let lut = null;
+let lutNode = null;
 
 const DFGLUT = /*@__PURE__*/ Fn( ( { roughness, dotNV } ) => {
 
-	if ( lut === null ) {
+	if ( lutNode === null ) {
 
-		lut = new DataTexture( DATA, 16, 16, RGFormat, HalfFloatType );
+		const lut = new DataTexture( DATA, 16, 16, RGFormat, HalfFloatType );
 		lut.name = 'DFG_LUT';
 		lut.minFilter = LinearFilter;
 		lut.magFilter = LinearFilter;
@@ -46,11 +47,14 @@ const DFGLUT = /*@__PURE__*/ Fn( ( { roughness, dotNV } ) => {
 		lut.generateMipmaps = false;
 		lut.needsUpdate = true;
 
+		// one node for all materials, so they share the bind group of the render group
+		lutNode = texture( lut, vec2( 0 ) ).setGroup( renderGroup );
+
 	}
 
-	const uv = vec2( roughness, dotNV );
+	const uv = vec2( roughness, dotNV ).toConst();
 
-	return texture( lut, uv ).level( 0 ).rg;
+	return lutNode.sample( uv ).level( 0 ).rg;
 
 } );
 

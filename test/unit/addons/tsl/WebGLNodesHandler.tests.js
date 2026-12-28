@@ -6,8 +6,8 @@ import {
 	PointLight,
 	Scene,
 	WebGLRenderer,
-} from 'three';
-import { MeshBasicNodeMaterial } from 'three/webgpu';
+} from 'truce';
+import { MeshBasicNodeMaterial } from 'truce/webgpu';
 import { WebGLNodesHandler } from '../../../../examples/jsm/tsl/WebGLNodesHandler.js';
 
 export default QUnit.module( 'Addons', () => {

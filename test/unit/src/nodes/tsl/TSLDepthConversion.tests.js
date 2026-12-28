@@ -4,7 +4,7 @@ import {
 	viewZToPerspectiveDepth, perspectiveDepthToViewZ,
 	viewZToReversedOrthographicDepth, viewZToReversedPerspectiveDepth,
 	viewZToLogarithmicDepth, logarithmicDepthToViewZ
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Coverage for the viewZ <-> depth conversion helpers in

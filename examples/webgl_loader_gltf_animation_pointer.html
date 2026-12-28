@@ -33,6 +33,9 @@
 		<script type="importmap">
 			{
 				"imports": {
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/",
+
 					"three": "../build/three.module.js",
 					"three/addons/": "./jsm/",
           			"@needle-tools/three-animation-pointer": "https://cdn.jsdelivr.net/npm/@needle-tools/three-animation-pointer@1.0.7"
@@ -42,16 +45,16 @@
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
 
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { DRACOLoader, DRACO_GLTF_CONFIG } from 'three/addons/loaders/DRACOLoader.js';
-			import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { DRACOLoader, DRACO_GLTF_CONFIG } from 'truce/addons/loaders/DRACOLoader.js';
+			import { KTX2Loader } from 'truce/addons/loaders/KTX2Loader.js';
 			import { GLTFAnimationPointerExtension } from '@needle-tools/three-animation-pointer';
 
 			let mixer;

@@ -63,8 +63,8 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/",
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/",
 					"three-html-render/polyfill": "https://cdn.jsdelivr.net/npm/three-html-render@0.2.1/dist/polyfill.mjs"
 				}
 			}
@@ -72,11 +72,11 @@
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 			import { installHtmlInCanvasPolyfill } from 'three-html-render/polyfill';
-			import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-			import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-			import { InteractionManager } from 'three/addons/interaction/InteractionManager.js';
+			import { RoundedBoxGeometry } from 'truce/addons/geometries/RoundedBoxGeometry.js';
+			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
+			import { InteractionManager } from 'truce/addons/interaction/InteractionManager.js';
 
 			if ( ! ( 'requestPaint' in HTMLCanvasElement.prototype ) ) {
 

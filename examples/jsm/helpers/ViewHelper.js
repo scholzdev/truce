@@ -15,7 +15,7 @@ import {
 	Vector2,
 	Vector3,
 	Vector4
-} from 'three';
+} from 'truce';
 
 const _color1 = /*@__PURE__*/ new Color( '#ff4466' );
 const _color2 = /*@__PURE__*/ new Color( '#88ff44' );
@@ -39,7 +39,7 @@ const _dummy = /*@__PURE__*/ new Object3D();
  * so it looks along the selected axis.
  *
  * @augments Object3D
- * @three_import import { ViewHelper } from 'three/addons/helpers/ViewHelper.js';
+ * @three_import import { ViewHelper } from 'truce/addons/helpers/ViewHelper.js';
  */
 class ViewHelper extends Object3D {
 

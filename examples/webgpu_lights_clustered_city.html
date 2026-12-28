@@ -28,23 +28,23 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { color as tslColor, densityFogFactor, fog, mx_noise_float, normalMap, normalViewGeometry, pass, positionViewDirection, positionWorld, positionWorldDirection, uv, vec2, vec3 } from 'three/tsl';
-			import { bloom } from 'three/addons/tsl/display/BloomNode.js';
-			import { ClusteredLighting } from 'three/addons/lighting/ClusteredLighting.js';
+			import * as THREE from 'truce/webgpu';
+			import { color as tslColor, densityFogFactor, fog, mx_noise_float, normalMap, normalViewGeometry, pass, positionViewDirection, positionWorld, positionWorldDirection, uv, vec2, vec3 } from 'truce/tsl';
+			import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
+			import { ClusteredLighting } from 'truce/addons/lighting/ClusteredLighting.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 			const BLOCKS = 32;
 			const SPACING = 9;

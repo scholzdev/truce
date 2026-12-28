@@ -1,4 +1,4 @@
-import { Color, ColorManagement } from 'three';
+import { Color, ColorManagement } from 'truce';
 import * as ColorUtils from '../../../../examples/jsm/utils/ColorUtils.js';
 
 export default QUnit.module( 'Addons', () => {

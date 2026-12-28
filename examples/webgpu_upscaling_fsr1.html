@@ -28,25 +28,25 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass } from 'three/tsl';
-			import { fsr1 } from 'three/addons/tsl/display/FSR1Node.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass } from 'truce/tsl';
+			import { fsr1 } from 'truce/addons/tsl/display/FSR1Node.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-			import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
+			import { DRACOLoader } from 'truce/addons/loaders/DRACOLoader.js';
 
 			const params = {
 				upscaleMethod: 'FSR1',

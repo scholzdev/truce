@@ -1,8 +1,27 @@
+import { DynamicDrawUsage } from '../../constants.js';
 import ChainMap from './ChainMap.js';
+import { CAST_SHADOW } from './ObjectTable.js';
 import RenderObject from './RenderObject.js';
 
 const _chainKeys = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
+const _rejectedKeys = [ null, null, null, null ];
+
+/**
+ * Whether objects with the given attribute need their own render objects. An instanced attribute would be read with
+ * the row of the object table, and a dynamic one is uploaded whenever an object changes, see `Attributes.update()`.
+ *
+ * @private
+ * @param {BufferAttribute|InterleavedBufferAttribute} attribute - The attribute.
+ * @return {boolean} Whether the objects can't share a render object or not.
+ */
+function isUnshareable( attribute ) {
+
+	const buffer = attribute.isInterleavedBufferAttribute === true ? attribute.data : attribute;
+
+	return buffer.isInstancedBufferAttribute === true || buffer.isInstancedInterleavedBuffer === true || buffer.usage === DynamicDrawUsage;
+
+}
 
 /**
  * This module manages the render objects of the renderer.
@@ -82,6 +101,40 @@ class RenderObjects {
 		 */
 		this._renderObjects = new Set();
 
+		/**
+		 * The shared render objects that were disposed, or whose geometry was disposed, during a render call.
+		 * A draw call of an unfinished pass can still use their bindings.
+		 *
+		 * @private
+		 * @type {Set<RenderObject>}
+		 */
+		this._unfinishedObjects = new Set();
+
+		/**
+		 * The materials whose objects are drawn one by one, because their shader reads more of an object than the object
+		 * table holds. There is a chain map for each kind of objects. Its keys (the render context, the lights node, the
+		 * material of the pass and the one of the object) and its values (the state of the lights, the environment, the
+		 * fog and the material) are everything this depends on. Only a custom node could make it depend on the geometry.
+		 *
+		 * @private
+		 * @type {Array<ChainMap>}
+		 */
+		this._rejectedMaterials = [];
+
+	}
+
+	/**
+	 * Must be called when the outermost render call is finished. Frees the shared render objects that were
+	 * disposed in the meantime.
+	 */
+	finishRender() {
+
+		if ( this._unfinishedObjects.size === 0 ) return;
+
+		for ( const renderObject of this._unfinishedObjects ) this._free( renderObject );
+
+		this._unfinishedObjects.clear();
+
 	}
 
 	/**
@@ -95,20 +148,20 @@ class RenderObjects {
 	 * @param {RenderContext} renderContext - The render context.
 	 * @param {ClippingContext} clippingContext - The clipping context.
 	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {?number} [kind=null] - The kind of the object if the render object is shared with the object table.
 	 * @return {RenderObject} The render object.
 	 */
-	get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) {
+	get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind = null ) {
 
 		const chainMap = this.getChainMap( passId );
 
 		const sourceMaterial = this.renderer._currentSourceMaterial;
-		const sourceMaterialVersion = sourceMaterial !== null ? sourceMaterial.version : 0;
 
 		// set chain keys
 
 		const chainKeys = sourceMaterial !== null ? _overrideChainKeys : _chainKeys;
 
-		chainKeys[ 0 ] = object;
+		chainKeys[ 0 ] = kind !== null ? object.geometry : object;
 		chainKeys[ 1 ] = material;
 		chainKeys[ 2 ] = renderContext;
 		chainKeys[ 3 ] = lightsNode;
@@ -121,54 +174,13 @@ class RenderObjects {
 
 		if ( renderObject === undefined ) {
 
-			renderObject = this.createRenderObject( this.nodes, this.geometries, this.renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
+			renderObject = this.createRenderObject( this.nodes, this.geometries, this.renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
 
 			chainMap.set( chainKeys, renderObject );
 
 		} else {
 
-			let force = false;
-
-			// update references
-
-			renderObject.camera = camera;
-
-			// clipping and geometry updates
-
-			renderObject.updateClipping( clippingContext );
-
-			if ( renderObject.needsGeometryUpdate ) {
-
-				renderObject.setGeometry( object.geometry );
-
-				// structural change, force into rebuild
-
-				if ( renderObject.initialGeometryCacheKey !== renderObject.getGeometryCacheKey() ) {
-
-					force = true;
-
-				}
-
-			}
-
-			// check if a new render object (rebuild) is required
-
-			if ( renderObject.version !== material.version || renderObject.sourceMaterialVersion !== sourceMaterialVersion || renderObject.needsUpdate || force ) {
-
-				if ( renderObject.initialCacheKey !== renderObject.getCacheKey() ) {
-
-					renderObject.dispose();
-
-					renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
-
-				} else {
-
-					renderObject.version = material.version;
-					renderObject.sourceMaterialVersion = sourceMaterialVersion;
-
-				}
-
-			}
+			renderObject = this._update( renderObject, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
 
 		}
 
@@ -184,6 +196,245 @@ class RenderObjects {
 		//
 
 		return renderObject;
+
+	}
+
+	/**
+	 * Updates an existing render object before it is used, or replaces it if its shader is outdated.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {Object3D} object - The 3D object.
+	 * @param {Material} material - The 3D object's material.
+	 * @param {Scene} scene - The scene the 3D object belongs to.
+	 * @param {Camera} camera - The camera the 3D object should be rendered with.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {?number} [kind=null] - The kind of the object if the render object is shared with the object table.
+	 * @return {RenderObject} The render object.
+	 */
+	_update( renderObject, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind ) {
+
+		const sourceMaterial = this.renderer._currentSourceMaterial;
+		const sourceMaterialVersion = sourceMaterial !== null ? sourceMaterial.version : 0;
+
+		let force = false;
+
+		// update references
+
+		renderObject.object = object;
+		renderObject.camera = camera;
+
+		// clipping and geometry updates
+
+		renderObject.updateClipping( clippingContext );
+
+		if ( renderObject.needsGeometryUpdate ) {
+
+			renderObject.setGeometry( object.geometry );
+
+			// structural change, force into rebuild
+
+			if ( renderObject.initialGeometryCacheKey !== renderObject.getGeometryCacheKey() ) {
+
+				force = true;
+
+			}
+
+		}
+
+		// check if a new render object (rebuild) is required
+
+		if ( renderObject.version !== material.version || renderObject.sourceMaterialVersion !== sourceMaterialVersion || renderObject.needsUpdate || force ) {
+
+			if ( renderObject.initialCacheKey !== renderObject.getCacheKey() ) {
+
+				renderObject.dispose();
+
+				renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
+
+			} else {
+
+				renderObject.version = material.version;
+				renderObject.sourceMaterialVersion = sourceMaterialVersion;
+
+			}
+
+		}
+
+		return renderObject;
+
+	}
+
+	/**
+	 * Returns the render object that draws the current run of the object table. It is shared by all objects
+	 * of the same kind with the same geometry and material.
+	 *
+	 * @param {ObjectTable} objectTable - The object table.
+	 * @param {number} renderId - The ID of the render call.
+	 * @param {Object3D} object - The first 3D object of the run.
+	 * @param {Material} material - The 3D object's material.
+	 * @param {Scene} scene - The scene the 3D object belongs to.
+	 * @param {Camera} camera - The camera the 3D object should be rendered with.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {string} [passId='default'] - An optional ID for identifying the pass.
+	 * @return {?RenderObject} The render object. `null` if the objects have to be drawn one by one.
+	 */
+	getShared( objectTable, renderId, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId = 'default' ) {
+
+		const { run, epoch } = objectTable;
+		const kind = run.kind & ~ CAST_SHADOW;
+		const renderItem = run.list[ run.start ];
+
+		let renderObject = renderItem.renderObject;
+
+		if ( renderObject !== null && renderObject.geometry === object.geometry && renderObject.material === material && renderObject.kind === kind &&
+			renderObject.context === renderContext && renderObject.lightsNode === lightsNode && renderObject.passId === passId &&
+			renderObject._sourceMaterial === this.renderer._currentSourceMaterial ) {
+
+			// nothing can change until the next epoch
+			if ( renderObject.epoch === epoch && renderObject.copy === 0 ) return renderObject.isShareable === true ? renderObject : null;
+
+			renderObject.object = object;
+			renderObject.camera = camera;
+
+			// it can be drawn without an update, even if another epoch already uses its bindings
+
+			if ( ( ( epoch === renderId && renderObject.tableVersion === objectTable.version ) || renderObject.getNodeBuilderState().isObserved === true ) &&
+				renderObject.getMonitor().isUnchanged( renderObject, renderId, epoch ) === true && renderObject.isShareable === true ) {
+
+				// the number of copies this render call already uses must not get lost
+				if ( renderObject.renderId !== renderId ) renderObject.copy = 0;
+
+				renderObject.renderId = renderId;
+				renderObject.epoch = epoch;
+
+				return renderObject;
+
+			}
+
+			renderObject = this._update( renderObject, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId + kind, kind );
+
+		} else if ( this._isRejected( material, scene, lightsNode, renderContext, kind ) === true ) {
+
+			renderObject = null;
+
+		} else {
+
+			renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId + kind, kind );
+
+		}
+
+		// the shader of a new render object can read more of the object than the table holds
+
+		if ( renderObject !== null && renderObject.epoch === - 1 && this.nodes.readsObject( renderObject ) === true ) {
+
+			// remember it for the other geometries with this material
+
+			const objectMaterial = this.renderer._currentSourceMaterial || material;
+			const chainMap = this._rejectedMaterials[ kind ] || ( this._rejectedMaterials[ kind ] = new ChainMap() );
+
+			chainMap.set( [ renderContext, lightsNode, material, objectMaterial ], this.nodes.getCacheKey( scene, lightsNode ) + objectMaterial.version );
+
+			// and for the other materials with this shader
+
+			this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ).getNodeBuilderState().readsObject = true;
+
+			renderObject.dispose();
+			renderObject = null;
+
+		}
+
+		renderItem.renderObject = renderObject;
+
+		if ( renderObject === null ) return null;
+
+		renderObject.passId = passId;
+
+		// `getVertexBuffers()` still has the old buffers after an attribute was replaced
+
+		const index = renderObject.getIndex();
+
+		renderObject.isShareable = renderObject.getAttributes().some( isUnshareable ) === false && ( index === null || isUnshareable( index ) === false );
+
+		if ( renderObject.isShareable === false ) {
+
+			renderObject.renderId = renderId;
+			renderObject.epoch = epoch;
+
+			return null;
+
+		}
+
+		if ( renderObject.renderId !== renderId ) {
+
+			renderObject.epoch = epoch;
+			renderObject.copy = 0;
+
+		} else if ( renderObject.epoch !== epoch ) {
+
+			renderObject.epoch = epoch;
+			renderObject.copy ++;
+
+		}
+
+		if ( renderObject.copy === 0 ) return renderObject;
+
+		// the bindings of the first render object are already used by a draw call, so they can't be updated anymore.
+		// a callback can change the side without a new version of the material, but the shader depends on it
+
+		const getCopy = () => this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ renderObject.copy }-${ material.side }`, kind );
+
+		let copy = getCopy();
+
+		// a new first render object does not know which copies the other epochs of this render call already use
+
+		while ( copy.renderId === renderId && copy.epoch !== epoch ) {
+
+			renderObject.copy ++;
+			copy = getCopy();
+
+		}
+
+		copy.epoch = epoch;
+
+		return copy;
+
+	}
+
+	/**
+	 * Whether the objects with the given material have to be drawn one by one, see `_rejectedMaterials`.
+	 *
+	 * @private
+	 * @param {Material} material - The material.
+	 * @param {Scene} scene - The scene.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @param {number} kind - The kind of the objects.
+	 * @return {boolean} Whether the material was rejected or not.
+	 */
+	_isRejected( material, scene, lightsNode, renderContext, kind ) {
+
+		const chainMap = this._rejectedMaterials[ kind ];
+
+		if ( chainMap === undefined ) return false;
+
+		const objectMaterial = this.renderer._currentSourceMaterial || material;
+
+		_rejectedKeys[ 0 ] = renderContext;
+		_rejectedKeys[ 1 ] = lightsNode;
+		_rejectedKeys[ 2 ] = material;
+		_rejectedKeys[ 3 ] = objectMaterial;
+
+		const rejectedState = chainMap.get( _rejectedKeys );
+
+		_rejectedKeys.fill( null );
+
+		return rejectedState !== undefined && rejectedState === this.nodes.getCacheKey( scene, lightsNode ) + objectMaterial.version;
 
 	}
 
@@ -210,9 +461,43 @@ class RenderObjects {
 
 		}
 
+		this.finishRender();
+
 		this._renderObjects.clear();
 
 		this._chainMaps = {};
+		this._rejectedMaterials = [];
+
+	}
+
+	/**
+	 * Frees the resources of a disposed render object. If only the geometry was disposed and nothing else uses the
+	 * shader or the pipeline, it keeps them until the material is disposed, because the next geometry with the
+	 * material needs them again.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 */
+	_free( renderObject ) {
+
+		this.geometries.deleteVertexState( renderObject );
+		this.bindings.deleteForRender( renderObject );
+
+		if ( this._renderObjects.has( renderObject ) === true ) {
+
+			renderObject.release();
+
+			const { nodeBuilderState } = this.nodes.get( renderObject );
+			const { pipeline } = this.pipelines.get( renderObject );
+
+			if ( ( nodeBuilderState === undefined || nodeBuilderState.usedTimes > 1 ) && ( pipeline === undefined || pipeline.usedTimes > 1 ) ) renderObject.dispose();
+
+			return;
+
+		}
+
+		this.pipelines.delete( renderObject );
+		this.nodes.delete( renderObject );
 
 	}
 
@@ -230,24 +515,29 @@ class RenderObjects {
 	 * @param {RenderContext} renderContext - The render context.
 	 * @param {ClippingContext} clippingContext - The clipping context.
 	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {?number} [kind=null] - The kind of the object if the render object is shared with the object table.
 	 * @return {RenderObject} The render object.
 	 */
-	createRenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) {
+	createRenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind = null ) {
 
 		const chainMap = this.getChainMap( passId );
 
-		const renderObject = new RenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext );
+		const renderObject = new RenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, kind );
 
-		renderObject.onDispose = () => {
-
-			this.geometries.deleteVertexState( renderObject );
-			this.pipelines.delete( renderObject );
-			this.bindings.deleteForRender( renderObject );
-			this.nodes.delete( renderObject );
+		renderObject.onRelease = () => {
 
 			chainMap.delete( renderObject.getChainArray() );
 
+			if ( kind !== null && this.renderer._openRenderCalls > 0 ) this._unfinishedObjects.add( renderObject );
+			else this._free( renderObject );
+
+		};
+
+		renderObject.onDispose = () => {
+
 			this._renderObjects.delete( renderObject );
+
+			renderObject.onRelease();
 
 		};
 

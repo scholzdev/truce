@@ -1,4 +1,4 @@
-import { BufferGeometry } from 'three';
+import { BufferGeometry } from 'truce';
 
 import { GaussianSplatPLYLoader } from '../../../../examples/jsm/loaders/GaussianSplatPLYLoader.js';
 import { unpackSphericalHarmonicsBand } from '../utils/GaussianSplatTestUtils.js';

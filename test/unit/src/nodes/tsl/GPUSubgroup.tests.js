@@ -8,7 +8,7 @@ import {
 	subgroupElect, subgroupBallot,
 	subgroupBroadcast, subgroupShuffle,
 	uint, shiftLeft, bool
-} from 'three/tsl';
+} from 'truce/tsl';
 import { rawComputeTest, readUintBuffer, readIntBuffer } from './gpu-raw-test-utils.js';
 
 // Coverage for SubgroupFunctionNode.js -- previously entirely untested (zero

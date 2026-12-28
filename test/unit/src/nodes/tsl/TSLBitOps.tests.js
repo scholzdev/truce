@@ -1,4 +1,4 @@
-import { float, int, uint, ivec4, uvec4, bitcast, countLeadingZeros, countOneBits, countTrailingZeros, inversesqrt } from 'three/tsl';
+import { float, int, uint, ivec4, uvec4, bitcast, countLeadingZeros, countOneBits, countTrailingZeros, inversesqrt } from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Coverage for the generic bitcast() constructor (src/nodes/math/BitcastNode.js

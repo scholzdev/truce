@@ -1,13 +1,13 @@
 import {
 	Color,
 	Vector3
-} from 'three';
+} from 'truce';
 
 /**
  * Collection of toon shaders.
  *
  * @module ToonShader
- * @three_import import * as ToonShader from 'three/addons/shaders/ToonShader.js';
+ * @three_import import * as ToonShader from 'truce/addons/shaders/ToonShader.js';
  */
 
 /**

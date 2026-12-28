@@ -19,32 +19,32 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { BoxLineGeometry } from 'three/addons/geometries/BoxLineGeometry.js';
-			import { VRButton } from 'three/addons/webxr/VRButton.js';
-			import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { InteractiveGroup } from 'three/addons/interactive/InteractiveGroup.js';
+			import { BoxLineGeometry } from 'truce/addons/geometries/BoxLineGeometry.js';
+			import { VRButton } from 'truce/addons/webxr/VRButton.js';
+			import { XRControllerModelFactory } from 'truce/addons/webxr/XRControllerModelFactory.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { InteractiveGroup } from 'truce/addons/interactive/InteractiveGroup.js';
 			import {
 				RollerCoasterGeometry,
 				RollerCoasterShadowGeometry,
 				RollerCoasterLiftersGeometry,
 				TreesGeometry,
 				SkyGeometry
-			} from 'three/addons/misc/RollerCoaster.js';
-			import { HTMLMesh } from 'three/addons/interactive/HTMLMesh.js';
-			import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+			} from 'truce/addons/misc/RollerCoaster.js';
+			import { HTMLMesh } from 'truce/addons/interactive/HTMLMesh.js';
+			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
 			let camera, scene, renderer, renderPipeline;
 			let controller1, controller2;

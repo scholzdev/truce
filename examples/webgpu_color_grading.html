@@ -17,22 +17,22 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass, renderOutput, texture3D } from 'three/tsl';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { LUTCubeLoader } from 'three/addons/loaders/LUTCubeLoader.js';
-			import { lut3D } from 'three/addons/tsl/display/Lut3DNode.js';
-			import { LUT_PRESETS, exportCubeFormat } from 'three/addons/inspector/extensions/color-grading/LUTMath.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass, renderOutput, texture3D } from 'truce/tsl';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { LUTCubeLoader } from 'truce/addons/loaders/LUTCubeLoader.js';
+			import { lut3D } from 'truce/addons/tsl/display/Lut3DNode.js';
+			import { LUT_PRESETS, exportCubeFormat } from 'truce/addons/inspector/extensions/color-grading/LUTMath.js';
 
 			const params = { preset: 'Cinematic Teal & Orange', mode: 'cube' };
 			let grading, exportedLUT;

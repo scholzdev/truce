@@ -4,8 +4,8 @@ import {
 	instancedArray, storageBarrier, textureBarrier,
 	textureStore, storageTexture,
 	uvec2, vec4, uint, float
-} from 'three/tsl';
-import { StorageTexture, FloatType } from 'three/webgpu';
+} from 'truce/tsl';
+import { StorageTexture, FloatType } from 'truce/webgpu';
 import { rawComputeTest, readUintBuffer } from './gpu-raw-test-utils.js';
 
 // Coverage for the two barrier variants BarrierNode.js declares beyond

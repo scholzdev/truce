@@ -1,5 +1,5 @@
-import { HalfFloatType, RenderTarget, Vector2, Vector3, Node, QuadMesh, NodeMaterial, RendererUtils, NodeUpdateType } from 'three/webgpu';
-import { nodeObject, Fn, float, uv, passTexture, uniform, Loop, texture, luminance, smoothstep, mix, vec4, uniformArray, add, int, array, context, safeHalfFloat } from 'three/tsl';
+import { HalfFloatType, RenderTarget, Vector2, Vector3, Node, QuadMesh, NodeMaterial, RendererUtils, NodeUpdateType } from 'truce/webgpu';
+import { nodeObject, Fn, float, uv, passTexture, uniform, Loop, texture, luminance, smoothstep, mix, vec4, uniformArray, add, int, array, context, safeHalfFloat } from 'truce/tsl';
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 const _size = /*@__PURE__*/ new Vector2();
@@ -51,7 +51,7 @@ const luminosityHighPass = Fn( ( { input, threshold, smoothWidth } ) => {
  * renderPipeline.outputNode = scenePassColor.add( bloomPass );
  * ```
  * @augments Node
- * @three_import import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+ * @three_import import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
  */
 class BloomNode extends Node {
 

@@ -26,7 +26,7 @@ import {
 	Quaternion,
 	REVISION,
 	ImageUtils
-} from 'three';
+} from 'truce';
 
 /**
  * The KHR_mesh_quantization extension allows these extra attribute component types
@@ -101,7 +101,7 @@ const KHR_mesh_quantization_ExtraAttrTypes = {
  * const data = await exporter.parseAsync( scene, options );
  * ```
  *
- * @three_import import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+ * @three_import import { GLTFExporter } from 'truce/addons/exporters/GLTFExporter.js';
  */
 class GLTFExporter {
 

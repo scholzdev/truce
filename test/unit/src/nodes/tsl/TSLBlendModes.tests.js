@@ -1,7 +1,7 @@
 import {
 	vec3, vec4,
 	blendBurn, blendDodge, blendScreen, blendOverlay, blendColor
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Blend-mode function coverage (src/nodes/display/BlendModes.js). Every

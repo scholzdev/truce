@@ -1,4 +1,4 @@
-import { abs, exp, float, Fn, int, Loop, max, reference, uv, depthToViewZ } from 'three/tsl';
+import { abs, exp, float, Fn, int, Loop, max, reference, uv, depthToViewZ } from 'truce/tsl';
 
 /**
  * Applies one pass of a separable, depth-aware (bilateral) blur to a screen-space signal.

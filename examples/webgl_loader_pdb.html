@@ -24,20 +24,20 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
-			import { PDBLoader } from 'three/addons/loaders/PDBLoader.js';
-			import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-			import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+			import { TrackballControls } from 'truce/addons/controls/TrackballControls.js';
+			import { PDBLoader } from 'truce/addons/loaders/PDBLoader.js';
+			import { CSS2DRenderer, CSS2DObject } from 'truce/addons/renderers/CSS2DRenderer.js';
+			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
 			let camera, scene, renderer, labelRenderer;
 			let controls;

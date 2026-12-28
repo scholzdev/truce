@@ -30,10 +30,10 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 
 				}
 			}
@@ -41,16 +41,16 @@
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { DRACOLoader, DRACO_GLTF_CONFIG } from 'three/addons/loaders/DRACOLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { DRACOLoader, DRACO_GLTF_CONFIG } from 'truce/addons/loaders/DRACOLoader.js';
 
-			import { UltraHDRLoader } from 'three/addons/loaders/UltraHDRLoader.js';
+			import { UltraHDRLoader } from 'truce/addons/loaders/UltraHDRLoader.js';
 
 			let camera, scene, renderer;
 			let model;

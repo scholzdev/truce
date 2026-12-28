@@ -7,7 +7,7 @@ import {
 	LinearFilter,
 	RGBAFormat,
 	WebGLCubeRenderTarget
-} from 'three';
+} from 'truce';
 import { LightProbeGridWebGL } from '../lighting/LightProbeGridWebGL.js';
 
 class SessionLightProbe {
@@ -167,7 +167,7 @@ class SessionLightProbe {
  * a XR session. It relies on the WebXR Lighting Estimation API.
  *
  * @augments Group
- * @three_import import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
+ * @three_import import { XREstimatedLight } from 'truce/addons/webxr/XREstimatedLight.js';
  */
 export class XREstimatedLight extends Group {
 

@@ -1,4 +1,4 @@
-import { BufferGeometry } from 'three';
+import { BufferGeometry } from 'truce';
 import { KSPLATLoader } from '../../../../examples/jsm/loaders/KSPLATLoader.js';
 import { unpackSphericalHarmonicsBand } from '../utils/GaussianSplatTestUtils.js';
 

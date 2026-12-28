@@ -25,17 +25,17 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 			import {
 				Fn, add, dot, element, float, floor, int, mix, mul, normalWorld, sub, time, uv, vec2, vec3,
 				mx_cell_noise_float,
@@ -46,15 +46,15 @@
 				mx_unifiednoise3d,
 				mx_worley_noise_float_2d,
 				mx_worley_noise_float_3d
-			} from 'three/tsl';
+			} from 'truce/tsl';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { HDRCubeTextureLoader } from 'three/addons/loaders/HDRCubeTextureLoader.js';
-			import { FontLoader } from 'three/addons/loaders/FontLoader.js';
-			import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
-			import { mxHextileComputeBlendWeights, mxHextileCoord } from 'three/addons/loaders/materialx/MaterialXHextile.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { HDRCubeTextureLoader } from 'truce/addons/loaders/HDRCubeTextureLoader.js';
+			import { FontLoader } from 'truce/addons/loaders/FontLoader.js';
+			import { TextGeometry } from 'truce/addons/geometries/TextGeometry.js';
+			import { mxHextileComputeBlendWeights, mxHextileCoord } from 'truce/addons/loaders/materialx/MaterialXHextile.js';
 
 			let container;
 

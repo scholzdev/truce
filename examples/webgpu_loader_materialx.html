@@ -32,35 +32,35 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { Fn, abs, fract, fwidth, length, max, saturate, smoothstep, vec4, positionWorld, float } from 'three/tsl';
+			import { Fn, abs, fract, fwidth, length, max, saturate, smoothstep, vec4, positionWorld, float } from 'truce/tsl';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
-			import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
-			import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
-			import { TIFFLoader } from 'three/addons/loaders/TIFFLoader.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+			import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
+			import { EXRLoader } from 'truce/addons/loaders/EXRLoader.js';
+			import { TIFFLoader } from 'truce/addons/loaders/TIFFLoader.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 
-			import * as MikkTSpace from 'three/addons/libs/mikktspace.module.js';
-			import { computeMikkTSpaceTangents } from 'three/addons/utils/BufferGeometryUtils.js';
+			import * as MikkTSpace from 'truce/addons/libs/mikktspace.module.js';
+			import { computeMikkTSpaceTangents } from 'truce/addons/utils/BufferGeometryUtils.js';
 
-			import { MaterialXLoader } from 'three/addons/loaders/MaterialXLoader.js';
-			import { createStrictInterfaceValidator } from 'three/addons/loaders/materialx/MaterialXInterfaceValidation.js';
+			import { MaterialXLoader } from 'truce/addons/loaders/MaterialXLoader.js';
+			import { createStrictInterfaceValidator } from 'truce/addons/loaders/materialx/MaterialXInterfaceValidation.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
 
 			const SAMPLE_PATH = 'https://raw.githubusercontent.com/materialx/MaterialX/main/resources/Materials/Examples/StandardSurface/';
 			const LOCAL_SAMPLE_PATH = 'materialx/';

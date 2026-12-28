@@ -4,7 +4,7 @@ import {
 	and, or, not, xor, select,
 	bitAnd, bitOr, bitXor, bitNot, shiftLeft, shiftRight,
 	increment, decrement, incrementBefore, decrementBefore
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Comparison/logical/bitwise-operator coverage. Every expected value below is

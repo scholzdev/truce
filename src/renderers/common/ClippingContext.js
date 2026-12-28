@@ -188,6 +188,8 @@ class ClippingContext {
 			this.unionPlanes = Array.from( parentContext.unionPlanes );
 			this.parentVersion = parentContext.version;
 
+			update = true;
+
 		}
 
 		if ( this.clipIntersection !== clippingGroup.clipIntersection ) {
@@ -243,7 +245,9 @@ class ClippingContext {
 		if ( update ) {
 
 			this.version ++;
-			this.cacheKey = `${ this.id }:${ this.intersectionPlanes.length }:${ this.unionPlanes.length }`;
+
+			// the objects of a group without planes share their render objects with the objects outside of it
+			this.cacheKey = this.intersectionPlanes.length + this.unionPlanes.length > 0 ? `${ this.id }:${ this.intersectionPlanes.length }:${ this.unionPlanes.length }` : '';
 
 		}
 

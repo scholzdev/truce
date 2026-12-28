@@ -1,4 +1,4 @@
-import { float, gain, pcurve } from 'three/tsl';
+import { float, gain, pcurve } from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 export default QUnit.module( 'Nodes', () => {

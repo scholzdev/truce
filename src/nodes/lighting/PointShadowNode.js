@@ -1,8 +1,8 @@
 import ShadowNode from './ShadowNode.js';
+import { getShadowTexture } from './ShadowFilterNode.js';
 import { Loop } from '../utils/LoopNode.js';
 import { float, vec3, If, Fn } from '../tsl/TSLBase.js';
 import { reference } from '../accessors/ReferenceNode.js';
-import { cubeTexture } from '../accessors/CubeTextureNode.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Vector3 } from '../../math/Vector3.js';
@@ -94,7 +94,7 @@ const getPointShadowDepthFn = ( distance, near, far, bias, renderer ) => {
 
 export const BasicPointShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, bd3D, dp } ) => {
 
-	return cubeTexture( depthTexture, bd3D ).compare( dp );
+	return getShadowTexture( depthTexture ).sample( bd3D ).compare( dp );
 
 } );
 
@@ -145,7 +145,7 @@ export const PointShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, bd3D, dista
 		const absDirection = abs( direction ).toConst();
 		const maxAbs = max( absDirection.x, absDirection.y, absDirection.z ).toConst();
 
-		result.addAssign( cubeTexture( depthTexture, direction ).compare( getDepth( maxAbs ) ) );
+		result.addAssign( getShadowTexture( depthTexture ).sample( direction ).compare( getDepth( maxAbs ) ) );
 
 	} );
 

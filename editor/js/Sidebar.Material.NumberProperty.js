@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from 'truce';
 
 import { UINumber, UIRow, UIText } from './libs/ui.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';

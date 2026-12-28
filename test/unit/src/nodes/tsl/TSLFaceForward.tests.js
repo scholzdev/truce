@@ -1,6 +1,6 @@
 import {
 	vec3, faceForward
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 export default QUnit.module( 'Nodes', () => {

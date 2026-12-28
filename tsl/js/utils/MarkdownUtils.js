@@ -1,6 +1,6 @@
 import { marked } from 'marked';
-import * as THREE from 'three';
-import * as TSL from 'three/tsl';
+import * as THREE from 'truce';
+import * as TSL from 'truce/tsl';
 
 marked.use( {
 	renderer: {

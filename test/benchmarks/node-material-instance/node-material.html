@@ -25,14 +25,14 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three/webgpu": "../../../src/Three.WebGPU.js",
-					"three/tsl": "../../../src/Three.TSL.js"
+					"truce/webgpu": "../../../src/Three.WebGPU.js",
+					"truce/tsl": "../../../src/Three.TSL.js"
 				}
 			}
 		</script>
 		<script type="module">
-			import * as THREE from 'three/webgpu';
-			import { uniform } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { uniform } from 'truce/tsl';
 
 			const results = document.getElementById( 'results' );
 			const button = document.getElementById( 'update' );

@@ -2,7 +2,7 @@
 
 A fork of [three.js](https://github.com/mrdoob/three.js) in which surfaces do not flicker through each other. Truce is based on the development version after three.js 0.188 (commit [9f75186](https://github.com/mrdoob/three.js/commit/9f7518675)) and is not affiliated with the three.js project.
 
-**Status:** experimental. It has only been tested on one Mac (Apple M2 Pro, Chrome). The API can still change.
+**Status:** experimental. It has been tested on one Mac (Apple M2 Pro, Chrome), and the newest changes only on Linux without a graphics card. The API can still change.
 
 ## What is different
 
@@ -40,40 +40,111 @@ A poster that lies exactly on a wall, share of wrong pixels:
 
 ## Speed
 
-The `speed` branch makes `WebGPURenderer` faster than `WebGLRenderer`. It is **work in progress** with known bugs and is not part of `main` yet. Milliseconds per frame in `render()`, the best of three rounds on an M2 Pro:
+`WebGPURenderer` draws meshes with the same geometry and material together, even if all of them move. An app does not have to be changed for this. Milliseconds per frame in `render()`, one round on an M2 Pro:
 
 | Scene | three.js WebGLRenderer | three.js WebGPURenderer | Truce, WebGPU | Truce, WebGL 2 |
 |---|---|---|---|---|
-| 10,000 equal, moving | 8.2 | 32.1 | 5.3 | 4.9 |
-| 10,000 of 100 shapes and 20 materials, moving | 9.6 | 34.9 | 4.6 | 4.5 |
-| 3,000 all different, moving | 5.8 | 12.7 | 3.5 | 8.6 |
-| 10,000 mixed, only the camera moves | 10.3 | 19.2 | 4.4 | 4.1 |
-| 3,000 equal, moving, with shadows | 4.0 | 15.5 | 2.8 | 2.6 |
+| 10,000 equal, moving | 7.9 | 31.5 | 3.3 | 3.1 |
+| 10,000 of 100 shapes and 20 materials, moving | 9.3 | 34.5 | 3.9 | 3.5 |
+| 3,000 all different, moving | 5.7 | 11.5 | 3.7 | 8.4 |
+| 10,000 mixed, only the camera moves | 9.7 | 17.2 | 3.1 | 3.0 |
+| 3,000 equal, moving, with shadows | 4.1 | 14.3 | 2.0 | 1.7 |
 
-This is the time of the main thread, not the frame rate. A scene that is limited by the graphics card does not get faster.
+This is the time of the main thread, not the frame rate. A scene that is limited by the graphics card does not get faster. Several bugs were fixed after this measurement, and the result has not been measured yet. `node test/truce/speed.js <folder of an unmodified three.js build>` does that.
+
+These meshes are drawn one by one, as in three.js:
+
+- skinned, instanced and batched meshes, and meshes with morph targets, decals or clipping planes
+- meshes with a callback like `onBeforeRender`, and meshes whose material has TSL nodes
+- meshes whose geometry has an attribute or an index with `DynamicDrawUsage`, so use it only for data that changes often
 
 ## Use it
 
-The package is still called `three`, so existing imports and addons keep working.
+The package is called `truce`. Install it from this repository, because `truce` in the npm registry is a different package. Run these commands in the folder of your project:
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse https://github.com/scholzdev/truce.git
-git -C truce sparse-checkout set build src examples/jsm
-npm install three@file:./truce
+git clone --depth 1 --filter=blob:none --sparse https://github.com/scholzdev/truce.git ../truce
+git -C ../truce sparse-checkout set build src examples/jsm
+npm install truce@file:../truce
 ```
 
-The full repository has almost 1 GB, mostly examples. These commands only load the library and its addons.
+They load the library and its addons into a folder next to your project. Inside of your project, npm would also install all tools that Truce is developed with. The full repository has almost 1 GB, mostly examples.
 
 ```js
-import * as THREE from 'three/webgpu';
+import * as THREE from 'truce/webgpu';
+import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 ```
 
-To convert existing code, give every object that is added to a scene a `zLayer`. `test/truce/add-z-layers.mjs` did this for the examples in this repository.
+**Convert existing code.** First, change the name in the imports. Search your source files for the regular expression `(['"])three(['"/])` and replace it with `$1truce$2`. Then give every object that is added to a scene a `zLayer`. `test/truce/add-z-layers.mjs` did this for the examples in this repository.
+
+**Libraries that import `three`,** like react-three-fiber, drei or three-mesh-bvh, need the same folder under that name too:
+
+```sh
+npm install three@file:../truce
+```
+
+Install new libraries afterwards, in a command of their own, because npm can crash if it does both at once. Node, webpack, esbuild and the builds of Vite now load Truce only once. The development server of Vite needs one more setting in `vite.config.js`:
+
+```js
+export default {
+	optimizeDeps: {
+		include: [ 'truce', 'truce/webgpu', 'truce/tsl', 'three', 'three/webgpu', 'three/tsl' ]
+	}
+};
+```
+
+If you use an import map instead of a bundler, let `three` and `truce` point to the same files.
+
+**TypeScript** can use the types of three.js. Install them with `npm install --save-dev @types/three`, and tell the compiler where they are, in `tsconfig.json`:
+
+```json
+{
+	"compilerOptions": {
+		"paths": {
+			"truce": [ "./node_modules/@types/three/build/three.module.js" ],
+			"truce/webgpu": [ "./node_modules/@types/three/build/three.webgpu.js" ],
+			"truce/tsl": [ "./node_modules/@types/three/build/three.tsl.js" ],
+			"truce/addons/*": [ "./node_modules/@types/three/examples/jsm/*" ]
+		}
+	}
+}
+```
+
+What Truce adds goes into a file like `truce.d.ts`:
+
+```ts
+import type { Camera, Color, ColorRepresentation, Node, Object3D, Texture } from 'three/webgpu';
+
+declare module 'three/src/Three.Core.js' {
+	interface Object3D {
+		zLayer: number | null;
+	}
+
+	class Decal extends Object3D {
+		constructor( parameters?: { map?: Texture | null; color?: ColorRepresentation; opacity?: number } );
+		readonly isDecal: true;
+		map: Texture | null;
+		color: Color;
+		opacity: number;
+	}
+
+	function assertNoFights( scene: Object3D, minGap?: number ): void;
+}
+
+declare module 'three/src/nodes/display/ViewportDepthNode.js' {
+	const viewDepth: ( depth?: Node | null, camera?: Camera | null ) => Node<'float'>;
+}
+```
 
 ## Known limits
 
 - The protection only works with `WebGPURenderer`. `WebGLRenderer` ignores `zLayer` and decals.
-- Shaders that read the raw depth have to expect 1 at the near plane and 0 at the far plane.
+- Two surfaces at the same depth need different layers. In the same layer, it can change from frame to frame which one is in front.
+- The raw depth in a shader is 1 at the near plane and 0 at the far plane, or logarithmic. Use `viewDepth()` from `truce/tsl`, which always returns metres, and `scenePass.getViewDepthNode()` in post-processing:
+  ```js
+  const water = viewDepth( viewportDepthTexture() ).sub( viewDepth() ); // metres between the surface and the ground
+  ```
+- A geometry that is not used anymore stays in memory until its `dispose()` is called.
 - Decals are lost in `toJSON()`.
 - WebXR was only tested with a simulated headset.
 

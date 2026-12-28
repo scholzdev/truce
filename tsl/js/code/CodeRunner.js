@@ -1,4 +1,4 @@
-import { EventDispatcher } from 'three';
+import { EventDispatcher } from 'truce';
 import * as acorn from 'acorn';
 
 let importMap = { imports: {} };

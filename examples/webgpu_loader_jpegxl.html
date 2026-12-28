@@ -36,21 +36,21 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
-			import { JXLLoader } from 'three/addons/loaders/JXLLoader.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
+			import { JXLLoader } from 'truce/addons/loaders/JXLLoader.js';
 
 			const renderer = new THREE.WebGPURenderer();
 			renderer.setPixelRatio( window.devicePixelRatio );

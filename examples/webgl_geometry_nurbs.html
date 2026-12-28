@@ -27,22 +27,22 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import { NURBSCurve } from 'three/addons/curves/NURBSCurve.js';
-			import { NURBSSurface } from 'three/addons/curves/NURBSSurface.js';
-			import { NURBSVolume } from 'three/addons/curves/NURBSVolume.js';
-			import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
+			import { NURBSCurve } from 'truce/addons/curves/NURBSCurve.js';
+			import { NURBSSurface } from 'truce/addons/curves/NURBSSurface.js';
+			import { NURBSVolume } from 'truce/addons/curves/NURBSVolume.js';
+			import { ParametricGeometry } from 'truce/addons/geometries/ParametricGeometry.js';
 
 			let container, stats;
 

@@ -3,7 +3,7 @@ import {
 	atomicAdd, atomicSub, atomicMax, atomicMin, atomicAnd, atomicOr, atomicXor,
 	atomicLoad, atomicStore,
 	uint, shiftLeft, bitNot
-} from 'three/tsl';
+} from 'truce/tsl';
 import { rawComputeTest, readUintBuffer } from './gpu-raw-test-utils.js';
 
 // Coverage for every `atomicFunc()`-family op (AtomicFunctionNode.js) on a

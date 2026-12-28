@@ -3,7 +3,7 @@ import {
 	Float32BufferAttribute,
 	Mesh,
 	warnOnce
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
 // the corners of the card, two triangles: x from -1 to 1, y from 0 to 1. The position node of the atlas places them
 
@@ -36,7 +36,7 @@ const _geometries = new WeakMap();
  * This class is experimental and its interface might change.
  *
  * @augments Mesh
- * @three_import import { Impostor } from 'three/addons/objects/Impostor.js';
+ * @three_import import { Impostor } from 'truce/addons/objects/Impostor.js';
  */
 class Impostor extends Mesh {
 

@@ -12,9 +12,9 @@ import {
 	Vector4,
 	NodeMaterial,
 	warnOnce
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
-import { Fn, float, floor, fract, vec2, vec3, abs, acos, add, mul, clamp, dot, exp, inverseSqrt, max, min, mix, modelViewProjection, nodeObject, normalize, positionWorld, smoothstep, sqrt, sub, vec4, uniform, cameraPosition, time, If, Loop, rtt, uv, log2, varying } from 'three/tsl';
+import { Fn, float, floor, fract, vec2, vec3, abs, acos, add, mul, clamp, dot, exp, inverseSqrt, max, min, mix, modelViewProjection, nodeObject, normalize, positionWorld, smoothstep, sqrt, sub, vec4, uniform, cameraPosition, time, If, Loop, rtt, uv, log2, varying } from 'truce/tsl';
 
 // The cloud noise is baked into a texture of NOISE_SIZE texels that tiles over NOISE_CELLS noise cells.
 const NOISE_SIZE = 512;
@@ -77,7 +77,7 @@ const noise = /*@__PURE__*/ Fn( ( [ p ] ) => {
  * ```
  *
  * @augments Node
- * @three_import import { sky } from 'three/addons/objects/SkyMesh.js';
+ * @three_import import { sky } from 'truce/addons/objects/SkyMesh.js';
  */
 class SkyNode extends Node {
 
@@ -712,7 +712,7 @@ class SkyNode extends Node {
  * ```
  *
  * @augments Mesh
- * @three_import import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
+ * @three_import import { SkyMesh } from 'truce/addons/objects/SkyMesh.js';
  */
 class SkyMesh extends Mesh {
 

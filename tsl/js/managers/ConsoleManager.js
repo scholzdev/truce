@@ -1,4 +1,4 @@
-import { setConsoleFunction, getConsoleFunction } from 'three';
+import { setConsoleFunction, getConsoleFunction } from 'truce';
 
 class ConsoleManager {
 

@@ -3,7 +3,7 @@ import {
 	MeshBasicMaterial,
 	Object3D,
 	SphereGeometry,
-} from 'three';
+} from 'truce';
 
 import { GLTFLoader } from '../loaders/GLTFLoader.js';
 
@@ -256,7 +256,7 @@ function addAssetSceneToControllerModel( controllerModel, scene ) {
  * scene.add( controllerGrip );
  * ```
  *
- * @three_import import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
+ * @three_import import { XRControllerModelFactory } from 'truce/addons/webxr/XRControllerModelFactory.js';
  */
 class XRControllerModelFactory {
 

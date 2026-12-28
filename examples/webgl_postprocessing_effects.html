@@ -20,42 +20,42 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { UltraHDRLoader } from 'three/addons/loaders/UltraHDRLoader.js';
+			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { UltraHDRLoader } from 'truce/addons/loaders/UltraHDRLoader.js';
 
-			import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-			import { AfterimagePass } from 'three/addons/postprocessing/AfterimagePass.js';
-			import { DotScreenPass } from 'three/addons/postprocessing/DotScreenPass.js';
-			import { FilmPass } from 'three/addons/postprocessing/FilmPass.js';
-			import { GlitchPass } from 'three/addons/postprocessing/GlitchPass.js';
-			import { HalftonePass } from 'three/addons/postprocessing/HalftonePass.js';
-			import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+			import { ShaderPass } from 'truce/addons/postprocessing/ShaderPass.js';
+			import { AfterimagePass } from 'truce/addons/postprocessing/AfterimagePass.js';
+			import { DotScreenPass } from 'truce/addons/postprocessing/DotScreenPass.js';
+			import { FilmPass } from 'truce/addons/postprocessing/FilmPass.js';
+			import { GlitchPass } from 'truce/addons/postprocessing/GlitchPass.js';
+			import { HalftonePass } from 'truce/addons/postprocessing/HalftonePass.js';
+			import { UnrealBloomPass } from 'truce/addons/postprocessing/UnrealBloomPass.js';
 
-			import { BleachBypassShader } from 'three/addons/shaders/BleachBypassShader.js';
-			import { BrightnessContrastShader } from 'three/addons/shaders/BrightnessContrastShader.js';
-			import { ColorCorrectionShader } from 'three/addons/shaders/ColorCorrectionShader.js';
-			import { ColorifyShader } from 'three/addons/shaders/ColorifyShader.js';
-			import { HorizontalTiltShiftShader } from 'three/addons/shaders/HorizontalTiltShiftShader.js';
-			import { HueSaturationShader } from 'three/addons/shaders/HueSaturationShader.js';
-			import { KaleidoShader } from 'three/addons/shaders/KaleidoShader.js';
-			import { MirrorShader } from 'three/addons/shaders/MirrorShader.js';
-			import { RGBShiftShader } from 'three/addons/shaders/RGBShiftShader.js';
-			import { SepiaShader } from 'three/addons/shaders/SepiaShader.js';
-			import { TechnicolorShader } from 'three/addons/shaders/TechnicolorShader.js';
-			import { TriangleBlurShader } from 'three/addons/shaders/TriangleBlurShader.js';
-			import { VerticalTiltShiftShader } from 'three/addons/shaders/VerticalTiltShiftShader.js';
-			import { VignetteShader } from 'three/addons/shaders/VignetteShader.js';
+			import { BleachBypassShader } from 'truce/addons/shaders/BleachBypassShader.js';
+			import { BrightnessContrastShader } from 'truce/addons/shaders/BrightnessContrastShader.js';
+			import { ColorCorrectionShader } from 'truce/addons/shaders/ColorCorrectionShader.js';
+			import { ColorifyShader } from 'truce/addons/shaders/ColorifyShader.js';
+			import { HorizontalTiltShiftShader } from 'truce/addons/shaders/HorizontalTiltShiftShader.js';
+			import { HueSaturationShader } from 'truce/addons/shaders/HueSaturationShader.js';
+			import { KaleidoShader } from 'truce/addons/shaders/KaleidoShader.js';
+			import { MirrorShader } from 'truce/addons/shaders/MirrorShader.js';
+			import { RGBShiftShader } from 'truce/addons/shaders/RGBShiftShader.js';
+			import { SepiaShader } from 'truce/addons/shaders/SepiaShader.js';
+			import { TechnicolorShader } from 'truce/addons/shaders/TechnicolorShader.js';
+			import { TriangleBlurShader } from 'truce/addons/shaders/TriangleBlurShader.js';
+			import { VerticalTiltShiftShader } from 'truce/addons/shaders/VerticalTiltShiftShader.js';
+			import { VignetteShader } from 'truce/addons/shaders/VignetteShader.js';
 
 			let camera, scene, renderer, group;
 

@@ -27,23 +27,23 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { densityFogFactor, mix, pass, positionLocal, reference, uniform, vec2 } from 'three/tsl';
-			import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js';
+			import * as THREE from 'truce/webgpu';
+			import { densityFogFactor, mix, pass, positionLocal, reference, uniform, vec2 } from 'truce/tsl';
+			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
 
-			import { FirstPersonControls } from 'three/addons/controls/FirstPersonControls.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { TreeGenerator, createTreeMaterial } from 'three/addons/generators/TreeGenerator.js';
+			import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { TreeGenerator, createTreeMaterial } from 'truce/addons/generators/TreeGenerator.js';
 
 			let camera, scene, renderer, renderPipeline, controls;
 

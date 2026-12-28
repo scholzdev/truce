@@ -1,5 +1,5 @@
 {
-  "name": "three",
+  "name": "truce",
   "version": "0.188.0",
   "description": "Truce, a fork of three.js in which surfaces do not flicker through each other",
   "type": "module",

@@ -51,6 +51,11 @@
 		<script type="importmap">
 			{
 				"imports": {
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/",
+
 					"three": "../build/three.webgpu.js",
 					"three/webgpu": "../build/three.webgpu.js",
 					"three/tsl": "../build/three.tsl.js",
@@ -62,14 +67,14 @@
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { Fn, If, Loop, attributeArray, cos, float, hash, instanceIndex, length, max, select, sin, sqrt, storage, uint, uniform, vec3, vec4 } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { Fn, If, Loop, attributeArray, cos, float, hash, instanceIndex, length, max, select, sin, sqrt, storage, uint, uniform, vec3, vec4 } from 'truce/tsl';
 
 			import { BVHComputeData, rayIntersectionResultStruct, rayStruct, wgslTagFn } from 'three-mesh-bvh/webgpu';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
-			import WebGPU from 'three/addons/capabilities/WebGPU.js';
+			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
 
 			if ( WebGPU.isAvailable() === false ) {
 

@@ -1,4 +1,5 @@
 import UniformNode, { uniform } from '../core/UniformNode.js';
+import { renderGroup } from '../core/UniformGroupNode.js';
 import { uv } from './UV.js';
 import { textureSize } from './TextureSizeNode.js';
 import { colorSpaceToWorking } from '../display/ColorSpaceNode.js';
@@ -398,13 +399,17 @@ class TextureNode extends UniformNode {
 
 		if ( baseNode._flipYUniform === null ) {
 
-			baseNode._flipYUniform = uniform( false ).onObjectUpdate( () => {
+			const isFlipped = () => {
 
 				const texture = baseNode.value;
 
 				return ( texture.image instanceof ImageBitmap && texture.flipY === true ) || texture.isRenderTargetTexture === true || texture.isFramebufferTexture === true || texture.isDepthTexture === true;
 
-			} );
+			};
+
+			// a texture of the render group doesn't need a uniform per object
+
+			baseNode._flipYUniform = baseNode.groupNode === renderGroup ? uniform( false ).setGroup( renderGroup ).onRenderUpdate( isFlipped ) : uniform( false ).onObjectUpdate( isFlipped );
 
 		}
 
@@ -1011,6 +1016,7 @@ class TextureNode extends UniformNode {
 		newNode.gradNode = this.gradNode;
 		newNode.gatherNode = this.gatherNode;
 		newNode.offsetNode = this.offsetNode;
+		newNode.groupNode = this.groupNode;
 
 		return newNode;
 

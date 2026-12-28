@@ -1,5 +1,5 @@
-import { AdditiveBlending, Color, Vector2, PassNode, QuadMesh, NodeMaterial } from 'three/webgpu';
-import { uniform, mrt, texture, unpremultiplyAlpha } from 'three/tsl';
+import { AdditiveBlending, Color, Vector2, PassNode, QuadMesh, NodeMaterial } from 'truce/webgpu';
+import { uniform, mrt, texture, unpremultiplyAlpha } from 'truce/tsl';
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 const _size = /*@__PURE__*/ new Vector2();
@@ -15,7 +15,7 @@ const _clearColor = /*@__PURE__*/ new Color();
  * Reference: {@link https://en.wikipedia.org/wiki/Supersampling}
  *
  * @augments PassNode
- * @three_import import { ssaaPass } from 'three/addons/tsl/display/SSAAPassNode.js';
+ * @three_import import { ssaaPass } from 'truce/addons/tsl/display/SSAAPassNode.js';
  */
 class SSAAPassNode extends PassNode {
 

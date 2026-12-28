@@ -14,7 +14,7 @@
     <script type="importmap">
     {
       "imports": {
-        "three": "../../build/three.module.js"
+        "truce": "../../build/three.module.js"
       }
     }
     </script>
@@ -84,7 +84,7 @@ const renderPipeline = new THREE.RenderPipeline( renderer );
              function from the TSL namespace and use it to create the pass.
             </p>
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
-import { pass } from 'three/tsl';
+import { pass } from 'truce/tsl';
 
 // in your init routine
 
@@ -96,9 +96,9 @@ const scenePass = pass( scene, camera );
             </p>
 
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
-import { pass } from 'three/tsl';
-+  import { dotScreen } from 'three/addons/tsl/display/DotScreenNode.js';
-+  import { rgbShift } from 'three/addons/tsl/display/RGBShiftNode.js';
+import { pass } from 'truce/tsl';
++  import { dotScreen } from 'truce/addons/tsl/display/DotScreenNode.js';
++  import { rgbShift } from 'truce/addons/tsl/display/RGBShiftNode.js';
 
 // in your init routine
 
@@ -125,8 +125,8 @@ renderPipeline.outputNode = rgbShiftPass;
             </p>
 
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
-import { pass, renderOutput } from 'three/tsl';
-import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
+import { pass, renderOutput } from 'truce/tsl';
+import { fxaa } from 'truce/addons/tsl/display/FXAANode.js';
 
 // in your init routine
 
@@ -156,7 +156,7 @@ renderPipeline.outputNode = fxaaPass;
           </p>
 
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
-import { pass, mrt, output, velocity } from 'three/tsl';
+import { pass, mrt, output, velocity } from 'truce/tsl';
 
 // in your init routine
 
@@ -174,7 +174,7 @@ scenePass.setMRT( mrt( {
           </p>
 
 <pre class="prettyprint showlinemods notranslate lang-js" translate="no">
-import { traa } from 'three/addons/tsl/display/TRAANode.js';
+import { traa } from 'truce/addons/tsl/display/TRAANode.js';
 
 // in your init routine
 

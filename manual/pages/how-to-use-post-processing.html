@@ -14,7 +14,7 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "../../build/three.module.js"
+    "truce": "../../build/three.module.js"
   }
 }
 </script>
@@ -46,10 +46,10 @@
           </p>
       
 <pre class="prettyprint notranslate lang-js" translate="no">
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { GlitchPass } from 'three/addons/postprocessing/GlitchPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'truce/addons/postprocessing/RenderPass.js';
+import { GlitchPass } from 'truce/addons/postprocessing/GlitchPass.js';
+import { OutputPass } from 'truce/addons/postprocessing/OutputPass.js';
 </pre>
       
           <p>
@@ -119,8 +119,8 @@ composer.addPass( outputPass );
           </p>
       
 <pre class="prettyprint notranslate lang-js" translate="no">
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { LuminosityShader } from 'three/addons/shaders/LuminosityShader.js';
+import { ShaderPass } from 'truce/addons/postprocessing/ShaderPass.js';
+import { LuminosityShader } from 'truce/addons/shaders/LuminosityShader.js';
 
 // later in your init routine
 

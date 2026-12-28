@@ -1,6 +1,7 @@
-// Usage: node test/truce/speed.js <folder of an unmodified three.js build> [rounds] [part of a scene name]
+// Usage: node test/truce/speed.js <folder of an unmodified three.js build> [rounds] [comma separated parts of scene names without a comma, like equal,vertices]
 // Milliseconds per frame, median. "render" is the time the main thread spends in render(), "frame" the time
-// from one frame to the next without a frame rate limit, which includes the work of the GPU process.
+// from one frame to the next without a frame rate limit, "done" the time per frame until the GPU has finished 30
+// frames. The scenes with 50,000 vertices per mesh and with walls are limited by the GPU, so only their "done" counts.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { loadavg } from 'node:os';
@@ -43,7 +44,7 @@ async function open( variant, run ) {
 
 }
 
-const names = ( await open( 'three,old', ( page ) => page.evaluate( () => window.names ) ) ).filter( ( name ) => name.includes( filter ) );
+const names = ( await open( 'three,old', ( page ) => page.evaluate( () => window.names ) ) ).filter( ( name ) => filter.split( ',' ).some( ( part ) => name.includes( part ) ) );
 
 for ( const name of names ) {
 
@@ -67,6 +68,7 @@ for ( const name of names ) {
 		render: best( results[ label ], 'cpu' ).toFixed( 1 ),
 		'x old': ( best( results[ label ], 'cpu' ) / old ).toFixed( 2 ),
 		frame: best( results[ label ], 'interval' ).toFixed( 1 ),
+		done: best( results[ label ], 'done' ).toFixed( 1 ),
 		draws: results[ label ][ 0 ].draws,
 		triangles: results[ label ][ 0 ].triangles,
 		covered: ( results[ label ][ 0 ].covered * 100 ).toFixed( 2 ) + ' %',

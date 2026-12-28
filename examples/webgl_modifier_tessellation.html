@@ -60,22 +60,22 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
-			import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
-			import { FontLoader } from 'three/addons/loaders/FontLoader.js';
-			import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+			import { TrackballControls } from 'truce/addons/controls/TrackballControls.js';
+			import { TessellateModifier } from 'truce/addons/modifiers/TessellateModifier.js';
+			import { FontLoader } from 'truce/addons/loaders/FontLoader.js';
+			import { TextGeometry } from 'truce/addons/geometries/TextGeometry.js';
 
 			let renderer, scene, camera, stats;
 

@@ -1,5 +1,5 @@
-import { FloatType, HalfFloatType, Matrix4, Node, NodeMaterial, NodeUpdateType, QuadMesh, RendererUtils, RenderTarget, RGFormat, Vector2 } from 'three/webgpu';
-import { Fn, If, Loop, abs, atan, convertToTexture, dot, exp, float, floor, getNormalFromDepth, getViewPosition, isBackgroundDepth, ivec2, length, luminance, max, min, mix, nodeObject, outputStruct, passTexture, pow, projectionDepth, reference, screenCoordinate, sqrt, struct, texture, textureSize, uniform, vec2, vec3, vec4 } from 'three/tsl';
+import { FloatType, HalfFloatType, Matrix4, Node, NodeMaterial, NodeUpdateType, QuadMesh, RendererUtils, RenderTarget, RGFormat, Vector2 } from 'truce/webgpu';
+import { Fn, If, Loop, abs, atan, convertToTexture, dot, exp, float, floor, getNormalFromDepth, getViewPosition, isBackgroundDepth, ivec2, length, luminance, max, min, mix, nodeObject, outputStruct, passTexture, pow, projectionDepth, reference, screenCoordinate, sqrt, struct, texture, textureSize, uniform, vec2, vec3, vec4 } from 'truce/tsl';
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 
@@ -60,7 +60,7 @@ const HIT_DISTANCE_PHI = 8;
  * - {@link https://github.com/NVIDIA-RTX/NRD}
  *
  * @augments Node
- * @three_import import { denoise, temporalDenoise } from 'three/addons/tsl/display/DenoiseNode.js';
+ * @three_import import { denoise, temporalDenoise } from 'truce/addons/tsl/display/DenoiseNode.js';
  */
 class DenoiseNode extends Node {
 

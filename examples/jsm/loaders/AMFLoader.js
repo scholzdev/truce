@@ -8,7 +8,7 @@ import {
 	Mesh,
 	MeshPhongMaterial,
 	SRGBColorSpace
-} from 'three';
+} from 'truce';
 import { unzipSync } from '../libs/fflate.module.js';
 
 /**
@@ -25,7 +25,7 @@ import { unzipSync } from '../libs/fflate.module.js';
  * ```
  *
  * @augments Loader
- * @three_import import { AMFLoader } from 'three/addons/loaders/AMFLoader.js';
+ * @three_import import { AMFLoader } from 'truce/addons/loaders/AMFLoader.js';
  */
 class AMFLoader extends Loader {
 

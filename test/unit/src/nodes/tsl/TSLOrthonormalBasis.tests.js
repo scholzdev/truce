@@ -1,6 +1,6 @@
 import {
 	cross, dot, float, hash, length, normalize, orthonormalBasis, select, sqrt, vec3, vec4
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuFuzzTest, gpuTest } from './gpu-test-utils.js';
 
 // Asserts that tangent, bitangent and normal form a right-handed orthonormal basis.

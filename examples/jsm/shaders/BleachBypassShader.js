@@ -1,7 +1,7 @@
 
 /**
  * @module BleachBypassShader
- * @three_import import { BleachBypassShader } from 'three/addons/shaders/BleachBypassShader.js';
+ * @three_import import { BleachBypassShader } from 'truce/addons/shaders/BleachBypassShader.js';
  */
 
 /**

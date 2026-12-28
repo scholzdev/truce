@@ -7,7 +7,7 @@ import {
 	ShaderLib,
 	ShaderMaterial,
 	UniformsUtils
-} from 'three';
+} from 'truce';
 import { Pass } from './Pass.js';
 
 /**
@@ -21,7 +21,7 @@ import { Pass } from './Pass.js';
  * ```
  *
  * @augments Pass
- * @three_import import { CubeTexturePass } from 'three/addons/postprocessing/CubeTexturePass.js';
+ * @three_import import { CubeTexturePass } from 'truce/addons/postprocessing/CubeTexturePass.js';
  */
 class CubeTexturePass extends Pass {
 

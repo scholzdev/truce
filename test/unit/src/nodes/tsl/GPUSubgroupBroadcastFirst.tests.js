@@ -3,7 +3,7 @@ import {
 	instanceIndex, invocationSubgroupIndex,
 	instancedArray, subgroupBroadcastFirst,
 	uint
-} from 'three/tsl';
+} from 'truce/tsl';
 import { rawComputeTest, readUintBuffer } from './gpu-raw-test-utils.js';
 
 // Regression test for a bug fixed alongside this file: subgroupBroadcastFirst()

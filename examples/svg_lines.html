@@ -24,17 +24,17 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { SVGRenderer } from 'three/addons/renderers/SVGRenderer.js';
+			import { SVGRenderer } from 'truce/addons/renderers/SVGRenderer.js';
 
 			THREE.ColorManagement.enabled = false;
 

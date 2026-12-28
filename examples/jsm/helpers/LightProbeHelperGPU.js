@@ -1,7 +1,7 @@
 import {
 	Mesh,
 	warnOnce
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
 /**
  * This helper no longer renders anything.
@@ -9,7 +9,7 @@ import {
  * @deprecated since r188. Use {@link LightProbeGridHelper} instead.
  * @private
  * @augments Mesh
- * @three_import import { LightProbeHelper } from 'three/addons/helpers/LightProbeHelperGPU.js';
+ * @three_import import { LightProbeHelper } from 'truce/addons/helpers/LightProbeHelperGPU.js';
  */
 class LightProbeHelper extends Mesh {
 

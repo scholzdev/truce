@@ -1,6 +1,6 @@
 /**
  * @module MirrorShader
- * @three_import import { MirrorShader } from 'three/addons/shaders/MirrorShader.js';
+ * @three_import import { MirrorShader } from 'truce/addons/shaders/MirrorShader.js';
  */
 
 /**

@@ -28,29 +28,29 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { sample, pass, mrt, screenUV, normalView, velocity, vec3, vec4, packNormalToRGB, unpackRGBToNormal, colorSpaceToWorking, builtinAOContext } from 'three/tsl';
-			import { ao } from 'three/addons/tsl/display/GTAONode.js';
-			import { ssao } from 'three/addons/tsl/display/SSAONode.js';
-			import { traa } from 'three/addons/tsl/display/TRAANode.js';
+			import * as THREE from 'truce/webgpu';
+			import { sample, pass, mrt, screenUV, normalView, velocity, vec3, vec4, packNormalToRGB, unpackRGBToNormal, colorSpaceToWorking, builtinAOContext } from 'truce/tsl';
+			import { ao } from 'truce/addons/tsl/display/GTAONode.js';
+			import { ssao } from 'truce/addons/tsl/display/SSAONode.js';
+			import { traa } from 'truce/addons/tsl/display/TRAANode.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-			import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { DRACOLoader } from 'truce/addons/loaders/DRACOLoader.js';
+			import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { RoundedBoxGeometry } from 'truce/addons/geometries/RoundedBoxGeometry.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			let camera, scene, renderer, renderPipeline, controls;
 

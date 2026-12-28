@@ -16,7 +16,7 @@ import { renderGroup } from '../core/UniformGroupNode.js';
 import { viewZToLogarithmicDepth, perspectiveDepthToViewZ, orthographicDepthToViewZ, viewZToOrthographicDepth } from '../display/ViewportDepthNode.js';
 import { lightShadowMatrix } from '../accessors/Lights.js';
 import { resetRendererAndSceneState, restoreRendererAndSceneState } from '../../renderers/common/RendererUtils.js';
-import { BasicShadowFilter, PCFShadowFilter, VSMShadowFilter } from './ShadowFilterNode.js';
+import { BasicShadowFilter, PCFShadowFilter, VSMShadowFilter, getShadowTexture } from './ShadowFilterNode.js';
 import { positionLocal } from '../accessors/Position.js';
 import { uniform } from '../core/UniformNode.js';
 import { equirectDirection } from '../utils/EquirectUV.js';
@@ -513,20 +513,12 @@ class ShadowNode extends ShadowBaseNode {
 
 		if ( renderer.shadowMap.transmitted === true ) {
 
-			if ( shadowMap.texture.isCubeTexture ) {
+			// cube shadow maps (point lights) use vec3 coordinates
+			shadowColor = getShadowTexture( shadowMap.texture ).sample( shadowMap.texture.isCubeTexture ? shadowCoord.xyz : shadowCoord );
 
-				// For cube shadow maps (point lights), use cubeTexture with vec3 coordinates
-				shadowColor = cubeTexture( shadowMap.texture, shadowCoord.xyz );
+			if ( shadowMap.texture.isCubeTexture !== true && depthTexture.isArrayTexture ) {
 
-			} else {
-
-				shadowColor = texture( shadowMap.texture, shadowCoord );
-
-				if ( depthTexture.isArrayTexture ) {
-
-					shadowColor = shadowColor.depth( this.depthLayer );
-
-				}
+				shadowColor = shadowColor.depth( this.depthLayer );
 
 			}
 

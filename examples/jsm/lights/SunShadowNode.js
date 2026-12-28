@@ -9,8 +9,8 @@ import {
 	ShadowNode,
 	Vector2,
 	VSMShadowMap
-} from 'three/webgpu';
-import { Fn, If, float, mix, normalWorld, positionView, reference, renderGroup, shadowPositionWorld, smoothstep, texture, uniform, vec4 } from 'three/tsl';
+} from 'truce/webgpu';
+import { Fn, If, float, mix, normalWorld, positionView, reference, renderGroup, shadowPositionWorld, smoothstep, texture, uniform, vec4 } from 'truce/tsl';
 
 let _vsmWarned = false;
 
@@ -22,7 +22,7 @@ let _vsmWarned = false;
  * cascades back to front, blending across the fade bands between them.
  *
  * @augments ShadowNode
- * @three_import import { sunShadow } from 'three/addons/lights/SunShadowNode.js';
+ * @three_import import { sunShadow } from 'truce/addons/lights/SunShadowNode.js';
  */
 class SunShadowNode extends ShadowNode {
 
@@ -107,10 +107,6 @@ class SunShadowNode extends ShadowNode {
 	 * @return {Node<float>} The shadow value node.
 	 */
 	_setupCascades( builder, filterFn ) {
-
-		// Full node updates refresh resized atlas bindings, even for stationary objects.
-
-		builder.observer.hasNode = true;
 
 		const { shadow, shadowMap } = this;
 		const depthTexture = shadowMap.depthTexture;

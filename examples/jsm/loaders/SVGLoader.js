@@ -19,7 +19,7 @@ import {
 	SRGBColorSpace,
 	Vector2,
 	Vector3
-} from 'three';
+} from 'truce';
 
 const COLOR_SPACE_SVG = SRGBColorSpace;
 
@@ -62,7 +62,7 @@ const COLOR_SPACE_SVG = SRGBColorSpace;
  * ```
  *
  * @augments Loader
- * @three_import import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+ * @three_import import { SVGLoader } from 'truce/addons/loaders/SVGLoader.js';
  */
 class SVGLoader extends Loader {
 

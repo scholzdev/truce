@@ -1,8 +1,11 @@
 import Node from '../core/Node.js';
+import { uniform } from '../core/UniformNode.js';
+import { renderGroup } from '../core/UniformGroupNode.js';
 import { EPSILON, float, Fn, log, log2, nodeImmutable, nodeProxy } from '../tsl/TSLBase.js';
-import { cameraNear, cameraFar } from '../accessors/Camera.js';
+import { cameraNear, cameraFar, cameraProjectionMatrix } from '../accessors/Camera.js';
 import { positionView } from '../accessors/Position.js';
 import { viewportDepthTexture } from './ViewportDepthTextureNode.js';
+import { warnOnce } from '../../utils.js';
 
 /**
  * This node offers a collection of features in context of the depth logic in the fragment shader.
@@ -140,7 +143,8 @@ export default ViewportDepthNode;
 // NOTE: viewZ, the z-coordinate in camera space, is negative for points in front of the camera
 
 /**
- * TSL function for converting a viewZ value to an orthographic depth value.
+ * TSL function for converting a viewZ value to an orthographic depth value. It goes from `0` at the near plane
+ * to `1` at the far plane, a reversed depth buffer holds {@link viewZToReversedOrthographicDepth}.
  *
  * @tsl
  * @function
@@ -164,11 +168,12 @@ export const viewZToOrthographicDepth = ( viewZ, near, far ) => viewZ.add( near 
 export const viewZToReversedOrthographicDepth = ( viewZ, near, far ) => viewZ.add( far ).div( far.sub( near ) );
 
 /**
- * TSL function for converting an orthographic depth value to a viewZ value.
+ * TSL function for converting an orthographic depth value to a viewZ value, which is negative in front
+ * of the camera. Use {@link viewDepth} for the distance in metres.
  *
  * @tsl
  * @function
- * @param {Node<float>} depth - The orthographic depth.
+ * @param {Node<float>} depth - The orthographic depth as in the depth buffer, so `1` at the near plane if it is reversed.
  * @param {Node<float>} near - The camera's near value.
  * @param {Node<float>} far - The camera's far value.
  * @returns {Node<float>}
@@ -188,7 +193,8 @@ export const orthographicDepthToViewZ = /*@__PURE__*/ Fn( ( [ depth, near, far ]
 } );
 
 /**
- * TSL function for converting a viewZ value to a perspective depth value.
+ * TSL function for converting a viewZ value to a perspective depth value. It goes from `0` at the near plane
+ * to `1` at the far plane, a reversed depth buffer holds {@link viewZToReversedPerspectiveDepth}.
  *
  * Note: {link https://twitter.com/gonnavis/status/1377183786949959682}.
  *
@@ -214,11 +220,12 @@ export const viewZToPerspectiveDepth = ( viewZ, near, far ) => near.add( viewZ )
 export const viewZToReversedPerspectiveDepth = ( viewZ, near, far ) => near.mul( viewZ.add( far ) ).div( viewZ.mul( near.sub( far ) ) );
 
 /**
- * TSL function for converting a perspective depth value to a viewZ value.
+ * TSL function for converting a perspective depth value to a viewZ value, which is negative in front
+ * of the camera. Use {@link viewDepth} for the distance in metres.
  *
  * @tsl
  * @function
- * @param {Node<float>} depth - The perspective depth.
+ * @param {Node<float>} depth - The perspective depth as in the depth buffer, so `1` at the near plane if it is reversed. It must not be logarithmic.
  * @param {Node<float>} near - The camera's near value.
  * @param {Node<float>} far - The camera's far value.
  * @returns {Node<float>}
@@ -327,13 +334,14 @@ export const projectionDepth = /*@__PURE__*/ Fn( ( [ depth, near, far ], builder
 } );
 
 /**
- * TSL function for converting a depth value to a viewZ value.
+ * TSL function for converting a depth value to a viewZ value, which is negative in front of the camera.
  *
- * It supports perspective and orthographic cameras and any depth buffer type.
+ * It supports perspective and orthographic cameras and any depth buffer type. {@link viewDepth} does the
+ * same without `near`, `far` and `camera`, and returns the distance in metres.
  *
  * @tsl
  * @function
- * @param {Node<float>} depth - The depth value.
+ * @param {Node<float>} depth - The depth value as in the depth buffer.
  * @param {Node<float>} near - The camera's near value.
  * @param {Node<float>} far - The camera's far value.
  * @param {Camera} camera - The camera that produced the depth value.
@@ -370,6 +378,12 @@ const depthBase = /*@__PURE__*/ nodeProxy( ViewportDepthNode, ViewportDepthNode.
 /**
  * TSL object that represents the depth value for the current fragment.
  *
+ * It always goes from `0` at the near plane to `1` at the far plane. This is not the value in the depth
+ * buffer, which is reversed (`1` to `0`) or logarithmic, so do not compare it with a depth texture and do not
+ * convert it with {@link linearDepth} or {@link depthToViewZ}. Use {@link viewDepth} for the distance in metres.
+ *
+ * A value that is assigned to it, or to the `depthNode` of a material, goes to the depth buffer as it is.
+ *
  * @tsl
  * @type {ViewportDepthNode}
  */
@@ -378,6 +392,9 @@ export const depth = /*@__PURE__*/ nodeImmutable( ViewportDepthNode, ViewportDep
 /**
  * TSL function for converting a depth buffer value to linear depth in the `[0, 1]` range (near to far).
  * Perspective, orthographic and logarithmic depth are handled according to the camera and renderer.
+ *
+ * The camera is the one that renders the material. This is wrong for the depth of a pass in post-processing,
+ * use {@link PassNode#getLinearDepthNode} there. Use {@link viewDepth} for the distance in metres.
  *
  * @tsl
  * @function
@@ -389,7 +406,8 @@ export const linearDepth = /*@__PURE__*/ nodeProxy( ViewportDepthNode, ViewportD
 /**
  * TSL object that represents the linear (orthographic) depth stored in the viewport depth texture
  * at the current fragment's screen position, i.e. the depth of the geometry behind the fragment.
- * Use `linearDepth()` for the depth of the current fragment itself.
+ * Use `linearDepth()` for the depth of the current fragment itself, and `viewDepth( viewportDepthTexture() )`
+ * for the distance in metres instead of the `[0, 1]` range.
  *
  * @tsl
  * @type {ViewportDepthNode}
@@ -397,3 +415,120 @@ export const linearDepth = /*@__PURE__*/ nodeProxy( ViewportDepthNode, ViewportD
 export const viewportLinearDepth = /*@__PURE__*/ linearDepth( viewportDepthTexture() );
 
 depth.assign = ( value ) => depthBase( value );
+
+// The camera whose projection matrix has drawn a depth, the first one of an array camera.
+const getDrawCamera = ( camera ) => camera.isArrayCamera === true && camera.cameras.length > 0 ? camera.cameras[ 0 ] : camera;
+
+/**
+ * Returns the distance that the projection matrix of the current camera has turned into the given depth.
+ * `near` and `far` are not enough for it: each sub camera of an array camera can have its own, and the camera
+ * of a mirror has a tilted near plane.
+ *
+ * @private
+ * @param {Node<float>} value - The depth buffer value.
+ * @param {Camera} camera - The camera that has drawn the depth.
+ * @param {NodeBuilder} builder - The current node builder.
+ * @return {Node<float>} The distance.
+ */
+function invertProjection( value, camera, builder ) {
+
+	const x = cameraProjectionMatrix.element( 0 );
+	const y = cameraProjectionMatrix.element( 1 );
+	const z = cameraProjectionMatrix.element( 2 );
+	const w = cameraProjectionMatrix.element( 3 );
+
+	if ( builder.renderer.reversedDepthBuffer !== true ) value = value.mul( 2 ).sub( 1 );
+
+	// with a tilted near plane, the depth also depends on the place on the screen. a function with a layout does not know it
+
+	if ( builder.currentFunctionNode === null ) {
+
+		const ray = camera.isOrthographicCamera === true ? positionView.xy : positionView.xy.div( positionView.z.negate() );
+
+		value = value.sub( x.z.mul( ray.x ) ).sub( y.z.mul( ray.y ) );
+
+	}
+
+	return w.z.sub( value.mul( w.w ) ).div( z.z.sub( value.mul( z.w ) ) );
+
+}
+
+/**
+ * TSL function for the distance in metres (world units): how far something is away from the camera
+ * along its view direction. It is positive in front of the camera, the same value as
+ * `positionView.z.negate()`, for every camera and every kind of depth buffer.
+ *
+ * ```js
+ * viewDepth(); // the surface that is drawn
+ * viewDepth( viewportDepthTexture() ); // the scene behind a transparent object
+ * scenePass.getViewDepthNode(); // the scene of a pass, for post-processing
+ * viewDepth( texture( renderTarget.depthTexture ), otherCamera ); // a scene that another camera has drawn
+ * ```
+ *
+ * Where nothing was drawn, a depth buffer returns the `far` value of the camera. It also contains the shift of
+ * {@link Object3D#zLayer}, which is 0.028 % of the distance per layer. In post-processing, all sub cameras
+ * of an array camera need the same `near` and `far`.
+ *
+ * @tsl
+ * @function
+ * @param {?Node<float>} [value=null] - The depth buffer value. If `null` is provided, the distance of the current fragment is returned.
+ * @param {?Camera} [camera=null] - The camera that has drawn the depth. By default, the camera of the pass if the value is the depth of a pass, otherwise the current camera.
+ * @return {Node<float>} The distance.
+ */
+export const viewDepth = /*@__PURE__*/ Fn( ( [ value = null, camera = null ], builder ) => {
+
+	// a swizzle, a conversion or a variable can be around the node with the depth
+
+	let source = value;
+
+	while ( source && source !== depth && source.isPassTextureNode !== true ) source = source.node;
+
+	// a full-screen quad has a camera of its own, so the texture of a pass knows which camera has drawn it
+
+	const passNode = camera === null && source?.isPassTextureNode === true ? source.passNode : null;
+	const isCurrentCamera = camera === null && passNode === null;
+
+	if ( isCurrentCamera && ( builder.camera === null || builder.object.isQuadMesh === true ) ) {
+
+		warnOnce( 'TSL: "viewDepth()" has no camera in a full-screen pass or a compute shader. Use "getViewDepthNode()" of the scene pass or "viewDepth( depth, camera )".' );
+
+	}
+
+	if ( value === null || source === depth ) return positionView.z.negate();
+
+	//
+
+	const { reversedDepthBuffer, logarithmicDepthBuffer } = builder.renderer;
+
+	const getCamera = () => passNode !== null ? passNode.camera : camera;
+	const drawCamera = getDrawCamera( getCamera() || builder.camera );
+	const isLogarithmic = logarithmicDepthBuffer === true && drawCamera.isOrthographicCamera !== true;
+
+	let near = cameraNear;
+	let far = cameraFar;
+
+	if ( isCurrentCamera === false ) {
+
+		// an array camera draws a logarithmic depth with its own near and far, otherwise the sub cameras have them
+
+		const getRange = () => isLogarithmic ? getCamera() : getDrawCamera( getCamera() );
+
+		near = uniform( 0 ).setGroup( renderGroup ).onRenderUpdate( () => getRange().near );
+		far = uniform( 0 ).setGroup( renderGroup ).onRenderUpdate( () => getRange().far );
+
+	}
+
+	value = float( value );
+
+	const isProjected = isCurrentCamera && isLogarithmic === false;
+	const distance = isProjected ? invertProjection( value, drawCamera, builder ) : depthToViewZ( value, near, far, drawCamera ).negate();
+
+	// the projection of a sub camera returns its own far where nothing was drawn, but the one of a mirror does not
+
+	if ( isProjected && drawCamera !== builder.camera ) return distance;
+
+	const isBackground = reversedDepthBuffer === true ? value.lessThanEqual( 0 ) : value.greaterThanEqual( 1 );
+
+	return isBackground.select( far, distance );
+
+} );

@@ -1,5 +1,5 @@
-import { StorageBufferAttribute } from 'three/webgpu';
-import { Fn, If, invocationLocalIndex, countTrailingZeros, Loop, workgroupArray, subgroupSize, workgroupBarrier, workgroupId, uint, select, invocationSubgroupIndex, dot, uvec4, vec4, float, subgroupAdd, array, subgroupShuffle, subgroupInclusiveAdd, subgroupBroadcast, subgroupIndex, storage, int, ivec4 } from 'three/tsl';
+import { StorageBufferAttribute } from 'truce/webgpu';
+import { Fn, If, invocationLocalIndex, countTrailingZeros, Loop, workgroupArray, subgroupSize, workgroupBarrier, workgroupId, uint, select, invocationSubgroupIndex, dot, uvec4, vec4, float, subgroupAdd, array, subgroupShuffle, subgroupInclusiveAdd, subgroupBroadcast, subgroupIndex, storage, int, ivec4 } from 'truce/tsl';
 
 const divRoundUp = ( size, part_size ) => {
 

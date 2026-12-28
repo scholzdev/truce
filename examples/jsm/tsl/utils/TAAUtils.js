@@ -1,4 +1,4 @@
-import { add, float, Fn, If, luminance, max, struct, vec2, vec4, projectionDepth } from 'three/tsl';
+import { add, float, Fn, If, luminance, max, struct, vec2, vec4, projectionDepth } from 'truce/tsl';
 
 /**
  * Optimized version of AABB clipping.

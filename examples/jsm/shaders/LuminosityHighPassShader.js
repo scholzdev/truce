@@ -1,10 +1,10 @@
 import {
 	Color
-} from 'three';
+} from 'truce';
 
 /**
  * @module LuminosityHighPassShader
- * @three_import import { LuminosityHighPassShader } from 'three/addons/shaders/LuminosityHighPassShader.js';
+ * @three_import import { LuminosityHighPassShader } from 'truce/addons/shaders/LuminosityHighPassShader.js';
  */
 
 /**

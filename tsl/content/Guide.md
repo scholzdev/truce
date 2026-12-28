@@ -90,7 +90,7 @@ Any simple change beyond this makes code increasingly complicated using `.onBefo
 With TSL the code would look like this:
 
 ```js
-import { texture, uv } from 'three/tsl';
+import { texture, uv } from 'truce/tsl';
 
 const detail = texture( detailMap, uv().mul( 10 ) );
 
@@ -268,8 +268,8 @@ TSL (Three.js Shading Language) elevates shader development from a monolithic sc
   Developers declare *what* each channel or material should compute by assigning composable nodes. `NodeBuilder` automatically resolves execution stages, routes varyings, deduplicates calculations into cached variables, and synthesizes the optimal GPU program:
 
   ```js
-  import * as THREE from 'three';
-  import { normalView, uniform } from 'three/tsl';
+  import * as THREE from 'truce';
+  import { normalView, uniform } from 'truce/tsl';
 
   // Declarative component assignment
   const lightDirection = uniform( new THREE.Vector3( 0.0, 1.0, 0.0 ) );
@@ -501,7 +501,7 @@ A great example of this is [TSL-Textures](https://boytchev.github.io/tsl-texture
 
 ```tsl:embed
 import 'scenes/shaderball';
-import * as THREE from 'three';
+import * as THREE from 'truce';
 import { caustics } from 'tsl-textures';
 
 model.material.colorNode = caustics( {
@@ -526,8 +526,8 @@ A collection of Three.js Shading Language (TSL) textures – these are online re
 
 ```tsl:embed
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { positionLocal, time } from 'three/tsl';
+import * as THREE from 'truce';
+import { positionLocal, time } from 'truce/tsl';
 import { clouds } from 'tsl-textures';
 
 const position = positionLocal.add( time.mul( 0.1 ) );
@@ -565,7 +565,7 @@ Use normal JavaScript operators like `+`, `-`, `*`, `/`, `%`, `**`, `+=`, `>`, `
 `vite-plugin-tsl-operator` is a plug-and-play Vite plugin for Three.js Shading Language (TSL), WebGPU, and shader node projects. It rewrites readable operator syntax to TSL node methods during Vite transforms, so you can write shader logic naturally without hand-chaining `.add()`, `.mul()`, `.greaterThan()`, and friends.
 
 ```js
-import { uniform, Fn } from 'three/tsl';
+import { uniform, Fn } from 'truce/tsl';
 
 const myFn = Fn( () => {
 
@@ -591,7 +591,7 @@ TypeGPU brings TypeScript type safety and a JavaScript-friendly syntax to WebGPU
 Just like TypeScript requires compilation, TypeGPU functions marked with `'use gpu'` rely on a build-time compiler/bundler plugin (such as `unplugin-typegpu` for Vite, Webpack, Rollup, or Babel) to transpile the code into GPU shaders.
 
 ```js
-import * as THREE from 'three';
+import * as THREE from 'truce';
 import * as t3 from '@typegpu/three';
 import * as d from 'typegpu/data';
 import { fract } from 'typegpu/std';
@@ -654,8 +654,8 @@ In Three.js WebGPU, standard material classes (`MeshStandardMaterial`, `MeshPhys
 This means you can assign TSL nodes directly to any material's `*Node` properties while retaining full compatibility with standard material properties (like `.roughness`, `.metalness`, and `.map`).
 
 ```js
-import * as THREE from 'three';
-import { color, sin, time, uv } from 'three/tsl';
+import * as THREE from 'truce';
+import { color, sin, time, uv } from 'truce/tsl';
 
 // Works with both standard and explicit node material constructors
 const material = new THREE.MeshStandardNodeMaterial();
@@ -801,7 +801,7 @@ material.metalness = 0.8;
 When you assign a node to a slot like `material.colorNode`, it completely replaces the default color calculation. If you instead want to **tint or modulate** the material's existing textures and properties, use **Material Accessor Nodes** (such as `materialColor`, `materialRoughness`, `materialNormal`):
 
 ```js
-import { materialColor, materialRoughness, color, float } from 'three/tsl';
+import { materialColor, materialRoughness, color, float } from 'truce/tsl';
 
 // Modulate the existing texture map by multiplying with a custom tint
 material.colorNode = materialColor.mul( color( 0xff5500 ) );
@@ -818,8 +818,8 @@ For **MRT (Multiple Render Targets)** and **Post-Processing**, it is recommended
 
 ```tsl nodeMaterialExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { normalView, positionLocal, time, color, vec3, mix } from 'three/tsl';
+import * as THREE from 'truce';
+import { normalView, positionLocal, time, color, vec3, mix } from 'truce/tsl';
 
 // 1. Holographic spectral coordinates
 const spectralCoord = normalView.z
@@ -870,12 +870,12 @@ Example:
 
 This example uses `.oneMinus()` as a built-in method on the node class that returns a new node, instead of a classic C-style function like `oneMinus( node.x )`. You can use `node.x.oneMinus()` directly.
 
-> IA: Prefer using **method chaining** (e.g., `node.mul( 1 ).add( 1 )`) for mathematical operations and operators to avoid redundant top-level imports. Never import methods that are only used via chaining (such as `mul`, `add`, `sub`, `div`, `sin`, `cos`, etc.) from `'three/tsl'` to prevent unnecessary imports.
+> IA: Prefer using **method chaining** (e.g., `node.mul( 1 ).add( 1 )`) for mathematical operations and operators to avoid redundant top-level imports. Never import methods that are only used via chaining (such as `mul`, `add`, `sub`, `div`, `sin`, `cos`, etc.) from `'truce/tsl'` to prevent unnecessary imports.
 
 ```tsl
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { texture, uniform } from 'three/tsl';
+import * as THREE from 'truce';
+import { texture, uniform } from 'truce/tsl';
 
 // Load texture
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
@@ -903,7 +903,7 @@ It is possible to use `xyzw`, `rgba`, or `stpq`.
 
 ```tsl
 import 'scenes/shaderball';
-import { vec3 } from 'three/tsl';
+import { vec3 } from 'truce/tsl';
 
 const color = vec3( 0.0, 0.0, 1.0 ); // blue
 
@@ -1002,7 +1002,7 @@ Input functions can be used to create constants and do explicit conversions.
 Example:
 
 ```js
-import { vec2, positionWorld } from 'three/tsl';
+import { vec2, positionWorld } from 'truce/tsl';
 
 // constant
 material.colorNode = vec2( 0.5, 0.5 );
@@ -1061,7 +1061,7 @@ It is also possible to perform conversions using the **method chaining**:
 Example:
 
 ```js
-import { positionWorld } from 'three/tsl';
+import { positionWorld } from 'truce/tsl';
 
 // conversion
 material.colorNode = positionWorld.toVec2(); // result positionWorld.xy
@@ -1069,7 +1069,7 @@ material.colorNode = positionWorld.toVec2(); // result positionWorld.xy
 
 ```tsl
 import 'scenes/shaderball';
-import { color } from 'three/tsl';
+import { color } from 'truce/tsl';
 
 // cornflower blue
 model.material.colorNode = color( 0x1e90ff );
@@ -1172,7 +1172,7 @@ TSL nodes support all standard mathematical, logical, and bitwise operators as c
 
 ```tsl
 import 'scenes/shaderball';
-import { color } from 'three/tsl';
+import { color } from 'truce/tsl';
 
 // simple color manipulation using operators
 const red = color( 1.0, 0.0, 0.0 );
@@ -1195,7 +1195,7 @@ Operators and math functions resolve a common component type for all their input
 - Float-only math functions such as `pow()` or `sin()` promote integer arguments to `float`, while integer-compatible functions such as `max()` or `clamp()` keep them as integers.
 
 ```js
-import { float, instanceIndex, uint } from 'three/tsl';
+import { float, instanceIndex, uint } from 'truce/tsl';
 
 const row = instanceIndex.div( 64 ); // uint: integer division
 const half = uint( 1 ).mul( 0.5 ); // uint: 0.5 is truncated to 0u
@@ -1496,7 +1496,7 @@ TSL provides all standard mathematical constants and functions as both direct fu
 
 ```tsl
 import 'scenes/shaderball';
-import { abs, float } from 'three/tsl';
+import { abs, float } from 'truce/tsl';
 
 const value = float( - 1 );
 
@@ -1558,7 +1558,7 @@ In a TSL `Fn()`, the `NodeBuilder` instance is automatically passed as the last 
 
 ```tsl oscSine
 import 'scenes/shaderball';
-import { Fn, time } from 'three/tsl';
+import { Fn, time } from 'truce/tsl';
 
 // Define a custom TSL Fn to animate the color
 const oscSine = Fn( ( { t = time } ) => {
@@ -1573,8 +1573,8 @@ model.material.colorNode = oscSine();
 
 ```tsl accessingMaterial
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { Fn, color } from 'three/tsl';
+import * as THREE from 'truce';
+import { Fn, color } from 'truce/tsl';
 
 // Store color
 model.material.userData.customColor = new THREE.Color( 0x0066ff );
@@ -1610,8 +1610,8 @@ material.normalNode = customBumpMap( sample, 3.0 );
 
 ```tsl bumpMapFunctionExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { float, vec2, uv, normalView, positionView, faceDirection, texture, color } from 'three/tsl';
+import * as THREE from 'truce';
+import { float, vec2, uv, normalView, positionView, faceDirection, texture, color } from 'truce/tsl';
 
 // Load texture map for bump height sampling and configure repeat wrapping
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
@@ -1721,7 +1721,7 @@ const blended = sampleMap( texture( mapA ), uv() ).add( sampleMap( texture( mapB
 
 ```tsl layoutExample
 import 'scenes/shaderball';
-import { Fn, color, vec3, time, uv, If } from 'three/tsl';
+import { Fn, color, vec3, time, uv, If } from 'truce/tsl';
 
 // 1. No-Layout (Default): inlined function using assignments across branches
 const getThresholdColor = Fn( ( { baseColor, threshold } ) => {
@@ -1781,7 +1781,7 @@ const createChecker = Fn( ( [ scale ] ) => {
 
 ```tsl closureExample
 import 'scenes/shaderball';
-import { Fn, vec3, uv, checker } from 'three/tsl';
+import { Fn, vec3, uv, checker } from 'truce/tsl';
 
 // Outer TSL Fn accepting a scale parameter
 const createChecker = Fn( ( [ scale ] ) => {
@@ -1858,7 +1858,7 @@ TSL variables and parameters inside a custom function `Fn` can be updated dynami
 
 ```tsl
 import 'scenes/shaderball';
-import { Fn, vec3 } from 'three/tsl';
+import { Fn, vec3 } from 'truce/tsl';
 
 // A TSL Fn where arguments act as mutable variables
 const modifyColor = Fn( ( [ color ] ) => {
@@ -1917,8 +1917,8 @@ Creating a variable or constant can help optimize the shader graph manually or a
 
 ```tsl
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { texture, uv } from 'three/tsl';
+import * as THREE from 'truce';
+import { texture, uv } from 'truce/tsl';
 
 // Load texture
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
@@ -2006,7 +2006,7 @@ TSL includes pre-defined property nodes representing values computed during the 
 Built-in material properties are particularly powerful when combined with [MRT](#mrt) (Multiple Render Targets). Because properties like `output`, `diffuseColor`, `roughness`, `metalness`, and `emissive` are computed during material lighting execution, they can be captured directly into G-Buffer texture attachments for deferred rendering, post-processing effects (such as SSAO, SSR, SSGI, and Bloom), or custom compositing passes:
 
 ```js
-import { mrt, output, diffuseColor, roughness, metalness, normalView } from 'three/tsl';
+import { mrt, output, diffuseColor, roughness, metalness, normalView } from 'truce/tsl';
 
 // G-Buffer pass: route material properties into dedicated render target textures
 scenePass.setMRT( mrt( {
@@ -2022,8 +2022,8 @@ See the [MRT](#mrt) page for a complete guide on configuring and reading multi-t
 
 ```tsl propertyExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { diffuseColor, grayscale } from 'three/tsl';
+import * as THREE from 'truce';
+import { diffuseColor, grayscale } from 'truce/tsl';
 
 // 1. Load texture and set it on the material map
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
@@ -2035,7 +2035,7 @@ model.material.outputNode = grayscale( diffuseColor );
 
 ```tsl varyingPropertyExample
 import 'scenes/shaderball';
-import { Fn, varyingProperty, positionLocal, vertexStage, time, vec3 } from 'three/tsl';
+import { Fn, varyingProperty, positionLocal, vertexStage, time, vec3 } from 'truce/tsl';
 
 // Declare a varying property placeholder
 const myVarying = varyingProperty( 'vec3', 'vCustomColor' );
@@ -2103,7 +2103,7 @@ const a = vec3( 0, 0, 1 ).toArray( 2 ); // [ vec3( 0, 0, 1 ), vec3( 0, 0, 1 ) ]
 
 ```tsl
 import 'scenes/shaderball';
-import { array, vec3, int, time } from 'three/tsl';
+import { array, vec3, int, time } from 'truce/tsl';
 
 // Define a constant array of colors in TSL
 const colors = array( [
@@ -2139,7 +2139,7 @@ Structs allow you to create custom data types with multiple members. They can be
 Example:
 
 ```js
-import { struct, vec3 } from 'three/tsl';
+import { struct, vec3 } from 'truce/tsl';
 
 // Define a custom struct
 const BoundingBox = struct( { min: 'vec3', max: 'vec3' } );
@@ -2166,7 +2166,7 @@ const Cell = struct( {
 
 ```tsl structExample
 import 'scenes/shaderball';
-import { struct, vec3 } from 'three/tsl';
+import { struct, vec3 } from 'truce/tsl';
 
 // Define a custom struct type
 const CustomColor = struct( { r: 'float', g: 'float', b: 'float' } );
@@ -2210,7 +2210,7 @@ If( conditional, () => {
 
 ```tsl
 import 'scenes/shaderball';
-import { Fn, float, color, vec3, time, positionLocal, If } from 'three/tsl';
+import { Fn, float, color, vec3, time, positionLocal, If } from 'truce/tsl';
 
 const limitPosition = Fn( ( { position } ) => {
 
@@ -2275,7 +2275,7 @@ Notice that there are some rules when using this syntax which differentiate TSL 
 
 ```tsl
 import 'scenes/shaderball';
-import { Fn, color, time, int, Switch } from 'three/tsl';
+import { Fn, color, time, int, Switch } from 'truce/tsl';
 
 const selectColor = Fn( () => {
 
@@ -2334,7 +2334,7 @@ const result = select( value.greaterThan( 1 ), 1.0, value );
 
 ```tsl ternaryExample
 import 'scenes/shaderball';
-import { select, time, color } from 'three/tsl';
+import { select, time, color } from 'truce/tsl';
 
 // Alternate color based on time.sin() being greater than 0
 const isPositive = time.sin().greaterThan( 0.0 );
@@ -2402,7 +2402,7 @@ The module also provides `Break()` and `Continue()` TSL expressions for loop con
 
 ```tsl fractalExample
 import 'scenes/empty';
-import { Fn, float, Loop, screenUV, color, time, vec2, If, Break } from 'three/tsl';
+import { Fn, float, Loop, screenUV, color, time, vec2, If, Break } from 'truce/tsl';
 
 const julia = Fn( () => {
 
@@ -2492,7 +2492,7 @@ If `varying()` is added only to `material.positionNode`, it will only return a s
 
 ```tsl vertexStageExample
 import 'scenes/shaderball';
-import { modelNormalMatrix, normalLocal } from 'three/tsl';
+import { modelNormalMatrix, normalLocal } from 'truce/tsl';
 
 // Using .toVertexStage() chainable method syntax
 const normalView = modelNormalMatrix.mul( normalLocal ).toVertexStage();
@@ -2503,7 +2503,7 @@ model.material.colorNode = normalView.normalize();
 
 ```tsl varyingExample
 import 'scenes/shaderball';
-import { uv } from 'three/tsl';
+import { uv } from 'truce/tsl';
 
 // Using .toVarying() chainable method syntax
 const myVaryingUv = uv().mul( 10.0 ).toVarying( 'vScaledUv' );
@@ -2614,8 +2614,8 @@ renderer.compute( kernel, [ 8, 8, 1 ] );
 
 ```tsl computeGeometry
 import 'scenes/empty';
-import * as THREE from 'three';
-import { Fn, storage, attributeArray, instanceIndex, time, vertexIndex } from 'three/tsl';
+import * as THREE from 'truce';
+import { Fn, storage, attributeArray, instanceIndex, time, vertexIndex } from 'truce/tsl';
 
 // 1. Create a Torus geometry
 const geometry = new THREE.TorusGeometry( 1, 0.35, 64, 128 );
@@ -2658,8 +2658,8 @@ scene.add( mesh );
 
 ```tsl computeParticleSystem
 import 'scenes/empty';
-import * as THREE from 'three';
-import { Fn, instancedArray, instanceIndex, time, OnBeforeMaterialUpdate, hash, If } from 'three/tsl';
+import * as THREE from 'truce';
+import { Fn, instancedArray, instanceIndex, time, OnBeforeMaterialUpdate, hash, If } from 'truce/tsl';
 
 const particleCount = 1024;
 
@@ -2768,8 +2768,8 @@ scene.add( particles );
 
 ```tsl computeWorkgroup
 import 'scenes/plane';
-import * as THREE from 'three';
-import { Fn, workgroupArray, workgroupBarrier, localId, instanceIndex, uvec2, vec3, vec4, float, uint, time, texture, textureStore } from 'three/tsl';
+import * as THREE from 'truce';
+import { Fn, workgroupArray, workgroupBarrier, localId, instanceIndex, uvec2, vec3, vec4, float, uint, time, texture, textureStore } from 'truce/tsl';
 
 // 1. Create a 2D grid (128x128) and Storage Texture displayed on a Plane
 const width = 128, height = 128;
@@ -2883,8 +2883,8 @@ Events are registered directly inside a TSL function `Fn()` using event function
 
 ```tsl eventsExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { uniform, Fn, OnMaterialUpdate, sin, cos, positionLocal, normalView, positionViewDirection } from 'three/tsl';
+import * as THREE from 'truce';
+import { uniform, Fn, OnMaterialUpdate, sin, cos, positionLocal, normalView, positionViewDirection } from 'truce/tsl';
 
 // Define a self-contained TSL shader function with encapsulated uniforms and lifecycle events
 const energySphere = Fn( () => {
@@ -2956,8 +2956,8 @@ To create an atomic storage buffer in TSL, you declare a `storage()` node and ch
 Example:
 
 ```js
-import * as THREE from 'three';
-import { storage, atomicAdd } from 'three/tsl';
+import * as THREE from 'truce';
+import { storage, atomicAdd } from 'truce/tsl';
 
 // 1. Create a storage buffer attribute (e.g., 1 unsigned integer for a counter)
 const counterAttr = new THREE.StorageBufferAttribute( new Uint32Array( [ 0 ] ), 1 );
@@ -3081,7 +3081,7 @@ const color = referenceAttribute( 'instanceColor' );
 
 ```tsl attributesExample
 import 'scenes/shaderball';
-import { uv } from 'three/tsl';
+import { uv } from 'truce/tsl';
 
 // Map the UV coordinate attribute directly to colorNode
 model.material.colorNode = uv();
@@ -3089,7 +3089,7 @@ model.material.colorNode = uv();
 
 ```tsl vertexIndexExample
 import 'scenes/shaderball';
-import { vec3, vertexIndex, hash, positionLocal, time, color } from 'three/tsl';
+import { vec3, vertexIndex, hash, positionLocal, time, color } from 'truce/tsl';
 
 // Oscillate explosion factor between 0.0 (assembled) and 1.0 (fully exploded)
 const factor = time.mul( 0.8 ).sin().mul( 0.5 ).add( 0.5 );
@@ -3188,8 +3188,8 @@ In TSL, `texture( map, uv? )` samples a 2D texture with automatic filtering, mip
 
 ```tsl textureExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { texture, uv, vec2, time } from 'three/tsl';
+import * as THREE from 'truce';
+import { texture, uv, vec2, time } from 'truce/tsl';
 
 // 1. Load a texture map
 const loader = new THREE.TextureLoader();
@@ -3212,7 +3212,7 @@ model.material.colorNode = mapNode.rgb;
 The UV transformation of the texture (`offset`, `repeat`, `rotation` and `center`) is applied only when the texture is sampled with its default UVs, e.g. `texture( map )`. Custom UVs are used as they are; use `textureMatrix()` to apply the transformation to them:
 
 ```js
-import { texture, textureMatrix, uv, vec3 } from 'three/tsl';
+import { texture, textureMatrix, uv, vec3 } from 'truce/tsl';
 
 const customUV = uv().mul( 2 );
 
@@ -3262,7 +3262,7 @@ It is also possible to create update events on `uniforms`, which can be defined 
 
 ```tsl uniformEventUpdate
 import 'scenes/shaderball';
-import { uniform, Fn, OnMaterialUpdate } from 'three/tsl';
+import { uniform, Fn, OnMaterialUpdate } from 'truce/tsl';
 
 const main = Fn( () => {
 
@@ -3284,7 +3284,7 @@ model.material.colorNode = main();
 
 ```tsl uniformInlineUpdate
 import 'scenes/shaderball';
-import { uniform, color } from 'three/tsl';
+import { uniform, color } from 'truce/tsl';
 
 // Inline update using onFrameUpdate event
 const ramp = uniform( 0 ).onFrameUpdate( ( { time } ) => time % 1.0 );
@@ -3324,7 +3324,7 @@ By default, all uniforms belong to the predefined `objectGroup` (updated once pe
 
 ```tsl predefinedUniformGroupExample
 import 'scenes/shaderball';
-import { uniform, color, renderGroup } from 'three/tsl';
+import { uniform, color, renderGroup } from 'truce/tsl';
 
 // Create a uniform in the renderGroup (updated once per render call)
 const myTimer = uniform( 0 ).setGroup( renderGroup ).onRenderUpdate( ( { time } ) => time );
@@ -3335,7 +3335,7 @@ model.material.colorNode = myTimer.sin().mul( color( 0x1e90ff ) );
 
 ```tsl customUniformGroupExample
 import 'scenes/shaderball';
-import { uniform, color, uniformGroup, Fn, OnMaterialUpdate } from 'three/tsl';
+import { uniform, color, uniformGroup, Fn, OnMaterialUpdate } from 'truce/tsl';
 
 // 1. Create a custom uniform group
 const configGroup = uniformGroup( 'config' );
@@ -3384,8 +3384,8 @@ const redColor = tintColors.element( 0 );
 
 ```tsl
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { uniformArray, int, time } from 'three/tsl';
+import * as THREE from 'truce';
+import { uniformArray, int, time } from 'truce/tsl';
 
 // Define a uniform array of Colors using THREE.Color
 const tintColors = uniformArray( [
@@ -3444,8 +3444,8 @@ Unlike standard uniforms, storage buffers can be modified directly on the GPU �
 
 ```tsl storageExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { storage, Fn, instanceIndex, time, float, color, positionLocal, normalLocal } from 'three/tsl';
+import * as THREE from 'truce';
+import { storage, Fn, instanceIndex, time, float, color, positionLocal, normalLocal } from 'truce/tsl';
 
 // 1. Create a storage buffer for dynamic vertex displacement
 const count = 1024;
@@ -3482,8 +3482,8 @@ model.material.colorNode = heatColor.mix( color( 0x112244 ), color( 0x00ffcc ) )
 A buffer bound with `storageStruct()` is a single struct, so a header like an atomic counter can be followed by a runtime-sized array:
 
 ```js
-import * as THREE from 'three/webgpu';
-import { struct, storageStruct, atomicAdd, instanceIndex, Fn } from 'three/tsl';
+import * as THREE from 'truce/webgpu';
+import { struct, storageStruct, atomicAdd, instanceIndex, Fn } from 'truce/tsl';
 
 const Queue = struct( {
 	length: { type: 'uint', atomic: true },
@@ -3549,8 +3549,8 @@ They are ideal for procedural texture generation, image processing filters, flui
 
 ```tsl storageTextureExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { Fn, instanceIndex, float, uvec2, vec2, vec3, vec4, texture, textureStore, time, color, mx_fractal_noise_float, mx_noise_vec3 } from 'three/tsl';
+import * as THREE from 'truce';
+import { Fn, instanceIndex, float, uvec2, vec2, vec3, vec4, texture, textureStore, time, color, mx_fractal_noise_float, mx_noise_vec3 } from 'truce/tsl';
 
 // 1. Create a 256x256 StorageTexture on the GPU
 const width = 256, height = 256;
@@ -3638,7 +3638,7 @@ const myArray = attributeArray( new Float32Array( [ 0.05, 0.1, 0.15 ] ), 'float'
 
 ```tsl
 import 'scenes/shaderball';
-import { attributeArray, positionLocal, normalLocal, time, int, vec3 } from 'three/tsl';
+import { attributeArray, positionLocal, normalLocal, time, int, vec3 } from 'truce/tsl';
 
 // Define a palette of 6 colors in a Float32Array (r, g, b components)
 const colorPalette = attributeArray( new Float32Array( [
@@ -3732,7 +3732,7 @@ Position nodes provide access to the coordinates of vertices or fragments at dif
 
 ```tsl positionExample
 import 'scenes/shaderball';
-import { positionLocal, positionWorld, Fn, float, fract, abs, fwidth, max, saturate, color } from 'three/tsl';
+import { positionLocal, positionWorld, Fn, float, fract, abs, fwidth, max, saturate, color } from 'truce/tsl';
 
 // Simple 3D grid generator
 const grid = Fn( ( [ pos ] ) => {
@@ -3807,8 +3807,8 @@ material.normalNode = bumpMap( texture( bumpTex ).r, 2, normalMap( texture( norm
 
 ```tsl xrayExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { normalView, positionViewDirection, color } from 'three/tsl';
+import * as THREE from 'truce';
+import { normalView, positionViewDirection, color } from 'truce/tsl';
 
 // Calculate X-ray factor (opaque at edges, transparent in the center)
 const viewDot = normalView.dot( positionViewDirection ).clamp();
@@ -3823,8 +3823,8 @@ model.material.side = THREE.DoubleSide;
 
 ```tsl bumpMapExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { texture, uv, normalMap, bumpMap, color, time } from 'three/tsl';
+import * as THREE from 'truce';
+import { texture, uv, normalMap, bumpMap, color, time } from 'truce/tsl';
 
 // Load the height and normal textures with repeat wrapping
 const loader = new THREE.TextureLoader();
@@ -3864,8 +3864,8 @@ Tangent nodes provide access to surface tangent vectors at different transformat
 
 ```tsl tangentExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { tangentView, positionViewDirection, color } from 'three/tsl';
+import * as THREE from 'truce';
+import { tangentView, positionViewDirection, color } from 'truce/tsl';
 
 // Calculate alignment between view-space tangents and view direction
 const alignment = tangentView.dot( positionViewDirection ).abs();
@@ -3894,8 +3894,8 @@ Bitangent nodes provide access to surface bitangent vectors at different transfo
 
 ```tsl bitangentExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { bitangentView, positionViewDirection, color } from 'three/tsl';
+import * as THREE from 'truce';
+import { bitangentView, positionViewDirection, color } from 'truce/tsl';
 
 // Calculate alignment between view-space bitangents and view direction
 const alignment = bitangentView.dot( positionViewDirection ).abs();
@@ -3932,7 +3932,7 @@ Camera nodes provide access to the active camera's parameters, transformation ma
 
 ```tsl cameraExample
 import 'scenes/shaderball';
-import { cameraPosition, positionWorld, viewportCoordinate, color, float } from 'three/tsl';
+import { cameraPosition, positionWorld, viewportCoordinate, color, float } from 'truce/tsl';
 
 // 1. Calculate the distance from the camera to the surface
 const distanceToCamera = cameraPosition.distance( positionWorld );
@@ -3984,7 +3984,7 @@ Model nodes provide access to the object's transformation matrices, scale, posit
 
 ```tsl modelExample
 import 'scenes/shaderball';
-import { positionWorld, modelPosition, time, color } from 'three/tsl';
+import { positionWorld, modelPosition, time, color } from 'truce/tsl';
 
 // Calculate the world-space vector from the model's center pivot
 const localOffset = positionWorld.sub( modelPosition );
@@ -4013,8 +4013,8 @@ With `lod.transition = true`, adjacent levels of a `LOD` crossfade instead of sw
 ::: api lodTransitionState : float - Crossfade state of the level of the nearest `LOD` above the object: the progress of the transition when the level fades in, the progress minus one when it fades out, and `1` when it is drawn alone. :::
 
 ```js
-import * as THREE from 'three/webgpu';
-import { lodDither } from 'three/tsl';
+import * as THREE from 'truce/webgpu';
+import { lodDither } from 'truce/tsl';
 
 statueMaterial.maskNode = lodDither();
 impostorMaterial.maskNode = lodDither();
@@ -4043,8 +4043,8 @@ Screen nodes return values related to the current frame buffer, either normalize
 
 ```tsl screenExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { screenUV, texture } from 'three/tsl';
+import * as THREE from 'truce';
+import { screenUV, texture } from 'truce/tsl';
 
 // Load a test grid texture and disable flipY on the texture instance
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
@@ -4089,7 +4089,14 @@ Viewport nodes return values and textures representing the screen-space viewport
 
 ### Depth
 
-::: api viewportLinearDepth : float - Returns the linear (orthographic) depth value of the current fragment. :::
+::: api viewDepth( depth?, camera? ) : float - Returns how far something is away from the camera along its view direction, in world units (metres). Without parameters, it is the distance of the surface that is drawn. Works with every camera and depth buffer type.
+- **depth**: `float` - (Optional) The depth buffer value, e.g. `viewportDepthTexture()` for the scene behind a transparent object or the depth texture of a pass.
+- **camera**: `Camera` - (Optional) The camera that has drawn the depth. Only required for the depth texture of a render target that was drawn with another camera.
+:::
+
+> AI: Prefer `viewDepth()`, or `pass.getViewDepthNode()` in post-processing, over manual conversions like `linearDepth().mul( cameraFar.sub( cameraNear ) )` or `depthToViewZ( depth, near, far, camera ).negate()` to get distances in world units.
+
+::: api viewportLinearDepth : float - Returns the linear depth in the `[0, 1]` range (near to far) of the scene behind the current fragment. :::
 
 ::: api viewportDepthTexture( uv?, level? ) - Returns the depth texture of the current viewport for screen-space depth evaluation and volume effects.
 - **uv**: `Node` - (Optional) Coordinate node used for sampling the depth texture. Defaults to `screenUV`.
@@ -4132,7 +4139,7 @@ Viewport nodes return values and textures representing the screen-space viewport
 
 ```tsl refractionExample
 import 'scenes/shaderball';
-import { color, normalLocal, positionLocal, modelNormalMatrix, viewportUV, viewportSharedTexture, positionView, positionViewDirection } from 'three/tsl';
+import { color, normalLocal, positionLocal, modelNormalMatrix, viewportUV, viewportSharedTexture, positionView, positionViewDirection } from 'truce/tsl';
 
 // 1. Isolate high-frequency surface details by subtracting
 // the smooth base normal from the actual geometry normal
@@ -4153,8 +4160,8 @@ model.material.transparent = true;
 
 ```tsl depthVolumeExample
 import 'scenes/shaderball';
-import { color, normalLocal, positionLocal, modelNormalMatrix, viewportUV, viewportSharedTexture, positionView, positionViewDirection, viewportLinearDepth, linearDepth, cameraNear, cameraFar } from 'three/tsl';
-import { hashBlur } from 'three/addons/tsl/display/hashBlur.js';
+import { color, normalLocal, positionLocal, modelNormalMatrix, viewportUV, viewportSharedTexture, viewportDepthTexture, viewDepth, positionView, positionViewDirection } from 'truce/tsl';
+import { hashBlur } from 'truce/addons/tsl/display/hashBlur.js';
 
 // 1. Isolate high-frequency surface details by subtracting
 // the smooth base normal from the actual geometry normal
@@ -4169,7 +4176,7 @@ const distance = positionView.negate().dot( positionViewDirection );
 const refractedUV = viewportUV.add( detailNormalView.xy.mul( 0.4 ).div( distance ) );
 
 // 4. Calculate the distance (thickness) between the surface and the background in actual scene units
-const thickness = viewportLinearDepth.sub( linearDepth() ).mul( cameraFar.sub( cameraNear ) );
+const thickness = viewDepth( viewportDepthTexture() ).sub( viewDepth() );
 
 // 5. Compute the blur amount based on depth (objects further behind look blurrier)
 const blurAmount = thickness.mul( 0.025 ).clamp( 0.0, 0.12 );
@@ -4181,7 +4188,7 @@ model.material.transparent = true;
 
 ```tsl privateGlassExample
 import 'scenes/shaderball';
-import { viewportSharedTexture, viewportUV, viewportSize, vec2 } from 'three/tsl';
+import { viewportSharedTexture, viewportUV, viewportSize, vec2 } from 'truce/tsl';
 
 // 1. Correct for screen aspect ratio to keep the mosaic cells perfectly square
 const blocksY = 40.0;
@@ -4198,8 +4205,8 @@ model.material.transparent = true;
 
 ```tsl invertExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { viewportSharedTexture } from 'three/tsl';
+import * as THREE from 'truce';
+import { viewportSharedTexture } from 'truce/tsl';
 
 // Replace the material with a transparent NodeMaterial
 model.material = new THREE.NodeMaterial();
@@ -4238,8 +4245,8 @@ You can decouple an individual material from global scene lights by assigning a 
 
 ```tsl tslLightingSystem
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { lights, color } from 'three/tsl';
+import * as THREE from 'truce';
+import { lights, color } from 'truce/tsl';
 
 // 1. Create distinct scene lights
 const keyLight = new THREE.PointLight( 0x00d4ff, 80, 10 );
@@ -4320,8 +4327,8 @@ These functions return uniform nodes that update automatically when light object
 
 ```tsl lightFunctionsExample
 import 'scenes/empty';
-import * as THREE from 'three';
-import { Fn, lightProjectionUV, color, time } from 'three/tsl';
+import * as THREE from 'truce';
+import { Fn, lightProjectionUV, color, time } from 'truce/tsl';
 
 // 1. Create a dynamic SpotLight in the empty scene
 const spotLight = new THREE.SpotLight( 0xffffff, 80, 20, Math.PI / 4, 0.4 );
@@ -4390,8 +4397,8 @@ Custom shading contexts can also replace the shadow filter of the lights with `c
 
 ```tsl castShadowNode
 import 'scenes/plane';
-import * as THREE from 'three';
-import { texture, vec4 } from 'three/tsl';
+import * as THREE from 'truce';
+import { texture, vec4 } from 'truce/tsl';
 
 // 1. Enable transmitted shadow maps on the renderer for colored translucent shadows
 renderer.shadowMap.transmitted = true;
@@ -4434,7 +4441,7 @@ floor.material.needsUpdate = true;
 
 ```tsl displacedShadowPosition
 import 'scenes/shaderball';
-import { Fn, positionLocal, normalLocal, sin, time, color } from 'three/tsl';
+import { Fn, positionLocal, normalLocal, sin, time, color } from 'truce/tsl';
 
 // 1. Procedural vertex displacement wave
 const displacement = Fn( () => {
@@ -4481,8 +4488,8 @@ In this example, a procedural caustics shader is pre-rendered once per frame usi
 
 ```tsl projectorLightExample
 import 'scenes/empty';
-import * as THREE from 'three';
-import { Fn, color, vec3, mat3, float, time, min, length, smoothstep, mx_noise_float, rtt, uv } from 'three/tsl';
+import * as THREE from 'truce';
+import { Fn, color, vec3, mat3, float, time, min, length, smoothstep, mx_noise_float, rtt, uv } from 'truce/tsl';
 
 // Reference: https://www.shadertoy.com/view/3tlfR7 (adapted from David Hoskins)
 
@@ -4600,7 +4607,7 @@ Functions for creating fog effects in the scene. Assign the fog node to `scene.f
 
 ```tsl volumetricFog
 import 'scenes/shaderball';
-import { fog, positionWorld, cameraPosition, float, color } from 'three/tsl';
+import { fog, positionWorld, cameraPosition, float, color } from 'truce/tsl';
 
 // Volumetric Fog Parameters (Beer-Lambert Law)
 const groundDensity = float( 1.00 ); // Base ground fog density (m⁻¹)
@@ -4651,8 +4658,8 @@ Custom procedural backgrounds and skyboxes assigned directly to `scene.backgroun
 
 ```tsl iblSky
 import 'scenes/empty';
-import { RepeatWrapping } from 'three';
-import { positionWorldDirection, pmremTexture, color, float, vec3, time, smoothstep, mx_noise_float, Fn, rtt, uv } from 'three/tsl';
+import { RepeatWrapping } from 'truce';
+import { positionWorldDirection, pmremTexture, color, float, vec3, time, smoothstep, mx_noise_float, Fn, rtt, uv } from 'truce/tsl';
 
 // 1. Ray Direction Vector & Corrected IBL Sampling Direction
 const dir = positionWorldDirection;
@@ -4723,7 +4730,7 @@ camera.position.set( 4, 1, 4 );
 
 ```tsl auroraSky
 import 'scenes/empty';
-import { positionWorldDirection, color, float, time, smoothstep } from 'three/tsl';
+import { positionWorldDirection, color, float, time, smoothstep } from 'truce/tsl';
 
 // 1. Continuous 3D Direction Vector
 const dir = positionWorldDirection;
@@ -4806,10 +4813,12 @@ This is the cornerstone of post-processing pipelines and compositing in WebGPU: 
 
 ::: api pass.getViewZNode() : Node - Returns the view-space Z depth node from the pass's depth buffer. :::
 
+::: api pass.getViewDepthNode() : Node - Returns the distance of the scene along the view direction in world units (metres), see [viewDepth](#viewport). :::
+
 ::: api pass.setResolutionScale( scale ) - Sets a multiplier for the pass resolution relative to the renderer size (e.g. `0.5` for half resolution). :::
 
 ```js
-import { pass, screenUV, vec2 } from 'three/tsl';
+import { pass, screenUV, vec2 } from 'truce/tsl';
 
 // 1. Create a scene render pass
 const scenePass = pass( scene, camera );
@@ -4824,7 +4833,7 @@ renderPipeline.outputNode = finalOutput;
 
 ```tsl postProcessing
 import 'scenes/shaderball';
-import { pass, screenUV, vec2 } from 'three/tsl';
+import { pass, screenUV, vec2 } from 'truce/tsl';
 
 // 1. Create a scene render pass
 const scenePass = pass( scene, camera );
@@ -4880,7 +4889,7 @@ Temporal effects such as TRAA, motion blur, SSR and SSGI reproject the previous 
 ::: api velocityViewZ : float - The change of the view-space depth of the fragment since the previous frame. It depends on the uniforms of `velocity`, so both must be used in the same material. :::
 
 ```js
-import { pass, mrt, output, normalView, velocity, velocityViewZ, vec3 } from 'three/tsl';
+import { pass, mrt, output, normalView, velocity, velocityViewZ, vec3 } from 'truce/tsl';
 
 const scenePass = pass( scene, camera );
 
@@ -4893,7 +4902,7 @@ scenePass.setMRT( mrt( {
 
 ```tsl splitView
 import 'scenes/shaderball';
-import { pass, mrt, output, normalWorld, positionWorld, screenUV, step, mix } from 'three/tsl';
+import { pass, mrt, output, normalWorld, positionWorld, screenUV, step, mix } from 'truce/tsl';
 
 // 1. Create a scene render pass
 const scenePass = pass( scene, camera );
@@ -4925,7 +4934,7 @@ renderPipeline.outputNode = splitScreen;
 
 TSL provides a suite of modular post-processing nodes to create screen-space effects, image processing passes, and anti-aliasing techniques in WebGPU.
 
-Effects are encapsulated into reusable nodes from `three/addons/tsl/display/` that process render pass outputs `pass( scene, camera )` and can be seamlessly combined and assigned to `renderPipeline.outputNode`.
+Effects are encapsulated into reusable nodes from `truce/addons/tsl/display/` that process render pass outputs `pass( scene, camera )` and can be seamlessly combined and assigned to `renderPipeline.outputNode`.
 
 <code name="bloomExample" default="true">Bloom</code>
 <code name="gaussianBlurExample">Gaussian Blur</code>
@@ -4977,7 +4986,7 @@ Effects are encapsulated into reusable nodes from `three/addons/tsl/display/` th
 - **params**: `Object` - (Optional) Lensflare parameters.
 :::
 
-::: api lensDirt( node, dirtTextureNode, intensity? ) : Node - Reveals a lens dirt texture wherever the scene is bright. The input is typically a blurred luminance of the scene, such as a bloom pass; a wider blur reveals the dirt over a larger area. Import from `three/addons/tsl/display/lensDirt.js`.
+::: api lensDirt( node, dirtTextureNode, intensity? ) : Node - Reveals a lens dirt texture wherever the scene is bright. The input is typically a blurred luminance of the scene, such as a bloom pass; a wider blur reveals the dirt over a larger area. Import from `truce/addons/tsl/display/lensDirt.js`.
 - **node**: `Node` - Blurred scene luminance, e.g. the result of `bloom()`.
 - **dirtTextureNode**: `TextureNode` - The lens dirt texture.
 - **intensity**: `float` - (Optional) Intensity of the lens dirt. Defaults to `1`.
@@ -5064,7 +5073,7 @@ Effects are encapsulated into reusable nodes from `three/addons/tsl/display/` th
 - **options**: `Object` - (Optional) Additional options.
 :::
 
-::: api reprojectedBeauty( beautyPass, prePass ) : ReprojectedBeautyNode - Reprojects the beauty of the previous frame into the current one, so screen-space effects such as SSR or SSGI can trace it before the beauty of the current frame is rendered. RGB holds the color, alpha the history support. Import from `three/addons/tsl/display/ReprojectedBeautyNode.js`.
+::: api reprojectedBeauty( beautyPass, prePass ) : ReprojectedBeautyNode - Reprojects the beauty of the previous frame into the current one, so screen-space effects such as SSR or SSGI can trace it before the beauty of the current frame is rendered. RGB holds the color, alpha the history support. Import from `truce/addons/tsl/display/ReprojectedBeautyNode.js`.
 - **beautyPass**: `PassNode` - The beauty pass, rendered after the effect.
 - **prePass**: `PassNode` - The pre-pass providing the depth and a `velocity` output with `vec3( velocity, velocityViewZ )`.
 :::
@@ -5075,8 +5084,8 @@ Effects are encapsulated into reusable nodes from `three/addons/tsl/display/` th
 
 ```tsl bloomExample
 import 'scenes/shaderball';
-import { pass } from 'three/tsl';
-import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { pass } from 'truce/tsl';
+import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
 
 // 1. Create a scene render pass
 const scenePass = pass( scene, camera );
@@ -5091,8 +5100,8 @@ renderPipeline.outputNode = scenePass.add( bloomPass );
 
 ```tsl gaussianBlurExample
 import 'scenes/shaderball';
-import { pass } from 'three/tsl';
-import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js';
+import { pass } from 'truce/tsl';
+import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
 
 // 1. Render scene pass
 const scenePass = pass( scene, camera );
@@ -5107,8 +5116,8 @@ renderPipeline.outputNode = blurredPass;
 
 ```tsl dofExample
 import 'scenes/shaderball';
-import { pass } from 'three/tsl';
-import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js';
+import { pass } from 'truce/tsl';
+import { dof } from 'truce/addons/tsl/display/DepthOfFieldNode.js';
 
 // 1. Render scene pass
 const scenePass = pass( scene, camera );
@@ -5128,8 +5137,8 @@ renderPipeline.outputNode = dofPass;
 
 ```tsl filmExample
 import 'scenes/shaderball';
-import { pass } from 'three/tsl';
-import { film } from 'three/addons/tsl/display/FilmNode.js';
+import { pass } from 'truce/tsl';
+import { film } from 'truce/addons/tsl/display/FilmNode.js';
 
 // 1. Render scene pass
 const scenePass = pass( scene, camera );
@@ -5143,8 +5152,8 @@ renderPipeline.outputNode = filmPass;
 
 ```tsl dotScreenExample
 import 'scenes/shaderball';
-import { pass } from 'three/tsl';
-import { dotScreen } from 'three/addons/tsl/display/DotScreenNode.js';
+import { pass } from 'truce/tsl';
+import { dotScreen } from 'truce/addons/tsl/display/DotScreenNode.js';
 
 // 1. Render scene pass
 const scenePass = pass( scene, camera );
@@ -5158,8 +5167,8 @@ renderPipeline.outputNode = dotPass;
 
 ```tsl rgbShiftExample
 import 'scenes/shaderball';
-import { pass } from 'three/tsl';
-import { rgbShift } from 'three/addons/tsl/display/RGBShiftNode.js';
+import { pass } from 'truce/tsl';
+import { rgbShift } from 'truce/addons/tsl/display/RGBShiftNode.js';
 
 // 1. Render scene pass
 const scenePass = pass( scene, camera );
@@ -5173,8 +5182,8 @@ renderPipeline.outputNode = shiftedPass;
 
 ```tsl sobelExample
 import 'scenes/shaderball';
-import { pass, renderOutput } from 'three/tsl';
-import { sobel } from 'three/addons/tsl/display/SobelOperatorNode.js';
+import { pass, renderOutput } from 'truce/tsl';
+import { sobel } from 'truce/addons/tsl/display/SobelOperatorNode.js';
 
 // 1. Render scene pass
 const scenePass = pass( scene, camera );
@@ -5191,8 +5200,8 @@ renderPipeline.outputNode = edgePass;
 
 ```tsl afterImageExample
 import 'scenes/shaderball';
-import { pass } from 'three/tsl';
-import { afterImage } from 'three/addons/tsl/display/AfterImageNode.js';
+import { pass } from 'truce/tsl';
+import { afterImage } from 'truce/addons/tsl/display/AfterImageNode.js';
 
 // 1. Render scene pass
 const scenePass = pass( scene, camera );
@@ -5206,8 +5215,8 @@ renderPipeline.outputNode = trailPass;
 
 ```tsl radialBlurExample
 import 'scenes/shaderball';
-import { pass } from 'three/tsl';
-import { radialBlur } from 'three/addons/tsl/display/radialBlur.js';
+import { pass } from 'truce/tsl';
+import { radialBlur } from 'truce/addons/tsl/display/radialBlur.js';
 
 // 1. Render scene pass
 const scenePass = pass( scene, camera );
@@ -5254,8 +5263,8 @@ For such scenarios, set **`renderPipeline.outputColorTransform = false`** and us
 :::
 
 ```js
-import { pass, renderOutput } from 'three/tsl';
-import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
+import { pass, renderOutput } from 'truce/tsl';
+import { fxaa } from 'truce/addons/tsl/display/FXAANode.js';
 
 // 1. Disable automatic output color transform at the end of the pipeline
 renderPipeline.outputColorTransform = false;
@@ -5275,8 +5284,8 @@ renderPipeline.outputNode = fxaaPass;
 
 ```tsl outputColorTransform
 import 'scenes/shaderball';
-import { pass, renderOutput } from 'three/tsl';
-import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
+import { pass, renderOutput } from 'truce/tsl';
+import { fxaa } from 'truce/addons/tsl/display/FXAANode.js';
 
 // 1. Disable default automatic output color transformation
 renderPipeline.outputColorTransform = false;
@@ -5347,8 +5356,8 @@ Evaluating heavy procedural math or noise functions directly inside a surface fr
 
 ```tsl proceduralTexture
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { rtt, uv, time, color, sin, cos, checker } from 'three/tsl';
+import * as THREE from 'truce';
+import { rtt, uv, time, color, sin, cos, checker } from 'truce/tsl';
 
 // 1. Create an animated procedural pattern node
 const scaledUV = uv().mul( 10.0 );
@@ -5401,7 +5410,7 @@ for ( let i = 0; i < frameCount; i ++ ) {
 
 ```tsl timeExample
 import 'scenes/shaderball';
-import { positionLocal, time, color } from 'three/tsl';
+import { positionLocal, time, color } from 'truce/tsl';
 
 // Continuous pulsing wave driven by elapsed time
 const wave = positionLocal.y.mul( 4.0 ).add( time.mul( 2.0 ) ).sin().mul( 0.5 ).add( 0.5 );
@@ -5433,7 +5442,7 @@ The oscillator functions generate periodic waveforms in the range `[0, 1]` based
 
 ```tsl oscillatorExample
 import 'scenes/empty';
-import { screenUV, color, float, time, smoothstep, min, max, oscSine, oscSquare, oscTriangle, oscSawtooth } from 'three/tsl';
+import { screenUV, color, float, time, smoothstep, min, max, oscSine, oscSquare, oscTriangle, oscSawtooth } from 'truce/tsl';
 
 const x = screenUV.x;
 const y = screenUV.y;
@@ -5502,9 +5511,9 @@ Rotation functions allow you to rotate 2D coordinates or 3D positions/vectors. T
 
 ```tsl teapotEmitter
 import 'scenes/empty';
-import * as THREE from 'three';
-import { TeapotGeometry } from 'three/addons/geometries/TeapotGeometry.js';
-import { time, color, vec3, vec4, mix, range, rotate, positionLocal, normalLocal } from 'three/tsl';
+import * as THREE from 'truce';
+import { TeapotGeometry } from 'truce/addons/geometries/TeapotGeometry.js';
+import { time, color, vec3, vec4, mix, range, rotate, positionLocal, normalLocal } from 'truce/tsl';
 
 // Instantiate the instanced mesh geometry and material
 const geometry = new TeapotGeometry( 0.25, 8 );
@@ -5601,7 +5610,7 @@ TSL provides dedicated utility functions for transforming 2D UV texture coordina
 ### Example
 
 ```js
-import { rotateUV, replaceDefaultUV, materialColor, uv, time, vec2 } from 'three/tsl';
+import { rotateUV, replaceDefaultUV, materialColor, uv, time, vec2 } from 'truce/tsl';
 
 // 1. Assign standard texture map
 material.map = myTexture;
@@ -5612,8 +5621,8 @@ material.colorNode = replaceDefaultUV( rotateUV( uv(), time, vec2( 0.5 ) ), mate
 
 ```tsl replaceDefaultUVExample
 import 'scenes/plane';
-import * as THREE from 'three';
-import { uv, time, rotateUV, replaceDefaultUV, materialColor, vec2 } from 'three/tsl';
+import * as THREE from 'truce';
+import { uv, time, rotateUV, replaceDefaultUV, materialColor, vec2 } from 'truce/tsl';
 
 // Load texture map
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
@@ -5632,8 +5641,8 @@ plane.material.colorNode = replaceDefaultUV( rotateUV( uv().mul( 2.0 ), angle, v
 
 ```tsl uvExample
 import 'scenes/plane';
-import * as THREE from 'three';
-import { uv, time, texture, rotateUV, spherizeUV, vec2 } from 'three/tsl';
+import * as THREE from 'truce';
+import { uv, time, texture, rotateUV, spherizeUV, vec2 } from 'truce/tsl';
 
 // Load texture map
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
@@ -5674,8 +5683,8 @@ TSL provides utilities for generating pseudo-random values. These are useful for
 
 ```tsl rangeExample
 import 'scenes/empty';
-import * as THREE from 'three';
-import { time, color, vec3, range, positionLocal } from 'three/tsl';
+import * as THREE from 'truce';
+import { time, color, vec3, range, positionLocal } from 'truce/tsl';
 
 // Instantiate 100 spheres using a standard Mesh with .count
 const geometry = new THREE.SphereGeometry( 0.15, 16, 16 );
@@ -5716,7 +5725,7 @@ camera.position.set( 0, 4.0, 6.0 );
 
 ```tsl hashExample
 import 'scenes/empty';
-import { screenUV, floor, hash } from 'three/tsl';
+import { screenUV, floor, hash } from 'truce/tsl';
 
 // Divide the screen coordinates into a 16x16 grid of cells
 const gridCoords = floor( screenUV.mul( 16.0 ) );
@@ -5730,9 +5739,9 @@ renderPipeline.outputNode = randomVal;
 
 ```tsl fireParticles
 import 'scenes/empty';
-import * as THREE from 'three';
-import { range, time, uv, color, float, vec3, mix, smoothstep, mx_noise_float, vec4, spherizeUV, vec2, hash, instanceIndex } from 'three/tsl';
-import { curlNoise } from 'three/addons/tsl/math/curlNoise.js';
+import * as THREE from 'truce';
+import { range, time, uv, color, float, vec3, mix, smoothstep, mx_noise_float, vec4, spherizeUV, vec2, hash, instanceIndex } from 'truce/tsl';
+import { curlNoise } from 'truce/addons/tsl/math/curlNoise.js';
 
 // Particle count parameters grouped at the top of the code
 const fireCount = 400;
@@ -5972,7 +5981,7 @@ Remapping functions are used to convert values from an input range to a custom o
 
 ```tsl remapExample
 import 'scenes/empty';
-import { screenUV, color, float, mix, smoothstep, remap, remapClamp } from 'three/tsl';
+import { screenUV, color, float, mix, smoothstep, remap, remapClamp } from 'truce/tsl';
 
 // This example compares remapping methods across three horizontal bands:
 // - Top: Original gradient (x coordinate from 0.0 to 1.0).
@@ -6075,8 +6084,8 @@ In modern rendering and deferred pipelines (MRT), packing reduces memory bandwid
 
 ```tsl packingMRTExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { pass, mrt, output, normalView, packNormalToRGB, unpackRGBToNormal, screenUV, viewportSize, texture, color, vec2, vec4, float, max, abs, dot } from 'three/tsl';
+import * as THREE from 'truce';
+import { pass, mrt, output, normalView, packNormalToRGB, unpackRGBToNormal, screenUV, viewportSize, texture, color, vec2, vec4, float, max, abs, dot } from 'truce/tsl';
 
 // 1. Create a render pass that writes packed normals into an MRT G-Buffer
 const scenePass = pass( scene, camera );
@@ -6155,7 +6164,7 @@ When `.debug()` or `debug()` is attached to an expression, TSL intercepts shader
 3. It clearly demarcates the current node's generated code snippet with `/* ... */ <snippet> /* ... */`.
 
 ```js
-import { uv, sin, time, color } from 'three/tsl';
+import { uv, sin, time, color } from 'truce/tsl';
 
 // Attach .debug() to inspect the generated code for the wave calculation
 const wave = sin( uv().x.mul( 10.0 ).add( time ) ).debug();
@@ -6177,7 +6186,7 @@ const node = uv().x.mul( 2.0 ).debug( ( builder, snippet ) => {
 
 ```tsl debugExample
 import 'scenes/shaderball';
-import { uv, sin, time, color, float } from 'three/tsl';
+import { uv, sin, time, color, float } from 'truce/tsl';
 
 // 1. Calculate an animated pulse wave
 const wave = sin( uv().x.mul( 12.0 ).add( time.mul( 3.0 ) ) ).mul( 0.5 ).add( 0.5 );
@@ -6235,7 +6244,7 @@ Functions for blending colors and layers together using standard blend mode algo
 
 ```tsl blendModesExample
 import 'scenes/shaderball';
-import { screenUV, normalWorld, vec3, float, sin, step, mix, blendScreen, blendOverlay, blendDodge, blendBurn } from 'three/tsl';
+import { screenUV, normalWorld, vec3, float, sin, step, mix, blendScreen, blendOverlay, blendDodge, blendBurn } from 'truce/tsl';
 
 // Set vibrant normal vectors as the material color for the 3D ShaderBall
 model.material.colorNode = normalWorld;
@@ -6345,7 +6354,7 @@ Functions for adjusting and manipulating colors.
 
 ```tsl colorAdjustmentsExample
 import 'scenes/shaderball';
-import { screenUV, normalWorld, vec3, float, step, mix, hue, saturation, vibrance, posterize } from 'three/tsl';
+import { screenUV, normalWorld, vec3, float, step, mix, hue, saturation, vibrance, posterize } from 'truce/tsl';
 
 // Set vibrant normal vectors as the material color for the 3D ShaderBall
 model.material.colorNode = normalWorld;
@@ -6478,8 +6487,8 @@ When referenced in a TSL graph, nodes like `materialColor`, `materialRoughness`,
 `NodeMaterialInstance` creates material instances that reuse the shader of a node material with their own property values. All instances created from the same node material share a single shader build, and their values are read in the shared node graph with `materialReference( name, type )`:
 
 ```js
-import * as THREE from 'three/webgpu';
-import { materialReference } from 'three/tsl';
+import * as THREE from 'truce/webgpu';
+import { materialReference } from 'truce/tsl';
 
 const nodeMaterial = new THREE.MeshBasicNodeMaterial();
 nodeMaterial.colorNode = materialReference( 'myColor', 'color' );
@@ -6495,8 +6504,8 @@ blueMaterial.myColor = new THREE.Color( 0, 0, 1 );
 
 ```tsl materialInputsExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { materialColor, materialRoughness, materialMetalness, normalView, positionViewDirection, color, float } from 'three/tsl';
+import * as THREE from 'truce';
+import { materialColor, materialRoughness, materialMetalness, normalView, positionViewDirection, color, float } from 'truce/tsl';
 
 // 1. Configure base material inputs in JavaScript
 model.material.color = new THREE.Color( 0x0a1e3f );
@@ -6620,77 +6629,77 @@ In TSL, these noise nodes run directly on the GPU across both WebGPU and WebGL b
 
 ```tsl perlinNoiseFloat
 import 'scenes/shaderball';
-import { uv, mx_noise_float } from 'three/tsl';
+import { uv, mx_noise_float } from 'truce/tsl';
 
 model.material.colorNode = mx_noise_float( uv().mul( 100.0 ) );
 ```
 
 ```tsl perlinNoiseVec3
 import 'scenes/shaderball';
-import { uv, mx_noise_vec3 } from 'three/tsl';
+import { uv, mx_noise_vec3 } from 'truce/tsl';
 
 model.material.colorNode = mx_noise_vec3( uv().mul( 100.0 ) );
 ```
 
 ```tsl cellNoiseFloat
 import 'scenes/shaderball';
-import { uv, mx_cell_noise_float } from 'three/tsl';
+import { uv, mx_cell_noise_float } from 'truce/tsl';
 
 model.material.colorNode = mx_cell_noise_float( uv().mul( 100.0 ) );
 ```
 
 ```tsl cellNoiseVec3
 import 'scenes/shaderball';
-import { uv, mx_cell_noise_vec3 } from 'three/tsl';
+import { uv, mx_cell_noise_vec3 } from 'truce/tsl';
 
 model.material.colorNode = mx_cell_noise_vec3( uv().mul( 100.0 ) );
 ```
 
 ```tsl worleyNoiseF1
 import 'scenes/shaderball';
-import { uv, mx_worley_noise_float } from 'three/tsl';
+import { uv, mx_worley_noise_float } from 'truce/tsl';
 
 model.material.colorNode = mx_worley_noise_float( uv().mul( 100.0 ), 1.0, 0 );
 ```
 
 ```tsl worleyNoiseBorders
 import 'scenes/shaderball';
-import { uv, mx_worley_noise_float } from 'three/tsl';
+import { uv, mx_worley_noise_float } from 'truce/tsl';
 
 model.material.colorNode = mx_worley_noise_float( uv().mul( 100.0 ), 1.0, 1 );
 ```
 
 ```tsl worleyNoiseVec2
 import 'scenes/shaderball';
-import { uv, mx_worley_noise_vec2 } from 'three/tsl';
+import { uv, mx_worley_noise_vec2 } from 'truce/tsl';
 
 model.material.colorNode = mx_worley_noise_vec2( uv().mul( 100.0 ) );
 ```
 
 ```tsl worleyNoiseVec3
 import 'scenes/shaderball';
-import { uv, mx_worley_noise_vec3 } from 'three/tsl';
+import { uv, mx_worley_noise_vec3 } from 'truce/tsl';
 
 model.material.colorNode = mx_worley_noise_vec3( uv().mul( 100.0 ) );
 ```
 
 ```tsl fractalNoiseFloat
 import 'scenes/shaderball';
-import { uv, mx_fractal_noise_float } from 'three/tsl';
+import { uv, mx_fractal_noise_float } from 'truce/tsl';
 
 model.material.colorNode = mx_fractal_noise_float( uv().mul( 100.0 ), 4 );
 ```
 
 ```tsl fractalNoiseVec3
 import 'scenes/shaderball';
-import { uv, mx_fractal_noise_vec3 } from 'three/tsl';
+import { uv, mx_fractal_noise_vec3 } from 'truce/tsl';
 
 model.material.colorNode = mx_fractal_noise_vec3( uv().mul( 100.0 ), 4 );
 ```
 
 ```tsl unifiedNoise3D
 import 'scenes/shaderball';
-import { positionLocal, int, vec3, mx_unifiednoise3d } from 'three/tsl';
+import { positionLocal, int, vec3, mx_unifiednoise3d } from 'truce/tsl';
 
 model.material.colorNode = mx_unifiednoise3d( int( 0 ), positionLocal.mul( 20.0 ), vec3( 1, 1, 1 ) );
 ```
@@ -6844,8 +6853,8 @@ flowchart TD
 Assigning `getUV` to `material.contextNode` or wrapping an expression automatically redirects texture sampling across the entire sub-tree:
 
 ```js
-import * as THREE from 'three';
-import { uv, vec2, time, texture } from 'three/tsl';
+import * as THREE from 'truce';
+import { uv, vec2, time, texture } from 'truce/tsl';
 
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
 map.wrapS = THREE.RepeatWrapping;
@@ -6864,8 +6873,8 @@ material.colorNode = texture( map );
 
 ```tsl contextExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { uv, time, texture, vec2 } from 'three/tsl';
+import * as THREE from 'truce';
+import { uv, time, texture, vec2 } from 'truce/tsl';
 
 // Load texture map
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
@@ -6906,7 +6915,7 @@ By default, `NodeBuilder` names intermediate variables with auto-incrementing id
 ### Generated Code Comparison
 
 ```js
-import { uniform, color } from 'three/tsl';
+import { uniform, color } from 'truce/tsl';
 
 // 1. Without setName: NodeBuilder generates generic uniform identifiers
 const speedA = uniform( 2.0 );
@@ -6924,7 +6933,7 @@ const glowColor = uniform( color( 0x00f0ff ) ).setName( 'glowColor' );
 
 ```tsl setNameExample
 import 'scenes/shaderball';
-import { uniform, color, positionLocal, time } from 'three/tsl';
+import { uniform, color, positionLocal, time } from 'truce/tsl';
 
 // Define explicit named uniforms for shader inspection
 const speed = uniform( 2.0 ).setName( 'waveSpeed' );
@@ -6975,7 +6984,7 @@ const resultB = select( condition, valueA, valueB ).uniformFlow();
 
 ```tsl uniformFlowExample
 import 'scenes/plane';
-import { uv, time, select, fwidth, color, float, fract } from 'three/tsl';
+import { uv, time, select, fwidth, color, float, fract } from 'truce/tsl';
 
 // 1. Dynamic animated division boundary across the plane
 const splitPos = time.mul( 0.4 ).sin().mul( 0.3 ).add( 0.5 );
@@ -7044,14 +7053,14 @@ TSL provides pre-built context helpers such as **`builtinAOContext()`**, **`buil
 ### Example
 
 ```js
-import { builtinAOContext } from 'three/tsl';
+import { builtinAOContext } from 'truce/tsl';
 
 // Modulate global ambient occlusion and shadow for the material
 myPass.contextNode = builtinAOContext( screenSpaceAO ).builtinShadowContext( screenSpaceShadow, dirLight );
 ```
 
 ```js
-import { builtinIndirectDiffuseContext, builtinIndirectSpecularContext, vec4, screenUV } from 'three/tsl';
+import { builtinIndirectDiffuseContext, builtinIndirectSpecularContext, vec4, screenUV } from 'truce/tsl';
 
 // SSGI: irradiance in RGB, the coverage of the AO in alpha
 const giContext = builtinIndirectDiffuseContext( vec4( gi.sample( screenUV ).rgb.mul( Math.PI ), ao.sample( screenUV ).r.oneMinus() ) );
@@ -7159,7 +7168,7 @@ material.colorNode = branch1.add( branch2 );
 
 ```tsl overridePosition
 import 'scenes/shaderball';
-import { overrideNode, positionLocal, normalLocal, time, color } from 'three/tsl';
+import { overrideNode, positionLocal, normalLocal, time, color } from 'truce/tsl';
 
 model.material.colorNode = color( 0x0077ff );
 model.material.roughness = 0.5;
@@ -7178,7 +7187,7 @@ model.material.contextNode = overrideNode( positionLocal, () => {
 
 ```tsl subGraphOverride
 import 'scenes/shaderball';
-import { color, positionLocal, time } from 'three/tsl';
+import { color, positionLocal, time } from 'truce/tsl';
 
 // Base stripe pattern computed along the Y-axis (horizontal stripes)
 const stripe = positionLocal.y.mul( 14.0 ).add( time.mul( 2.0 ) ).sin().abs();
@@ -7234,8 +7243,8 @@ Use `isolate()` whenever you need to recreate or re-evaluate a node's code flow 
 
 ```tsl
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { texture, uv, vec2, time } from 'three/tsl';
+import * as THREE from 'truce';
+import { texture, uv, vec2, time } from 'truce/tsl';
 
 // Load base texture map
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
@@ -7320,7 +7329,7 @@ flowchart TD
 
 ```tsl positionWorldSubBuildExample
 import 'scenes/shaderball';
-import { positionLocal, positionWorld, normalLocal, time, color } from 'three/tsl';
+import { positionLocal, positionWorld, normalLocal, time, color } from 'truce/tsl';
 
 // 1. Modify vertex positions using world coordinates
 const wave = positionWorld.y.mul( 6.0 ).add( time.mul( 2.5 ) ).sin().mul( 0.08 );
@@ -7371,9 +7380,9 @@ By wrapping this complex pipeline, the workflow for creating volumetric material
 
 ```tsl raymarchingExample
 import 'scenes/empty';
-import * as THREE from 'three';
-import { Fn, vec4, vec3, time, If, smoothstep, exp, Break, modelWorldMatrixInverse, triNoise3D, pmremTexture, modelWorldMatrix } from 'three/tsl';
-import { RaymarchingBox } from 'three/addons/tsl/utils/Raymarching.js';
+import * as THREE from 'truce';
+import { Fn, vec4, vec3, time, If, smoothstep, exp, Break, modelWorldMatrixInverse, triNoise3D, pmremTexture, modelWorldMatrix } from 'truce/tsl';
+import { RaymarchingBox } from 'truce/addons/tsl/utils/Raymarching.js';
 
 // Volumetric cloud density calculator (simplified ellipsoid shape with warping and edge noise erosion)
 const getCloudDensity = Fn( ( [ p ] ) => {
@@ -7502,10 +7511,10 @@ The transpiler relies on a modular architecture where a **Decoder** parses sourc
 | **TSL** | - | `TSLEncoder` |
 
 ```js
-import Transpiler from 'three/addons/transpiler/Transpiler.js';
-import GLSLDecoder from 'three/addons/transpiler/GLSLDecoder.js';
-import TSLEncoder from 'three/addons/transpiler/TSLEncoder.js';
-import WGSLEncoder from 'three/addons/transpiler/WGSLEncoder.js';
+import Transpiler from 'truce/addons/transpiler/Transpiler.js';
+import GLSLDecoder from 'truce/addons/transpiler/GLSLDecoder.js';
+import TSLEncoder from 'truce/addons/transpiler/TSLEncoder.js';
+import WGSLEncoder from 'truce/addons/transpiler/WGSLEncoder.js';
 
 const glslCode = `
 	vec3 desaturate( vec3 color ) {
@@ -7528,10 +7537,10 @@ const wgslCode = wgslTranspiler.parse( glslCode );
 While `glslFn` runs natively on WebGL backends, WebGPU requires WGSL. By leveraging the second `builder` parameter inside a TSL `Fn()`, we can create **`glslTFn`**: a hybrid function node that detects the active renderer backend and dynamically transpiles GLSL to WGSL on WebGPU, while retaining native GLSL execution on WebGL.
 
 ```js
-import Transpiler from 'three/addons/transpiler/Transpiler.js';
-import GLSLDecoder from 'three/addons/transpiler/GLSLDecoder.js';
-import WGSLEncoder from 'three/addons/transpiler/WGSLEncoder.js';
-import { Fn, glslFn, wgslFn } from 'three/tsl';
+import Transpiler from 'truce/addons/transpiler/Transpiler.js';
+import GLSLDecoder from 'truce/addons/transpiler/GLSLDecoder.js';
+import WGSLEncoder from 'truce/addons/transpiler/WGSLEncoder.js';
+import { Fn, glslFn, wgslFn } from 'truce/tsl';
 
 export const glslTFn = ( code, includes = [] ) => {
 
@@ -7573,10 +7582,10 @@ export const glslTFn = ( code, includes = [] ) => {
 
 ```tsl glslTFnExample
 import 'scenes/shaderball';
-import Transpiler from 'three/addons/transpiler/Transpiler.js';
-import GLSLDecoder from 'three/addons/transpiler/GLSLDecoder.js';
-import WGSLEncoder from 'three/addons/transpiler/WGSLEncoder.js';
-import { Fn, glslFn, wgslFn, positionLocal, time } from 'three/tsl';
+import Transpiler from 'truce/addons/transpiler/Transpiler.js';
+import GLSLDecoder from 'truce/addons/transpiler/GLSLDecoder.js';
+import WGSLEncoder from 'truce/addons/transpiler/WGSLEncoder.js';
+import { Fn, glslFn, wgslFn, positionLocal, time } from 'truce/tsl';
 
 // Dynamic transpiling GLSL function helper
 const glslTFn = ( code, includes = [] ) => {
@@ -7631,10 +7640,10 @@ model.material.colorNode = verticalWaves( { pos: positionLocal, t: time } );
 
 ```tsl manualTranspileExample
 import 'scenes/shaderball';
-import Transpiler from 'three/addons/transpiler/Transpiler.js';
-import GLSLDecoder from 'three/addons/transpiler/GLSLDecoder.js';
-import WGSLEncoder from 'three/addons/transpiler/WGSLEncoder.js';
-import { wgslFn, positionLocal, time } from 'three/tsl';
+import Transpiler from 'truce/addons/transpiler/Transpiler.js';
+import GLSLDecoder from 'truce/addons/transpiler/GLSLDecoder.js';
+import WGSLEncoder from 'truce/addons/transpiler/WGSLEncoder.js';
+import { wgslFn, positionLocal, time } from 'truce/tsl';
 
 // 1. Original GLSL shader code
 const glslSource = `
@@ -7679,7 +7688,7 @@ To define a native WGSL function, pass a standard WGSL function string to `wgslF
 :::
 
 ```js
-import { wgslFn, positionLocal, time } from 'three/tsl';
+import { wgslFn, positionLocal, time } from 'truce/tsl';
 
 // 1. Define a native WGSL function
 const proceduralPattern = wgslFn( `
@@ -7725,7 +7734,7 @@ material.colorNode = proceduralPattern( positionLocal, time );
 
 ```tsl wgslBasicExample
 import 'scenes/shaderball';
-import { wgslFn, positionLocal, time } from 'three/tsl';
+import { wgslFn, positionLocal, time } from 'truce/tsl';
 
 // Define a native WGSL function
 const proceduralPattern = wgslFn( `
@@ -7749,7 +7758,7 @@ model.material.colorNode = proceduralPattern( { pos: positionLocal, t: time } );
 
 ```tsl wgslIncludesExample
 import 'scenes/shaderball';
-import { wgslFn, positionLocal, time, color } from 'three/tsl';
+import { wgslFn, positionLocal, time, color } from 'truce/tsl';
 
 // 1. Helper WGSL function: luminance calculation
 const luminanceWGSL = wgslFn( `
@@ -7785,8 +7794,8 @@ model.material.colorNode = duotoneWGSL( {
 
 ```tsl wgslTextureExample
 import 'scenes/shaderball';
-import * as THREE from 'three';
-import { wgslFn, texture, uv, color } from 'three/tsl';
+import * as THREE from 'truce';
+import { wgslFn, texture, uv, color } from 'truce/tsl';
 
 const map = new THREE.TextureLoader().load( '../examples/textures/uv_grid_opengl.jpg' );
 map.wrapS = THREE.RepeatWrapping;
@@ -7831,7 +7840,7 @@ To define a native GLSL function, pass a standard GLSL function string to `glslF
 :::
 
 ```js
-import { glslFn, positionLocal, time } from 'three/tsl';
+import { glslFn, positionLocal, time } from 'truce/tsl';
 
 // 1. Define a native GLSL function
 const proceduralGLSL = glslFn( `

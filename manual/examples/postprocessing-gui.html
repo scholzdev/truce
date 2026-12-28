@@ -23,20 +23,20 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "../../build/three.module.js",
-    "three/addons/": "../../examples/jsm/"
+    "truce": "../../build/three.module.js",
+    "truce/addons/": "../../examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
-import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { BloomPass } from 'three/addons/postprocessing/BloomPass.js';
-import { FilmPass } from 'three/addons/postprocessing/FilmPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+import * as THREE from 'truce';
+import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'truce/addons/postprocessing/RenderPass.js';
+import { BloomPass } from 'truce/addons/postprocessing/BloomPass.js';
+import { FilmPass } from 'truce/addons/postprocessing/FilmPass.js';
+import { OutputPass } from 'truce/addons/postprocessing/OutputPass.js';
+import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
 function main() {
 

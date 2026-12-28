@@ -25,21 +25,21 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass } from 'three/tsl';
-			import { dotScreen } from 'three/addons/tsl/display/DotScreenNode.js';
-			import { rgbShift } from 'three/addons/tsl/display/RGBShiftNode.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass } from 'truce/tsl';
+			import { dotScreen } from 'truce/addons/tsl/display/DotScreenNode.js';
+			import { rgbShift } from 'truce/addons/tsl/display/RGBShiftNode.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			let camera, renderer, renderPipeline;
 			let object;

@@ -19,18 +19,18 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-			import { XRButton } from 'three/addons/webxr/XRButton.js';
+			import * as THREE from 'truce';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { MarchingCubes } from 'truce/addons/objects/MarchingCubes.js';
+			import { XRButton } from 'truce/addons/webxr/XRButton.js';
 
 			let container;
 			let camera, scene, renderer;

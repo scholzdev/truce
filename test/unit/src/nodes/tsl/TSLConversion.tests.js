@@ -5,7 +5,7 @@ import {
 	viewZToReversedPerspectiveDepth, perspectiveDepthToViewZ,
 	viewZToReversedOrthographicDepth, orthographicDepthToViewZ,
 	viewZToLogarithmicDepth
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Rec. 709 luminance coefficients, passed explicitly to every luminance()

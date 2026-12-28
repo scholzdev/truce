@@ -16,9 +16,9 @@ import {
 	VSMShadowMap,
 	RendererUtils,
 	Quaternion
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
-import { Fn, int, lightShadowMatrix, mix, normalWorld, reference, renderGroup, shadow, shadowPositionWorld, texture, vec2, vec3, vec4, NodeUpdateType } from 'three/tsl';
+import { Fn, int, lightShadowMatrix, mix, normalWorld, reference, renderGroup, shadow, shadowPositionWorld, texture, vec2, vec3, vec4, NodeUpdateType } from 'truce/tsl';
 
 const { resetRendererAndSceneState, restoreRendererAndSceneState } = RendererUtils;
 let _rendererState;
@@ -49,7 +49,7 @@ class LwLight extends Object3D {
  *
  * @class
  * @augments ShadowBaseNode
- * @three_import import { TileShadowNode } from 'three/addons/tsl/shadows/TileShadowNode.js';
+ * @three_import import { TileShadowNode } from 'truce/addons/tsl/shadows/TileShadowNode.js';
  */
 class TileShadowNode extends ShadowBaseNode {
 

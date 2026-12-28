@@ -1,5 +1,5 @@
-import { HalfFloatType, NodeMaterial, QuadMesh, RendererUtils, RenderTarget, RGBAFormat, StorageTexture } from 'three/webgpu';
-import { Fn, If, float, globalId, ivec2, mix, screenCoordinate, storageTexture, texture, textureStore, uvec2, vec2, vec4 } from 'three/tsl';
+import { HalfFloatType, NodeMaterial, QuadMesh, RendererUtils, RenderTarget, RGBAFormat, StorageTexture } from 'truce/webgpu';
+import { Fn, If, float, globalId, ivec2, mix, screenCoordinate, storageTexture, texture, textureStore, uvec2, vec2, vec4 } from 'truce/tsl';
 
 // the passes run in square workgroups of this many threads per side, one thread per texel
 const WORKGROUP_SIZE = 8;
@@ -37,7 +37,7 @@ let _rendererState;
  *
  * This class can only be used with {@link WebGPURenderer} and a WebGPU backend.
  *
- * @three_import import { GutterFillGenerator } from 'three/addons/utils/GutterFillGenerator.js';
+ * @three_import import { GutterFillGenerator } from 'truce/addons/utils/GutterFillGenerator.js';
  */
 class GutterFillGenerator {
 

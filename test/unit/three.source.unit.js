@@ -180,6 +180,9 @@ import './src/materials/ShaderMaterial.tests.js';
 import './src/materials/ShadowMaterial.tests.js';
 import './src/materials/SpriteMaterial.tests.js';
 
+//src/materials/nodes
+import './src/materials/nodes/manager/NodeMaterialObserver.tests.js';
+
 
 //src/math
 import './src/math/Box2.tests.js';
@@ -237,6 +240,8 @@ import './src/renderers/WebGLRenderTarget.tests.js';
 
 //src/renderers/common
 import './src/renderers/common/ClippingContext.tests.js';
+import './src/renderers/common/ObjectTable.tests.js';
+import './src/renderers/common/RenderList.tests.js'; import './src/renderers/common/RenderObjects.tests.js';
 import './src/renderers/common/ZLayer.tests.js';
 
 //src/renderers/shaders
@@ -277,6 +282,7 @@ import './src/textures/VideoTexture.tests.js';
 //src/nodes/display
 import './src/nodes/display/PassNode.tests.js';
 import './src/nodes/display/ViewportTextureNode.tests.js';
+import './src/nodes/display/ViewportDepthNode.tests.js';
 import './src/nodes/display/ViewportDepthTextureNode.tests.js';
 
 //src/nodes/lighting

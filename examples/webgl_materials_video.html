@@ -27,20 +27,20 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-			import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-			import { BloomPass } from 'three/addons/postprocessing/BloomPass.js';
-			import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+			import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
+			import { RenderPass } from 'truce/addons/postprocessing/RenderPass.js';
+			import { BloomPass } from 'truce/addons/postprocessing/BloomPass.js';
+			import { OutputPass } from 'truce/addons/postprocessing/OutputPass.js';
 
 			let container;
 

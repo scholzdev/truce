@@ -19,17 +19,17 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { PVRLoader } from 'three/addons/loaders/PVRLoader.js';
+			import { PVRLoader } from 'truce/addons/loaders/PVRLoader.js';
 
 			let camera, scene, renderer;
 			const meshes = [];

@@ -26,6 +26,11 @@
 		<script type="importmap">
 			{
 				"imports": {
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/",
+
 					"three": "../build/three.webgpu.js",
 					"three/webgpu": "../build/three.webgpu.js",
 					"three/tsl": "../build/three.tsl.js",
@@ -36,31 +41,31 @@
 		</script>
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 			import {
 				Fn, abs, attribute, floor, fract, int, min, uniformArray, cameraPosition, color, distance, dot, exp, float, fog, hash, instanceIndex, length, luminance, max, mix, mx_noise_float, normalize,
 				diffuseColor, normalView, normalViewGeometry, normalWorld, pass, pmremTexture, positionViewDirection, transformNormalToView, positionGeometry, positionLocal, positionWorld, renderOutput, saturation, screenUV, sin, smoothstep,
 				texture, texture3D, time, uniform, varying, vec2, vec3, vec4, vibrance
-			} from 'three/tsl';
+			} from 'truce/tsl';
 
-			import { Capsule } from 'three/addons/math/Capsule.js';
-			import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
-			import { MeshletDrawingPipeline } from 'three/addons/pipelines/MeshletDrawingPipeline.js';
-			import { VisibilityBufferDrawingPipeline } from 'three/addons/pipelines/VisibilityBufferDrawingPipeline.js';
-			import { ImpostorAtlas } from 'three/addons/utils/ImpostorAtlas.js';
-			import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+			import { Capsule } from 'truce/addons/math/Capsule.js';
+			import { CSMShadowNode } from 'truce/addons/csm/CSMShadowNode.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
+			import { MeshletDrawingPipeline } from 'truce/addons/pipelines/MeshletDrawingPipeline.js';
+			import { VisibilityBufferDrawingPipeline } from 'truce/addons/pipelines/VisibilityBufferDrawingPipeline.js';
+			import { ImpostorAtlas } from 'truce/addons/utils/ImpostorAtlas.js';
+			import { mergeGeometries, mergeVertices } from 'truce/addons/utils/BufferGeometryUtils.js';
 			import { Tree } from '@dgreenheck/ez-tree';
-			import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
-			import { TerrainGenerator } from 'three/addons/generators/TerrainGenerator.js';
-			import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
-			import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
-			import { LUTCubeLoader } from 'three/addons/loaders/LUTCubeLoader.js';
-			import { LUT3dlLoader } from 'three/addons/loaders/LUT3dlLoader.js';
-			import { lut3D } from 'three/addons/tsl/display/Lut3DNode.js';
+			import { SkyMesh } from 'truce/addons/objects/SkyMesh.js';
+			import { TerrainGenerator } from 'truce/addons/generators/TerrainGenerator.js';
+			import { ImprovedNoise } from 'truce/addons/math/ImprovedNoise.js';
+			import { PLYLoader } from 'truce/addons/loaders/PLYLoader.js';
+			import { LUTCubeLoader } from 'truce/addons/loaders/LUTCubeLoader.js';
+			import { LUT3dlLoader } from 'truce/addons/loaders/LUT3dlLoader.js';
+			import { lut3D } from 'truce/addons/tsl/display/Lut3DNode.js';
 
-			import WebGPU from 'three/addons/capabilities/WebGPU.js';
+			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
 
 			if ( WebGPU.isAvailable() === false ) {
 

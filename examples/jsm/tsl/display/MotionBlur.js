@@ -1,4 +1,4 @@
-import { Fn, float, uv, Loop, int, vec4 } from 'three/tsl';
+import { Fn, float, uv, Loop, int, vec4 } from 'truce/tsl';
 
 /**
  * Applies a motion blur effect to the given input node.

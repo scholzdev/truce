@@ -22,23 +22,23 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { SunLight } from 'three/addons/lights/SunLight.js';
-			import { FirstPersonControls } from 'three/addons/controls/FirstPersonControls.js';
-			import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { Sky } from 'three/addons/objects/Sky.js';
-			import { LightProbeGridWebGL } from 'three/addons/lighting/LightProbeGridWebGL.js';
-			import { LightProbeGridHelperWebGL } from 'three/addons/helpers/LightProbeGridHelperWebGL.js';
+			import { SunLight } from 'truce/addons/lights/SunLight.js';
+			import { FirstPersonControls } from 'truce/addons/controls/FirstPersonControls.js';
+			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { Sky } from 'truce/addons/objects/Sky.js';
+			import { LightProbeGridWebGL } from 'truce/addons/lighting/LightProbeGridWebGL.js';
+			import { LightProbeGridHelperWebGL } from 'truce/addons/helpers/LightProbeGridHelperWebGL.js';
 
 			const MODEL_INDEX_URL = 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/model-index.json';
 			const SAMPLE_ASSETS_BASE_URL = 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/';

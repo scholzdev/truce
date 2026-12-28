@@ -17,18 +17,18 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { AsciiEffect } from 'three/addons/effects/AsciiEffect.js';
-			import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
+			import { AsciiEffect } from 'truce/addons/effects/AsciiEffect.js';
+			import { TrackballControls } from 'truce/addons/controls/TrackballControls.js';
 
 			let camera, controls, scene, renderer, effect;
 

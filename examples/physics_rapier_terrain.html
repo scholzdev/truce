@@ -22,18 +22,18 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
-			import Stats from 'three/addons/libs/stats.module.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { RapierPhysics } from 'three/addons/physics/RapierPhysics.js';
+			import * as THREE from 'truce';
+			import Stats from 'truce/addons/libs/stats.module.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { RapierPhysics } from 'truce/addons/physics/RapierPhysics.js';
 
 			// Heightfield parameters
 			const terrainWidthExtents = 100;

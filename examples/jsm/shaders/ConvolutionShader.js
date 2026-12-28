@@ -1,10 +1,10 @@
 import {
 	Vector2
-} from 'three';
+} from 'truce';
 
 /**
  * @module ConvolutionShader
- * @three_import import { ConvolutionShader } from 'three/addons/shaders/ConvolutionShader.js';
+ * @three_import import { ConvolutionShader } from 'truce/addons/shaders/ConvolutionShader.js';
  */
 
 /**

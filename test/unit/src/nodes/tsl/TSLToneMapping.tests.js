@@ -2,7 +2,7 @@ import {
 	float, vec3,
 	linearToneMapping, reinhardToneMapping, cineonToneMapping,
 	acesFilmicToneMapping, agxToneMapping, neutralToneMapping
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Tone-mapping function coverage (src/nodes/display/ToneMappingFunctions.js).

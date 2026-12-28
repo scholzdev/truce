@@ -1,4 +1,4 @@
-import { Timer, Vector3, Quaternion, Matrix4 } from 'three';
+import { Timer, Vector3, Quaternion, Matrix4 } from 'truce';
 
 const RAPIER_PATH = 'https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs';
 
@@ -91,7 +91,7 @@ function getShape( geometry ) {
  * @name RapierPhysics
  * @class
  * @hideconstructor
- * @three_import import { RapierPhysics } from 'three/addons/physics/RapierPhysics.js';
+ * @three_import import { RapierPhysics } from 'truce/addons/physics/RapierPhysics.js';
  */
 async function RapierPhysics() {
 

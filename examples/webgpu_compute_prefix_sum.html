@@ -28,22 +28,22 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { vec3, vec4, uv, uint, Fn, vec2, uvec2, floor, instanceIndex } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { vec3, vec4, uv, uint, Fn, vec2, uvec2, floor, instanceIndex } from 'truce/tsl';
 
-			import { PrefixSum } from 'three/addons/gpgpu/PrefixSum.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import WebGPU from 'three/addons/capabilities/WebGPU.js';
+			import { PrefixSum } from 'truce/addons/gpgpu/PrefixSum.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
 
 			if ( WebGPU.isAvailable() === false ) {
 

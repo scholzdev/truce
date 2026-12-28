@@ -1,4 +1,4 @@
-import { DefaultLoadingManager } from 'three';
+import { DefaultLoadingManager } from 'truce';
 
 const END_DELAY = 500; // the loading ends when nothing else started meanwhile
 const FINISH_DURATION = 1000; // how long 100% and the check are shown
@@ -283,7 +283,7 @@ function setText( element, text ) {
  * loadingScreen.show();
  * ```
  *
- * @three_import import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
+ * @three_import import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
  */
 class LoadingScreen {
 

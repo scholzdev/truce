@@ -1,7 +1,7 @@
 import {
 	float, vec3, vec4,
 	vibrance, cdl
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Additional color-adjustment coverage that doesn't already live in

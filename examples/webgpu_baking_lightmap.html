@@ -25,6 +25,11 @@
 		<script type="importmap">
 			{
 				"imports": {
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/",
+
 					"three": "../build/three.webgpu.js",
 					"three/webgpu": "../build/three.webgpu.js",
 					"three/tsl": "../build/three.tsl.js",
@@ -36,21 +41,21 @@
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { texture } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { texture } from 'truce/tsl';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
-			import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
-			import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
-			import { LightMapper } from 'three/addons/lighting/LightMapper.js';
-			import { denoise } from 'three/addons/tsl/display/DenoiseNode.js';
-			import { RayTracedRadiosity, rayTracedRadiosityIrradiance } from 'three/addons/lighting/RayTracedRadiosity.js';
-			import { unwrapUVs } from 'three/addons/utils/unwrapUVs.js';
-			import { SeamStitchGenerator } from 'three/addons/utils/SeamStitchGenerator.js';
-			import { GutterFillGenerator } from 'three/addons/utils/GutterFillGenerator.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
+			import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
+			import { HDRLoader } from 'truce/addons/loaders/HDRLoader.js';
+			import { LightMapper } from 'truce/addons/lighting/LightMapper.js';
+			import { denoise } from 'truce/addons/tsl/display/DenoiseNode.js';
+			import { RayTracedRadiosity, rayTracedRadiosityIrradiance } from 'truce/addons/lighting/RayTracedRadiosity.js';
+			import { unwrapUVs } from 'truce/addons/utils/unwrapUVs.js';
+			import { SeamStitchGenerator } from 'truce/addons/utils/SeamStitchGenerator.js';
+			import { GutterFillGenerator } from 'truce/addons/utils/GutterFillGenerator.js';
 
-			import WebGPU from 'three/addons/capabilities/WebGPU.js';
+			import WebGPU from 'truce/addons/capabilities/WebGPU.js';
 
 			if ( WebGPU.isAvailable() === false ) {
 

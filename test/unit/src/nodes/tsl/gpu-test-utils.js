@@ -65,8 +65,8 @@
 // memory-size concern; see `gpuFuzzTest`'s `maxColumnsPerSite` option below
 // for where that budget is spent explicitly rather than by accident.
 
-import { Fn, If, Stack, instanceIndex, instancedArray, float, vec4 } from 'three/tsl';
-import { WebGPURenderer, Node } from 'three/webgpu';
+import { Fn, If, Stack, instanceIndex, instancedArray, float, vec4 } from 'truce/tsl';
+import { WebGPURenderer, Node } from 'truce/webgpu';
 
 export const Kind = {
 	EQ: 'eq',
@@ -270,6 +270,37 @@ export async function getSharedRenderer( backend ) {
 	}
 
 	return sharedRenderers[ backend ];
+
+}
+
+// Runs `run` and returns how many shader programs the renderer built meanwhile.
+// `renderer.info.memory.programs` does not tell: the programs of disposed objects
+// are freed some frames later, so an earlier test can make the number go down.
+export async function countBuiltPrograms( renderer, run ) {
+
+	const { backend } = renderer;
+	const createProgram = backend.createProgram;
+
+	let count = 0;
+
+	backend.createProgram = ( program ) => {
+
+		count ++;
+		createProgram.call( backend, program );
+
+	};
+
+	try {
+
+		await run();
+
+	} finally {
+
+		delete backend.createProgram; // the method of the prototype again
+
+	}
+
+	return count;
 
 }
 

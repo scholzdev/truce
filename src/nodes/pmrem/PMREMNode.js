@@ -239,6 +239,22 @@ class PMREMNode extends Node {
 
 	}
 
+	/**
+	 * Sets the uniform group of the PMREM.
+	 *
+	 * @param {UniformGroupNode} group - The uniform group.
+	 * @return {PMREMNode} A reference to this node.
+	 */
+	setGroup( group ) {
+
+		this._texture.setGroup( group );
+		this._maxLod.setGroup( group );
+		this._size.setGroup( group );
+
+		return this;
+
+	}
+
 	updateBefore( frame ) {
 
 		const texture = this._value;

@@ -29,26 +29,26 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { mix, mul, oneMinus, positionLocal, smoothstep, texture, time, rotateUV, Fn, uv, vec2, vec3, vec4, pass, texture3D, uniform, renderOutput } from 'three/tsl';
-			import { lut3D } from 'three/addons/tsl/display/Lut3DNode.js';
+			import * as THREE from 'truce/webgpu';
+			import { mix, mul, oneMinus, positionLocal, smoothstep, texture, time, rotateUV, Fn, uv, vec2, vec3, vec4, pass, texture3D, uniform, renderOutput } from 'truce/tsl';
+			import { lut3D } from 'truce/addons/tsl/display/Lut3DNode.js';
 
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-			import { LUTCubeLoader } from 'three/addons/loaders/LUTCubeLoader.js';
-			import { LUT3dlLoader } from 'three/addons/loaders/LUT3dlLoader.js';
-			import { LUTImageLoader } from 'three/addons/loaders/LUTImageLoader.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
+			import { LUTCubeLoader } from 'truce/addons/loaders/LUTCubeLoader.js';
+			import { LUT3dlLoader } from 'truce/addons/loaders/LUT3dlLoader.js';
+			import { LUTImageLoader } from 'truce/addons/loaders/LUTImageLoader.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			const params = {
 				lut: 'Bourbon 64.CUBE',

@@ -1,5 +1,5 @@
-import { BufferAttribute } from 'three';
-import { normalView, positionView } from 'three/tsl';
+import { BufferAttribute } from 'truce';
+import { normalView, positionView } from 'truce/tsl';
 import { mergeVertices } from '../../utils/BufferGeometryUtils.js';
 
 // Keep parts indexed and tag their material zone before merging.

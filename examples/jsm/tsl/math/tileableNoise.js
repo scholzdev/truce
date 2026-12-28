@@ -1,5 +1,5 @@
-import { Data3DTexture, LinearFilter, RepeatWrapping } from 'three/webgpu';
-import { texture3D } from 'three/tsl';
+import { Data3DTexture, LinearFilter, RepeatWrapping } from 'truce/webgpu';
+import { texture3D } from 'truce/tsl';
 
 let _noise = null;
 

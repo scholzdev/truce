@@ -315,7 +315,9 @@ class Geometries extends DataMap {
 
 		const bufferAttribute = this.backend.getBufferAttribute( attribute );
 
-		if ( this.attributeCall.get( bufferAttribute ) !== callId ) {
+		// a callback can dispose the geometry in the middle of a render call
+
+		if ( this.attributeCall.get( bufferAttribute ) !== callId || this.attributes.has( bufferAttribute ) === false ) {
 
 			this.attributes.update( bufferAttribute, type );
 

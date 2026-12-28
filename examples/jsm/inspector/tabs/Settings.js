@@ -1,5 +1,5 @@
 import { Parameters } from './Parameters.js';
-import { WebGPURenderer, WebGLBackend, Node } from 'three/webgpu';
+import { WebGPURenderer, WebGLBackend, Node } from 'truce/webgpu';
 import { getItem, setItem } from '../Storage.js';
 
 const _extensions = [

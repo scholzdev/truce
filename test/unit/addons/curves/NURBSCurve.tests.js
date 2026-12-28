@@ -1,5 +1,5 @@
 import { NURBSCurve } from '../../../../examples/jsm/curves/NURBSCurve.js';
-import { MathUtils, Vector4 } from 'three';
+import { MathUtils, Vector4 } from 'truce';
 
 export default QUnit.module( 'Extras', () => {
 

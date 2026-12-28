@@ -23,21 +23,21 @@
 	<script type="importmap">
 		{
 			"imports": {
-				"three": "../build/three.module.js",
-				"three/addons/": "./jsm/"
+				"truce": "../build/three.module.js",
+				"truce/addons/": "./jsm/"
 			}
 		}
 	</script>
 
 	<script type="module">
 
-		import * as THREE from 'three';
+		import * as THREE from 'truce';
 
-		import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-		import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-		import { RenderPixelatedPass } from 'three/addons/postprocessing/RenderPixelatedPass.js';
-		import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-		import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+		import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+		import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
+		import { RenderPixelatedPass } from 'truce/addons/postprocessing/RenderPixelatedPass.js';
+		import { OutputPass } from 'truce/addons/postprocessing/OutputPass.js';
+		import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
 		let camera, scene, renderer, composer, controls, crystalMesh, timer;
 		let gui, params;

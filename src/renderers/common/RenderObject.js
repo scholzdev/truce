@@ -96,8 +96,9 @@ class RenderObject {
 	 * @param {LightsNode} lightsNode - The lights node.
 	 * @param {RenderContext} renderContext - The render context.
 	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {?number} [kind=null] - The kind of the objects if several objects share the render object with the object table.
 	 */
-	constructor( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext ) {
+	constructor( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, kind = null ) {
 
 		this.id = _id ++;
 
@@ -276,6 +277,23 @@ class RenderObject {
 		this.clippingContextCacheKey = clippingContext !== null ? clippingContext.cacheKey : '';
 
 		/**
+		 * The kind of the objects that share this render object with the object table, `null` if it belongs
+		 * to a single object. `object` is one of the objects then.
+		 *
+		 * @type {?number}
+		 * @default null
+		 */
+		this.kind = kind;
+
+		/**
+		 * The ID of the pass in which the render object is shared.
+		 *
+		 * @type {?string}
+		 * @default null
+		 */
+		this.passId = null;
+
+		/**
 		 * The initial node cache key.
 		 *
 		 * @type {number}
@@ -324,6 +342,14 @@ class RenderObject {
 		this._monitor = null;
 
 		/**
+		 * The values the node material observer has seen at the last refresh.
+		 *
+		 * @type {?Object}
+		 * @default null
+		 */
+		this.monitorData = null;
+
+		/**
 		 * The object's original material when this render object is drawn with an
 		 * override material.
 		 *
@@ -341,12 +367,76 @@ class RenderObject {
 		this.sourceMaterialVersion = this._sourceMaterial !== null ? this._sourceMaterial.version : 0;
 
 		/**
+		 * The rows of the object table that are drawn. Only relevant if the render object is shared.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.firstInstance = 0;
+
+		/**
+		 * The number of objects that are drawn. Only relevant if the render object is shared.
+		 *
+		 * @type {number}
+		 * @default 1
+		 */
+		this.instanceCount = 1;
+
+		/**
+		 * The render call in which the shared render object was updated.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.renderId = - 1;
+
+		/**
+		 * The version of the object table at the last refresh of the shared render object.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.tableVersion = - 1;
+
+		/**
+		 * The epoch of the object table in which the shared render object was used, see {@link ObjectTable#epoch}.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.epoch = - 1;
+
+		/**
+		 * The index of the copy that is used in the epoch.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.copy = 0;
+
+		/**
+		 * Whether the objects of one draw call can share this render object or not.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.isShareable = false;
+
+		/**
 		 * An event listener which is defined by `RenderObjects`. It performs
 		 * clean up tasks when `dispose()` on this render object.
 		 *
 		 * @method
 		 */
 		this.onDispose = null;
+
+		/**
+		 * An event listener which is defined by `RenderObjects`. It is executed when the
+		 * geometry of a shared render object is disposed.
+		 *
+		 * @method
+		 */
+		this.onRelease = null;
 
 		/**
 		 * This flag can be used for type testing.
@@ -376,6 +466,14 @@ class RenderObject {
 		 * @method
 		 */
 		this.onGeometryDispose = () => {
+
+			if ( this.kind !== null ) {
+
+				this.onRelease();
+				this.kind = null; // render items don't use it anymore
+				return;
+
+			}
 
 			this._geometries.deleteNodeAttributes( this );
 			this._geometries.deleteVertexState( this );
@@ -412,7 +510,7 @@ class RenderObject {
 
 		};
 
-		this.object.addEventListener( 'dispose', this.onObjectDispose );
+		if ( this.kind === null ) this.object.addEventListener( 'dispose', this.onObjectDispose );
 		this.material.addEventListener( 'dispose', this.onMaterialDispose );
 		this.geometry.addEventListener( 'dispose', this.onGeometryDispose );
 
@@ -558,13 +656,15 @@ class RenderObject {
 	 */
 	getChainArray() {
 
+		const key = this.kind !== null ? this.geometry : this.object;
+
 		if ( this._sourceMaterial !== null ) {
 
-			return [ this.object, this.material, this.context, this.lightsNode, this._sourceMaterial ];
+			return [ key, this.material, this.context, this.lightsNode, this._sourceMaterial ];
 
 		}
 
-		return [ this.object, this.material, this.context, this.lightsNode ];
+		return [ key, this.material, this.context, this.lightsNode ];
 
 	}
 
@@ -701,6 +801,13 @@ class RenderObject {
 		}
 
 		if ( instanceCount === 0 ) return null;
+
+		if ( this.kind !== null ) {
+
+			instanceCount = this.instanceCount;
+			drawParams.firstInstance = this.firstInstance;
+
+		}
 
 		drawParams.instanceCount = instanceCount;
 
@@ -1057,13 +1164,36 @@ class RenderObject {
 	}
 
 	/**
-	 * Returns the render object's cache key.
+	 * Returns the render object's cache key. The shader that reads the object table has the negative key of the
+	 * shader for a single object.
 	 *
 	 * @return {number} The cache key.
 	 */
 	getCacheKey() {
 
-		return this.getMaterialCacheKey() + this.getDynamicCacheKey();
+		const cacheKey = this.getMaterialCacheKey() + this.getDynamicCacheKey();
+
+		return this.kind !== null ? - cacheKey : cacheKey;
+
+	}
+
+	/**
+	 * Drops everything that only a draw call needs, so that a removed model does not stay in memory. What is
+	 * left are the shader and the pipeline, see `RenderObjects`.
+	 */
+	release() {
+
+		this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+
+		this.object = null;
+		this.geometry = null;
+		this.scene = null;
+		this.camera = null;
+		this.drawRange = null;
+		this.group = null;
+		this.attributes = null;
+		this.vertexBuffers = null;
+		this.monitorData = null;
 
 	}
 
@@ -1072,9 +1202,14 @@ class RenderObject {
 	 */
 	dispose() {
 
-		this.object.removeEventListener( 'dispose', this.onObjectDispose );
+		if ( this.geometry !== null ) {
+
+			this.object.removeEventListener( 'dispose', this.onObjectDispose );
+			this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+
+		}
+
 		this.material.removeEventListener( 'dispose', this.onMaterialDispose );
-		this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
 
 		this.lightsNode.removeEventListener( 'dispose', this.onLightsNodeDispose );
 
@@ -1085,6 +1220,9 @@ class RenderObject {
 		}
 
 		this.onDispose();
+
+		// render items don't use it anymore
+		this.kind = null;
 
 	}
 

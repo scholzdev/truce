@@ -27,10 +27,10 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
@@ -42,13 +42,13 @@
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { Fn, color, mx_worley_noise_float, time } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { Fn, color, mx_worley_noise_float, time } from 'truce/tsl';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
-			import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+			import { PLYLoader } from 'truce/addons/loaders/PLYLoader.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 
 			let renderer, scene, camera;
 

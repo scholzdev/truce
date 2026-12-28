@@ -2,7 +2,7 @@ import {
 	Fn, instanceIndex, instancedArray,
 	localId, workgroupId, globalId, numWorkgroups,
 	uint
-} from 'three/tsl';
+} from 'truce/tsl';
 import { rawComputeTest, readUintBuffer } from './gpu-raw-test-utils.js';
 
 // Coverage for the compute-scope builtins in ComputeBuiltinNode.js

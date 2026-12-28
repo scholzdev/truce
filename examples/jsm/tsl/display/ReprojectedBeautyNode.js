@@ -1,5 +1,5 @@
-import { SampleNode, Vector2 } from 'three/webgpu';
-import { Fn, depthToViewZ, float, isBackgroundDepth, ivec2, texture, textureSize, uniform, vec2, vec3, vec4 } from 'three/tsl';
+import { SampleNode, Vector2 } from 'truce/webgpu';
+import { Fn, depthToViewZ, float, isBackgroundDepth, ivec2, texture, textureSize, uniform, vec2, vec3, vec4 } from 'truce/tsl';
 
 /**
  * Reprojects the beauty of the previous frame into the current one, so screen-space
@@ -25,7 +25,7 @@ import { Fn, depthToViewZ, float, isBackgroundDepth, ivec2, texture, textureSize
  * Note: This node can only be used with `WebGPURenderer`.
  *
  * @augments SampleNode
- * @three_import import { reprojectedBeauty } from 'three/addons/tsl/display/ReprojectedBeautyNode.js';
+ * @three_import import { reprojectedBeauty } from 'truce/addons/tsl/display/ReprojectedBeautyNode.js';
  */
 class ReprojectedBeautyNode extends SampleNode {
 

@@ -2,7 +2,7 @@ import {
 	float, vec2, vec3, mat3,
 	directPointLight, getDistanceAttenuation,
 	LTC_Evaluate, LTC_Evaluate_Volume, LTC_Uv
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Coverage for the remaining, previously-uncovered BSDF/lighting building

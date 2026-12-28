@@ -5,7 +5,7 @@ import {
 	FrontSide,
 	Mesh,
 	BoxGeometry
-} from 'three/webgpu';
+} from 'truce/webgpu';
 
 import {
 	Fn, If, Loop, vec2, ivec2, vec3, vec4, mat3, uint, float, int, min, max, floor, ceil, select, struct, transformNormal, floatBitsToUint, uintBitsToFloat,
@@ -14,7 +14,7 @@ import {
 	positionLocal, positionWorld, positionWorldDirection, positionView, positionViewDirection,
 	normalLocal, normalViewGeometry, normalWorldGeometry, tangentViewFrame, bitangentViewFrame, modelWorldMatrix, modelViewMatrix, modelPosition, atomicMax, atomicAdd, atomicStore, atomicLoad, atomicExchange,
 	workgroupArray, workgroupBarrier
-} from 'three/tsl';
+} from 'truce/tsl';
 
 import { MeshletDrawingPipeline, MeshletBatch, cacheAttributes, createDebugMaterial, createDrawMaterial, createOcclusion, getQueueCapacity, CULLED, LOD_MASK } from './MeshletDrawingPipeline.js';
 import { MESHLET_SIZE } from '../utils/MeshletGeometryUtils.js';

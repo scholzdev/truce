@@ -21,26 +21,26 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+			import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 
-			import { Octree } from 'three/addons/math/Octree.js';
-			import { OctreeHelper } from 'three/addons/helpers/OctreeHelper.js';
+			import { Octree } from 'truce/addons/math/Octree.js';
+			import { OctreeHelper } from 'truce/addons/helpers/OctreeHelper.js';
 
-			import { Capsule } from 'three/addons/math/Capsule.js';
+			import { Capsule } from 'truce/addons/math/Capsule.js';
 
-			import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+			import { GUI } from 'truce/addons/libs/lil-gui.module.min.js';
 
 			const timer = new THREE.Timer();
 			timer.connect( document );

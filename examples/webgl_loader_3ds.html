@@ -19,18 +19,18 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
-			import { TDSLoader } from 'three/addons/loaders/TDSLoader.js';
+			import { TrackballControls } from 'truce/addons/controls/TrackballControls.js';
+			import { TDSLoader } from 'truce/addons/loaders/TDSLoader.js';
 
 			let container, controls;
 			let camera, scene, renderer;

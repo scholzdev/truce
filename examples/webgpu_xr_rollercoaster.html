@@ -14,16 +14,16 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
+			import * as THREE from 'truce/webgpu';
 
 			import {
 				RollerCoasterGeometry,
@@ -31,9 +31,9 @@
 				RollerCoasterLiftersGeometry,
 				TreesGeometry,
 				SkyGeometry
-			} from 'three/addons/misc/RollerCoaster.js';
-			import { VRButton } from 'three/addons/webxr/VRButton.js';
-			import { setupWebGLXRFallback } from 'three/addons/webxr/WebGLXRFallback.js';
+			} from 'truce/addons/misc/RollerCoaster.js';
+			import { VRButton } from 'truce/addons/webxr/VRButton.js';
+			import { setupWebGLXRFallback } from 'truce/addons/webxr/WebGLXRFallback.js';
 
 			let mesh, material, geometry;
 			let renderer, renderPipeline;

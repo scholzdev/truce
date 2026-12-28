@@ -19,6 +19,7 @@ import Lighting from './Lighting.js';
 import XRManager from './XRManager.js';
 import InspectorBase from './InspectorBase.js';
 import CanvasTarget from './CanvasTarget.js';
+import ObjectTable, { PLAIN } from './ObjectTable.js';
 import { AttributeType } from './Constants.js';
 import StandardDrawingPipeline from './StandardDrawingPipeline.js';
 import BackgroundBlurGenerator from './extras/BackgroundBlurGenerator.js';
@@ -30,12 +31,14 @@ import { Scene } from '../../scenes/Scene.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
 import { Vector2 } from '../../math/Vector2.js';
 import { Vector4 } from '../../math/Vector4.js';
+import { hasCallback } from '../../core/Object3D.js';
 import { RenderTarget } from '../../core/RenderTarget.js';
 import { DoubleSide, BackSide, FrontSide, SRGBColorSpace, NoToneMapping, LinearFilter, HalfFloatType, RGBAFormat, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, RenderObjectRefreshType } from '../../constants.js';
 
 import { float, vec3, vec4, Fn } from '../../nodes/tsl/TSLCore.js';
 import { reference } from '../../nodes/accessors/ReferenceNode.js';
 import { highpModelNormalViewMatrix, highpModelViewMatrix } from '../../nodes/accessors/ModelNode.js';
+import { ObjectTableNode } from '../../nodes/accessors/ObjectTable.js';
 import { context } from '../../nodes/core/ContextNode.js';
 import { error, warn, warnOnce, yieldToMain } from '../../utils.js';
 
@@ -43,6 +46,9 @@ const _scene = /*@__PURE__*/ new Scene();
 const _drawingBufferSize = /*@__PURE__*/ new Vector2();
 const _screen = /*@__PURE__*/ new Vector4();
 const _vector4 = /*@__PURE__*/ new Vector4();
+
+// Unique for all renderers, because they check the changes of shared materials and geometries once per ID.
+let _renderId = 0;
 
 const _shadowSide = { [ FrontSide ]: BackSide, [ BackSide ]: FrontSide, [ DoubleSide ]: DoubleSide };
 
@@ -786,8 +792,24 @@ class Renderer {
 		this._callDepth = - 1;
 
 		/**
-		 * The number of `render()` calls in progress. Unlike `_callDepth`, it still counts the
-		 * outer call while `Scene.onAfterRender()` runs.
+		 * The object tables, one per call depth. A nested render call must not overwrite the rows of the outer one.
+		 *
+		 * @private
+		 * @type {Array<ObjectTable>}
+		 */
+		this._objectTables = [];
+
+		/**
+		 * The node with the texture of the current object table.
+		 *
+		 * @private
+		 * @type {ObjectTableNode}
+		 */
+		this._objectTableNode = new ObjectTableNode();
+
+		/**
+		 * The number of `render()` calls in progress, and of objects that `compileAsync()` prepares. Unlike
+		 * `_callDepth`, it still counts the outer call while `Scene.onAfterRender()` runs.
 		 *
 		 * @private
 		 * @type {number}
@@ -1150,7 +1172,7 @@ class Renderer {
 
 			this._compilationPromises = compilationPromises;
 
-			nodeFrame.renderId ++;
+			nodeFrame.renderId = ++ _renderId;
 
 			//
 
@@ -1229,6 +1251,8 @@ class Renderer {
 
 			}
 
+			this._beginObjectTable( renderList, sceneRef, camera, scene.isQuadMesh === true );
+
 			// process render lists - _createObjectPipeline queues work in _compilationPromises
 
 			const opaqueObjects = renderList.opaque;
@@ -1292,16 +1316,19 @@ class Renderer {
 
 			try {
 
-				const renderObject = this._objects.get( item.object, item.material, item.scene, item.camera, item.lightsNode, item.renderContext, item.clippingContext, item.passId );
-				renderObject.drawRange = item.object.geometry.drawRange;
-				renderObject.group = item.group;
+				for ( const renderObject of this._getCompilationObjects( item ) ) {
 
-				this._nodes.updateBefore( renderObject );
-				this._geometries.updateForRender( renderObject );
-				this._nodes.updateForRender( renderObject );
-				this._bindings.updateForRender( renderObject );
-				this._pipelines.getForRender( renderObject, pipelinePromises );
-				this._nodes.updateAfter( renderObject );
+					renderObject.drawRange = renderObject.geometry.drawRange;
+					renderObject.group = item.group;
+
+					this._nodes.updateBefore( renderObject );
+					this._geometries.updateForRender( renderObject );
+					this._nodes.updateForRender( renderObject );
+					this._bindings.updateForRender( renderObject );
+					this._pipelines.getForRender( renderObject, pipelinePromises );
+					this._nodes.updateAfter( renderObject );
+
+				}
 
 			} finally {
 
@@ -1397,6 +1424,7 @@ class Renderer {
 		}
 
 		this._callDepth ++;
+		this._openRenderCalls ++;
 
 		// node builds take their shared bind groups from the current render context
 
@@ -1429,7 +1457,11 @@ class Renderer {
 
 		this._callDepth --;
 
+		this._restoreObjectTable();
+
 		this._precompilationState = precompilationState.previousPrecompilationState;
+
+		this._closeRenderCall();
 
 	}
 
@@ -1963,13 +1995,26 @@ class Renderer {
 
 		} finally {
 
-			this._openRenderCalls --;
+			this._closeRenderCall();
 
 		}
 
 		// a render call in Scene.onAfterRender() leaves the error to the outer one
 
 		if ( this._callDepth === - 1 && this._openRenderCalls === 0 ) this._throwNestedZLayerError();
+
+	}
+
+	/**
+	 * Must be called when a render call or the preparation of an object is finished.
+	 *
+	 * @private
+	 */
+	_closeRenderCall() {
+
+		this._openRenderCalls --;
+
+		if ( this._openRenderCalls === 0 ) this._objects.finishRender();
 
 	}
 
@@ -2243,7 +2288,7 @@ class Renderer {
 		this.info.render.frameCalls ++;
 		this.info.beginRender( scene, camera, renderTarget, this.getActiveCubeFace(), this.getActiveMipmapLevel() );
 
-		nodeFrame.renderId = this.info.calls;
+		nodeFrame.renderId = ++ _renderId;
 
 		//
 
@@ -2334,7 +2379,7 @@ class Renderer {
 
 		if ( this.sortObjects === true ) {
 
-			renderList.sort( this._opaqueSort, this._transparentSort );
+			renderList.sort( this._opaqueSort, this._transparentSort, renderTarget !== null ? renderTarget.depthBuffer : this.depth );
 
 		}
 
@@ -2402,6 +2447,9 @@ class Renderer {
 		//
 
 		renderContext.camera = camera;
+
+		this._beginObjectTable( renderList, sceneRef, camera, scene.isQuadMesh === true );
+
 		this.backend.beginRender( renderContext );
 
 		// process render lists
@@ -2469,6 +2517,83 @@ class Renderer {
 		this.lighting.finishRender( scene );
 
 		this._callDepth --;
+
+		this._restoreObjectTable();
+
+	}
+
+	/**
+	 * Restores the object table of the outer render call after a nested one.
+	 *
+	 * @private
+	 */
+	_restoreObjectTable() {
+
+		const objectTable = this._objectTables[ this._callDepth ];
+
+		if ( objectTable !== undefined ) {
+
+			if ( objectTable.enabled === true ) this._objectTableNode.value = objectTable.texture;
+
+			// the nested render call can have custom code
+			objectTable.stale = true;
+			objectTable.epoch = ++ _renderId;
+
+		}
+
+	}
+
+	/**
+	 * Writes the object table of the current render call.
+	 *
+	 * @private
+	 * @param {RenderList} renderList - The render list.
+	 * @param {Scene} scene - The scene.
+	 * @param {Camera} camera - The camera.
+	 * @param {boolean} isQuad - Whether a full-screen quad is rendered instead of the scene. It must not overwrite the rows of the scene.
+	 */
+	_beginObjectTable( renderList, scene, camera, isQuad ) {
+
+		const objectTable = this._objectTables[ this._callDepth ] || ( this._objectTables[ this._callDepth ] = new ObjectTable( this._nodes ) );
+		const renderObjectFunction = this._renderObjectFunction;
+
+		objectTable.enabled = false;
+		objectTable.epoch = this._nodes.nodeFrame.renderId; // the objects without the table are checked once per epoch, too
+
+		if ( camera.isArrayCamera === true || isQuad === true ) return;
+		if ( renderObjectFunction !== null && renderObjectFunction.shadowType === undefined ) return;
+		if ( scene.overrideMaterial !== null && scene.overrideMaterial.isShadowPassMaterial !== true ) return;
+		if ( this._mrt !== null && this._mrt.has( 'velocity' ) ) return;
+
+		// a context can replace every node of a shader
+		if ( Object.keys( this.contextNode.value ).length > 0 ) return;
+
+		const needsUpload = objectTable.begin( renderList, this._nodes.nodeFrame.renderId );
+
+		if ( objectTable.enabled === true ) {
+
+			this._objectTableNode.value = objectTable.texture;
+
+			if ( needsUpload === true ) this._uploadObjectTable( objectTable );
+
+		}
+
+	}
+
+	/**
+	 * Uploads the changed rows of an object table.
+	 *
+	 * @private
+	 * @param {ObjectTable} objectTable - The object table.
+	 */
+	_uploadObjectTable( objectTable ) {
+
+		const { texture } = objectTable;
+
+		// creates the texture
+		this._textures.updateTexture( texture );
+
+		this.backend.updateTexture( texture, objectTable.getUpdate() );
 
 	}
 
@@ -3336,6 +3461,10 @@ class Renderer {
 
 			this._destroyCanvasTarget( this._canvasTarget );
 
+			for ( const objectTable of this._objectTables ) objectTable.dispose();
+
+			this._objectTables = [];
+
 			this._textures.dispose();
 			this.info.dispose();
 
@@ -3548,7 +3677,7 @@ class Renderer {
 		this.info.compute.frameCalls ++;
 		this.info.beginCompute( computeNodes );
 
-		nodeFrame.renderId = this.info.calls;
+		nodeFrame.renderId = ++ _renderId;
 
 		//
 
@@ -3968,11 +4097,56 @@ class Renderer {
 	 */
 	_renderObjects( renderList, camera, scene, lightsNode, passId = null ) {
 
-		for ( let i = 0, il = renderList.length; i < il; i ++ ) {
+		const objectTable = this._objectTables[ this._callDepth ];
+		const useObjectTable = this._currentRenderBundle === null && objectTable !== undefined && objectTable.enabled === true && objectTable.lists.includes( renderList );
+		const firstRow = useObjectTable === true ? objectTable.getFirstRow( renderList ) : 0;
+
+		for ( let i = 0, il = renderList.length; i < il; ) {
 
 			const { object, geometry, material, group, clippingContext } = renderList[ i ];
 
+			const row = firstRow + i;
+
+			let count = 1;
+
+			if ( useObjectTable === true && ( objectTable.kinds[ row ] & PLAIN ) !== 0 ) {
+
+				// the two sides of a transparent object are drawn before the next object
+				const isDoublePass = material.transparent === true && material.side === DoubleSide && material.forceSinglePass === false;
+
+				if ( isDoublePass === false ) count = objectTable.getRunLength( renderList, i, row );
+
+				objectTable.run = { list: renderList, start: i, count, row, kind: objectTable.kinds[ row ], epoch: - 1 };
+
+				// if custom code changed one of the objects, for example whether it casts a shadow, each one is asked on its own
+
+				if ( objectTable.stale === true && this._updateRun( objectTable ) === false ) {
+
+					objectTable.run = null;
+					count = 1;
+
+				}
+
+			} else if ( objectTable !== undefined ) {
+
+				// also the objects of a bundle can have custom code
+				objectTable.stale = true;
+
+			}
+
+			const hasCustomCode = hasCallback( object ); // a callback can remove itself
+
 			this._currentRenderObjectFunction( object, scene, camera, geometry, material, group, lightsNode, clippingContext, passId );
+
+			if ( objectTable !== undefined ) {
+
+				objectTable.run = null;
+
+				if ( hasCustomCode === true ) objectTable.epoch = ++ _renderId;
+
+			}
+
+			i += count;
 
 		}
 
@@ -4369,6 +4543,26 @@ class Renderer {
 	 */
 	_renderObjectDirect( object, material, scene, camera, lightsNode, group, clippingContext, passId ) {
 
+		const objectTable = this._objectTables[ this._callDepth ];
+
+		if ( objectTable.run !== null ) {
+
+			const { run } = objectTable;
+
+			if ( this._renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId ) === false ) {
+
+				objectTable.run = null;
+
+				for ( let i = 0; i < run.count; i ++ ) this._renderObjectDirect( run.list[ run.start + i ].object, material, scene, camera, lightsNode, group, clippingContext, passId );
+
+				objectTable.run = run;
+
+			}
+
+			return;
+
+		}
+
 		const renderObject = this._objects.get( object, material, scene, camera, lightsNode, this._currentRenderContext, clippingContext, passId );
 		renderObject.drawRange = object.geometry.drawRange;
 		renderObject.group = group;
@@ -4385,7 +4579,37 @@ class Renderer {
 
 		//
 
-		const refreshType = this._nodes.needsRefresh( renderObject );
+		// the callbacks of the object can change its material and its geometry right before it is drawn
+
+		const epoch = hasCallback( object ) === true ? ++ _renderId : objectTable.epoch;
+		const refreshType = this._nodes.needsRefresh( renderObject, epoch );
+
+		this._refreshRenderObject( renderObject, refreshType );
+
+		//
+
+		if ( this._pipelines.isReady( renderObject ) ) {
+
+			this.backend.draw( renderObject, this.info );
+
+			if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
+
+		} else if ( this._currentRenderBundle !== null ) {
+
+			this.backend.get( this._currentRenderBundle ).version = - 1;
+
+		}
+
+	}
+
+	/**
+	 * Updates the nodes, the geometry, the bindings and the pipeline of a render object before it is drawn.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {number} refreshType - The refresh type.
+	 */
+	_refreshRenderObject( renderObject, refreshType ) {
 
 		if ( refreshType === RenderObjectRefreshType.FULL ) {
 
@@ -4407,19 +4631,97 @@ class Renderer {
 
 		this._pipelines.updateForRender( renderObject );
 
-		//
+	}
+
+	/**
+	 * Draws the current run of the object table: neighbors in the render list with the same geometry, material
+	 * and kind. Their render object is only checked at its first use in a render call, because custom code that
+	 * could change it starts a new epoch of the table.
+	 *
+	 * @private
+	 * @param {ObjectTable} objectTable - The object table.
+	 * @param {Object3D} object - The first 3D object.
+	 * @param {Material} material - The object's material.
+	 * @param {Scene} scene - The scene the 3D object belongs to.
+	 * @param {Camera} camera - The camera the object should be rendered with.
+	 * @param {LightsNode} lightsNode - The current lights node.
+	 * @param {?{start: number, count: number}} group - Only relevant for objects using multiple materials.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @return {boolean} Whether the objects were drawn. If not, they have to be drawn one by one.
+	 */
+	_renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId ) {
+
+		if ( objectTable.stale === true && objectTable.run.epoch !== objectTable.epoch && this._updateRun( objectTable ) === false ) return false;
+
+		const { run, epoch } = objectTable;
+		const { renderId } = this._nodes.nodeFrame;
+		const renderObject = this._objects.getShared( objectTable, renderId, object, material, scene, camera, lightsNode, this._currentRenderContext, clippingContext, passId );
+
+		if ( renderObject === null ) return false;
+
+		renderObject.drawRange = object.geometry.drawRange;
+		renderObject.group = group;
+
+		let refreshType = RenderObjectRefreshType.NONE;
+
+		if ( renderObject.renderId !== renderId ) {
+
+			refreshType = this._nodes.needsRefresh( renderObject, epoch );
+
+			if ( renderObject.tableVersion !== objectTable.version && renderObject.getNodeBuilderState().isObserved === false ) refreshType = RenderObjectRefreshType.FULL;
+
+			this._refreshRenderObject( renderObject, refreshType );
+
+			renderObject.renderId = renderId;
+			renderObject.tableVersion = objectTable.version;
+
+			// the nodes can start a nested render call, whose custom code can change everything that was checked
+
+			if ( objectTable.epoch !== epoch ) {
+
+				const isDrawn = this._renderRun( ...arguments );
+
+				if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
+
+				return isDrawn;
+
+			}
+
+		}
 
 		if ( this._pipelines.isReady( renderObject ) ) {
+
+			renderObject.firstInstance = run.row;
+			renderObject.instanceCount = run.count;
 
 			this.backend.draw( renderObject, this.info );
 
 			if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
 
-		} else if ( this._currentRenderBundle !== null ) {
-
-			this.backend.get( this._currentRenderBundle ).version = - 1;
-
 		}
+
+		return true;
+
+	}
+
+	/**
+	 * Writes the rows of the current run again after custom code could change its objects.
+	 *
+	 * @private
+	 * @param {ObjectTable} objectTable - The object table.
+	 * @return {boolean} Whether the objects are still of the same kind or not.
+	 */
+	_updateRun( objectTable ) {
+
+		const { changed, valid } = objectTable.updateRun();
+
+		objectTable.run.epoch = objectTable.epoch;
+
+		// the rows of other draw calls keep their values
+		if ( changed === true ) this._uploadObjectTable( objectTable );
+
+		return valid;
 
 	}
 
@@ -4438,6 +4740,9 @@ class Renderer {
 	 */
 	_createObjectPipeline( object, material, scene, camera, lightsNode, group, clippingContext, passId ) {
 
+		const objectTable = this._objectTables[ this._callDepth ];
+		const run = objectTable !== undefined ? objectTable.run : null;
+
 		// Store work items instead of promises - will be processed sequentially.
 		// The side is stored since the renderer might have changed it temporarily.
 		this._compilationPromises.push( {
@@ -4450,9 +4755,31 @@ class Renderer {
 			group,
 			clippingContext,
 			passId,
+			// a copy, because the next render call uses the render items again
+			run: run !== null ? { kind: run.kind, start: 0, list: run.list.slice( run.start, run.start + run.count ).map( ( { object } ) => ( { object, renderObject: null } ) ) } : null,
 			renderContext: this._currentRenderContext,
 			precompilationState: this._getPrecompilationState()
 		} );
+
+	}
+
+	/**
+	 * Returns the render objects a work item of `compileAsync()` has to prepare.
+	 *
+	 * @private
+	 * @param {Object} item - The work item.
+	 * @return {Array<RenderObject>} The render objects.
+	 */
+	_getCompilationObjects( { object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, run } ) {
+
+		if ( run === null ) return [ this._objects.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) ];
+
+		const { renderId } = this._nodes.nodeFrame;
+		const renderObject = this._objects.getShared( { run, epoch: renderId, version: null }, renderId, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
+
+		if ( renderObject !== null ) return [ renderObject ];
+
+		return run.list.map( ( { object } ) => this._objects.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) );
 
 	}
 

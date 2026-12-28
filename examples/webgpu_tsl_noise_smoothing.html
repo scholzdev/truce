@@ -42,22 +42,22 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { Fn, float, hash, interleavedGradientNoise, mix, screenCoordinate, screenSize, screenUV, texture, uint, uniform, vec2, vec3, vec4 } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { Fn, float, hash, interleavedGradientNoise, mix, screenCoordinate, screenSize, screenUV, texture, uint, uniform, vec2, vec3, vec4 } from 'truce/tsl';
 
-			import { hierarchicalHashedWeyl } from 'three/addons/tsl/utils/HierarchicalHashedWeyl.js';
-			import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js';
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { hierarchicalHashedWeyl } from 'truce/addons/tsl/utils/HierarchicalHashedWeyl.js';
+			import { gaussianBlur } from 'truce/addons/tsl/display/GaussianBlurNode.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			const modes = { 'Sphere': 0, 'Uniform': 1 };
 			const params = { mode: 'Sphere', noise: 'Hierarchical Hashed Weyl', pixelSize: 2, temporalBlur: true, spatialBlur: true, animate: true };

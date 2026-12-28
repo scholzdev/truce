@@ -1336,6 +1336,17 @@ ${ flowData.code }
 	}
 
 	/**
+	 * Returns the row of the object table of the drawn object.
+	 *
+	 * @return {string} The object index.
+	 */
+	getObjectIndex() {
+
+		return '( nodeUniformFirstInstance + uint( gl_InstanceID ) )';
+
+	}
+
+	/**
 	 * Returns a builtin representing the index of an invocation within its workgroup.
 	 *
 	 * @return {string} The invocation local index.
@@ -1847,6 +1858,8 @@ void main() {
 					stageData.uniforms += '\nuniform uint nodeUniformDrawId;\n';
 
 				}
+
+				if ( this.useObjectTable === true ) stageData.uniforms += '\nuniform uint nodeUniformFirstInstance;\n';
 
 			}
 

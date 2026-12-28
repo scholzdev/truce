@@ -6,7 +6,7 @@ import {
 	Mesh,
 	Sphere,
 	Vector3
-} from 'three';
+} from 'truce';
 
 const _color = new Color();
 const _cellEdges = new Int32Array( 12 );
@@ -115,7 +115,7 @@ function packWord32( field, b, isol ) {
  * Based on: {@link http://webglsamples.org/blob/blob.html}
  *
  * @augments Mesh
- * @three_import import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
+ * @three_import import { MarchingCubes } from 'truce/addons/objects/MarchingCubes.js';
  */
 class MarchingCubes extends Mesh {
 

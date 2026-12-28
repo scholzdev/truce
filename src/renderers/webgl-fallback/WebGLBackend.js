@@ -897,7 +897,7 @@ class WebGLBackend extends Backend {
 
 		state.useProgram( programGPU );
 
-		this._bindUniforms( bindings );
+		this._bindUniforms( this._getBindingsData( bindings ) );
 
 		// the buffers are only bound to the default transform feedback object during the dispatch so
 		// no transform feedback object keeps the memory of disposed buffers allocated
@@ -959,8 +959,9 @@ class WebGLBackend extends Backend {
 
 			dualAttributeData.switchBuffers();
 
-
 		}
+
+		this.vertexArrayUtils.version ++;
 
 	}
 
@@ -1075,7 +1076,8 @@ class WebGLBackend extends Backend {
 	draw( renderObject/*, info*/ ) {
 
 		const { object, pipeline, material, context, hardwareClippingPlanes } = renderObject;
-		const { programGPU } = this.get( pipeline );
+		const pipelineData = this.get( pipeline );
+		const { programGPU } = pipelineData;
 
 		const { gl, state } = this;
 
@@ -1085,7 +1087,11 @@ class WebGLBackend extends Backend {
 
 		//
 
-		this._bindUniforms( renderObject.getBindings() );
+		const renderObjectData = this.get( renderObject );
+
+		if ( renderObjectData.bindingsData === undefined ) renderObjectData.bindingsData = this._getBindingsData( renderObject.getBindings() );
+
+		this._bindUniforms( renderObjectData.bindingsData );
 
 		const frontFaceCW = ( object.isMesh && object.matrixWorld.determinantAffine() < 0 );
 
@@ -1098,6 +1104,16 @@ class WebGLBackend extends Backend {
 		}
 
 		state.useProgram( programGPU );
+
+		// the rows of the object table, WebGL 2 has no first instance
+
+		if ( renderObject.kind !== null ) {
+
+			if ( pipelineData.firstInstanceLocation === undefined ) pipelineData.firstInstanceLocation = gl.getUniformLocation( programGPU, 'nodeUniformFirstInstance' );
+
+			gl.uniform1ui( pipelineData.firstInstanceLocation, drawParams.firstInstance );
+
+		}
 
 		// vertex state
 
@@ -1175,10 +1191,8 @@ class WebGLBackend extends Backend {
 
 			firstVertex *= index.array.BYTES_PER_ELEMENT;
 
-			const indexData = this.get( index );
-
 			renderer.index = index.count;
-			renderer.type = indexData.type;
+			renderer.type = renderObjectData.indexType;
 
 		} else {
 
@@ -2601,38 +2615,61 @@ class WebGLBackend extends Backend {
 	}
 
 	/**
-	 * Binds the given uniforms.
+	 * Returns the backend data of the given bindings in the order of their binding points. The data objects are
+	 * kept as long as the bindings are used.
 	 *
 	 * @private
 	 * @param {Array<BindGroup>} bindings - The bindings.
+	 * @return {{uniformBuffers: Array<Object>, textures: Array<Object>}} The data of the uniform buffers and textures.
 	 */
-	_bindUniforms( bindings ) {
+	_getBindingsData( bindings ) {
 
-		const { gl, state } = this;
-
-		let uniformBuffers = 0;
-		let textures = 0;
+		const uniformBuffers = [];
+		const textures = [];
 
 		for ( const bindGroup of bindings ) {
 
 			for ( const binding of bindGroup.bindings ) {
 
-				const bindingData = this.get( binding );
-
 				if ( binding.isUniformsGroup || binding.isUniformBuffer ) {
 
-					const index = uniformBuffers ++;
-					// TODO USE bindBufferRange to group multiple uniform buffers
-					state.bindBufferBase( gl.UNIFORM_BUFFER, index, bindingData.bufferGPU );
+					uniformBuffers.push( this.get( binding ) );
 
 				} else if ( binding.isSampledTexture ) {
 
-					const index = textures ++;
-					state.bindTexture( bindingData.glTextureType, bindingData.textureGPU, gl.TEXTURE0 + index );
+					textures.push( this.get( binding ) );
 
 				}
 
 			}
+
+		}
+
+		return { uniformBuffers, textures };
+
+	}
+
+	/**
+	 * Binds the given uniforms.
+	 *
+	 * @private
+	 * @param {{uniformBuffers: Array<Object>, textures: Array<Object>}} bindingsData - The backend data of the bindings.
+	 */
+	_bindUniforms( { uniformBuffers, textures } ) {
+
+		const { gl, state } = this;
+
+		for ( let i = 0; i < uniformBuffers.length; i ++ ) {
+
+			// TODO USE bindBufferRange to group multiple uniform buffers
+
+			state.bindBufferBase( gl.UNIFORM_BUFFER, i, uniformBuffers[ i ].bufferGPU );
+
+		}
+
+		for ( let i = 0; i < textures.length; i ++ ) {
+
+			state.bindTexture( textures[ i ].glTextureType, textures[ i ].textureGPU, gl.TEXTURE0 + i );
 
 		}
 

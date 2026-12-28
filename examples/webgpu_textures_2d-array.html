@@ -28,20 +28,20 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { texture, uv, time, oscTriangle } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { texture, uv, time, oscTriangle } from 'truce/tsl';
 
-			import { unzipSync } from 'three/addons/libs/fflate.module.js';
+			import { unzipSync } from 'truce/addons/libs/fflate.module.js';
 
 			//
 

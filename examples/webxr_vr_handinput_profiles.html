@@ -19,19 +19,19 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { VRButton } from 'three/addons/webxr/VRButton.js';
-			import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
-			import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
+			import * as THREE from 'truce';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { VRButton } from 'truce/addons/webxr/VRButton.js';
+			import { XRControllerModelFactory } from 'truce/addons/webxr/XRControllerModelFactory.js';
+			import { XRHandModelFactory } from 'truce/addons/webxr/XRHandModelFactory.js';
 
 			let container;
 			let camera, scene, renderer;

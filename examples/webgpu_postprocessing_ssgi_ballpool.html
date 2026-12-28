@@ -30,25 +30,25 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass, mrt, normalView, velocity, velocityViewZ, vec3, vec4, packNormalToRGB, unpackRGBToNormal, sample, screenUV, rtt, builtinIndirectDiffuseContext } from 'three/tsl';
-			import { ssgi } from 'three/addons/tsl/display/SSGINode.js';
-			import { temporalDenoise } from 'three/addons/tsl/display/DenoiseNode.js';
-			import { traa } from 'three/addons/tsl/display/TRAANode.js';
-			import { reprojectedBeauty } from 'three/addons/tsl/display/ReprojectedBeautyNode.js';
-			import { RapierPhysics } from 'three/addons/physics/RapierPhysics.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass, mrt, normalView, velocity, velocityViewZ, vec3, vec4, packNormalToRGB, unpackRGBToNormal, sample, screenUV, rtt, builtinIndirectDiffuseContext } from 'truce/tsl';
+			import { ssgi } from 'truce/addons/tsl/display/SSGINode.js';
+			import { temporalDenoise } from 'truce/addons/tsl/display/DenoiseNode.js';
+			import { traa } from 'truce/addons/tsl/display/TRAANode.js';
+			import { reprojectedBeauty } from 'truce/addons/tsl/display/ReprojectedBeautyNode.js';
+			import { RapierPhysics } from 'truce/addons/physics/RapierPhysics.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			const BALL_RADIUS = 0.4;
 			const FILL_RATIO = 0.4;

@@ -28,22 +28,22 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { pass, mrt, packNormalToRGB, normalView, screenUV, context, sample, unpackRGBToNormal } from 'three/tsl';
-			import { outline } from 'three/addons/tsl/display/OutlineNode.js';
-			import { ao } from 'three/addons/tsl/display/GTAONode.js';
+			import * as THREE from 'truce/webgpu';
+			import { pass, mrt, packNormalToRGB, normalView, screenUV, context, sample, unpackRGBToNormal } from 'truce/tsl';
+			import { outline } from 'truce/addons/tsl/display/OutlineNode.js';
+			import { ao } from 'truce/addons/tsl/display/GTAONode.js';
 
-			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { Inspector } from 'truce/addons/inspector/Inspector.js';
 
 			let camera, scene, renderer, light;
 			let generateMeshes = true;

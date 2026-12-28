@@ -1,4 +1,4 @@
-import { Mesh, Ray, SphereGeometry, Vector3 } from 'three';
+import { Mesh, Ray, SphereGeometry, Vector3 } from 'truce';
 import { Octree } from '../../../../examples/jsm/math/Octree.js';
 
 function getDepth( octree ) {

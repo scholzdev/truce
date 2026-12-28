@@ -2,7 +2,7 @@ import {
 	float, int, uint, vec2, vec3,
 	bool, bvec2, bvec3, ivec2, ivec3, ivec4, uvec2, uvec3, uvec4, mat2, color,
 	transpose, greaterThan
-} from 'three/tsl';
+} from 'truce/tsl';
 import { gpuTest } from './gpu-test-utils.js';
 
 // Coverage for the smaller/less-common TSL type constructors built by

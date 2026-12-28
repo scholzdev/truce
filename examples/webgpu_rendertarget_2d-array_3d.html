@@ -48,22 +48,22 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.webgpu.js",
-					"three/webgpu": "../build/three.webgpu.js",
-					"three/tsl": "../build/three.tsl.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.webgpu.js",
+					"truce/webgpu": "../build/three.webgpu.js",
+					"truce/tsl": "../build/three.tsl.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three/webgpu';
-			import { vec2, uniform, screenUV, color, texture, diffuseColor, attribute, vec3, vec4 } from 'three/tsl';
+			import * as THREE from 'truce/webgpu';
+			import { vec2, uniform, screenUV, color, texture, diffuseColor, attribute, vec3, vec4 } from 'truce/tsl';
 
-			import { TextureHelper } from 'three/addons/helpers/TextureHelperGPU.js';
-			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-			import { unzipSync } from 'three/addons/libs/fflate.module.js';
+			import { TextureHelper } from 'truce/addons/helpers/TextureHelperGPU.js';
+			import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
+			import { unzipSync } from 'truce/addons/libs/fflate.module.js';
 
 			let renderer;
 			let views = [];

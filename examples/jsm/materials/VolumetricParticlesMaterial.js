@@ -1,5 +1,5 @@
-import { Color, NodeMaterial } from 'three/webgpu';
-import { Discard, Fn, If, dot, exp, float, lightPosition, max, mix, saturate, sqrt, uniform, vec3 } from 'three/tsl';
+import { Color, NodeMaterial } from 'truce/webgpu';
+import { Discard, Fn, If, dot, exp, float, lightPosition, max, mix, saturate, sqrt, uniform, vec3 } from 'truce/tsl';
 import { tileableNoise } from '../tsl/math/tileableNoise.js';
 
 /**
@@ -41,7 +41,7 @@ const phaseHG = /*@__PURE__*/ Fn( ( [ cosTheta, g ] ) => {
  * `needsUpdate` must be set to `true`.
  *
  * @augments NodeMaterial
- * @three_import import { VolumetricParticlesMaterial } from 'three/addons/materials/VolumetricParticlesMaterial.js';
+ * @three_import import { VolumetricParticlesMaterial } from 'truce/addons/materials/VolumetricParticlesMaterial.js';
  */
 class VolumetricParticlesMaterial extends NodeMaterial {
 

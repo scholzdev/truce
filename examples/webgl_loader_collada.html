@@ -21,19 +21,19 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"three": "../build/three.module.js",
-					"three/addons/": "./jsm/"
+					"truce": "../build/three.module.js",
+					"truce/addons/": "./jsm/"
 				}
 			}
 		</script>
 
 		<script type="module">
 
-			import * as THREE from 'three';
+			import * as THREE from 'truce';
 
-			import Stats from 'three/addons/libs/stats.module.js';
+			import Stats from 'truce/addons/libs/stats.module.js';
 
-			import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
+			import { ColladaLoader } from 'truce/addons/loaders/ColladaLoader.js';
 
 			let container, stats, timer;
 			let camera, scene, renderer, elf;

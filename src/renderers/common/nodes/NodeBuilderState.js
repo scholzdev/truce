@@ -115,6 +115,24 @@ class NodeBuilderState {
 		 */
 		this.usedTimes = 0;
 
+		/**
+		 * Whether the shader reads values of the drawn object that are not in the object table.
+		 * Only set if the shader reads the table, or if it is used instead of such a shader.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.readsObject = false;
+
+		/**
+		 * Whether the observer sees all changes of the bindings that are not shared.
+		 * Only set if the shader reads the object table.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.isObserved = false;
+
 	}
 
 	/**
