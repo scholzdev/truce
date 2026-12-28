@@ -114,7 +114,14 @@ window.measure = async ( name, warmup, frames ) => {
 	for ( let round = 0; round < 2; round ++ ) {
 
 		const start = performance.now();
-		for ( let i = 0; i < 30; i ++ ) draw();
+		for ( let i = 0; i < 30; i ++ ) {
+
+			// WebGPURenderer draws a shadow map only once per frame
+			renderer.updateFrame?.();
+			draw();
+
+		}
+
 		await finish();
 		done = ( performance.now() - start ) / 30;
 
