@@ -1,0 +1,6 @@
+const [ , , root, name, F ] = process.argv; ( await import( './hook.mjs' ) ).mapThree( root ); const { hookOrder } = await import( './order.mjs' ); await hookOrder( root );
+const { createGPURenderer, nextFrame } = await import( './gpu.mjs' ); const T = await import( root + '/src/Three.WebGPU.js' ); const { makeCases } = await import( './cases.mjs' ); const s = makeCases( T )[ name ]();
+const { renderer } = await createGPURenderer( T, {}, s.parameters ); renderer.shadowMap.enabled = s.shadows === true; await s.setup?.( renderer );
+const o = renderer._objects, g = o.getShared, u = o._update; let depth = 0;
+o.getShared = function ( t, id, object, m, ...a ) { const before = t.run.list[ t.run.start ].renderObject; const r = g.call( this, t, id, object, m, ...a ); console.log( '  shared', 'render', id, 'epoch', t.epoch, 'side', m.side, 'count', t.run.count, 'item had', before?.id, '->', r?.id, 'copy', t.run.list[ t.run.start ].renderObject?.copy, r?.renderId === id ? 'no refresh' : 'refresh' ); return r; };
+for ( let f = 0; f <= F; f ++ ) { console.log( 'frame', f ); nextFrame(); s.update( f ); if ( s.render ) s.render( renderer, f ); else renderer.render( s.scene, s.camera ); } process.exit();

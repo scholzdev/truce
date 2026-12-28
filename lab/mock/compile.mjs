@@ -1,0 +1,5 @@
+// the pipelines that compileAsync() prepares, and the ones the first frames still have to create
+globalThis.ProgressEvent = class {}; const [ , , root, name = 'shadows' ] = process.argv; ( await import( './hook.mjs' ) ).mapThree( process.cwd() + '/' + root );
+const { createGPURenderer, nextFrame } = await import( './gpu.mjs' ); const T = await import( root + '/src/Three.WebGPU.js' ); const { makeCases } = await import( './cases.mjs' );
+for ( const n of name.split( ',' ) ) { const s = makeCases( T )[ n ](); const { renderer, device } = await createGPURenderer( T, { record: false }, s.parameters ); renderer.shadowMap.enabled = s.shadows === true; const c = () => ( device.counts.createRenderPipeline || 0 ) + ( device.counts.createRenderPipelineAsync || 0 );
+	let progress = 0; await renderer.compileAsync( s.scene, s.camera, null, { onProgress: () => progress ++ } ).catch( ( e ) => console.log( e.stack ) ); const a = c(); nextFrame(); s.update( 0 ); renderer.render( s.scene, s.camera ); const b = c(); console.log( n, 'after compileAsync', a, 'created by the first frame', b - a, 'progress', progress, 'errors', device.errors.length ); } process.exit();

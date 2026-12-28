@@ -1,0 +1,7 @@
+// which fixed-function values differ for the same instance (same geometry, program, values, matrices)
+import { readFileSync } from 'node:fs'; const [ a, b ] = [ 'dgl-old.json', 'dgl-new.json' ].map( ( f ) => JSON.parse( readFileSync( f ) ) );
+for ( const n in a ) { const seen = {}; let lost = 0; a[ n ].frames.forEach( ( f, i ) => {
+	const parse = ( l ) => { const [ head, rest = '{}' ] = l.split( '\n' ); const k = rest.indexOf( '{' ); const h = head.split( ' ' ); h.splice( 4, 1 ); return { key: h.join( ' ' ), fixed: JSON.parse( rest.slice( k ) ) }; };
+	const m = new Map(); for ( const l of f.passes.flat() ) if ( l !== 'PASS' ) { const p = parse( l ); if ( ! m.has( p.key ) ) m.set( p.key, [] ); m.get( p.key ).push( p.fixed ); }
+	for ( const l of b[ n ].frames[ i ].passes.flat() ) if ( l !== 'PASS' ) { const p = parse( l ); const c = m.get( p.key ); if ( ! c ) { lost ++; continue; } const s = JSON.stringify( p.fixed ); if ( c.some( ( x ) => JSON.stringify( x ) === s ) ) continue; const x = c[ 0 ]; for ( const k of new Set( [ ...Object.keys( x ), ...Object.keys( p.fixed ) ] ) ) if ( JSON.stringify( x[ k ] ) !== JSON.stringify( p.fixed[ k ] ) ) { const t = `${ k }: ${ JSON.stringify( x[ k ] ) } -> ${ JSON.stringify( p.fixed[ k ] ) } (${ JSON.stringify( Object.fromEntries( Object.entries( p.fixed ).filter( ( [ q ] ) => /^\d+$|enable|cap/i.test( q ) ) ) ) })`; seen[ t ] = ( seen[ t ] ?? 0 ) + 1; } }
+} ); console.log( n, 'without partner', lost, Object.entries( seen ).slice( 0, 4 ).map( ( [ k, v ] ) => v + 'x ' + k ).join( '\n   ' ) ); }

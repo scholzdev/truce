@@ -1,0 +1,35 @@
+
+3000 draws, a vertex array for each (load 3.1)
+┌──────────────────────────────────────────────────────────────┬───────────────────┬───────────┬────────────────────┬───────────┬───────────┐
+│ (index)                                                      │ loop, us per draw │ above (h) │ frame, us per draw │ frame, ms │ covered   │
+├──────────────────────────────────────────────────────────────┼───────────────────┼───────────┼────────────────────┼───────────┼───────────┤
+│ (a) one small uniform buffer per draw, bindBufferBase        │ '2.43'            │ '0.74'    │ '2.43'             │ '7.30'    │ '29.43 %' │
+│ (c) 16 KB uniform buffer per 64 draws, index from uniform1ui │ '2.03'            │ '0.34'    │ '2.05'             │ '6.15'    │ '29.43 %' │
+│ (d) float texture, row from uniform1ui                       │ '1.66'            │ '-0.03'   │ '1.68'             │ '5.05'    │ '29.43 %' │
+│ (e) plain uniforms, 4 x uniform4fv per draw                  │ '1.86'            │ '0.17'    │ '1.89'             │ '5.67'    │ '29.43 %' │
+│ (f) like (c), index from vertexAttribI4ui                    │ '1.93'            │ '0.24'    │ '1.93'             │ '5.80'    │ '29.43 %' │
+│ (g) like (d), row from vertexAttribI4ui                      │ '1.80'            │ '0.11'    │ '1.82'             │ '5.47'    │ '29.43 %' │
+│ (h) no material change, only uniform1ui                      │ '1.69'            │ '0.00'    │ '1.72'             │ '5.15'    │ '29.43 %' │
+└──────────────────────────────────────────────────────────────┴───────────────────┴───────────┴────────────────────┴───────────┴───────────┘
+
+3000 draws, the same vertex array for all (load 3.1)
+┌──────────────────────────────────────────────────────────────┬───────────────────┬───────────┬────────────────────┬───────────┬───────────┐
+│ (index)                                                      │ loop, us per draw │ above (h) │ frame, us per draw │ frame, ms │ covered   │
+├──────────────────────────────────────────────────────────────┼───────────────────┼───────────┼────────────────────┼───────────┼───────────┤
+│ (a) one small uniform buffer per draw, bindBufferBase        │ '1.23'            │ '0.66'    │ '1.22'             │ '3.67'    │ '18.12 %' │
+│ (c) 16 KB uniform buffer per 64 draws, index from uniform1ui │ '0.56'            │ '-0.01'   │ '0.57'             │ '1.72'    │ '18.12 %' │
+│ (d) float texture, row from uniform1ui                       │ '0.60'            │ '0.03'    │ '0.61'             │ '1.84'    │ '18.12 %' │
+│ (e) plain uniforms, 4 x uniform4fv per draw                  │ '0.58'            │ '0.01'    │ '0.59'             │ '1.76'    │ '18.12 %' │
+│ (f) like (c), index from vertexAttribI4ui                    │ '0.63'            │ '0.06'    │ '0.63'             │ '1.90'    │ '18.12 %' │
+│ (g) like (d), row from vertexAttribI4ui                      │ '0.67'            │ '0.10'    │ '0.69'             │ '2.06'    │ '18.12 %' │
+│ (h) no material change, only uniform1ui                      │ '0.57'            │ '0.00'    │ '0.59'             │ '1.76'    │ '18.12 %' │
+└──────────────────────────────────────────────────────────────┴───────────────────┴───────────┴────────────────────┴───────────┴───────────┘
+ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)
+
+Do not trust these numbers:
+b, 3000 vertex arrays: WebGL error 1282
+b, one vertex array: WebGL error 1282
+c: a different picture, up to 52.2 of 255
+f: a different picture, up to 52.2 of 255
+c: a different picture, up to 32.6 of 255
+f: a different picture, up to 32.6 of 255

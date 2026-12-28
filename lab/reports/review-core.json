@@ -1,0 +1,90 @@
+{
+ "findings": [
+  {
+   "title": "Adding a light with a shadow or a map throws, and the main pass is never drawn again",
+   "severity": "high",
+   "file": "src/materials/nodes/manager/NodeMaterialObserver.js:983",
+   "failure": "Scene with one shadow casting DirectionalLight and plain meshes that cast shadows. After the first frame the app does one of these: adds a second light with castShadow = true, sets castShadow = true on an existing light, or adds or sets a SpotLight.map. render() throws \"Cannot read properties of undefined (reading 'map')\" in the shadow pass. In every later frame only the shadow pass is submitted, the main pass and the canvas output are missing, so the picture stays gone. Cause: the observer now tracks the shadow pass material (before, it was always fully refreshed). Its render objects survive a change of the light count, so renderObjectData.lights is shorter than lightsData and lights[ i ] is undefined. Both backends.",
+   "evidence": "review-core/c-lights3.mjs on the WebGPU mock. ad925cd46: frames 1 to 4 have shadow passes, main pass and canvas pass. 5917dc14a and the newer dd33605c4: \"frame 1 THROWS Cannot read properties of undefined (reading 'map') ... passes: (none)\", frames 2 to 4 \"passes: depth Shadow / Depth x1\" only. c-lights2.mjs shows the cause: \"equals ShadowMaterial kind 17 own 1 now 2\". The WebGL2 mock throws the same error in case 'lights'. In a random test of 60 seeds, 23 seeds fail with this error on dd33605c4 and none on ad925cd46.",
+   "fix": "In equals(), when renderObjectData.lights.length !== lightsData.length, replace the stored list by a copy of the current one and return false. Tried in my scratch copy (review-core/fix): no exception, and all light cases read the same as ad925cd46 on both backends."
+  },
+  {
+   "title": "Every background that is drawn as a mesh throws (already fixed in dd33605c4, one commit after the reviewed range)",
+   "severity": "high",
+   "file": "src/renderers/common/ObjectTable.js:64",
+   "failure": "scene.background = any texture (2D, equirectangular, cube, blurred) or scene.backgroundNode. Background.js puts its mesh into the render list with clippingContext null, isPlainMesh() reads clippingContext.unionPlanes, so every render() and also compileAsync() throws and nothing is drawn. Both backends.",
+   "evidence": "review-core/c-bg.mjs. ad925cd46: all six background kinds ok. 5917dc14a: texture2D, equirect, cube, equirectBlurred and backgroundNode give \"Cannot read properties of null (reading 'unionPlanes') at isPlainMesh (ObjectTable.js:64)\" in every frame, only a plain color works. The case 'background' fails the same way on the WebGL2 mock. With dd33605c4 all six kinds are ok and compileAsync is ok.",
+   "fix": "Nothing more to do if dd33605c4 (null check in isPlainMesh) is part of the result. No build made from 5917dc14a itself should be used for measurements or pictures."
+  },
+  {
+   "title": "WebGPU: a ClippingGroup whose planes were removed makes the frame use destroyed buffers, in every frame from then on",
+   "severity": "high",
+   "file": "src/renderers/common/ClippingContext.js:246",
+   "failure": "Meshes with the same geometry and material are inside and outside of a ClippingGroup (or in two such groups). The group had planes, then the app sets clippingPlanes = []. The emptied context keeps the cache key 'id:0:0' while the scene context has ''. isPlainMesh() accepts both, so they share one render object, whose key flips several times inside each pass. RenderObjects._update (RenderObjects.js:204) disposes and rebuilds it each time, although earlier draws of the same, not yet submitted pass use its buffers. WebGPU rejects a submit that uses a destroyed buffer, so the whole command buffer is dropped. New pipelines are also requested in every frame on WebGPU. ad925cd46 had one render object per object and no problem.",
+   "evidence": "review-core/c-clip2.mjs, 6 meshes, planes [] in frame 1. ad925cd46: \"destroyed 0\", pipelines +1 once, then +0. 5917dc14a and dd33605c4: \"destroyed 8 pipelines +4\" in every following frame, with and without shadows (each affected draw reports two buffers, so 4 of the 6 draws). c-more.mjs with two emptied groups: 14 uses of destroyed buffers per pass. The case 'clipToggle' has the same picture on the WebGL2 mock, because that backend draws before it destroys. That WebGPU drops the submit is from the specification, the mock only marks the destroyed buffers.",
+   "fix": "Set cacheKey to '' in ClippingContext.update() when intersectionPlanes and unionPlanes are both empty. Tried in my scratch copy: no destroyed buffers, and 'clipToggle' reads the same as ad925cd46."
+  },
+  {
+   "title": "WebGPU: a callback that changes the shader of a shared material destroys buffers of draws already recorded in the same pass",
+   "severity": "medium",
+   "file": "src/renderers/common/RenderObjects.js:204",
+   "failure": "Plain meshes share a material with a mesh whose onBeforeRender changes that material so that its cache key changes: alphaTest between 0 and a value (this raises the version by itself), or map, transparent or flatShading with needsUpdate = true. The plain meshes before the callback are recorded with the shared render object. The next plain run finds a new version, _update() disposes that render object and destroys its uniform buffers, and the pass is submitted with destroyed buffers. The frame is lost, in every frame in which the callback does this. In ad925cd46 each object had its own render object, so only buffers not used yet in the pass were destroyed. Setting a new attribute on, or disposing, the shared geometry in a callback does the same.",
+   "evidence": "review-core/c-mid.mjs, 6 meshes, callbacks on 2 of them. ad925cd46: \"0 destroyed of 6\" for all changes. 5917dc14a and dd33605c4: \"4 destroyed of 6\" (two buffers for each of 2 draws) in every frame for alphaTest, map, transparent and flatShading. Changing only the color, or only needsUpdate, gives 0. c-more.mjs: geometry.setAttribute in a callback 3 and geometry.dispose 6 uses of destroyed resources, ad925cd46 0 in both. (material.dispose in a callback gives 2 in both versions.) On WebGL2 the backend draws before a resource is destroyed (dcd103227), I did not run this script there.",
+   "fix": "When _update() or a dispose event replaces a shared render object that was already drawn in the current render call (renderObject.renderId equals the current one), do not dispose it at once. Keep it in a list that is disposed after the pass is submitted. Not tried."
+  },
+  {
+   "title": "Second render call with another kind of target keeps old uniform values while the objects move",
+   "severity": "medium",
+   "file": "src/renderers/common/RenderObjects.js:254",
+   "failure": "Each frame moves plain meshes and renders the scene twice at the same call depth with different render contexts, for example into an 8 bit render target and then to the canvas, or several times with different MRTs. scene.fogNode, scene.environmentNode or an MRT node contains a user uniform. When its value changes, only the first call gets it. The second one keeps the old value in all later frames. objectTable.changed only says whether a row differs from the previous render call at this depth: call 1 writes the moved rows, call 2 finds the same rows, changed is false, and its own render objects are never fully refreshed. The same condition is used in Renderer.js:4640. ad925cd46 compared the matrix per render object and refreshed both. With a single render call per frame it is right.",
+   "evidence": "review-core/c-two.mjs, uniform of fogNode changed in frame 2: ad925cd46 reads the new value in both passes from frame 2 on, 5917dc14a and dd33605c4 read \"new/old\" in frames 2 to 5. c-last.mjs gives new/old for fogNode with densityFogFactor and for environmentNode as well. The cases 'fogUniformTwoTargets' and 'mrtNodes' differ in the same way on the WebGL2 mock. Values changed on built-in materials are not affected: a test of 170 material properties on 8 material types with two targets found none.",
+   "fix": "Count a table version up whenever begin() finds a changed row, store it on the render object after its refresh, and compare the two versions at both places instead of reading objectTable.changed. Tried in my scratch copy: both passes read the new value, and the cases with two targets and with MRTs match ad925cd46 while moving."
+  },
+  {
+   "title": "DynamicDrawUsage attributes without needsUpdate are no longer uploaded for moving meshes",
+   "severity": "low",
+   "file": "src/renderers/common/RenderObjects.js:254",
+   "failure": "A plain mesh moves in each frame and its geometry has an attribute with setUsage( DynamicDrawUsage ), whose array is changed without needsUpdate = true. Attributes.update() (Attributes.js:162) uploads such attributes on each full refresh. ad925cd46 made a full refresh for each moved object, so the vertices were current. The object table draws a moved mesh without a refresh, so the GPU keeps the first content for good. For a mesh that stands still, both versions have the old content, and the documented way is needsUpdate = true.",
+   "evidence": "review-core/c-dyn.mjs, the array holds 0 1 2 3 4 in frames 0 to 4. Moving mesh: ad925cd46 has 0 1 2 3 4 on the GPU, dd33605c4 has 0 0 0 0 0. Not moving: 0 0 0 0 0 in both. The case 'dynamicUsage' differs from frame 1 on for both backends with 5917dc14a.",
+   "fix": "Either accept it as wrong use, or treat a geometry with a DynamicDrawUsage attribute or index as changed when a row of its run changed. Not tried."
+  },
+  {
+   "title": "Two renderers that share a scene: a changed pipeline state reaches the second renderer one frame late",
+   "severity": "low",
+   "file": "src/materials/nodes/manager/NodeMaterialObserver.js:705",
+   "failure": "Renderers A and B have the same number of render calls behind them and share the scene. Between A.render() and B.render() of one frame the app changes depthTest of a material (blending, depthWrite and polygonOffset go the same way). The material data is shared by both renderers and is checked only once per renderId. A has already checked it with the same number, so B skips the check and draws with the old state. With rendering on demand, B stays wrong until its next render. The first material of a shader is not affected, only later ones. The author listed this as an untested point.",
+   "evidence": "review-core/c-r3.mjs, 3 materials, depthTest of the third switched off between A and B in frame 2. Depth test of the draws of B in frame 2: ad925cd46 \"on on off on on off\", 5917dc14a and dd33605c4 \"on on on on on on\". From frame 3 on both are right. The same for still and moving meshes.",
+   "fix": "Make the id used by updateMaterialVersion() and updateGeometryVersion() unique over all renderers, for example a module wide counter that each render call raises. Not tried."
+  },
+  {
+   "title": "A callback of a bundle child that writes matrixWorld of a plain mesh outside of the bundle has no effect",
+   "severity": "low",
+   "file": "src/renderers/common/Renderer.js:4079",
+   "failure": "A BundleGroup is recorded (needsUpdate = true) and the onBeforeRender of one of its children changes matrixWorld of a plain mesh outside of the bundle. While a bundle is recorded, useObjectTable is false, so the table is not marked as stale, and the mesh is drawn with the row written before the callback. ad925cd46 read the matrix when the mesh was drawn. Rare in practice.",
+   "evidence": "review-core/c-last.mjs, 'bundle callback': the callback sets y to 1, 2, 3 in frames 0 to 2. ad925cd46 draws the mesh at y = 1, 2, 3. 5917dc14a and dd33605c4 draw it at y = 0 in all frames.",
+   "fix": "Set stale (and raise epoch) of the current object table for callbacks of objects in a bundle too, not only when useObjectTable is true. Not tried."
+  }
+ ],
+ "checked": [
+  "All proofs ran on the WebGPU and WebGL2 mocks in /tmp/truce/review-core (base = ad925cd46, new = 5917dc14a, head = dd33605c4, fix = my scratch copy with four small fixes). Nothing in the listed worktrees was changed, no browser was started.",
+  "Own cases on both backends (cases2.mjs, 46 scenes, each moving and still), same picture as ad925cd46: alpha test, displacement and alpha map with two shadow lights, envMap and environment changes, PMREM updates, texture swap, dispose and matrix, render target used as a map with setSize, samples and dispose, target format, depth and stencil changes, canvas without output pass, tone mapping, color space and clear color.",
+  "Also the same picture: receiveShadow, castShadow, negative scale, layers, zLayer, renderOrder, visible, frustumCulled off, mesh.count 0 and 3, decals, geometry groups, 32 bit index, wireframe, attribute swaps, interleaved attributes, stencilRef, custom blending with blendColor, override material on and off, reflector, scene callbacks with nested renders, table growth with nested point light shadows.",
+  "TSL modelWorldMatrix (also by column and element()), modelNormalMatrix, modelScale, modelRadius, objectWorldMatrix, objectPosition, instanceIndex and vertexIndex read the same values as before, together with instanced meshes that share geometry and material.",
+  "Two scenes that share geometry and materials with other fog, environment and lights, groups or single meshes given directly to render(), the same scene rendered twice per frame with autoClear off, compileAsync followed by changes, bundles that share a material with plain meshes: no regression found.",
+  "170 properties of 8 built-in materials changed without needsUpdate on moving meshes, two render calls per frame: all values the same as in ad925cd46.",
+  "Random test with about 60 kinds of changes, 14 frames, moving meshes. With the fixes for lights, background, emptied clipping planes and table version, all 60 seeds match on WebGL2. On WebGPU 155 of 160 match. In 3 of the other 5 the old version fails to clip an object of a clipping group and the new one is right. The other 2 come from changing blending without needsUpdate, which both versions handle inconsistently.",
+  "Places where the picture differs because the new version is more correct: a uniform of fogNode or an MRT changed while nothing moves (old kept the old value), a material color changed between two render calls of one frame or in a callback in the middle of a pass (old gave the last value to earlier draws).",
+  "Refuted: side changed without needsUpdate gives the same culling, both versions keep the old shader. A nested render inside a callback with a changed and restored material uses no destroyed buffers. The triangle counter is the same in all cases that match.",
+  "By reading only: firstInstance in direct draws needs no WebGPU feature, texelFetch from RGBA32F in vertex shaders is core in WebGL2, the reuse of a table by nested renders is safe because each nested render is submitted at once."
+ ],
+ "unchecked": [
+  "Real browsers, real GPUs and driver behavior. That a submit with destroyed buffers is dropped comes from the WebGPU specification, not from a run.",
+  "XR, multiview, ArrayCamera, WebGPU compatibility mode, occlusion queries.",
+  "renderer.depth or renderer.stencil switched at runtime when drawing directly to the canvas: these flags seem to be missing in the scene version of the observer. Read only, not run.",
+  "modelWorldMatrix and modelNormalMatrix are now call nodes instead of uniform nodes. Use of .value, .setGroup or .onObjectUpdate on them by apps, their serialization with toJSON and their use in compute shaders were not run. I found no such use in src or examples.",
+  "The fixes for callbacks that change a shader, DynamicDrawUsage, two renderers and bundle callbacks are proposals, I did not try them.",
+  "The callback script for destroyed buffers (c-mid.mjs), the two renderer script and the bundle callback script ran only on the WebGPU mock.",
+  "Render time, memory and the number of copied render objects in scenes with many callbacks.",
+  "The advisor review I asked for before finishing timed out, so nobody has cross-checked these findings."
+ ]
+}

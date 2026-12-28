@@ -1,0 +1,11 @@
+const [ , , root, name = 'shadows', layer = 0 ] = process.argv;
+const { createGPURenderer, nextFrame } = await import( './gpu.mjs' );
+const T = await import( root + '/src/Three.WebGPU.js' );
+const { createScene } = await import( './scenes.mjs' );
+const { renderer, device } = await createGPURenderer( T, { record: false } );
+const s = createScene( T, name, 0.001 );
+for ( const m of s.meshes ) m.zLayer = Number( layer );
+renderer.shadowMap.enabled = s.shadows;
+nextFrame(); s.update( 0 ); renderer.render( s.scene, s.camera );
+for ( const p of device.pipelines ) console.log( '=====', p.d.label ?? '', '\n', p.d.vertex.module.code, process.argv[ 5 ] ? p.d.fragment?.module.code : '' );
+process.exit();

@@ -1,0 +1,6 @@
+// node compareset.mjs old.json new.json: every frame must draw the same instances into the same targets, in any order
+import { readFileSync } from 'node:fs'; const [ a, b ] = process.argv.slice( 2 ).map( ( f ) => JSON.parse( readFileSync( f ) ) ); let good = 0, moved = 0; const bad = [];
+// on WebGL a nested render cuts a pass in two, so the parts of a target belong together. The passes are compared without their number, because targets are created in the order of the draws
+const passes = ( r ) => JSON.stringify( r.frames.map( ( f ) => { const l = new Map(); let c; for ( const x of f.passes.flat() ) { if ( x.startsWith( 'PASS' ) ) { const k = process.env.GL ? x : x + '#' + l.size; if ( ! l.has( k ) ) l.set( k, [] ); c = l.get( k ); } else c.push( x ); } return [ f.triangles, [ ...l ].map( ( [ k, v ] ) => ( process.env.GL ? k.replace( /\d+/, 'target' ) : k.split( '#' )[ 0 ] ) + v.sort().join() ).sort() ]; } ) );
+for ( const n in b ) { if ( a[ n ]?.failed || b[ n ].failed || ! a[ n ] ) { bad.push( n + ' FAILED' ); continue; } const raw = JSON.stringify( a[ n ].frames ) !== JSON.stringify( b[ n ].frames ); if ( passes( a[ n ] ) !== passes( b[ n ] ) || b[ n ].errors.length ) bad.push( n ); else { good ++; if ( raw ) moved ++; } }
+console.log( 'same set', good, '(' + moved + ' of them in another order)', 'different', bad.length, bad.join( ' ' ) );

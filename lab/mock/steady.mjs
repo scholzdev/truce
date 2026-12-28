@@ -1,0 +1,5 @@
+// node steady.mjs <cpuprofile> [n]: self time per function in the last 1.5 s, only below measured()
+import { readFileSync } from 'node:fs'; const p = JSON.parse( readFileSync( process.argv[ 2 ] ) ), by = new Map( p.nodes.map( ( x ) => [ x.id, x ] ) ), parent = new Map(); for ( const x of p.nodes ) for ( const c of x.children || [] ) parent.set( c, x.id );
+const inside = new Map(); const isIn = ( id ) => { if ( ! inside.has( id ) ) inside.set( id, by.get( id ).callFrame.functionName === 'measured' || ( parent.has( id ) && isIn( parent.get( id ) ) ) ); return inside.get( id ); };
+const m = new Map(); let t = p.startTime, all = 0; p.samples.forEach( ( id, i ) => { t += p.timeDeltas[ i ]; if ( t < p.endTime - 1.5e6 || ! isIn( id ) ) return; const f = by.get( id ).callFrame, k = f.functionName + ' ' + f.url.split( '/' ).pop() + ':' + f.lineNumber; m.set( k, ( m.get( k ) || 0 ) + p.timeDeltas[ i ] ); all += p.timeDeltas[ i ]; } );
+[ ...m ].sort( ( a, b ) => b[ 1 ] - a[ 1 ] ).slice( 0, process.argv[ 3 ] ?? 16 ).forEach( ( [ k, v ] ) => console.log( ( v / all * 100 ).toFixed( 1 ).padStart( 5 ), k ) );

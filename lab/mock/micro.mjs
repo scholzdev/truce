@@ -1,0 +1,3 @@
+const N = 3e7; const slots = [ 33984, 33985 ]; const o = {}, m = new Map(), a = []; for ( const s of slots ) { o[ s ] = { t: s }; m.set( s, { t: s } ); a[ s - 33984 ] = { t: s }; }
+const run = ( n, f ) => { f( 1e6 ); const t = performance.now(); const r = f( N ); console.log( n, ( ( performance.now() - t ) / N * 1e6 ).toFixed( 1 ), 'ns', r ); };
+run( 'object', ( n ) => { let c = 0; for ( let i = 0; i < n; i ++ ) if ( o[ 33984 + ( i & 1 ) ].t === 33984 ) c ++; return c; } ); run( 'map', ( n ) => { let c = 0; for ( let i = 0; i < n; i ++ ) if ( m.get( 33984 + ( i & 1 ) ).t === 33984 ) c ++; return c; } ); run( 'array', ( n ) => { let c = 0; for ( let i = 0; i < n; i ++ ) if ( a[ i & 1 ].t === 33984 ) c ++; return c; } );

@@ -1,0 +1,6 @@
+// node states.mjs <root> <case> <frame> <pass>: cull mode, depth test and draw count per draw, as in verify.mjs
+const [ , , root, name, F, Q ] = process.argv; ( await import( './hook.mjs' ) ).mapThree( root ); const { hookOrder } = await import( './order.mjs' ); await hookOrder( root );
+const { createGPURenderer, nextFrame } = await import( './gpu.mjs' ); const T = await import( root + '/src/Three.WebGPU.js' ); const { makeCases } = await import( './cases.mjs' ); const s = makeCases( T )[ name ](); let passes = [];
+const { renderer } = await createGPURenderer( T, { onSubmit: ( p ) => passes.push( p ) }, s.parameters ); renderer.shadowMap.enabled = s.shadows === true; await s.setup?.( renderer );
+for ( let f = 0; f <= F; f ++ ) { passes = []; nextFrame(); s.update( f ); if ( s.render ) s.render( renderer, f ); else renderer.render( s.scene, s.camera ); }
+console.log( passes[ Q ].draws.map( ( x ) => [ x.pipeline.d.primitive.frontFace, x.pipeline.d.primitive.cullMode, x.pipeline.d.depthStencil?.depthCompare, JSON.stringify( x.pipeline.d.fragment?.targets ), JSON.stringify( x.pipeline.d.multisample ), 'x' + x.instances, 'n' + x.n ].join( ' ' ) ).filter( ( x, i, a ) => x !== a[ i - 1 ] ).join( '\n' ) ); process.exit();

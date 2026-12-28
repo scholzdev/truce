@@ -1,0 +1,4 @@
+const [ , , root, name, stage = 0 ] = process.argv; const { nextFrame } = await import( './gpu.mjs' ); const { createGL, createCanvas } = await import( './gl.mjs' );
+const T = await import( root + '/src/Three.WebGPU.js' ); const { makeCases } = await import( './cases.mjs' ); const s = makeCases( T )[ name ](); const seen = new Set();
+const gl = createGL( { onDraw: ( { state } ) => { if ( ! seen.has( state.program ) ) { seen.add( state.program ); if ( seen.size < 3 ) console.log( '=====\n' + state.program.shaders[ stage ].code.replace( /\n\s*\n/g, '\n' ) ); } } } );
+const r = new T.WebGPURenderer( { canvas: createCanvas( gl ), context: gl, forceWebGL: true } ); await r.init(); r.shadowMap.enabled = s.shadows === true; nextFrame(); s.update( 0 ); r.render( s.scene, s.camera ); process.exit();

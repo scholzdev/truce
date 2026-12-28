@@ -1,0 +1,108 @@
+{
+ "findings": [
+  {
+   "title": "The check for full-screen quads never matches, so every frame uploads the whole object table, even for a scene that does not change",
+   "severity": "high",
+   "file": "/tmp/truce/wt-perf-a/src/renderers/common/Renderer.js:2540 (called at 2431 and 1250)",
+   "failure": "_beginObjectTable() tests `scene.isQuadMesh`, but both callers pass `sceneRef`. For a QuadMesh that is the empty module scene `_scene`, so the test is always false. The output quad of every frame, and every post-processing quad, then writes its own matrix into row 0 of the table at depth 0. In the next frame row 0 of the scene differs again, `changed` is true and all used rows are uploaded. With 10,000 objects of 100 kinds, nothing moving and a fixed camera, that is 1.15 MB per frame instead of 0. This also hits the benchmark scene `still` (moving camera), which loses to the old renderer in the browser (11.1 against 10.6 ms).",
+   "evidence": "/tmp/truce/review-use/cmp.sh \"fixed still\" gpu 8 \"old new fix\", last frame.\nfixed: old 0 bytes | new writeTexture 2, 1,146,880 bytes | fix 0 bytes.\nstill: old 64 bytes | new writeTexture 2, 1,146,944 bytes | fix 64 bytes.\nThe copy `fix` only passes `scene.isQuadMesh` from the caller. It is equal to the old version in 72 of 72 cases on WebGPU. WebGL2 `still`: new texSubImage2D 2 (71,680 texels), 0 in a later copy that contains this fix. Same result at the newer commit dd33605c4. The gain in milliseconds was not measured in a browser.",
+   "fix": "Pass the rendered object to the check, for example a fourth argument `scene.isQuadMesh === true` at both call sites. Keep `objectTable.enabled = false` in front of the early return."
+  },
+  {
+   "title": "One object with a callback (BatchedMesh, Line2, Impostor, GaussianSplat, LensflareMesh) switches the fast path off for all meshes drawn after it",
+   "severity": "high",
+   "file": "/tmp/truce/wt-perf-a/src/renderers/common/Renderer.js:4640 (also RenderObjects.js:254)",
+   "failure": "BatchedMesh and the WebGPU LineSegments2 define onBeforeRender on their class, so hasCallback() is true and `epoch` rises after they are drawn. With `epoch > 0` every later shared render object gets a FULL refresh in every frame (nodes, geometry, bindings), even if nothing changed. A still scene with 3,000 different meshes and one BatchedMesh drawn first costs about twice as much CPU as before the change. If the meshes move, almost the whole gain is lost.",
+   "evidence": "/tmp/truce/review-use/ins.sh and cyc.sh, million instructions per frame, old -> new.\nWebGPU: batched 57 -> 102 (lowest cycles 20.0 -> 29.9 M), Line2 57 -> 104, empty callback 51 -> 96, 100 callbacks among 10,000 meshes 174 -> 345, without any callback 49 -> 33, batched and moving 119 -> 107.\nWebGL2: batched 71 -> 114 (cycles 16.1 -> 42.8 M), Line2 78 -> 120.\nValues vary by about 10 percent between runs. At dd33605c4: batched 103, callback 97.\nSimply deleting `objectTable.epoch > 0 ||` is WRONG: the 72 existing cases stay equal, but my new cases xCbOnce and xCbTwoMats (a callback changes a shared material in one frame only, meshes move) then draw the old color.",
+   "fix": "Compare the versions of material and geometry once per render call AND epoch, instead of forcing FULL. Prototype `fix8`: the renderer sets monitor.epoch before needsRefresh(), and equals() passes `renderId + epoch / 2 ** 20` to updateMaterialVersion() and updateGeometryVersion(). It draws the same as the current code in 86 of 86 cases on both backends, including the new callback cases. WebGPU: batched 62, Line2 65, empty callback 63, batched and moving 66, 100 callbacks 248. WebGL2: batched 77, Line2 80. The new cases are in /tmp/truce/review-use/cases.mjs and should join the check tools."
+  },
+  {
+   "title": "Replacing a geometry rebuilds the shader and the pipeline",
+   "severity": "high",
+   "file": "/tmp/truce/wt-perf-a/src/renderers/common/RenderObject.js:454",
+   "failure": "The usual pattern `mesh.geometry.dispose(); mesh.geometry = new ...` (text, charts, trails, editors) disposes the shared render object, because it is now keyed by geometry. If no other render object uses that shader at this moment, the node state, both shader modules and the pipeline are released, and the next frame builds all of them again. Before, the render object belonged to the mesh and kept them. It also happens if all meshes of a material get new geometries in the same frame. In a real browser the compile time of the pipeline comes on top.",
+   "evidence": "/tmp/truce/review-use/cmp.sh \"replaceGeometry replaceGeometry20\", calls in the 8th frame, one new geometry per mesh and frame.\nWebGPU, 1 mesh: old createShaderModule 0, createRenderPipeline 0 | new createShaderModule 2, createRenderPipeline 1, createBindGroup 2. Fastest frame in node 0.28 -> 3.41 ms.\n20 meshes: also 2 modules and 1 pipeline per frame, 0.93 -> 5.01 ms.\nWebGL2: new createProgram 1, linkProgram 1 per frame, 0.24 -> 3.69 ms.\nInstructions per frame about 3 -> 37 M. No rebuild if another mesh still uses the shader (scenario streamGeometry). Same counts at dd33605c4.",
+   "fix": "Take the render object out of its chain map at once, but dispose it only after the outermost render call, so the new render object can take over shader and pipeline. Prototype `fix4` (about 20 lines: release list in RenderObjects, emptied at the end of _renderScene when _callDepth is -1): 0 modules and 0 pipelines per frame, 0.33 ms, equal in 82 of 82 cases on both backends, and removed geometries are still freed. Add a unit test for this pattern."
+  },
+  {
+   "title": "Lookup and shadow textures in the render group give every shader its own render bind group",
+   "severity": "medium",
+   "file": "/tmp/truce/wt-perf-a/src/nodes/functions/BSDF/DFGLUT.js:54 (same pattern: ShadowFilterNode.js:46, 76, 118, PointShadowNode.js:97, 148, ShadowNode.js:519, 523)",
+   "failure": "`texture( lut, uv ).setGroup( renderGroup )` creates a new node for every shader that is built. The key of a shared bind group contains the id of that node (Bindings.js, getSharedBindGroup), so shaders with the same camera and lights no longer share one group. Each standard material variant gets its own group and uniform buffer, and in depth order the group is switched at almost every draw. Any scene with several kinds of standard materials (maps, flat shading and so on) is affected. The benchmark scenes have only one shader, so they do not show it.",
+   "evidence": "/tmp/truce/review-use/cmp.sh features, 3,000 objects, 16 shaders from map / roughnessMap / emissiveMap / flatShading, moving camera.\nWebGPU: setBindGroup 3,003 -> 5,814, writeBuffer 1 -> 16.\nWebGL2: bindBufferBase 3,003 -> 5,814, bufferSubData 1 -> 16.\n30 shaders: 3,003 -> 5,905 and 1 -> 30. With MeshLambertMaterial, which has no lookup texture, it stays 3,003 and 1.\nThe total instruction count in node is still lower than before (features 53 -> 38 M on WebGPU). So this is lost gain, and the browser price of the extra native calls is not measured.",
+   "fix": "Create the texture node once per lookup texture and use `.sample( uv )` on it, so getBase() is the same for all shaders. Do the same per light for the shadow textures. Prototype `fix6`, only for DFGLUT, with `texture( lut, vec2( 0 ) ).setGroup( renderGroup )` as the base: the 30-shader scene is back at 3,003 and 1, the 16 real variants reach 5,071 and 4, and with shadows it stays at 30 writes. The fix is not fully verified: apart from the shader text, 82 of 82 cases are equal on WebGPU and 81 of 82 on WebGL2. There the hash of `transmission` differs and I did not find the reason."
+  },
+  {
+   "title": "Any change uploads all rows, and a new draw order counts as a change",
+   "severity": "medium",
+   "file": "/tmp/truce/wt-perf-a/src/renderers/common/Renderer.js:2576 (rows by sorted position: ObjectTable.js begin())",
+   "failure": "Rows follow the sorted render list, and the upload always starts at row 0 with full lines of 14,336 bytes. One moving object among 10,000 uploads 1.13 MB instead of 112 bytes. Still objects are uploaded again when the camera changes their order, when several cameras draw the same scene, or for every face of a point light shadow, because all these calls use the same table in turn. The quad fix does not solve this.",
+   "evidence": "/tmp/truce/review-use/cmp.sh \"oneMoves orbit cameras pointShadow\" gpu 8 \"old new fix\", bytes per frame old | new | new with the quad fix.\n1 of 10,000 moves: 112 | 1,146,880 | 1,132,544.\nCamera orbits 10,000 still objects: 64 | 1,089,600 | 1,075,264.\nFour cameras, 3,000 still objects: 256 | 1,376,512 | 1,319,168.\nPoint light shadow, 3,000 still objects: 396 | 760,204 | 401,804.\nCPU work is still below the old version in these scenes (orbit 140 -> 126, cameras 204 -> 142, pointShadow 141 -> 108 M instructions). So this is upload bandwidth, not a proven slowdown.",
+   "fix": "Remember the first and last changed row in begin() and updateRun(), and upload only those lines. That solves the case with few moving objects. For order changes, measure the upload in the browser first; one table per render context would avoid it for several still cameras, at the price of memory. For less than one line, `width = Math.min( texture.image.width, count * TEXELS_PER_OBJECT )` is enough (prototype `v3`, equal in 82 of 82 cases on both backends)."
+  },
+  {
+   "title": "Objects with node materials are written and uploaded although they never use the table",
+   "severity": "low",
+   "file": "/tmp/truce/wt-perf-a/src/renderers/common/ObjectTable.js:385",
+   "failure": "isPlainMesh() only looks at the object. Whether the material has nodes is checked later, in _renderObjects(). A scene with only TSL materials therefore fills and uploads the table, and then draws every object the old way.",
+   "evidence": "/tmp/truce/review-use/cmp.sh \"nodeMaterials nodeMaterialsStill\", 10,000 meshes with a colorNode.\nMoving: 1,120,064 -> 2,266,944 bytes per frame. Still objects, moving camera: 64 -> 1,146,944 bytes. All 10,001 draws are single.\nThe instruction count does not differ beyond the spread between runs, so only the upload is proven.",
+   "fix": "Check `nodes.hasNodes( renderItem.material )` together with isPlainMesh() in _writeRow(). Then the condition with `isShared` in _renderObjects() can go. Prototype `fix5`: moving scene back to 1,120,064 bytes, still scene back to 64 bytes, equal in 82 of 82 cases on WebGPU."
+  },
+  {
+   "title": "Geometries that are replaced without dispose() now stay in memory forever",
+   "severity": "low",
+   "file": "/tmp/truce/wt-perf-a/src/renderers/common/RenderObjects.js (get(): chainKeys[ 0 ] = object.geometry; createRenderObject(): this._renderObjects.add())",
+   "failure": "An app that sets `mesh.geometry = new ...` without dispose() used to be saved by garbage collection, because the only render object followed the mesh. Now each geometry has its own render object in a strong Set. The geometry, its buffers and one more uniform buffer stay until the renderer is disposed. dispose() is required by the documentation, so this is a lost safety net, not a broken rule.",
+   "evidence": "node --expose-gc /tmp/truce/review-use/mem.mjs <old|new> gpu sameMeshNewGeometry, 300 frames.\nold: 2 render objects, 1 of 301 geometries alive.\nnew: 301 render objects, 300 of 301 geometries alive, 1,204 GPU buffers.\nIn the opposite case (meshes removed, geometry and material kept) the new version is much better, see `checked`.",
+   "fix": "Dispose shared render objects that were not drawn for many frames, for example by comparing their renderId now and then. Or accept it and mention dispose() in the release notes."
+  },
+  {
+   "title": "Materials that the shader analysis rejects build a second shader and keep a second render object for each geometry and material",
+   "severity": "low",
+   "file": "/tmp/truce/wt-perf-a/src/renderers/common/RenderObjects.js getShared() (isShareable === false)",
+   "failure": "For object-space normal maps and transmission the table version is built first and rejected afterwards. Then the normal version is built. The rejected render object is never drawn, but stays alive. In the same way, a material used by a plain mesh and by a mesh with a callback now needs two pipelines instead of one.",
+   "evidence": "Scenario `denied` (3,000 different meshes with an object-space normal map): render objects 3,001 -> 6,001. First frame, best of three runs of /usr/bin/time -l: 5,648 -> 6,284 M instructions, including the start of node. Later frames 126 -> 134 M, which is within the spread.\ncompile.mjs callbackMiddle: pipelines after compileAsync 1 -> 2.",
+   "fix": "Remember the rejection per material version, for example next to `hasNodes` in NodeManager, so the remaining geometries of that material skip getShared(). That removes the extra render objects, but not the one extra shader build per material."
+  },
+  {
+   "title": "Code quality: the few parts that could be smaller or belong elsewhere",
+   "severity": "low",
+   "file": "/tmp/truce/wt-perf-a/src/renderers/common/ObjectTable.js (analyzeObjectAccess), nodes/NodeManager.js:420 (hasNodes), webgpu/WebGPUBackend.js (_getDrawData)",
+   "failure": "No wrong result, only more to maintain. I looked for larger deletions and found none that keep the measured effect.\n1. analyzeObjectAccess() (about 70 lines) judges a NodeBuilderState and is only called by NodeManager, but sits in the table file and pulls node imports into it.\n2. NodeManager.hasNodes() repeats the property loop of NodeMaterialObserver.containsNode().\n3. _getDrawData() (commit 5917dc14a, 33 lines net) shows only a small effect in node.",
+   "evidence": "Read, plus measurements.\n5917dc14a, best of 4 to 5 runs on WebGPU: different 39.0 -> 37.9 M instructions, kinds 113 -> 109 M. Lowest cycles 19.0 -> 12.5 M and 44.7 -> 43.6 M, with single runs between 12.5 and 30 M.\nThe three other small commits have a clear effect on WebGL2: different 63 -> 58 -> 55 -> 51 M instructions.",
+   "fix": "1. Move analyzeObjectAccess() next to NodeManager (0 lines saved, clearer layers).\n2. Share one helper for the property loop (about 8 lines).\n3. Measure 5917dc14a in the browser with `3,000 all different` and drop it if it shows nothing (33 lines)."
+  }
+ ],
+ "checked": [
+  "Basis: git diff ad925cd46..5917dc14a, exported to /tmp/truce/review-use/old and /new. During the review commit dd33605c4 appeared in the worktree. I re-ran the quad, callback, geometry, bind group and node material findings there, and all are unchanged. I changed nothing in wt-perf-a.",
+  "Measuring: counts and bytes come from the mock devices, CPU from instructions retired per frame. The machine was busy, so the same scenario varies by about 10 percent, sometimes more. Milliseconds from node are only hints.",
+  "Memory, 500 meshes added and removed per frame with shared geometry and material, 60 frames: old 32,486 render objects and 30,000 of 30,000 meshes alive, 345 MB heap. New 9 render objects, 500 alive, 23 MB. Clearly better.",
+  "Memory with dispose(): 100 meshes per frame with own geometry and material, material only, and render targets created and disposed all stay flat in both versions. With only the geometry disposed the old version keeps every mesh (3,000 of 3,000), the new one does not.",
+  "Table size: it never shrinks. After a peak of 60,010 objects with shadows it keeps 17.8 MB in arrays and about 8 MB as textures. The old version kept 670 MB of heap in the same test, so this is not a finding.",
+  "Idle table of a nested call: after switching shadows off and removing and disposing all 100 meshes, 0 of 100 stay alive on both backends. Dropping a whole scene keeps its meshes alive in the old AND the new version, also after I cleared the lists of table 1, so this change is not the cause.",
+  "Copies after callbacks: 200 plain meshes between 200 callback meshes give 401 render objects in both versions. They stay after the callbacks are gone, also in both.",
+  "renderer.dispose() frees all buffers and textures on both backends. A render call afterwards leaves nothing alive and throws nothing in both versions.",
+  "Every frame a color change or a material version bump, one replaced geometry among 3,000, four cameras, point light shadows, orbiting camera, InstancedMesh next to meshes: fewer instructions than before in all of them.",
+  "200 small still scenes per frame: 72 -> 86 M instructions, but lowest cycles 24.1 -> 18.6 M. Contradicting signals, so not reported as slower. About 8 M come from the text key in getSceneVersion().",
+  "ArrayCamera (the WebXR path): the table is off, because both call sites pass the camera returned by _updateCamera(). Same calls, 80.8 against 81.5 M instructions, 7.0 against 7.0 ms. One earlier value of 80 ms did not come back in two runs of 50 frames. Shadows with an ArrayCamera draw the same values.",
+  "compileAsync: in 9 scenes the first frame creates as many pipelines as before.",
+  "Extra picture checks, old against new on both backends, all equal: table growth past 128, 256 and 512 rows, also inside a shadow pass, texture swaps after growth, BatchedMesh first, replaced geometries, meshes that switch between both paths every frame. SunLight with a resized atlas and still objects is equal on WebGPU, so the line removed from SunShadowNode is covered there.",
+  "One difference to the old version: if a callback changes a shared material while nothing moves, the new version shows the new color in the same frame, the old one a frame later. From reading, WebGLRenderer does it like the new one, so I do not count it as an error.",
+  "Users of internals: no code in examples/jsm, editor, src or tests uses the removed observer.renderObjects, reads the state maps of the WebGL2 backend as plain objects, or creates RenderObject itself. Render functions set by OutlineNode, OITPassNode, RetroPassNode, VolumetricParticlesPassNode and TileShadowNode have no shadowType and take the old path. FightCheck and other names without a hit were only covered by these searches.",
+  "Overriding modelWorldMatrix and modelNormalMatrix with overrideNodes(), as MeshletDrawingPipeline and VisibilityBufferDrawingPipeline do: same number of replacements and same shader length as before. Both pipeline modules load.",
+  "Public nodes: modelNormalMatrix was a UniformNode and modelWorldMatrix a ModelNode, now both are plain nodes without `value` or `scope`. Nothing in the repository uses these. Loading a saved node material fails in the old version too, so there is no new loss.",
+  "info.render.drawCalls now counts merged draws, so it is lower than the number of objects. The meaning is still correct. Its only reader outside src is ZLayer.tests.js, which compares two equal values.",
+  "Occlusion tests and render bundles: such objects are excluded from the table (read), and their cases are equal in the check tool.",
+  "Parts that look removable but are not: the version record (isUnchanged, getSceneVersion) saves 41 against 53 M instructions in `different`. Without the copies after a callback, callbackMiddle draws wrong values. Without the isObserved analysis `different` goes from 40 to 96 M, and forcing it to true breaks two shadow cases."
+ ],
+ "unchecked": [
+  "Nothing ran in a browser: no milliseconds for the findings or the prototypes, no real shader compiler, no real cost of the texture upload and the extra bind group switches.",
+  "A real WebXR session, multiview and shadow passes inside XR. Only an ArrayCamera with the mocks was tested.",
+  "Timestamp queries and real occlusion query results (the mock returns nothing).",
+  "The Inspector in use. Its Timeline names only one object for a merged draw, and I did not check how that looks.",
+  "TileShadowNode and CSM shadow nodes were only read or searched, not run. MeshletDrawingPipeline and VisibilityBufferDrawingPipeline were only loaded, not drawn.",
+  "The WebGL2 difference of the DFGLUT prototype in the case `transmission`.",
+  "Sessions longer than 300 frames, lost devices, more than 262,144 objects, and errors thrown in the middle of a render call.",
+  "The prototypes (fix, fix4, fix5, fix6, fix8 in the scratch folder, about 400 MB together with the exports) are experiments without lint, unit tests or documentation. They are not meant to be copied as they are."
+ ]
+}

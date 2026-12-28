@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<body style="margin:0">
+<script type="module">
+// Raw WebGL 2, no three.js: what does it cost to give every draw call its own material values?
+const DRAWS = 3000, STEP = 256, BLOCK = 16384, PER_BUFFER = BLOCK / STEP;
+
+// the integer of a draw selects its matrices, in all variants, and its material in (c), (d), (f) and (g)
+const variants = {
+	a: { title: 'one small uniform buffer per draw, bindBufferBase', source: 'uniform Material { vec4 values[ 4 ]; };', read: ( k ) => `values[ ${ k } ]` },
+	b: { title: '16 KB uniform buffers, bindBufferRange per draw', source: 'uniform Material { vec4 values[ 4 ]; };', read: ( k ) => `values[ ${ k } ]` },
+	c: { title: '16 KB uniform buffer per 64 draws, index from uniform1ui', source: 'uniform Material { vec4 values[ 1024 ]; };', read: ( k ) => `values[ int( vIndex & 63u ) * 16 + ${ k } ]` },
+	d: { title: 'float texture, row from uniform1ui', source: 'uniform sampler2D materials;', read: ( k ) => `texelFetch( materials, ivec2( ${ k }, int( vIndex ) ), 0 )` },
+	e: { title: 'plain uniforms, 4 x uniform4fv per draw', source: 'uniform vec4 value0; uniform vec4 value1; uniform vec4 value2; uniform vec4 value3;', read: ( k ) => `value${ k }` },
+	f: { title: 'like (c), index from vertexAttribI4ui', source: 'uniform Material { vec4 values[ 1024 ]; };', read: ( k ) => `values[ int( vIndex & 63u ) * 16 + ${ k } ]`, attribute: true },
+	g: { title: 'like (d), row from vertexAttribI4ui', source: 'uniform sampler2D materials;', read: ( k ) => `texelFetch( materials, ivec2( ${ k }, int( vIndex ) ), 0 )`, attribute: true },
+	h: { title: 'no material change, only uniform1ui', source: '', read: ( k ) => `vec4( ${ [ '0.6, 0.5, 0.4, 0.5', '0.0, 0.0, 0.1, 0.5', '0.9, 0.8, 0.7, 0.6', '0.5, 0.6, 0.7, 0.8' ][ k ] } )` }
+};
+
+const vertexShader = ( { attribute } ) => `#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+layout( location = 0 ) in vec3 position;
+layout( location = 1 ) in vec3 normal;
+${ attribute ? 'layout( location = 2 ) in uint drawIndex;' : 'uniform uint drawIndex;' }
+uniform sampler2D objectTable;
+uniform mat4 projection;
+out vec3 vNormal;
+out vec3 vPosition;
+flat out uint vIndex;
+
+void main() {
+
+	ivec2 texel = ivec2( int( drawIndex % 128u ) * 7, int( drawIndex / 128u ) );
+	mat4 world = mat4( texelFetch( objectTable, texel, 0 ), texelFetch( objectTable, texel + ivec2( 1, 0 ), 0 ), texelFetch( objectTable, texel + ivec2( 2, 0 ), 0 ), texelFetch( objectTable, texel + ivec2( 3, 0 ), 0 ) );
+	mat3 normalMatrix = mat3( texelFetch( objectTable, texel + ivec2( 4, 0 ), 0 ).xyz, texelFetch( objectTable, texel + ivec2( 5, 0 ), 0 ).xyz, texelFetch( objectTable, texel + ivec2( 6, 0 ), 0 ).xyz );
+	vec4 view = world * vec4( position, 1.0 );
+	view.z -= 105.0;
+	vNormal = normalMatrix * normal;
+	vPosition = view.xyz;
+	vIndex = drawIndex;
+	gl_Position = projection * view;
+
+}`;
+
+// the light of a standard material: GGX for one directional light, plus ambient light. All 64 bytes reach the color.
+const fragmentShader = ( { source, read } ) => `#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+${ source.startsWith( 'uniform Material' ) ? 'layout( std140 ) ' : '' }${ source }
+in vec3 vNormal;
+in vec3 vPosition;
+flat in uint vIndex;
+out vec4 fragColor;
+
+void main() {
+
+	vec4 colorRoughness = ${ read( 0 ) };
+	vec4 emissiveMetalness = ${ read( 1 ) };
+	vec4 specularIntensity = ${ read( 2 ) };
+	vec4 ambientOcclusion = ${ read( 3 ) };
+
+	vec3 n = normalize( vNormal );
+	vec3 v = normalize( - vPosition );
+	vec3 l = normalize( vec3( 40.0, 80.0, 100.0 ) );
+	vec3 h = normalize( l + v );
+	float nl = clamp( dot( n, l ), 0.0, 1.0 );
+	float nv = clamp( dot( n, v ), 0.0, 1.0 );
+	float nh = clamp( dot( n, h ), 0.0, 1.0 );
+	float vh = clamp( dot( v, h ), 0.0, 1.0 );
+
+	float alpha = max( colorRoughness.a * colorRoughness.a, 0.002 );
+	float alpha2 = alpha * alpha;
+	float metalness = emissiveMetalness.a;
+	vec3 f0 = mix( vec3( 0.04 ) * specularIntensity.rgb * specularIntensity.a, colorRoughness.rgb, metalness );
+	vec3 f = f0 + ( 1.0 - f0 ) * pow( 1.0 - vh, 5.0 );
+	float denominator = nh * nh * ( alpha2 - 1.0 ) + 1.0;
+	float d = alpha2 / ( 3.14159265 * denominator * denominator );
+	float g = 0.5 / max( nl * sqrt( nv * nv * ( 1.0 - alpha2 ) + alpha2 ) + nv * sqrt( nl * nl * ( 1.0 - alpha2 ) + alpha2 ), 0.000001 );
+	vec3 diffuse = colorRoughness.rgb * ( 1.0 - metalness ) / 3.14159265;
+	vec3 color = ( diffuse + f * d * g ) * nl * 3.0 + diffuse * ambientOcclusion.rgb * ambientOcclusion.a + emissiveMetalness.rgb;
+	fragColor = vec4( pow( clamp( color, 0.0, 1.0 ), vec3( 1.0 / 2.2 ) ), 1.0 );
+
+}`;
+
+function createProgram( gl, variant ) {
+
+	const program = gl.createProgram();
+
+	for ( const [ type, code ] of [[ gl.VERTEX_SHADER, vertexShader( variant ) ], [ gl.FRAGMENT_SHADER, fragmentShader( variant ) ]] ) {
+
+		const shader = gl.createShader( type );
+		gl.shaderSource( shader, code );
+		gl.compileShader( shader );
+		if ( ! gl.getShaderParameter( shader, gl.COMPILE_STATUS ) ) throw new Error( 'Shader: ' + gl.getShaderInfoLog( shader ) );
+		gl.attachShader( program, shader );
+
+	}
+
+	gl.linkProgram( program );
+	if ( ! gl.getProgramParameter( program, gl.LINK_STATUS ) ) throw new Error( 'Program: ' + gl.getProgramInfoLog( program ) );
+
+	return program;
+
+}
+
+function createBuffer( gl, target, data ) {
+
+	const buffer = gl.createBuffer();
+	gl.bindBuffer( target, buffer );
+	gl.bufferData( target, data, gl.STATIC_DRAW );
+	return buffer;
+
+}
+
+function createTexture( gl, unit, width, height, data ) {
+
+	gl.activeTexture( gl.TEXTURE0 + unit );
+	gl.bindTexture( gl.TEXTURE_2D, gl.createTexture() );
+	gl.texStorage2D( gl.TEXTURE_2D, 1, gl.RGBA32F, width, height );
+	gl.texSubImage2D( gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RGBA, gl.FLOAT, data );
+	gl.texParameteri( gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST );
+	gl.texParameteri( gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST );
+
+}
+
+function createBox( gl, width, height, depth ) {
+
+	const positions = [], normals = [], indices = [];
+
+	for ( let axis = 0; axis < 3; axis ++ ) for ( const side of [ - 1, 1 ] ) {
+
+		const first = positions.length / 3;
+
+		for ( const [ u, v ] of [[ - 1, - 1 ], [ 1, - 1 ], [ 1, 1 ], [ - 1, 1 ]] ) {
+
+			const position = [ 0, 0, 0 ], normal = [ 0, 0, 0 ];
+			position[ axis ] = side;
+			position[ ( axis + 1 ) % 3 ] = u;
+			position[ ( axis + 2 ) % 3 ] = v;
+			normal[ axis ] = side;
+			positions.push( position[ 0 ] * width / 2, position[ 1 ] * height / 2, position[ 2 ] * depth / 2 );
+			normals.push( ...normal );
+
+		}
+
+		indices.push( ...( side > 0 ? [ 0, 1, 2, 0, 2, 3 ] : [ 0, 2, 1, 0, 3, 2 ] ).map( ( i ) => first + i ) );
+
+	}
+
+	// one buffer per attribute, like the geometries of three.js
+
+	const vertexArray = gl.createVertexArray();
+	gl.bindVertexArray( vertexArray );
+
+	[ positions, normals ].forEach( ( data, location ) => {
+
+		createBuffer( gl, gl.ARRAY_BUFFER, new Float32Array( data ) );
+		gl.enableVertexAttribArray( location );
+		gl.vertexAttribPointer( location, 3, gl.FLOAT, false, 0, 0 );
+
+	} );
+
+	createBuffer( gl, gl.ELEMENT_ARRAY_BUFFER, new Uint16Array( indices ) );
+	gl.bindVertexArray( null );
+
+	return vertexArray;
+
+}
+
+window.measure = async ( key, isShared, warmup, frames ) => {
+
+	let seed = 1;
+	const random = () => ( seed = seed * 16807 % 2147483647 ) / 2147483647;
+
+	const canvas = Object.assign( document.createElement( 'canvas' ), { width: 1280, height: 720 } );
+	document.body.append( canvas );
+
+	const gl = canvas.getContext( 'webgl2', { antialias: false, powerPreference: 'high-performance' } );
+	if ( gl === null ) throw new Error( 'No WebGL 2' );
+
+	const device = gl.getExtension( 'WEBGL_debug_renderer_info' ) ? gl.getParameter( 0x9246 ) : 'unknown'; // UNMASKED_RENDERER_WEBGL
+	if ( gl.getParameter( gl.MAX_UNIFORM_BLOCK_SIZE ) < BLOCK ) throw new Error( "No uniform blocks of 16 KB" );
+	if ( STEP % gl.getParameter( gl.UNIFORM_BUFFER_OFFSET_ALIGNMENT ) !== 0 ) throw new Error( 'No uniform buffer offsets of 256 bytes' );
+
+	// objects
+
+	const side = Math.ceil( Math.sqrt( DRAWS ) );
+	const table = new Float32Array( 128 * 7 * 4 * Math.ceil( DRAWS / 128 ) );
+	const vertexArrays = [];
+
+	for ( let i = 0; i < DRAWS; i ++ ) {
+
+		if ( isShared === false || i === 0 ) vertexArrays.push( createBox( gl, 0.5 + random(), 0.5 + random(), 0.5 + random() ) );
+		else random(), random(), random();
+
+		const x = random() * 6, y = random() * 6;
+		const [ a, b, c, d ] = [ Math.cos( x ), Math.sin( x ), Math.cos( y ), Math.sin( y ) ];
+		const columns = [[ c, b * d, - a * d ], [ 0, a, b ], [ d, - b * c, a * c ]];
+		const offset = i * 28;
+
+		columns.forEach( ( column, k ) => {
+
+			table.set( column, offset + k * 4 );
+			table.set( column, offset + 16 + k * 4 );
+
+		} );
+
+		table.set( [ ( i % side / side - 0.5 ) * 150, ( Math.floor( i / side ) / side - 0.5 ) * 85, random() * 10, 1 ], offset + 12 );
+
+	}
+
+	createTexture( gl, 0, 128 * 7, Math.ceil( DRAWS / 128 ), table );
+
+	// materials: base color, roughness | emissive color, metalness | specular color, intensity | ambient light, occlusion
+
+	const values = Array.from( { length: DRAWS }, () => new Float32Array( 16 ).map( ( _, k ) => k > 3 && k < 7 ? random() * 0.1 : 0.3 + random() * 0.7 ) );
+	const parts = values.map( ( data ) => [ 0, 4, 8, 12 ].map( ( k ) => data.subarray( k, k + 4 ) ) );
+
+	const buffers = [];
+
+	if ( key === 'a' ) {
+
+		for ( const data of values ) buffers.push( createBuffer( gl, gl.UNIFORM_BUFFER, data ) );
+
+	} else if ( 'bcf'.includes( key ) ) {
+
+		for ( let first = 0; first < DRAWS; first += PER_BUFFER ) {
+
+			const data = new Float32Array( BLOCK / 4 );
+			for ( let i = first; i < Math.min( first + PER_BUFFER, DRAWS ); i ++ ) data.set( values[ i ], ( i - first ) * STEP / 4 );
+			buffers.push( createBuffer( gl, gl.UNIFORM_BUFFER, data ) );
+
+		}
+
+	} else if ( 'dg'.includes( key ) ) {
+
+		const data = new Float32Array( DRAWS * 16 );
+		values.forEach( ( value, i ) => data.set( value, i * 16 ) );
+		createTexture( gl, 1, 4, DRAWS, data );
+
+	}
+
+	// state
+
+	const program = createProgram( gl, variants[ key ] );
+	const locate = ( name ) => gl.getUniformLocation( program, name );
+
+	gl.useProgram( program );
+	gl.uniform1i( locate( 'objectTable' ), 0 );
+	if ( 'dg'.includes( key ) ) gl.uniform1i( locate( 'materials' ), 1 );
+	if ( 'abcf'.includes( key ) ) gl.uniformBlockBinding( program, gl.getUniformBlockIndex( program, 'Material' ), 0 );
+
+	const f = 1 / Math.tan( 25 * Math.PI / 180 ), near = 1, far = 1000;
+	gl.uniformMatrix4fv( locate( 'projection' ), false, [ f * 720 / 1280, 0, 0, 0, 0, f, 0, 0, 0, 0, ( far + near ) / ( near - far ), - 1, 0, 0, 2 * far * near / ( near - far ), 0 ] );
+
+	const drawIndex = locate( 'drawIndex' );
+	const [ value0, value1, value2, value3 ] = [ 0, 1, 2, 3 ].map( ( k ) => locate( 'value' + k ) );
+
+	gl.enable( gl.DEPTH_TEST );
+	gl.enable( gl.CULL_FACE );
+	gl.clearColor( 0, 0, 0, 1 );
+
+	const { TRIANGLES, UNSIGNED_SHORT, UNIFORM_BUFFER } = gl;
+
+	// one function per variant, so that no loop pays for the branches of the others
+
+	const setMaterial = {
+		a: ( i ) => {
+
+			gl.uniform1ui( drawIndex, i ); gl.bindBufferBase( UNIFORM_BUFFER, 0, buffers[ i ] );
+
+		},
+		b: ( i ) => {
+
+			gl.uniform1ui( drawIndex, i ); gl.bindBufferRange( UNIFORM_BUFFER, 0, buffers[ i >> 6 ], ( i & 63 ) * STEP, STEP );
+
+		},
+		c: ( i ) => {
+
+			gl.uniform1ui( drawIndex, i ); if ( ( i & 63 ) === 0 ) gl.bindBufferBase( UNIFORM_BUFFER, 0, buffers[ i >> 6 ] );
+
+		},
+		d: ( i ) => {
+
+			gl.uniform1ui( drawIndex, i );
+
+		},
+		e: ( i ) => {
+
+			gl.uniform1ui( drawIndex, i ); const part = parts[ i ]; gl.uniform4fv( value0, part[ 0 ] ); gl.uniform4fv( value1, part[ 1 ] ); gl.uniform4fv( value2, part[ 2 ] ); gl.uniform4fv( value3, part[ 3 ] );
+
+		},
+		f: ( i ) => {
+
+			gl.vertexAttribI4ui( 2, i, 0, 0, 0 ); if ( ( i & 63 ) === 0 ) gl.bindBufferBase( UNIFORM_BUFFER, 0, buffers[ i >> 6 ] );
+
+		},
+		g: ( i ) => {
+
+			gl.vertexAttribI4ui( 2, i, 0, 0, 0 );
+
+		},
+		h: ( i ) => {
+
+			gl.uniform1ui( drawIndex, i );
+
+		}
+	}[ key ];
+
+	const drawAll = isShared ? () => {
+
+		for ( let i = 0; i < DRAWS; i ++ ) {
+
+			setMaterial( i );
+			gl.drawElements( TRIANGLES, 36, UNSIGNED_SHORT, 0 );
+
+		}
+
+	} : () => {
+
+		for ( let i = 0; i < DRAWS; i ++ ) {
+
+			setMaterial( i );
+			gl.bindVertexArray( vertexArrays[ i ] );
+			gl.drawElements( TRIANGLES, 36, UNSIGNED_SHORT, 0 );
+
+		}
+
+	};
+
+	gl.bindVertexArray( vertexArrays[ 0 ] );
+
+	const loop = [], interval = [];
+	let last;
+
+	for ( let frame = 0; frame < warmup + frames; frame ++ ) {
+
+		await new Promise( requestAnimationFrame );
+		gl.clear( gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT );
+
+		const start = performance.now();
+		drawAll();
+		const end = performance.now();
+
+		if ( frame >= warmup ) {
+
+			loop.push( end - start );
+			if ( last !== undefined ) interval.push( start - last );
+			last = start;
+
+		}
+
+	}
+
+	// what was really drawn, because a broken variant would look fast
+
+	gl.clear( gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT );
+	drawAll();
+	const pixels = new Uint8Array( 1280 * 720 * 4 );
+	gl.readPixels( 0, 0, 1280, 720, gl.RGBA, gl.UNSIGNED_BYTE, pixels );
+
+	const code = gl.getError();
+	if ( code !== 0 ) throw new Error( 'WebGL error ' + code );
+
+	let covered = 0;
+	const picture = new Array( 80 * 45 * 3 ).fill( 0 ); // the mean colors of 16 x 16 pixels
+
+	for ( let i = 0; i < pixels.length; i += 4 ) {
+
+		if ( pixels[ i ] + pixels[ i + 1 ] + pixels[ i + 2 ] === 0 ) continue;
+		covered ++;
+
+		const x = i / 4 % 1280 >> 4, y = Math.floor( i / 4 / 1280 ) >> 4;
+		for ( let k = 0; k < 3; k ++ ) picture[ ( y * 80 + x ) * 3 + k ] += pixels[ i + k ] / 256;
+
+	}
+
+	const median = ( list ) => list.sort( ( a, b ) => a - b )[ list.length >> 1 ];
+	return { loop: median( loop ), frame: median( interval ), covered: covered / 921600, picture, device };
+
+};
+
+window.titles = Object.fromEntries( Object.entries( variants ).map( ( [ key, { title } ] ) => [ key, title ] ) );
+window.draws = DRAWS;
+window.ready = true;
+</script>

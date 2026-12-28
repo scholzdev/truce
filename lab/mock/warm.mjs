@@ -1,0 +1,8 @@
+// what would it bring to start the sort with the order of the last frame? node warm.mjs <scene> [WARM=1]
+const root = '/tmp/truce/wt-peak', name = process.argv[ 2 ];
+const { createGPURenderer, nextFrame } = await import( './gpu.mjs' ); const T = await import( root + '/src/Three.WebGPU.js' ); const { createScene } = await import( './scenes.mjs' ); const { default: RenderList } = await import( root + '/src/renderers/common/RenderList.js' );
+const { sort } = RenderList.prototype; let spent = 0;
+RenderList.prototype.sort = function ( a, b ) { const t = performance.now(); if ( process.env.WARM ) { const o = this.opaque, p = this.previous ??= [], n = this.stamp = ( this.stamp ?? 0 ) + 1; let same = o.length === p.length; for ( let i = 0; i < o.length; i ++ ) { if ( o[ i ].stamp !== n - 1 ) same = false; o[ i ].stamp = n; } if ( same ) for ( let i = 0; i < o.length; i ++ ) o[ i ] = p[ i ]; sort.call( this, a, b ); p.length = o.length; for ( let i = 0; i < o.length; i ++ ) p[ i ] = o[ i ]; } else sort.call( this, a, b ); spent += performance.now() - t; };
+const { renderer } = await createGPURenderer( T, { record: false } ); const s = createScene( T, name, 1 ); renderer.shadowMap.enabled = s.shadows; const times = [], sorts = [];
+for ( let i = 0; i < 60; i ++ ) { nextFrame(); s.update( i ); spent = 0; const t = performance.now(); renderer.render( s.scene, s.camera ); if ( i > 20 ) { times.push( performance.now() - t ); sorts.push( spent ); } }
+const f = ( l ) => { l.sort( ( a, b ) => a - b ); return l[ 0 ].toFixed( 2 ) + '/' + l[ l.length >> 1 ].toFixed( 2 ); }; console.log( name, process.env.WARM ? 'last order' : 'as committed', 'render', f( times ), 'of it sort', f( sorts ) ); process.exit();
