@@ -1,9 +1,52 @@
-import { DoubleSide } from '../../constants.js';
+import { DoubleSide, NormalBlending } from '../../constants.js';
 
 const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
 
 /**
- * Default sorting function for opaque render items.
+ * Default sorting function for opaque render items. It makes neighbors of the items that the object table can
+ * draw with one draw call.
+ *
+ * @private
+ * @function
+ * @param {Object} a - The first render item.
+ * @param {Object} b - The second render item.
+ * @return {number} A numeric value which defines the sort order.
+ */
+function batchSortStable( a, b ) {
+
+	if ( a.batch !== b.batch ) {
+
+		if ( a.groupOrder !== b.groupOrder ) {
+
+			return a.groupOrder - b.groupOrder;
+
+		} else if ( a.renderOrder !== b.renderOrder ) {
+
+			return a.renderOrder - b.renderOrder;
+
+		} else if ( a.zLayer !== b.zLayer ) {
+
+			return a.zLayer - b.zLayer;
+
+		} else if ( a.material.id !== b.material.id ) {
+
+			return a.material.id - b.material.id;
+
+		} else if ( a.variant !== b.variant ) {
+
+			return a.variant - b.variant;
+
+		}
+
+	}
+
+	return a.z !== b.z ? a.z - b.z : a.id - b.id;
+
+}
+
+/**
+ * Default sorting function for opaque render items if there are occlusion queries. Their results depend on
+ * the objects in front being drawn first.
  *
  * @private
  * @function
@@ -77,6 +120,30 @@ function needsDoublePass( material ) {
 	const hasTransmission = material.transmission > 0 || ( material.transmissionNode && material.transmissionNode.isNode );
 
 	return hasTransmission && material.side === DoubleSide && material.forceSinglePass === false;
+
+}
+
+/**
+ * Returns a number that differs between items of the same material which need different draw calls.
+ *
+ * @private
+ * @function
+ * @param {Object3D} object - The 3D object.
+ * @param {BufferGeometry} geometry - The 3D object's geometry.
+ * @param {Material} material - The 3D object's material.
+ * @param {?Object} group - The group of the geometry.
+ * @return {number} The variant.
+ */
+function getVariant( object, geometry, material, group ) {
+
+	// the order of these objects is visible, so they are only sorted by depth
+
+	if ( material.depthTest === false || material.depthWrite === false || material.stencilWrite === true || material.blending > NormalBlending ) return 0;
+
+	const part = geometry.id * 64 + ( group !== null ? group.materialIndex % 64 : 0 );
+	const isMirrored = object.matrixWorld.determinantAffine() < 0;
+
+	return part * 8 + ( object.receiveShadow ? 1 : 0 ) + ( object.castShadow === true ? 2 : 0 ) + ( isMirrored ? 4 : 0 );
 
 }
 
@@ -256,6 +323,16 @@ class RenderList {
 	 */
 	getNextRenderItem( object, geometry, material, groupOrder, z, group, clippingContext ) {
 
+		const zLayer = object._effectiveZLayer || 0; // the meshes of a drawing pipeline can have none
+		const variant = getVariant( object, geometry, material, group );
+
+		// neighbors that only differ in depth share a number, which makes sorting them cheap
+
+		const previous = this.renderItemsIndex > 0 ? this.renderItems[ this.renderItemsIndex - 1 ] : null;
+		const isSameBatch = previous !== null && previous.material === material && previous.variant === variant && previous.zLayer === zLayer &&
+			previous.renderOrder === object.renderOrder && previous.groupOrder === groupOrder;
+		const batch = isSameBatch ? previous.batch : this.renderItemsIndex;
+
 		let renderItem = this.renderItems[ this.renderItemsIndex ];
 
 		if ( renderItem === undefined ) {
@@ -268,6 +345,9 @@ class RenderList {
 				groupOrder: groupOrder,
 				renderOrder: object.renderOrder,
 				z: z,
+				zLayer: zLayer,
+				variant: variant,
+				batch: batch,
 				group: group,
 				clippingContext: clippingContext,
 				renderObject: null // the shared render object of the last draw call, see `RenderObjects.getShared()`
@@ -284,6 +364,9 @@ class RenderList {
 			renderItem.groupOrder = groupOrder;
 			renderItem.renderOrder = object.renderOrder;
 			renderItem.z = z;
+			renderItem.zLayer = zLayer;
+			renderItem.variant = variant;
+			renderItem.batch = batch;
 			renderItem.group = group;
 			renderItem.clippingContext = clippingContext;
 
@@ -400,7 +483,7 @@ class RenderList {
 	 */
 	sort( customOpaqueSort, customTransparentSort ) {
 
-		if ( this.opaque.length > 1 ) this.opaque.sort( customOpaqueSort || painterSortStable );
+		if ( this.opaque.length > 1 ) this.opaque.sort( customOpaqueSort || ( this.occlusionQueryCount > 0 ? painterSortStable : batchSortStable ) );
 		if ( this.transparentDoublePass.length > 1 ) this.transparentDoublePass.sort( customTransparentSort || reversePainterSortStable );
 		if ( this.transparent.length > 1 ) this.transparent.sort( customTransparentSort || reversePainterSortStable );
 
@@ -468,6 +551,9 @@ function resetRenderItem( renderItem ) {
 	renderItem.groupOrder = null;
 	renderItem.renderOrder = null;
 	renderItem.z = null;
+	renderItem.zLayer = null;
+	renderItem.variant = null;
+	renderItem.batch = null;
 	renderItem.group = null;
 	renderItem.clippingContext = null;
 	renderItem.renderObject = null;
