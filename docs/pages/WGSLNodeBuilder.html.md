@@ -858,6 +858,14 @@ The shader stage.
 
 **Returns:** The node access.
 
+### .getObjectIndex() : string
+
+Returns the index of the drawn object in the object table. The first instance of a draw is its first object.
+
+**Overrides:** [NodeBuilder#getObjectIndex](NodeBuilder.html#getObjectIndex)
+
+**Returns:** The object index.
+
 ### .getOutputStructName() : string
 
 Returns the output struct name.
@@ -1204,4 +1212,4 @@ The texture.
 
 ## Source
 
-[src/renderers/webgpu/nodes/WGSLNodeBuilder.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/webgpu/nodes/WGSLNodeBuilder.js)
+[src/renderers/webgpu/nodes/WGSLNodeBuilder.js](https://github.com/scholzdev/truce/blob/main/src/renderers/webgpu/nodes/WGSLNodeBuilder.js)

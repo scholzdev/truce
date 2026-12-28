@@ -2,10 +2,10 @@
 
 ## Import
 
-SkeletonUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SkeletonUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import * as SkeletonUtils from 'truce/addons/utils/SkeletonUtils.js';
 ```
 
 ## Methods
@@ -149,4 +149,4 @@ An additional position offset applied to the hip bone.
 
 ## Source
 
-[examples/jsm/utils/SkeletonUtils.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/utils/SkeletonUtils.js)
+[examples/jsm/utils/SkeletonUtils.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/utils/SkeletonUtils.js)

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>AtomicFunctionNode - Three.js Docs</title>
+	<title>AtomicFunctionNode - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -23,7 +23,7 @@ atomic operations will not interfere with each other.</p>
 			<article>
 				<div class="container-overview">
 					<h2>Constructor</h2>
-					<h3 class="name name-method" id="AtomicFunctionNode" translate="no">new <a href="#AtomicFunctionNode">AtomicFunctionNode</a><span class="signature">( method : <span class="param-type">string</span>, pointerNode : <span class="param-type"><a href="Node.html">Node</a></span>, valueNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span> )</span> </h3>
+					<h3 class="name name-method" id="AtomicFunctionNode" translate="no">new <a href="#AtomicFunctionNode">AtomicFunctionNode</a><span class="signature">( method : <span class="param-type">string</span>, pointerNode : <span class="param-type"><a href="Node.html">Node</a></span>, valueNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span>, compareNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span> )</span> </h3>
 					<div class="method">
 						<div class="description">
 							<p>Constructs a new atomic function node.</p>
@@ -54,11 +54,27 @@ atomic operations will not interfere with each other.</p>
 										<p>The value that mutates the atomic variable.</p>
 									</td>
 								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">compareNode</strong>
+									</td>
+									<td class="description last">
+										<p>The value the atomic variable is compared with.</p>
+										<p>Default is <code>null</code>.</p>
+									</td>
+								</tr>
 							</tbody>
 						</table>
 					</div>
 				</div>
 				<h2 class="subsection-title">Properties</h2>
+				<div class="member">
+					<h3 class="name" id="compareNode" translate="no">.<a href="#compareNode">compareNode</a><span class="type-signature"> : <a href="Node.html">Node</a></span> </h3>
+					<div class="description">
+						<p>The value the atomic variable is compared with.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+				</div>
 				<div class="member">
 					<h3 class="name" id="method" translate="no">.<a href="#method">method</a><span class="type-signature"> : string</span> </h3>
 					<div class="description">
@@ -112,6 +128,27 @@ atomic operations will not interfere with each other.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> The node type.</dt>
 						</dl>
 					</div>
+					<h3 class="name name-method" id="get" translate="no">.<a href="#get">get</a><span class="signature">( name : <span class="param-type">string</span> )</span><span class="type-signature"> : <a href="MemberNode.html">MemberNode</a></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Overwritten since WGSL names the <code>oldValue</code> member of a compare-exchange <code>old_value</code>.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">name</strong>
+									</td>
+									<td class="description last">
+										<p>The name of the member.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The member node.</dt>
+						</dl>
+					</div>
 					<h3 class="name name-method" id="getInputType" translate="no">.<a href="#getInputType">getInputType</a><span class="signature">( builder : <span class="param-type"><a href="NodeBuilder.html">NodeBuilder</a></span> )</span><span class="type-signature"> : string</span> </h3>
 					<div class="method">
 						<div class="description">
@@ -134,9 +171,41 @@ the pointer node.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> The input type.</dt>
 						</dl>
 					</div>
+					<h3 class="name name-method" id="getMemberType" translate="no">.<a href="#getMemberType">getMemberType</a><span class="signature">( builder : <span class="param-type"><a href="NodeBuilder.html">NodeBuilder</a></span>, name : <span class="param-type">string</span> )</span><span class="type-signature"> : string</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Overwritten since a compare-exchange returns a struct.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">builder</strong>
+									</td>
+									<td class="description last">
+										<p>The current node builder.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">name</strong>
+									</td>
+									<td class="description last">
+										<p>The name of the member.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-overrides"><strong>Overrides:</strong> <a href="Node.html#getMemberType">Node#getMemberType</a></dt>
+						</dl>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The type of the member.</dt>
+						</dl>
+					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/nodes/gpgpu/AtomicFunctionNode.js" translate="no" target="_blank" rel="noopener">src/nodes/gpgpu/AtomicFunctionNode.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/nodes/gpgpu/AtomicFunctionNode.js" translate="no" target="_blank" rel="noopener">src/nodes/gpgpu/AtomicFunctionNode.js</a>
 				</p>
 			</article>
 		</section>

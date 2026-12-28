@@ -46,4 +46,4 @@ See:
 
 ## Source
 
-[src/lights/SpotLightShadow.js](https://github.com/mrdoob/three.js/blob/master/src/lights/SpotLightShadow.js)
+[src/lights/SpotLightShadow.js](https://github.com/scholzdev/truce/blob/main/src/lights/SpotLightShadow.js)

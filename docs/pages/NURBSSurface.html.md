@@ -6,10 +6,10 @@ Implementation is based on `(x, y [, z=0 [, w=1]])` control points with `w=weigh
 
 ## Import
 
-NURBSSurface is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+NURBSSurface is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { NURBSSurface } from 'three/addons/curves/NURBSSurface.js';
+import { NURBSSurface } from 'truce/addons/curves/NURBSSurface.js';
 ```
 
 ## Constructor
@@ -80,4 +80,4 @@ The target vector the result is written to.
 
 ## Source
 
-[examples/jsm/curves/NURBSSurface.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/curves/NURBSSurface.js)
+[examples/jsm/curves/NURBSSurface.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/curves/NURBSSurface.js)

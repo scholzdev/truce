@@ -22,6 +22,10 @@ The parsed path.
 
 ## Properties
 
+### .isBound : boolean (readonly)
+
+Whether the property was already found by `bind()` or not.
+
 ### .node : Object
 
 The object owns the animated property.
@@ -114,4 +118,4 @@ Node name to be sanitized.
 
 ## Source
 
-[src/animation/PropertyBinding.js](https://github.com/mrdoob/three.js/blob/master/src/animation/PropertyBinding.js)
+[src/animation/PropertyBinding.js](https://github.com/scholzdev/truce/blob/main/src/animation/PropertyBinding.js)

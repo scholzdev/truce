@@ -90,4 +90,4 @@ Default is `40`.
 
 ## Source
 
-[src/extras/core/CurvePath.js](https://github.com/mrdoob/three.js/blob/master/src/extras/core/CurvePath.js)
+[src/extras/core/CurvePath.js](https://github.com/scholzdev/truce/blob/main/src/extras/core/CurvePath.js)

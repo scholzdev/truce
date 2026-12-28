@@ -6,10 +6,10 @@ A Figure Eight Polynomial Knot.
 
 ## Import
 
-FigureEightPolynomialKnot is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+FigureEightPolynomialKnot is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { FigureEightPolynomialKnot } from 'three/addons/curves/CurveExtras.js';
+import { FigureEightPolynomialKnot } from 'truce/addons/curves/CurveExtras.js';
 ```
 
 ## Constructor
@@ -52,4 +52,4 @@ The optional target vector the result is written to.
 
 ## Source
 
-[examples/jsm/curves/CurveExtras.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/curves/CurveExtras.js)
+[examples/jsm/curves/CurveExtras.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/curves/CurveExtras.js)

@@ -10,10 +10,10 @@ The baked data is stored in a single RGBA `RenderTarget3D` atlas that packs the 
 
 ## Import
 
-LightProbeGrid is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LightProbeGrid is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LightProbeGrid } from 'three/addons/lighting/LightProbeGrid.js';
+import { LightProbeGrid } from 'truce/addons/lighting/LightProbeGrid.js';
 ```
 
 ## Constructor
@@ -188,4 +188,4 @@ Updates the world-space bounding box from the current position and size.
 
 ## Source
 
-[examples/jsm/lighting/LightProbeGrid.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lighting/LightProbeGrid.js)
+[examples/jsm/lighting/LightProbeGrid.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lighting/LightProbeGrid.js)

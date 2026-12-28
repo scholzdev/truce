@@ -12,7 +12,7 @@ Constructs a new uniform node.
 
 **value**
 
-The value of this node. Usually a JS primitive or three.js object (vector, matrix, color, texture).
+The value of this node. Usually a JS primitive or Truce object (vector, matrix, color, texture).
 
 **nodeType**
 
@@ -68,18 +68,6 @@ The current node builder.
 
 **Returns:** The uniform hash.
 
-### .label( name : string ) : UniformNode
-
-Sets the [UniformNode#name](UniformNode.html#name) property.
-
-**name**
-
-The name of the uniform.
-
-**Deprecated:** Yes
-
-**Returns:** A reference to this node.
-
 ### .setGroup( group : UniformGroupNode ) : UniformNode
 
 Sets the [UniformNode#groupNode](UniformNode.html#groupNode) property.
@@ -102,4 +90,4 @@ The name of the uniform.
 
 ## Source
 
-[src/nodes/core/UniformNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/UniformNode.js)
+[src/nodes/core/UniformNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/UniformNode.js)

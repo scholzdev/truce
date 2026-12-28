@@ -6,10 +6,10 @@ A Decorated Torus Knot 4b.
 
 ## Import
 
-DecoratedTorusKnot4b is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+DecoratedTorusKnot4b is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { DecoratedTorusKnot4b } from 'three/addons/curves/CurveExtras.js';
+import { DecoratedTorusKnot4b } from 'truce/addons/curves/CurveExtras.js';
 ```
 
 ## Constructor
@@ -52,4 +52,4 @@ The optional target vector the result is written to.
 
 ## Source
 
-[examples/jsm/curves/CurveExtras.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/curves/CurveExtras.js)
+[examples/jsm/curves/CurveExtras.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/curves/CurveExtras.js)

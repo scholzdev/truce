@@ -110,6 +110,16 @@ The builder object used for setting up the light.
 
 **Returns:** The direct rect area light data.
 
+### .setupRange( builder : NodeBuilder ) : Node.<bool>
+
+Returns whether the light reaches the current pixel. The reflection of the light is only computed there, which makes many lamps with a small range cheap.
+
+**builder**
+
+The builder object used for setting up the light.
+
+**Returns:** Whether the light reaches the pixel. `null` if it reaches all pixels, or if that is not known.
+
 ### .setupShadow( builder : NodeBuilder )
 
 Setups the shadow for this light. This method is only executed if the light cast shadows and the current build object receives shadows. It incorporates shadows into the lighting computation.
@@ -136,4 +146,4 @@ A reference to the current node frame.
 
 ## Source
 
-[src/nodes/lighting/AnalyticLightNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/lighting/AnalyticLightNode.js)
+[src/nodes/lighting/AnalyticLightNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/lighting/AnalyticLightNode.js)

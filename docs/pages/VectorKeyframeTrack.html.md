@@ -38,4 +38,4 @@ Default is `'vector'`.
 
 ## Source
 
-[src/animation/tracks/VectorKeyframeTrack.js](https://github.com/mrdoob/three.js/blob/master/src/animation/tracks/VectorKeyframeTrack.js)
+[src/animation/tracks/VectorKeyframeTrack.js](https://github.com/scholzdev/truce/blob/main/src/animation/tracks/VectorKeyframeTrack.js)

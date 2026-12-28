@@ -7,8 +7,8 @@ A helper object to visualize an instance of [Plane](Plane.html).
 ## Code Example
 
 ```js
-const plane = new THREE.Plane( new THREE.Vector3( 1, 1, 0.2 ).normalize(), 3 );
-const helper = new THREE.PlaneHelper( plane, 1, 0xffff00 );
+const plane = new TRUCE.Plane( new TRUCE.Vector3( 1, 1, 0.2 ).normalize(), 3 );
+const helper = new TRUCE.PlaneHelper( plane, 1, 0xffff00 );
 scene.add( helper );
 ```
 
@@ -56,4 +56,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[src/helpers/PlaneHelper.js](https://github.com/mrdoob/three.js/blob/master/src/helpers/PlaneHelper.js)
+[src/helpers/PlaneHelper.js](https://github.com/scholzdev/truce/blob/main/src/helpers/PlaneHelper.js)

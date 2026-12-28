@@ -19,4 +19,4 @@ scene.add( people.build( placements ) ); // placements: Matrix4[]
 
 ## Source
 
-[examples/jsm/generators/city/PersonGenerator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/generators/city/PersonGenerator.js)
+[examples/jsm/generators/city/PersonGenerator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/generators/city/PersonGenerator.js)

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>USDComposer - Three.js Docs</title>
+	<title>USDComposer - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
 			<header>
 				<div class="class-description"><p>USDComposer handles scene composition from parsed USD data.
 This includes reference resolution, variant selection, transform handling,
-and building the Three.js scene graph.</p>
+and building the Truce scene graph.</p>
 <p>Works with specsByPath format from USDCParser.</p></div>
 			</header>
 			<article>
@@ -218,15 +218,15 @@ local fallback values.</p>
 					<h3 class="name name-method" id="applyTransform" translate="no">.<a href="#applyTransform">applyTransform</a><span class="signature">()</span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>Apply USD transforms to a Three.js object.
+							<p>Apply USD transforms to a Truce object.
 Handles xformOpOrder with proper matrix composition.
-USD uses row-vector convention, Three.js uses column-vector.</p>
+USD uses row-vector convention, Truce uses column-vector.</p>
 						</div>
 					</div>
 					<h3 class="name name-method" id="compose" translate="no">.<a href="#compose">compose</a><span class="signature">( parsedData : <span class="param-type">Object</span>, assets : <span class="param-type">Object</span>, variantSelections : <span class="param-type">Object</span>, basePath : <span class="param-type">string</span> )</span><span class="type-signature"> : <a href="Group.html">Group</a></span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>Compose a Three.js scene from parsed USD data.</p>
+							<p>Compose a Truce scene from parsed USD data.</p>
 						</div>
 						<table class="params">
 							<tbody>
@@ -265,12 +265,12 @@ USD uses row-vector convention, Three.js uses column-vector.</p>
 							</tbody>
 						</table>
 						<dl class="details">
-							<dt class="tag-returns"><strong>Returns:</strong> Three.js scene graph</dt>
+							<dt class="tag-returns"><strong>Returns:</strong> Truce scene graph</dt>
 						</dl>
 					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/usd/USDComposer.js" translate="no" target="_blank" rel="noopener">examples/jsm/loaders/usd/USDComposer.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/usd/USDComposer.js" translate="no" target="_blank" rel="noopener">examples/jsm/loaders/usd/USDComposer.js</a>
 				</p>
 			</article>
 		</section>

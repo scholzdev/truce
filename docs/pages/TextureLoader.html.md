@@ -6,15 +6,15 @@ Class for loading textures. Images are internally loaded via [ImageLoader](Image
 
 The loaded texture keeps the default [Texture#colorSpace](Texture.html#colorSpace) `NoColorSpace`. For color textures like `map` or `emissiveMap`, set it to `SRGBColorSpace`.
 
-Please note that `TextureLoader` has dropped support for progress events in `r84`. For a `TextureLoader` that supports progress events, see [this thread](https://github.com/mrdoob/three.js/issues/10439#issuecomment-293260145).
+Please note that `TextureLoader` has dropped support for progress events in `r84`. For a `TextureLoader` that supports progress events, see upstream #10439.
 
 ## Code Example
 
 ```js
-const loader = new THREE.TextureLoader();
+const loader = new TRUCE.TextureLoader();
 const texture = await loader.loadAsync( 'textures/land_ocean_ice_cloud_2048.jpg' );
-texture.colorSpace = THREE.SRGBColorSpace;
-const material = new THREE.MeshBasicMaterial( { map:texture } );
+texture.colorSpace = TRUCE.SRGBColorSpace;
+const material = new TRUCE.MeshBasicMaterial( { map:texture } );
 ```
 
 ## Constructor
@@ -55,4 +55,4 @@ Executed when errors occur. Receives the image's `error` event, not an `Error` i
 
 ## Source
 
-[src/loaders/TextureLoader.js](https://github.com/mrdoob/three.js/blob/master/src/loaders/TextureLoader.js)
+[src/loaders/TextureLoader.js](https://github.com/scholzdev/truce/blob/main/src/loaders/TextureLoader.js)

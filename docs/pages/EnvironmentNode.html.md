@@ -24,6 +24,20 @@ A node representing the environment.
 
 Default is `null`.
 
+## Methods
+
+### .updateReference( frame : NodeFrame ) : Material | EnvironmentNode
+
+The PMREM only depends on the material if the environment does.
+
+**frame**
+
+The current node frame.
+
+**Overrides:** [LightingNode#updateReference](LightingNode.html#updateReference)
+
+**Returns:** The object the update belongs to.
+
 ## Source
 
-[src/nodes/lighting/EnvironmentNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/lighting/EnvironmentNode.js)
+[src/nodes/lighting/EnvironmentNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/lighting/EnvironmentNode.js)

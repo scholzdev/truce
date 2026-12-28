@@ -6,10 +6,10 @@ A special render pass node that renders the scene as a stereoscopic image.
 
 ## Import
 
-StereoPassNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+StereoPassNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { stereoPass } from 'three/addons/tsl/display/StereoPassNode.js';
+import { stereoPass } from 'truce/addons/tsl/display/StereoPassNode.js';
 ```
 
 ## Constructor
@@ -52,4 +52,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/StereoPassNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/StereoPassNode.js)
+[examples/jsm/tsl/display/StereoPassNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/StereoPassNode.js)

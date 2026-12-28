@@ -15,10 +15,10 @@ const { materials } = await loader.loadAsync( 'standard_surface_brass_tiled.mtlx
 
 ## Import
 
-MaterialXLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+MaterialXLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { MaterialXLoader } from 'three/addons/loaders/MaterialXLoader.js';
+import { MaterialXLoader } from 'truce/addons/loaders/MaterialXLoader.js';
 ```
 
 ## Constructor
@@ -153,4 +153,4 @@ Parse options, see [MaterialXLoader#parse](MaterialXLoader.html#parse).
 
 ## Source
 
-[examples/jsm/loaders/MaterialXLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/MaterialXLoader.js)
+[examples/jsm/loaders/MaterialXLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/MaterialXLoader.js)

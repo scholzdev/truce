@@ -4,7 +4,7 @@
 
 This class can be used to create a decal mesh that serves different kinds of purposes e.g. adding unique details to models, performing dynamic visual environmental changes or covering seams.
 
-Please not that decal projections can be distorted when used around corners. More information at this GitHub issue: [Decal projections without distortions](https://github.com/mrdoob/three.js/issues/21187).
+Please not that decal projections can be distorted when used around corners. More information at upstream #21187, "Decal projections without distortions".
 
 Reference: [How to project decals](http://blog.wolfire.com/2009/06/how-to-project-decals/)
 
@@ -12,17 +12,17 @@ Reference: [How to project decals](http://blog.wolfire.com/2009/06/how-to-projec
 
 ```js
 const geometry = new DecalGeometry( mesh, position, orientation, size );
-const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
-const mesh = new THREE.Mesh( geometry, material );
+const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+const mesh = new TRUCE.Mesh( geometry, material );
 scene.add( mesh );
 ```
 
 ## Import
 
-DecalGeometry is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+DecalGeometry is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
+import { DecalGeometry } from 'truce/addons/geometries/DecalGeometry.js';
 ```
 
 ## Constructor
@@ -49,4 +49,4 @@ The scale of the decal projector.
 
 ## Source
 
-[examples/jsm/geometries/DecalGeometry.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/geometries/DecalGeometry.js)
+[examples/jsm/geometries/DecalGeometry.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/geometries/DecalGeometry.js)

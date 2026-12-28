@@ -9,8 +9,8 @@ When the hemisphere light is transformed or its light properties are changed, it
 ## Code Example
 
 ```js
-const light = new THREE.HemisphereLight( 0xffffbb, 0x080820, 1 );
-const helper = new THREE.HemisphereLightHelper( light, 5 );
+const light = new TRUCE.HemisphereLight( 0xffffbb, 0x080820, 1 );
+const helper = new TRUCE.HemisphereLightHelper( light, 5 );
 scene.add( helper );
 ```
 
@@ -58,4 +58,4 @@ Updates the helper to match the position and direction of the light being visual
 
 ## Source
 
-[src/helpers/HemisphereLightHelper.js](https://github.com/mrdoob/three.js/blob/master/src/helpers/HemisphereLightHelper.js)
+[src/helpers/HemisphereLightHelper.js](https://github.com/scholzdev/truce/blob/main/src/helpers/HemisphereLightHelper.js)

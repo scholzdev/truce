@@ -2,10 +2,10 @@
 
 ## Import
 
-SobelOperatorShader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SobelOperatorShader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { SobelOperatorShader } from 'three/addons/shaders/SobelOperatorShader.js';
+import { SobelOperatorShader } from 'truce/addons/shaders/SobelOperatorShader.js';
 ```
 
 ## Properties
@@ -18,4 +18,4 @@ As mentioned in the video the Sobel operator expects a grayscale image as input.
 
 ## Source
 
-[examples/jsm/shaders/SobelOperatorShader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/shaders/SobelOperatorShader.js)
+[examples/jsm/shaders/SobelOperatorShader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/shaders/SobelOperatorShader.js)

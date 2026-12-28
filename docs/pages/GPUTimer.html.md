@@ -49,4 +49,4 @@ The timestamps can only be compared with each other, and are `null` in WebGL or 
 
 ## Source
 
-[src/renderers/common/GPUTimer.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/GPUTimer.js)
+[src/renderers/common/GPUTimer.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/GPUTimer.js)

@@ -10,10 +10,10 @@ This class is intended for transforming a camera over a map from bird's eye pers
 
 ## Import
 
-MapControls is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+MapControls is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { MapControls } from 'three/addons/controls/MapControls.js';
+import { MapControls } from 'truce/addons/controls/MapControls.js';
 ```
 
 ## Constructor
@@ -28,9 +28,9 @@ This object contains references to the mouse actions used by the controls.
 
 ```js
 controls.mouseButtons = {
-	LEFT: THREE.MOUSE.PAN,
-	MIDDLE: THREE.MOUSE.DOLLY,
-	RIGHT: THREE.MOUSE.ROTATE
+	LEFT: TRUCE.MOUSE.PAN,
+	MIDDLE: TRUCE.MOUSE.DOLLY,
+	RIGHT: TRUCE.MOUSE.ROTATE
 }
 ```
 
@@ -50,8 +50,8 @@ This object contains references to the touch actions used by the controls.
 
 ```js
 controls.mouseButtons = {
-	ONE: THREE.TOUCH.PAN,
-	TWO: THREE.TOUCH.DOLLY_ROTATE
+	ONE: TRUCE.TOUCH.PAN,
+	TWO: TRUCE.TOUCH.DOLLY_ROTATE
 }
 ```
 
@@ -59,4 +59,4 @@ controls.mouseButtons = {
 
 ## Source
 
-[examples/jsm/controls/MapControls.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/controls/MapControls.js)
+[examples/jsm/controls/MapControls.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/controls/MapControls.js)

@@ -9,16 +9,16 @@ This is used in [Wireframe](Wireframe.html) to describe the shape.
 ## Code Example
 
 ```js
-const geometry = new THREE.IcosahedronGeometry();
+const geometry = new TRUCE.IcosahedronGeometry();
 const wireframeGeometry = new WireframeGeometry2( geo );
 ```
 
 ## Import
 
-WireframeGeometry2 is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+WireframeGeometry2 is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { WireframeGeometry2 } from 'three/addons/lines/WireframeGeometry2.js';
+import { WireframeGeometry2 } from 'truce/addons/lines/WireframeGeometry2.js';
 ```
 
 ## Constructor
@@ -41,4 +41,4 @@ Default is `true`.
 
 ## Source
 
-[examples/jsm/lines/WireframeGeometry2.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lines/WireframeGeometry2.js)
+[examples/jsm/lines/WireframeGeometry2.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lines/WireframeGeometry2.js)

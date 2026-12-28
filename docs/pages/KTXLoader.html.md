@@ -14,15 +14,15 @@ References:
 ```js
 const loader = new KTXLoader();
 const map = loader.load( 'textures/compressed/lensflare_ASTC8x8.ktx' )
-map.colorSpace = THREE.SRGBColorSpace; // only for color textures
+map.colorSpace = TRUCE.SRGBColorSpace; // only for color textures
 ```
 
 ## Import
 
-KTXLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+KTXLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { KTXLoader } from 'three/addons/loaders/KTXLoader.js';
+import { KTXLoader } from 'truce/addons/loaders/KTXLoader.js';
 ```
 
 ## Constructor
@@ -55,4 +55,4 @@ Whether to load mipmaps or not.
 
 ## Source
 
-[examples/jsm/loaders/KTXLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/KTXLoader.js)
+[examples/jsm/loaders/KTXLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/KTXLoader.js)

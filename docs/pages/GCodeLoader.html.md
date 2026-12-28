@@ -16,10 +16,10 @@ scene.add( object );
 
 ## Import
 
-GCodeLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+GCodeLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { GCodeLoader } from 'three/addons/loaders/GCodeLoader.js';
+import { GCodeLoader } from 'truce/addons/loaders/GCodeLoader.js';
 ```
 
 ## Constructor
@@ -78,4 +78,4 @@ The raw Gcode data as a string.
 
 ## Source
 
-[examples/jsm/loaders/GCodeLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/GCodeLoader.js)
+[examples/jsm/loaders/GCodeLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/GCodeLoader.js)

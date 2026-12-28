@@ -11,10 +11,10 @@ const arraybuffer = await exporter.parseAsync( scene );
 
 ## Import
 
-USDZExporter is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+USDZExporter is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { USDZExporter } from 'three/addons/exporters/USDZExporter.js';
+import { USDZExporter } from 'truce/addons/exporters/USDZExporter.js';
 ```
 
 ## Constructor
@@ -148,4 +148,4 @@ Default is `60`.
 
 ## Source
 
-[examples/jsm/exporters/USDZExporter.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/exporters/USDZExporter.js)
+[examples/jsm/exporters/USDZExporter.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/exporters/USDZExporter.js)

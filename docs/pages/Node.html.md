@@ -454,7 +454,7 @@ Makes this node assignable and adds it to the current stack, so it can be declar
 
 ### .toJSON( meta : Object ) : Object
 
-Serializes the node into the three.js JSON Object/Scene format.
+Serializes the node into the Truce JSON Object/Scene format.
 
 **meta**
 
@@ -518,4 +518,4 @@ This method can be invocated in different contexts so `state` can refer to any o
 
 ## Source
 
-[src/nodes/core/Node.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/Node.js)
+[src/nodes/core/Node.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/Node.js)

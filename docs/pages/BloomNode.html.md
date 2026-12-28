@@ -5,7 +5,7 @@
 Post processing node for creating a bloom effect.
 
 ```js
-const renderPipeline = new THREE.RenderPipeline( renderer );
+const renderPipeline = new TRUCE.RenderPipeline( renderer );
 const scenePass = pass( scene, camera );
 const scenePassColor = scenePass.getTextureNode( 'output' );
 const bloomPass = bloom( scenePassColor );
@@ -15,7 +15,7 @@ renderPipeline.outputNode = scenePassColor.add( bloomPass );
 By default, the node affects the entire image. For a selective bloom, use the `emissive` material property to control which objects should contribute to bloom or not. This can be achieved via MRT.
 
 ```js
-const renderPipeline = new THREE.RenderPipeline( renderer );
+const renderPipeline = new TRUCE.RenderPipeline( renderer );
 const scenePass = pass( scene, camera );
 scenePass.setMRT( mrt( {
 	output,
@@ -29,10 +29,10 @@ renderPipeline.outputNode = scenePassColor.add( bloomPass );
 
 ## Import
 
-BloomNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+BloomNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { bloom } from 'truce/addons/tsl/display/BloomNode.js';
 ```
 
 ## Constructor
@@ -165,4 +165,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/BloomNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/BloomNode.js)
+[examples/jsm/tsl/display/BloomNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/BloomNode.js)

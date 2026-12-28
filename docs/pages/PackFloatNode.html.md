@@ -40,4 +40,4 @@ The vector to be packed.
 
 ## Source
 
-[src/nodes/math/PackFloatNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/math/PackFloatNode.js)
+[src/nodes/math/PackFloatNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/math/PackFloatNode.js)

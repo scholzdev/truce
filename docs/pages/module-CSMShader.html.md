@@ -2,10 +2,10 @@
 
 ## Import
 
-CSMShader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+CSMShader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { CSMShader } from 'three/addons/csm/CSMShader.js';
+import { CSMShader } from 'truce/addons/csm/CSMShader.js';
 ```
 
 ## Properties
@@ -16,4 +16,4 @@ The object that holds the GLSL enhancements to enable CSM. This code is injected
 
 ## Source
 
-[examples/jsm/csm/CSMShader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/csm/CSMShader.js)
+[examples/jsm/csm/CSMShader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/csm/CSMShader.js)

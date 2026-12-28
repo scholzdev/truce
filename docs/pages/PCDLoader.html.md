@@ -24,10 +24,10 @@ scene.add( points );
 
 ## Import
 
-PCDLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+PCDLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { PCDLoader } from 'three/addons/loaders/PCDLoader.js';
+import { PCDLoader } from 'truce/addons/loaders/PCDLoader.js';
 ```
 
 ## Constructor
@@ -86,4 +86,4 @@ The raw PCD data as an array buffer.
 
 ## Source
 
-[examples/jsm/loaders/PCDLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/PCDLoader.js)
+[examples/jsm/loaders/PCDLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/PCDLoader.js)

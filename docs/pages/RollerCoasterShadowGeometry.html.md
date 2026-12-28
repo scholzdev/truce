@@ -6,10 +6,10 @@ A procedural roller coaster shadow geometry.
 
 ## Import
 
-RollerCoasterShadowGeometry is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+RollerCoasterShadowGeometry is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { RollerCoasterShadowGeometry } from 'three/addons/misc/RollerCoaster.js';
+import { RollerCoasterShadowGeometry } from 'truce/addons/misc/RollerCoaster.js';
 ```
 
 ## Constructor
@@ -28,4 +28,4 @@ The number of divisions which defines the detail of the geometry.
 
 ## Source
 
-[examples/jsm/misc/RollerCoaster.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/misc/RollerCoaster.js)
+[examples/jsm/misc/RollerCoaster.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/misc/RollerCoaster.js)

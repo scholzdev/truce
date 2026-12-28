@@ -92,7 +92,7 @@ Executed while the loading is in progress.
 
 **onError**
 
-Executed when errors occur.
+Executed when errors occur. Without it, they are uncaught errors of the page.
 
 ### .loadAsync( url : string, onProgress : onProgressCallback ) : Promise
 
@@ -106,11 +106,11 @@ The path/URL of the file to be loaded.
 
 Executed while the loading is in progress.
 
-**Returns:** A Promise that resolves when the asset has been loaded.
+**Returns:** A Promise that resolves when the asset has been loaded, and rejects when errors occur.
 
 ### .parse( data : any ) (abstract)
 
-This method needs to be implemented by all concrete loaders. It holds the logic for parsing the asset into three.js entities.
+This method needs to be implemented by all concrete loaders. It holds the logic for parsing the asset into Truce entities.
 
 **data**
 
@@ -190,4 +190,4 @@ The `withCredentials` value.
 
 ## Source
 
-[src/loaders/Loader.js](https://github.com/mrdoob/three.js/blob/master/src/loaders/Loader.js)
+[src/loaders/Loader.js](https://github.com/scholzdev/truce/blob/main/src/loaders/Loader.js)

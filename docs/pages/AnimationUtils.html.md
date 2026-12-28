@@ -144,4 +144,4 @@ Default is `30`.
 
 ## Source
 
-[src/animation/AnimationUtils.js](https://github.com/mrdoob/three.js/blob/master/src/animation/AnimationUtils.js)
+[src/animation/AnimationUtils.js](https://github.com/scholzdev/truce/blob/main/src/animation/AnimationUtils.js)

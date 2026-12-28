@@ -10,17 +10,17 @@ The implementation is based on the [EnvironmentScene](https://github.com/google/
 
 ```js
 const environment = new RoomEnvironment();
-const pmremGenerator = new THREE.PMREMGenerator( renderer );
+const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 const envMap = pmremGenerator.fromScene( environment ).texture;
 scene.environment = envMap;
 ```
 
 ## Import
 
-RoomEnvironment is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+RoomEnvironment is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoomEnvironment } from 'truce/addons/environments/RoomEnvironment.js';
 ```
 
 ## Constructor
@@ -37,4 +37,4 @@ Frees internal resources. This method should be called when the environment is n
 
 ## Source
 
-[examples/jsm/environments/RoomEnvironment.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/environments/RoomEnvironment.js)
+[examples/jsm/environments/RoomEnvironment.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/environments/RoomEnvironment.js)

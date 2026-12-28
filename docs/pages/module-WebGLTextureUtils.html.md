@@ -2,10 +2,10 @@
 
 ## Import
 
-WebGLTextureUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+WebGLTextureUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import * as WebGLTextureUtils from 'three/addons/utils/WebGLTextureUtils.js';
+import * as WebGLTextureUtils from 'truce/addons/utils/WebGLTextureUtils.js';
 ```
 
 ## Static Methods
@@ -36,4 +36,4 @@ Default is `null`.
 
 ## Source
 
-[examples/jsm/utils/WebGLTextureUtils.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/utils/WebGLTextureUtils.js)
+[examples/jsm/utils/WebGLTextureUtils.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/utils/WebGLTextureUtils.js)

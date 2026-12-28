@@ -6,10 +6,10 @@ Represents an Oculus hand pointer model.
 
 ## Import
 
-OculusHandPointerModel is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+OculusHandPointerModel is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { OculusHandPointerModel } from 'three/addons/webxr/OculusHandPointerModel.js';
+import { OculusHandPointerModel } from 'truce/addons/webxr/OculusHandPointerModel.js';
 ```
 
 ## Constructor
@@ -178,4 +178,4 @@ Default is `false`.
 
 ## Source
 
-[examples/jsm/webxr/OculusHandPointerModel.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/webxr/OculusHandPointerModel.js)
+[examples/jsm/webxr/OculusHandPointerModel.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/webxr/OculusHandPointerModel.js)

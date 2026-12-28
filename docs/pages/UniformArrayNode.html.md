@@ -2,7 +2,7 @@
 
 # UniformArrayNode
 
-Similar to [BufferNode](BufferNode.html) this module represents array-like data as uniform buffers. Unlike [BufferNode](BufferNode.html), it can handle more common data types in the array (e.g `three.js` primitives) and automatically manage buffer padding. It should be the first choice when working with uniforms buffers.
+Similar to [BufferNode](BufferNode.html) this module represents array-like data as uniform buffers. Unlike [BufferNode](BufferNode.html), it can handle more common data types in the array (e.g `Truce` primitives) and automatically manage buffer padding. It should be the first choice when working with uniforms buffers.
 
 ## Code Example
 
@@ -35,7 +35,7 @@ Default is `null`.
 
 ### .array : Array.<any>
 
-Array holding the buffer data. Unlike [BufferNode](BufferNode.html), the array can hold number primitives as well as three.js objects like vectors, matrices or colors.
+Array holding the buffer data. Unlike [BufferNode](BufferNode.html), the array can hold number primitives as well as Truce objects like vectors, matrices or colors.
 
 ### .elementType : string
 
@@ -123,4 +123,4 @@ The method makes sure to correctly transfer the data from the (complex) objects 
 
 ## Source
 
-[src/nodes/accessors/UniformArrayNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/accessors/UniformArrayNode.js)
+[src/nodes/accessors/UniformArrayNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/accessors/UniformArrayNode.js)

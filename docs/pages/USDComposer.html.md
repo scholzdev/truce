@@ -1,6 +1,6 @@
 # USDComposer
 
-USDComposer handles scene composition from parsed USD data. This includes reference resolution, variant selection, transform handling, and building the Three.js scene graph.
+USDComposer handles scene composition from parsed USD data. This includes reference resolution, variant selection, transform handling, and building the Truce scene graph.
 
 Works with specsByPath format from USDCParser.
 
@@ -124,11 +124,11 @@ Variant selections to apply
 
 ### .applyTransform()
 
-Apply USD transforms to a Three.js object. Handles xformOpOrder with proper matrix composition. USD uses row-vector convention, Three.js uses column-vector.
+Apply USD transforms to a Truce object. Handles xformOpOrder with proper matrix composition. USD uses row-vector convention, Truce uses column-vector.
 
 ### .compose( parsedData : Object, assets : Object, variantSelections : Object, basePath : string ) : Group
 
-Compose a Three.js scene from parsed USD data.
+Compose a Truce scene from parsed USD data.
 
 **parsedData**
 
@@ -146,8 +146,8 @@ External variant selections
 
 Base path for resolving relative references
 
-**Returns:** Three.js scene graph
+**Returns:** Truce scene graph
 
 ## Source
 
-[examples/jsm/loaders/usd/USDComposer.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/usd/USDComposer.js)
+[examples/jsm/loaders/usd/USDComposer.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/usd/USDComposer.js)

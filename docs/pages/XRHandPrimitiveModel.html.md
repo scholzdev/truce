@@ -4,10 +4,10 @@ Represents one of the hand model types [XRHandModelFactory](XRHandModelFactory.h
 
 ## Import
 
-XRHandPrimitiveModel is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+XRHandPrimitiveModel is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { XRHandPrimitiveModel } from 'three/addons/webxr/XRHandPrimitiveModel.js';
+import { XRHandPrimitiveModel } from 'truce/addons/webxr/XRHandPrimitiveModel.js';
 ```
 
 ## Constructor
@@ -71,4 +71,4 @@ The primitive type.
 
 ## Source
 
-[examples/jsm/webxr/XRHandPrimitiveModel.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/webxr/XRHandPrimitiveModel.js)
+[examples/jsm/webxr/XRHandPrimitiveModel.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/webxr/XRHandPrimitiveModel.js)

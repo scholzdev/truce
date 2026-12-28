@@ -2,10 +2,10 @@
 
 ## Import
 
-SortUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SortUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import * as SortUtils from 'three/addons/utils/SortUtils.js';
+import * as SortUtils from 'truce/addons/utils/SortUtils.js';
 ```
 
 ## Static Methods
@@ -15,7 +15,7 @@ import * as SortUtils from 'three/addons/utils/SortUtils.js';
 Hybrid radix sort from.
 
 *   [https://gist.github.com/sciecode/93ed864dd77c5c8803c6a86698d68dab](https://gist.github.com/sciecode/93ed864dd77c5c8803c6a86698d68dab)
-*   [https://github.com/mrdoob/three.js/pull/27202#issuecomment-1817640271](https://github.com/mrdoob/three.js/pull/27202#issuecomment-1817640271)
+*   upstream #27202
 
 Expects unsigned 32b integer values.
 
@@ -29,4 +29,4 @@ The options
 
 ## Source
 
-[examples/jsm/utils/SortUtils.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/utils/SortUtils.js)
+[examples/jsm/utils/SortUtils.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/utils/SortUtils.js)

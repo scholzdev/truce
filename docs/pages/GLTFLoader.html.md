@@ -16,6 +16,7 @@ A loader for the glTF 2.0 format.
 *   KHR\_materials\_dispersion
 *   KHR\_materials\_emissive\_strength
 *   KHR\_materials\_ior
+*   KHR\_materials\_retroreflection
 *   KHR\_materials\_specular
 *   KHR\_materials\_transmission
 *   KHR\_materials\_iridescence
@@ -53,10 +54,10 @@ scene.add( gltf.scene );
 
 ## Import
 
-GLTFLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+GLTFLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFLoader } from 'truce/addons/loaders/GLTFLoader.js';
 ```
 
 ## Constructor
@@ -222,4 +223,4 @@ Additional data.
 
 ## Source
 
-[examples/jsm/loaders/GLTFLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/GLTFLoader.js)
+[examples/jsm/loaders/GLTFLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/GLTFLoader.js)

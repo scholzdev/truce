@@ -26646,9 +26646,9 @@ class FightGuard {
 	}
 
 	/**
-	 * Throws an error if one of the fights still exists and if the camera can see it. It only writes to the console if
-	 * meshes have moved there, because an app must not stop when two crates bump into each other, and if a mesh fights
-	 * with itself, because many models from the internet do that and no layer can fix it.
+	 * Throws an error if one of the fights still exists and if the camera can see it. It only writes an error to the
+	 * console if meshes have moved there, because an app must not stop when two crates bump into each other, and a
+	 * warning if a mesh fights with itself, because many models from the internet do that and no layer can fix it.
 	 *
 	 * @private
 	 * @param {SceneState} state - The state of the scene.
@@ -26718,7 +26718,7 @@ class FightGuard {
 
 		if ( inside.length > 0 ) {
 
-			error( `WebGPURenderer: ${ count( inside, 'mesh flickers', 'meshes flicker' ) }, because two of its own surfaces are on the same plane:\n${ list( inside ) }\nA zLayer belongs to a whole mesh, so it can not fix this. Remove one of the surfaces, move it along the listed normal, or make it a mesh of its own with a higher zLayer. If you can not change the model, material.polygonOffset = true turns the check off for its material.` );
+			warn( `WebGPURenderer: ${ count( inside, 'mesh flickers', 'meshes flicker' ) }, because two of its own surfaces are on the same plane:\n${ list( inside ) }\nA zLayer belongs to a whole mesh, so it can not fix this. Remove one of the surfaces, move it along the listed normal, or make it a mesh of its own with a higher zLayer. If you can not change the model, material.polygonOffset = true turns the check off for its material.` );
 
 		}
 
@@ -28161,8 +28161,8 @@ class Renderer {
 		 * Whether the renderer should look for meshes of the same layer that are on the same plane. They would
 		 * flicker, so `render()` throws an error that names them, and draws nothing until one of them has a
 		 * higher {@link Object3D#zLayer} or another place. It only writes the error to the console if meshes get there
-		 * by moving, because an app must not stop when two crates bump into each other, and if a mesh flickers with
-		 * itself, because no layer can fix that.
+		 * by moving, because an app must not stop when two crates bump into each other, and a warning if a mesh
+		 * flickers with itself, because no layer can fix that.
 		 *
 		 * The search runs on the CPU, for new meshes and for moved ones when they are at rest. It is spread over
 		 * the frames, about 1 ms each, so the error can come later in a large scene. Turn it off in the published

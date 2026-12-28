@@ -7,14 +7,14 @@ A 2D path representation. The class provides methods for creating paths and cont
 ## Code Example
 
 ```js
-const path = new THREE.Path();
+const path = new TRUCE.Path();
 path.lineTo( 0, 0.8 );
 path.quadraticCurveTo( 0, 1, 0.2, 1 );
 path.lineTo( 1, 1 );
 const points = path.getPoints();
-const geometry = new THREE.BufferGeometry().setFromPoints( points );
-const material = new THREE.LineBasicMaterial( { color: 0xffffff } );
-const line = new THREE.Line( geometry, material );
+const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
+const material = new TRUCE.LineBasicMaterial( { color: 0xffffff } );
+const line = new TRUCE.Line( geometry, material );
 scene.add( line );
 ```
 
@@ -322,4 +322,4 @@ An array of points in 2D space.
 
 ## Source
 
-[src/extras/core/Path.js](https://github.com/mrdoob/three.js/blob/master/src/extras/core/Path.js)
+[src/extras/core/Path.js](https://github.com/scholzdev/truce/blob/main/src/extras/core/Path.js)

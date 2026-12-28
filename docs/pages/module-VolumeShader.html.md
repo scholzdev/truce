@@ -2,10 +2,10 @@
 
 ## Import
 
-VolumeShader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+VolumeShader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { VolumeRenderShader1 } from 'three/addons/shaders/VolumeShader.js';
+import { VolumeRenderShader1 } from 'truce/addons/shaders/VolumeShader.js';
 ```
 
 ## Properties
@@ -16,4 +16,4 @@ Shaders to render 3D volumes using raycasting. The applied techniques are based 
 
 ## Source
 
-[examples/jsm/shaders/VolumeShader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/shaders/VolumeShader.js)
+[examples/jsm/shaders/VolumeShader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/shaders/VolumeShader.js)

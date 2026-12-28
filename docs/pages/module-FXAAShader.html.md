@@ -2,10 +2,10 @@
 
 ## Import
 
-FXAAShader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+FXAAShader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
+import { FXAAShader } from 'truce/addons/shaders/FXAAShader.js';
 ```
 
 ## Properties
@@ -21,4 +21,4 @@ References:
 
 ## Source
 
-[examples/jsm/shaders/FXAAShader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/shaders/FXAAShader.js)
+[examples/jsm/shaders/FXAAShader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/shaders/FXAAShader.js)

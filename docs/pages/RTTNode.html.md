@@ -166,4 +166,4 @@ The current node frame, providing access to the renderer and other frame data.
 
 ## Source
 
-[src/nodes/utils/RTTNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/utils/RTTNode.js)
+[src/nodes/utils/RTTNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/utils/RTTNode.js)

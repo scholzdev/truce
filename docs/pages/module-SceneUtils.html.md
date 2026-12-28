@@ -2,10 +2,10 @@
 
 ## Import
 
-SceneUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SceneUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import * as SceneUtils from 'three/addons/utils/SceneUtils.js';
+import * as SceneUtils from 'truce/addons/utils/SceneUtils.js';
 ```
 
 ## Methods
@@ -122,4 +122,4 @@ Objects that passed the filter condition.
 
 ## Source
 
-[examples/jsm/utils/SceneUtils.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/utils/SceneUtils.js)
+[examples/jsm/utils/SceneUtils.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/utils/SceneUtils.js)

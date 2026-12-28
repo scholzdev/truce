@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>Object3D - Three.js Docs</title>
+	<title>Object3D - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
 	<h1 translate="no">Object3D</h1>
 		<section>
 			<header>
-				<div class="class-description"><p>This is the base class for most objects in three.js and provides a set of
+				<div class="class-description"><p>This is the base class for most objects in Truce and provides a set of
 properties and methods for manipulating objects in 3D space.</p></div>
 			</header>
 			<article>
@@ -256,6 +256,31 @@ should not hold references to functions as these will not be cloned.</p>
 					<div class="description">
 						<p>When set to <code>true</code>, the 3D object gets rendered.</p>
 						<p>Default is <code>true</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="zLayer" translate="no">.<a href="#zLayer">zLayer</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The layer of the surface: where surfaces touch, the one with the higher number is
+visible. <code>0</code> is the base. Use whole numbers.</p>
+<p>Surfaces at exactly the same depth need different layers, also in a 2D scene. Within a layer,
+the order in which they were created does not decide which one is visible.</p>
+<p><a href="WebGPURenderer.html">WebGPURenderer</a> throws if a mesh, line, point cloud or sprite has no layer. An
+object with <code>null</code> takes over the layer of its nearest ancestor which has one, but
+never the one of a <a href="Scene.html">Scene</a>. <a href="WebGLRenderer.html">WebGLRenderer</a> ignores this property.</p>
+<p>For the depth test, each layer moves the object towards the camera by 0.00028 of its
+distance, or of the height of the view with an orthographic camera (there at least by 2^-21
+of the range from <code>near</code> to <code>far</code>, but less close to the near plane). So an object of layer 0
+in front of a surface of layer 1 disappears behind it if it is closer to the surface than
+1 mm seen from 3 m, or 30 cm seen from 1 km. Shadows and materials with a <code>depthNode</code> do
+not change.</p>
+<p>One layer is enough for a mesh on a mesh. A line or a point has the same depth over its
+whole width and dips into a tilted surface, so put it about 10 layers higher.</p>
+<p>Do not confuse it with <a href="Object3D.html#layers">Object3D#layers</a>, which decides what a camera sees.</p>
+<pre><code class="language-js">wall.zLayer = 0;
+poster.zLayer = 1; // lies on the wall
+</code></pre>
+						<p>Default is <code>null</code>.</p>
 					</div>
 				</div>
 				<h2 class="subsection-title">Static Properties</h2>
@@ -1607,7 +1632,7 @@ The vector is interpreted as a position, so the translation is applied as well.<
 					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/core/Object3D.js" translate="no" target="_blank" rel="noopener">src/core/Object3D.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/core/Object3D.js" translate="no" target="_blank" rel="noopener">src/core/Object3D.js</a>
 				</p>
 			</article>
 		</section>

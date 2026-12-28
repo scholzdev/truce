@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>GutterFillGenerator - Three.js Docs</title>
+	<title>GutterFillGenerator - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -26,15 +26,15 @@ upsampled with filtering. The covered texels keep their values, the filled texel
 <p>This class can only be used with <a href="WebGPURenderer.html">WebGPURenderer</a> and a WebGPU backend.</p></div>
 				<h2>Code Example</h2>
 				<div translate="no"><pre><code class="language-js">const gutterFill = new GutterFillGenerator( renderer );
-const renderTarget = new THREE.RenderTarget( size, size, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter } );
+const renderTarget = new TRUCE.RenderTarget( size, size, { type: TRUCE.HalfFloatType, generateMipmaps: true, minFilter: TRUCE.LinearMipmapLinearFilter } );
 gutterFill.generate( lightMapper.texture, renderTarget );
 material.lightMap = renderTarget.texture;
 </code></pre></div>
 			</header>
 			<article>
 				<h2 class="subsection-title">Import</h2>
-				<p><span translate="no">GutterFillGenerator</span> is an addon, and must be imported explicitly, see <a href="https://threejs.org/manual/#installation#addons" target="_blank" rel="noopener">Installation#Addons</a>.</p>
-				<pre><code class="language-js">import { GutterFillGenerator } from 'three/addons/utils/GutterFillGenerator.js';</code></pre>
+				<p><span translate="no">GutterFillGenerator</span> is an addon, and must be imported explicitly, see <a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Installation#Addons</a>.</p>
+				<pre><code class="language-js">import { GutterFillGenerator } from 'truce/addons/utils/GutterFillGenerator.js';</code></pre>
 				<div class="container-overview">
 					<h2>Constructor</h2>
 					<h3 class="name name-method" id="GutterFillGenerator" translate="no">new <a href="#GutterFillGenerator">GutterFillGenerator</a><span class="signature">( renderer : <span class="param-type"><a href="WebGPURenderer.html">WebGPURenderer</a></span> )</span> </h3>
@@ -103,7 +103,7 @@ must not be its texture. By default, a new half float render target.</p>
 					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/examples/jsm/utils/GutterFillGenerator.js" translate="no" target="_blank" rel="noopener">examples/jsm/utils/GutterFillGenerator.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/utils/GutterFillGenerator.js" translate="no" target="_blank" rel="noopener">examples/jsm/utils/GutterFillGenerator.js</a>
 				</p>
 			</article>
 		</section>

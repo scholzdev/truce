@@ -13,7 +13,7 @@ const Queue = struct( {
 	length: { type: 'uint', atomic: true },
 	elements: 'array<u32>'
 }, 'Queue' );
-const queue = storageStruct( new THREE.StorageBufferAttribute( new Uint32Array( count + 1 ), 1 ), Queue );
+const queue = storageStruct( new TRUCE.StorageBufferAttribute( new Uint32Array( count + 1 ), 1 ), Queue );
 ```
 
 ## Constructor
@@ -40,4 +40,4 @@ Default is `true`.
 
 ## Source
 
-[src/nodes/accessors/StorageStructNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/accessors/StorageStructNode.js)
+[src/nodes/accessors/StorageStructNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/accessors/StorageStructNode.js)

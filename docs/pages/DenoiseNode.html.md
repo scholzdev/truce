@@ -36,10 +36,10 @@ material.lightMapNode = denoiseNode;
 
 ## Import
 
-DenoiseNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+DenoiseNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { denoise, temporalDenoise } from 'three/addons/tsl/display/DenoiseNode.js';
+import { denoise, temporalDenoise } from 'truce/addons/tsl/display/DenoiseNode.js';
 ```
 
 ## Constructor
@@ -292,4 +292,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/DenoiseNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/DenoiseNode.js)
+[examples/jsm/tsl/display/DenoiseNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/DenoiseNode.js)

@@ -47,7 +47,7 @@ Apply a 4x4 matrix to the plane. The matrix must be an affine, homogeneous trans
 The optional normal matrix can be pre-computed like so:
 
 ```js
-const optionalNormalMatrix = new THREE.Matrix3().getNormalMatrix( matrix );
+const optionalNormalMatrix = new TRUCE.Matrix3().getNormalMatrix( matrix );
 ```
 
 **matrix**
@@ -288,4 +288,4 @@ The offset vector.
 
 ## Source
 
-[src/math/Plane.js](https://github.com/mrdoob/three.js/blob/master/src/math/Plane.js)
+[src/math/Plane.js](https://github.com/scholzdev/truce/blob/main/src/math/Plane.js)

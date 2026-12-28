@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>BundleGroup - Three.js Docs</title>
+	<title>BundleGroup - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -56,8 +56,8 @@ any performance improvements.</p></div>
 skip updating the transformation and material properties of the objects in
 the bundle until the <code>needsUpdate</code> flag is set to <code>true</code>. Set it to <code>false</code>
 for bundles with animated objects.</p>
-<p>Adding or removing objects always requires setting the <code>needsUpdate</code>
-flag to <code>true</code>.</p>
+<p>Adding or removing objects, and changing an <a href="Object3D.html#zLayer">Object3D#zLayer</a> from or
+to <code>0</code>, always requires setting the <code>needsUpdate</code> flag to <code>true</code>.</p>
 <p>Only used by the WebGPU backend. With the WebGL 2 backend, the group is
 rendered like a regular group and all changes are applied immediately.</p>
 						<p>Default is <code>true</code>.</p>
@@ -87,7 +87,7 @@ match the class name.</p>
 				</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/renderers/common/BundleGroup.js" translate="no" target="_blank" rel="noopener">src/renderers/common/BundleGroup.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/renderers/common/BundleGroup.js" translate="no" target="_blank" rel="noopener">src/renderers/common/BundleGroup.js</a>
 				</p>
 			</article>
 		</section>

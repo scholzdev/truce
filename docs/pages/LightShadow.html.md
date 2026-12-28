@@ -88,6 +88,14 @@ Default is `UnsignedByteType`.
 
 Model to shadow camera space, to compute location and depth in shadow map. This is computed internally during rendering.
 
+### .maxLag : number
+
+How many pixels a shadow may be late on the screen if [LightShadow#autoUpdate](LightShadow.html#autoUpdate) is `false`. If something that casts a shadow has moved, appeared or vanished since the shadow map was drawn, and one could see that its shadow is farther than this from its place, the shadow map is drawn again without [LightShadow#needsUpdate](LightShadow.html#needsUpdate). Set it to `Infinity` to only draw the shadow map on demand.
+
+Only supported with `WebGPURenderer`.
+
+Default is `1`.
+
 ### .needsUpdate : boolean
 
 When set to `true`, shadow maps will be updated in the next `render` call. If you have set [LightShadow#autoUpdate](LightShadow.html#autoUpdate) to `false`, you will need to set this property to `true` and then make a render call to update the light's shadow.
@@ -198,4 +206,4 @@ The light for which the shadow is being rendered.
 
 ## Source
 
-[src/lights/LightShadow.js](https://github.com/mrdoob/three.js/blob/master/src/lights/LightShadow.js)
+[src/lights/LightShadow.js](https://github.com/scholzdev/truce/blob/main/src/lights/LightShadow.js)

@@ -21,10 +21,10 @@ Note: This node can only be used with `WebGPURenderer` and a WebGPU backend.
 
 ## Import
 
-VXGINode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+VXGINode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { vxgi } from 'three/addons/lighting/vxgi/VXGINode.js';
+import { vxgi } from 'truce/addons/lighting/vxgi/VXGINode.js';
 ```
 
 ## Constructor
@@ -219,4 +219,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/lighting/vxgi/VXGINode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lighting/vxgi/VXGINode.js)
+[examples/jsm/lighting/vxgi/VXGINode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lighting/vxgi/VXGINode.js)

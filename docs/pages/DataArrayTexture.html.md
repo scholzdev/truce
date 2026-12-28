@@ -136,4 +136,4 @@ The texture to copy.
 
 ## Source
 
-[src/textures/DataArrayTexture.js](https://github.com/mrdoob/three.js/blob/master/src/textures/DataArrayTexture.js)
+[src/textures/DataArrayTexture.js](https://github.com/scholzdev/truce/blob/main/src/textures/DataArrayTexture.js)

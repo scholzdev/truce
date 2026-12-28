@@ -11,10 +11,10 @@ geometry = modifier.modify( geometry );
 
 ## Import
 
-TessellateModifier is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TessellateModifier is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
+import { TessellateModifier } from 'truce/addons/modifiers/TessellateModifier.js';
 ```
 
 ## Constructor
@@ -63,4 +63,4 @@ The geometry to modify.
 
 ## Source
 
-[examples/jsm/modifiers/TessellateModifier.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/modifiers/TessellateModifier.js)
+[examples/jsm/modifiers/TessellateModifier.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/modifiers/TessellateModifier.js)

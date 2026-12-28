@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>LightShadow - Three.js Docs</title>
+	<title>LightShadow - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -132,6 +132,18 @@ Only supported with <code>WebGPURenderer</code>, and not for point light shadows
 					<div class="description">
 						<p>Model to shadow camera space, to compute location and depth in shadow map.
 This is computed internally during rendering.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="maxLag" translate="no">.<a href="#maxLag">maxLag</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>How many pixels a shadow may be late on the screen if <a href="LightShadow.html#autoUpdate">LightShadow#autoUpdate</a> is <code>false</code>.
+If something that casts a shadow has moved, appeared or vanished since the shadow map was drawn,
+and one could see that its shadow is farther than this from its place, the shadow map is drawn
+again without <a href="LightShadow.html#needsUpdate">LightShadow#needsUpdate</a>. Set it to <code>Infinity</code> to only draw the shadow map
+on demand.</p>
+<p>Only supported with <code>WebGPURenderer</code>.</p>
+						<p>Default is <code>1</code>.</p>
 					</div>
 				</div>
 				<div class="member">
@@ -319,7 +331,7 @@ to be rendered for this shadow.</p>
 					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/lights/LightShadow.js" translate="no" target="_blank" rel="noopener">src/lights/LightShadow.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/lights/LightShadow.js" translate="no" target="_blank" rel="noopener">src/lights/LightShadow.js</a>
 				</p>
 			</article>
 		</section>

@@ -74,4 +74,4 @@ The Euler rotation order.
 
 ## Source
 
-[src/nodes/utils/RotateNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/utils/RotateNode.js)
+[src/nodes/utils/RotateNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/utils/RotateNode.js)

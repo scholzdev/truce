@@ -9,9 +9,9 @@ The first geometry added defines the layout of the batch. All subsequent geometr
 ## Code Example
 
 ```js
-const box = new THREE.BoxGeometry( 1, 1, 1 );
-const sphere = new THREE.SphereGeometry( 1, 12, 12 );
-const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
+const box = new TRUCE.BoxGeometry( 1, 1, 1 );
+const sphere = new TRUCE.SphereGeometry( 1, 12, 12 );
+const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
 // initialize and add geometries into the batched mesh
 const batchedMesh = new BatchedMesh( 10, 5000, 10000, material );
 const boxGeometryId = batchedMesh.addGeometry( box );
@@ -389,4 +389,4 @@ The instance to validate.
 
 ## Source
 
-[src/objects/BatchedMesh.js](https://github.com/mrdoob/three.js/blob/master/src/objects/BatchedMesh.js)
+[src/objects/BatchedMesh.js](https://github.com/scholzdev/truce/blob/main/src/objects/BatchedMesh.js)

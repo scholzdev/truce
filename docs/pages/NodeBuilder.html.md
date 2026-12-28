@@ -42,6 +42,12 @@ This dictionary holds the bindings for each shader stage.
 
 This dictionary maintains the binding indices per bind group.
 
+### .boneMatricesNode : Object
+
+The bone matrices of a skinned mesh, with the `element()` interface of a buffer node.
+
+Default is `null`.
+
 ### .bufferAttributes : Array.<NodeAttribute>
 
 This array holds the node attributes of this builder created via [BufferAttributeNode](BufferAttributeNode.html).
@@ -164,6 +170,12 @@ Default is `false`.
 
 A map that assigns each node to a unique hash.
 
+### .instanceMatrixNode : Node.<mat4>
+
+The matrix of the current instance of an instanced or batched mesh.
+
+Default is `null`.
+
 ### .lightsNode : LightsNode
 
 A reference to the current lights node.
@@ -275,6 +287,12 @@ A list of all nodes which [Node#updateBefore](Node.html#updateBefore) method sho
 ### .updateNodes : Array.<Node>
 
 A list of all nodes which [Node#update](Node.html#update) method should be executed.
+
+### .useObjectTable : boolean
+
+Whether the shader reads the world matrix, the normal matrix and the layer of the object from the object table. Its instances are different objects then.
+
+Default is `false`.
 
 ### .vars : Object.<string, (Array.<NodeVar>|number)>
 
@@ -734,7 +752,7 @@ The type.
 
 **membersLayout**
 
-The count.
+The layout of the struct members.
 
 **values**
 
@@ -1169,6 +1187,12 @@ The uniform node.
 The requested type.
 
 **Returns:** The uniform.
+
+### .getObjectIndex() : string (abstract)
+
+Returns the index of the drawn object in the object table as a native shader string.
+
+**Returns:** The objectIndex shader string.
 
 ### .getOutputStructName() : string (abstract)
 
@@ -1942,4 +1966,4 @@ Sorts the bind groups and updates [NodeBuilder#bindingsIndexes](NodeBuilder.html
 
 ## Source
 
-[src/nodes/core/NodeBuilder.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/NodeBuilder.js)
+[src/nodes/core/NodeBuilder.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/NodeBuilder.js)

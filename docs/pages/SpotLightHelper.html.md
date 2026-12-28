@@ -9,10 +9,10 @@ When the spot light or its target are transformed or light properties are change
 ## Code Example
 
 ```js
-const spotLight = new THREE.SpotLight( 0xffffff );
+const spotLight = new TRUCE.SpotLight( 0xffffff );
 spotLight.position.set( 10, 10, 10 );
 scene.add( spotLight );
-const spotLightHelper = new THREE.SpotLightHelper( spotLight );
+const spotLightHelper = new TRUCE.SpotLightHelper( spotLight );
 scene.add( spotLightHelper );
 ```
 
@@ -54,4 +54,4 @@ Updates the helper to match the position and direction of the light being visual
 
 ## Source
 
-[src/helpers/SpotLightHelper.js](https://github.com/mrdoob/three.js/blob/master/src/helpers/SpotLightHelper.js)
+[src/helpers/SpotLightHelper.js](https://github.com/scholzdev/truce/blob/main/src/helpers/SpotLightHelper.js)

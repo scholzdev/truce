@@ -15,10 +15,10 @@ scene.add( helper );
 
 ## Import
 
-VertexTangentsHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+VertexTangentsHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { VertexTangentsHelper } from 'three/addons/helpers/VertexTangentsHelper.js';
+import { VertexTangentsHelper } from 'truce/addons/helpers/VertexTangentsHelper.js';
 ```
 
 ## Constructor
@@ -77,4 +77,4 @@ Updates the vertex normals preview based on the object's world transform.
 
 ## Source
 
-[examples/jsm/helpers/VertexTangentsHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/helpers/VertexTangentsHelper.js)
+[examples/jsm/helpers/VertexTangentsHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/helpers/VertexTangentsHelper.js)

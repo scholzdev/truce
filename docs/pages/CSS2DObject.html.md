@@ -6,10 +6,10 @@ The only type of 3D object that is supported by [CSS2DRenderer](CSS2DRenderer.ht
 
 ## Import
 
-CSS2DObject is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+CSS2DObject is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { CSS2DObject } from 'truce/addons/renderers/CSS2DRenderer.js';
 ```
 
 ## Constructor
@@ -48,4 +48,4 @@ Default is `0`.
 
 ## Source
 
-[examples/jsm/renderers/CSS2DRenderer.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/renderers/CSS2DRenderer.js)
+[examples/jsm/renderers/CSS2DRenderer.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/renderers/CSS2DRenderer.js)

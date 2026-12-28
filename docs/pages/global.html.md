@@ -1097,6 +1097,10 @@ TSL object representing a varying property for the batching color vector.
 
 TSL object representing a varying property for the batch indirect index (instance ID).
 
+### .blackbody (constant)
+
+Color of a black body with a luminance of 1.
+
 ### .buildingPalette (constant)
 
 The NYC masonry palette every tower is dressed from ( hex colours ): limestone-dominant with terracotta accents. Shared by the single-tower example and [CityGenerator](CityGenerator.html)'s building material so both stay in sync.
@@ -1150,6 +1154,10 @@ The sum of the weighted color morph targets.
 ### .outgoingLight : Node.<vec3> (constant)
 
 A node representing the outgoing light.
+
+### .phaseHG (constant)
+
+Henyey-Greenstein phase function.
 
 ### .rSequence (constant)
 
@@ -1293,6 +1301,50 @@ Horizontal terracotta bands at every floor line. Together with the projecting pi
 
 The street-level retail front: glazed shopfronts on a low bulkhead, under a signboard fascia, framed by the building's ground-floor piers and split by slim mullions, with a projecting awning over some shops. Reads as a row of NYC storefronts. All pieces are pushed into the caller's `parts` accumulators.
 
+### .allocatePoints( count : number )
+
+Makes sure that there are enough vectors for the points of a caster.
+
+**count**
+
+The number of points.
+
+### .arePointsLate( object : Object3D, count : number, appears : boolean ) : boolean
+
+Follows the light through the points of a caster to the surfaces behind them, and measures how far the shadow in the shadow map is from its place.
+
+**object**
+
+The caster.
+
+**count**
+
+The number of points.
+
+**appears**
+
+Whether the whole shadow has appeared or vanished.
+
+**Returns:** Whether the shadow is late or not.
+
+### .assertNoFights( scene : Object3D, minGap : number )
+
+Throws if surfaces of a scene would z-fight: they have overlapping triangles on (nearly) the same plane which can be seen from the same side. The check runs on the CPU and needs no renderer. The message is meant to be read by whoever has to fix the scene code, and lists one line per fighting pair of meshes, and one per mesh that fights with itself.
+
+`WebGPURenderer` throws an error for most of these pairs on its own, see [Renderer#checkFights](Renderer.html#checkFights). This check finds all of them without drawing, for example in a test.
+
+Not checked: meshes with different layers (see [Object3D#zLayer](Object3D.html#zLayer)), invisible objects, materials with `polygonOffset` enabled or `depthTest` disabled, two materials without `depthWrite`, surfaces that a shader moves, skinned meshes, and copies of a mesh at the same place. Overlaps within one mesh or between its instances are only reported if they are on the same plane, face the same side and can look different, which means that they have several materials, textures, vertex or instance colors, nodes or transparency.
+
+**scene**
+
+The scene (or sub tree) to check.
+
+**minGap**
+
+Surfaces closer than this distance, in world units, fight.
+
+Default is `0.001`.
+
 ### .bakeGroups()
 
 Bakes a list of instance groups into one non-indexed BufferGeometry. Each group is a base geometry ( position + normal + uv ), an array of Matrix4 placements and a `partId` written to a per-vertex attribute. Transforming straight into preallocated typed arrays avoids mergeGeometries' per-instance allocations; the result is one geometry, ready for a single draw call and the compute rasterizer.
@@ -1391,6 +1443,22 @@ The current node builder.
 
 **Returns:** Whether the build can bind the instance data of the rendered mesh.
 
+### .captureMatrices( record : Object, object : Object3D, source : InstancedBufferAttribute | DataTexture )
+
+Copies the matrices of the instances or bones of the given object.
+
+**record**
+
+The record of the object.
+
+**object**
+
+The 3D object.
+
+**source**
+
+The attribute or texture with the matrices.
+
 ### .ceilPowerOfTwo( value : number ) : number
 
 Returns the smallest power of two that is greater than or equal to the given number.
@@ -1418,6 +1486,60 @@ The min value.
 The max value.
 
 **Returns:** The clamped value.
+
+### .clip( frustum : Frustum, radius : number )
+
+Cuts off the part of the light behind the current caster that is outside of the given frustum.
+
+**frustum**
+
+The frustum.
+
+**radius**
+
+The radius of the caster.
+
+### .collectMovers( object : Object3D, motion : ShadowMotion, layers : Layers, lightMoved : boolean, checkId : number ) : number
+
+Collects the casters that are not where they were when the shadow map was drawn.
+
+**object**
+
+The scene or one of its descendants.
+
+**motion**
+
+The shadow motion.
+
+**layers**
+
+The layers of the camera.
+
+**lightMoved**
+
+Whether the light has moved, and with it all shadows.
+
+**checkId**
+
+The ID of the current check.
+
+**Returns:** The number of casters that are part of the shadow map.
+
+### .collectReceivers( object : Object3D, layers : Layers, motion : ShadowMotion )
+
+Collects the objects that a shadow can fall on, without the ones that take their shade along.
+
+**object**
+
+The scene or one of its descendants.
+
+**layers**
+
+The layers of the camera.
+
+**motion**
+
+The shadow motion.
 
 ### .collectSceneTriangles( scene : Scene, options : Object ) : Object
 
@@ -1595,7 +1717,7 @@ The features of the material, see [createSkyscraperMaterial](global.html#createS
 
 Creates a canvas element configured for block display.
 
-This is a convenience function that creates a canvas element with display style set to 'block', which is commonly used in three.js rendering contexts to avoid inline element spacing issues.
+This is a convenience function that creates a canvas element with display style set to 'block', which is commonly used in Truce rendering contexts to avoid inline element spacing issues.
 
 **Returns:** A canvas element with display set to 'block'.
 
@@ -1739,7 +1861,7 @@ A simple bark material for a [TreeGenerator](TreeGenerator.html) mesh: a low-sat
 
 **parameters**
 
-`barkColor` ( a hex, THREE.Color or TSL node ) and `barkScale` ( a THREE.Vector3 ).
+`barkColor` ( a hex, TRUCE.Color or TSL node ) and `barkScale` ( a TRUCE.Vector3 ).
 
 ### .damp( x : number, y : number, lambda : number, dt : number ) : number
 
@@ -1807,13 +1929,13 @@ The original message parameters.
 
 ### .error( …params : any )
 
-Logs an error message with the 'THREE.' prefix.
+Logs an error message with the 'TRUCE.' prefix.
 
-If a custom console function is set via setConsoleFunction(), it will be used instead of the native console.error. The first parameter is treated as the method name and is automatically prefixed with 'THREE.'.
+If a custom console function is set via setConsoleFunction(), it will be used instead of the native console.error. The first parameter is treated as the method name and is automatically prefixed with 'TRUCE.'.
 
 **params**
 
-The message components. The first param is used as the method name and prefixed with 'THREE.'.
+The message components. The first param is used as the method name and prefixed with 'TRUCE.'.
 
 ### .euclideanModulo( n : number, m : number ) : number
 
@@ -2111,6 +2233,34 @@ The keyframe time values.
 
 **Returns:** The array.
 
+### .getLocalBox( object : Object3D, target : Box3 ) : Box3
+
+Computes the bounding box of the given object in its local space.
+
+**object**
+
+The 3D object.
+
+**target**
+
+The target box.
+
+**Returns:** The bounding box.
+
+### .getMatrixNode( matrices : TextureNode, index : Node.<int> ) : Node.<mat4>
+
+Creates the node that reads a matrix from the given texture.
+
+**matrices**
+
+The texture node.
+
+**index**
+
+The index of the matrix.
+
+**Returns:** The matrix node.
+
 ### .getMembersLayout( members : Object.<string, (string|Object)> ) : Array.<{name: string, type: string, atomic: boolean}>
 
 Generates a layout for struct members. This function takes an object representing struct members and returns an array of member layouts. Each member layout includes the member's name, type, and whether it is atomic.
@@ -2283,6 +2433,16 @@ The skin weight attribute.
 
 **Returns:** The skinned position.
 
+### .getSource( object : Object3D ) : InstancedBufferAttribute | DataTexture
+
+Returns the attribute or texture that holds the matrices of the instances or bones of the given object.
+
+**object**
+
+The 3D object.
+
+**Returns:** The attribute or texture, `null` if the object moves as a whole.
+
 ### .getStrideLength( vectorLength : number ) : number
 
 This function is called with a vector length and ensure the computed length matches a predefined stride (in this case `4`).
@@ -2341,6 +2501,32 @@ The settings of a keyframe track.
 
 **Returns:** Whether both tangent arrays are defined or not.
 
+### .intersectBox( box : Box3, matrixWorld : Matrix4, radius : number, start : number, end : number ) : boolean
+
+Computes where the light through the current caster enters and leaves a box, with room for the size of the caster.
+
+**box**
+
+The box.
+
+**matrixWorld**
+
+The world matrix of the box.
+
+**radius**
+
+The radius of the caster.
+
+**start**
+
+The start of the light, as distance from the caster.
+
+**end**
+
+The end of the light.
+
+**Returns:** Whether the light goes through the box or not.
+
 ### .intersectVolume( volume : VXGIVolume, origin : Node.<vec3>, direction : Node.<vec3> ) : Object
 
 Emits the intersection of a ray with the bounds of the given volume.
@@ -2377,6 +2563,122 @@ A value between start and end.
 
 **Returns:** The interpolation factor.
 
+### .isBoxLate( object : Object3D, box : Box3, matrixThen : Matrix4, matrixNow : Matrix4, appears : boolean ) : boolean
+
+Checks the corners of a box that has moved.
+
+**object**
+
+The caster.
+
+**box**
+
+The box.
+
+**matrixThen**
+
+The world matrix the box had when the shadow map was drawn.
+
+**matrixNow**
+
+The world matrix of the box.
+
+**appears**
+
+Whether the whole shadow has appeared or vanished.
+
+Default is `false`.
+
+**Returns:** Whether the shadow is late or not.
+
+### .isInDistance( lightVector : Node.<vec3>, cutoffDistance : Node.<float> ) : Node.<bool>
+
+Returns whether a point is closer to a light than the cutoff distance. `getDistanceAttenuation()` is exactly `0` for all other points.
+
+**lightVector**
+
+The vector from the point to the light.
+
+**cutoffDistance**
+
+The light's cutoff distance, which must not be `0`.
+
+**Returns:** Whether the light reaches the point or not.
+
+### .isInShadowMap( radius : number ) : boolean
+
+Returns `true` if the current caster was completely inside the frustum of the shadow map.
+
+**radius**
+
+The radius of the caster.
+
+**Returns:** Whether the caster was inside or not.
+
+### .isLateAt( box : Box3, axis : number, t : number, back : boolean, matrixWorld : Matrix4, moved : boolean, count : number, appears : boolean ) : boolean
+
+Measures the lag on one side of a bounding box, or inside of it if the view ends there.
+
+**box**
+
+The bounding box of the receiver.
+
+**axis**
+
+The axis of the side, `-1` if the view ends inside of the box.
+
+**t**
+
+The distance from the caster.
+
+**back**
+
+Whether it is the side where the light leaves the box.
+
+**matrixWorld**
+
+The world matrix of the receiver.
+
+**moved**
+
+Whether the receiver has moved.
+
+**count**
+
+The number of points.
+
+**appears**
+
+Whether the whole shadow has appeared or vanished.
+
+**Returns:** Whether the shadow is late or not.
+
+### .isLateOn( receiver : Object3D, moved : boolean, count : number, radius : number, appears : boolean ) : boolean
+
+Measures the lag on one receiver, whose surface is somewhere in its bounding box.
+
+**receiver**
+
+The receiver.
+
+**moved**
+
+Whether the receiver has moved. It takes its shade along, see [ShadowMotion](ShadowMotion.html).
+
+**count**
+
+The number of points.
+
+**radius**
+
+The radius of the caster.
+
+**appears**
+
+Whether the whole shadow has appeared or vanished.
+
+**Returns:** Whether the shadow is late or not.
+
 ### .isOITCapable( material : Material ) : boolean
 
 Returns `true` if the given material qualifies for OIT.
@@ -2386,6 +2688,20 @@ Returns `true` if the given material qualifies for OIT.
 The material to check.
 
 **Returns:** Whether the material qualifies for OIT or not.
+
+### .isObjectLate( object : Object3D, checkId : number ) : boolean
+
+Returns `true` if one could see that the shadow of the given caster is late.
+
+**object**
+
+The caster.
+
+**checkId**
+
+The ID of the current check.
+
+**Returns:** Whether the shadow is late or not.
 
 ### .isPowerOfTwo( value : number ) : boolean
 
@@ -2397,6 +2713,24 @@ The value to check.
 
 **Returns:** Whether the given integer is a power of two or not.
 
+### .isShadeLate( object : Object3D, radius : number, distance : number ) : boolean
+
+Returns `true` if one could see that the current caster has moved while it keeps the shade of something that stands still.
+
+**object**
+
+The caster.
+
+**radius**
+
+The radius of the caster.
+
+**distance**
+
+How far the caster has moved.
+
+**Returns:** Whether the shade is late or not.
+
 ### .isTypedArray( array : any ) : boolean
 
 Returns `true` if the given object is a typed array.
@@ -2406,6 +2740,16 @@ Returns `true` if the given object is a typed array.
 The object to check.
 
 **Returns:** Whether the given object is a typed array.
+
+### .isVisible( radius : number ) : boolean
+
+Computes which part of the light behind the current caster is inside the shadow map and the view.
+
+**radius**
+
+The radius of the caster.
+
+**Returns:** Whether there is such a part or not.
 
 ### .lerp( x : number, y : number, t : number ) : number
 
@@ -2427,13 +2771,13 @@ The interpolation factor in the closed interval `[0, 1]`.
 
 ### .log( …params : any )
 
-Logs an informational message with the 'THREE.' prefix.
+Logs an informational message with the 'TRUCE.' prefix.
 
-If a custom console function is set via setConsoleFunction(), it will be used instead of the native console.log. The first parameter is treated as the method name and is automatically prefixed with 'THREE.'.
+If a custom console function is set via setConsoleFunction(), it will be used instead of the native console.log. The first parameter is treated as the method name and is automatically prefixed with 'TRUCE.'.
 
 **params**
 
-The message components. The first param is used as the method name and prefixed with 'THREE.'.
+The message components. The first param is used as the method name and prefixed with 'TRUCE.'.
 
 ### .makeClipAdditive( targetClip : AnimationClip, referenceFrame : number, referenceClip : AnimationClip, fps : number ) : AnimationClip
 
@@ -2489,6 +2833,18 @@ Maximum value for range B.
 
 **Returns:** The mapped value.
 
+### .measureReceiver( matrixThen : Matrix4, matrixNow : Matrix4 )
+
+Updates how far the receivers have moved and turned at most.
+
+**matrixThen**
+
+The world matrix the receiver had when the shadow map was drawn.
+
+**matrixNow**
+
+The world matrix of the receiver.
+
 ### .normalize( value : number, array : TypedArray ) : number
 
 Normalizes the given value according to the given typed array.
@@ -2538,6 +2894,20 @@ The positive value the function will pingpong to.
 Default is `1`.
 
 **Returns:** The alternated value.
+
+### .project( point : Vector3, target : Vector3 ) : boolean
+
+Follows the current ray from the given point to the current surface, and projects the hit to the screen.
+
+**point**
+
+The point.
+
+**target**
+
+The position on the screen in pixels.
+
+**Returns:** Whether there is a position on the screen or not.
 
 ### .radToDeg( radians : number ) : number
 
@@ -2699,7 +3069,7 @@ The integer seed.
 
 Sets a custom function to handle console output.
 
-This allows external code to intercept and handle console.log, console.warn, and console.error calls made by three.js, which is useful for custom logging, testing, or debugging workflows.
+This allows external code to intercept and handle console.log, console.warn, and console.error calls made by Truce, which is useful for custom logging, testing, or debugging workflows.
 
 **fn**
 
@@ -3005,13 +3375,13 @@ The parent 3D object.
 
 ### .warn( …params : any )
 
-Logs a warning message with the 'THREE.' prefix.
+Logs a warning message with the 'TRUCE.' prefix.
 
-If a custom console function is set via setConsoleFunction(), it will be used instead of the native console.warn. The first parameter is treated as the method name and is automatically prefixed with 'THREE.'.
+If a custom console function is set via setConsoleFunction(), it will be used instead of the native console.warn. The first parameter is treated as the method name and is automatically prefixed with 'TRUCE.'.
 
 **params**
 
-The message components. The first param is used as the method name and prefixed with 'THREE.'.
+The message components. The first param is used as the method name and prefixed with 'TRUCE.'.
 
 ### .warnOnce( …params : any )
 
@@ -3179,7 +3549,7 @@ Debug configuration.
 **checkShaderErrors**  
 boolean
 
-Whether shader errors should be checked or not.
+Has no effect. A shader that does not compile always throws an error.
 
 **diagnostics**  
 Object
@@ -3201,7 +3571,7 @@ A callback function that is executed after a node builder has been created and b
 **onShaderError**  
 function
 
-A callback function that is executed when a shader error happens. Only supported with WebGL 2 right now.
+A callback function that is executed before the error of a shader is thrown. Only supported with WebGL 2 right now.
 
 **getShaderAsync**  
 function

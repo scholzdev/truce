@@ -14,17 +14,17 @@ Code based on [SPD software](http://tog.acm.org/resources/SPD/) Created for the 
 
 ```js
 const geometry = new TeapotGeometry( 50, 18 );
-const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
-const teapot = new THREE.Mesh( geometry, material );
+const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+const teapot = new TRUCE.Mesh( geometry, material );
 scene.add( teapot );
 ```
 
 ## Import
 
-TeapotGeometry is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TeapotGeometry is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { TeapotGeometry } from 'three/addons/geometries/TeapotGeometry.js';
+import { TeapotGeometry } from 'truce/addons/geometries/TeapotGeometry.js';
 ```
 
 ## Constructor
@@ -77,4 +77,4 @@ Default is `true`.
 
 ## Source
 
-[examples/jsm/geometries/TeapotGeometry.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/geometries/TeapotGeometry.js)
+[examples/jsm/geometries/TeapotGeometry.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/geometries/TeapotGeometry.js)

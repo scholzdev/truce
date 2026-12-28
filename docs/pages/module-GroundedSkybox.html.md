@@ -2,10 +2,10 @@
 
 ## Import
 
-GroundedSkybox is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+GroundedSkybox is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { getGroundProjectedNormal } from 'three/addons/tsl/utils/GroundedSkybox.js';
+import { getGroundProjectedNormal } from 'truce/addons/tsl/utils/GroundedSkybox.js';
 ```
 
 ## Static Methods
@@ -26,4 +26,4 @@ The height is how far the camera that took the photo was above the ground. A lar
 
 ## Source
 
-[examples/jsm/tsl/utils/GroundedSkybox.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/utils/GroundedSkybox.js)
+[examples/jsm/tsl/utils/GroundedSkybox.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/utils/GroundedSkybox.js)

@@ -1,21 +1,21 @@
 # Skeleton
 
-Class for representing the armatures in `three.js`. The skeleton is defined by a hierarchy of bones.
+Class for representing the armatures in `Truce`. The skeleton is defined by a hierarchy of bones.
 
 ## Code Example
 
 ```js
 const bones = [];
-const shoulder = new THREE.Bone();
-const elbow = new THREE.Bone();
-const hand = new THREE.Bone();
+const shoulder = new TRUCE.Bone();
+const elbow = new TRUCE.Bone();
+const hand = new TRUCE.Bone();
 shoulder.add( elbow );
 elbow.add( hand );
 bones.push( shoulder , elbow, hand);
 shoulder.position.y = -5;
 elbow.position.y = 0;
 hand.position.y = 5;
-const armSkeleton = new THREE.Skeleton( bones );
+const armSkeleton = new TRUCE.Skeleton( bones );
 ```
 
 ## Constructor
@@ -138,4 +138,4 @@ Updates the bone matrices from the current world matrices of the bones and the b
 
 ## Source
 
-[src/objects/Skeleton.js](https://github.com/mrdoob/three.js/blob/master/src/objects/Skeleton.js)
+[src/objects/Skeleton.js](https://github.com/scholzdev/truce/blob/main/src/objects/Skeleton.js)

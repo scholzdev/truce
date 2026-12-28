@@ -10,17 +10,17 @@ This class uses a simple room setup and should only be used for development purp
 
 ```js
 const environment = new DebugEnvironment();
-const pmremGenerator = new THREE.PMREMGenerator( renderer );
+const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 const envMap = pmremGenerator.fromScene( environment ).texture;
 scene.environment = envMap;
 ```
 
 ## Import
 
-DebugEnvironment is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+DebugEnvironment is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { DebugEnvironment } from 'three/addons/environments/DebugEnvironment.js';
+import { DebugEnvironment } from 'truce/addons/environments/DebugEnvironment.js';
 ```
 
 ## Constructor
@@ -39,4 +39,4 @@ Frees internal resources. This method should be called when the environment is n
 
 ## Source
 
-[examples/jsm/environments/DebugEnvironment.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/environments/DebugEnvironment.js)
+[examples/jsm/environments/DebugEnvironment.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/environments/DebugEnvironment.js)

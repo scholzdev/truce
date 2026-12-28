@@ -7,9 +7,9 @@ A simple shape of Euclidean geometry. It is constructed from a number of triangu
 ## Code Example
 
 ```js
-const geometry = new THREE.CircleGeometry( 5, 32 );
-const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
-const circle = new THREE.Mesh( geometry, material );
+const geometry = new TRUCE.CircleGeometry( 5, 32 );
+const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+const circle = new TRUCE.Mesh( geometry, material );
 scene.add( circle )
 ```
 
@@ -63,4 +63,4 @@ A JSON object representing the serialized geometry.
 
 ## Source
 
-[src/geometries/CircleGeometry.js](https://github.com/mrdoob/three.js/blob/master/src/geometries/CircleGeometry.js)
+[src/geometries/CircleGeometry.js](https://github.com/scholzdev/truce/blob/main/src/geometries/CircleGeometry.js)

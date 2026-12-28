@@ -13,7 +13,7 @@ An extension of the [MeshStandardMaterial](MeshStandardMaterial.html), providing
 *   Retroreflection: Redirects specular light back toward the light source for safety materials like road markings and reflective tape.
 *   Sheen: Can be used for representing cloth and fabric materials.
 
-As a result of these complex shading features, `MeshPhysicalMaterial` has a higher performance cost, per pixel, than other three.js materials. Most effects are disabled by default, and add cost as they are enabled. For best results, always specify an environment map when using this material.
+As a result of these complex shading features, `MeshPhysicalMaterial` has a higher performance cost, per pixel, than other Truce materials. Most effects are disabled by default, and add cost as they are enabled. For best results, always specify an environment map when using this material.
 
 ## Constructor
 
@@ -199,6 +199,14 @@ The strength of retroreflection, from `0.0` to `1.0`. A value of `1.0` evaluates
 
 Default is `0`.
 
+### .retroreflectivityMap : Texture
+
+The red channel of this texture is multiplied against `retroreflectivity`, for per-pixel control over the strength of retroreflection.
+
+`retroreflectivityMap` represents non-color data. Any texture assigned must have `texture.colorSpace = NoColorSpace` (default).
+
+Default is `null`.
+
 ### .sheen : number
 
 The intensity of the sheen layer, from `0.0` to `1.0`. The sheen color is `sheenColor * sheen`, so [MeshPhysicalMaterial#sheenColor](MeshPhysicalMaterial.html#sheenColor) (black by default) must also be set for sheen to be visible.
@@ -295,4 +303,4 @@ Default is `null`.
 
 ## Source
 
-[src/materials/MeshPhysicalMaterial.js](https://github.com/mrdoob/three.js/blob/master/src/materials/MeshPhysicalMaterial.js)
+[src/materials/MeshPhysicalMaterial.js](https://github.com/scholzdev/truce/blob/main/src/materials/MeshPhysicalMaterial.js)

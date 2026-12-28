@@ -2,10 +2,10 @@
 
 ## Import
 
-TriangleBlurShader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TriangleBlurShader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { TriangleBlurShader } from 'three/addons/shaders/TriangleBlurShader.js';
+import { TriangleBlurShader } from 'truce/addons/shaders/TriangleBlurShader.js';
 ```
 
 ## Properties
@@ -18,4 +18,4 @@ A basic blur filter, which convolves the image with a pyramid filter. The pyrami
 
 ## Source
 
-[examples/jsm/shaders/TriangleBlurShader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/shaders/TriangleBlurShader.js)
+[examples/jsm/shaders/TriangleBlurShader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/shaders/TriangleBlurShader.js)

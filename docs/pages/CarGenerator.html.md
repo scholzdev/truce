@@ -19,4 +19,4 @@ scene.add( cars.build( placements ) ); // placements: { matrix: Matrix4, color }
 
 ## Source
 
-[examples/jsm/generators/city/CarGenerator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/generators/city/CarGenerator.js)
+[examples/jsm/generators/city/CarGenerator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/generators/city/CarGenerator.js)

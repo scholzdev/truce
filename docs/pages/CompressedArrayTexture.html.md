@@ -92,4 +92,4 @@ The texture to copy.
 
 ## Source
 
-[src/textures/CompressedArrayTexture.js](https://github.com/mrdoob/three.js/blob/master/src/textures/CompressedArrayTexture.js)
+[src/textures/CompressedArrayTexture.js](https://github.com/scholzdev/truce/blob/main/src/textures/CompressedArrayTexture.js)

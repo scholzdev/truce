@@ -5,17 +5,17 @@ A loading screen for the startup of an app. When shown, it follows the files loa
 ## Code Example
 
 ```js
-const renderer = new THREE.WebGPURenderer();
+const renderer = new TRUCE.WebGPURenderer();
 const loadingScreen = new LoadingScreen( renderer );
 loadingScreen.show();
 ```
 
 ## Import
 
-LoadingScreen is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LoadingScreen is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';
+import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';
 ```
 
 ## Constructor
@@ -58,4 +58,4 @@ Shows the loading screen until the files are loaded and the renderer has drawn i
 
 ## Source
 
-[examples/jsm/misc/LoadingScreen.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/misc/LoadingScreen.js)
+[examples/jsm/misc/LoadingScreen.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/misc/LoadingScreen.js)

@@ -8,10 +8,10 @@ A class that extends `ShadowBaseNode` to implement tiled shadow mapping. This al
 
 ## Import
 
-TileShadowNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TileShadowNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { TileShadowNode } from 'three/addons/tsl/shadows/TileShadowNode.js';
+import { TileShadowNode } from 'truce/addons/tsl/shadows/TileShadowNode.js';
 ```
 
 ## Constructor
@@ -45,12 +45,6 @@ Default is `2`.
 **resolution**
 
 The resolution of the shadow map.
-
-**depthType**
-
-The type of the tile depth texture. `UnsignedShortType` halves the memory when the depth range allows it.
-
-Default is `UnsignedIntType`.
 
 **debug**
 
@@ -132,4 +126,4 @@ A reference to the current node frame.
 
 ## Source
 
-[examples/jsm/tsl/shadows/TileShadowNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/shadows/TileShadowNode.js)
+[examples/jsm/tsl/shadows/TileShadowNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/shadows/TileShadowNode.js)

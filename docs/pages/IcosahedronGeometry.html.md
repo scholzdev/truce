@@ -7,9 +7,9 @@ A geometry class for representing an icosahedron.
 ## Code Example
 
 ```js
-const geometry = new THREE.IcosahedronGeometry();
-const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
-const icosahedron = new THREE.Mesh( geometry, material );
+const geometry = new TRUCE.IcosahedronGeometry();
+const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+const icosahedron = new TRUCE.Mesh( geometry, material );
 scene.add( icosahedron );
 ```
 
@@ -53,4 +53,4 @@ A JSON object representing the serialized geometry.
 
 ## Source
 
-[src/geometries/IcosahedronGeometry.js](https://github.com/mrdoob/three.js/blob/master/src/geometries/IcosahedronGeometry.js)
+[src/geometries/IcosahedronGeometry.js](https://github.com/scholzdev/truce/blob/main/src/geometries/IcosahedronGeometry.js)

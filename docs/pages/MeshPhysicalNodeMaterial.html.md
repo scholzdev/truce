@@ -120,7 +120,7 @@ Default is `true`.
 
 ### .retroreflectivityNode : Node.<float>
 
-The retroreflective strength of physical materials is by default inferred from the `retroreflectivity` property. This node property allows to overwrite the default and define the retroreflective strength with a node instead.
+The retroreflective strength of physical materials is by default inferred from the `retroreflectivity` and `retroreflectivityMap` properties. This node property allows to overwrite the default and define the retroreflective strength with a node instead.
 
 If you don't want to overwrite the retroreflective strength but modify the existing value instead, use [materialRetroreflectivity](TSL.html#materialRetroreflectivity).
 
@@ -256,4 +256,4 @@ The current node builder.
 
 ## Source
 
-[src/materials/nodes/MeshPhysicalNodeMaterial.js](https://github.com/mrdoob/three.js/blob/master/src/materials/nodes/MeshPhysicalNodeMaterial.js)
+[src/materials/nodes/MeshPhysicalNodeMaterial.js](https://github.com/scholzdev/truce/blob/main/src/materials/nodes/MeshPhysicalNodeMaterial.js)

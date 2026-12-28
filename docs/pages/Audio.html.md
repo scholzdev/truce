@@ -10,12 +10,12 @@ This and related audio modules make use of the [Web Audio API](https://www.w3.or
 
 ```js
 // create an AudioListener and add it to the camera
-const listener = new THREE.AudioListener();
+const listener = new TRUCE.AudioListener();
 camera.add( listener );
 // create a global audio source
-const sound = new THREE.Audio( listener );
+const sound = new TRUCE.Audio( listener );
 // load a sound and set it as the Audio object's buffer
-const audioLoader = new THREE.AudioLoader();
+const audioLoader = new TRUCE.AudioLoader();
 audioLoader.load( 'sounds/ambient.ogg', function( buffer ) {
 	sound.setBuffer( buffer );
 	sound.setLoop( true );
@@ -380,4 +380,4 @@ Default is `0`.
 
 ## Source
 
-[src/audio/Audio.js](https://github.com/mrdoob/three.js/blob/master/src/audio/Audio.js)
+[src/audio/Audio.js](https://github.com/scholzdev/truce/blob/main/src/audio/Audio.js)

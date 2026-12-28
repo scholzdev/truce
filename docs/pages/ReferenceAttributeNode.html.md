@@ -99,4 +99,4 @@ The current node builder.
 
 ## Source
 
-[src/nodes/accessors/ReferenceAttributeNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/accessors/ReferenceAttributeNode.js)
+[src/nodes/accessors/ReferenceAttributeNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/accessors/ReferenceAttributeNode.js)

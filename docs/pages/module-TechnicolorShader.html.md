@@ -2,10 +2,10 @@
 
 ## Import
 
-TechnicolorShader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TechnicolorShader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { TechnicolorShader } from 'three/addons/shaders/TechnicolorShader.js';
+import { TechnicolorShader } from 'truce/addons/shaders/TechnicolorShader.js';
 ```
 
 ## Properties
@@ -16,4 +16,4 @@ Simulates the look of the two-strip technicolor process popular in early 20th ce
 
 ## Source
 
-[examples/jsm/shaders/TechnicolorShader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/shaders/TechnicolorShader.js)
+[examples/jsm/shaders/TechnicolorShader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/shaders/TechnicolorShader.js)

@@ -57,6 +57,10 @@
 			"kind": "function"
 		},
 		{
+			"title": "AnalyticLightNode#setupRange",
+			"kind": "function"
+		},
+		{
 			"title": "AnalyticLightNode#setupShadow",
 			"kind": "function"
 		},
@@ -497,11 +501,23 @@
 			"kind": "class"
 		},
 		{
+			"title": "AtomicFunctionNode#compareNode",
+			"kind": "member"
+		},
+		{
 			"title": "AtomicFunctionNode#generateNodeType",
 			"kind": "function"
 		},
 		{
+			"title": "AtomicFunctionNode#get",
+			"kind": "function"
+		},
+		{
 			"title": "AtomicFunctionNode#getInputType",
+			"kind": "function"
+		},
+		{
+			"title": "AtomicFunctionNode#getMemberType",
 			"kind": "function"
 		},
 		{
@@ -821,6 +837,14 @@
 			"kind": "function"
 		},
 		{
+			"title": "Backend#cancelCompute",
+			"kind": "function"
+		},
+		{
+			"title": "Backend#cancelRender",
+			"kind": "function"
+		},
+		{
 			"title": "Backend#compute",
 			"kind": "function"
 		},
@@ -1105,6 +1129,10 @@
 			"kind": "function"
 		},
 		{
+			"title": "Backend#waitForValidation",
+			"kind": "function"
+		},
+		{
 			"title": "BarrierNode",
 			"kind": "class"
 		},
@@ -1134,6 +1162,10 @@
 		},
 		{
 			"title": "BasicLightingModel#indirect",
+			"kind": "function"
+		},
+		{
+			"title": "BasicLightingModel#isRequired",
 			"kind": "function"
 		},
 		{
@@ -1339,6 +1371,14 @@
 		{
 			"title": "BlendMode#copy",
 			"kind": "function"
+		},
+		{
+			"title": "BlendMode#getCacheKey",
+			"kind": "function"
+		},
+		{
+			"title": "BlendMode#premultipliedAlpha",
+			"kind": "member"
 		},
 		{
 			"title": "BlendMode#premultiplyAlpha",
@@ -2737,10 +2777,6 @@
 			"kind": "function"
 		},
 		{
-			"title": "ComputeNode#label",
-			"kind": "function"
-		},
-		{
 			"title": "ComputeNode#name",
 			"kind": "member"
 		},
@@ -3333,6 +3369,22 @@
 			"kind": "class"
 		},
 		{
+			"title": "Decal",
+			"kind": "class"
+		},
+		{
+			"title": "Decal#color",
+			"kind": "member"
+		},
+		{
+			"title": "Decal#map",
+			"kind": "member"
+		},
+		{
+			"title": "Decal#opacity",
+			"kind": "member"
+		},
+		{
 			"title": "DeferredNode",
 			"kind": "class"
 		},
@@ -3495,6 +3547,10 @@
 		{
 			"title": "EnvironmentNode#envNode",
 			"kind": "member"
+		},
+		{
+			"title": "EnvironmentNode#updateReference",
+			"kind": "function"
 		},
 		{
 			"title": "Euler",
@@ -4110,6 +4166,10 @@
 		},
 		{
 			"title": "GLSLNodeBuilder#getMethod",
+			"kind": "function"
+		},
+		{
+			"title": "GLSLNodeBuilder#getObjectIndex",
 			"kind": "function"
 		},
 		{
@@ -5254,6 +5314,10 @@
 		},
 		{
 			"title": "LightShadow#matrix",
+			"kind": "member"
+		},
+		{
+			"title": "LightShadow#maxLag",
 			"kind": "member"
 		},
 		{
@@ -7289,6 +7353,10 @@
 			"kind": "member"
 		},
 		{
+			"title": "MeshPhysicalMaterial#retroreflectivityMap",
+			"kind": "member"
+		},
+		{
 			"title": "MeshPhysicalMaterial#sheen",
 			"kind": "member"
 		},
@@ -8097,6 +8165,10 @@
 			"kind": "member"
 		},
 		{
+			"title": "NodeBuilder#boneMatricesNode",
+			"kind": "member"
+		},
+		{
 			"title": "NodeBuilder#bufferAttributes",
 			"kind": "member"
 		},
@@ -8441,6 +8513,10 @@
 			"kind": "function"
 		},
 		{
+			"title": "NodeBuilder#getObjectIndex",
+			"kind": "function"
+		},
+		{
 			"title": "NodeBuilder#getOutputStructName",
 			"kind": "function"
 		},
@@ -8607,6 +8683,10 @@
 		{
 			"title": "NodeBuilder#increaseUsage",
 			"kind": "function"
+		},
+		{
+			"title": "NodeBuilder#instanceMatrixNode",
+			"kind": "member"
 		},
 		{
 			"title": "NodeBuilder#isAvailable",
@@ -8826,6 +8906,10 @@
 		},
 		{
 			"title": "NodeBuilder#updateNodes",
+			"kind": "member"
+		},
+		{
+			"title": "NodeBuilder#useObjectTable",
 			"kind": "member"
 		},
 		{
@@ -9329,6 +9413,14 @@
 			"kind": "function"
 		},
 		{
+			"title": "NodeMaterialObserver#createMaterialData",
+			"kind": "function"
+		},
+		{
+			"title": "NodeMaterialObserver#epoch",
+			"kind": "member"
+		},
+		{
 			"title": "NodeMaterialObserver#equals",
 			"kind": "function"
 		},
@@ -9409,6 +9501,14 @@
 			"kind": "member"
 		},
 		{
+			"title": "NodeMaterialObserver#hasUnknownNode",
+			"kind": "function"
+		},
+		{
+			"title": "NodeMaterialObserver#isUnchanged",
+			"kind": "function"
+		},
+		{
 			"title": "NodeMaterialObserver#needsRefresh",
 			"kind": "function"
 		},
@@ -9425,8 +9525,24 @@
 			"kind": "member"
 		},
 		{
-			"title": "NodeMaterialObserver#renderObjects",
+			"title": "NodeMaterialObserver#sceneVersion",
 			"kind": "member"
+		},
+		{
+			"title": "NodeMaterialObserver#scenes",
+			"kind": "member"
+		},
+		{
+			"title": "NodeMaterialObserver#updateGeometryVersion",
+			"kind": "function"
+		},
+		{
+			"title": "NodeMaterialObserver#updateMaterialVersion",
+			"kind": "function"
+		},
+		{
+			"title": "NodeMaterialObserver#updateSceneVersion",
+			"kind": "function"
 		},
 		{
 			"title": "NodeObjectLoader",
@@ -9905,6 +10021,10 @@
 			"kind": "function"
 		},
 		{
+			"title": "Object3D#zLayer",
+			"kind": "member"
+		},
+		{
 			"title": "Object3DNode",
 			"kind": "class"
 		},
@@ -10085,6 +10205,10 @@
 			"kind": "member"
 		},
 		{
+			"title": "PMREMNode#setGroup",
+			"kind": "function"
+		},
+		{
 			"title": "PMREMNode#updateBeforeType",
 			"kind": "member"
 		},
@@ -10226,6 +10350,10 @@
 		},
 		{
 			"title": "PassNode#getTextureNode",
+			"kind": "function"
+		},
+		{
+			"title": "PassNode#getViewDepthNode",
 			"kind": "function"
 		},
 		{
@@ -10450,6 +10578,10 @@
 		},
 		{
 			"title": "PhongLightingModel#indirect",
+			"kind": "function"
+		},
+		{
+			"title": "PhongLightingModel#isRequired",
 			"kind": "function"
 		},
 		{
@@ -10747,6 +10879,10 @@
 		{
 			"title": "PointLightNode#decayExponentNode",
 			"kind": "member"
+		},
+		{
+			"title": "PointLightNode#setupRange",
+			"kind": "function"
 		},
 		{
 			"title": "PointLightNode#setupShadowNode",
@@ -11653,10 +11789,6 @@
 			"kind": "member"
 		},
 		{
-			"title": "ReferenceNode#label",
-			"kind": "function"
-		},
-		{
 			"title": "ReferenceNode#name",
 			"kind": "member"
 		},
@@ -11933,6 +12065,10 @@
 			"kind": "member"
 		},
 		{
+			"title": "Renderer#checkFights",
+			"kind": "member"
+		},
+		{
 			"title": "Renderer#clear",
 			"kind": "function"
 		},
@@ -12066,6 +12202,10 @@
 		},
 		{
 			"title": "Renderer#getCanvasTarget",
+			"kind": "function"
+		},
+		{
+			"title": "Renderer#getCasterMaterial",
 			"kind": "function"
 		},
 		{
@@ -12589,11 +12729,23 @@
 			"kind": "class"
 		},
 		{
+			"title": "ShadowBaseNode#dispose",
+			"kind": "function"
+		},
+		{
 			"title": "ShadowBaseNode#disposeShadowMaterial",
 			"kind": "function"
 		},
 		{
+			"title": "ShadowBaseNode#getMotion",
+			"kind": "function"
+		},
+		{
 			"title": "ShadowBaseNode#getShadowMaterial",
+			"kind": "function"
+		},
+		{
+			"title": "ShadowBaseNode#getShadowNormal",
 			"kind": "function"
 		},
 		{
@@ -12602,6 +12754,10 @@
 		},
 		{
 			"title": "ShadowBaseNode#light",
+			"kind": "member"
+		},
+		{
+			"title": "ShadowBaseNode#motion",
 			"kind": "member"
 		},
 		{
@@ -13277,6 +13433,10 @@
 			"kind": "member"
 		},
 		{
+			"title": "SpotLightNode#setupRange",
+			"kind": "function"
+		},
+		{
 			"title": "SpotLightNode#update",
 			"kind": "function"
 		},
@@ -13493,8 +13653,20 @@
 			"kind": "function"
 		},
 		{
+			"title": "StandardDrawingPipeline#getZLayer",
+			"kind": "function"
+		},
+		{
 			"title": "StandardDrawingPipeline#isCulled",
 			"kind": "function"
+		},
+		{
+			"title": "StandardDrawingPipeline#missesZLayer",
+			"kind": "member"
+		},
+		{
+			"title": "StandardDrawingPipeline#objectsWithoutZLayer",
+			"kind": "member"
 		},
 		{
 			"title": "StandardDrawingPipeline#prepareAsync",
@@ -13505,12 +13677,20 @@
 			"kind": "function"
 		},
 		{
+			"title": "StandardDrawingPipeline#projectScene",
+			"kind": "function"
+		},
+		{
 			"title": "StandardDrawingPipeline#pushRenderItem",
 			"kind": "function"
 		},
 		{
 			"title": "StandardDrawingPipeline#renderer",
 			"kind": "member"
+		},
+		{
+			"title": "StandardDrawingPipeline#throwZLayerError",
+			"kind": "function"
 		},
 		{
 			"title": "StandardNodeLibrary",
@@ -14699,10 +14879,6 @@
 		{
 			"title": "UniformNode#groupNode",
 			"kind": "member"
-		},
-		{
-			"title": "UniformNode#label",
-			"kind": "function"
 		},
 		{
 			"title": "UniformNode#name",
@@ -15985,6 +16161,10 @@
 			"kind": "function"
 		},
 		{
+			"title": "WGSLNodeBuilder#getObjectIndex",
+			"kind": "function"
+		},
+		{
 			"title": "WGSLNodeBuilder#getOutputStructName",
 			"kind": "function"
 		},
@@ -16686,10 +16866,6 @@
 		},
 		{
 			"title": "WorkgroupInfoNode#getInputType",
-			"kind": "function"
-		},
-		{
-			"title": "WorkgroupInfoNode#label",
 			"kind": "function"
 		},
 		{
@@ -24011,6 +24187,10 @@
 			"kind": "member"
 		},
 		{
+			"title": "TAAUNode#useMotionDepthTest",
+			"kind": "member"
+		},
+		{
 			"title": "TAAUNode#velocityNode",
 			"kind": "member"
 		},
@@ -24104,6 +24284,10 @@
 		},
 		{
 			"title": "TRAANode#updateBeforeType",
+			"kind": "member"
+		},
+		{
+			"title": "TRAANode#useMotionDepthTest",
 			"kind": "member"
 		},
 		{
@@ -25319,6 +25503,10 @@
 			"kind": "member"
 		},
 		{
+			"title": "Volume#dispose",
+			"kind": "function"
+		},
+		{
 			"title": "Volume#extractPerpendicularPlane",
 			"kind": "function"
 		},
@@ -25328,6 +25516,14 @@
 		},
 		{
 			"title": "Volume#getData",
+			"kind": "function"
+		},
+		{
+			"title": "Volume#getLightShadow",
+			"kind": "function"
+		},
+		{
+			"title": "Volume#hide",
 			"kind": "function"
 		},
 		{
@@ -25369,6 +25565,26 @@
 		{
 			"title": "Volume#spacing",
 			"kind": "member"
+		},
+		{
+			"title": "Volume#update",
+			"kind": "function"
+		},
+		{
+			"title": "Volume#updateLightPoints",
+			"kind": "function"
+		},
+		{
+			"title": "Volume#updateLightShadow",
+			"kind": "function"
+		},
+		{
+			"title": "Volume#updateLights",
+			"kind": "function"
+		},
+		{
+			"title": "Volume#updateSize",
+			"kind": "function"
 		},
 		{
 			"title": "Volume#upperThreshold",
@@ -25444,6 +25660,266 @@
 		},
 		{
 			"title": "VolumeSlice#volume",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricFireMaterial",
+			"kind": "class"
+		},
+		{
+			"title": "VolumetricFireMaterial#intensity",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricFireMaterial#lights",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricFireMaterial#stretch",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricFireMaterial#temperatureMax",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricFireMaterial#temperatureMin",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticles",
+			"kind": "class"
+		},
+		{
+			"title": "VolumetricParticles#bounds",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticles#clone",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticles#copy",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticles#count",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticles#dispose",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticles#emit",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticles#emitRate",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticles#geometry",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticles#material",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticles#maxCount",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial",
+			"kind": "class"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#anisotropy",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#color",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#colorNode",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#density",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#densityNode",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#detail",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#detailScale",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#emissiveNode",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#emitNode",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#lights",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#positionNode",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#radiusNode",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupColor",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupDensity",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupDetailPosition",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupDirectLight",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupEmission",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupEmit",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupParticlePosition",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupPoint",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupRadius",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupShape",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupUpdate",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#setupValue",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#shadowIntensity",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#shapeNode",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#stretch",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#updateNode",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesMaterial#valueNode",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesPassNode",
+			"kind": "class"
+		},
+		{
+			"title": "VolumetricParticlesPassNode#autoUpdate",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesPassNode#compileAsync",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesPassNode#depthNode",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesPassNode#dispose",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesPassNode#getTransmittance",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesPassNode#simulate",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricParticlesPassNode#slices",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricParticlesPassNode#updateBefore",
+			"kind": "function"
+		},
+		{
+			"title": "VolumetricSmokeMaterial",
+			"kind": "class"
+		},
+		{
+			"title": "VolumetricSmokeMaterial#color",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricSmokeMaterial#contrast",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricSmokeMaterial#detailSpeed",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricSmokeMaterial#erosion",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricSmokeMaterial#folds",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricSmokeMaterial#relief",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricSmokeMaterial#roughness",
+			"kind": "member"
+		},
+		{
+			"title": "VolumetricSmokeMaterial#softness",
 			"kind": "member"
 		},
 		{
@@ -26341,6 +26817,10 @@
 		{
 			"title": "module-WebGPUTextureUtils",
 			"kind": "module"
+		},
+		{
+			"title": "module-parallaxOcclusionMapping",
+			"kind": "module"
 		}
 	],
 	"Global": [
@@ -27209,6 +27689,10 @@
 			"kind": "member"
 		},
 		{
+			"title": "ObjectTableNode.getEmptyTexture",
+			"kind": "function"
+		},
+		{
 			"title": "OctahedronGeometry.fromJSON",
 			"kind": "function"
 		},
@@ -27547,6 +28031,18 @@
 		{
 			"title": "ReinhardToneMapping",
 			"kind": "member"
+		},
+		{
+			"title": "RenderError.fromComputeNode",
+			"kind": "function"
+		},
+		{
+			"title": "RenderError.fromRenderObject",
+			"kind": "function"
+		},
+		{
+			"title": "RenderError.fromScene",
+			"kind": "function"
 		},
 		{
 			"title": "RenderObjectRefreshType",
@@ -27953,8 +28449,20 @@
 			"kind": "function"
 		},
 		{
+			"title": "allocatePoints",
+			"kind": "function"
+		},
+		{
 			"title": "applyIndirectCoverage",
 			"kind": "member"
+		},
+		{
+			"title": "arePointsLate",
+			"kind": "function"
+		},
+		{
+			"title": "assertNoFights",
+			"kind": "function"
 		},
 		{
 			"title": "bakeGroups",
@@ -27979,6 +28487,10 @@
 		{
 			"title": "bindHierarchicalHashedWeyl",
 			"kind": "function"
+		},
+		{
+			"title": "blackbody",
+			"kind": "member"
 		},
 		{
 			"title": "buildData3DTexture",
@@ -28009,11 +28521,27 @@
 			"kind": "function"
 		},
 		{
+			"title": "captureMatrices",
+			"kind": "function"
+		},
+		{
 			"title": "ceilPowerOfTwo",
 			"kind": "function"
 		},
 		{
 			"title": "clamp",
+			"kind": "function"
+		},
+		{
+			"title": "clip",
+			"kind": "function"
+		},
+		{
+			"title": "collectMovers",
+			"kind": "function"
+		},
+		{
+			"title": "collectReceivers",
 			"kind": "function"
 		},
 		{
@@ -28221,6 +28749,14 @@
 			"kind": "function"
 		},
 		{
+			"title": "getLocalBox",
+			"kind": "function"
+		},
+		{
+			"title": "getMatrixNode",
+			"kind": "function"
+		},
+		{
 			"title": "getMembersLayout",
 			"kind": "function"
 		},
@@ -28273,6 +28809,10 @@
 			"kind": "function"
 		},
 		{
+			"title": "getSource",
+			"kind": "function"
+		},
+		{
 			"title": "getSpecularDominantFactor",
 			"kind": "member"
 		},
@@ -28305,6 +28845,10 @@
 			"kind": "member"
 		},
 		{
+			"title": "intersectBox",
+			"kind": "function"
+		},
+		{
 			"title": "intersectVolume",
 			"kind": "function"
 		},
@@ -28313,7 +28857,31 @@
 			"kind": "function"
 		},
 		{
+			"title": "isBoxLate",
+			"kind": "function"
+		},
+		{
+			"title": "isInDistance",
+			"kind": "function"
+		},
+		{
+			"title": "isInShadowMap",
+			"kind": "function"
+		},
+		{
+			"title": "isLateAt",
+			"kind": "function"
+		},
+		{
+			"title": "isLateOn",
+			"kind": "function"
+		},
+		{
 			"title": "isOITCapable",
+			"kind": "function"
+		},
+		{
+			"title": "isObjectLate",
 			"kind": "function"
 		},
 		{
@@ -28321,7 +28889,15 @@
 			"kind": "function"
 		},
 		{
+			"title": "isShadeLate",
+			"kind": "function"
+		},
+		{
 			"title": "isTypedArray",
+			"kind": "function"
+		},
+		{
+			"title": "isVisible",
 			"kind": "function"
 		},
 		{
@@ -28338,6 +28914,10 @@
 		},
 		{
 			"title": "mapLinear",
+			"kind": "function"
+		},
+		{
+			"title": "measureReceiver",
 			"kind": "function"
 		},
 		{
@@ -28441,11 +29021,19 @@
 			"kind": "member"
 		},
 		{
+			"title": "phaseHG",
+			"kind": "member"
+		},
+		{
 			"title": "pickBuildingColor",
 			"kind": "function"
 		},
 		{
 			"title": "pingpong",
+			"kind": "function"
+		},
+		{
+			"title": "project",
 			"kind": "function"
 		},
 		{
@@ -28756,6 +29344,10 @@
 		},
 		{
 			"title": "atomicAnd",
+			"kind": "function"
+		},
+		{
+			"title": "atomicCompareExchangeWeak",
 			"kind": "function"
 		},
 		{
@@ -29607,10 +30199,6 @@
 			"kind": "member"
 		},
 		{
-			"title": "label",
-			"kind": "function"
-		},
-		{
 			"title": "length",
 			"kind": "function"
 		},
@@ -30012,6 +30600,10 @@
 		},
 		{
 			"title": "module-VoronoiNoise.voronoi3d",
+			"kind": "function"
+		},
+		{
+			"title": "module-parallaxOcclusionMapping.parallaxOcclusionMapping",
 			"kind": "function"
 		},
 		{
@@ -30955,6 +31547,10 @@
 			"kind": "member"
 		},
 		{
+			"title": "tileableNoise",
+			"kind": "function"
+		},
+		{
 			"title": "time",
 			"kind": "member"
 		},
@@ -31135,6 +31731,10 @@
 			"kind": "function"
 		},
 		{
+			"title": "viewDepth",
+			"kind": "function"
+		},
+		{
 			"title": "viewZToLogarithmicDepth",
 			"kind": "function"
 		},
@@ -31208,6 +31808,10 @@
 		},
 		{
 			"title": "vogelDiskSample",
+			"kind": "function"
+		},
+		{
+			"title": "volumetricParticlesPass",
 			"kind": "function"
 		},
 		{

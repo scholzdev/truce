@@ -15,10 +15,10 @@ loader.register( function ( parser ) {
 
 ## Import
 
-GLTFGaussianSplatLoaderExtension is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+GLTFGaussianSplatLoaderExtension is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { GLTFGaussianSplatLoaderExtension } from 'three/addons/loaders/GLTFGaussianSplatLoaderExtension.js';
+import { GLTFGaussianSplatLoaderExtension } from 'truce/addons/loaders/GLTFGaussianSplatLoaderExtension.js';
 ```
 
 ## Constructor
@@ -45,4 +45,4 @@ The mesh index.
 
 ## Source
 
-[examples/jsm/loaders/GLTFGaussianSplatLoaderExtension.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/GLTFGaussianSplatLoaderExtension.js)
+[examples/jsm/loaders/GLTFGaussianSplatLoaderExtension.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/GLTFGaussianSplatLoaderExtension.js)

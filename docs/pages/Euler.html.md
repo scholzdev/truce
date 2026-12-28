@@ -9,8 +9,8 @@ Iterating through an instance will yield its components (x, y, z, order) in the 
 ## Code Example
 
 ```js
-const a = new THREE.Euler( 0, 1, 1.57, 'XYZ' );
-const b = new THREE.Vector3( 1, 0, 1 );
+const a = new TRUCE.Euler( 0, 1, 1.57, 'XYZ' );
+const b = new TRUCE.Vector3( 1, 0, 1 );
 b.applyEuler(a);
 ```
 
@@ -56,7 +56,7 @@ Default is `true`.
 
 A string representing the order that the rotations are applied.
 
-three.js uses intrinsic rotations, meaning each rotation is performed around the local axes of the already rotated object. For `'XYZ'`, the object is rotated around its local X axis first, then its local Y axis and finally its local Z axis, which equals the rotation matrix `Rx * Ry * Rz`.
+Truce uses intrinsic rotations, meaning each rotation is performed around the local axes of the already rotated object. For `'XYZ'`, the object is rotated around its local X axis first, then its local Y axis and finally its local Z axis, which equals the rotation matrix `Rx * Ry * Rz`.
 
 Default is `'XYZ'`.
 
@@ -232,4 +232,4 @@ Default is `0`.
 
 ## Source
 
-[src/math/Euler.js](https://github.com/mrdoob/three.js/blob/master/src/math/Euler.js)
+[src/math/Euler.js](https://github.com/scholzdev/truce/blob/main/src/math/Euler.js)

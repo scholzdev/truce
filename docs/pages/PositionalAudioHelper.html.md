@@ -9,7 +9,7 @@ This helper displays the directional cone of a positional audio.
 ## Code Example
 
 ```js
-const positionalAudio = new THREE.PositionalAudio( listener );
+const positionalAudio = new TRUCE.PositionalAudio( listener );
 positionalAudio.setDirectionalCone( 180, 230, 0.1 );
 scene.add( positionalAudio );
 const helper = new PositionalAudioHelper( positionalAudio );
@@ -18,10 +18,10 @@ positionalAudio.add( helper );
 
 ## Import
 
-PositionalAudioHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+PositionalAudioHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { PositionalAudioHelper } from 'three/addons/helpers/PositionalAudioHelper.js';
+import { PositionalAudioHelper } from 'truce/addons/helpers/PositionalAudioHelper.js';
 ```
 
 ## Constructor
@@ -90,4 +90,4 @@ Updates the helper. This method must be called whenever the directional cone of 
 
 ## Source
 
-[examples/jsm/helpers/PositionalAudioHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/helpers/PositionalAudioHelper.js)
+[examples/jsm/helpers/PositionalAudioHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/helpers/PositionalAudioHelper.js)

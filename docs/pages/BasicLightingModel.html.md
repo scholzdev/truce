@@ -32,6 +32,18 @@ The current node builder.
 
 **Overrides:** [LightingModel#indirect](LightingModel.html#indirect)
 
+### .isRequired( lightsNode : LightsNode ) : boolean
+
+Lights have no effect on basic materials, so the model is only evaluated for material lightings like environment maps, light maps or AO.
+
+**lightsNode**
+
+The lights node.
+
+**Overrides:** [LightingModel#isRequired](LightingModel.html#isRequired)
+
+**Returns:** Whether the lighting model is required or not.
+
 ## Source
 
-[src/nodes/functions/BasicLightingModel.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/functions/BasicLightingModel.js)
+[src/nodes/functions/BasicLightingModel.js](https://github.com/scholzdev/truce/blob/main/src/nodes/functions/BasicLightingModel.js)

@@ -11,10 +11,10 @@ References:
 
 ## Import
 
-LensflareNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LensflareNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { lensflare } from 'three/addons/tsl/display/LensflareNode.js';
+import { lensflare } from 'truce/addons/tsl/display/LensflareNode.js';
 ```
 
 ## Constructor
@@ -153,4 +153,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/LensflareNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/LensflareNode.js)
+[examples/jsm/tsl/display/LensflareNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/LensflareNode.js)

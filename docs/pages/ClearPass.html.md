@@ -13,10 +13,10 @@ composer.addPass( clearPass );
 
 ## Import
 
-ClearPass is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ClearPass is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ClearPass } from 'three/addons/postprocessing/ClearPass.js';
+import { ClearPass } from 'truce/addons/postprocessing/ClearPass.js';
 ```
 
 ## Constructor
@@ -89,4 +89,4 @@ Whether masking is active or not.
 
 ## Source
 
-[examples/jsm/postprocessing/ClearPass.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/postprocessing/ClearPass.js)
+[examples/jsm/postprocessing/ClearPass.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/postprocessing/ClearPass.js)

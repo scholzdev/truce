@@ -7,9 +7,9 @@ A geometry class for representing a dodecahedron.
 ## Code Example
 
 ```js
-const geometry = new THREE.DodecahedronGeometry();
-const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
-const dodecahedron = new THREE.Mesh( geometry, material );
+const geometry = new TRUCE.DodecahedronGeometry();
+const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+const dodecahedron = new TRUCE.Mesh( geometry, material );
 scene.add( dodecahedron );
 ```
 
@@ -53,4 +53,4 @@ A JSON object representing the serialized geometry.
 
 ## Source
 
-[src/geometries/DodecahedronGeometry.js](https://github.com/mrdoob/three.js/blob/master/src/geometries/DodecahedronGeometry.js)
+[src/geometries/DodecahedronGeometry.js](https://github.com/scholzdev/truce/blob/main/src/geometries/DodecahedronGeometry.js)

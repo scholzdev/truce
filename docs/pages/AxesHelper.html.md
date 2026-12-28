@@ -7,7 +7,7 @@ An axis object to visualize the 3 axes in a simple way. The X axis is red. The Y
 ## Code Example
 
 ```js
-const axesHelper = new THREE.AxesHelper( 5 );
+const axesHelper = new TRUCE.AxesHelper( 5 );
 scene.add( axesHelper );
 ```
 
@@ -51,4 +51,4 @@ The color for the z axis.
 
 ## Source
 
-[src/helpers/AxesHelper.js](https://github.com/mrdoob/three.js/blob/master/src/helpers/AxesHelper.js)
+[src/helpers/AxesHelper.js](https://github.com/scholzdev/truce/blob/main/src/helpers/AxesHelper.js)

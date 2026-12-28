@@ -6,10 +6,10 @@ This helper no longer renders anything.
 
 ## Import
 
-LightProbeHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LightProbeHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LightProbeHelper } from 'three/addons/helpers/LightProbeHelper.js';
+import { LightProbeHelper } from 'truce/addons/helpers/LightProbeHelper.js';
 ```
 
 ## Constructor
@@ -52,4 +52,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[examples/jsm/helpers/LightProbeHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/helpers/LightProbeHelper.js)
+[examples/jsm/helpers/LightProbeHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/helpers/LightProbeHelper.js)

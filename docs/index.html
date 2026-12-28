@@ -2,22 +2,22 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<title>three.js docs</title>
+		<title>Truce docs</title>
 		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 		<link rel="shortcut icon" href="../files/favicon_white.ico" media="(prefers-color-scheme: dark)"/>
 		<link rel="shortcut icon" href="../files/favicon.ico" media="(prefers-color-scheme: light)" />
 		<link rel="stylesheet" type="text/css" href="../files/main.css">
 		<!-- console sandbox -->
 		<script type="module">
-			import * as THREE from '../build/three.module.js';
-			window.THREE = THREE;
+			import * as TRUCE from '../build/truce.module.js';
+			window.TRUCE = TRUCE;
 		</script>
 	</head>
 	<body>
 		<div id="panel" translate="no">
 
 			<div id="header">
-				<h1><a href="https://threejs.org">three.js</a></h1>
+				<h1><a href="https://github.com/scholzdev/truce">Truce</a></h1>
 
 				<div id="sections">
 					<span class="selected">docs</span>
@@ -431,6 +431,7 @@
 						<li><a href="BatchedMesh.html">BatchedMesh</a></li>
 						<li><a href="Bone.html">Bone</a></li>
 						<li><a href="ClippingGroup.html">ClippingGroup</a></li>
+						<li><a href="Decal.html">Decal</a></li>
 						<li><a href="Group.html">Group</a></li>
 						<li><a href="InstancedMesh.html">InstancedMesh</a></li>
 						<li><a href="LOD.html">LOD</a></li>
@@ -751,6 +752,9 @@
 					<h3>Materials</h3>
 					<ul>
 						<li><a href="LDrawConditionalLineMaterial.html">LDrawConditionalLineMaterial</a></li>
+						<li><a href="VolumetricFireMaterial.html">VolumetricFireMaterial</a></li>
+						<li><a href="VolumetricParticlesMaterial.html">VolumetricParticlesMaterial</a></li>
+						<li><a href="VolumetricSmokeMaterial.html">VolumetricSmokeMaterial</a></li>
 						<li><a href="WoodNodeMaterial.html">WoodNodeMaterial</a></li>
 					</ul>
 					<h3>Math</h3>
@@ -810,6 +814,7 @@
 						<li><a href="Sky.html">Sky</a></li>
 						<li><a href="SkyMesh.html">SkyMesh</a></li>
 						<li><a href="SkyNode.html">SkyNode</a></li>
+						<li><a href="VolumetricParticles.html">VolumetricParticles</a></li>
 						<li><a href="Water.html">Water</a></li>
 						<li><a href="WaterMesh.html">WaterMesh</a></li>
 					</ul>
@@ -951,6 +956,7 @@
 						<li><a href="TileShadowNode.html">TileShadowNode</a></li>
 						<li><a href="TileShadowNodeHelper.html">TileShadowNodeHelper</a></li>
 						<li><a href="TransitionNode.html">TransitionNode</a></li>
+						<li><a href="VolumetricParticlesPassNode.html">VolumetricParticlesPassNode</a></li>
 						<li><a href="WebGLNodesHandler.html">WebGLNodesHandler</a></li>
 						<li><a href="module-Bayer.html">Bayer</a></li>
 						<li><a href="module-GroundedSkybox.html">GroundedSkybox</a></li>
@@ -958,6 +964,7 @@
 						<li><a href="module-Raymarching.html">Raymarching</a></li>
 						<li><a href="module-SoftParticles.html">SoftParticles</a></li>
 						<li><a href="module-VoronoiNoise.html">VoronoiNoise</a></li>
+						<li><a href="module-parallaxOcclusionMapping.html">parallaxOcclusionMapping</a></li>
 					</ul>
 					<h3>Textures</h3>
 					<ul>
@@ -1050,6 +1057,7 @@
 						<li><a href="TSL.html#atanh">atanh</a></li>
 						<li><a href="TSL.html#atomicAdd">atomicAdd</a></li>
 						<li><a href="TSL.html#atomicAnd">atomicAnd</a></li>
+						<li><a href="TSL.html#atomicCompareExchangeWeak">atomicCompareExchangeWeak</a></li>
 						<li><a href="TSL.html#atomicExchange">atomicExchange</a></li>
 						<li><a href="TSL.html#atomicFunc">atomicFunc</a></li>
 						<li><a href="TSL.html#atomicLoad">atomicLoad</a></li>
@@ -1262,7 +1270,6 @@
 						<li><a href="TSL.html#isolate">isolate</a></li>
 						<li><a href="TSL.html#js">js</a></li>
 						<li><a href="TSL.html#karisTemporalBlend">karisTemporalBlend</a></li>
-						<li><a href="TSL.html#label">label</a></li>
 						<li><a href="TSL.html#length">length</a></li>
 						<li><a href="TSL.html#lengthSq">lengthSq</a></li>
 						<li><a href="TSL.html#lensDirt">lensDirt</a></li>
@@ -1586,6 +1593,7 @@
 						<li><a href="TSL.html#textureSize">textureSize</a></li>
 						<li><a href="TSL.html#textureStore">textureStore</a></li>
 						<li><a href="TSL.html#thickness">thickness</a></li>
+						<li><a href="TSL.html#tileableNoise">tileableNoise</a></li>
 						<li><a href="TSL.html#time">time</a></li>
 						<li><a href="TSL.html#toneMapping">toneMapping</a></li>
 						<li><a href="TSL.html#toneMappingExposure">toneMappingExposure</a></li>
@@ -1631,6 +1639,7 @@
 						<li><a href="TSL.html#vertexIndex">vertexIndex</a></li>
 						<li><a href="TSL.html#vertexStage">vertexStage</a></li>
 						<li><a href="TSL.html#vibrance">vibrance</a></li>
+						<li><a href="TSL.html#viewDepth">viewDepth</a></li>
 						<li><a href="TSL.html#viewZToLogarithmicDepth">viewZToLogarithmicDepth</a></li>
 						<li><a href="TSL.html#viewZToOrthographicDepth">viewZToOrthographicDepth</a></li>
 						<li><a href="TSL.html#viewZToPerspectiveDepth">viewZToPerspectiveDepth</a></li>
@@ -1650,6 +1659,7 @@
 						<li><a href="TSL.html#vignette">vignette</a></li>
 						<li><a href="TSL.html#vogelDisk">vogelDisk</a></li>
 						<li><a href="TSL.html#vogelDiskSample">vogelDiskSample</a></li>
+						<li><a href="TSL.html#volumetricParticlesPass">volumetricParticlesPass</a></li>
 						<li><a href="TSL.html#vxgi">vxgi</a></li>
 						<li><a href="TSL.html#wgsl">wgsl</a></li>
 						<li><a href="TSL.html#workgroupArray">workgroupArray</a></li>
@@ -1902,13 +1912,17 @@
 						<li><a href="global.html#addParapet">addParapet</a></li>
 						<li><a href="global.html#addSpandrelBands">addSpandrelBands</a></li>
 						<li><a href="global.html#addStorefront">addStorefront</a></li>
+						<li><a href="global.html#allocatePoints">allocatePoints</a></li>
 						<li><a href="global.html#applyIndirectCoverage">applyIndirectCoverage</a></li>
+						<li><a href="global.html#arePointsLate">arePointsLate</a></li>
+						<li><a href="global.html#assertNoFights">assertNoFights</a></li>
 						<li><a href="global.html#bakeGroups">bakeGroups</a></li>
 						<li><a href="global.html#batchColor">batchColor</a></li>
 						<li><a href="global.html#batchIndirectIndex">batchIndirectIndex</a></li>
 						<li><a href="global.html#bilinearHistoryTap">bilinearHistoryTap</a></li>
 						<li><a href="global.html#bindAnalyticNoise">bindAnalyticNoise</a></li>
 						<li><a href="global.html#bindHierarchicalHashedWeyl">bindHierarchicalHashedWeyl</a></li>
+						<li><a href="global.html#blackbody">blackbody</a></li>
 						<li><a href="global.html#buildData3DTexture">buildData3DTexture</a></li>
 						<li><a href="global.html#buildFaces">buildFaces</a></li>
 						<li><a href="global.html#buildFootprint">buildFootprint</a></li>
@@ -1916,7 +1930,11 @@
 						<li><a href="global.html#buildingColorNode">buildingColorNode</a></li>
 						<li><a href="global.html#buildingPalette">buildingPalette</a></li>
 						<li><a href="global.html#canReferenceInstanceData">canReferenceInstanceData</a></li>
+						<li><a href="global.html#captureMatrices">captureMatrices</a></li>
 						<li><a href="global.html#ceilPowerOfTwo">ceilPowerOfTwo</a></li>
+						<li><a href="global.html#clip">clip</a></li>
+						<li><a href="global.html#collectMovers">collectMovers</a></li>
+						<li><a href="global.html#collectReceivers">collectReceivers</a></li>
 						<li><a href="global.html#collectSceneTriangles">collectSceneTriangles</a></li>
 						<li><a href="global.html#computeSceneBounds">computeSceneBounds</a></li>
 						<li><a href="global.html#computeSolidVoxels">computeSolidVoxels</a></li>
@@ -1968,6 +1986,8 @@
 						<li><a href="global.html#getIndirectSpecularNode">getIndirectSpecularNode</a></li>
 						<li><a href="global.html#getIndirectTexture">getIndirectTexture</a></li>
 						<li><a href="global.html#getKeyframeOrder">getKeyframeOrder</a></li>
+						<li><a href="global.html#getLocalBox">getLocalBox</a></li>
+						<li><a href="global.html#getMatrixNode">getMatrixNode</a></li>
 						<li><a href="global.html#getMembersLayout">getMembersLayout</a></li>
 						<li><a href="global.html#getMorph">getMorph</a></li>
 						<li><a href="global.html#getNodeDefNames">getNodeDefNames</a></li>
@@ -1981,6 +2001,7 @@
 						<li><a href="global.html#getPreviousMorphTexture">getPreviousMorphTexture</a></li>
 						<li><a href="global.html#getSkinnedNormalAndTangent">getSkinnedNormalAndTangent</a></li>
 						<li><a href="global.html#getSkinnedPosition">getSkinnedPosition</a></li>
+						<li><a href="global.html#getSource">getSource</a></li>
 						<li><a href="global.html#getSpecularDominantFactor">getSpecularDominantFactor</a></li>
 						<li><a href="global.html#getStrideLength">getStrideLength</a></li>
 						<li><a href="global.html#getUniforms">getUniforms</a></li>
@@ -1989,21 +2010,33 @@
 						<li><a href="global.html#hasTangents">hasTangents</a></li>
 						<li><a href="global.html#hierarchicalHashedWeyl">hierarchicalHashedWeyl</a></li>
 						<li><a href="global.html#instanceColor">instanceColor</a></li>
+						<li><a href="global.html#intersectBox">intersectBox</a></li>
 						<li><a href="global.html#intersectVolume">intersectVolume</a></li>
 						<li><a href="global.html#inverseLerp">inverseLerp</a></li>
+						<li><a href="global.html#isBoxLate">isBoxLate</a></li>
+						<li><a href="global.html#isInDistance">isInDistance</a></li>
+						<li><a href="global.html#isInShadowMap">isInShadowMap</a></li>
+						<li><a href="global.html#isLateAt">isLateAt</a></li>
+						<li><a href="global.html#isLateOn">isLateOn</a></li>
 						<li><a href="global.html#isOITCapable">isOITCapable</a></li>
+						<li><a href="global.html#isObjectLate">isObjectLate</a></li>
 						<li><a href="global.html#isPowerOfTwo">isPowerOfTwo</a></li>
+						<li><a href="global.html#isShadeLate">isShadeLate</a></li>
 						<li><a href="global.html#isTypedArray">isTypedArray</a></li>
+						<li><a href="global.html#isVisible">isVisible</a></li>
 						<li><a href="global.html#lerp">lerp</a></li>
 						<li><a href="global.html#makeClipAdditive">makeClipAdditive</a></li>
 						<li><a href="global.html#mapLinear">mapLinear</a></li>
+						<li><a href="global.html#measureReceiver">measureReceiver</a></li>
 						<li><a href="global.html#morphBase">morphBase</a></li>
 						<li><a href="global.html#morphColorSum">morphColorSum</a></li>
 						<li><a href="global.html#onPreviousInstanceDispose">onPreviousInstanceDispose</a></li>
 						<li><a href="global.html#onPreviousMatrixDispose">onPreviousMatrixDispose</a></li>
 						<li><a href="global.html#outgoingLight">outgoingLight</a></li>
+						<li><a href="global.html#phaseHG">phaseHG</a></li>
 						<li><a href="global.html#pickBuildingColor">pickBuildingColor</a></li>
 						<li><a href="global.html#pingpong">pingpong</a></li>
+						<li><a href="global.html#project">project</a></li>
 						<li><a href="global.html#rSequence">rSequence</a></li>
 						<li><a href="global.html#radToDeg">radToDeg</a></li>
 						<li><a href="global.html#randFloat">randFloat</a></li>
@@ -2666,7 +2699,7 @@
 			}
 
 			document.body.replaceChild( iframe, oldIframe );
-			document.title = subtitle + 'three.js docs';
+			document.title = subtitle + 'Truce docs';
 
 		}
 

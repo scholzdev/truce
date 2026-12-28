@@ -8,16 +8,16 @@ Note that this class can only be used with [WebGPURenderer](WebGPURenderer.html)
 
 References:
 
-*   [Flat mirror for three.js](https://github.com/Slayvin)
+*   [Flat mirror for Truce](https://github.com/Slayvin)
 *   [An implementation of water shader based on the flat mirror](https://home.adelphi.edu/~stemkoski/)
 *   [Water shader explanations in WebGL](http://29a.ch/slides/2012/webglwater/)
 
 ## Import
 
-WaterMesh is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+WaterMesh is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { WaterMesh } from 'three/addons/objects/WaterMesh.js';
+import { WaterMesh } from 'truce/addons/objects/WaterMesh.js';
 ```
 
 ## Constructor
@@ -168,4 +168,4 @@ Default is `false`.
 
 ## Source
 
-[examples/jsm/objects/WaterMesh.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/WaterMesh.js)
+[examples/jsm/objects/WaterMesh.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/WaterMesh.js)

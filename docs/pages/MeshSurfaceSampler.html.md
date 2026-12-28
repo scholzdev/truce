@@ -15,9 +15,9 @@ References:
 const sampler = new MeshSurfaceSampler( surfaceMesh )
 	.setWeightAttribute( 'color' )
 	.build();
-const mesh = new THREE.InstancedMesh( sampleGeometry, sampleMaterial, 100 );
-const position = new THREE.Vector3();
-const matrix = new THREE.Matrix4();
+const mesh = new TRUCE.InstancedMesh( sampleGeometry, sampleMaterial, 100 );
+const position = new TRUCE.Vector3();
+const matrix = new TRUCE.Matrix4();
 // Sample randomly from the surface, creating an instance of the sample geometry at each sample point.
 for ( let i = 0; i < 100; i ++ ) {
 	sampler.sample( position );
@@ -29,10 +29,10 @@ scene.add( mesh );
 
 ## Import
 
-MeshSurfaceSampler is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+MeshSurfaceSampler is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
+import { MeshSurfaceSampler } from 'truce/addons/math/MeshSurfaceSampler.js';
 ```
 
 ## Constructor
@@ -99,4 +99,4 @@ The attribute name.
 
 ## Source
 
-[examples/jsm/math/MeshSurfaceSampler.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/math/MeshSurfaceSampler.js)
+[examples/jsm/math/MeshSurfaceSampler.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/math/MeshSurfaceSampler.js)

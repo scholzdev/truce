@@ -7,9 +7,9 @@ A helper object to visualize an instance of [Box3](Box3.html).
 ## Code Example
 
 ```js
-const box = new THREE.Box3();
-box.setFromCenterAndSize( new THREE.Vector3( 1, 1, 1 ), new THREE.Vector3( 2, 1, 3 ) );
-const helper = new THREE.Box3Helper( box, 0xffff00 );
+const box = new TRUCE.Box3();
+box.setFromCenterAndSize( new TRUCE.Vector3( 1, 1, 1 ), new TRUCE.Vector3( 2, 1, 3 ) );
+const helper = new TRUCE.Box3Helper( box, 0xffff00 );
 scene.add( helper )
 ```
 
@@ -45,4 +45,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[src/helpers/Box3Helper.js](https://github.com/mrdoob/three.js/blob/master/src/helpers/Box3Helper.js)
+[src/helpers/Box3Helper.js](https://github.com/scholzdev/truce/blob/main/src/helpers/Box3Helper.js)

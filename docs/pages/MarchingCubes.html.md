@@ -8,10 +8,10 @@ Based on: [http://webglsamples.org/blob/blob.html](http://webglsamples.org/blob/
 
 ## Import
 
-MarchingCubes is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+MarchingCubes is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
+import { MarchingCubes } from 'truce/addons/objects/MarchingCubes.js';
 ```
 
 ## Constructor
@@ -204,4 +204,4 @@ Updates the effect.
 
 ## Source
 
-[examples/jsm/objects/MarchingCubes.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/MarchingCubes.js)
+[examples/jsm/objects/MarchingCubes.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/MarchingCubes.js)

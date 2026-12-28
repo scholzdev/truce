@@ -152,4 +152,4 @@ The renderer to associate with this inspector.
 
 ## Source
 
-[src/renderers/common/InspectorBase.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/InspectorBase.js)
+[src/renderers/common/InspectorBase.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/InspectorBase.js)

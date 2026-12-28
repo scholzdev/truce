@@ -7,9 +7,9 @@ Class representing triangular polygon mesh based objects.
 ## Code Example
 
 ```js
-const geometry = new THREE.BoxGeometry( 1, 1, 1 );
-const material = new THREE.MeshBasicMaterial( { color: 0xffff00 } );
-const mesh = new THREE.Mesh( geometry, material );
+const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00 } );
+const mesh = new TRUCE.Mesh( geometry, material );
 scene.add( mesh );
 ```
 
@@ -129,4 +129,4 @@ Sets the values of [Mesh#morphTargetDictionary](Mesh.html#morphTargetDictionary)
 
 ## Source
 
-[src/objects/Mesh.js](https://github.com/mrdoob/three.js/blob/master/src/objects/Mesh.js)
+[src/objects/Mesh.js](https://github.com/scholzdev/truce/blob/main/src/objects/Mesh.js)

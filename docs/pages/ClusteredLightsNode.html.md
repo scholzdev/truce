@@ -6,10 +6,10 @@ A custom version of `LightsNode` implementing Forward+ clustered shading: the vi
 
 ## Import
 
-ClusteredLightsNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ClusteredLightsNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { clusteredLights } from 'three/addons/tsl/lighting/ClusteredLightsNode.js';
+import { clusteredLights } from 'truce/addons/tsl/lighting/ClusteredLightsNode.js';
 ```
 
 ## Constructor
@@ -140,4 +140,4 @@ Fits the cluster grid to the framebuffer of the render that is about to start. C
 
 ## Source
 
-[examples/jsm/tsl/lighting/ClusteredLightsNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/lighting/ClusteredLightsNode.js)
+[examples/jsm/tsl/lighting/ClusteredLightsNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/lighting/ClusteredLightsNode.js)

@@ -14,10 +14,10 @@ scene.add( helper );
 
 ## Import
 
-AnimationPathHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+AnimationPathHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { AnimationPathHelper } from 'three/addons/helpers/AnimationPathHelper.js';
+import { AnimationPathHelper } from 'truce/addons/helpers/AnimationPathHelper.js';
 ```
 
 ## Constructor
@@ -144,4 +144,4 @@ Force matrix update.
 
 ## Source
 
-[examples/jsm/helpers/AnimationPathHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/helpers/AnimationPathHelper.js)
+[examples/jsm/helpers/AnimationPathHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/helpers/AnimationPathHelper.js)

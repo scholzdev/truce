@@ -25,10 +25,10 @@ renderer.drawingPipeline.setImpostor( tree, atlas );
 
 ## Import
 
-ImpostorAtlas is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ImpostorAtlas is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ImpostorAtlas } from 'three/addons/utils/ImpostorAtlas.js';
+import { ImpostorAtlas } from 'truce/addons/utils/ImpostorAtlas.js';
 ```
 
 ## Constructor
@@ -193,4 +193,4 @@ The row of views.
 
 ## Source
 
-[examples/jsm/utils/ImpostorAtlas.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/utils/ImpostorAtlas.js)
+[examples/jsm/utils/ImpostorAtlas.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/utils/ImpostorAtlas.js)

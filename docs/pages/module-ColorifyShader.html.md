@@ -2,10 +2,10 @@
 
 ## Import
 
-ColorifyShader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ColorifyShader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ColorifyShader } from 'three/addons/shaders/ColorifyShader.js';
+import { ColorifyShader } from 'truce/addons/shaders/ColorifyShader.js';
 ```
 
 ## Properties
@@ -16,4 +16,4 @@ Colorify shader.
 
 ## Source
 
-[examples/jsm/shaders/ColorifyShader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/shaders/ColorifyShader.js)
+[examples/jsm/shaders/ColorifyShader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/shaders/ColorifyShader.js)

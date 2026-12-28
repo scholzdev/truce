@@ -6,10 +6,10 @@ The base 3D object that is supported by [CSS3DRenderer](CSS3DRenderer.html).
 
 ## Import
 
-CSS3DObject is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+CSS3DObject is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
+import { CSS3DObject } from 'truce/addons/renderers/CSS3DRenderer.js';
 ```
 
 ## Constructor
@@ -36,4 +36,4 @@ Default is `true`.
 
 ## Source
 
-[examples/jsm/renderers/CSS3DRenderer.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/renderers/CSS3DRenderer.js)
+[examples/jsm/renderers/CSS3DRenderer.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/renderers/CSS3DRenderer.js)

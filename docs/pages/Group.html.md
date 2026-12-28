@@ -9,7 +9,7 @@ This is almost identical to an [Object3D](Object3D.html). Its purpose is to make
 ```js
 // Create a group and add the two cubes.
 // These cubes can now be rotated / scaled etc as a group.
-const group = new THREE.Group();
+const group = new TRUCE.Group();
 group.add( meshA );
 group.add( meshB );
 scene.add( group );
@@ -29,4 +29,4 @@ Default is `true`.
 
 ## Source
 
-[src/objects/Group.js](https://github.com/mrdoob/three.js/blob/master/src/objects/Group.js)
+[src/objects/Group.js](https://github.com/scholzdev/truce/blob/main/src/objects/Group.js)

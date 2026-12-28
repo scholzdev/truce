@@ -9,7 +9,7 @@ Reference: [Practical Real-Time Strategies for Accurate Indirect Occlusion](http
 ## Code Example
 
 ```js
-const renderPipeline = new THREE.RenderPipeline( renderer );
+const renderPipeline = new TRUCE.RenderPipeline( renderer );
 // pre-pass for normals and depth
 const prePass = pass( scene, camera );
 prePass.transparent = false;
@@ -30,10 +30,10 @@ renderPipeline.outputNode = scenePass;
 
 ## Import
 
-GTAONode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+GTAONode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ao } from 'three/addons/tsl/display/GTAONode.js';
+import { ao } from 'truce/addons/tsl/display/GTAONode.js';
 ```
 
 ## Constructor
@@ -160,4 +160,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/GTAONode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/GTAONode.js)
+[examples/jsm/tsl/display/GTAONode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/GTAONode.js)

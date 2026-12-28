@@ -116,4 +116,4 @@ The array camera whose sub-cameras define the frustums.
 
 ## Source
 
-[src/math/FrustumArray.js](https://github.com/mrdoob/three.js/blob/master/src/math/FrustumArray.js)
+[src/math/FrustumArray.js](https://github.com/scholzdev/truce/blob/main/src/math/FrustumArray.js)

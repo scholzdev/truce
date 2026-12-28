@@ -170,4 +170,4 @@ A mesh which `morphTargetInfluences` property containing the morph target weight
 
 ## Source
 
-[src/objects/InstancedMesh.js](https://github.com/mrdoob/three.js/blob/master/src/objects/InstancedMesh.js)
+[src/objects/InstancedMesh.js](https://github.com/scholzdev/truce/blob/main/src/objects/InstancedMesh.js)

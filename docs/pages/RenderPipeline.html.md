@@ -84,4 +84,4 @@ When `RenderPipeline` is used to apply rendering pipeline and post processing ef
 
 ## Source
 
-[src/renderers/common/RenderPipeline.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/RenderPipeline.js)
+[src/renderers/common/RenderPipeline.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/RenderPipeline.js)

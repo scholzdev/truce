@@ -16,10 +16,10 @@ scene.add( cubeShadow );
 
 ## Import
 
-ShadowMesh is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ShadowMesh is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ShadowMesh } from 'three/addons/objects/ShadowMesh.js';
+import { ShadowMesh } from 'truce/addons/objects/ShadowMesh.js';
 ```
 
 ## Constructor
@@ -76,4 +76,4 @@ The light position.
 
 ## Source
 
-[examples/jsm/objects/ShadowMesh.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/ShadowMesh.js)
+[examples/jsm/objects/ShadowMesh.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/ShadowMesh.js)

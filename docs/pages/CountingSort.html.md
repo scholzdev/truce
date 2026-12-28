@@ -19,10 +19,10 @@ sort.compute( renderer );
 
 ## Import
 
-CountingSort is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+CountingSort is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { CountingSort } from 'three/addons/gpgpu/CountingSort.js';
+import { CountingSort } from 'truce/addons/gpgpu/CountingSort.js';
 ```
 
 ## Constructor
@@ -131,4 +131,4 @@ A parameterless function returning a `Node<uint>` in `[0, binCount)`.
 
 ## Source
 
-[examples/jsm/gpgpu/CountingSort.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/gpgpu/CountingSort.js)
+[examples/jsm/gpgpu/CountingSort.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/gpgpu/CountingSort.js)

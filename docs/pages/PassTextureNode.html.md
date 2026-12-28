@@ -38,4 +38,4 @@ Returns `false` because pass textures are sampled directly in render target UVs.
 
 ## Source
 
-[src/nodes/display/PassNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/display/PassNode.js)
+[src/nodes/display/PassNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/display/PassNode.js)

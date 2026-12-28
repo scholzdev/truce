@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>parallaxOcclusionMapping - Truce Docs</title>
+	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+	<script src="../scripts/highlight.min.js"></script>
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
+	<link type="text/css" rel="stylesheet" href="../styles/page.css">
+</head>
+<body>
+	<h1 translate="no">parallaxOcclusionMapping</h1>
+		<section>
+			<header>
+			</header>
+			<article>
+				<h2 class="subsection-title">Import</h2>
+				<p><span translate="no">parallaxOcclusionMapping</span> is an addon, and must be imported explicitly, see <a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Installation#Addons</a>.</p>
+				<pre><code class="language-js">import { parallaxOcclusionMapping } from 'truce/addons/tsl/utils/parallaxOcclusionMapping.js';</code></pre>
+				<div class="container-overview">
+				</div>
+				<h2 class="subsection-title">Static Methods</h2>
+					<h3 class="name name-method" id=".parallaxOcclusionMapping" translate="no">.<a href="#.parallaxOcclusionMapping">parallaxOcclusionMapping</a><span class="signature">( heightMap : <span class="param-type"><a href="TextureNode.html">TextureNode</a></span>, uv : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec2></span>, scale : <span class="param-type"><a href="Node.html">Node</a>.&lt;float> | <a href="Node.html">Node</a>.&lt;vec2></span>, options : <span class="param-type">Object</span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Marches the view ray through a height map in tangent space. White is at
+the mesh surface and black is recessed by the full scale. The result
+contains the displaced UV in xy and the normalized recess depth in z.
+The mesh silhouette and fragment depth are unchanged unless the caller
+provides additional geometry or a depth node.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">heightMap</strong>
+									</td>
+									<td class="description last">
+										<p>Height texture, sampled in the red channel.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">uv</strong>
+									</td>
+									<td class="description last">
+										<p>Surface texture coordinates.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">scale</strong>
+									</td>
+									<td class="description last">
+										<p>Maximum recess in UV units.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">options</strong>
+									</td>
+									<td class="description last">
+										<p>The options.</p>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">layers</strong>
+									</td>
+									<td class="description last">
+										<p>Maximum number of layers at grazing angles.</p>
+										<p>Default is <code>int(32)</code>.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">binaryRefine</strong>
+									</td>
+									<td class="description last">
+										<p>Whether to refine the hit with a binary search. Interpolating instead saves five samples but is less smooth on steep slopes.</p>
+										<p>Default is <code>true</code>.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Displaced UV and normalized depth.</dt>
+						</dl>
+					</div>
+				<h2 class="subsection-title">Source</h2>
+				<p>
+					<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/utils/parallaxOcclusionMapping.js" translate="no" target="_blank" rel="noopener">examples/jsm/tsl/utils/parallaxOcclusionMapping.js</a>
+				</p>
+			</article>
+		</section>
+<script src="../scripts/linenumber.js"></script>
+<script src="../scripts/page.js"></script>
+</body>
+</html>

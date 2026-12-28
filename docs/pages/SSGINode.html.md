@@ -30,10 +30,10 @@ The GI's brightness depends on the sampling parameters. A higher `stepCount` giv
 
 ## Import
 
-SSGINode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SSGINode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ssgi } from 'three/addons/tsl/display/SSGINode.js';
+import { ssgi } from 'truce/addons/tsl/display/SSGINode.js';
 ```
 
 ## Constructor
@@ -208,4 +208,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/SSGINode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/SSGINode.js)
+[examples/jsm/tsl/display/SSGINode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/SSGINode.js)

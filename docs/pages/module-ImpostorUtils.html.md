@@ -2,10 +2,10 @@
 
 ## Import
 
-ImpostorUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ImpostorUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { impostorBlendDither, impostorBlendLinear } from 'three/addons/tsl/utils/ImpostorUtils.js';
+import { impostorBlendDither, impostorBlendLinear } from 'truce/addons/tsl/utils/ImpostorUtils.js';
 ```
 
 ## Static Methods
@@ -64,4 +64,4 @@ The blend of the two views nearest to the azimuth of the camera.
 
 ## Source
 
-[examples/jsm/tsl/utils/ImpostorUtils.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/utils/ImpostorUtils.js)
+[examples/jsm/tsl/utils/ImpostorUtils.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/utils/ImpostorUtils.js)

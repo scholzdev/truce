@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>EnvironmentNode - Three.js Docs</title>
+	<title>EnvironmentNode - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -48,9 +48,34 @@ is defined by an equirectangular or cube texture.
 						<p>Default is <code>null</code>.</p>
 					</div>
 				</div>
+				<h2 class="subsection-title">Methods</h2>
+					<h3 class="name name-method" id="updateReference" translate="no">.<a href="#updateReference">updateReference</a><span class="signature">( frame : <span class="param-type"><a href="NodeFrame.html">NodeFrame</a></span> )</span><span class="type-signature"> : <a href="Material.html">Material</a> | <a href="EnvironmentNode.html">EnvironmentNode</a></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>The PMREM only depends on the material if the environment does.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">frame</strong>
+									</td>
+									<td class="description last">
+										<p>The current node frame.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-overrides"><strong>Overrides:</strong> <a href="LightingNode.html#updateReference">LightingNode#updateReference</a></dt>
+						</dl>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The object the update belongs to.</dt>
+						</dl>
+					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/nodes/lighting/EnvironmentNode.js" translate="no" target="_blank" rel="noopener">src/nodes/lighting/EnvironmentNode.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/nodes/lighting/EnvironmentNode.js" translate="no" target="_blank" rel="noopener">src/nodes/lighting/EnvironmentNode.js</a>
 				</p>
 			</article>
 		</section>

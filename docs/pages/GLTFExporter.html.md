@@ -8,10 +8,12 @@ GLTFExporter supports the [glTF 2.0 extensions](https://github.com/KhronosGroup/
 
 *   KHR\_lights\_punctual
 *   KHR\_materials\_clearcoat
+*   KHR\_materials\_diffuse\_roughness
 *   KHR\_materials\_dispersion
 *   KHR\_materials\_emissive\_strength
 *   KHR\_materials\_ior
 *   KHR\_materials\_iridescence
+*   KHR\_materials\_retroreflection
 *   KHR\_materials\_specular
 *   KHR\_materials\_sheen
 *   KHR\_materials\_transmission
@@ -36,10 +38,10 @@ const data = await exporter.parseAsync( scene, options );
 
 ## Import
 
-GLTFExporter is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+GLTFExporter is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { GLTFExporter } from 'truce/addons/exporters/GLTFExporter.js';
 ```
 
 ## Constructor
@@ -197,4 +199,4 @@ Default is `null`.
 
 ## Source
 
-[examples/jsm/exporters/GLTFExporter.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/exporters/GLTFExporter.js)
+[examples/jsm/exporters/GLTFExporter.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/exporters/GLTFExporter.js)

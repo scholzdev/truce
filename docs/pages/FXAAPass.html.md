@@ -13,10 +13,10 @@ composer.addPass( fxaaPass );
 
 ## Import
 
-FXAAPass is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+FXAAPass is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { FXAAPass } from 'three/addons/postprocessing/FXAAPass.js';
+import { FXAAPass } from 'truce/addons/postprocessing/FXAAPass.js';
 ```
 
 ## Constructor
@@ -43,4 +43,4 @@ The height to set.
 
 ## Source
 
-[examples/jsm/postprocessing/FXAAPass.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/postprocessing/FXAAPass.js)
+[examples/jsm/postprocessing/FXAAPass.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/postprocessing/FXAAPass.js)

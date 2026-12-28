@@ -11,10 +11,10 @@ geometry = modifier.modify( geometry, Math.PI * 0.4 );
 
 ## Import
 
-EdgeSplitModifier is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+EdgeSplitModifier is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { EdgeSplitModifier } from 'three/addons/modifiers/EdgeSplitModifier.js';
+import { EdgeSplitModifier } from 'truce/addons/modifiers/EdgeSplitModifier.js';
 ```
 
 ## Constructor
@@ -45,4 +45,4 @@ Default is `true`.
 
 ## Source
 
-[examples/jsm/modifiers/EdgeSplitModifier.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/modifiers/EdgeSplitModifier.js)
+[examples/jsm/modifiers/EdgeSplitModifier.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/modifiers/EdgeSplitModifier.js)

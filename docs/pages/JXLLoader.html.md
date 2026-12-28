@@ -8,15 +8,15 @@ Loads HDR JPEG XL images using the browser's native decoder. Produces half-float
 
 ```js
 const texture = await new JXLLoader().loadAsync( 'image.jxl' );
-const material = new THREE.MeshStandardMaterial( { emissive: 0xffffff, emissiveMap: texture } );
+const material = new TRUCE.MeshStandardMaterial( { emissive: 0xffffff, emissiveMap: texture } );
 ```
 
 ## Import
 
-JXLLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+JXLLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { JXLLoader } from 'three/addons/loaders/JXLLoader.js';
+import { JXLLoader } from 'truce/addons/loaders/JXLLoader.js';
 ```
 
 ## Constructor
@@ -79,4 +79,4 @@ JPEG XL bytes.
 
 ## Source
 
-[examples/jsm/loaders/JXLLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/JXLLoader.js)
+[examples/jsm/loaders/JXLLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/JXLLoader.js)

@@ -112,4 +112,4 @@ The current node builder.
 
 ## Source
 
-[src/nodes/code/FunctionNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/code/FunctionNode.js)
+[src/nodes/code/FunctionNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/code/FunctionNode.js)

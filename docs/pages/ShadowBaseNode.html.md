@@ -34,6 +34,12 @@ Default is `true`.
 
 The shadow casting light.
 
+### .motion : ShadowMotion
+
+Remembers where the objects were when the shadow map was drawn. Only exists if the shadow map is not drawn every frame, see [LightShadow#autoUpdate](LightShadow.html#autoUpdate).
+
+Default is `null`.
+
 ### .shadow : LightShadow
 
 The light shadow which defines the properties light's shadow.
@@ -48,9 +54,21 @@ Default is `'render'`.
 
 ## Methods
 
+### .dispose()
+
+Frees the internal resources of this shadow node.
+
+**Overrides:** [Node#dispose](Node.html#dispose)
+
 ### .disposeShadowMaterial()
 
 Disposes the shadow material for the shadow casting light source.
+
+### .getMotion() : ShadowMotion
+
+Returns the object that remembers where the objects were when the shadow map was drawn.
+
+**Returns:** The shadow motion, `null` if the shadow map has always been drawn every frame.
 
 ### .getShadowMaterial() : NodeMaterial
 
@@ -59,6 +77,12 @@ Retrieves or creates a shadow material for the shadow casting light source.
 This method checks if a shadow material already exists for the provided light in the internal library. If not, it creates a new `NodeMaterial` configured for shadow rendering and stores it for future use.
 
 **Returns:** The shadow material associated with the given light.
+
+### .getShadowNormal() : Node.<vec3>
+
+Returns the normal for [LightShadow#normalBias](LightShadow.html#normalBias), turned the way the object was when the shadow map was drawn.
+
+**Returns:** The normal in world space.
 
 ### .getShadowRenderObjectFunction( renderer : Renderer, shadow : LightShadow ) : function
 
@@ -114,4 +138,4 @@ A reference to the current node frame.
 
 ## Source
 
-[src/nodes/lighting/ShadowBaseNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/lighting/ShadowBaseNode.js)
+[src/nodes/lighting/ShadowBaseNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/lighting/ShadowBaseNode.js)

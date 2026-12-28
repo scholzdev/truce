@@ -282,4 +282,4 @@ The current node builder.
 
 ## Source
 
-[src/nodes/functions/PhysicalLightingModel.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/functions/PhysicalLightingModel.js)
+[src/nodes/functions/PhysicalLightingModel.js](https://github.com/scholzdev/truce/blob/main/src/nodes/functions/PhysicalLightingModel.js)

@@ -18,10 +18,10 @@ const json = pdb.json;
 
 ## Import
 
-PDBLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+PDBLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { PDBLoader } from 'three/addons/loaders/PDBLoader.js';
+import { PDBLoader } from 'truce/addons/loaders/PDBLoader.js';
 ```
 
 ## Constructor
@@ -72,4 +72,4 @@ The raw PDB data as a string.
 
 ## Source
 
-[examples/jsm/loaders/PDBLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/PDBLoader.js)
+[examples/jsm/loaders/PDBLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/PDBLoader.js)

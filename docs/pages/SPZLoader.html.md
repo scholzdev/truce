@@ -16,10 +16,10 @@ scene.add( new GaussianSplat( data ) );
 
 ## Import
 
-SPZLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SPZLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { SPZLoader } from 'three/addons/loaders/SPZLoader.js';
+import { SPZLoader } from 'truce/addons/loaders/SPZLoader.js';
 ```
 
 ## Constructor
@@ -102,4 +102,4 @@ The initialized ZSTD decoder.
 
 ## Source
 
-[examples/jsm/loaders/SPZLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/SPZLoader.js)
+[examples/jsm/loaders/SPZLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/SPZLoader.js)

@@ -9,17 +9,17 @@ Creates a visual aid for rect area lights.
 ## Code Example
 
 ```js
-const light = new THREE.RectAreaLight( 0xffffbb, 1.0, 5, 5 );
+const light = new TRUCE.RectAreaLight( 0xffffbb, 1.0, 5, 5 );
 const helper = new RectAreaLightHelper( light );
 light.add( helper );
 ```
 
 ## Import
 
-RectAreaLightHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+RectAreaLightHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { RectAreaLightHelper } from 'three/addons/helpers/RectAreaLightHelper.js';
+import { RectAreaLightHelper } from 'truce/addons/helpers/RectAreaLightHelper.js';
 ```
 
 ## Constructor
@@ -56,4 +56,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[examples/jsm/helpers/RectAreaLightHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/helpers/RectAreaLightHelper.js)
+[examples/jsm/helpers/RectAreaLightHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/helpers/RectAreaLightHelper.js)

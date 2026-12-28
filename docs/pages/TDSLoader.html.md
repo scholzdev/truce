@@ -17,10 +17,10 @@ scene.add( object );
 
 ## Import
 
-TDSLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TDSLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { TDSLoader } from 'three/addons/loaders/TDSLoader.js';
+import { TDSLoader } from 'truce/addons/loaders/TDSLoader.js';
 ```
 
 ## Constructor
@@ -83,4 +83,4 @@ The asset path.
 
 ## Source
 
-[examples/jsm/loaders/TDSLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/TDSLoader.js)
+[examples/jsm/loaders/TDSLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/TDSLoader.js)

@@ -9,13 +9,13 @@ This material can be used in two ways:
 *   By rendering point primitives with [Points](Points.html). Since WebGPU only supports point primitives with a pixel size of `1`, it's not possible to define a size.
 
 ```js
-const pointCloud = new THREE.Points( geometry, new THREE.PointsNodeMaterial() );
+const pointCloud = new TRUCE.Points( geometry, new TRUCE.PointsNodeMaterial() );
 ```
 
 *   By rendering instanced quads with [Sprite](Sprite.html). In this case, size is honored, see [PointsNodeMaterial#sizeNode](PointsNodeMaterial.html#sizeNode). Set [Sprite#count](Sprite.html#count) to the number of points.
 
 ```js
-const instancedPoints = new THREE.Sprite( new THREE.PointsNodeMaterial( { positionNode: instancedBufferAttribute( positionAttribute ) } ) );
+const instancedPoints = new TRUCE.Sprite( new TRUCE.PointsNodeMaterial( { positionNode: instancedBufferAttribute( positionAttribute ) } ) );
 instancedPoints.count = positionAttribute.count;
 ```
 
@@ -55,4 +55,4 @@ Default is `null`.
 
 ## Source
 
-[src/materials/nodes/PointsNodeMaterial.js](https://github.com/mrdoob/three.js/blob/master/src/materials/nodes/PointsNodeMaterial.js)
+[src/materials/nodes/PointsNodeMaterial.js](https://github.com/scholzdev/truce/blob/main/src/materials/nodes/PointsNodeMaterial.js)

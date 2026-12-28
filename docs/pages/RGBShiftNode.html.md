@@ -6,10 +6,10 @@ Post processing node for shifting/splitting RGB color channels. The effect separ
 
 ## Import
 
-RGBShiftNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+RGBShiftNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { rgbShift } from 'three/addons/tsl/display/RGBShiftNode.js';
+import { rgbShift } from 'truce/addons/tsl/display/RGBShiftNode.js';
 ```
 
 ## Constructor
@@ -62,4 +62,4 @@ The current node builder.
 
 ## Source
 
-[examples/jsm/tsl/display/RGBShiftNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/RGBShiftNode.js)
+[examples/jsm/tsl/display/RGBShiftNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/RGBShiftNode.js)

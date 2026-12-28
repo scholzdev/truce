@@ -8,17 +8,17 @@ A special type of box geometry with rounded corners and edges.
 
 ```js
 const geometry = new RoundedBoxGeometry();
-const material = new THREE.MeshStandardMaterial( { color: 0x00ff00 } );
-const cube = new THREE.Mesh( geometry, material );
+const material = new TRUCE.MeshStandardMaterial( { color: 0x00ff00 } );
+const cube = new TRUCE.Mesh( geometry, material );
 scene.add( cube );
 ```
 
 ## Import
 
-RoundedBoxGeometry is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+RoundedBoxGeometry is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoundedBoxGeometry } from 'truce/addons/geometries/RoundedBoxGeometry.js';
 ```
 
 ## Constructor
@@ -79,4 +79,4 @@ A JSON object representing the serialized geometry.
 
 ## Source
 
-[examples/jsm/geometries/RoundedBoxGeometry.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/geometries/RoundedBoxGeometry.js)
+[examples/jsm/geometries/RoundedBoxGeometry.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/geometries/RoundedBoxGeometry.js)

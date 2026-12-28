@@ -13,10 +13,10 @@ geometry = await modifier.modify( geometry, count );
 
 ## Import
 
-SimplifyModifier is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SimplifyModifier is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { SimplifyModifier } from 'three/addons/modifiers/SimplifyModifier.js';
+import { SimplifyModifier } from 'truce/addons/modifiers/SimplifyModifier.js';
 ```
 
 ## Constructor
@@ -41,4 +41,4 @@ The approximate number of vertices to remove.
 
 ## Source
 
-[examples/jsm/modifiers/SimplifyModifier.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/modifiers/SimplifyModifier.js)
+[examples/jsm/modifiers/SimplifyModifier.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/modifiers/SimplifyModifier.js)

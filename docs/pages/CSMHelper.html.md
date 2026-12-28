@@ -6,10 +6,10 @@ A helper for visualizing the cascades of a CSM instance.
 
 ## Import
 
-CSMHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+CSMHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { CSMHelper } from 'three/addons/csm/CSMHelper.js';
+import { CSMHelper } from 'truce/addons/csm/CSMHelper.js';
 ```
 
 ## Constructor
@@ -64,4 +64,4 @@ This method must be called if one of the `display*` properties is changed at run
 
 ## Source
 
-[examples/jsm/csm/CSMHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/csm/CSMHelper.js)
+[examples/jsm/csm/CSMHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/csm/CSMHelper.js)

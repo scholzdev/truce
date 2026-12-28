@@ -7,9 +7,9 @@ A geometry class for representing a plane.
 ## Code Example
 
 ```js
-const geometry = new THREE.PlaneGeometry( 1, 1 );
-const material = new THREE.MeshBasicMaterial( { color: 0xffff00, side: THREE.DoubleSide } );
-const plane = new THREE.Mesh( geometry, material );
+const geometry = new TRUCE.PlaneGeometry( 1, 1 );
+const material = new TRUCE.MeshBasicMaterial( { color: 0xffff00, side: TRUCE.DoubleSide } );
+const plane = new TRUCE.Mesh( geometry, material );
 scene.add( plane );
 ```
 
@@ -63,4 +63,4 @@ A JSON object representing the serialized geometry.
 
 ## Source
 
-[src/geometries/PlaneGeometry.js](https://github.com/mrdoob/three.js/blob/master/src/geometries/PlaneGeometry.js)
+[src/geometries/PlaneGeometry.js](https://github.com/scholzdev/truce/blob/main/src/geometries/PlaneGeometry.js)

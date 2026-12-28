@@ -8,10 +8,10 @@ The two cascade cameras are fitted by [SunLightShadow](SunLightShadow.html) and 
 
 ## Import
 
-SunShadowNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SunShadowNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { sunShadow } from 'three/addons/lights/SunShadowNode.js';
+import { sunShadow } from 'truce/addons/lights/SunShadowNode.js';
 ```
 
 ## Constructor
@@ -80,4 +80,4 @@ A reference to the current renderer.
 
 ## Source
 
-[examples/jsm/lights/SunShadowNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lights/SunShadowNode.js)
+[examples/jsm/lights/SunShadowNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lights/SunShadowNode.js)

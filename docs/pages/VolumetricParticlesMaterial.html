@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>VolumetricParticlesMaterial - Truce Docs</title>
+	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+	<script src="../scripts/highlight.min.js"></script>
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
+	<link type="text/css" rel="stylesheet" href="../styles/page.css">
+</head>
+<body>
+		<p class="inheritance" translate="no"><a href="EventDispatcher.html">EventDispatcher</a> → <a href="Material.html">Material</a> → <a href="NodeMaterial.html">NodeMaterial</a> → </p>
+	<h1 translate="no">VolumetricParticlesMaterial</h1>
+		<section>
+			<header>
+				<div class="class-description"><p>The motion and the look of <a href="VolumetricParticles.html">VolumetricParticles</a>.</p>
+<p>All nodes that depend on the particles are a <code>Fn()</code> whose parameter is an object with the inputs.</p>
+<p><code>emitNode</code> and <code>updateNode</code> define how the particles are born and how they move.</p>
+<p><code>positionNode</code>, <code>radiusNode</code>, <code>densityNode</code> and <code>valueNode</code> define a single particle. They are called with the
+<code>position</code>, <code>velocity</code>, <code>age</code> (normalized), <code>life</code> (in seconds), <code>data</code> and <code>seed</code> (a constant random value) of the particle.</p>
+<p><code>colorNode</code>, <code>emissiveNode</code> and <code>shapeNode</code> define the volume that is made of all particles. They are called
+with the <code>position</code> in world space, the <code>density</code> of the volume and the <code>value</code> of the particles there:</p>
+<p>A node like <code>color()</code> can be used directly if it does not depend on the inputs.</p>
+<p>If <code>lights</code> is set to <code>false</code>, the volume is not lit, casts no shadow and is only visible because of its emission.</p>
+<p>All properties can be set in the constructor. If a node changes after the particles were rendered for the first time,
+<code>needsUpdate</code> must be set to <code>true</code>.</p></div>
+				<h2>Code Example</h2>
+				<div translate="no"><pre><code class="language-js">const material = new VolumetricParticlesMaterial( { density: 2 } );
+material.radiusNode = Fn( ( { age } ) => age.mul( 0.5 ).add( 0.1 ) );
+material.colorNode = color( 0x8844ff );
+material.emissiveNode = Fn( ( { value } ) => mix( color( 0x2200ff ), color( 0xff44aa ), value ) );
+</code></pre></div>
+			</header>
+			<article>
+				<h2 class="subsection-title">Import</h2>
+				<p><span translate="no">VolumetricParticlesMaterial</span> is an addon, and must be imported explicitly, see <a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Installation#Addons</a>.</p>
+				<pre><code class="language-js">import { VolumetricParticlesMaterial } from 'truce/addons/materials/VolumetricParticlesMaterial.js';</code></pre>
+				<div class="container-overview">
+					<h2>Constructor</h2>
+					<h3 class="name name-method" id="VolumetricParticlesMaterial" translate="no">new <a href="#VolumetricParticlesMaterial">VolumetricParticlesMaterial</a><span class="signature">( parameters : <span class="param-type">Object</span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Constructs a new volumetric particles material.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">parameters</strong>
+									</td>
+									<td class="description last">
+										<p>The configuration parameter.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<h2 class="subsection-title">Properties</h2>
+				<div class="member">
+					<h3 class="name" id="anisotropy" translate="no">.<a href="#anisotropy">anisotropy</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The scattering direction, from backward (<code>-1</code>) to forward (<code>1</code>).</p>
+						<p>Default is <code>0.8</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="color" translate="no">.<a href="#color">color</a><span class="type-signature"> : <a href="Color.html">Color</a></span> </h3>
+					<div class="description">
+						<p>The albedo of the volume.</p>
+						<p>Default is <code>(1,1,1)</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="colorNode" translate="no">.<a href="#colorNode">colorNode</a><span class="type-signature"> : <a href="FunctionNode.html">FunctionNode</a>.&lt;vec3> | <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
+					<div class="description">
+						<p>Replaces the albedo.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+						<dl class="details">
+							<dt class="tag-overrides"><strong>Overrides:</strong> <a href="NodeMaterial.html#colorNode">NodeMaterial#colorNode</a></dt>
+						</dl>
+				</div>
+				<div class="member">
+					<h3 class="name" id="density" translate="no">.<a href="#density">density</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The density of the volume, higher values make it opaque.</p>
+						<p>Default is <code>1</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="densityNode" translate="no">.<a href="#densityNode">densityNode</a><span class="type-signature"> : <a href="FunctionNode.html">FunctionNode</a>.&lt;float> | <a href="Node.html">Node</a>.&lt;float></span> </h3>
+					<div class="description">
+						<p>The density of a particle per world unit, which is multiplied by <code>density</code>.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="detail" translate="no">.<a href="#detail">detail</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The amount of detail, from smooth (<code>0</code>) to fully detailed (<code>1</code>).</p>
+						<p>Default is <code>0.75</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="detailScale" translate="no">.<a href="#detailScale">detailScale</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The frequency of the detail. Higher values create smaller features.</p>
+						<p>Default is <code>1</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="emissiveNode" translate="no">.<a href="#emissiveNode">emissiveNode</a><span class="type-signature"> : <a href="FunctionNode.html">FunctionNode</a>.&lt;vec3> | <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
+					<div class="description">
+						<p>The light emitted by the volume.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="emitNode" translate="no">.<a href="#emitNode">emitNode</a><span class="type-signature"> : <a href="FunctionNode.html">FunctionNode</a></span> </h3>
+					<div class="description">
+						<p>Initializes a particle. The function is called with the variables to assign, <code>position</code> and <code>velocity</code> (both in the
+local space of the object), <code>life</code> in seconds and <code>data</code>, a <code>vec4</code> for any custom state, as well as <code>random()</code>, which
+returns a new random value in the range <code>[0, 1)</code> for every call.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="isVolumetricParticlesMaterial" translate="no">.<a href="#isVolumetricParticlesMaterial">isVolumetricParticlesMaterial</a><span class="type-signature"> : boolean</span> <span class="type-signature">(readonly) </span></h3>
+					<div class="description">
+						<p>This flag can be used for type testing.</p>
+						<p>Default is <code>true</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="lights" translate="no">.<a href="#lights">lights</a><span class="type-signature"> : boolean</span> </h3>
+					<div class="description">
+						<p>Whether the volume is lit. If set to <code>false</code>, it casts no shadow and is only visible because of its emission.</p>
+						<p>Default is <code>true</code>.</p>
+					</div>
+						<dl class="details">
+							<dt class="tag-overrides"><strong>Overrides:</strong> <a href="NodeMaterial.html#lights">NodeMaterial#lights</a></dt>
+						</dl>
+				</div>
+				<div class="member">
+					<h3 class="name" id="positionNode" translate="no">.<a href="#positionNode">positionNode</a><span class="type-signature"> : <a href="FunctionNode.html">FunctionNode</a>.&lt;vec3> | <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
+					<div class="description">
+						<p>The position of a particle in world space. It moves the particle where it is rendered and does not change its motion,
+by default it is the position of the simulation. The result must be inside of the <code>bounds</code> of the particles.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+						<dl class="details">
+							<dt class="tag-overrides"><strong>Overrides:</strong> <a href="NodeMaterial.html#positionNode">NodeMaterial#positionNode</a></dt>
+						</dl>
+				</div>
+				<div class="member">
+					<h3 class="name" id="radiusNode" translate="no">.<a href="#radiusNode">radiusNode</a><span class="type-signature"> : <a href="FunctionNode.html">FunctionNode</a>.&lt;float> | <a href="Node.html">Node</a>.&lt;float></span> </h3>
+					<div class="description">
+						<p>The world space radius of a particle.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="shadowIntensity" translate="no">.<a href="#shadowIntensity">shadowIntensity</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The amount of light absorbed on its way through the volume.</p>
+						<p>Default is <code>1</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="shapeNode" translate="no">.<a href="#shapeNode">shapeNode</a><span class="type-signature"> : <a href="FunctionNode.html">FunctionNode</a>.&lt;float> | <a href="Node.html">Node</a>.&lt;float></span> </h3>
+					<div class="description">
+						<p>Shapes the volume, the density is multiplied by the result.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="stretch" translate="no">.<a href="#stretch">stretch</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>How much a particle is stretched along its motion, relative to its speed. <code>needsUpdate</code> must be
+set to <code>true</code> if it changes from or to <code>0</code>.</p>
+						<p>Default is <code>0</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="updateNode" translate="no">.<a href="#updateNode">updateNode</a><span class="type-signature"> : <a href="FunctionNode.html">FunctionNode</a></span> </h3>
+					<div class="description">
+						<p>Updates a living particle. The function is called with the variables <code>position</code> and <code>velocity</code> (both in world space) and
+<code>data</code>, as well as the read-only values <code>age</code> (normalized), <code>life</code>, <code>delta</code> (both in seconds) and <code>origin</code>, the world
+position of the object. The velocity is added to the position afterwards.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="valueNode" translate="no">.<a href="#valueNode">valueNode</a><span class="type-signature"> : <a href="FunctionNode.html">FunctionNode</a>.&lt;float> | <a href="Node.html">Node</a>.&lt;float></span> </h3>
+					<div class="description">
+						<p>A value of a particle in the range <code>[0, 1]</code> that can be used for the look of the volume, like the heat of a
+flame. By default, it is the age.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+				</div>
+				<h2 class="subsection-title">Methods</h2>
+					<h3 class="name name-method" id="setupColor" translate="no">.<a href="#setupColor">setupColor</a><span class="signature">( inputs : <span class="param-type">Object</span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the albedo.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">inputs</strong>
+									</td>
+									<td class="description last">
+										<p>The position, density and value of the volume.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The albedo.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="setupDensity" translate="no">.<a href="#setupDensity">setupDensity</a><span class="signature">( particle : <span class="param-type">Object</span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the density of a particle.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">particle</strong>
+									</td>
+									<td class="description last">
+										<p>The nodes of the particle.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The density.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="setupDetailPosition" translate="no">.<a href="#setupDetailPosition">setupDetailPosition</a><span class="signature">( inputs : <span class="param-type">Object</span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the position where the detail of the volume is sampled, by default the position in world space. It can be
+overwritten to turn the detail along with the particles.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">inputs</strong>
+									</td>
+									<td class="description last">
+										<p>The position, density and value of the volume.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The position.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="setupDirectLight" translate="no">.<a href="#setupDirectLight">setupDirectLight</a><span class="signature">( inputs : <span class="param-type">Object</span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the light of the scene that is scattered towards the camera. It is called for every light.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">inputs</strong>
+									</td>
+									<td class="description last">
+										<p>The inputs.</p>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">position</strong>
+									</td>
+									<td class="description last">
+										<p>The position in world space.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">rayDirection</strong>
+									</td>
+									<td class="description last">
+										<p>The normalized view direction.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">normal</strong>
+									</td>
+									<td class="description last">
+										<p>The normal of the volume in world space.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">density</strong>
+									</td>
+									<td class="description last">
+										<p>The optical depth of the volume around the position.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">ridge</strong>
+									</td>
+									<td class="description last">
+										<p>The difference of optical depth caused by small details.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">lightDepth</strong>
+									</td>
+									<td class="description last">
+										<p>The optical depth of the volume in front of the light, including <code>shadowIntensity</code>.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">lightDirection</strong>
+									</td>
+									<td class="description last">
+										<p>The normalized direction towards the light in world space.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">lightColor</strong>
+									</td>
+									<td class="description last">
+										<p>The color of the light that arrives at the position, without the shadow of the volume.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">light</strong>
+									</td>
+									<td class="description last">
+										<p>The light, or <code>null</code> if the node represents several lights.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The scattered light.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="setupEmission" translate="no">.<a href="#setupEmission">setupEmission</a><span class="signature">( inputs : <span class="param-type">Object</span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the emitted light.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">inputs</strong>
+									</td>
+									<td class="description last">
+										<p>The position, density and value of the volume.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The emitted light.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="setupEmit" translate="no">.<a href="#setupEmit">setupEmit</a><span class="signature">( particle : <span class="param-type">Object</span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the birth of a particle by assigning its variables.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">particle</strong>
+									</td>
+									<td class="description last">
+										<p>The variables of the particle and <code>random()</code>.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<h3 class="name name-method" id="setupParticlePosition" translate="no">.<a href="#setupParticlePosition">setupParticlePosition</a><span class="signature">( particle : <span class="param-type">Object</span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the position where a particle is rendered.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">particle</strong>
+									</td>
+									<td class="description last">
+										<p>The nodes of the particle.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The position in world space.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="setupPoint" translate="no">.<a href="#setupPoint">setupPoint</a><span class="signature">( inputs : <span class="param-type">Object</span> )</span><span class="type-signature"> : Object</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the density inside of a particle. It is called in the fragment stage of the points that are added
+up in the slices.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">inputs</strong>
+									</td>
+									<td class="description last">
+										<p>The inputs.</p>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">corner</strong>
+									</td>
+									<td class="description last">
+										<p>The position inside of the particle, the unit circle is its outline.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">radius</strong>
+									</td>
+									<td class="description last">
+										<p>The radius.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">age</strong>
+									</td>
+									<td class="description last">
+										<p>The normalized age.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">seed</strong>
+									</td>
+									<td class="description last">
+										<p>Random values.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">stretch</strong>
+									</td>
+									<td class="description last">
+										<p>The stretch of the particle.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The density, an optional factor
+for the value of the particle, as well as the height and the noise that define the depth of the pixel.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="setupRadius" translate="no">.<a href="#setupRadius">setupRadius</a><span class="signature">( particle : <span class="param-type">Object</span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the radius of a particle.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">particle</strong>
+									</td>
+									<td class="description last">
+										<p>The nodes of the particle.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The radius.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="setupShape" translate="no">.<a href="#setupShape">setupShape</a><span class="signature">( inputs : <span class="param-type">Object</span> )</span><span class="type-signature"> : Object</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the shape of the volume that is made of all particles.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">inputs</strong>
+									</td>
+									<td class="description last">
+										<p>The inputs.</p>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">position</strong>
+									</td>
+									<td class="description last">
+										<p>The position in world space.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">density</strong>
+									</td>
+									<td class="description last">
+										<p>The density.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">value</strong>
+									</td>
+									<td class="description last">
+										<p>The value of the particles.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The factor for the density, the
+value for the color and the emission, the optical depth of small details and a function that returns an offset for the normal.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="setupUpdate" translate="no">.<a href="#setupUpdate">setupUpdate</a><span class="signature">( particle : <span class="param-type">Object</span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the motion of a living particle by assigning its variables.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">particle</strong>
+									</td>
+									<td class="description last">
+										<p>The variables of the particle, the time step and the origin.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<h3 class="name name-method" id="setupValue" translate="no">.<a href="#setupValue">setupValue</a><span class="signature">( particle : <span class="param-type">Object</span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Setups the value of a particle.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">particle</strong>
+									</td>
+									<td class="description last">
+										<p>The nodes of the particle.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The value.</dt>
+						</dl>
+					</div>
+				<h2 class="subsection-title">Source</h2>
+				<p>
+					<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/materials/VolumetricParticlesMaterial.js" translate="no" target="_blank" rel="noopener">examples/jsm/materials/VolumetricParticlesMaterial.js</a>
+				</p>
+			</article>
+		</section>
+<script src="../scripts/linenumber.js"></script>
+<script src="../scripts/page.js"></script>
+</body>
+</html>

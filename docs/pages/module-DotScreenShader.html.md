@@ -2,10 +2,10 @@
 
 ## Import
 
-DotScreenShader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+DotScreenShader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { DotScreenShader } from 'three/addons/shaders/DotScreenShader.js';
+import { DotScreenShader } from 'truce/addons/shaders/DotScreenShader.js';
 ```
 
 ## Properties
@@ -16,4 +16,4 @@ Dot screen shader based on [glfx.js sepia shader](https://github.com/evanw/glfx.
 
 ## Source
 
-[examples/jsm/shaders/DotScreenShader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/shaders/DotScreenShader.js)
+[examples/jsm/shaders/DotScreenShader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/shaders/DotScreenShader.js)

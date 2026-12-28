@@ -76,4 +76,4 @@ Returns a default uv node which is in context of 3D textures a three-dimensional
 
 ## Source
 
-[src/nodes/accessors/StorageTexture3DNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/accessors/StorageTexture3DNode.js)
+[src/nodes/accessors/StorageTexture3DNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/accessors/StorageTexture3DNode.js)

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>GTAONode - Three.js Docs</title>
+	<title>GTAONode - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
 				<div class="class-description"><p>Post processing node for applying Ground Truth Ambient Occlusion (GTAO) to a scene.</p>
 <p>Reference: <a href="https://www.activision.com/cdn/research/Practical_Real_Time_Strategies_for_Accurate_Indirect_Occlusion_NEW%20VERSION_COLOR.pdf" target="_blank" rel="noopener">Practical Real-Time Strategies for Accurate Indirect Occlusion</a>.</p></div>
 				<h2>Code Example</h2>
-				<div translate="no"><pre><code class="language-js">const renderPipeline = new THREE.RenderPipeline( renderer );
+				<div translate="no"><pre><code class="language-js">const renderPipeline = new TRUCE.RenderPipeline( renderer );
 // pre-pass for normals and depth
 const prePass = pass( scene, camera );
 prePass.transparent = false;
@@ -37,8 +37,8 @@ renderPipeline.outputNode = scenePass;
 			</header>
 			<article>
 				<h2 class="subsection-title">Import</h2>
-				<p><span translate="no">GTAONode</span> is an addon, and must be imported explicitly, see <a href="https://threejs.org/manual/#installation#addons" target="_blank" rel="noopener">Installation#Addons</a>.</p>
-				<pre><code class="language-js">import { ao } from 'three/addons/tsl/display/GTAONode.js';</code></pre>
+				<p><span translate="no">GTAONode</span> is an addon, and must be imported explicitly, see <a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Installation#Addons</a>.</p>
+				<pre><code class="language-js">import { ao } from 'truce/addons/tsl/display/GTAONode.js';</code></pre>
 				<div class="container-overview">
 					<h2>Constructor</h2>
 					<h3 class="name name-method" id="GTAONode" translate="no">new <a href="#GTAONode">GTAONode</a><span class="signature">( depthNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, normalNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec3></span>, camera : <span class="param-type"><a href="Camera.html">Camera</a></span> )</span> </h3>
@@ -256,7 +256,7 @@ when the effect is no longer required.</p>
 					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/GTAONode.js" translate="no" target="_blank" rel="noopener">examples/jsm/tsl/display/GTAONode.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/GTAONode.js" translate="no" target="_blank" rel="noopener">examples/jsm/tsl/display/GTAONode.js</a>
 				</p>
 			</article>
 		</section>

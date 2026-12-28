@@ -130,7 +130,7 @@ Default is `'frame'`.
 
 ## Methods
 
-### .compileAsync( renderer : Renderer ) : Promise (async)
+### .compileAsync( renderer : Renderer, options : Renderer~CompileOptions ) : Promise (async)
 
 Precompiles the pass.
 
@@ -139,6 +139,10 @@ Note that this method must be called after the pass configuration is complete. S
 **renderer**
 
 The renderer.
+
+**options**
+
+The compile options.
 
 See:
 
@@ -160,7 +164,7 @@ Gets the current layer configuration of the pass.
 
 ### .getLinearDepthNode( name : string ) : Node
 
-Returns a linear depth node of this pass.
+Returns a linear depth node of this pass. The values are in the `[0, 1]` range (near to far).
 
 **name**
 
@@ -234,9 +238,25 @@ Default is `'output'`.
 
 **Returns:** The texture node.
 
+### .getViewDepthNode( name : string ) : Node.<float>
+
+Returns a node of this pass with the distance of the scene in metres, see [viewDepth](TSL.html#viewDepth).
+
+```js
+const fogFactor = scenePass.getViewDepthNode().smoothstep( 10, 50 );
+```
+
+**name**
+
+The output name to get the view depth node for. In most cases the default `'depth'` can be used however the parameter exists for custom depth outputs.
+
+Default is `'depth'`.
+
+**Returns:** The view depth node.
+
 ### .getViewZNode( name : string ) : Node
 
-Returns a viewZ node of this pass.
+Returns a viewZ node of this pass. The values are negative in front of the camera.
 
 **name**
 
@@ -350,4 +370,4 @@ The output name.
 
 ## Source
 
-[src/nodes/display/PassNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/display/PassNode.js)
+[src/nodes/display/PassNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/display/PassNode.js)

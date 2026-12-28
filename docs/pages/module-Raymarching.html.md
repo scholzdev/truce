@@ -2,10 +2,10 @@
 
 ## Import
 
-Raymarching is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+Raymarching is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { RaymarchingBox } from 'three/addons/tsl/utils/Raymarching.js';
+import { RaymarchingBox } from 'truce/addons/tsl/utils/Raymarching.js';
 ```
 
 ## Static Methods
@@ -29,4 +29,4 @@ The callback function to execute at each step.
 
 ## Source
 
-[examples/jsm/tsl/utils/Raymarching.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/utils/Raymarching.js)
+[examples/jsm/tsl/utils/Raymarching.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/utils/Raymarching.js)

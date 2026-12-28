@@ -6,10 +6,10 @@ This class is similar to [OrbitControls](OrbitControls.html). However, it does n
 
 ## Import
 
-TrackballControls is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TrackballControls is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
+import { TrackballControls } from 'truce/addons/controls/TrackballControls.js';
 ```
 
 ## Constructor
@@ -78,9 +78,9 @@ This object contains references to the mouse actions used by the controls.
 
 ```js
 controls.mouseButtons = {
-	LEFT: THREE.MOUSE.ROTATE,
-	MIDDLE: THREE.MOUSE.DOLLY,
-	RIGHT: THREE.MOUSE.PAN
+	LEFT: TRUCE.MOUSE.ROTATE,
+	MIDDLE: TRUCE.MOUSE.DOLLY,
+	RIGHT: TRUCE.MOUSE.PAN
 }
 ```
 
@@ -186,4 +186,4 @@ Fires when an interaction was initiated.
 
 ## Source
 
-[examples/jsm/controls/TrackballControls.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/controls/TrackballControls.js)
+[examples/jsm/controls/TrackballControls.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/controls/TrackballControls.js)

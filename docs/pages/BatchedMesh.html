@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>BatchedMesh - Three.js Docs</title>
+	<title>BatchedMesh - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -22,9 +22,9 @@ rendering performance in your application.</p>
 match its index usage and provide its attributes with the same itemSize and normalized
 values. Additional attributes are ignored.</p></div>
 				<h2>Code Example</h2>
-				<div translate="no"><pre><code class="language-js">const box = new THREE.BoxGeometry( 1, 1, 1 );
-const sphere = new THREE.SphereGeometry( 1, 12, 12 );
-const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
+				<div translate="no"><pre><code class="language-js">const box = new TRUCE.BoxGeometry( 1, 1, 1 );
+const sphere = new TRUCE.SphereGeometry( 1, 12, 12 );
+const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
 // initialize and add geometries into the batched mesh
 const batchedMesh = new BatchedMesh( 10, 5000, 10000, material );
 const boxGeometryId = batchedMesh.addGeometry( box );
@@ -752,7 +752,7 @@ Negatively scaled matrices are not supported.</p>
 					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/objects/BatchedMesh.js" translate="no" target="_blank" rel="noopener">src/objects/BatchedMesh.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/objects/BatchedMesh.js" translate="no" target="_blank" rel="noopener">src/objects/BatchedMesh.js</a>
 				</p>
 			</article>
 		</section>

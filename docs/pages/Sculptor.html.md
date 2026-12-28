@@ -20,10 +20,10 @@ sculptor.connect( renderer.domElement );
 
 ## Import
 
-Sculptor is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+Sculptor is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { Sculptor } from 'three/addons/misc/Sculptor.js';
+import { Sculptor } from 'truce/addons/misc/Sculptor.js';
 ```
 
 ## Constructor
@@ -292,4 +292,4 @@ Fires when a pointer or programmatic stroke begins.
 
 ## Source
 
-[examples/jsm/misc/Sculptor.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/misc/Sculptor.js)
+[examples/jsm/misc/Sculptor.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/misc/Sculptor.js)

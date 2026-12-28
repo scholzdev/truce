@@ -13,10 +13,10 @@ renderer.lighting = lighting;
 
 ## Import
 
-DynamicLighting is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+DynamicLighting is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { DynamicLighting } from 'three/addons/lighting/DynamicLighting.js';
+import { DynamicLighting } from 'truce/addons/lighting/DynamicLighting.js';
 ```
 
 ## Constructor
@@ -87,4 +87,4 @@ The scene.
 
 ## Source
 
-[examples/jsm/lighting/DynamicLighting.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lighting/DynamicLighting.js)
+[examples/jsm/lighting/DynamicLighting.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lighting/DynamicLighting.js)

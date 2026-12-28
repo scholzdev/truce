@@ -15,10 +15,10 @@ Note: MSAA must be disabled when TAAU is in use.
 
 ## Import
 
-TAAUNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TAAUNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { taau } from 'three/addons/tsl/display/TAAUNode.js';
+import { taau } from 'truce/addons/tsl/display/TAAUNode.js';
 ```
 
 ## Constructor
@@ -65,7 +65,7 @@ A node that represents the scene's depth.
 
 ### .depthThreshold : number
 
-When the difference between the current and previous depth goes above this threshold, the history is considered invalid.
+The normalized depth difference above which thin features are no longer locked and, when `useMotionDepthTest` is disabled, history is rejected.
 
 Default is `0.0005`.
 
@@ -94,6 +94,14 @@ The `updateBeforeType` is set to `NodeUpdateType.FRAME` since the node renders i
 Default is `'frame'`.
 
 **Overrides:** [Node#updateBeforeType](Node.html#updateBeforeType)
+
+### .useMotionDepthTest : boolean
+
+Enables motion-aware disocclusion testing. Use it when objects flicker while they move together with the camera, e.g. with a follow camera.
+
+Set before building the node and use `vec3( velocity, velocityViewZ )` as the velocity output.
+
+Default is `false`.
 
 ### .velocityNode : TextureNode
 
@@ -163,4 +171,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/TAAUNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/TAAUNode.js)
+[examples/jsm/tsl/display/TAAUNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/TAAUNode.js)

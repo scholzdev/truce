@@ -8,10 +8,10 @@ This helper can only be used with [WebGLRenderer](WebGLRenderer.html). When usin
 
 ## Import
 
-TextureHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TextureHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { TextureHelper } from 'three/addons/helpers/TextureHelper.js';
+import { TextureHelper } from 'truce/addons/helpers/TextureHelper.js';
 ```
 
 ## Constructor
@@ -58,4 +58,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[examples/jsm/helpers/TextureHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/helpers/TextureHelper.js)
+[examples/jsm/helpers/TextureHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/helpers/TextureHelper.js)

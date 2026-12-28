@@ -25,10 +25,10 @@ slice   0              : padding  (copy of sub-volume 0, data slice 0)
 
 ## Import
 
-LightProbeGridWebGL is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LightProbeGridWebGL is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LightProbeGridWebGL } from 'three/addons/lighting/LightProbeGridWebGL.js';
+import { LightProbeGridWebGL } from 'truce/addons/lighting/LightProbeGridWebGL.js';
 ```
 
 ## Constructor
@@ -203,4 +203,4 @@ Updates the world-space bounding box from the current position and size.
 
 ## Source
 
-[examples/jsm/lighting/LightProbeGridWebGL.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lighting/LightProbeGridWebGL.js)
+[examples/jsm/lighting/LightProbeGridWebGL.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lighting/LightProbeGridWebGL.js)

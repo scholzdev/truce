@@ -51,4 +51,4 @@ Returns the type of the node.
 
 ## Source
 
-[src/nodes/core/OverrideContextNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/OverrideContextNode.js)
+[src/nodes/core/OverrideContextNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/OverrideContextNode.js)

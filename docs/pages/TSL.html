@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>TSL - Three.js Docs</title>
+	<title>TSL - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -162,7 +162,7 @@ anisotropic image-based lighting.</p>
 					<div class="description">
 						<p>TSL object that represents the bitangent in view space of the current rendered object.
 In the fragment stage, it is derived from the shading normal <a href="TSL.html#normalView">normalView</a>, so it
-follows normal or bump mapping.</p>
+follows normal or bump mapping. Without a <code>tangent</code> attribute, it is <a href="TSL.html#bitangentViewFrame">bitangentViewFrame</a>.</p>
 					</div>
 				</div>
 				<div class="member">
@@ -312,6 +312,10 @@ Algorithm originally from REBLUR (NRD).</p>
 					<h3 class="name" id="depth" translate="no">.<a href="#depth">depth</a><span class="type-signature"> : <a href="ViewportDepthNode.html">ViewportDepthNode</a></span> <span class="type-signature">(constant) </span></h3>
 					<div class="description">
 						<p>TSL object that represents the depth value for the current fragment.</p>
+<p>It always goes from <code>0</code> at the near plane to <code>1</code> at the far plane. This is not the value in the depth
+buffer, which is reversed (<code>1</code> to <code>0</code>) or logarithmic, so do not compare it with a depth texture and do not
+convert it with <a href="TSL.html#linearDepth">linearDepth</a> or <a href="TSL.html#depthToViewZ">depthToViewZ</a>. Use <a href="TSL.html#viewDepth">viewDepth</a> for the distance in metres.</p>
+<p>A value that is assigned to it, or to the <code>depthNode</code> of a material, goes to the depth buffer as it is.</p>
 					</div>
 				</div>
 				<div class="member">
@@ -433,9 +437,9 @@ which is achieved by computing the matrix in JS and not in the shader.</p>
 <p>Within the vertex and fragment stages, <code>instanceIndex</code> will represent the index of the current mesh instance being evaluated by the shader.
 In these stages, use <code>instanceIndex</code> to modify a mesh based on its instance or to select per-instance data.</p>
 <pre><code class="language-js">// instanceIndex will equal the current mesh's instance index between 0-499
-const material = new THREE.MeshBasicNodeMaterial();
+const material = new TRUCE.MeshBasicNodeMaterial();
 material.positionNode = vec3( instanceIndex.mod( 10 ), instanceIndex.div( 10 ), 0 );
-const mesh = new THREE.InstancedMesh( geometry, material, 500 );
+const mesh = new TRUCE.InstancedMesh( geometry, material, 500 );
 </code></pre>
 <p>Within the compute stage, <code>instanceIndex</code> will represent the global index of a compute invocation within the 3-dimensional compute workgroup load.
 In this stage, use <code>instanceIndex</code> to modify or select data at a given index within a buffer, or derive values from the index itself.</p>
@@ -769,7 +773,8 @@ The value is composed via <code>opacity</code> * <code>alphaMap</code>.</p>
 				<div class="member">
 					<h3 class="name" id="materialRetroreflectivity" translate="no">.<a href="#materialRetroreflectivity">materialRetroreflectivity</a><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> <span class="type-signature">(constant) </span></h3>
 					<div class="description">
-						<p>TSL object that represents the retroreflective strength of the current material.</p>
+						<p>TSL object that represents the retroreflective strength of the current material.
+The value is composed via <code>retroreflectivity</code> * <code>retroreflectivityMap.r</code>.</p>
 					</div>
 				</div>
 				<div class="member">
@@ -865,7 +870,7 @@ The value is composed via <code>transmission</code> * <code>transmissionMap.r</c
 					</div>
 				</div>
 				<div class="member">
-					<h3 class="name" id="modelNormalMatrix" translate="no">.<a href="#modelNormalMatrix">modelNormalMatrix</a><span class="type-signature"> : <a href="UniformNode.html">UniformNode</a>.&lt;mat3></span> <span class="type-signature">(constant) </span></h3>
+					<h3 class="name" id="modelNormalMatrix" translate="no">.<a href="#modelNormalMatrix">modelNormalMatrix</a><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;mat3></span> <span class="type-signature">(constant) </span></h3>
 					<div class="description">
 						<p>TSL object that represents the normal matrix of the object's world matrix. It transforms
 normals from local to world space. Unlike <a href="Object3D.html#normalMatrix">Object3D#normalMatrix</a>, it does not
@@ -909,7 +914,7 @@ include the camera's view matrix.</p>
 					</div>
 				</div>
 				<div class="member">
-					<h3 class="name" id="modelWorldMatrix" translate="no">.<a href="#modelWorldMatrix">modelWorldMatrix</a><span class="type-signature"> : <a href="ModelNode.html">ModelNode</a>.&lt;mat4></span> <span class="type-signature">(constant) </span></h3>
+					<h3 class="name" id="modelWorldMatrix" translate="no">.<a href="#modelWorldMatrix">modelWorldMatrix</a><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;mat4></span> <span class="type-signature">(constant) </span></h3>
 					<div class="description">
 						<p>TSL object that represents the object's world matrix.</p>
 					</div>
@@ -1335,7 +1340,8 @@ It depends on the uniforms of <a href="TSL.html#velocity">velocity</a>, so it mu
 					<div class="description">
 						<p>TSL object that represents the linear (orthographic) depth stored in the viewport depth texture
 at the current fragment's screen position, i.e. the depth of the geometry behind the fragment.
-Use <code>linearDepth()</code> for the depth of the current fragment itself.</p>
+Use <code>linearDepth()</code> for the depth of the current fragment itself, and <code>viewDepth( viewportDepthTexture() )</code>
+for the distance in metres instead of the <code>[0, 1]</code> range.</p>
 					</div>
 				</div>
 				<div class="member">
@@ -2032,6 +2038,43 @@ and returns the value stored in the atomic variable before the operation.</p>
 							</tbody>
 						</table>
 					</div>
+					<h3 class="name name-method" id="atomicCompareExchangeWeak" translate="no">.<a href="#atomicCompareExchangeWeak">atomicCompareExchangeWeak</a><span class="signature">( pointerNode : <span class="param-type"><a href="Node.html">Node</a></span>, compareNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span>, valueNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span> )</span><span class="type-signature"> : <a href="AtomicFunctionNode.html">AtomicFunctionNode</a></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Stores a value in the atomic variable if its current value equals the compare value.</p>
+<p>Returns a struct with the members <code>oldValue</code>, the value stored before the operation, and <code>exchanged</code>,
+whether the value was stored. Read them with <code>get()</code>; the struct itself can not be stored with <code>toVar()</code>.
+The exchange may fail spuriously, so <code>exchanged</code> can be <code>false</code> even if <code>oldValue</code> equals the compare value.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">pointerNode</strong>
+									</td>
+									<td class="description last">
+										<p>An atomic variable or element of an atomic buffer.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">compareNode</strong>
+									</td>
+									<td class="description last">
+										<p>The value the atomic variable is compared with.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">valueNode</strong>
+									</td>
+									<td class="description last">
+										<p>The value that mutates the atomic variable.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
 					<h3 class="name name-method" id="atomicExchange" translate="no">.<a href="#atomicExchange">atomicExchange</a><span class="signature">( pointerNode : <span class="param-type"><a href="Node.html">Node</a></span>, valueNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span> )</span><span class="type-signature"> : <a href="AtomicFunctionNode.html">AtomicFunctionNode</a></span> </h3>
 					<div class="method">
 						<div class="description">
@@ -2059,7 +2102,7 @@ value stored in the atomic variable before the operation.</p>
 							</tbody>
 						</table>
 					</div>
-					<h3 class="name name-method" id="atomicFunc" translate="no">.<a href="#atomicFunc">atomicFunc</a><span class="signature">( method : <span class="param-type">string</span>, pointerNode : <span class="param-type"><a href="Node.html">Node</a></span>, valueNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span> )</span><span class="type-signature"> : <a href="AtomicFunctionNode.html">AtomicFunctionNode</a></span> </h3>
+					<h3 class="name name-method" id="atomicFunc" translate="no">.<a href="#atomicFunc">atomicFunc</a><span class="signature">( method : <span class="param-type">string</span>, pointerNode : <span class="param-type"><a href="Node.html">Node</a></span>, valueNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span>, compareNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span> )</span><span class="type-signature"> : <a href="AtomicFunctionNode.html">AtomicFunctionNode</a></span> </h3>
 					<div class="method">
 						<div class="description">
 							<p>TSL function for appending an atomic function call into the programmatic flow of a compute shader.</p>
@@ -2088,6 +2131,15 @@ value stored in the atomic variable before the operation.</p>
 									</td>
 									<td class="description last">
 										<p>The value that mutates the atomic variable.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">compareNode</strong>
+									</td>
+									<td class="description last">
+										<p>The value the atomic variable is compared with.</p>
+										<p>Default is <code>null</code>.</p>
 									</td>
 								</tr>
 							</tbody>
@@ -2165,7 +2217,7 @@ and returns the value stored in the atomic variable before the operation.</p>
 							</tbody>
 						</table>
 					</div>
-					<h3 class="name name-method" id="atomicNode" translate="no">.<a href="#atomicNode">atomicNode</a><span class="signature">( method : <span class="param-type">string</span>, pointerNode : <span class="param-type"><a href="Node.html">Node</a></span>, valueNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span> )</span><span class="type-signature"> : <a href="AtomicFunctionNode.html">AtomicFunctionNode</a></span> </h3>
+					<h3 class="name name-method" id="atomicNode" translate="no">.<a href="#atomicNode">atomicNode</a><span class="signature">( method : <span class="param-type">string</span>, pointerNode : <span class="param-type"><a href="Node.html">Node</a></span>, valueNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span>, compareNode : <span class="param-type"><a href="Node.html">Node</a>.&lt;(uint|int)></span> )</span><span class="type-signature"> : <a href="AtomicFunctionNode.html">AtomicFunctionNode</a></span> </h3>
 					<div class="method">
 						<div class="description">
 							<p>TSL function for creating an atomic function node.</p>
@@ -2194,6 +2246,15 @@ and returns the value stored in the atomic variable before the operation.</p>
 									</td>
 									<td class="description last">
 										<p>The value that mutates the atomic variable.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">compareNode</strong>
+									</td>
+									<td class="description last">
+										<p>The value the atomic variable is compared with.</p>
+										<p>Default is <code>null</code>.</p>
 									</td>
 								</tr>
 							</tbody>
@@ -2748,7 +2809,7 @@ The darker the color in the blend layer, the stronger the darkening and contrast
 					<h3 class="name name-method" id="blendColor" translate="no">.<a href="#blendColor">blendColor</a><span class="signature">( base : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec4></span>, blend : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec4></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec4></span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>This function blends two color based on their alpha values by replicating the behavior of <code>THREE.NormalBlending</code>.
+							<p>This function blends two color based on their alpha values by replicating the behavior of <code>TRUCE.NormalBlending</code>.
 It assumes both input colors have non-premultiplied alpha.</p>
 						</div>
 						<table class="params">
@@ -4584,8 +4645,9 @@ blur. Handy for denoising a half-resolution effect such as ambient occlusion.</p
 					<h3 class="name name-method" id="depthToViewZ" translate="no">.<a href="#depthToViewZ">depthToViewZ</a><span class="signature">( depth : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, near : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, far : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, camera : <span class="param-type"><a href="Camera.html">Camera</a></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>TSL function for converting a depth value to a viewZ value.</p>
-<p>It supports perspective and orthographic cameras and any depth buffer type.</p>
+							<p>TSL function for converting a depth value to a viewZ value, which is negative in front of the camera.</p>
+<p>It supports perspective and orthographic cameras and any depth buffer type. <a href="TSL.html#viewDepth">viewDepth</a> does the
+same without <code>near</code>, <code>far</code> and <code>camera</code>, and returns the distance in metres.</p>
 						</div>
 						<table class="params">
 							<tbody>
@@ -4594,7 +4656,7 @@ blur. Handy for denoising a half-resolution effect such as ambient occlusion.</p
 										<strong translate="no">depth</strong>
 									</td>
 									<td class="description last">
-										<p>The depth value.</p>
+										<p>The depth value as in the depth buffer.</p>
 									</td>
 								</tr>
 								<tr>
@@ -5595,7 +5657,7 @@ Reference: <a href="https://iquilezles.org/articles/functions/" target="_blank" 
 							</tbody>
 						</table>
 					</div>
-					<h3 class="name name-method" id="getNormalFromDepth" translate="no">.<a href="#getNormalFromDepth">getNormalFromDepth</a><span class="signature">( uv : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec2></span>, depthTexture : <span class="param-type"><a href="DepthTexture.html">DepthTexture</a></span>, projectionMatrixInverse : <span class="param-type"><a href="Node.html">Node</a>.&lt;mat4></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
+					<h3 class="name name-method" id="getNormalFromDepth" translate="no">.<a href="#getNormalFromDepth">getNormalFromDepth</a><span class="signature">( uv : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec2></span>, depthTexture : <span class="param-type"><a href="DepthTexture.html">DepthTexture</a></span>, projectionMatrixInverse : <span class="param-type"><a href="Node.html">Node</a>.&lt;mat4></span>, near : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, far : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec3></span> </h3>
 					<div class="method">
 						<div class="description">
 							<p>Computes a normal vector based on depth data. Can be used as a fallback when no normal render
@@ -5625,6 +5687,22 @@ target is available or if flat surface normals are required.</p>
 									</td>
 									<td class="description last">
 										<p>The camera's inverse projection matrix.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">near</strong>
+									</td>
+									<td class="description last">
+										<p>The camera's near value. Only used by logarithmic depth.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">far</strong>
+									</td>
+									<td class="description last">
+										<p>The camera's far value. Only used by logarithmic depth. Without it, <code>far / near</code> is limited to about 1e7.</p>
 									</td>
 								</tr>
 							</tbody>
@@ -6480,35 +6558,6 @@ reused by the rest of the shader, while nodes already built outside it are still
 							</tbody>
 						</table>
 					</div>
-					<h3 class="name name-method" id="label" translate="no">.<a href="#label">label</a><span class="signature">( node : <span class="param-type"><a href="Node.html">Node</a></span>, name : <span class="param-type">string</span> )</span><span class="type-signature"> : <a href="ContextNode.html">ContextNode</a></span> </h3>
-					<div class="method">
-						<div class="description">
-							<p>TSL function for defining a label context value for a given node.</p>
-						</div>
-						<table class="params">
-							<tbody>
-								<tr>
-									<td class="name">
-										<strong translate="no">node</strong>
-									</td>
-									<td class="description last">
-										<p>The node whose context should be modified.</p>
-									</td>
-								</tr>
-								<tr>
-									<td class="name">
-										<strong translate="no">name</strong>
-									</td>
-									<td class="description last">
-										<p>The name/label to set.</p>
-									</td>
-								</tr>
-							</tbody>
-						</table>
-						<dl class="details">
-							<dt class="important tag-deprecated"><strong>Deprecated:</strong> Yes</dt>
-						</dl>
-					</div>
 					<h3 class="name name-method" id="length" translate="no">.<a href="#length">length</a><span class="signature">( x : <span class="param-type"><a href="Node.html">Node</a></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
 					<div class="method">
 						<div class="description">
@@ -6886,6 +6935,8 @@ it with the given array of lights.</p>
 						<div class="description">
 							<p>TSL function for converting a depth buffer value to linear depth in the <code>[0, 1]</code> range (near to far).
 Perspective, orthographic and logarithmic depth are handled according to the camera and renderer.</p>
+<p>The camera is the one that renders the material. This is wrong for the depth of a pass in post-processing,
+use <a href="PassNode.html#getLinearDepthNode">PassNode#getLinearDepthNode</a> there. Use <a href="TSL.html#viewDepth">viewDepth</a> for the distance in metres.</p>
 						</div>
 						<table class="params">
 							<tbody>
@@ -7764,7 +7815,8 @@ based on the material's side configuration.</p>
 					<h3 class="name name-method" id="orthographicDepthToViewZ" translate="no">.<a href="#orthographicDepthToViewZ">orthographicDepthToViewZ</a><span class="signature">( depth : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, near : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, far : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>TSL function for converting an orthographic depth value to a viewZ value.</p>
+							<p>TSL function for converting an orthographic depth value to a viewZ value, which is negative in front
+of the camera. Use <a href="TSL.html#viewDepth">viewDepth</a> for the distance in metres.</p>
 						</div>
 						<table class="params">
 							<tbody>
@@ -7773,7 +7825,7 @@ based on the material's side configuration.</p>
 										<strong translate="no">depth</strong>
 									</td>
 									<td class="description last">
-										<p>The orthographic depth.</p>
+										<p>The orthographic depth as in the depth buffer, so <code>1</code> at the near plane if it is reversed.</p>
 									</td>
 								</tr>
 								<tr>
@@ -8556,7 +8608,8 @@ Reference: <a href="https://iquilezles.org/articles/functions/" target="_blank" 
 					<h3 class="name name-method" id="perspectiveDepthToViewZ" translate="no">.<a href="#perspectiveDepthToViewZ">perspectiveDepthToViewZ</a><span class="signature">( depth : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, near : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, far : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>TSL function for converting a perspective depth value to a viewZ value.</p>
+							<p>TSL function for converting a perspective depth value to a viewZ value, which is negative in front
+of the camera. Use <a href="TSL.html#viewDepth">viewDepth</a> for the distance in metres.</p>
 						</div>
 						<table class="params">
 							<tbody>
@@ -8565,7 +8618,7 @@ Reference: <a href="https://iquilezles.org/articles/functions/" target="_blank" 
 										<strong translate="no">depth</strong>
 									</td>
 									<td class="description last">
-										<p>The perspective depth.</p>
+										<p>The perspective depth as in the depth buffer, so <code>1</code> at the near plane if it is reversed. It must not be logarithmic.</p>
 									</td>
 								</tr>
 								<tr>
@@ -12498,6 +12551,28 @@ texture node and is intended for performing the store operation itself.</p>
 							</tbody>
 						</table>
 					</div>
+					<h3 class="name name-method" id="tileableNoise" translate="no">.<a href="#tileableNoise">tileableNoise</a><span class="signature">( uvw : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec3></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec4></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Samples a precomputed 3D noise that repeats with a period of <code>1</code>. RGB holds three independent fields of gradient noise and
+A holds billowy noise, all of them with several octaves.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">uvw</strong>
+									</td>
+									<td class="description last">
+										<p>The coordinates.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The noise.</dt>
+						</dl>
+					</div>
 					<h3 class="name name-method" id="toneMapping" translate="no">.<a href="#toneMapping">toneMapping</a><span class="signature">( mapping : <span class="param-type">number</span>, exposure : <span class="param-type"><a href="Node.html">Node</a>.&lt;float> | number</span>, color : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec3> | <a href="Color.html">Color</a></span> )</span><span class="type-signature"> : <a href="ToneMappingNode.html">ToneMappingNode</a>.&lt;vec3></span> </h3>
 					<div class="method">
 						<div class="description">
@@ -13057,7 +13132,7 @@ normal can be transformed directly without involving the normal matrix.</p>
 										<strong translate="no">value</strong>
 									</td>
 									<td class="description last">
-										<p>The value of this uniform or your type. Usually a JS primitive or three.js object (vector, matrix, color, texture).</p>
+										<p>The value of this uniform or your type. Usually a JS primitive or Truce object (vector, matrix, color, texture).</p>
 									</td>
 								</tr>
 								<tr>
@@ -13599,6 +13674,47 @@ compared to <a href="TSL.html#saturation">saturation</a>.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> The updated color.</dt>
 						</dl>
 					</div>
+					<h3 class="name name-method" id="viewDepth" translate="no">.<a href="#viewDepth">viewDepth</a><span class="signature">( value : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, camera : <span class="param-type"><a href="Camera.html">Camera</a></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>TSL function for the distance in metres (world units): how far something is away from the camera
+along its view direction. It is positive in front of the camera, the same value as
+<code>positionView.z.negate()</code>, for every camera and every kind of depth buffer.</p>
+<pre><code class="language-js">viewDepth(); // the surface that is drawn
+viewDepth( viewportDepthTexture() ); // the scene behind a transparent object
+scenePass.getViewDepthNode(); // the scene of a pass, for post-processing
+viewDepth( texture( renderTarget.depthTexture ), otherCamera ); // a scene that another camera has drawn
+</code></pre>
+<p>Where nothing was drawn, a depth buffer returns the <code>far</code> value of the camera. It also contains the shift of
+<a href="Object3D.html#zLayer">Object3D#zLayer</a>, which is 0.028 % of the distance per layer. In post-processing, all sub cameras
+of an array camera need the same <code>near</code> and <code>far</code>.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">value</strong>
+									</td>
+									<td class="description last">
+										<p>The depth buffer value. If <code>null</code> is provided, the distance of the current fragment is returned.</p>
+										<p>Default is <code>null</code>.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">camera</strong>
+									</td>
+									<td class="description last">
+										<p>The camera that has drawn the depth. By default, the camera of the pass if the value is the depth of a pass, otherwise the current camera.</p>
+										<p>Default is <code>null</code>.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The distance.</dt>
+						</dl>
+					</div>
 					<h3 class="name name-method" id="viewZToLogarithmicDepth" translate="no">.<a href="#viewZToLogarithmicDepth">viewZToLogarithmicDepth</a><span class="signature">( viewZ : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, near : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, far : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
 					<div class="method">
 						<div class="description">
@@ -13636,7 +13752,8 @@ compared to <a href="TSL.html#saturation">saturation</a>.</p>
 					<h3 class="name name-method" id="viewZToOrthographicDepth" translate="no">.<a href="#viewZToOrthographicDepth">viewZToOrthographicDepth</a><span class="signature">( viewZ : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, near : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, far : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>TSL function for converting a viewZ value to an orthographic depth value.</p>
+							<p>TSL function for converting a viewZ value to an orthographic depth value. It goes from <code>0</code> at the near plane
+to <code>1</code> at the far plane, a reversed depth buffer holds <a href="TSL.html#viewZToReversedOrthographicDepth">viewZToReversedOrthographicDepth</a>.</p>
 						</div>
 						<table class="params">
 							<tbody>
@@ -13670,7 +13787,8 @@ compared to <a href="TSL.html#saturation">saturation</a>.</p>
 					<h3 class="name name-method" id="viewZToPerspectiveDepth" translate="no">.<a href="#viewZToPerspectiveDepth">viewZToPerspectiveDepth</a><span class="signature">( viewZ : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, near : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span>, far : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;float></span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>TSL function for converting a viewZ value to a perspective depth value.</p>
+							<p>TSL function for converting a viewZ value to a perspective depth value. It goes from <code>0</code> at the near plane
+to <code>1</code> at the far plane, a reversed depth buffer holds <a href="TSL.html#viewZToReversedPerspectiveDepth">viewZToReversedPerspectiveDepth</a>.</p>
 <p>Note: {link https://twitter.com/gonnavis/status/1377183786949959682}.</p>
 						</div>
 						<table class="params">
@@ -13773,7 +13891,8 @@ compared to <a href="TSL.html#saturation">saturation</a>.</p>
 					<h3 class="name name-method" id="viewportDepthTexture" translate="no">.<a href="#viewportDepthTexture">viewportDepthTexture</a><span class="signature">( uvNode : <span class="param-type"><a href="Node.html">Node</a></span>, levelNode : <span class="param-type"><a href="Node.html">Node</a></span>, depthTexture : <span class="param-type"><a href="DepthTexture.html">DepthTexture</a></span> )</span><span class="type-signature"> : <a href="ViewportDepthTextureNode.html">ViewportDepthTextureNode</a></span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>TSL function for a viewport depth texture node.</p>
+							<p>TSL function for a viewport depth texture node. It returns the values of the depth buffer, which is
+reversed (<code>1</code> at the near plane) or logarithmic. Use <a href="TSL.html#viewDepth">viewDepth</a> to convert them to metres.</p>
 						</div>
 						<table class="params">
 							<tbody>
@@ -14051,6 +14170,32 @@ allows randomizing the pattern per-pixel when combined with IGN.</p>
 						<dl class="details">
 							<dt class="tag-returns"><strong>Returns:</strong> A 2D point on the unit disk.</dt>
 						</dl>
+					</div>
+					<h3 class="name name-method" id="volumetricParticlesPass" translate="no">.<a href="#volumetricParticlesPass">volumetricParticlesPass</a><span class="signature">( scene : <span class="param-type"><a href="Scene.html">Scene</a></span>, camera : <span class="param-type"><a href="Camera.html">Camera</a></span> )</span><span class="type-signature"> : <a href="VolumetricParticlesPassNode.html">VolumetricParticlesPassNode</a></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>TSL function for creating a volumetric particles pass node.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">scene</strong>
+									</td>
+									<td class="description last">
+										<p>The scene with the particles.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">camera</strong>
+									</td>
+									<td class="description last">
+										<p>The camera to render the scene with.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
 					</div>
 					<h3 class="name name-method" id="vxgi" translate="no">.<a href="#vxgi">vxgi</a><span class="signature">( depthNode : <span class="param-type"><a href="TextureNode.html">TextureNode</a></span>, normalNode : <span class="param-type"><a href="TextureNode.html">TextureNode</a></span>, scene : <span class="param-type"><a href="Scene.html">Scene</a></span>, camera : <span class="param-type"><a href="Camera.html">Camera</a></span>, resolution : <span class="param-type">number</span> )</span><span class="type-signature"> : <a href="VXGINode.html">VXGINode</a></span> </h3>
 					<div class="method">
@@ -14522,7 +14667,7 @@ complete before the barrier can be surpassed.</p>
 <span class="param-type">boolean</span>
 				</td>
 			<td class="description last">
-				<p>Whether shader errors should be checked or not.</p>
+				<p>Has no effect. A shader that does not compile always throws an error.</p>
 			</td>
 		</tr>
 		<tr>
@@ -14567,7 +14712,7 @@ complete before the barrier can be surpassed.</p>
 <span class="param-type">function</span>
 				</td>
 			<td class="description last">
-				<p>A callback function that is executed when a shader error happens. Only supported with WebGL 2 right now.</p>
+				<p>A callback function that is executed before the error of a shader is thrown. Only supported with WebGL 2 right now.</p>
 			</td>
 		</tr>
 		<tr>

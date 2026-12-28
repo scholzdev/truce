@@ -46,13 +46,13 @@ Default is `true`.
 
 ### .magFilter : number
 
-The default `magFilter` for storage textures is `THREE.LinearFilter`.
+The default `magFilter` for storage textures is `TRUCE.LinearFilter`.
 
 **Overrides:** [Texture#magFilter](Texture.html#magFilter)
 
 ### .minFilter : number
 
-The default `minFilter` for storage textures is `THREE.LinearFilter`.
+The default `minFilter` for storage textures is `TRUCE.LinearFilter`.
 
 **Overrides:** [Texture#minFilter](Texture.html#minFilter)
 
@@ -86,4 +86,4 @@ The new depth of the storage texture.
 
 ## Source
 
-[src/renderers/common/StorageArrayTexture.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/StorageArrayTexture.js)
+[src/renderers/common/StorageArrayTexture.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/StorageArrayTexture.js)

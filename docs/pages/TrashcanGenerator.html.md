@@ -15,4 +15,4 @@ scene.add( cans.build( placements ) ); // placements: Matrix4[]
 
 ## Source
 
-[examples/jsm/generators/city/TrashcanGenerator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/generators/city/TrashcanGenerator.js)
+[examples/jsm/generators/city/TrashcanGenerator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/generators/city/TrashcanGenerator.js)

@@ -40,4 +40,4 @@ The unsigned integer to be unpacked.
 
 ## Source
 
-[src/nodes/math/UnpackFloatNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/math/UnpackFloatNode.js)
+[src/nodes/math/UnpackFloatNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/math/UnpackFloatNode.js)

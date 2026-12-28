@@ -20,16 +20,16 @@ References:
 ## Code Example
 
 ```js
-const renderPipeline = new THREE.RenderPipeline( renderer );
+const renderPipeline = new TRUCE.RenderPipeline( renderer );
 renderPipeline.outputNode = oitPass( scene, camera );
 ```
 
 ## Import
 
-OITPassNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+OITPassNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { oitPass } from 'three/addons/tsl/display/OITPassNode.js';
+import { oitPass } from 'truce/addons/tsl/display/OITPassNode.js';
 ```
 
 ## Constructor
@@ -68,4 +68,4 @@ Default is `null`.
 
 ## Source
 
-[examples/jsm/tsl/display/OITPassNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/OITPassNode.js)
+[examples/jsm/tsl/display/OITPassNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/OITPassNode.js)

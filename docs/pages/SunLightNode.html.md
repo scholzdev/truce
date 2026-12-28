@@ -12,10 +12,10 @@ SunLight.registerNode( SunLightNode );
 
 ## Import
 
-SunLightNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SunLightNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { SunLightNode } from 'three/addons/lights/SunLightNode.js';
+import { SunLightNode } from 'truce/addons/lights/SunLightNode.js';
 ```
 
 ## Constructor
@@ -42,4 +42,4 @@ Overwritten to setup the cascaded shadows of sun lights.
 
 ## Source
 
-[examples/jsm/lights/SunLightNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lights/SunLightNode.js)
+[examples/jsm/lights/SunLightNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lights/SunLightNode.js)

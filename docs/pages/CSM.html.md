@@ -6,10 +6,10 @@ This module can only be used with [WebGLRenderer](WebGLRenderer.html). When usin
 
 ## Import
 
-CSM is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+CSM is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { CSM } from 'three/addons/csm/CSM.js';
+import { CSM } from 'truce/addons/csm/CSM.js';
 ```
 
 ## Constructor
@@ -241,4 +241,4 @@ Default is `200`.
 
 ## Source
 
-[examples/jsm/csm/CSM.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/csm/CSM.js)
+[examples/jsm/csm/CSM.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/csm/CSM.js)

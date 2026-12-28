@@ -2,10 +2,10 @@
 
 ## Import
 
-VoronoiNoise is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+VoronoiNoise is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { voronoi2d, voronoi3d } from 'three/addons/tsl/math/voronoiNoise.js';
+import { voronoi2d, voronoi3d } from 'truce/addons/tsl/math/voronoiNoise.js';
 ```
 
 ## Static Methods
@@ -64,4 +64,4 @@ The animation time.
 
 ## Source
 
-[examples/jsm/tsl/math/voronoiNoise.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/math/voronoiNoise.js)
+[examples/jsm/tsl/math/voronoiNoise.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/math/voronoiNoise.js)

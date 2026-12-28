@@ -4,10 +4,10 @@ This class can project a given scene in 3D space into a 2D representation used f
 
 ## Import
 
-Projector is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+Projector is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { Projector } from 'three/addons/renderers/Projector.js';
+import { Projector } from 'truce/addons/renderers/Projector.js';
 ```
 
 ## Constructor
@@ -42,4 +42,4 @@ Whether to sort elements (faces, lines and sprites) or not.
 
 ## Source
 
-[examples/jsm/renderers/Projector.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/renderers/Projector.js)
+[examples/jsm/renderers/Projector.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/renderers/Projector.js)

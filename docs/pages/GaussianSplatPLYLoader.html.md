@@ -16,10 +16,10 @@ scene.add( new GaussianSplat( geometry ) );
 
 ## Import
 
-GaussianSplatPLYLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+GaussianSplatPLYLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { GaussianSplatPLYLoader } from 'three/addons/loaders/GaussianSplatPLYLoader.js';
+import { GaussianSplatPLYLoader } from 'truce/addons/loaders/GaussianSplatPLYLoader.js';
 ```
 
 ## Constructor
@@ -72,4 +72,4 @@ The raw PLY data, as an array buffer or string.
 
 ## Source
 
-[examples/jsm/loaders/GaussianSplatPLYLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/GaussianSplatPLYLoader.js)
+[examples/jsm/loaders/GaussianSplatPLYLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/GaussianSplatPLYLoader.js)

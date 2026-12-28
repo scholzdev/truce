@@ -14,10 +14,10 @@ material.colorNode = skyNode;
 
 ## Import
 
-SkyNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SkyNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { sky } from 'three/addons/objects/SkyMesh.js';
+import { sky } from 'truce/addons/objects/SkyMesh.js';
 ```
 
 ## Constructor
@@ -116,4 +116,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[examples/jsm/objects/SkyMesh.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/SkyMesh.js)
+[examples/jsm/objects/SkyMesh.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/SkyMesh.js)

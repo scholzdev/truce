@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>Audio - Three.js Docs</title>
+	<title>Audio - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -17,12 +17,12 @@
 <p>This and related audio modules make use of the <a href="https://www.w3.org/TR/webaudio-1.1/" target="_blank" rel="noopener">Web Audio API</a>.</p></div>
 				<h2>Code Example</h2>
 				<div translate="no"><pre><code class="language-js">// create an AudioListener and add it to the camera
-const listener = new THREE.AudioListener();
+const listener = new TRUCE.AudioListener();
 camera.add( listener );
 // create a global audio source
-const sound = new THREE.Audio( listener );
+const sound = new TRUCE.Audio( listener );
 // load a sound and set it as the Audio object's buffer
-const audioLoader = new THREE.AudioLoader();
+const audioLoader = new TRUCE.AudioLoader();
 audioLoader.load( 'sounds/ambient.ogg', function( buffer ) {
 	sound.setBuffer( buffer );
 	sound.setLoop( true );
@@ -598,7 +598,7 @@ is greater than this value, and applied on the next call of <a href="Audio.html#
 					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/audio/Audio.js" translate="no" target="_blank" rel="noopener">src/audio/Audio.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/audio/Audio.js" translate="no" target="_blank" rel="noopener">src/audio/Audio.js</a>
 				</p>
 			</article>
 		</section>

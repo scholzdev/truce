@@ -1,6 +1,6 @@
 # JoltPhysics
 
-Can be used to include Jolt as a Physics engine into `three.js` apps. The API can be initialized via:
+Can be used to include Jolt as a Physics engine into `Truce` apps. The API can be initialized via:
 
 The component automatically imports Jolt from a CDN so make sure to use the component with an active Internet connection.
 
@@ -12,10 +12,10 @@ const physics = await JoltPhysics();
 
 ## Import
 
-JoltPhysics is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+JoltPhysics is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { JoltPhysics } from 'three/addons/physics/JoltPhysics.js';
+import { JoltPhysics } from 'truce/addons/physics/JoltPhysics.js';
 ```
 
 ## Methods
@@ -90,4 +90,4 @@ Default is `0`.
 
 ## Source
 
-[examples/jsm/physics/JoltPhysics.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/physics/JoltPhysics.js)
+[examples/jsm/physics/JoltPhysics.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/physics/JoltPhysics.js)

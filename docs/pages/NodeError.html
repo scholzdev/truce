@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>NodeError - Three.js Docs</title>
+	<title>NodeError - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -17,8 +17,32 @@
 			<article>
 				<div class="container-overview">
 					<h2>Constructor</h2>
-					<h3 class="name name-method" id="NodeError" translate="no">new <a href="#NodeError">NodeError</a><span class="signature">()</span> </h3>
+					<h3 class="name name-method" id="NodeError" translate="no">new <a href="#NodeError">NodeError</a><span class="signature">( message : <span class="param-type">string</span>, stackTrace : <span class="param-type"><a href="StackTrace.html">StackTrace</a></span> )</span> </h3>
 					<div class="method">
+						<div class="description">
+							<p>Constructs a new node error.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">message</strong>
+									</td>
+									<td class="description last">
+										<p>The message.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">stackTrace</strong>
+									</td>
+									<td class="description last">
+										<p>The stack trace of the code that created the node. Its location is added to the message, if it is known.</p>
+										<p>Default is <code>null</code>.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
 					</div>
 				</div>
 				<h2 class="subsection-title">Properties</h2>
@@ -36,7 +60,7 @@
 				</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/nodes/core/NodeError.js" translate="no" target="_blank" rel="noopener">src/nodes/core/NodeError.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/nodes/core/NodeError.js" translate="no" target="_blank" rel="noopener">src/nodes/core/NodeError.js</a>
 				</p>
 			</article>
 		</section>

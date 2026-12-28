@@ -18,10 +18,10 @@ const lightMapper = new LightMapper( renderer, size, rayTracedRadiosityIrradianc
 
 ## Import
 
-RayTracedRadiosity is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+RayTracedRadiosity is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { RayTracedRadiosity, rayTracedRadiosityIrradiance } from 'three/addons/lighting/RayTracedRadiosity.js';
+import { RayTracedRadiosity, rayTracedRadiosityIrradiance } from 'truce/addons/lighting/RayTracedRadiosity.js';
 ```
 
 ## Constructor
@@ -110,4 +110,4 @@ The scene.
 
 ## Source
 
-[examples/jsm/lighting/RayTracedRadiosity.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lighting/RayTracedRadiosity.js)
+[examples/jsm/lighting/RayTracedRadiosity.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lighting/RayTracedRadiosity.js)

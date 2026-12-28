@@ -28,6 +28,18 @@ Uniform node representing the decay exponent.
 
 ## Methods
 
+### .setupRange( builder : NodeBuilder ) : Node.<bool>
+
+Overwritten to skip the pixels that are further away than the distance of the light.
+
+**builder**
+
+The builder object used for setting up the light.
+
+**Overrides:** [AnalyticLightNode#setupRange](AnalyticLightNode.html#setupRange)
+
+**Returns:** Whether the light reaches the pixel.
+
 ### .setupShadowNode() : PointShadowNode
 
 Overwritten to setup point light specific shadow.
@@ -46,4 +58,4 @@ A reference to the current node frame.
 
 ## Source
 
-[src/nodes/lighting/PointLightNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/lighting/PointLightNode.js)
+[src/nodes/lighting/PointLightNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/lighting/PointLightNode.js)

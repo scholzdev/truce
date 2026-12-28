@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>StorageStructNode - Three.js Docs</title>
+	<title>StorageStructNode - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -22,7 +22,7 @@ the bound buffer. A typical use is a queue with an atomic length ahead of its el
 	length: { type: 'uint', atomic: true },
 	elements: 'array&lt;u32>'
 }, 'Queue' );
-const queue = storageStruct( new THREE.StorageBufferAttribute( new Uint32Array( count + 1 ), 1 ), Queue );
+const queue = storageStruct( new TRUCE.StorageBufferAttribute( new Uint32Array( count + 1 ), 1 ), Queue );
 </code></pre></div>
 			</header>
 			<article>
@@ -65,7 +65,7 @@ const queue = storageStruct( new THREE.StorageBufferAttribute( new Uint32Array( 
 				</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/nodes/accessors/StorageStructNode.js" translate="no" target="_blank" rel="noopener">src/nodes/accessors/StorageStructNode.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/nodes/accessors/StorageStructNode.js" translate="no" target="_blank" rel="noopener">src/nodes/accessors/StorageStructNode.js</a>
 				</p>
 			</article>
 		</section>

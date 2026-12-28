@@ -1,6 +1,6 @@
 # EffectComposer
 
-Used to implement post-processing effects in three.js. The class manages a chain of post-processing passes to produce the final visual result. Post-processing passes are executed in order of their addition/insertion. The last pass is automatically rendered to screen.
+Used to implement post-processing effects in Truce. The class manages a chain of post-processing passes to produce the final visual result. Post-processing passes are executed in order of their addition/insertion. The last pass is automatically rendered to screen.
 
 This module can only be used with [WebGLRenderer](WebGLRenderer.html). For modern post-processing and screen-space effects such as ambient occlusion ([GTAONode](GTAONode.html), [SSAONode](SSAONode.html)), use [WebGPURenderer](WebGPURenderer.html) (which automatically falls back to WebGL 2) with [RenderPipeline](RenderPipeline.html).
 
@@ -22,10 +22,10 @@ function animate() {
 
 ## Import
 
-EffectComposer is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+EffectComposer is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { EffectComposer } from 'truce/addons/postprocessing/EffectComposer.js';
 ```
 
 ## Constructor
@@ -152,4 +152,4 @@ Swaps the internal read/write buffers.
 
 ## Source
 
-[examples/jsm/postprocessing/EffectComposer.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/postprocessing/EffectComposer.js)
+[examples/jsm/postprocessing/EffectComposer.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/postprocessing/EffectComposer.js)

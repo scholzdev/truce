@@ -14,10 +14,10 @@ scene.add( result.scene.children[ 0 ] );
 
 ## Import
 
-VOXLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+VOXLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { VOXLoader } from 'three/addons/loaders/VOXLoader.js';
+import { VOXLoader } from 'truce/addons/loaders/VOXLoader.js';
 ```
 
 ## Constructor
@@ -62,4 +62,4 @@ The raw VOX data as an array buffer.
 
 ## Source
 
-[examples/jsm/loaders/VOXLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/VOXLoader.js)
+[examples/jsm/loaders/VOXLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/VOXLoader.js)

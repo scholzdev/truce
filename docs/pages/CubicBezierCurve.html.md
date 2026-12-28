@@ -7,17 +7,17 @@ A curve representing a 2D Cubic Bezier curve.
 ## Code Example
 
 ```js
-const curve = new THREE.CubicBezierCurve(
-	new THREE.Vector2( - 0, 0 ),
-	new THREE.Vector2( - 5, 15 ),
-	new THREE.Vector2( 20, 15 ),
-	new THREE.Vector2( 10, 0 )
+const curve = new TRUCE.CubicBezierCurve(
+	new TRUCE.Vector2( - 0, 0 ),
+	new TRUCE.Vector2( - 5, 15 ),
+	new TRUCE.Vector2( 20, 15 ),
+	new TRUCE.Vector2( 10, 0 )
 );
 const points = curve.getPoints( 50 );
-const geometry = new THREE.BufferGeometry().setFromPoints( points );
-const material = new THREE.LineBasicMaterial( { color: 0xff0000 } );
+const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
+const material = new TRUCE.LineBasicMaterial( { color: 0xff0000 } );
 // Create the final object to add to the scene
-const curveObject = new THREE.Line( geometry, material );
+const curveObject = new TRUCE.Line( geometry, material );
 ```
 
 ## Constructor
@@ -86,4 +86,4 @@ The optional target vector the result is written to.
 
 ## Source
 
-[src/extras/curves/CubicBezierCurve.js](https://github.com/mrdoob/three.js/blob/master/src/extras/curves/CubicBezierCurve.js)
+[src/extras/curves/CubicBezierCurve.js](https://github.com/scholzdev/truce/blob/main/src/extras/curves/CubicBezierCurve.js)

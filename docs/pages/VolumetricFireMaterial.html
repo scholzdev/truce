@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>VolumetricFireMaterial - Truce Docs</title>
+	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+	<script src="../scripts/highlight.min.js"></script>
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
+	<link type="text/css" rel="stylesheet" href="../styles/page.css">
+</head>
+<body>
+		<p class="inheritance" translate="no"><a href="EventDispatcher.html">EventDispatcher</a> → <a href="Material.html">Material</a> → <a href="NodeMaterial.html">NodeMaterial</a> → <a href="VolumetricParticlesMaterial.html">VolumetricParticlesMaterial</a> → </p>
+	<h1 translate="no">VolumetricFireMaterial</h1>
+		<section>
+			<header>
+				<div class="class-description"><p>Fire, which emits the light of a black body and is not lit. The <code>value</code> of the particles is their
+heat in the range <code>[0, 1]</code>.</p></div>
+			</header>
+			<article>
+				<h2 class="subsection-title">Import</h2>
+				<p><span translate="no">VolumetricFireMaterial</span> is an addon, and must be imported explicitly, see <a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Installation#Addons</a>.</p>
+				<pre><code class="language-js">import { VolumetricFireMaterial } from 'truce/addons/materials/VolumetricFireMaterial.js';</code></pre>
+				<div class="container-overview">
+					<h2>Constructor</h2>
+					<h3 class="name name-method" id="VolumetricFireMaterial" translate="no">new <a href="#VolumetricFireMaterial">VolumetricFireMaterial</a><span class="signature">( parameters : <span class="param-type">Object</span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Constructs a new volumetric fire material.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">parameters</strong>
+									</td>
+									<td class="description last">
+										<p>The configuration parameter.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<h2 class="subsection-title">Properties</h2>
+				<div class="member">
+					<h3 class="name" id="intensity" translate="no">.<a href="#intensity">intensity</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The radiance of the fire.</p>
+						<p>Default is <code>24</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="isVolumetricFireMaterial" translate="no">.<a href="#isVolumetricFireMaterial">isVolumetricFireMaterial</a><span class="type-signature"> : boolean</span> <span class="type-signature">(readonly) </span></h3>
+					<div class="description">
+						<p>This flag can be used for type testing.</p>
+						<p>Default is <code>true</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="lights" translate="no">.<a href="#lights">lights</a><span class="type-signature"> : boolean</span> </h3>
+					<div class="description">
+						<p>Set to <code>false</code> because fire is only visible because of its emission.</p>
+						<p>Default is <code>false</code>.</p>
+					</div>
+						<dl class="details">
+							<dt class="tag-overrides"><strong>Overrides:</strong> <a href="VolumetricParticlesMaterial.html#lights">VolumetricParticlesMaterial#lights</a></dt>
+						</dl>
+				</div>
+				<div class="member">
+					<h3 class="name" id="stretch" translate="no">.<a href="#stretch">stretch</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>How much a flame is stretched along its motion, relative to its speed.</p>
+						<p>Default is <code>0.3</code>.</p>
+					</div>
+						<dl class="details">
+							<dt class="tag-overrides"><strong>Overrides:</strong> <a href="VolumetricParticlesMaterial.html#stretch">VolumetricParticlesMaterial#stretch</a></dt>
+						</dl>
+				</div>
+				<div class="member">
+					<h3 class="name" id="temperatureMax" translate="no">.<a href="#temperatureMax">temperatureMax</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The temperature of the hottest part in kelvin.</p>
+						<p>Default is <code>1880</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="temperatureMin" translate="no">.<a href="#temperatureMin">temperatureMin</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The temperature of the coldest part in kelvin.</p>
+						<p>Default is <code>1000</code>.</p>
+					</div>
+				</div>
+				<h2 class="subsection-title">Source</h2>
+				<p>
+					<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/materials/VolumetricFireMaterial.js" translate="no" target="_blank" rel="noopener">examples/jsm/materials/VolumetricFireMaterial.js</a>
+				</p>
+			</article>
+		</section>
+<script src="../scripts/linenumber.js"></script>
+<script src="../scripts/page.js"></script>
+</body>
+</html>

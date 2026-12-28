@@ -438,4 +438,4 @@ Fires when the texture has been disposed of.
 
 ## Source
 
-[src/textures/Texture.js](https://github.com/mrdoob/three.js/blob/master/src/textures/Texture.js)
+[src/textures/Texture.js](https://github.com/scholzdev/truce/blob/main/src/textures/Texture.js)

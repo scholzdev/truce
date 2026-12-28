@@ -116,18 +116,6 @@ Default is `this.reference`.
 
 **Returns:** The value.
 
-### .label( name : string ) : ReferenceNode
-
-Sets the label for the internal uniform.
-
-**name**
-
-The label to set.
-
-**Deprecated:** Yes
-
-**Returns:** A reference to this node.
-
 ### .setGroup( group : UniformGroupNode ) : ReferenceNode
 
 Sets the uniform group for this reference node.
@@ -196,4 +184,4 @@ Retrieves the value from the referred object property and uses it to updated the
 
 ## Source
 
-[src/nodes/accessors/ReferenceNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/accessors/ReferenceNode.js)
+[src/nodes/accessors/ReferenceNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/accessors/ReferenceNode.js)

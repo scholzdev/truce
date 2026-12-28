@@ -2,7 +2,7 @@
 
 # Object3D
 
-This is the base class for most objects in three.js and provides a set of properties and methods for manipulating objects in 3D space.
+This is the base class for most objects in Truce and provides a set of properties and methods for manipulating objects in 3D space.
 
 ## Constructor
 
@@ -179,6 +179,27 @@ The UUID of the 3D object.
 When set to `true`, the 3D object gets rendered.
 
 Default is `true`.
+
+### .zLayer : number
+
+The layer of the surface: where surfaces touch, the one with the higher number is visible. `0` is the base. Use whole numbers.
+
+Surfaces at exactly the same depth need different layers, also in a 2D scene. Within a layer, the order in which they were created does not decide which one is visible.
+
+[WebGPURenderer](WebGPURenderer.html) throws if a mesh, line, point cloud or sprite has no layer. An object with `null` takes over the layer of its nearest ancestor which has one, but never the one of a [Scene](Scene.html). [WebGLRenderer](WebGLRenderer.html) ignores this property.
+
+For the depth test, each layer moves the object towards the camera by 0.00028 of its distance, or of the height of the view with an orthographic camera (there at least by 2^-21 of the range from `near` to `far`, but less close to the near plane). So an object of layer 0 in front of a surface of layer 1 disappears behind it if it is closer to the surface than 1 mm seen from 3 m, or 30 cm seen from 1 km. Shadows and materials with a `depthNode` do not change.
+
+One layer is enough for a mesh on a mesh. A line or a point has the same depth over its whole width and dips into a tilted surface, so put it about 10 layers higher.
+
+Do not confuse it with [Object3D#layers](Object3D.html#layers), which decides what a camera sees.
+
+```js
+wall.zLayer = 0;
+poster.zLayer = 1; // lies on the wall
+```
+
+Default is `null`.
 
 ## Static Properties
 
@@ -877,4 +898,4 @@ Removing 3D objects inside a listener of this event is not supported.
 
 ## Source
 
-[src/core/Object3D.js](https://github.com/mrdoob/three.js/blob/master/src/core/Object3D.js)
+[src/core/Object3D.js](https://github.com/scholzdev/truce/blob/main/src/core/Object3D.js)

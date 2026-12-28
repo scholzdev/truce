@@ -13,10 +13,10 @@ renderer.lighting = lighting; // set lighting system
 
 ## Import
 
-ClusteredLighting is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ClusteredLighting is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ClusteredLighting } from 'three/addons/lighting/ClusteredLighting.js';
+import { ClusteredLighting } from 'truce/addons/lighting/ClusteredLighting.js';
 ```
 
 ## Constructor
@@ -103,4 +103,4 @@ The scene.
 
 ## Source
 
-[examples/jsm/lighting/ClusteredLighting.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lighting/ClusteredLighting.js)
+[examples/jsm/lighting/ClusteredLighting.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lighting/ClusteredLighting.js)

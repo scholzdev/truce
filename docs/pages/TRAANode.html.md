@@ -13,10 +13,10 @@ Note: MSAA must be disabled when TRAA is in use.
 
 ## Import
 
-TRAANode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TRAANode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { traa } from 'three/addons/tsl/display/TRAANode.js';
+import { traa } from 'truce/addons/tsl/display/TRAANode.js';
 ```
 
 ## Constructor
@@ -57,7 +57,7 @@ A node that represents the scene's velocity.
 
 ### .depthThreshold : number
 
-When the difference between the current and previous depth goes above this threshold, the history is considered invalid.
+The normalized depth difference above which history is rejected when `useMotionDepthTest` is disabled.
 
 Default is `0.0005`.
 
@@ -86,6 +86,14 @@ The `updateBeforeType` is set to `NodeUpdateType.FRAME` since the node renders i
 Default is `'frame'`.
 
 **Overrides:** [Node#updateBeforeType](Node.html#updateBeforeType)
+
+### .useMotionDepthTest : boolean
+
+Enables motion-aware disocclusion testing. Use it when objects flicker while they move together with the camera, e.g. with a follow camera.
+
+Set before building the node and use `vec3( velocity, velocityViewZ )` as the velocity output.
+
+Default is `false`.
 
 ### .useSubpixelCorrection : boolean
 
@@ -161,4 +169,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/TRAANode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/TRAANode.js)
+[examples/jsm/tsl/display/TRAANode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/TRAANode.js)

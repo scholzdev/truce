@@ -8,17 +8,17 @@ This class represents a scene with a uniform color that can be used as input for
 
 ```js
 const environment = new ColorEnvironment( 0x00ff00 );
-const pmremGenerator = new THREE.PMREMGenerator( renderer );
+const pmremGenerator = new TRUCE.PMREMGenerator( renderer );
 const envMap = pmremGenerator.fromScene( environment ).texture;
 scene.environment = envMap;
 ```
 
 ## Import
 
-ColorEnvironment is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ColorEnvironment is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ColorEnvironment } from 'three/addons/environments/ColorEnvironment.js';
+import { ColorEnvironment } from 'truce/addons/environments/ColorEnvironment.js';
 ```
 
 ## Constructor
@@ -43,4 +43,4 @@ Frees internal resources. This method should be called when the environment is n
 
 ## Source
 
-[examples/jsm/environments/ColorEnvironment.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/environments/ColorEnvironment.js)
+[examples/jsm/environments/ColorEnvironment.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/environments/ColorEnvironment.js)

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>LineDashedMaterial - Three.js Docs</title>
+	<title>LineDashedMaterial - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -18,13 +18,13 @@
 <p>The material requires the <code>lineDistance</code> attribute, so call
 <a href="Line.html#computeLineDistances">Line#computeLineDistances</a> on the line. Otherwise, it renders solid.</p></div>
 				<h2>Code Example</h2>
-				<div translate="no"><pre><code class="language-js">const material = new THREE.LineDashedMaterial( {
+				<div translate="no"><pre><code class="language-js">const material = new TRUCE.LineDashedMaterial( {
 	color: 0xffffff,
 	scale: 1,
 	dashSize: 3,
 	gapSize: 1,
 } );
-const line = new THREE.Line( geometry, material );
+const line = new TRUCE.Line( geometry, material );
 line.computeLineDistances();
 </code></pre></div>
 			</header>
@@ -86,7 +86,7 @@ make dashes and gaps shorter.</p>
 				</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/materials/LineDashedMaterial.js" translate="no" target="_blank" rel="noopener">src/materials/LineDashedMaterial.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/materials/LineDashedMaterial.js" translate="no" target="_blank" rel="noopener">src/materials/LineDashedMaterial.js</a>
 				</p>
 			</article>
 		</section>

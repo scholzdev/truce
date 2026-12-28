@@ -16,10 +16,10 @@ scene.add( new GaussianSplat( data ) );
 
 ## Import
 
-KSPLATLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+KSPLATLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { KSPLATLoader } from 'three/addons/loaders/KSPLATLoader.js';
+import { KSPLATLoader } from 'truce/addons/loaders/KSPLATLoader.js';
 ```
 
 ## Constructor
@@ -70,4 +70,4 @@ The raw KSPLAT file as an array buffer.
 
 ## Source
 
-[examples/jsm/loaders/KSPLATLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/KSPLATLoader.js)
+[examples/jsm/loaders/KSPLATLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/KSPLATLoader.js)

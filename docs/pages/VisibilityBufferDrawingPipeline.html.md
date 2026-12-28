@@ -4,7 +4,7 @@
 
 A meshlet drawing pipeline with a hybrid rasterizer. Like [MeshletDrawingPipeline](MeshletDrawingPipeline.html), compute shaders select the level of detail and cull objects and clusters, but the visible clusters are rasterized into a visibility buffer: small triangles in software by a compute shader, large triangles by the hardware rasterizer. A resolve pass shades the visibility buffer with the material of the meshes: its node graph is evaluated on the reconstructed surface (position, normal, model matrices and the attributes of the geometry) with analytic derivatives, so custom nodes, lights, shadows and the environment work as usual and the meshes depth test against other objects.
 
-The visibility buffer stores the visible cluster and the triangle in the cluster, so the geometries and the objects of any size are drawn. Alpha-tested materials ( the software rasterizer doesn't evaluate the material ), double sided materials and impostors are drawn by the hardware pipeline of [MeshletDrawingPipeline](MeshletDrawingPipeline.html). Objects drawn as impostors don't resolve their box. The resolve only writes the color, so render calls with MRT, like the velocity of TRAA, draw all clusters with the hardware pipeline. The position node of the material is evaluated per corner of the triangles by the software rasterizer and by the resolve. With `renderer.reversedDepthBuffer` enabled, all clusters are drawn with the hardware pipeline.
+The visibility buffer stores the visible cluster and the triangle in the cluster, so the geometries and the objects of any size are drawn. Alpha-tested materials ( the software rasterizer doesn't evaluate the material ), double sided materials and impostors are drawn by the hardware pipeline of [MeshletDrawingPipeline](MeshletDrawingPipeline.html). Objects drawn as impostors don't resolve their box. The resolve only writes the color, so render calls with MRT, like the velocity of TRAA, draw all clusters with the hardware pipeline. The position node of the material is evaluated per corner of the triangles by the software rasterizer and by the resolve.
 
 This class is experimental and its interface might change.
 
@@ -96,4 +96,4 @@ The cluster data of the geometry.
 
 ## Source
 
-[examples/jsm/pipelines/VisibilityBufferDrawingPipeline.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/pipelines/VisibilityBufferDrawingPipeline.js)
+[examples/jsm/pipelines/VisibilityBufferDrawingPipeline.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/pipelines/VisibilityBufferDrawingPipeline.js)

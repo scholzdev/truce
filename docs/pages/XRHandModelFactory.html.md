@@ -13,10 +13,10 @@ scene.add( hand );
 
 ## Import
 
-XRHandModelFactory is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+XRHandModelFactory is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
+import { XRHandModelFactory } from 'truce/addons/webxr/XRHandModelFactory.js';
 ```
 
 ## Constructor
@@ -85,4 +85,4 @@ The path to set.
 
 ## Source
 
-[examples/jsm/webxr/XRHandModelFactory.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/webxr/XRHandModelFactory.js)
+[examples/jsm/webxr/XRHandModelFactory.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/webxr/XRHandModelFactory.js)

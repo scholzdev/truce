@@ -46,4 +46,4 @@ The WGSL built-in function name.
 
 ## Source
 
-[src/nodes/math/Packed4x8IntegerNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/math/Packed4x8IntegerNode.js)
+[src/nodes/math/Packed4x8IntegerNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/math/Packed4x8IntegerNode.js)

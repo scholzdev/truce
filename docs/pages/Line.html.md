@@ -7,13 +7,13 @@ A continuous line. The line are rendered by connecting consecutive vertices with
 ## Code Example
 
 ```js
-const material = new THREE.LineBasicMaterial( { color: 0x0000ff } );
+const material = new TRUCE.LineBasicMaterial( { color: 0x0000ff } );
 const points = [];
-points.push( new THREE.Vector3( - 10, 0, 0 ) );
-points.push( new THREE.Vector3( 0, 10, 0 ) );
-points.push( new THREE.Vector3( 10, 0, 0 ) );
-const geometry = new THREE.BufferGeometry().setFromPoints( points );
-const line = new THREE.Line( geometry, material );
+points.push( new TRUCE.Vector3( - 10, 0, 0 ) );
+points.push( new TRUCE.Vector3( 0, 10, 0 ) );
+points.push( new TRUCE.Vector3( 10, 0, 0 ) );
+const geometry = new TRUCE.BufferGeometry().setFromPoints( points );
+const line = new TRUCE.Line( geometry, material );
 scene.add( line );
 ```
 
@@ -101,4 +101,4 @@ Sets the values of [Line#morphTargetDictionary](Line.html#morphTargetDictionary)
 
 ## Source
 
-[src/objects/Line.js](https://github.com/mrdoob/three.js/blob/master/src/objects/Line.js)
+[src/objects/Line.js](https://github.com/scholzdev/truce/blob/main/src/objects/Line.js)

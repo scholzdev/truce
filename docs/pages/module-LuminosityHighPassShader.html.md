@@ -2,10 +2,10 @@
 
 ## Import
 
-LuminosityHighPassShader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LuminosityHighPassShader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LuminosityHighPassShader } from 'three/addons/shaders/LuminosityHighPassShader.js';
+import { LuminosityHighPassShader } from 'truce/addons/shaders/LuminosityHighPassShader.js';
 ```
 
 ## Properties
@@ -16,4 +16,4 @@ Luminosity high pass shader. The output is clamped to the half float range, so t
 
 ## Source
 
-[examples/jsm/shaders/LuminosityHighPassShader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/shaders/LuminosityHighPassShader.js)
+[examples/jsm/shaders/LuminosityHighPassShader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/shaders/LuminosityHighPassShader.js)

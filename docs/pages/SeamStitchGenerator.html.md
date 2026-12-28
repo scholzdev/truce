@@ -21,10 +21,10 @@ material.lightMap = filled.texture;
 
 ## Import
 
-SeamStitchGenerator is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SeamStitchGenerator is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { SeamStitchGenerator } from 'three/addons/utils/SeamStitchGenerator.js';
+import { SeamStitchGenerator } from 'truce/addons/utils/SeamStitchGenerator.js';
 ```
 
 ## Constructor
@@ -87,4 +87,4 @@ The meshes, or an object whose meshes share the atlas.
 
 ## Source
 
-[examples/jsm/utils/SeamStitchGenerator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/utils/SeamStitchGenerator.js)
+[examples/jsm/utils/SeamStitchGenerator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/utils/SeamStitchGenerator.js)

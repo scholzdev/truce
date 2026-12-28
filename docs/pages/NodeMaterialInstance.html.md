@@ -83,4 +83,4 @@ Returns a cache key that identifies the shared shader, without traversing the no
 
 ## Source
 
-[src/materials/nodes/NodeMaterialInstance.js](https://github.com/mrdoob/three.js/blob/master/src/materials/nodes/NodeMaterialInstance.js)
+[src/materials/nodes/NodeMaterialInstance.js](https://github.com/scholzdev/truce/blob/main/src/materials/nodes/NodeMaterialInstance.js)

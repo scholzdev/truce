@@ -10,10 +10,10 @@ Reference: [https://lettier.github.io/3d-game-shaders-for-beginners/screen-space
 
 ## Import
 
-SSRNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SSRNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ssr } from 'three/addons/tsl/display/SSRNode.js';
+import { ssr } from 'truce/addons/tsl/display/SSRNode.js';
 ```
 
 ## Constructor
@@ -228,4 +228,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/SSRNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/SSRNode.js)
+[examples/jsm/tsl/display/SSRNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/SSRNode.js)

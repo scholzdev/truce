@@ -32,7 +32,7 @@ Default is `false`.
 
 Whether the bundle is static or not. When set to `true`, the renderer may skip updating the transformation and material properties of the objects in the bundle until the `needsUpdate` flag is set to `true`. Set it to `false` for bundles with animated objects.
 
-Adding or removing objects always requires setting the `needsUpdate` flag to `true`.
+Adding or removing objects, and changing an [Object3D#zLayer](Object3D.html#zLayer) from or to `0`, always requires setting the `needsUpdate` flag to `true`.
 
 Only used by the WebGPU backend. With the WebGL 2 backend, the group is rendered like a regular group and all changes are applied immediately.
 
@@ -56,4 +56,4 @@ Default is `0`.
 
 ## Source
 
-[src/renderers/common/BundleGroup.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/BundleGroup.js)
+[src/renderers/common/BundleGroup.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/BundleGroup.js)

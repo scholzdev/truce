@@ -41,4 +41,4 @@ Returns a new uniform with copied values from this instance. If the value has a 
 
 ## Source
 
-[src/core/Uniform.js](https://github.com/mrdoob/three.js/blob/master/src/core/Uniform.js)
+[src/core/Uniform.js](https://github.com/scholzdev/truce/blob/main/src/core/Uniform.js)

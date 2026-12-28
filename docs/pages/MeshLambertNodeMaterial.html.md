@@ -62,4 +62,4 @@ Setups the lighting model.
 
 ## Source
 
-[src/materials/nodes/MeshLambertNodeMaterial.js](https://github.com/mrdoob/three.js/blob/master/src/materials/nodes/MeshLambertNodeMaterial.js)
+[src/materials/nodes/MeshLambertNodeMaterial.js](https://github.com/scholzdev/truce/blob/main/src/materials/nodes/MeshLambertNodeMaterial.js)

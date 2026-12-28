@@ -88,4 +88,4 @@ Reads back the queries that are ready.
 
 ## Source
 
-[src/renderers/common/TimestampQueryPool.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/TimestampQueryPool.js)
+[src/renderers/common/TimestampQueryPool.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/TimestampQueryPool.js)

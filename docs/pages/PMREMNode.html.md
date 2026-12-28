@@ -57,6 +57,16 @@ The node's texture value.
 
 ## Methods
 
+### .setGroup( group : UniformGroupNode ) : PMREMNode
+
+Sets the uniform group of the PMREM.
+
+**group**
+
+The uniform group.
+
+**Returns:** A reference to this node.
+
 ### .updateFromTexture( texture : Texture )
 
 Uses the given PMREM texture to update internal values.
@@ -67,4 +77,4 @@ The PMREM texture.
 
 ## Source
 
-[src/nodes/pmrem/PMREMNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/pmrem/PMREMNode.js)
+[src/nodes/pmrem/PMREMNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/pmrem/PMREMNode.js)

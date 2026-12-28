@@ -9,7 +9,7 @@ Note that this class can only be used with [WebGLRenderer](WebGLRenderer.html). 
 ## Code Example
 
 ```js
-const geometry = new THREE.PlaneGeometry( 100, 100 );
+const geometry = new TRUCE.PlaneGeometry( 100, 100 );
 const reflector = new Reflector( geometry, {
 	clipBias: 0.003,
 	textureWidth: window.innerWidth * window.devicePixelRatio,
@@ -21,10 +21,10 @@ scene.add( reflector );
 
 ## Import
 
-Reflector is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+Reflector is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { Reflector } from 'three/addons/objects/Reflector.js';
+import { Reflector } from 'truce/addons/objects/Reflector.js';
 ```
 
 ## Constructor
@@ -127,4 +127,4 @@ Default is `4`.
 
 ## Source
 
-[examples/jsm/objects/Reflector.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/Reflector.js)
+[examples/jsm/objects/Reflector.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/Reflector.js)

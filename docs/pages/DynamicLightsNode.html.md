@@ -8,10 +8,10 @@ Unsupported lights, node lights, shadow-casting lights, and projected spot light
 
 ## Import
 
-DynamicLightsNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+DynamicLightsNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { DynamicLightsNode } from 'three/addons/tsl/lighting/DynamicLightsNode.js';
+import { DynamicLightsNode } from 'truce/addons/tsl/lighting/DynamicLightsNode.js';
 ```
 
 ## Constructor
@@ -52,4 +52,4 @@ Default is `4`.
 
 ## Source
 
-[examples/jsm/tsl/lighting/DynamicLightsNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/lighting/DynamicLightsNode.js)
+[examples/jsm/tsl/lighting/DynamicLightsNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/lighting/DynamicLightsNode.js)

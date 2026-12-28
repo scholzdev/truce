@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>GLTFExporter - Three.js Docs</title>
+	<title>GLTFExporter - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -22,10 +22,12 @@ textures, skins, skeletons, morph targets, animations, lights, and/or cameras.</
 <ul>
 <li>KHR_lights_punctual</li>
 <li>KHR_materials_clearcoat</li>
+<li>KHR_materials_diffuse_roughness</li>
 <li>KHR_materials_dispersion</li>
 <li>KHR_materials_emissive_strength</li>
 <li>KHR_materials_ior</li>
 <li>KHR_materials_iridescence</li>
+<li>KHR_materials_retroreflection</li>
 <li>KHR_materials_specular</li>
 <li>KHR_materials_sheen</li>
 <li>KHR_materials_transmission</li>
@@ -48,8 +50,8 @@ const data = await exporter.parseAsync( scene, options );
 			</header>
 			<article>
 				<h2 class="subsection-title">Import</h2>
-				<p><span translate="no">GLTFExporter</span> is an addon, and must be imported explicitly, see <a href="https://threejs.org/manual/#installation#addons" target="_blank" rel="noopener">Installation#Addons</a>.</p>
-				<pre><code class="language-js">import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';</code></pre>
+				<p><span translate="no">GLTFExporter</span> is an addon, and must be imported explicitly, see <a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Installation#Addons</a>.</p>
+				<pre><code class="language-js">import { GLTFExporter } from 'truce/addons/exporters/GLTFExporter.js';</code></pre>
 				<div class="container-overview">
 					<h2>Constructor</h2>
 					<h3 class="name name-method" id="GLTFExporter" translate="no">new <a href="#GLTFExporter">GLTFExporter</a><span class="signature">()</span> </h3>
@@ -335,7 +337,7 @@ When exporting an array of multiple scenes, this must be a nested array with one
 				</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/examples/jsm/exporters/GLTFExporter.js" translate="no" target="_blank" rel="noopener">examples/jsm/exporters/GLTFExporter.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/exporters/GLTFExporter.js" translate="no" target="_blank" rel="noopener">examples/jsm/exporters/GLTFExporter.js</a>
 				</p>
 			</article>
 		</section>

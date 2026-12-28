@@ -389,4 +389,4 @@ Default is `false`.
 
 ## Source
 
-[src/core/RenderTarget.js](https://github.com/mrdoob/three.js/blob/master/src/core/RenderTarget.js)
+[src/core/RenderTarget.js](https://github.com/scholzdev/truce/blob/main/src/core/RenderTarget.js)

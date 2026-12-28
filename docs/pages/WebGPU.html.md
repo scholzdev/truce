@@ -4,10 +4,10 @@ A utility module with basic WebGPU capability testing.
 
 ## Import
 
-WebGPU is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+WebGPU is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import WebGPU from 'three/addons/capabilities/WebGPU.js';
+import WebGPU from 'truce/addons/capabilities/WebGPU.js';
 ```
 
 ## Static Methods
@@ -32,4 +32,4 @@ Returns `true` if WebGPU is available, at least in compatibility mode.
 
 ## Source
 
-[examples/jsm/capabilities/WebGPU.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/capabilities/WebGPU.js)
+[examples/jsm/capabilities/WebGPU.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/capabilities/WebGPU.js)

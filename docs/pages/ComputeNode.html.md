@@ -88,18 +88,6 @@ The current node frame.
 
 **Returns:** The update type.
 
-### .label( name : string ) : ComputeNode
-
-Sets the [ComputeNode#name](ComputeNode.html#name) property.
-
-**name**
-
-The name of the uniform.
-
-**Deprecated:** Yes
-
-**Returns:** A reference to this node.
-
 ### .onInit( callback : function ) : ComputeNode
 
 Sets the callback to run during initialization.
@@ -132,4 +120,4 @@ A reference to the current node frame.
 
 ## Source
 
-[src/nodes/gpgpu/ComputeNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/gpgpu/ComputeNode.js)
+[src/nodes/gpgpu/ComputeNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/gpgpu/ComputeNode.js)

@@ -6,10 +6,10 @@ This class can be used to represent the environmental light of a XR session. It 
 
 ## Import
 
-XREstimatedLight is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+XREstimatedLight is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { XREstimatedLight } from 'three/addons/webxr/XREstimatedLight.js';
+import { XREstimatedLight } from 'truce/addons/webxr/XREstimatedLight.js';
 ```
 
 ## Constructor
@@ -58,4 +58,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[examples/jsm/webxr/XREstimatedLight.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/webxr/XREstimatedLight.js)
+[examples/jsm/webxr/XREstimatedLight.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/webxr/XREstimatedLight.js)

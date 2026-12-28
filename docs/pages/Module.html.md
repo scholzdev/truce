@@ -38,4 +38,4 @@ Helper to create parameter box with label, draggable number input, and range sli
 
 ## Source
 
-[examples/jsm/inspector/extensions/color-grading/modules/Module.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/inspector/extensions/color-grading/modules/Module.js)
+[examples/jsm/inspector/extensions/color-grading/modules/Module.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/inspector/extensions/color-grading/modules/Module.js)

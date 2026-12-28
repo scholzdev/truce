@@ -2,10 +2,10 @@
 
 ## Import
 
-MeshletGeometryUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+MeshletGeometryUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import * as MeshletGeometryUtils from 'three/addons/utils/MeshletGeometryUtils.js';
+import * as MeshletGeometryUtils from 'truce/addons/utils/MeshletGeometryUtils.js';
 ```
 
 Utilities to process geometries into clusters (meshlets) of 64 triangles with a chain of simplified levels of detail, used by the meshlet drawing pipelines.
@@ -64,4 +64,4 @@ Default is `false`.
 
 ## Source
 
-[examples/jsm/utils/MeshletGeometryUtils.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/utils/MeshletGeometryUtils.js)
+[examples/jsm/utils/MeshletGeometryUtils.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/utils/MeshletGeometryUtils.js)

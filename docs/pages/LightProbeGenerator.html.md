@@ -4,10 +4,10 @@ Utility class for creating instances of [LightProbe](LightProbe.html).
 
 ## Import
 
-LightProbeGenerator is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LightProbeGenerator is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LightProbeGenerator } from 'three/addons/lights/LightProbeGenerator.js';
+import { LightProbeGenerator } from 'truce/addons/lights/LightProbeGenerator.js';
 ```
 
 **Deprecated:** since r188. Use [LightProbeGrid](LightProbeGrid.html) or [Scene#environment](Scene.html#environment) instead.
@@ -28,4 +28,4 @@ import { LightProbeGenerator } from 'three/addons/lights/LightProbeGenerator.js'
 
 ## Source
 
-[examples/jsm/lights/LightProbeGenerator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lights/LightProbeGenerator.js)
+[examples/jsm/lights/LightProbeGenerator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lights/LightProbeGenerator.js)

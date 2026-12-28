@@ -22,4 +22,4 @@ Default is `64`.
 
 ## Source
 
-[examples/jsm/gpgpu/BitonicSort.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/gpgpu/BitonicSort.js)
+[examples/jsm/gpgpu/BitonicSort.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/gpgpu/BitonicSort.js)

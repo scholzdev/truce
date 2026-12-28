@@ -122,4 +122,4 @@ The current node builder.
 
 ## Source
 
-[src/materials/nodes/Line2NodeMaterial.js](https://github.com/mrdoob/three.js/blob/master/src/materials/nodes/Line2NodeMaterial.js)
+[src/materials/nodes/Line2NodeMaterial.js](https://github.com/scholzdev/truce/blob/main/src/materials/nodes/Line2NodeMaterial.js)

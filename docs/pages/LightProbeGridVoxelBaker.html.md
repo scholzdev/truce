@@ -17,10 +17,10 @@ The sky capture, emissive voxels, the rays' radiance and the SH coefficients are
 
 ## Import
 
-LightProbeGridVoxelBaker is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LightProbeGridVoxelBaker is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LightProbeGridVoxelBaker } from 'three/addons/lighting/LightProbeGridVoxelBaker.js';
+import { LightProbeGridVoxelBaker } from 'truce/addons/lighting/LightProbeGridVoxelBaker.js';
 ```
 
 ## Constructor
@@ -191,4 +191,4 @@ Default is `null`.
 
 ## Source
 
-[examples/jsm/lighting/LightProbeGridVoxelBaker.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lighting/LightProbeGridVoxelBaker.js)
+[examples/jsm/lighting/LightProbeGridVoxelBaker.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lighting/LightProbeGridVoxelBaker.js)

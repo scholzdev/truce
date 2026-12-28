@@ -120,4 +120,4 @@ The texture to copy.
 
 ## Source
 
-[src/textures/Data3DTexture.js](https://github.com/mrdoob/three.js/blob/master/src/textures/Data3DTexture.js)
+[src/textures/Data3DTexture.js](https://github.com/scholzdev/truce/blob/main/src/textures/Data3DTexture.js)

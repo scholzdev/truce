@@ -13,10 +13,10 @@ scene.add( helper );
 
 ## Import
 
-OctreeHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+OctreeHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { OctreeHelper } from 'three/addons/helpers/OctreeHelper.js';
+import { OctreeHelper } from 'truce/addons/helpers/OctreeHelper.js';
 ```
 
 ## Constructor
@@ -59,4 +59,4 @@ Updates the helper. This method must be called whenever the Octree's structure i
 
 ## Source
 
-[examples/jsm/helpers/OctreeHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/helpers/OctreeHelper.js)
+[examples/jsm/helpers/OctreeHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/helpers/OctreeHelper.js)

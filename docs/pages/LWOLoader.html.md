@@ -22,10 +22,10 @@ scene.add( mesh );
 
 ## Import
 
-LWOLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LWOLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LWOLoader } from 'three/addons/loaders/LWOLoader.js';
+import { LWOLoader } from 'truce/addons/loaders/LWOLoader.js';
 ```
 
 ## Constructor
@@ -86,4 +86,4 @@ The model name.
 
 ## Source
 
-[examples/jsm/loaders/LWOLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/LWOLoader.js)
+[examples/jsm/loaders/LWOLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/LWOLoader.js)

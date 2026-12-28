@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>PointsMaterial - Three.js Docs</title>
+	<title>PointsMaterial - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -18,15 +18,15 @@
 				<h2>Code Example</h2>
 				<div translate="no"><pre><code class="language-js">const vertices = [];
 for ( let i = 0; i &lt; 10000; i ++ ) {
-	const x = THREE.MathUtils.randFloatSpread( 2000 );
-	const y = THREE.MathUtils.randFloatSpread( 2000 );
-	const z = THREE.MathUtils.randFloatSpread( 2000 );
+	const x = TRUCE.MathUtils.randFloatSpread( 2000 );
+	const y = TRUCE.MathUtils.randFloatSpread( 2000 );
+	const z = TRUCE.MathUtils.randFloatSpread( 2000 );
 	vertices.push( x, y, z );
 }
-const geometry = new THREE.BufferGeometry();
-geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( vertices, 3 ) );
-const material = new THREE.PointsMaterial( { color: 0x888888 } );
-const points = new THREE.Points( geometry, material );
+const geometry = new TRUCE.BufferGeometry();
+geometry.setAttribute( 'position', new TRUCE.Float32BufferAttribute( vertices, 3 ) );
+const material = new TRUCE.PointsMaterial( { color: 0x888888 } );
+const points = new TRUCE.Points( geometry, material );
 scene.add( points );
 </code></pre></div>
 			</header>
@@ -124,7 +124,7 @@ is <code>true</code> and a perspective camera is used, the size is additionally 
 				</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/materials/PointsMaterial.js" translate="no" target="_blank" rel="noopener">src/materials/PointsMaterial.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/materials/PointsMaterial.js" translate="no" target="_blank" rel="noopener">src/materials/PointsMaterial.js</a>
 				</p>
 			</article>
 		</section>

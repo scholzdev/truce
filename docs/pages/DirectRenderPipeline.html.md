@@ -62,4 +62,4 @@ The camera.
 
 ## Source
 
-[src/renderers/common/DirectRenderPipeline.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/DirectRenderPipeline.js)
+[src/renderers/common/DirectRenderPipeline.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/DirectRenderPipeline.js)

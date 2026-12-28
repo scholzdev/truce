@@ -11,7 +11,7 @@ const radius = 10;
 const sectors = 16;
 const rings = 8;
 const divisions = 64;
-const helper = new THREE.PolarGridHelper( radius, sectors, rings, divisions );
+const helper = new TRUCE.PolarGridHelper( radius, sectors, rings, divisions );
 scene.add( helper );
 ```
 
@@ -67,4 +67,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[src/helpers/PolarGridHelper.js](https://github.com/mrdoob/three.js/blob/master/src/helpers/PolarGridHelper.js)
+[src/helpers/PolarGridHelper.js](https://github.com/scholzdev/truce/blob/main/src/helpers/PolarGridHelper.js)

@@ -17,10 +17,10 @@ scene.add( object );
 
 ## Import
 
-Rhino3dmLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+Rhino3dmLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { Rhino3dmLoader } from 'three/addons/loaders/3DMLoader.js';
+import { Rhino3dmLoader } from 'truce/addons/loaders/3DMLoader.js';
 ```
 
 ## Constructor
@@ -143,4 +143,4 @@ The worker limit.
 
 ## Source
 
-[examples/jsm/loaders/3DMLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/3DMLoader.js)
+[examples/jsm/loaders/3DMLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/3DMLoader.js)

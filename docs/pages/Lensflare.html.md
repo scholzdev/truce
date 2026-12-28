@@ -9,7 +9,7 @@ Note that this class can only be used with [WebGLRenderer](WebGLRenderer.html). 
 ## Code Example
 
 ```js
-const light = new THREE.PointLight( 0xffffff, 1.5, 2000 );
+const light = new TRUCE.PointLight( 0xffffff, 1.5, 2000 );
 const lensflare = new Lensflare();
 lensflare.addElement( new LensflareElement( textureFlare0, 512, 0 ) );
 lensflare.addElement( new LensflareElement( textureFlare1, 512, 0 ) );
@@ -19,10 +19,10 @@ light.add( lensflare );
 
 ## Import
 
-Lensflare is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+Lensflare is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { Lensflare } from 'three/addons/objects/Lensflare.js';
+import { Lensflare } from 'truce/addons/objects/Lensflare.js';
 ```
 
 ## Constructor
@@ -73,4 +73,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[examples/jsm/objects/Lensflare.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/Lensflare.js)
+[examples/jsm/objects/Lensflare.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/Lensflare.js)

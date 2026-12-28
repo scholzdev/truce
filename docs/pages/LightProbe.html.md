@@ -38,4 +38,4 @@ A light probe uses spherical harmonics to encode lighting information.
 
 ## Source
 
-[src/lights/LightProbe.js](https://github.com/mrdoob/three.js/blob/master/src/lights/LightProbe.js)
+[src/lights/LightProbe.js](https://github.com/scholzdev/truce/blob/main/src/lights/LightProbe.js)

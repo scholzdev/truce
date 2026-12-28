@@ -4,10 +4,10 @@ A utility class with factory methods for creating basic animation clips.
 
 ## Import
 
-AnimationClipCreator is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+AnimationClipCreator is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { AnimationClipCreator } from 'three/addons/animation/AnimationClipCreator.js';
+import { AnimationClipCreator } from 'truce/addons/animation/AnimationClipCreator.js';
 ```
 
 ## Static Methods
@@ -98,4 +98,4 @@ The duration of the animation.
 
 ## Source
 
-[examples/jsm/animation/AnimationClipCreator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/animation/AnimationClipCreator.js)
+[examples/jsm/animation/AnimationClipCreator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/animation/AnimationClipCreator.js)

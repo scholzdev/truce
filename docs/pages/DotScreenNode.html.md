@@ -6,10 +6,10 @@ Post processing node for creating dot-screen effect.
 
 ## Import
 
-DotScreenNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+DotScreenNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { dotScreen } from 'three/addons/tsl/display/DotScreenNode.js';
+import { dotScreen } from 'truce/addons/tsl/display/DotScreenNode.js';
 ```
 
 ## Constructor
@@ -62,4 +62,4 @@ The current node builder.
 
 ## Source
 
-[examples/jsm/tsl/display/DotScreenNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/DotScreenNode.js)
+[examples/jsm/tsl/display/DotScreenNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/DotScreenNode.js)

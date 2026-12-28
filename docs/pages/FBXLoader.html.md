@@ -28,10 +28,10 @@ scene.add( object );
 
 ## Import
 
-FBXLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+FBXLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { FBXLoader } from 'truce/addons/loaders/FBXLoader.js';
 ```
 
 ## Constructor
@@ -94,4 +94,4 @@ The URL base path.
 
 ## Source
 
-[examples/jsm/loaders/FBXLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/FBXLoader.js)
+[examples/jsm/loaders/FBXLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/FBXLoader.js)

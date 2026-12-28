@@ -16,10 +16,10 @@ Note: This class can only be used with `WebGPURenderer` and a WebGPU backend.
 
 ## Import
 
-VXGIVolume is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+VXGIVolume is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { VXGIVolume } from 'three/addons/lighting/vxgi/VXGIVolume.js';
+import { VXGIVolume } from 'truce/addons/lighting/vxgi/VXGIVolume.js';
 ```
 
 ## Constructor
@@ -182,4 +182,4 @@ The scene.
 
 ## Source
 
-[examples/jsm/lighting/vxgi/VXGIVolume.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lighting/vxgi/VXGIVolume.js)
+[examples/jsm/lighting/vxgi/VXGIVolume.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lighting/vxgi/VXGIVolume.js)

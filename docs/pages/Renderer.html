@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>Renderer - Three.js Docs</title>
+	<title>Renderer - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -92,6 +92,22 @@ should clear the stencil buffer.</p>
 					</div>
 				</div>
 				<div class="member">
+					<h3 class="name" id="checkFights" translate="no">.<a href="#checkFights">checkFights</a><span class="type-signature"> : boolean</span> </h3>
+					<div class="description">
+						<p>Whether the renderer should look for meshes of the same layer that are on the same plane. They would
+flicker, so <code>render()</code> throws an error that names them, and draws nothing until one of them has a
+higher <a href="Object3D.html#zLayer">Object3D#zLayer</a> or another place. It only writes the error to the console if meshes get there
+by moving, because an app must not stop when two crates bump into each other, and a warning if a mesh
+flickers with itself, because no layer can fix that.</p>
+<p>The search runs on the CPU, for new meshes and for moved ones when they are at rest. It is spread over
+the frames, about 1 ms each, so the error can come later in a large scene. Turn it off in the published
+version of an app to save this time.</p>
+<p>Not checked: skinned meshes, sprites, lines and points, surfaces that a shader moves, materials with
+<code>polygonOffset</code> or without <code>depthTest</code>, and what nobody can see, like the bottoms of two crates on a floor.</p>
+						<p>Default is <code>true</code>.</p>
+					</div>
+				</div>
+				<div class="member">
 					<h3 class="name" id="contextNode" translate="no">.<a href="#contextNode">contextNode</a><span class="type-signature"> : <a href="ContextNode.html">ContextNode</a></span> </h3>
 					<div class="description">
 						<p>A global context node that stores override nodes for specific transformations or calculations.
@@ -116,8 +132,8 @@ These nodes can be used to replace default behavior in the rendering pipeline.</
 					<h3 class="name" id="coordinateSystem" translate="no">.<a href="#coordinateSystem">coordinateSystem</a><span class="type-signature"> : number</span> <span class="type-signature">(readonly) </span></h3>
 					<div class="description">
 						<p>The coordinate system of the renderer. The value of this property
-depends on the selected backend. Either <code>THREE.WebGLCoordinateSystem</code> or
-<code>THREE.WebGPUCoordinateSystem</code>.</p>
+depends on the selected backend. Either <code>TRUCE.WebGLCoordinateSystem</code> or
+<code>TRUCE.WebGPUCoordinateSystem</code>.</p>
 					</div>
 				</div>
 				<div class="member">
@@ -259,15 +275,16 @@ further processing.</p>
 				<div class="member">
 					<h3 class="name" id="logarithmicDepthBuffer" translate="no">.<a href="#logarithmicDepthBuffer">logarithmicDepthBuffer</a><span class="type-signature"> : boolean</span> <span class="type-signature">(readonly) </span></h3>
 					<div class="description">
-						<p>Whether logarithmic depth buffer is enabled or not. It is disabled
-on initialization when a reversed depth buffer is in use.</p>
+						<p>Whether depth is stored logarithmically. The backend turns this on
+during initialization when the device cannot reverse depth.</p>
 						<p>Default is <code>false</code>.</p>
 					</div>
 				</div>
 				<div class="member">
 					<h3 class="name" id="needsFrameBufferTarget" translate="no">.<a href="#needsFrameBufferTarget">needsFrameBufferTarget</a><span class="type-signature"> : boolean</span> </h3>
 					<div class="description">
-						<p>Returns <code>true</code> if a framebuffer target is needed to perform tone mapping, color space conversion or dithering.
+						<p>Returns <code>true</code> if a framebuffer target is needed to perform tone mapping, color space conversion or dithering,
+or to get a 32 bit float depth buffer with the WebGL backend.
 If this is the case, the renderer allocates an internal render target for that purpose.</p>
 					</div>
 				</div>
@@ -284,7 +301,8 @@ If this is the case, the renderer allocates an internal render target for that p
 backend error is reported (e.g. a WebGPU validation/out-of-memory/internal
 error raised outside an error scope). Applications can override this to
 surface errors in their own UI without letting them escalate to a device
-loss. The default implementation logs to the console.</p>
+loss. With the default implementation, the next call of <code>render()</code> or <code>compute()</code>
+throws the error.</p>
 					</div>
 				</div>
 				<div class="member">
@@ -304,8 +322,9 @@ loss. The default implementation logs to the console.</p>
 				<div class="member">
 					<h3 class="name" id="reversedDepthBuffer" translate="no">.<a href="#reversedDepthBuffer">reversedDepthBuffer</a><span class="type-signature"> : boolean</span> <span class="type-signature">(readonly) </span></h3>
 					<div class="description">
-						<p>Whether reversed depth buffer is enabled or not.</p>
-						<p>Default is <code>false</code>.</p>
+						<p>Whether depth is stored reversed, as a 32 bit float. This is not an
+option, because distant surfaces z-fight without it.</p>
+						<p>Default is <code>true</code>.</p>
 					</div>
 				</div>
 				<div class="member">
@@ -501,7 +520,7 @@ e.g. manually determining each object's rendering order.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> A Promise that resolves when the clear operation has been executed.</dt>
 						</dl>
 					</div>
-					<h3 class="name name-method" id="compile" translate="no">.<a href="#compile">compile</a><span class="signature">( scene : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, camera : <span class="param-type"><a href="Camera.html">Camera</a></span>, targetScene : <span class="param-type"><a href="Scene.html">Scene</a></span>, onProgress : <span class="param-type"><a href="global.html#onProgressCallback">onProgressCallback</a></span> )</span><span class="type-signature"> : function</span> </h3>
+					<h3 class="name name-method" id="compile" translate="no">.<a href="#compile">compile</a><span class="signature">( scene : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, camera : <span class="param-type"><a href="Camera.html">Camera</a></span>, targetScene : <span class="param-type"><a href="Scene.html">Scene</a></span>, options : <span class="param-type"><a href="Renderer.html#~CompileOptions">Renderer~CompileOptions</a></span> )</span><span class="type-signature"> : function</span> </h3>
 					<div class="method">
 						<div class="description">
 							<p>Alias for <code>compileAsync()</code>.</p>
@@ -535,10 +554,10 @@ e.g. manually determining each object's rendering order.</p>
 								</tr>
 								<tr>
 									<td class="name">
-										<strong translate="no">onProgress</strong>
+										<strong translate="no">options</strong>
 									</td>
 									<td class="description last">
-										<p>Executed while the compilation is in progress.</p>
+										<p>The compile options.</p>
 									</td>
 								</tr>
 							</tbody>
@@ -547,7 +566,7 @@ e.g. manually determining each object's rendering order.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> A Promise that resolves when the compile has been finished.</dt>
 						</dl>
 					</div>
-					<h3 class="name name-method" id="compileAsync" translate="no">.<a href="#compileAsync">compileAsync</a><span class="signature">( scene : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, camera : <span class="param-type"><a href="Camera.html">Camera</a></span>, targetScene : <span class="param-type"><a href="Scene.html">Scene</a></span>, onProgress : <span class="param-type"><a href="global.html#onProgressCallback">onProgressCallback</a></span> )</span><span class="type-signature"> : Promise</span> <span class="type-signature">(async) </span></h3>
+					<h3 class="name name-method" id="compileAsync" translate="no">.<a href="#compileAsync">compileAsync</a><span class="signature">( scene : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, camera : <span class="param-type"><a href="Camera.html">Camera</a></span>, targetScene : <span class="param-type"><a href="Scene.html">Scene</a></span>, options : <span class="param-type"><a href="Renderer.html#~CompileOptions">Renderer~CompileOptions</a></span> )</span><span class="type-signature"> : Promise</span> <span class="type-signature">(async) </span></h3>
 					<div class="method">
 						<div class="description">
 							<p>Compiles all materials in the given scene. This can be useful to avoid a
@@ -587,20 +606,19 @@ and environment must be configured before calling this method.</p>
 								</tr>
 								<tr>
 									<td class="name">
-										<strong translate="no">onProgress</strong>
+										<strong translate="no">options</strong>
 									</td>
 									<td class="description last">
-										<p>Executed while the compilation is in progress.</p>
-										<p>Default is <code>null</code>.</p>
+										<p>The compile options.</p>
 									</td>
 								</tr>
 							</tbody>
 						</table>
 						<dl class="details">
-							<dt class="tag-returns"><strong>Returns:</strong> A Promise that resolves when the compile has been finished.</dt>
+							<dt class="tag-returns"><strong>Returns:</strong> A Promise that resolves when the compile has been finished. It rejects if a material can't be compiled.</dt>
 						</dl>
 					</div>
-					<h3 class="name name-method" id="compileComputeAsync" translate="no">.<a href="#compileComputeAsync">compileComputeAsync</a><span class="signature">( computeNodes : <span class="param-type"><a href="Node.html">Node</a> | Array.&lt;<a href="Node.html">Node</a>></span>, onProgress : <span class="param-type"><a href="global.html#onProgressCallback">onProgressCallback</a></span> )</span><span class="type-signature"> : Promise</span> <span class="type-signature">(async) </span></h3>
+					<h3 class="name name-method" id="compileComputeAsync" translate="no">.<a href="#compileComputeAsync">compileComputeAsync</a><span class="signature">( computeNodes : <span class="param-type"><a href="Node.html">Node</a> | Array.&lt;<a href="Node.html">Node</a>></span>, options : <span class="param-type"><a href="Renderer.html#~CompileOptions">Renderer~CompileOptions</a></span> )</span><span class="type-signature"> : Promise</span> <span class="type-signature">(async) </span></h3>
 					<div class="method">
 						<div class="description">
 							<p>Compile compute programs. This can be useful to avoid a
@@ -619,17 +637,16 @@ rendering an object with a new shader for the first time.</p>
 								</tr>
 								<tr>
 									<td class="name">
-										<strong translate="no">onProgress</strong>
+										<strong translate="no">options</strong>
 									</td>
 									<td class="description last">
-										<p>Executed while the compilation is in progress.</p>
-										<p>Default is <code>null</code>.</p>
+										<p>The compile options.</p>
 									</td>
 								</tr>
 							</tbody>
 						</table>
 						<dl class="details">
-							<dt class="tag-returns"><strong>Returns:</strong> A Promise that resolves when the compile has been finished.</dt>
+							<dt class="tag-returns"><strong>Returns:</strong> A Promise that resolves when the compile has been finished. It rejects if a compute node can't be compiled.</dt>
 						</dl>
 					</div>
 					<h3 class="name name-method" id="compute" translate="no">.<a href="#compute">compute</a><span class="signature">( computeNodes : <span class="param-type"><a href="Node.html">Node</a> | Array.&lt;<a href="Node.html">Node</a>></span>, dispatchSize : <span class="param-type">number | Array.&lt;number> | <a href="IndirectStorageBufferAttribute.html">IndirectStorageBufferAttribute</a></span> )</span><span class="type-signature"> : Promise | undefined</span> </h3>
@@ -714,7 +731,7 @@ stored in the IndirectStorageBufferAttribute. WebGPU backend only.</li>
 							</tbody>
 						</table>
 						<dl class="details">
-							<dt class="tag-returns"><strong>Returns:</strong> A Promise that resolve when the compute has finished.</dt>
+							<dt class="tag-returns"><strong>Returns:</strong> A Promise that resolve when the compute has finished. It rejects if there was an error, also if the graphics card has found it.</dt>
 						</dl>
 					</div>
 					<h3 class="name name-method" id="copyFramebufferToTexture" translate="no">.<a href="#copyFramebufferToTexture">copyFramebufferToTexture</a><span class="signature">( framebufferTexture : <span class="param-type"><a href="FramebufferTexture.html">FramebufferTexture</a></span>, rectangle : <span class="param-type"><a href="Vector2.html">Vector2</a> | <a href="Vector4.html">Vector4</a></span> )</span> </h3>
@@ -911,6 +928,36 @@ before it can be used again.</p>
 						</div>
 						<dl class="details">
 							<dt class="tag-returns"><strong>Returns:</strong> The current canvas target.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="getCasterMaterial" translate="no">.<a href="#getCasterMaterial">getCasterMaterial</a><span class="signature">( object : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, material : <span class="param-type"><a href="Material.html">Material</a></span> )</span><span class="type-signature"> : <a href="Material.html">Material</a></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Returns the material that stands in for the given one in a shadow pass. Most shadows only depend on the side of the
+triangles that casts them, so objects with different materials can be drawn together.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">object</strong>
+									</td>
+									<td class="description last">
+										<p>The 3D object.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">material</strong>
+									</td>
+									<td class="description last">
+										<p>The material of the object.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The given material if it shapes the shadow, otherwise the one that stands in for it.</dt>
 						</dl>
 					</div>
 					<h3 class="name name-method" id="getClearAlpha" translate="no">.<a href="#getClearAlpha">getClearAlpha</a><span class="signature">()</span><span class="type-signature"> : number</span> </h3>
@@ -1459,7 +1506,7 @@ or alternatively a render target when specified via <code>setRenderTarget()</cod
 							<dt class="important tag-deprecated"><strong>Deprecated:</strong> Yes</dt>
 						</dl>
 						<dl class="details">
-							<dt class="tag-returns"><strong>Returns:</strong> A Promise that resolves when the render has been finished.</dt>
+							<dt class="tag-returns"><strong>Returns:</strong> A Promise that resolves when the render has been finished. It rejects if there was an error, also if the graphics card has found it.</dt>
 						</dl>
 					</div>
 					<h3 class="name name-method" id="renderObject" translate="no">.<a href="#renderObject">renderObject</a><span class="signature">( object : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, scene : <span class="param-type"><a href="Scene.html">Scene</a></span>, camera : <span class="param-type"><a href="Camera.html">Camera</a></span>, geometry : <span class="param-type"><a href="BufferGeometry.html">BufferGeometry</a></span>, material : <span class="param-type"><a href="Material.html">Material</a></span>, group : <span class="param-type">Object</span>, lightsNode : <span class="param-type"><a href="LightsNode.html">LightsNode</a></span>, clippingContext : <span class="param-type"><a href="ClippingContext.html">ClippingContext</a></span>, passId : <span class="param-type">string</span> )</span> </h3>
@@ -2076,34 +2123,44 @@ the CPU waits for the GPU to complete its operation (e.g. a compute task).</p>
 					</div>
 				<h2 class="subsection-title">Type Definitions</h2>
 				<div class="member">
+					<h3 class="name" id="~CompileOptions" translate="no">.<a href="#~CompileOptions">CompileOptions</a> </h3>
+					<div class="description">
+						<p>Compile options.</p>
+					</div>
+<table class="props">
+	<tbody>
+		<tr>
+				<td class="name">
+					<strong>onProgress</strong>
+						<br>
+<span class="param-type"><a href="global.html#onProgressCallback">onProgressCallback</a></span>
+				</td>
+			<td class="description last">
+				<p>Executed while the compilation is in progress.</p>
+			</td>
+		</tr>
+		<tr>
+				<td class="name">
+					<strong>yieldInterval</strong>
+						<br>
+<span class="param-type">number</span>
+				</td>
+			<td class="description last">
+				<p>The time in milliseconds the compilation works before it yields
+to the main thread. Higher values shorten the compilation but lower the frame rate in the meantime.</p>
+						<p>Default is <code>8</code>.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+				</div>
+				<div class="member">
 					<h3 class="name" id="~Options" translate="no">.<a href="#~Options">Options</a> </h3>
 					<div class="description">
 						<p>Renderer options.</p>
 					</div>
 <table class="props">
 	<tbody>
-		<tr>
-				<td class="name">
-					<strong>logarithmicDepthBuffer</strong>
-						<br>
-<span class="param-type">boolean</span>
-				</td>
-			<td class="description last">
-				<p>Whether logarithmic depth buffer is enabled or not. Ignored when a reversed depth buffer is in use.</p>
-						<p>Default is <code>false</code>.</p>
-			</td>
-		</tr>
-		<tr>
-				<td class="name">
-					<strong>reversedDepthBuffer</strong>
-						<br>
-<span class="param-type">boolean</span>
-				</td>
-			<td class="description last">
-				<p>Whether reversed depth buffer is enabled or not.</p>
-						<p>Default is <code>false</code>.</p>
-			</td>
-		</tr>
 		<tr>
 				<td class="name">
 					<strong>alpha</strong>
@@ -2199,7 +2256,7 @@ quality. To save memory and bandwidth, <code>UnsignedByteType</code> might be us
 				</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/renderers/common/Renderer.js" translate="no" target="_blank" rel="noopener">src/renderers/common/Renderer.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/renderers/common/Renderer.js" translate="no" target="_blank" rel="noopener">src/renderers/common/Renderer.js</a>
 				</p>
 			</article>
 		</section>

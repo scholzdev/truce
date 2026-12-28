@@ -8,7 +8,7 @@ This node can only be used with a WebGPU backend.
 
 ## Constructor
 
-### new AtomicFunctionNode( method : string, pointerNode : Node, valueNode : Node.<(uint|int)> )
+### new AtomicFunctionNode( method : string, pointerNode : Node, valueNode : Node.<(uint|int)>, compareNode : Node.<(uint|int)> )
 
 Constructs a new atomic function node.
 
@@ -24,7 +24,19 @@ An atomic variable or element of an atomic buffer.
 
 The value that mutates the atomic variable.
 
+**compareNode**
+
+The value the atomic variable is compared with.
+
+Default is `null`.
+
 ## Properties
+
+### .compareNode : Node
+
+The value the atomic variable is compared with.
+
+Default is `null`.
 
 ### .method : string
 
@@ -60,6 +72,16 @@ The current node builder.
 
 **Returns:** The node type.
 
+### .get( name : string ) : MemberNode
+
+Overwritten since WGSL names the `oldValue` member of a compare-exchange `old_value`.
+
+**name**
+
+The name of the member.
+
+**Returns:** The member node.
+
 ### .getInputType( builder : NodeBuilder ) : string
 
 Overwrites the default implementation to return the type of the pointer node.
@@ -70,6 +92,22 @@ The current node builder.
 
 **Returns:** The input type.
 
+### .getMemberType( builder : NodeBuilder, name : string ) : string
+
+Overwritten since a compare-exchange returns a struct.
+
+**builder**
+
+The current node builder.
+
+**name**
+
+The name of the member.
+
+**Overrides:** [Node#getMemberType](Node.html#getMemberType)
+
+**Returns:** The type of the member.
+
 ## Source
 
-[src/nodes/gpgpu/AtomicFunctionNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/gpgpu/AtomicFunctionNode.js)
+[src/nodes/gpgpu/AtomicFunctionNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/gpgpu/AtomicFunctionNode.js)

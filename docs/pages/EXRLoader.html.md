@@ -15,10 +15,10 @@ const texture = await loader.loadAsync( 'textures/memorial.exr' );
 
 ## Import
 
-EXRLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+EXRLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
+import { EXRLoader } from 'truce/addons/loaders/EXRLoader.js';
 ```
 
 ## Constructor
@@ -97,4 +97,4 @@ The part index to load.
 
 ## Source
 
-[examples/jsm/loaders/EXRLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/EXRLoader.js)
+[examples/jsm/loaders/EXRLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/EXRLoader.js)

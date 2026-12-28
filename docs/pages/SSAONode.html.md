@@ -9,7 +9,7 @@ It point-samples a per-pixel rotated Vogel disk and estimates obscurance with a 
 ## Code Example
 
 ```js
-const renderPipeline = new THREE.RenderPipeline( renderer );
+const renderPipeline = new TRUCE.RenderPipeline( renderer );
 // pre-pass for normals and depth
 const prePass = pass( scene, camera );
 prePass.transparent = false;
@@ -30,10 +30,10 @@ renderPipeline.outputNode = scenePass;
 
 ## Import
 
-SSAONode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SSAONode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ssao } from 'three/addons/tsl/display/SSAONode.js';
+import { ssao } from 'truce/addons/tsl/display/SSAONode.js';
 ```
 
 ## Constructor
@@ -156,4 +156,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/SSAONode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/SSAONode.js)
+[examples/jsm/tsl/display/SSAONode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/SSAONode.js)

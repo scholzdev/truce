@@ -16,10 +16,10 @@ scene.add( new GaussianSplat( data ) );
 
 ## Import
 
-SPLATLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SPLATLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { SPLATLoader } from 'three/addons/loaders/SPLATLoader.js';
+import { SPLATLoader } from 'truce/addons/loaders/SPLATLoader.js';
 ```
 
 ## Constructor
@@ -70,4 +70,4 @@ The raw `.splat` file as an array buffer.
 
 ## Source
 
-[examples/jsm/loaders/SPLATLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/SPLATLoader.js)
+[examples/jsm/loaders/SPLATLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/SPLATLoader.js)

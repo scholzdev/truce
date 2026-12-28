@@ -12,17 +12,17 @@ This class can only be used with [WebGPURenderer](WebGPURenderer.html) and a Web
 
 ```js
 const gutterFill = new GutterFillGenerator( renderer );
-const renderTarget = new THREE.RenderTarget( size, size, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter } );
+const renderTarget = new TRUCE.RenderTarget( size, size, { type: TRUCE.HalfFloatType, generateMipmaps: true, minFilter: TRUCE.LinearMipmapLinearFilter } );
 gutterFill.generate( lightMapper.texture, renderTarget );
 material.lightMap = renderTarget.texture;
 ```
 
 ## Import
 
-GutterFillGenerator is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+GutterFillGenerator is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { GutterFillGenerator } from 'three/addons/utils/GutterFillGenerator.js';
+import { GutterFillGenerator } from 'truce/addons/utils/GutterFillGenerator.js';
 ```
 
 ## Constructor
@@ -65,4 +65,4 @@ Default is `null`.
 
 ## Source
 
-[examples/jsm/utils/GutterFillGenerator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/utils/GutterFillGenerator.js)
+[examples/jsm/utils/GutterFillGenerator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/utils/GutterFillGenerator.js)

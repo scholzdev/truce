@@ -78,4 +78,4 @@ Reads back the ended queries whose results are available.
 
 ## Source
 
-[src/renderers/webgl-fallback/utils/WebGLTimestampQueryPool.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/webgl-fallback/utils/WebGLTimestampQueryPool.js)
+[src/renderers/webgl-fallback/utils/WebGLTimestampQueryPool.js](https://github.com/scholzdev/truce/blob/main/src/renderers/webgl-fallback/utils/WebGLTimestampQueryPool.js)

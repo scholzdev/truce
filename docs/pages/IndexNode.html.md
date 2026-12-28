@@ -35,4 +35,4 @@ The scope of the index node.
 
 ## Source
 
-[src/nodes/core/IndexNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/IndexNode.js)
+[src/nodes/core/IndexNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/IndexNode.js)

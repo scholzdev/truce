@@ -17,4 +17,4 @@ scene.add( trees.build( placements ) ); // placements: Matrix4[]
 
 ## Source
 
-[examples/jsm/generators/city/StreetTreeGenerator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/generators/city/StreetTreeGenerator.js)
+[examples/jsm/generators/city/StreetTreeGenerator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/generators/city/StreetTreeGenerator.js)

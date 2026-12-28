@@ -2,10 +2,10 @@
 
 ## Import
 
-SoftParticles is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SoftParticles is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { softParticles } from 'three/addons/tsl/utils/SoftParticles.js';
+import { softParticles } from 'truce/addons/tsl/utils/SoftParticles.js';
 ```
 
 ## Static Methods
@@ -48,4 +48,4 @@ Default is `viewportDepthTexture()`.
 
 ## Source
 
-[examples/jsm/tsl/utils/SoftParticles.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/utils/SoftParticles.js)
+[examples/jsm/tsl/utils/SoftParticles.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/utils/SoftParticles.js)

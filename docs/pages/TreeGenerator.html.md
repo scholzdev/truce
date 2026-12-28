@@ -22,4 +22,4 @@ const pine = generator.setSeed( 2 ).setLevels( 5 ).build();
 
 ## Source
 
-[examples/jsm/generators/TreeGenerator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/generators/TreeGenerator.js)
+[examples/jsm/generators/TreeGenerator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/generators/TreeGenerator.js)

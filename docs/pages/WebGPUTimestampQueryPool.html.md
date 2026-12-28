@@ -88,4 +88,4 @@ Reads back the oldest full query set, or the current one. Only one readback is i
 
 ## Source
 
-[src/renderers/webgpu/utils/WebGPUTimestampQueryPool.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/webgpu/utils/WebGPUTimestampQueryPool.js)
+[src/renderers/webgpu/utils/WebGPUTimestampQueryPool.js](https://github.com/scholzdev/truce/blob/main/src/renderers/webgpu/utils/WebGPUTimestampQueryPool.js)

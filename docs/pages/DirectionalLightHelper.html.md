@@ -9,9 +9,9 @@ When the directional light or its target are transformed or light properties are
 ## Code Example
 
 ```js
-const light = new THREE.DirectionalLight( 0xFFFFFF );
+const light = new TRUCE.DirectionalLight( 0xFFFFFF );
 scene.add( light );
-const helper = new THREE.DirectionalLightHelper( light, 5 );
+const helper = new TRUCE.DirectionalLightHelper( light, 5 );
 scene.add( helper );
 ```
 
@@ -67,4 +67,4 @@ Updates the helper to match the position and direction of the light being visual
 
 ## Source
 
-[src/helpers/DirectionalLightHelper.js](https://github.com/mrdoob/three.js/blob/master/src/helpers/DirectionalLightHelper.js)
+[src/helpers/DirectionalLightHelper.js](https://github.com/scholzdev/truce/blob/main/src/helpers/DirectionalLightHelper.js)

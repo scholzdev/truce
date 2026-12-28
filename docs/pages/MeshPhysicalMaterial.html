@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>MeshPhysicalMaterial - Three.js Docs</title>
+	<title>MeshPhysicalMaterial - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -35,7 +35,7 @@ safety materials like road markings and reflective tape.</li>
 <li>Sheen: Can be used for representing cloth and fabric materials.</li>
 </ul>
 <p>As a result of these complex shading features, <code>MeshPhysicalMaterial</code> has a
-higher performance cost, per pixel, than other three.js materials. Most
+higher performance cost, per pixel, than other Truce materials. Most
 effects are disabled by default, and add cost as they are enabled. For
 best results, always specify an environment map when using this material.</p></div>
 				<iframe id="viewer" src="../scenes/material-browser.html#MeshPhysicalMaterial"></iframe>
@@ -294,6 +294,16 @@ toward the light source.</p>
 					</div>
 				</div>
 				<div class="member">
+					<h3 class="name" id="retroreflectivityMap" translate="no">.<a href="#retroreflectivityMap">retroreflectivityMap</a><span class="type-signature"> : <a href="Texture.html">Texture</a></span> </h3>
+					<div class="description">
+						<p>The red channel of this texture is multiplied against <code>retroreflectivity</code>,
+for per-pixel control over the strength of retroreflection.</p>
+<p><code>retroreflectivityMap</code> represents non-color data. Any texture assigned must have
+<code>texture.colorSpace = NoColorSpace</code> (default).</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+				</div>
+				<div class="member">
 					<h3 class="name" id="sheen" translate="no">.<a href="#sheen">sheen</a><span class="type-signature"> : number</span> </h3>
 					<div class="description">
 						<p>The intensity of the sheen layer, from <code>0.0</code> to <code>1.0</code>. The sheen color is
@@ -416,7 +426,7 @@ optical transparency.</p>
 				</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/src/materials/MeshPhysicalMaterial.js" translate="no" target="_blank" rel="noopener">src/materials/MeshPhysicalMaterial.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/materials/MeshPhysicalMaterial.js" translate="no" target="_blank" rel="noopener">src/materials/MeshPhysicalMaterial.js</a>
 				</p>
 			</article>
 		</section>

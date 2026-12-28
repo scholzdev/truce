@@ -1,6 +1,6 @@
 # TerrainGenerator
 
-Bakes a procedural mountain range into a single mesh, returned in a `THREE.Group`. Domain-warped, derivative-damped noise shapes the ridges; thermal erosion relaxes steep slopes. A TSL material shades grass, rock and snow from altitude and slope.
+Bakes a procedural mountain range into a single mesh, returned in a `TRUCE.Group`. Domain-warped, derivative-damped noise shapes the ridges; thermal erosion relaxes steep slopes. A TSL material shades grass, rock and snow from altitude and slope.
 
 The baked grid is available through TerrainGenerator#sampleHeight for placing a forest or other objects on the terrain.
 
@@ -17,4 +17,4 @@ scene.add( terrain.build() );
 
 ## Source
 
-[examples/jsm/generators/TerrainGenerator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/generators/TerrainGenerator.js)
+[examples/jsm/generators/TerrainGenerator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/generators/TerrainGenerator.js)

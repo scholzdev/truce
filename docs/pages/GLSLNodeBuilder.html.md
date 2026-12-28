@@ -580,6 +580,14 @@ The method name to resolve.
 
 **Returns:** The resolved GLSL method name.
 
+### .getObjectIndex() : string
+
+Returns the row of the object table of the drawn object.
+
+**Overrides:** [NodeBuilder#getObjectIndex](NodeBuilder.html#getObjectIndex)
+
+**Returns:** The object index.
+
 ### .getOutputStructName() : string
 
 Returns the output struct name. Not relevant for GLSL.
@@ -858,4 +866,4 @@ The storage buffer node.
 
 ## Source
 
-[src/renderers/webgl-fallback/nodes/GLSLNodeBuilder.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/webgl-fallback/nodes/GLSLNodeBuilder.js)
+[src/renderers/webgl-fallback/nodes/GLSLNodeBuilder.js](https://github.com/scholzdev/truce/blob/main/src/renderers/webgl-fallback/nodes/GLSLNodeBuilder.js)

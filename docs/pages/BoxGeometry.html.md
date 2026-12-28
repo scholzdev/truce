@@ -7,9 +7,9 @@ A geometry class for a rectangular cuboid with a given width, height, and depth.
 ## Code Example
 
 ```js
-const geometry = new THREE.BoxGeometry( 1, 1, 1 );
-const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
-const cube = new THREE.Mesh( geometry, material );
+const geometry = new TRUCE.BoxGeometry( 1, 1, 1 );
+const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00 } );
+const cube = new TRUCE.Mesh( geometry, material );
 scene.add( cube );
 ```
 
@@ -75,4 +75,4 @@ A JSON object representing the serialized geometry.
 
 ## Source
 
-[src/geometries/BoxGeometry.js](https://github.com/mrdoob/three.js/blob/master/src/geometries/BoxGeometry.js)
+[src/geometries/BoxGeometry.js](https://github.com/scholzdev/truce/blob/main/src/geometries/BoxGeometry.js)

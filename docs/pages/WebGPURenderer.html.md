@@ -36,20 +36,6 @@ The generic default value is overwritten with the standard node library for type
 
 WebGPURenderer options.
 
-**logarithmicDepthBuffer**  
-boolean
-
-Whether logarithmic depth buffer is enabled or not. Ignored when a reversed depth buffer is in use.
-
-Default is `false`.
-
-**reversedDepthBuffer**  
-boolean
-
-Whether reversed depth buffer is enabled or not. The WebGL 2 backend requires `EXT_clip_control` and otherwise uses a regular depth buffer.
-
-Default is `false`.
-
 **alpha**  
 boolean
 
@@ -140,4 +126,4 @@ Default is `HalfFloatType`.
 
 ## Source
 
-[src/renderers/webgpu/WebGPURenderer.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/webgpu/WebGPURenderer.js)
+[src/renderers/webgpu/WebGPURenderer.js](https://github.com/scholzdev/truce/blob/main/src/renderers/webgpu/WebGPURenderer.js)

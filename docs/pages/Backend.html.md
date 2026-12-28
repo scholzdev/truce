@@ -72,6 +72,22 @@ Starts a GPU timer measurement. While a timer is active, the render and compute 
 
 **Returns:** The timer, or `null` without timestamp queries.
 
+### .cancelCompute( computeGroup : Node | Array.<Node> ) (abstract)
+
+This method is executed instead of `finishCompute()` if an error has interrupted the compute call.
+
+**computeGroup**
+
+The compute node(s).
+
+### .cancelRender( renderContext : RenderContext ) (abstract)
+
+This method is executed instead of `finishRender()` if an error has interrupted the render call. Nothing of it must be visible.
+
+**renderContext**
+
+The render context.
+
 ### .compute( computeGroup : Node | Array.<Node>, computeNode : Node, bindings : Array.<BindGroup>, computePipeline : ComputePipeline ) (abstract)
 
 Executes a compute command for the given compute node.
@@ -202,7 +218,7 @@ The cache key.
 
 The version.
 
-### .createComputePipeline( computePipeline : ComputePipeline, bindings : Array.<BindGroup>, promises : Array.<Promise> ) (abstract)
+### .createComputePipeline( computePipeline : ComputePipeline, bindings : Array.<BindGroup>, promises : Array.<Promise>, computeNode : ComputeNode ) (abstract)
 
 Creates a compute pipeline for the given compute node.
 
@@ -219,6 +235,10 @@ The bindings.
 Optional compilation promises.
 
 Default is `null`.
+
+**computeNode**
+
+The compute node.
 
 ### .createDefaultTexture( texture : Texture ) (abstract)
 
@@ -750,6 +770,12 @@ Updates the viewport with the values from the given render context.
 
 The render context.
 
+### .waitForValidation() : Promise (async)
+
+Resolves when everything that was sent to the graphics card until now is checked, and its errors are reported.
+
+**Returns:** A Promise that resolves when the check is finished.
+
 ## Source
 
-[src/renderers/common/Backend.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/Backend.js)
+[src/renderers/common/Backend.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/Backend.js)

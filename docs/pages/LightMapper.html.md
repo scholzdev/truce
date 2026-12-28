@@ -19,10 +19,10 @@ material.lightMap = lightMapper.texture;
 
 ## Import
 
-LightMapper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LightMapper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LightMapper } from 'three/addons/lighting/LightMapper.js';
+import { LightMapper } from 'truce/addons/lighting/LightMapper.js';
 ```
 
 ## Constructor
@@ -155,4 +155,4 @@ Default is `1`.
 
 ## Source
 
-[examples/jsm/lighting/LightMapper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lighting/LightMapper.js)
+[examples/jsm/lighting/LightMapper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lighting/LightMapper.js)

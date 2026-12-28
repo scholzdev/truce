@@ -7,12 +7,12 @@ Creates an one-sided polygonal geometry from one or more path shapes.
 ## Code Example
 
 ```js
-const arcShape = new THREE.Shape()
+const arcShape = new TRUCE.Shape()
 	.moveTo( 5, 1 )
 	.absarc( 1, 1, 4, 0, Math.PI * 2, false );
-const geometry = new THREE.ShapeGeometry( arcShape );
-const material = new THREE.MeshBasicMaterial( { color: 0x00ff00, side: THREE.DoubleSide } );
-const mesh = new THREE.Mesh( geometry, material ) ;
+const geometry = new TRUCE.ShapeGeometry( arcShape );
+const material = new TRUCE.MeshBasicMaterial( { color: 0x00ff00, side: TRUCE.DoubleSide } );
+const mesh = new TRUCE.Mesh( geometry, material ) ;
 scene.add( mesh );
 ```
 
@@ -56,4 +56,4 @@ An array of shapes.
 
 ## Source
 
-[src/geometries/ShapeGeometry.js](https://github.com/mrdoob/three.js/blob/master/src/geometries/ShapeGeometry.js)
+[src/geometries/ShapeGeometry.js](https://github.com/scholzdev/truce/blob/main/src/geometries/ShapeGeometry.js)

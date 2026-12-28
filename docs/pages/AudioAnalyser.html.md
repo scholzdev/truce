@@ -6,12 +6,12 @@ This class can be used to analyse audio data.
 
 ```js
 // create an AudioListener and add it to the camera
-const listener = new THREE.AudioListener();
+const listener = new TRUCE.AudioListener();
 camera.add( listener );
 // create an Audio source
-const sound = new THREE.Audio( listener );
+const sound = new TRUCE.Audio( listener );
 // load a sound and set it as the Audio object's buffer
-const audioLoader = new THREE.AudioLoader();
+const audioLoader = new TRUCE.AudioLoader();
 audioLoader.load( 'sounds/ambient.ogg', function( buffer ) {
 	sound.setBuffer( buffer );
 	sound.setLoop(true);
@@ -19,7 +19,7 @@ audioLoader.load( 'sounds/ambient.ogg', function( buffer ) {
 	sound.play();
 });
 // create an AudioAnalyser, passing in the sound and desired fftSize
-const analyser = new THREE.AudioAnalyser( sound, 32 );
+const analyser = new TRUCE.AudioAnalyser( sound, 32 );
 // get the average magnitude of the frequency data
 const data = analyser.getAverageFrequency();
 ```
@@ -68,4 +68,4 @@ Each item in the array is an unsigned byte in the range `[0, 255]`, linearly map
 
 ## Source
 
-[src/audio/AudioAnalyser.js](https://github.com/mrdoob/three.js/blob/master/src/audio/AudioAnalyser.js)
+[src/audio/AudioAnalyser.js](https://github.com/scholzdev/truce/blob/main/src/audio/AudioAnalyser.js)

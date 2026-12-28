@@ -102,4 +102,4 @@ Marks the uniform group node as needing an update. This will trigger the necessa
 
 ## Source
 
-[src/nodes/core/UniformGroupNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/UniformGroupNode.js)
+[src/nodes/core/UniformGroupNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/UniformGroupNode.js)

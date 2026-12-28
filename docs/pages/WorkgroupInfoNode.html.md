@@ -86,18 +86,6 @@ The current node builder.
 
 **Returns:** The input type.
 
-### .label( name : string ) : WorkgroupInfoNode
-
-Sets the name/label of this node.
-
-**name**
-
-The name to set.
-
-**Deprecated:** Yes
-
-**Returns:** A reference to this node.
-
 ### .setAtomic( value : boolean ) : WorkgroupInfoNode
 
 Defines whether the node is atomic or not.
@@ -136,4 +124,4 @@ Convenience method for making this node atomic.
 
 ## Source
 
-[src/nodes/gpgpu/WorkgroupInfoNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/gpgpu/WorkgroupInfoNode.js)
+[src/nodes/gpgpu/WorkgroupInfoNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/gpgpu/WorkgroupInfoNode.js)

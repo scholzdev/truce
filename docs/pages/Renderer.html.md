@@ -52,6 +52,16 @@ Default is `true`.
 
 A reference to the current backend.
 
+### .checkFights : boolean
+
+Whether the renderer should look for meshes of the same layer that are on the same plane. They would flicker, so `render()` throws an error that names them, and draws nothing until one of them has a higher [Object3D#zLayer](Object3D.html#zLayer) or another place. It only writes the error to the console if meshes get there by moving, because an app must not stop when two crates bump into each other, and a warning if a mesh flickers with itself, because no layer can fix that.
+
+The search runs on the CPU, for new meshes and for moved ones when they are at rest. It is spread over the frames, about 1 ms each, so the error can come later in a large scene. Turn it off in the published version of an app to save this time.
+
+Not checked: skinned meshes, sprites, lines and points, surfaces that a shader moves, materials with `polygonOffset` or without `depthTest`, and what nobody can see, like the bottoms of two crates on a floor.
+
+Default is `true`.
+
 ### .contextNode : ContextNode
 
 A global context node that stores override nodes for specific transformations or calculations. These nodes can be used to replace default behavior in the rendering pipeline.
@@ -63,7 +73,7 @@ The context value object.
 
 ### .coordinateSystem : number (readonly)
 
-The coordinate system of the renderer. The value of this property depends on the selected backend. Either `THREE.WebGLCoordinateSystem` or `THREE.WebGPUCoordinateSystem`.
+The coordinate system of the renderer. The value of this property depends on the selected backend. Either `TRUCE.WebGLCoordinateSystem` or `TRUCE.WebGPUCoordinateSystem`.
 
 ### .currentColorSpace : string
 
@@ -155,13 +165,13 @@ A map-like data structure for managing lights.
 
 ### .logarithmicDepthBuffer : boolean (readonly)
 
-Whether logarithmic depth buffer is enabled or not. It is disabled on initialization when a reversed depth buffer is in use.
+Whether depth is stored logarithmically. The backend turns this on during initialization when the device cannot reverse depth.
 
 Default is `false`.
 
 ### .needsFrameBufferTarget : boolean
 
-Returns `true` if a framebuffer target is needed to perform tone mapping, color space conversion or dithering. If this is the case, the renderer allocates an internal render target for that purpose.
+Returns `true` if a framebuffer target is needed to perform tone mapping, color space conversion or dithering, or to get a 32 bit float depth buffer with the WebGL backend. If this is the case, the renderer allocates an internal render target for that purpose.
 
 ### .onDeviceLost : function
 
@@ -169,7 +179,7 @@ A callback function that defines what should happen when a device/context lost o
 
 ### .onError : function
 
-A callback function that defines what should happen when an uncaptured backend error is reported (e.g. a WebGPU validation/out-of-memory/internal error raised outside an error scope). Applications can override this to surface errors in their own UI without letting them escalate to a device loss. The default implementation logs to the console.
+A callback function that defines what should happen when an uncaptured backend error is reported (e.g. a WebGPU validation/out-of-memory/internal error raised outside an error scope). Applications can override this to surface errors in their own UI without letting them escalate to a device loss. With the default implementation, the next call of `render()` or `compute()` throws the error.
 
 ### .opaque : boolean
 
@@ -185,9 +195,9 @@ Default is `SRGBColorSpace`.
 
 ### .reversedDepthBuffer : boolean (readonly)
 
-Whether reversed depth buffer is enabled or not.
+Whether depth is stored reversed, as a 32 bit float. This is not an option, because distant surfaces z-fight without it.
 
-Default is `false`.
+Default is `true`.
 
 ### .samples : number
 
@@ -321,7 +331,7 @@ Async version of [Renderer#clearStencil](Renderer.html#clearStencil).
 
 **Returns:** A Promise that resolves when the clear operation has been executed.
 
-### .compile( scene : Object3D, camera : Camera, targetScene : Scene, onProgress : onProgressCallback ) : function
+### .compile( scene : Object3D, camera : Camera, targetScene : Scene, options : Renderer~CompileOptions ) : function
 
 Alias for `compileAsync()`.
 
@@ -339,13 +349,13 @@ If the first argument is a 3D object, this parameter must represent the scene th
 
 Default is `null`.
 
-**onProgress**
+**options**
 
-Executed while the compilation is in progress.
+The compile options.
 
 **Returns:** A Promise that resolves when the compile has been finished.
 
-### .compileAsync( scene : Object3D, camera : Camera, targetScene : Scene, onProgress : onProgressCallback ) : Promise (async)
+### .compileAsync( scene : Object3D, camera : Camera, targetScene : Scene, options : Renderer~CompileOptions ) : Promise (async)
 
 Compiles all materials in the given scene. This can be useful to avoid a phenomenon which is called "shader compilation stutter", which occurs when rendering an object with a new shader for the first time. The active drawing pipeline also prepares its geometry resources and compute pipelines.
 
@@ -365,15 +375,13 @@ If the first argument is a 3D object, this parameter must represent the scene th
 
 Default is `null`.
 
-**onProgress**
+**options**
 
-Executed while the compilation is in progress.
+The compile options.
 
-Default is `null`.
+**Returns:** A Promise that resolves when the compile has been finished. It rejects if a material can't be compiled.
 
-**Returns:** A Promise that resolves when the compile has been finished.
-
-### .compileComputeAsync( computeNodes : Node | Array.<Node>, onProgress : onProgressCallback ) : Promise (async)
+### .compileComputeAsync( computeNodes : Node | Array.<Node>, options : Renderer~CompileOptions ) : Promise (async)
 
 Compile compute programs. This can be useful to avoid a phenomenon which is called "shader compilation stutter", which occurs when rendering an object with a new shader for the first time.
 
@@ -381,13 +389,11 @@ Compile compute programs. This can be useful to avoid a phenomenon which is call
 
 The compute node(s).
 
-**onProgress**
+**options**
 
-Executed while the compilation is in progress.
+The compile options.
 
-Default is `null`.
-
-**Returns:** A Promise that resolves when the compile has been finished.
+**Returns:** A Promise that resolves when the compile has been finished. It rejects if a compute node can't be compiled.
 
 ### .compute( computeNodes : Node | Array.<Node>, dispatchSize : number | Array.<number> | IndirectStorageBufferAttribute ) : Promise | undefined
 
@@ -427,7 +433,7 @@ An argument that defines the number of compute invocations executed in a compute
 
 Default is `null`.
 
-**Returns:** A Promise that resolve when the compute has finished.
+**Returns:** A Promise that resolve when the compute has finished. It rejects if there was an error, also if the graphics card has found it.
 
 ### .copyFramebufferToTexture( framebufferTexture : FramebufferTexture, rectangle : Vector2 | Vector4 )
 
@@ -544,6 +550,20 @@ Returns the background blur generator of this renderer. It is disposed together 
 Returns the current canvas target.
 
 **Returns:** The current canvas target.
+
+### .getCasterMaterial( object : Object3D, material : Material ) : Material
+
+Returns the material that stands in for the given one in a shadow pass. Most shadows only depend on the side of the triangles that casts them, so objects with different materials can be drawn together.
+
+**object**
+
+The 3D object.
+
+**material**
+
+The material of the object.
+
+**Returns:** The given material if it shapes the shadow, otherwise the one that stands in for it.
 
 ### .getClearAlpha() : number
 
@@ -833,7 +853,7 @@ The camera.
 
 **Deprecated:** Yes
 
-**Returns:** A Promise that resolves when the render has been finished.
+**Returns:** A Promise that resolves when the render has been finished. It rejects if there was an error, also if the graphics card has found it.
 
 ### .renderObject( object : Object3D, scene : Scene, camera : Camera, geometry : BufferGeometry, material : Material, group : Object, lightsNode : LightsNode, clippingContext : ClippingContext, passId : string )
 
@@ -1136,23 +1156,25 @@ Can be used to synchronize CPU operations with GPU tasks. So when this method is
 
 ## Type Definitions
 
+### .CompileOptions
+
+Compile options.
+
+**onProgress**  
+[onProgressCallback](global.html#onProgressCallback)
+
+Executed while the compilation is in progress.
+
+**yieldInterval**  
+number
+
+The time in milliseconds the compilation works before it yields to the main thread. Higher values shorten the compilation but lower the frame rate in the meantime.
+
+Default is `8`.
+
 ### .Options
 
 Renderer options.
-
-**logarithmicDepthBuffer**  
-boolean
-
-Whether logarithmic depth buffer is enabled or not. Ignored when a reversed depth buffer is in use.
-
-Default is `false`.
-
-**reversedDepthBuffer**  
-boolean
-
-Whether reversed depth buffer is enabled or not.
-
-Default is `false`.
 
 **alpha**  
 boolean
@@ -1212,4 +1234,4 @@ Default is `false`.
 
 ## Source
 
-[src/renderers/common/Renderer.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/Renderer.js)
+[src/renderers/common/Renderer.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/Renderer.js)

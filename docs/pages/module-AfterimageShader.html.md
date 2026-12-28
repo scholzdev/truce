@@ -2,10 +2,10 @@
 
 ## Import
 
-AfterimageShader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+AfterimageShader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { AfterimageShader } from 'three/addons/shaders/AfterimageShader.js';
+import { AfterimageShader } from 'truce/addons/shaders/AfterimageShader.js';
 ```
 
 ## Properties
@@ -16,4 +16,4 @@ Inspired by [Three.js FBO motion trails](https://codepen.io/brunoimbrizi/pen/MoR
 
 ## Source
 
-[examples/jsm/shaders/AfterimageShader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/shaders/AfterimageShader.js)
+[examples/jsm/shaders/AfterimageShader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/shaders/AfterimageShader.js)

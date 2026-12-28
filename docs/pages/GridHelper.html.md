@@ -9,7 +9,7 @@ The helper is an object to define grids. Grids are two-dimensional arrays of lin
 ```js
 const size = 10;
 const divisions = 10;
-const gridHelper = new THREE.GridHelper( size, divisions );
+const gridHelper = new TRUCE.GridHelper( size, divisions );
 scene.add( gridHelper );
 ```
 
@@ -53,4 +53,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[src/helpers/GridHelper.js](https://github.com/mrdoob/three.js/blob/master/src/helpers/GridHelper.js)
+[src/helpers/GridHelper.js](https://github.com/scholzdev/truce/blob/main/src/helpers/GridHelper.js)

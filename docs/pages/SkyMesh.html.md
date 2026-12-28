@@ -29,10 +29,10 @@ sky.showSunDisc.value = true;
 
 ## Import
 
-SkyMesh is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SkyMesh is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
+import { SkyMesh } from 'truce/addons/objects/SkyMesh.js';
 ```
 
 ## Constructor
@@ -141,4 +141,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[examples/jsm/objects/SkyMesh.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/SkyMesh.js)
+[examples/jsm/objects/SkyMesh.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/SkyMesh.js)

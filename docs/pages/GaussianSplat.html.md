@@ -4,7 +4,7 @@
 
 A minimal renderer for 3D Gaussian splat geometry.
 
-Note that this class can only be used with [WebGPURenderer](WebGPURenderer.html). The `forceWebGL` fallback of [WebGPURenderer](WebGPURenderer.html) is supported, but [WebGLRenderer](WebGLRenderer.html) is not. Import maps or package exports must resolve both `three/webgpu` and `three/tsl`.
+Note that this class can only be used with [WebGPURenderer](WebGPURenderer.html). The `forceWebGL` fallback of [WebGPURenderer](WebGPURenderer.html) is supported, but [WebGLRenderer](WebGLRenderer.html) is not. Import maps or package exports must resolve both `truce/webgpu` and `truce/tsl`.
 
 ## Code Example
 
@@ -15,10 +15,10 @@ scene.add( splats );
 
 ## Import
 
-GaussianSplat is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+GaussianSplat is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { GaussianSplat } from 'three/addons/objects/GaussianSplat.js';
+import { GaussianSplat } from 'truce/addons/objects/GaussianSplat.js';
 ```
 
 ## Constructor
@@ -143,4 +143,4 @@ The camera used for rendering.
 
 ## Source
 
-[examples/jsm/objects/GaussianSplat.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/GaussianSplat.js)
+[examples/jsm/objects/GaussianSplat.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/GaussianSplat.js)

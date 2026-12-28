@@ -21,10 +21,10 @@ scene.add( lineSegments );
 
 ## Import
 
-LineSegments2 is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LineSegments2 is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegments2 } from 'truce/addons/lines/LineSegments2.js';
 ```
 
 ## Constructor
@@ -73,4 +73,4 @@ The target array that holds the intersection points.
 
 ## Source
 
-[examples/jsm/lines/LineSegments2.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lines/LineSegments2.js)
+[examples/jsm/lines/LineSegments2.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lines/LineSegments2.js)

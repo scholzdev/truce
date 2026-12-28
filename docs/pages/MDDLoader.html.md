@@ -21,21 +21,21 @@ const result = await loader.loadAsync( 'models/mdd/cube.mdd' );
 const morphTargets = result.morphTargets;
 const clip = result.clip;
 // clip.optimize(); // optional
-const geometry = new THREE.BoxGeometry();
+const geometry = new TRUCE.BoxGeometry();
 geometry.morphAttributes.position = morphTargets; // apply morph targets (vertex data must match)
-const material = new THREE.MeshBasicMaterial();
-const mesh = new THREE.Mesh( geometry, material );
+const material = new TRUCE.MeshBasicMaterial();
+const mesh = new TRUCE.Mesh( geometry, material );
 scene.add( mesh );
-const mixer = new THREE.AnimationMixer( mesh );
+const mixer = new TRUCE.AnimationMixer( mesh );
 mixer.clipAction( clip ).play();
 ```
 
 ## Import
 
-MDDLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+MDDLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { MDDLoader } from 'three/addons/loaders/MDDLoader.js';
+import { MDDLoader } from 'truce/addons/loaders/MDDLoader.js';
 ```
 
 ## Constructor
@@ -86,4 +86,4 @@ The raw XYZ data as an array buffer.
 
 ## Source
 
-[examples/jsm/loaders/MDDLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/MDDLoader.js)
+[examples/jsm/loaders/MDDLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/MDDLoader.js)

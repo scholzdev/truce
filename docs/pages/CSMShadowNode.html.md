@@ -8,10 +8,10 @@ This module can only be used with [WebGPURenderer](WebGPURenderer.html). When us
 
 ## Import
 
-CSMShadowNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+CSMShadowNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js';
+import { CSMShadowNode } from 'truce/addons/csm/CSMShadowNode.js';
 ```
 
 ## Constructor
@@ -143,4 +143,4 @@ Default is `200`.
 
 ## Source
 
-[examples/jsm/csm/CSMShadowNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/csm/CSMShadowNode.js)
+[examples/jsm/csm/CSMShadowNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/csm/CSMShadowNode.js)

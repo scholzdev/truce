@@ -54,4 +54,4 @@ The renderer.
 
 ## Source
 
-[src/renderers/common/QuadMesh.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/QuadMesh.js)
+[src/renderers/common/QuadMesh.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/QuadMesh.js)

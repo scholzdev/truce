@@ -8,10 +8,10 @@ The renderer is very useful if you want to combine HTML based labels with 3D obj
 
 ## Import
 
-CSS2DRenderer is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+CSS2DRenderer is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+import { CSS2DRenderer } from 'truce/addons/renderers/CSS2DRenderer.js';
 ```
 
 ## Constructor
@@ -81,4 +81,4 @@ A DOM element where the renderer appends its child-elements. If not passed in he
 
 ## Source
 
-[examples/jsm/renderers/CSS2DRenderer.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/renderers/CSS2DRenderer.js)
+[examples/jsm/renderers/CSS2DRenderer.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/renderers/CSS2DRenderer.js)

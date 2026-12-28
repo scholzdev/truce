@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Decal - Truce Docs</title>
+	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+	<script src="../scripts/highlight.min.js"></script>
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
+	<link type="text/css" rel="stylesheet" href="../styles/page.css">
+</head>
+<body>
+		<p class="inheritance" translate="no"><a href="EventDispatcher.html">EventDispatcher</a> → <a href="Object3D.html">Object3D</a> → </p>
+	<h1 translate="no">Decal</h1>
+		<section>
+			<header>
+				<div class="class-description"><p>An image painted onto the surface of its parent mesh. Since the parent's shader
+mixes it into the base color before lighting, it can not z-fight with the surface.</p>
+<p>A decal is a unit box in the local space of its parent. The image fills the local
+<code>xy</code> plane of the box, <code>scale.z</code> defines how deep it projects and only faces whose
+normal points towards the local <code>+z</code> axis of the decal are painted. Later children
+paint over earlier ones. Can only be used with <a href="WebGPURenderer.html">WebGPURenderer</a>.</p>
+<p>To cover a face up to its edge, make the decal slightly larger than the face.
+Otherwise antialiasing can show the face's own color along the edge.</p></div>
+				<h2>Code Example</h2>
+				<div translate="no"><pre><code class="language-js">const poster = new TRUCE.Decal( { map, color: 0xffffff, opacity: 1 } );
+poster.position.set( 0, 1, 0.5 );
+poster.scale.set( 2, 1, 0.2 );
+wall.add( poster );
+</code></pre></div>
+			</header>
+			<article>
+				<div class="container-overview">
+					<h2>Constructor</h2>
+					<h3 class="name name-method" id="Decal" translate="no">new <a href="#Decal">Decal</a><span class="signature">( parameters : <span class="param-type">Object</span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Constructs a new decal.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">parameters</strong>
+									</td>
+									<td class="description last">
+										<p>The decal parameters.</p>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">map</strong>
+									</td>
+									<td class="description last">
+										<p>The image of the decal.</p>
+										<p>Default is <code>null</code>.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">color</strong>
+									</td>
+									<td class="description last">
+										<p>The color, multiplied with the map.</p>
+										<p>Default is <code>0xffffff</code>.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">opacity</strong>
+									</td>
+									<td class="description last">
+										<p>The opacity, multiplied with the alpha of the map.</p>
+										<p>Default is <code>1</code>.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<h2 class="subsection-title">Properties</h2>
+				<div class="member">
+					<h3 class="name" id="color" translate="no">.<a href="#color">color</a><span class="type-signature"> : <a href="Color.html">Color</a></span> </h3>
+					<div class="description">
+						<p>The color of the decal, multiplied with the map.</p>
+						<p>Default is <code>(1,1,1)</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="isDecal" translate="no">.<a href="#isDecal">isDecal</a><span class="type-signature"> : boolean</span> <span class="type-signature">(readonly) </span></h3>
+					<div class="description">
+						<p>This flag can be used for type testing.</p>
+						<p>Default is <code>true</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="map" translate="no">.<a href="#map">map</a><span class="type-signature"> : <a href="Texture.html">Texture</a></span> </h3>
+					<div class="description">
+						<p>The image of the decal.</p>
+						<p>Default is <code>null</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="opacity" translate="no">.<a href="#opacity">opacity</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The opacity of the decal, multiplied with the alpha of the map.</p>
+						<p>Default is <code>1</code>.</p>
+					</div>
+				</div>
+				<h2 class="subsection-title">Source</h2>
+				<p>
+					<a href="https://github.com/scholzdev/truce/blob/main/src/objects/Decal.js" translate="no" target="_blank" rel="noopener">src/objects/Decal.js</a>
+				</p>
+			</article>
+		</section>
+<script src="../scripts/linenumber.js"></script>
+<script src="../scripts/page.js"></script>
+</body>
+</html>

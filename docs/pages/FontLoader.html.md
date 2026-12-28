@@ -15,10 +15,10 @@ const font = await loader.loadAsync( 'fonts/helvetiker_regular.typeface.json' );
 
 ## Import
 
-FontLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+FontLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { FontLoader } from 'truce/addons/loaders/FontLoader.js';
 ```
 
 ## Constructor
@@ -69,4 +69,4 @@ The raw font data as a JSON object.
 
 ## Source
 
-[examples/jsm/loaders/FontLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/FontLoader.js)
+[examples/jsm/loaders/FontLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/FontLoader.js)

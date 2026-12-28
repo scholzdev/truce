@@ -6,6 +6,16 @@ Abstract class for implementing lighting models. The module defines multiple met
 
 ### new LightingModel()
 
+Constructs a new lighting model.
+
+## Properties
+
+### .isProportional : boolean
+
+Whether all that [LightingModel#direct](LightingModel.html#direct) does is to add light in proportion to the light color. The shader can then skip it for the pixels that a light does not reach.
+
+Default is `false`.
+
 ## Methods
 
 ### .ambientOcclusion( builder : NodeBuilder ) (abstract)
@@ -88,4 +98,4 @@ The current node builder.
 
 ## Source
 
-[src/nodes/core/LightingModel.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/LightingModel.js)
+[src/nodes/core/LightingModel.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/LightingModel.js)

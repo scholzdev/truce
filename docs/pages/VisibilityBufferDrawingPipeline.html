@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>VisibilityBufferDrawingPipeline - Three.js Docs</title>
+	<title>VisibilityBufferDrawingPipeline - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -24,8 +24,7 @@ depth test against other objects.</p>
 of any size are drawn. Alpha-tested materials ( the software rasterizer doesn't evaluate the material ), double sided
 materials and impostors are drawn by the hardware pipeline of <a href="MeshletDrawingPipeline.html">MeshletDrawingPipeline</a>. Objects drawn as impostors don't resolve their box. The resolve only writes the color, so render calls with MRT, like the
 velocity of TRAA, draw all clusters with the hardware pipeline. The position node of the material is evaluated
-per corner of the triangles by the software rasterizer and by the resolve.
-With <code>renderer.reversedDepthBuffer</code> enabled, all clusters are drawn with the hardware pipeline.</p>
+per corner of the triangles by the software rasterizer and by the resolve.</p>
 <p>This class is experimental and its interface might change.</p></div>
 				<h2>Code Example</h2>
 				<div translate="no"><pre><code class="language-js">renderer.drawingPipeline = new VisibilityBufferDrawingPipeline();
@@ -168,7 +167,7 @@ triangles.</p>
 					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/examples/jsm/pipelines/VisibilityBufferDrawingPipeline.js" translate="no" target="_blank" rel="noopener">examples/jsm/pipelines/VisibilityBufferDrawingPipeline.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/pipelines/VisibilityBufferDrawingPipeline.js" translate="no" target="_blank" rel="noopener">examples/jsm/pipelines/VisibilityBufferDrawingPipeline.js</a>
 				</p>
 			</article>
 		</section>

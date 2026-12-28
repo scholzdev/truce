@@ -94,7 +94,7 @@ TSL object that represents the vertex bitangent in local space of the current re
 
 ### .bitangentView : Node.<vec3> (constant)
 
-TSL object that represents the bitangent in view space of the current rendered object. In the fragment stage, it is derived from the shading normal [normalView](TSL.html#normalView), so it follows normal or bump mapping.
+TSL object that represents the bitangent in view space of the current rendered object. In the fragment stage, it is derived from the shading normal [normalView](TSL.html#normalView), so it follows normal or bump mapping. Without a `tangent` attribute, it is [bitangentViewFrame](TSL.html#bitangentViewFrame).
 
 ### .bitangentViewFrame : Node.<vec3> (constant)
 
@@ -192,6 +192,10 @@ Represents the delta time in seconds.
 
 TSL object that represents the depth value for the current fragment.
 
+It always goes from `0` at the near plane to `1` at the far plane. This is not the value in the depth buffer, which is reversed (`1` to `0`) or logarithmic, so do not compare it with a depth texture and do not convert it with [linearDepth](TSL.html#linearDepth) or [depthToViewZ](TSL.html#depthToViewZ). Use [viewDepth](TSL.html#viewDepth) for the distance in metres.
+
+A value that is assigned to it, or to the `depthNode` of a material, goes to the depth buffer as it is.
+
 ### .diffuseColor : PropertyNode.<vec4> (constant)
 
 TSL object that represents the shader variable `DiffuseColor`.
@@ -272,9 +276,9 @@ Within the vertex and fragment stages, `instanceIndex` will represent the index 
 
 ```js
 // instanceIndex will equal the current mesh's instance index between 0-499
-const material = new THREE.MeshBasicNodeMaterial();
+const material = new TRUCE.MeshBasicNodeMaterial();
 material.positionNode = vec3( instanceIndex.mod( 10 ), instanceIndex.div( 10 ), 0 );
-const mesh = new THREE.InstancedMesh( geometry, material, 500 );
+const mesh = new TRUCE.InstancedMesh( geometry, material, 500 );
 ```
 
 Within the compute stage, `instanceIndex` will represent the global index of a compute invocation within the 3-dimensional compute workgroup load. In this stage, use `instanceIndex` to modify or select data at a given index within a buffer, or derive values from the index itself.
@@ -498,7 +502,7 @@ TSL object that represents the refraction ratio of the material used for renderi
 
 ### .materialRetroreflectivity : Node.<float> (constant)
 
-TSL object that represents the retroreflective strength of the current material.
+TSL object that represents the retroreflective strength of the current material. The value is composed via `retroreflectivity` \* `retroreflectivityMap.r`.
 
 ### .materialRotation : Node.<float> (constant)
 
@@ -556,7 +560,7 @@ TSL object that represents the shader variable `Metalness`.
 
 TSL object that represents the object's direction in world space.
 
-### .modelNormalMatrix : UniformNode.<mat3> (constant)
+### .modelNormalMatrix : Node.<mat3> (constant)
 
 TSL object that represents the normal matrix of the object's world matrix. It transforms normals from local to world space. Unlike [Object3D#normalMatrix](Object3D.html#normalMatrix), it does not include the camera's view matrix.
 
@@ -584,7 +588,7 @@ TSL object that represents the object's position in view/camera space.
 
 TSL object that represents the position in clip space after the model-view-projection transform of the current rendered object.
 
-### .modelWorldMatrix : ModelNode.<mat4> (constant)
+### .modelWorldMatrix : Node.<mat4> (constant)
 
 TSL object that represents the object's world matrix.
 
@@ -866,7 +870,7 @@ TSL object that represents the current `x`/`y` pixel position on the viewport in
 
 ### .viewportLinearDepth : ViewportDepthNode (constant)
 
-TSL object that represents the linear (orthographic) depth stored in the viewport depth texture at the current fragment's screen position, i.e. the depth of the geometry behind the fragment. Use `linearDepth()` for the depth of the current fragment itself.
+TSL object that represents the linear (orthographic) depth stored in the viewport depth texture at the current fragment's screen position, i.e. the depth of the geometry behind the fragment. Use `linearDepth()` for the depth of the current fragment itself, and `viewDepth( viewportDepthTexture() )` for the distance in metres instead of the `[0, 1]` range.
 
 ### .viewportSize : Node.<vec2> (constant)
 
@@ -1222,6 +1226,24 @@ An atomic variable or element of an atomic buffer.
 
 The value that mutates the atomic variable.
 
+### .atomicCompareExchangeWeak( pointerNode : Node, compareNode : Node.<(uint|int)>, valueNode : Node.<(uint|int)> ) : AtomicFunctionNode
+
+Stores a value in the atomic variable if its current value equals the compare value.
+
+Returns a struct with the members `oldValue`, the value stored before the operation, and `exchanged`, whether the value was stored. Read them with `get()`; the struct itself can not be stored with `toVar()`. The exchange may fail spuriously, so `exchanged` can be `false` even if `oldValue` equals the compare value.
+
+**pointerNode**
+
+An atomic variable or element of an atomic buffer.
+
+**compareNode**
+
+The value the atomic variable is compared with.
+
+**valueNode**
+
+The value that mutates the atomic variable.
+
 ### .atomicExchange( pointerNode : Node, valueNode : Node.<(uint|int)> ) : AtomicFunctionNode
 
 Stores a value in the atomic variable and returns the original value stored in the atomic variable before the operation.
@@ -1234,7 +1256,7 @@ An atomic variable or element of an atomic buffer.
 
 The value that mutates the atomic variable.
 
-### .atomicFunc( method : string, pointerNode : Node, valueNode : Node.<(uint|int)> ) : AtomicFunctionNode
+### .atomicFunc( method : string, pointerNode : Node, valueNode : Node.<(uint|int)>, compareNode : Node.<(uint|int)> ) : AtomicFunctionNode
 
 TSL function for appending an atomic function call into the programmatic flow of a compute shader.
 
@@ -1249,6 +1271,12 @@ An atomic variable or element of an atomic buffer.
 **valueNode**
 
 The value that mutates the atomic variable.
+
+**compareNode**
+
+The value the atomic variable is compared with.
+
+Default is `null`.
 
 ### .atomicLoad( pointerNode : Node ) : AtomicFunctionNode
 
@@ -1282,7 +1310,7 @@ An atomic variable or element of an atomic buffer.
 
 The value that mutates the atomic variable.
 
-### .atomicNode( method : string, pointerNode : Node, valueNode : Node.<(uint|int)> ) : AtomicFunctionNode
+### .atomicNode( method : string, pointerNode : Node, valueNode : Node.<(uint|int)>, compareNode : Node.<(uint|int)> ) : AtomicFunctionNode
 
 TSL function for creating an atomic function node.
 
@@ -1297,6 +1325,12 @@ An atomic variable or element of an atomic buffer.
 **valueNode**
 
 The value that mutates the atomic variable.
+
+**compareNode**
+
+The value the atomic variable is compared with.
+
+Default is `null`.
 
 ### .atomicOr( pointerNode : Node, valueNode : Node.<(uint|int)> ) : AtomicFunctionNode
 
@@ -1568,7 +1602,7 @@ The blend color. A white (#ffffff) blend color does not alter the base color.
 
 ### .blendColor( base : Node.<vec4>, blend : Node.<vec4> ) : Node.<vec4>
 
-This function blends two color based on their alpha values by replicating the behavior of `THREE.NormalBlending`. It assumes both input colors have non-premultiplied alpha.
+This function blends two color based on their alpha values by replicating the behavior of `TRUCE.NormalBlending`. It assumes both input colors have non-premultiplied alpha.
 
 **base**
 
@@ -2526,13 +2560,13 @@ Options for the internal render target.
 
 ### .depthToViewZ( depth : Node.<float>, near : Node.<float>, far : Node.<float>, camera : Camera ) : Node.<float>
 
-TSL function for converting a depth value to a viewZ value.
+TSL function for converting a depth value to a viewZ value, which is negative in front of the camera.
 
-It supports perspective and orthographic cameras and any depth buffer type.
+It supports perspective and orthographic cameras and any depth buffer type. [viewDepth](TSL.html#viewDepth) does the same without `near`, `far` and `camera`, and returns the distance in metres.
 
 **depth**
 
-The depth value.
+The depth value as in the depth buffer.
 
 **near**
 
@@ -3030,7 +3064,7 @@ The resolution of the effect. 0.5 means half the resolution of the texture node.
 
 Default is `1`.
 
-### .getNormalFromDepth( uv : Node.<vec2>, depthTexture : DepthTexture, projectionMatrixInverse : Node.<mat4> ) : Node.<vec3>
+### .getNormalFromDepth( uv : Node.<vec2>, depthTexture : DepthTexture, projectionMatrixInverse : Node.<mat4>, near : Node.<float>, far : Node.<float> ) : Node.<vec3>
 
 Computes a normal vector based on depth data. Can be used as a fallback when no normal render target is available or if flat surface normals are required.
 
@@ -3045,6 +3079,14 @@ The depth texture.
 **projectionMatrixInverse**
 
 The camera's inverse projection matrix.
+
+**near**
+
+The camera's near value. Only used by logarithmic depth.
+
+**far**
+
+The camera's far value. Only used by logarithmic depth. Without it, `far / near` is limited to about 1e7.
 
 **Returns:** The computed normal vector in view space.
 
@@ -3476,20 +3518,6 @@ The native code.
 
 An array of includes.
 
-### .label( node : Node, name : string ) : ContextNode
-
-TSL function for defining a label context value for a given node.
-
-**node**
-
-The node whose context should be modified.
-
-**name**
-
-The name/label to set.
-
-**Deprecated:** Yes
-
 ### .length( x : Node ) : Node.<float>
 
 Calculates the length of a vector.
@@ -3677,6 +3705,8 @@ An array of lights.
 ### .linearDepth( value : Node.<float> ) : ViewportDepthNode.<float>
 
 TSL function for converting a depth buffer value to linear depth in the `[0, 1]` range (near to far). Perspective, orthographic and logarithmic depth are handled according to the camera and renderer.
+
+The camera is the one that renders the material. This is wrong for the depth of a pass in post-processing, use [PassNode#getLinearDepthNode](PassNode.html#getLinearDepthNode) there. Use [viewDepth](TSL.html#viewDepth) for the distance in metres.
 
 **value**
 
@@ -4092,11 +4122,11 @@ The input nodes to be combined using OR.
 
 ### .orthographicDepthToViewZ( depth : Node.<float>, near : Node.<float>, far : Node.<float> ) : Node.<float>
 
-TSL function for converting an orthographic depth value to a viewZ value.
+TSL function for converting an orthographic depth value to a viewZ value, which is negative in front of the camera. Use [viewDepth](TSL.html#viewDepth) for the distance in metres.
 
 **depth**
 
-The orthographic depth.
+The orthographic depth as in the depth buffer, so `1` at the near plane if it is reversed.
 
 **near**
 
@@ -4483,11 +4513,11 @@ Input vector.
 
 ### .perspectiveDepthToViewZ( depth : Node.<float>, near : Node.<float>, far : Node.<float> ) : Node.<float>
 
-TSL function for converting a perspective depth value to a viewZ value.
+TSL function for converting a perspective depth value to a viewZ value, which is negative in front of the camera. Use [viewDepth](TSL.html#viewDepth) for the distance in metres.
 
 **depth**
 
-The perspective depth.
+The perspective depth as in the depth buffer, so `1` at the near plane if it is reversed. It must not be logarithmic.
 
 **near**
 
@@ -6475,6 +6505,16 @@ The value node that should be stored in the texture.
 
 Default is `null`.
 
+### .tileableNoise( uvw : Node.<vec3> ) : Node.<vec4>
+
+Samples a precomputed 3D noise that repeats with a period of `1`. RGB holds three independent fields of gradient noise and A holds billowy noise, all of them with several octaves.
+
+**uvw**
+
+The coordinates.
+
+**Returns:** The noise.
+
 ### .toneMapping( mapping : number, exposure : Node.<float> | number, color : Node.<vec3> | Color ) : ToneMappingNode.<vec3>
 
 TSL function for creating a tone mapping node.
@@ -6771,7 +6811,7 @@ TSL function for creating a uniform node.
 
 **value**
 
-The value of this uniform or your type. Usually a JS primitive or three.js object (vector, matrix, color, texture).
+The value of this uniform or your type. Usually a JS primitive or Truce object (vector, matrix, color, texture).
 
 **type**
 
@@ -7035,6 +7075,33 @@ Default is `0`.
 
 **Returns:** The updated color.
 
+### .viewDepth( value : Node.<float>, camera : Camera ) : Node.<float>
+
+TSL function for the distance in metres (world units): how far something is away from the camera along its view direction. It is positive in front of the camera, the same value as `positionView.z.negate()`, for every camera and every kind of depth buffer.
+
+```js
+viewDepth(); // the surface that is drawn
+viewDepth( viewportDepthTexture() ); // the scene behind a transparent object
+scenePass.getViewDepthNode(); // the scene of a pass, for post-processing
+viewDepth( texture( renderTarget.depthTexture ), otherCamera ); // a scene that another camera has drawn
+```
+
+Where nothing was drawn, a depth buffer returns the `far` value of the camera. It also contains the shift of [Object3D#zLayer](Object3D.html#zLayer), which is 0.028 % of the distance per layer. In post-processing, all sub cameras of an array camera need the same `near` and `far`.
+
+**value**
+
+The depth buffer value. If `null` is provided, the distance of the current fragment is returned.
+
+Default is `null`.
+
+**camera**
+
+The camera that has drawn the depth. By default, the camera of the pass if the value is the depth of a pass, otherwise the current camera.
+
+Default is `null`.
+
+**Returns:** The distance.
+
 ### .viewZToLogarithmicDepth( viewZ : Node.<float>, near : Node.<float>, far : Node.<float> ) : Node.<float>
 
 TSL function for converting a viewZ value to a logarithmic depth value.
@@ -7053,7 +7120,7 @@ The camera's far value.
 
 ### .viewZToOrthographicDepth( viewZ : Node.<float>, near : Node.<float>, far : Node.<float> ) : Node.<float>
 
-TSL function for converting a viewZ value to an orthographic depth value.
+TSL function for converting a viewZ value to an orthographic depth value. It goes from `0` at the near plane to `1` at the far plane, a reversed depth buffer holds [viewZToReversedOrthographicDepth](TSL.html#viewZToReversedOrthographicDepth).
 
 **viewZ**
 
@@ -7069,7 +7136,7 @@ The camera's far value.
 
 ### .viewZToPerspectiveDepth( viewZ : Node.<float>, near : Node.<float>, far : Node.<float> ) : Node.<float>
 
-TSL function for converting a viewZ value to a perspective depth value.
+TSL function for converting a viewZ value to a perspective depth value. It goes from `0` at the near plane to `1` at the far plane, a reversed depth buffer holds [viewZToReversedPerspectiveDepth](TSL.html#viewZToReversedPerspectiveDepth).
 
 Note: {link https://twitter.com/gonnavis/status/1377183786949959682}.
 
@@ -7119,7 +7186,7 @@ The camera's far value.
 
 ### .viewportDepthTexture( uvNode : Node, levelNode : Node, depthTexture : DepthTexture ) : ViewportDepthTextureNode
 
-TSL function for a viewport depth texture node.
+TSL function for a viewport depth texture node. It returns the values of the depth buffer, which is reversed (`1` at the near plane) or logarithmic. Use [viewDepth](TSL.html#viewDepth) to convert them to metres.
 
 **uvNode**
 
@@ -7274,6 +7341,18 @@ The total number of samples.
 Rotation angle in radians (typically from IGN \* 2π).
 
 **Returns:** A 2D point on the unit disk.
+
+### .volumetricParticlesPass( scene : Scene, camera : Camera ) : VolumetricParticlesPassNode
+
+TSL function for creating a volumetric particles pass node.
+
+**scene**
+
+The scene with the particles.
+
+**camera**
+
+The camera to render the scene with.
 
 ### .vxgi( depthNode : TextureNode, normalNode : TextureNode, scene : Scene, camera : Camera, resolution : number ) : VXGINode
 
@@ -7503,7 +7582,7 @@ Debug configuration.
 **checkShaderErrors**  
 boolean
 
-Whether shader errors should be checked or not.
+Has no effect. A shader that does not compile always throws an error.
 
 **diagnostics**  
 Object
@@ -7525,7 +7604,7 @@ A callback function that is executed after a node builder has been created and b
 **onShaderError**  
 function
 
-A callback function that is executed when a shader error happens. Only supported with WebGL 2 right now.
+A callback function that is executed before the error of a shader is thrown. Only supported with WebGL 2 right now.
 
 **getShaderAsync**  
 function

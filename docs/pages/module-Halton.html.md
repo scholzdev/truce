@@ -36,4 +36,4 @@ The number of elements.
 
 ## Source
 
-[examples/jsm/math/Halton.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/math/Halton.js)
+[examples/jsm/math/Halton.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/math/Halton.js)

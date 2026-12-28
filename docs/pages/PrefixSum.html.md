@@ -100,4 +100,4 @@ Frees the GPU-related resources allocated by this instance.
 
 ## Source
 
-[examples/jsm/gpgpu/PrefixSum.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/gpgpu/PrefixSum.js)
+[examples/jsm/gpgpu/PrefixSum.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/gpgpu/PrefixSum.js)

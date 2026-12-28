@@ -46,6 +46,18 @@ The current node builder.
 
 **Overrides:** [BasicLightingModel#indirect](BasicLightingModel.html#indirect)
 
+### .isRequired( lightsNode : LightsNode ) : boolean
+
+Unlike the basic model, this model is affected by lights.
+
+**lightsNode**
+
+The lights node.
+
+**Overrides:** [BasicLightingModel#isRequired](BasicLightingModel.html#isRequired)
+
+**Returns:** Whether the lighting model is required or not.
+
 ## Source
 
-[src/nodes/functions/PhongLightingModel.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/functions/PhongLightingModel.js)
+[src/nodes/functions/PhongLightingModel.js](https://github.com/scholzdev/truce/blob/main/src/nodes/functions/PhongLightingModel.js)

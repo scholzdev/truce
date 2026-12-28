@@ -9,9 +9,9 @@ Requires that normals have been specified in the geometry as a buffer attribute 
 ## Code Example
 
 ```js
-const geometry = new THREE.BoxGeometry( 10, 10, 10, 2, 2, 2 );
-const material = new THREE.MeshStandardMaterial();
-const mesh = new THREE.Mesh( geometry, material );
+const geometry = new TRUCE.BoxGeometry( 10, 10, 10, 2, 2, 2 );
+const material = new TRUCE.MeshStandardMaterial();
+const mesh = new TRUCE.Mesh( geometry, material );
 scene.add( mesh );
 const helper = new VertexNormalsHelper( mesh, 1, 0xff0000 );
 scene.add( helper );
@@ -19,10 +19,10 @@ scene.add( helper );
 
 ## Import
 
-VertexNormalsHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+VertexNormalsHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { VertexNormalsHelper } from 'three/addons/helpers/VertexNormalsHelper.js';
+import { VertexNormalsHelper } from 'truce/addons/helpers/VertexNormalsHelper.js';
 ```
 
 ## Constructor
@@ -87,4 +87,4 @@ Updates the vertex normals preview based on the object's world transform.
 
 ## Source
 
-[examples/jsm/helpers/VertexNormalsHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/helpers/VertexNormalsHelper.js)
+[examples/jsm/helpers/VertexNormalsHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/helpers/VertexNormalsHelper.js)

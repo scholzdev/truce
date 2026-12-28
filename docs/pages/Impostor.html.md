@@ -19,10 +19,10 @@ lod.addLevel( new Impostor( atlas ), 150 );
 
 ## Import
 
-Impostor is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+Impostor is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { Impostor } from 'three/addons/objects/Impostor.js';
+import { Impostor } from 'truce/addons/objects/Impostor.js';
 ```
 
 ## Constructor
@@ -67,4 +67,4 @@ The renderer.
 
 ## Source
 
-[examples/jsm/objects/Impostor.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/Impostor.js)
+[examples/jsm/objects/Impostor.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/Impostor.js)

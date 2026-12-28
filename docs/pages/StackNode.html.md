@@ -160,4 +160,4 @@ The current node builder.
 
 ## Source
 
-[src/nodes/core/StackNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/StackNode.js)
+[src/nodes/core/StackNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/StackNode.js)

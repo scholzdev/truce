@@ -13,8 +13,8 @@ When the camera is transformed or its projection matrix is changed, it's necessa
 ## Code Example
 
 ```js
-const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
-const helper = new THREE.CameraHelper( camera );
+const camera = new TRUCE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+const helper = new TRUCE.CameraHelper( camera );
 scene.add( helper );
 ```
 
@@ -78,4 +78,4 @@ Updates the helper based on the projection matrix of the camera.
 
 ## Source
 
-[src/helpers/CameraHelper.js](https://github.com/mrdoob/three.js/blob/master/src/helpers/CameraHelper.js)
+[src/helpers/CameraHelper.js](https://github.com/scholzdev/truce/blob/main/src/helpers/CameraHelper.js)

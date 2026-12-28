@@ -118,4 +118,4 @@ The parameters of a loop. A number or int/uint node defines the loop's end value
 
 ## Source
 
-[src/nodes/utils/LoopNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/utils/LoopNode.js)
+[src/nodes/utils/LoopNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/utils/LoopNode.js)

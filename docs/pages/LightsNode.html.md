@@ -150,4 +150,4 @@ A reference to the current node builder.
 
 ## Source
 
-[src/nodes/lighting/LightsNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/lighting/LightsNode.js)
+[src/nodes/lighting/LightsNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/lighting/LightsNode.js)

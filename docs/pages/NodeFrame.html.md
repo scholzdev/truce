@@ -118,4 +118,4 @@ The node that should be updated.
 
 ## Source
 
-[src/nodes/core/NodeFrame.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/NodeFrame.js)
+[src/nodes/core/NodeFrame.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/NodeFrame.js)

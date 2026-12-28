@@ -11,10 +11,10 @@ const result = await exporter.parse( dataTexture );
 
 ## Import
 
-KTX2Exporter is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+KTX2Exporter is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { KTX2Exporter } from 'three/addons/exporters/KTX2Exporter.js';
+import { KTX2Exporter } from 'truce/addons/exporters/KTX2Exporter.js';
 ```
 
 ## Constructor
@@ -42,4 +42,4 @@ The render target that should be exported
 
 ## Source
 
-[examples/jsm/exporters/KTX2Exporter.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/exporters/KTX2Exporter.js)
+[examples/jsm/exporters/KTX2Exporter.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/exporters/KTX2Exporter.js)

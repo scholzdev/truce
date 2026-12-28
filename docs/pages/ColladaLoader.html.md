@@ -18,10 +18,10 @@ scene.add( result.scene );
 
 ## Import
 
-ColladaLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ColladaLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
+import { ColladaLoader } from 'truce/addons/loaders/ColladaLoader.js';
 ```
 
 ## Constructor
@@ -70,4 +70,4 @@ The asset path.
 
 ## Source
 
-[examples/jsm/loaders/ColladaLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/ColladaLoader.js)
+[examples/jsm/loaders/ColladaLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/ColladaLoader.js)

@@ -8,10 +8,10 @@ The effect is achieved by rendering into a render target whose dimensions are sc
 
 ## Import
 
-PixelationPassNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+PixelationPassNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { pixelationPass } from 'three/addons/tsl/display/PixelationPassNode.js';
+import { pixelationPass } from 'truce/addons/tsl/display/PixelationPassNode.js';
 ```
 
 ## Constructor
@@ -102,4 +102,4 @@ The current node builder.
 
 ## Source
 
-[examples/jsm/tsl/display/PixelationPassNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/PixelationPassNode.js)
+[examples/jsm/tsl/display/PixelationPassNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/PixelationPassNode.js)

@@ -52,4 +52,4 @@ The light node class.
 
 ## Source
 
-[src/lights/Light.js](https://github.com/mrdoob/three.js/blob/master/src/lights/Light.js)
+[src/lights/Light.js](https://github.com/scholzdev/truce/blob/main/src/lights/Light.js)

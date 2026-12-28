@@ -10,10 +10,10 @@ The default `mapSize` is `1024x1024` per cascade.
 
 ## Import
 
-SunLightShadow is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SunLightShadow is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { SunLightShadow } from 'three/addons/lights/SunLightShadow.js';
+import { SunLightShadow } from 'truce/addons/lights/SunLightShadow.js';
 ```
 
 ## Constructor
@@ -88,4 +88,4 @@ The camera the scene is rendered with.
 
 ## Source
 
-[examples/jsm/lights/SunLightShadow.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/lights/SunLightShadow.js)
+[examples/jsm/lights/SunLightShadow.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/lights/SunLightShadow.js)

@@ -15,10 +15,10 @@ composer.addPass( outputPass );
 
 ## Import
 
-OutputPass is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+OutputPass is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { OutputPass } from 'truce/addons/postprocessing/OutputPass.js';
 ```
 
 ## Constructor
@@ -79,4 +79,4 @@ Whether masking is active or not.
 
 ## Source
 
-[examples/jsm/postprocessing/OutputPass.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/postprocessing/OutputPass.js)
+[examples/jsm/postprocessing/OutputPass.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/postprocessing/OutputPass.js)

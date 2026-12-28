@@ -8,17 +8,17 @@ A special type of box geometry intended for [LineSegments](LineSegments.html).
 
 ```js
 const geometry = new BoxLineGeometry();
-const material = new THREE.LineBasicMaterial( { color: 0x00ff00 } );
-const lines = new THREE.LineSegments( geometry, material );
+const material = new TRUCE.LineBasicMaterial( { color: 0x00ff00 } );
+const lines = new TRUCE.LineSegments( geometry, material );
 scene.add( lines );
 ```
 
 ## Import
 
-BoxLineGeometry is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+BoxLineGeometry is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { BoxLineGeometry } from 'three/addons/geometries/BoxLineGeometry.js';
+import { BoxLineGeometry } from 'truce/addons/geometries/BoxLineGeometry.js';
 ```
 
 ## Constructor
@@ -65,4 +65,4 @@ Default is `1`.
 
 ## Source
 
-[examples/jsm/geometries/BoxLineGeometry.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/geometries/BoxLineGeometry.js)
+[examples/jsm/geometries/BoxLineGeometry.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/geometries/BoxLineGeometry.js)

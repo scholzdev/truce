@@ -11,7 +11,7 @@ A Note on Row-Major and Column-Major Ordering:
 The constructor and [Matrix4#set](Matrix4.html#set) method take arguments in [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order#Column-major_order) order, while internally they are stored in the [Matrix4#elements](Matrix4.html#elements) array in column-major order. This means that calling:
 
 ```js
-const m = new THREE.Matrix4();
+const m = new TRUCE.Matrix4();
 m.set( 11, 12, 13, 14,
        21, 22, 23, 24,
        31, 32, 33, 34,
@@ -27,7 +27,7 @@ m.elements = [ 11, 21, 31, 41,
                14, 24, 34, 44 ];
 ```
 
-and internally all calculations are performed using column-major ordering. However, as the actual ordering makes no difference mathematically and most people are used to thinking about matrices in row-major order, the three.js documentation shows matrices in row-major order. Just bear in mind that if you are reading the source code, you'll have to take the transpose of any matrices outlined here to make sense of the calculations.
+and internally all calculations are performed using column-major ordering. However, as the actual ordering makes no difference mathematically and most people are used to thinking about matrices in row-major order, the Truce documentation shows matrices in row-major order. Just bear in mind that if you are reading the source code, you'll have to take the transpose of any matrices outlined here to make sense of the calculations.
 
 ## Constructor
 
@@ -689,4 +689,4 @@ Transposes this matrix in place.
 
 ## Source
 
-[src/math/Matrix4.js](https://github.com/mrdoob/three.js/blob/master/src/math/Matrix4.js)
+[src/math/Matrix4.js](https://github.com/scholzdev/truce/blob/main/src/math/Matrix4.js)

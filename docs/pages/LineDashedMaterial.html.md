@@ -11,13 +11,13 @@ The material requires the `lineDistance` attribute, so call [Line#computeLineDis
 ## Code Example
 
 ```js
-const material = new THREE.LineDashedMaterial( {
+const material = new TRUCE.LineDashedMaterial( {
 	color: 0xffffff,
 	scale: 1,
 	dashSize: 3,
 	gapSize: 1,
 } );
-const line = new THREE.Line( geometry, material );
+const line = new TRUCE.Line( geometry, material );
 line.computeLineDistances();
 ```
 
@@ -59,4 +59,4 @@ Default is `1`.
 
 ## Source
 
-[src/materials/LineDashedMaterial.js](https://github.com/mrdoob/three.js/blob/master/src/materials/LineDashedMaterial.js)
+[src/materials/LineDashedMaterial.js](https://github.com/scholzdev/truce/blob/main/src/materials/LineDashedMaterial.js)

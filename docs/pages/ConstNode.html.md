@@ -12,7 +12,7 @@ Constructs a new const node.
 
 **value**
 
-The value of this node. Usually a JS primitive or three.js object (vector, matrix, color).
+The value of this node. Usually a JS primitive or Truce object (vector, matrix, color).
 
 **nodeType**
 
@@ -48,4 +48,4 @@ The current node builder.
 
 ## Source
 
-[src/nodes/core/ConstNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/ConstNode.js)
+[src/nodes/core/ConstNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/ConstNode.js)

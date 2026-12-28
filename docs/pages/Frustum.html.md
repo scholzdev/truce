@@ -168,4 +168,4 @@ Default is `false`.
 
 ## Source
 
-[src/math/Frustum.js](https://github.com/mrdoob/three.js/blob/master/src/math/Frustum.js)
+[src/math/Frustum.js](https://github.com/scholzdev/truce/blob/main/src/math/Frustum.js)

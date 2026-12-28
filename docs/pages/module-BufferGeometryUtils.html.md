@@ -2,10 +2,10 @@
 
 ## Import
 
-BufferGeometryUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+BufferGeometryUtils is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
+import * as BufferGeometryUtils from 'truce/addons/utils/BufferGeometryUtils.js';
 ```
 
 ## Methods
@@ -208,4 +208,4 @@ The current draw mode.
 
 ## Source
 
-[examples/jsm/utils/BufferGeometryUtils.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/utils/BufferGeometryUtils.js)
+[examples/jsm/utils/BufferGeometryUtils.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/utils/BufferGeometryUtils.js)

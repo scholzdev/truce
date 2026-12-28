@@ -20,10 +20,10 @@ const reflection = ssr( beauty, prePassDepth, prePassNormal, { camera } );
 
 ## Import
 
-ReprojectedBeautyNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ReprojectedBeautyNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { reprojectedBeauty } from 'three/addons/tsl/display/ReprojectedBeautyNode.js';
+import { reprojectedBeauty } from 'truce/addons/tsl/display/ReprojectedBeautyNode.js';
 ```
 
 ## Constructor
@@ -58,4 +58,4 @@ The pre-pass providing the depth and velocity.
 
 ## Source
 
-[examples/jsm/tsl/display/ReprojectedBeautyNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/ReprojectedBeautyNode.js)
+[examples/jsm/tsl/display/ReprojectedBeautyNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/ReprojectedBeautyNode.js)

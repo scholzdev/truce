@@ -22,7 +22,7 @@ The height of the texture.
 
 The texture type.
 
-Default is `UnsignedIntType`.
+Default is `FloatType`.
 
 **mapping**
 
@@ -108,4 +108,4 @@ Default is `true`.
 
 ## Source
 
-[src/textures/DepthTexture.js](https://github.com/mrdoob/three.js/blob/master/src/textures/DepthTexture.js)
+[src/textures/DepthTexture.js](https://github.com/scholzdev/truce/blob/main/src/textures/DepthTexture.js)

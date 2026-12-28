@@ -6,10 +6,10 @@ This class displays all Rapier Colliders in outline.
 
 ## Import
 
-RapierHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+RapierHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { RapierHelper } from 'three/addons/helpers/RapierHelper.js';
+import { RapierHelper } from 'truce/addons/helpers/RapierHelper.js';
 ```
 
 ## Constructor
@@ -42,4 +42,4 @@ Call this in the render loop to update the outlines.
 
 ## Source
 
-[examples/jsm/helpers/RapierHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/helpers/RapierHelper.js)
+[examples/jsm/helpers/RapierHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/helpers/RapierHelper.js)

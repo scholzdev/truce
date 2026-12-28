@@ -6,10 +6,10 @@ Helper class to manage and display debug visuals for TileShadowNode.
 
 ## Import
 
-TileShadowNodeHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+TileShadowNodeHelper is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { TileShadowNodeHelper } from 'three/addons/tsl/shadows/TileShadowNodeHelper.js';
+import { TileShadowNodeHelper } from 'truce/addons/tsl/shadows/TileShadowNodeHelper.js';
 ```
 
 ## Constructor
@@ -38,4 +38,4 @@ Updates the debug visuals (specifically camera helpers). Should be called within
 
 ## Source
 
-[examples/jsm/tsl/shadows/TileShadowNodeHelper.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/shadows/TileShadowNodeHelper.js)
+[examples/jsm/tsl/shadows/TileShadowNodeHelper.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/shadows/TileShadowNodeHelper.js)

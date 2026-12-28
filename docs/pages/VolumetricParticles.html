@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>VolumetricParticles - Truce Docs</title>
+	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+	<script src="../scripts/highlight.min.js"></script>
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
+	<link type="text/css" rel="stylesheet" href="../styles/page.css">
+</head>
+<body>
+		<p class="inheritance" translate="no"><a href="EventDispatcher.html">EventDispatcher</a> → <a href="Object3D.html">Object3D</a> → </p>
+	<h1 translate="no">VolumetricParticles</h1>
+		<section>
+			<header>
+				<div class="class-description"><p>GPU particles that are rendered as a continuous volume, like smoke and fire.</p>
+<p>The object emits the particles, its material defines how they are born, how they move and how they look. They are
+born in the local space of the object and then move freely in world space, so the object can be transformed at any
+time and leaves a continuous trail when it moves.</p>
+<p>The particles are simulated and rendered by a <a href="VolumetricParticlesPassNode.html">VolumetricParticlesPassNode</a>, they are not visible without it:</p>
+<pre><code class="language-js">const material = new VolumetricParticlesMaterial( { color: 0x888888 } );
+material.emitNode = Fn( ( { position, velocity, life, random } ) => {
+	position.assign( vec3( random(), 0, random() ) );
+	velocity.assign( vec3( 0, 1, 0 ) );
+	life.assign( random().add( 2 ) );
+} );
+material.radiusNode = Fn( ( { age } ) => age.add( 0.2 ) );
+material.densityNode = Fn( ( { age } ) => age.oneMinus() );
+const smoke = new VolumetricParticles( material );
+smoke.maxCount = 1000;
+smoke.emitRate = 200;
+smoke.bounds.set( new TRUCE.Vector3( 0, 2, 0 ), 3 );
+scene.add( smoke );
+const smokePass = volumetricParticlesPass( scene, camera );
+</code></pre>
+<p>Volumes that overlap should be rendered as one, so they hide each other correctly. This is the case if one of
+them is a child of the other one:</p>
+<pre><code class="language-js">smoke.add( flames );
+</code></pre>
+<p>The parent provides the bounds. Such a volume can have one material that is lit and one that only emits light (<code>lights</code>
+is <code>false</code>), the first one of each kind is used.</p>
+<p>If <code>visible</code> is <code>false</code>, the particles are paused.</p></div>
+			</header>
+			<article>
+				<h2 class="subsection-title">Import</h2>
+				<p><span translate="no">VolumetricParticles</span> is an addon, and must be imported explicitly, see <a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Installation#Addons</a>.</p>
+				<pre><code class="language-js">import { VolumetricParticles } from 'truce/addons/objects/VolumetricParticles.js';</code></pre>
+				<div class="container-overview">
+					<h2>Constructor</h2>
+					<h3 class="name name-method" id="VolumetricParticles" translate="no">new <a href="#VolumetricParticles">VolumetricParticles</a><span class="signature">( material : <span class="param-type"><a href="VolumetricParticlesMaterial.html">VolumetricParticlesMaterial</a></span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Constructs new volumetric particles.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">material</strong>
+									</td>
+									<td class="description last">
+										<p>The motion and the look of the particles, which can be shared by several instances.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<h2 class="subsection-title">Properties</h2>
+				<div class="member">
+					<h3 class="name" id="bounds" translate="no">.<a href="#bounds">bounds</a><span class="type-signature"> : <a href="Sphere.html">Sphere</a></span> </h3>
+					<div class="description">
+						<p>The bounds of the volume in the local space of the object. The slices and the shadow planes
+are distributed inside of it, so it should enclose the particles tightly.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="count" translate="no">.<a href="#count">count</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The number of particles that are simulated and rendered, which is limited by <code>maxCount</code>. If fewer particles are
+alive, a lower value saves the costs of the other ones. Unlike <code>maxCount</code>, it can be changed at any time. It should
+not be less than <code>emitRate</code> multiplied by the longest life.</p>
+						<p>Default is <code>Infinity</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="emitRate" translate="no">.<a href="#emitRate">emitRate</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The number of particles emitted per second.</p>
+						<p>Default is <code>100</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="geometry" translate="no">.<a href="#geometry">geometry</a><span class="type-signature"> : <a href="BufferGeometry.html">BufferGeometry</a></span> <span class="type-signature">(readonly) </span></h3>
+					<div class="description">
+						<p>The geometry with the state of the particles, which is updated on the GPU. Like in a geometry for <a href="Points.html">Points</a>, every
+particle is a vertex:</p>
+<ul>
+<li><code>position</code>: The position in world space, <code>w</code> is the normalized age. A particle is alive if it is less than <code>1</code>.</li>
+<li><code>velocity</code>: The velocity in world space, <code>w</code> is the life in seconds.</li>
+<li><code>data</code>: The custom state of the material.</li>
+</ul>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="isVolumetricParticles" translate="no">.<a href="#isVolumetricParticles">isVolumetricParticles</a><span class="type-signature"> : boolean</span> <span class="type-signature">(readonly) </span></h3>
+					<div class="description">
+						<p>This flag can be used for type testing.</p>
+						<p>Default is <code>true</code>.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="material" translate="no">.<a href="#material">material</a><span class="type-signature"> : <a href="VolumetricParticlesMaterial.html">VolumetricParticlesMaterial</a></span> </h3>
+					<div class="description">
+						<p>The motion and the look of the particles.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="maxCount" translate="no">.<a href="#maxCount">maxCount</a><span class="type-signature"> : number</span> </h3>
+					<div class="description">
+						<p>The maximum number of particles alive at the same time. It must be set before the particles are used
+for the first time.</p>
+						<p>Default is <code>1000</code>.</p>
+					</div>
+				</div>
+				<h2 class="subsection-title">Methods</h2>
+					<h3 class="name name-method" id="clone" translate="no">.<a href="#clone">clone</a><span class="signature">( recursive : <span class="param-type">boolean</span> )</span><span class="type-signature"> : <a href="VolumetricParticles.html">VolumetricParticles</a></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Returns new particles of the same kind. They are simulated independently, but share
+the material of this instance.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">recursive</strong>
+									</td>
+									<td class="description last">
+										<p>Whether the children are cloned as well.</p>
+										<p>Default is <code>true</code>.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-overrides"><strong>Overrides:</strong> <a href="Object3D.html#clone">Object3D#clone</a></dt>
+						</dl>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The new particles.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="copy" translate="no">.<a href="#copy">copy</a><span class="signature">( source : <span class="param-type"><a href="VolumetricParticles.html">VolumetricParticles</a></span>, recursive : <span class="param-type">boolean</span> )</span><span class="type-signature"> : <a href="VolumetricParticles.html">VolumetricParticles</a></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Copies the transformation, the bounds and the settings of the given instance, but not its material.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">source</strong>
+									</td>
+									<td class="description last">
+										<p>The instance to copy.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">recursive</strong>
+									</td>
+									<td class="description last">
+										<p>Whether the children are cloned as well.</p>
+										<p>Default is <code>true</code>.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-overrides"><strong>Overrides:</strong> <a href="Object3D.html#copy">Object3D#copy</a></dt>
+						</dl>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> A reference to this instance.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="dispose" translate="no">.<a href="#dispose">dispose</a><span class="signature">()</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Frees the GPU-related resources allocated by this instance. Call this
+method whenever this instance is no longer used in your app. The material is not disposed, as it
+can be shared.</p>
+						</div>
+						<dl class="details">
+							<dt class="tag-overrides"><strong>Overrides:</strong> <a href="Object3D.html#dispose">Object3D#dispose</a></dt>
+						</dl>
+						<h5>Fires:</h5>
+						<ul>
+							<li><a href="VolumetricParticles.html#event:dispose">VolumetricParticles#event:dispose</a></li>
+						</ul>
+					</div>
+					<h3 class="name name-method" id="emit" translate="no">.<a href="#emit">emit</a><span class="signature">( count : <span class="param-type">number</span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Emits the given number of particles at once, in addition to <a href="VolumetricParticles.html#emitRate">VolumetricParticles#emitRate</a>.
+They are born in the next step of the simulation.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">count</strong>
+									</td>
+									<td class="description last">
+										<p>The number of particles.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				<h2 class="subsection-title">Source</h2>
+				<p>
+					<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/VolumetricParticles.js" translate="no" target="_blank" rel="noopener">examples/jsm/objects/VolumetricParticles.js</a>
+				</p>
+			</article>
+		</section>
+<script src="../scripts/linenumber.js"></script>
+<script src="../scripts/page.js"></script>
+</body>
+</html>

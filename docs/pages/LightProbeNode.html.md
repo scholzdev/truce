@@ -20,4 +20,4 @@ Default is `null`.
 
 ## Source
 
-[src/nodes/lighting/LightProbeNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/lighting/LightProbeNode.js)
+[src/nodes/lighting/LightProbeNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/lighting/LightProbeNode.js)

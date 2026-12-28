@@ -13,10 +13,10 @@ const result = await exporter.parse( renderer, options );
 
 ## Import
 
-EXRExporter is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+EXRExporter is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { EXRExporter } from 'three/addons/exporters/EXRExporter.js';
+import { EXRExporter } from 'truce/addons/exporters/EXRExporter.js';
 ```
 
 ## Constructor
@@ -75,4 +75,4 @@ Default is `0`.
 
 ## Source
 
-[examples/jsm/exporters/EXRExporter.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/exporters/EXRExporter.js)
+[examples/jsm/exporters/EXRExporter.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/exporters/EXRExporter.js)

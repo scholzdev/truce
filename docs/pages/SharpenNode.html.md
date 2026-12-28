@@ -8,10 +8,10 @@ Reference: [https://gpuopen.com/fidelityfx-superresolution/](https://gpuopen.com
 
 ## Import
 
-SharpenNode is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SharpenNode is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { sharpen } from 'three/addons/tsl/display/SharpenNode.js';
+import { sharpen } from 'truce/addons/tsl/display/SharpenNode.js';
 ```
 
 ## Constructor
@@ -116,4 +116,4 @@ The current node frame.
 
 ## Source
 
-[examples/jsm/tsl/display/SharpenNode.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/tsl/display/SharpenNode.js)
+[examples/jsm/tsl/display/SharpenNode.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/tsl/display/SharpenNode.js)

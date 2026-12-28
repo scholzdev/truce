@@ -29,10 +29,10 @@ sky.material.uniforms.showSunDisc.value = true;
 
 ## Import
 
-Sky is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+Sky is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { Sky } from 'three/addons/objects/Sky.js';
+import { Sky } from 'truce/addons/objects/Sky.js';
 ```
 
 ## Constructor
@@ -59,4 +59,4 @@ Frees the GPU-related resources allocated by this instance. Call this method whe
 
 ## Source
 
-[examples/jsm/objects/Sky.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/Sky.js)
+[examples/jsm/objects/Sky.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/Sky.js)

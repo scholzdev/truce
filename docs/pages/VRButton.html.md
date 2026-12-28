@@ -10,10 +10,10 @@ document.body.appendChild( VRButton.createButton( renderer ) );
 
 ## Import
 
-VRButton is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+VRButton is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { VRButton } from 'three/addons/webxr/VRButton.js';
+import { VRButton } from 'truce/addons/webxr/VRButton.js';
 ```
 
 ## Static Properties
@@ -46,4 +46,4 @@ Registers a `sessiongranted` event listener. When a session is granted, the VRBu
 
 ## Source
 
-[examples/jsm/webxr/VRButton.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/webxr/VRButton.js)
+[examples/jsm/webxr/VRButton.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/webxr/VRButton.js)

@@ -4,10 +4,10 @@ This class had been written to handle the output of the [NRRDLoader](NRRDLoader.
 
 ## Import
 
-Volume is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+Volume is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { Volume } from 'three/addons/misc/Volume.js';
+import { Volume } from 'truce/addons/misc/Volume.js';
 ```
 
 ## Constructor
@@ -128,6 +128,10 @@ Compute the minimum and the maximum of the data in the volume.
 
 **Returns:** The min/max data as `[min,max]`.
 
+### .dispose()
+
+Frees internal resources.
+
 ### .extractPerpendicularPlane( axis : 'x' | 'y' | 'z', RASIndex : number ) : Object
 
 Compute the orientation of the slice and returns all the information relative to the geometry such as sliceAccess, the plane matrix (orientation and position in RAS coordinate) and the dimensions of the plane in both coordinate system.
@@ -174,6 +178,20 @@ Third coordinate.
 
 **Returns:** The value in the data array.
 
+### .getLightShadow( light : Light ) : Object
+
+Returns which shadow of the volume belongs to a light.
+
+**light**
+
+The light.
+
+**Returns:** Whether it is the main light, its channel of the occlusion and how much of its shadow is only estimated.
+
+### .hide()
+
+Hides the volume in all scenes of the pass.
+
 ### .map( functionToMap : function, context : Object ) : Volume
 
 Apply a function to all the voxels, be careful, the value will be replaced.
@@ -208,6 +226,64 @@ Index of the voxel.
 
 **Returns:** The IJK coordinates as `[x,y,z]`.
 
+### .update( camera : Camera, lights : Array.<Light> )
+
+Updates the bounds and the lights.
+
+**camera**
+
+The camera.
+
+**lights**
+
+The lights of the scene.
+
+### .updateLightPoints( isRendered : boolean )
+
+Updates the points that are rendered into the planes seen from the main light.
+
+**isRendered**
+
+Whether the planes are rendered.
+
+### .updateLightShadow( light : Light, lightShadow : Object )
+
+Updates which shadow of the volume belongs to a light.
+
+**light**
+
+The light.
+
+**lightShadow**
+
+The shadow.
+
+### .updateLights( lights : Array.<Light> )
+
+Selects the lights that are shadowed by the volume. The brightest spot or directional light is shadowed by the whole volume, the next ones by the part of the volume around the slices. Weak lights are not shadowed.
+
+**lights**
+
+The lights of the scene.
+
+### .updateSize( renderTarget : RenderTarget, camera : Camera, resolutionScale : number ) : Vector2
+
+Updates the size of the slices.
+
+**renderTarget**
+
+The render target of the pass.
+
+**camera**
+
+The camera.
+
+**resolutionScale**
+
+The scale of the resolution.
+
+**Returns:** The size of all slices in the atlas.
+
 ## Source
 
-[examples/jsm/misc/Volume.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/misc/Volume.js)
+[examples/jsm/misc/Volume.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/misc/Volume.js)

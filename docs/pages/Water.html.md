@@ -8,16 +8,16 @@ Note that this class can only be used with [WebGLRenderer](WebGLRenderer.html). 
 
 References:
 
-*   [Flat mirror for three.js](https://github.com/Slayvin)
+*   [Flat mirror for Truce](https://github.com/Slayvin)
 *   [An implementation of water shader based on the flat mirror](https://home.adelphi.edu/~stemkoski/)
 *   [Water shader explanations in WebGL](http://29a.ch/slides/2012/webglwater/)
 
 ## Import
 
-Water is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+Water is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { Water } from 'three/addons/objects/Water.js';
+import { Water } from 'truce/addons/objects/Water.js';
 ```
 
 ## Constructor
@@ -147,4 +147,4 @@ Default is `false`.
 
 ## Source
 
-[examples/jsm/objects/Water.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/objects/Water.js)
+[examples/jsm/objects/Water.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/objects/Water.js)

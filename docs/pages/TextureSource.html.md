@@ -82,4 +82,4 @@ See:
 
 ## Source
 
-[src/textures/TextureSource.js](https://github.com/mrdoob/three.js/blob/master/src/textures/TextureSource.js)
+[src/textures/TextureSource.js](https://github.com/scholzdev/truce/blob/main/src/textures/TextureSource.js)

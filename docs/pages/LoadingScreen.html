@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>LoadingScreen - Three.js Docs</title>
+	<title>LoadingScreen - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -16,15 +16,15 @@
 loading manager and the GPU resources created by the renderer until its first frame. Then it fades
 out and removes itself.</p></div>
 				<h2>Code Example</h2>
-				<div translate="no"><pre><code class="language-js">const renderer = new THREE.WebGPURenderer();
+				<div translate="no"><pre><code class="language-js">const renderer = new TRUCE.WebGPURenderer();
 const loadingScreen = new LoadingScreen( renderer );
 loadingScreen.show();
 </code></pre></div>
 			</header>
 			<article>
 				<h2 class="subsection-title">Import</h2>
-				<p><span translate="no">LoadingScreen</span> is an addon, and must be imported explicitly, see <a href="https://threejs.org/manual/#installation#addons" target="_blank" rel="noopener">Installation#Addons</a>.</p>
-				<pre><code class="language-js">import { LoadingScreen } from 'three/addons/misc/LoadingScreen.js';</code></pre>
+				<p><span translate="no">LoadingScreen</span> is an addon, and must be imported explicitly, see <a href="https://github.com/scholzdev/truce" target="_blank" rel="noopener">Installation#Addons</a>.</p>
+				<pre><code class="language-js">import { LoadingScreen } from 'truce/addons/misc/LoadingScreen.js';</code></pre>
 				<div class="container-overview">
 					<h2>Constructor</h2>
 					<h3 class="name name-method" id="LoadingScreen" translate="no">new <a href="#LoadingScreen">LoadingScreen</a><span class="signature">( renderer : <span class="param-type"><a href="Renderer.html">Renderer</a></span> )</span> </h3>
@@ -85,7 +85,7 @@ It is meant to be called once, when the app starts.</p>
 					</div>
 				<h2 class="subsection-title">Source</h2>
 				<p>
-					<a href="https://github.com/mrdoob/three.js/blob/master/examples/jsm/misc/LoadingScreen.js" translate="no" target="_blank" rel="noopener">examples/jsm/misc/LoadingScreen.js</a>
+					<a href="https://github.com/scholzdev/truce/blob/main/examples/jsm/misc/LoadingScreen.js" translate="no" target="_blank" rel="noopener">examples/jsm/misc/LoadingScreen.js</a>
 				</p>
 			</article>
 		</section>

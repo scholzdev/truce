@@ -82,4 +82,4 @@ Sets the values of [Points#morphTargetDictionary](Points.html#morphTargetDiction
 
 ## Source
 
-[src/objects/Points.js](https://github.com/mrdoob/three.js/blob/master/src/objects/Points.js)
+[src/objects/Points.js](https://github.com/scholzdev/truce/blob/main/src/objects/Points.js)

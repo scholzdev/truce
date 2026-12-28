@@ -74,6 +74,10 @@ It must be set to `CustomBlending` if custom blending properties like [BlendMode
 
 Default is `NormalBlending`.
 
+### .premultipliedAlpha : boolean (readonly)
+
+The value of [BlendMode#premultiplyAlpha](BlendMode.html#premultiplyAlpha), with the same name as in [Material#premultipliedAlpha](Material.html#premultipliedAlpha).
+
 ### .premultiplyAlpha : boolean
 
 Defines whether to premultiply the alpha (transparency) value.
@@ -100,6 +104,12 @@ The blending configuration to copy from.
 
 **Returns:** A reference to this instance.
 
+### .getCacheKey() : string
+
+Returns a key that identifies the blending in pipelines.
+
+**Returns:** The cache key.
+
 ## Source
 
-[src/renderers/common/BlendMode.js](https://github.com/mrdoob/three.js/blob/master/src/renderers/common/BlendMode.js)
+[src/renderers/common/BlendMode.js](https://github.com/scholzdev/truce/blob/main/src/renderers/common/BlendMode.js)

@@ -13,10 +13,10 @@ const map = loader.loadAsync( 'luts/NeutralLUT.png' );
 
 ## Import
 
-LUTImageLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LUTImageLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LUTImageLoader } from 'three/addons/loaders/LUTImageLoader.js';
+import { LUTImageLoader } from 'truce/addons/loaders/LUTImageLoader.js';
 ```
 
 ## Constructor
@@ -85,4 +85,4 @@ The LUT size.
 
 ## Source
 
-[examples/jsm/loaders/LUTImageLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/LUTImageLoader.js)
+[examples/jsm/loaders/LUTImageLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/LUTImageLoader.js)

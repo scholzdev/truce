@@ -414,17 +414,11 @@ The sampler value to set.
 
 **Returns:** A reference to this texture node.
 
-### .setUpdateMatrix( value : boolean ) : TextureNode
+### .setUpdateMatrix()
 
-This method has no effect.
-
-**value**
-
-The previous UV matrix setting.
+This method has been removed.
 
 **Deprecated:** Use [textureMatrix](TSL.html#textureMatrix) to transform explicit UVs instead.
-
-**Returns:** A reference to this node.
 
 ### .setup( builder : NodeBuilder )
 
@@ -474,4 +468,4 @@ This method can be invocated in different contexts so `state` can refer to any o
 
 ## Source
 
-[src/nodes/accessors/TextureNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/accessors/TextureNode.js)
+[src/nodes/accessors/TextureNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/accessors/TextureNode.js)

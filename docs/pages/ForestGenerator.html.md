@@ -17,4 +17,4 @@ scene.add( forest.build( terrain ) );
 
 ## Source
 
-[examples/jsm/generators/ForestGenerator.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/generators/ForestGenerator.js)
+[examples/jsm/generators/ForestGenerator.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/generators/ForestGenerator.js)

@@ -106,4 +106,4 @@ The current node builder.
 
 ## Source
 
-[src/nodes/utils/ArrayElementNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/utils/ArrayElementNode.js)
+[src/nodes/utils/ArrayElementNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/utils/ArrayElementNode.js)

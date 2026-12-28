@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>Global - Three.js Docs</title>
+	<title>Global - Truce Docs</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 	<script src="../scripts/highlight.min.js"></script>
-	<link type="text/css" rel="stylesheet" href="../styles/highlight-three.css">
+	<link type="text/css" rel="stylesheet" href="../styles/highlight-truce.css">
 	<link type="text/css" rel="stylesheet" href="../styles/page.css">
 </head>
 <body>
@@ -1797,6 +1797,12 @@ When using VSMShadowMap all shadow receivers will also cast shadows.</p>
 					</div>
 				</div>
 				<div class="member">
+					<h3 class="name" id="blackbody" translate="no">.<a href="#blackbody">blackbody</a> <span class="type-signature">(constant) </span></h3>
+					<div class="description">
+						<p>Color of a black body with a luminance of 1.</p>
+					</div>
+				</div>
+				<div class="member">
 					<h3 class="name" id="buildingPalette" translate="no">.<a href="#buildingPalette">buildingPalette</a> <span class="type-signature">(constant) </span></h3>
 					<div class="description">
 						<p>The NYC masonry palette every tower is dressed from ( hex colours ): limestone-dominant
@@ -1882,6 +1888,12 @@ is <code>true</code>, otherwise <code>1 - sum( influences )</code>.</p>
 					<h3 class="name" id="outgoingLight" translate="no">.<a href="#outgoingLight">outgoingLight</a><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;vec3></span> <span class="type-signature">(constant) </span></h3>
 					<div class="description">
 						<p>A node representing the outgoing light.</p>
+					</div>
+				</div>
+				<div class="member">
+					<h3 class="name" id="phaseHG" translate="no">.<a href="#phaseHG">phaseHG</a> <span class="type-signature">(constant) </span></h3>
+					<div class="description">
+						<p>Henyey-Greenstein phase function.</p>
 					</div>
 				</div>
 				<div class="member">
@@ -2176,6 +2188,101 @@ mullions, with a projecting awning over some shops. Reads as a row of NYC
 storefronts. All pieces are pushed into the caller's <code>parts</code> accumulators.</p>
 						</div>
 					</div>
+					<h3 class="name name-method" id="allocatePoints" translate="no">.<a href="#allocatePoints">allocatePoints</a><span class="signature">( count : <span class="param-type">number</span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Makes sure that there are enough vectors for the points of a caster.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">count</strong>
+									</td>
+									<td class="description last">
+										<p>The number of points.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<h3 class="name name-method" id="arePointsLate" translate="no">.<a href="#arePointsLate">arePointsLate</a><span class="signature">( object : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, count : <span class="param-type">number</span>, appears : <span class="param-type">boolean</span> )</span><span class="type-signature"> : boolean</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Follows the light through the points of a caster to the surfaces behind them, and measures how far the
+shadow in the shadow map is from its place.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">object</strong>
+									</td>
+									<td class="description last">
+										<p>The caster.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">count</strong>
+									</td>
+									<td class="description last">
+										<p>The number of points.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">appears</strong>
+									</td>
+									<td class="description last">
+										<p>Whether the whole shadow has appeared or vanished.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether the shadow is late or not.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="assertNoFights" translate="no">.<a href="#assertNoFights">assertNoFights</a><span class="signature">( scene : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, minGap : <span class="param-type">number</span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Throws if surfaces of a scene would z-fight: they have overlapping triangles
+on (nearly) the same plane which can be seen from the same side. The check runs
+on the CPU and needs no renderer. The message is meant to be read by whoever has
+to fix the scene code, and lists one line per fighting pair of meshes, and one per
+mesh that fights with itself.</p>
+<p><code>WebGPURenderer</code> throws an error for most of these pairs on its own, see <a href="Renderer.html#checkFights">Renderer#checkFights</a>.
+This check finds all of them without drawing, for example in a test.</p>
+<p>Not checked: meshes with different layers (see <a href="Object3D.html#zLayer">Object3D#zLayer</a>), invisible
+objects, materials with <code>polygonOffset</code> enabled or <code>depthTest</code> disabled, two materials
+without <code>depthWrite</code>, surfaces that a shader moves, skinned meshes, and copies of a mesh at
+the same place. Overlaps within one mesh or between its instances are only reported if they
+are on the same plane, face the same side and can look different, which means that they have
+several materials, textures, vertex or instance colors, nodes or transparency.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">scene</strong>
+									</td>
+									<td class="description last">
+										<p>The scene (or sub tree) to check.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">minGap</strong>
+									</td>
+									<td class="description last">
+										<p>Surfaces closer than this distance, in world units, fight.</p>
+										<p>Default is <code>0.001</code>.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
 					<h3 class="name name-method" id="bakeGroups" translate="no">.<a href="#bakeGroups">bakeGroups</a><span class="signature">()</span> </h3>
 					<div class="method">
 						<div class="description">
@@ -2396,6 +2503,40 @@ be shared between instanced meshes.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> Whether the build can bind the instance data of the rendered mesh.</dt>
 						</dl>
 					</div>
+					<h3 class="name name-method" id="captureMatrices" translate="no">.<a href="#captureMatrices">captureMatrices</a><span class="signature">( record : <span class="param-type">Object</span>, object : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, source : <span class="param-type"><a href="InstancedBufferAttribute.html">InstancedBufferAttribute</a> | <a href="DataTexture.html">DataTexture</a></span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Copies the matrices of the instances or bones of the given object.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">record</strong>
+									</td>
+									<td class="description last">
+										<p>The record of the object.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">object</strong>
+									</td>
+									<td class="description last">
+										<p>The 3D object.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">source</strong>
+									</td>
+									<td class="description last">
+										<p>The attribute or texture with the matrices.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
 					<h3 class="name name-method" id="ceilPowerOfTwo" translate="no">.<a href="#ceilPowerOfTwo">ceilPowerOfTwo</a><span class="signature">( value : <span class="param-type">number</span> )</span><span class="type-signature"> : number</span> </h3>
 					<div class="method">
 						<div class="description">
@@ -2453,6 +2594,119 @@ be shared between instanced meshes.</p>
 						<dl class="details">
 							<dt class="tag-returns"><strong>Returns:</strong> The clamped value.</dt>
 						</dl>
+					</div>
+					<h3 class="name name-method" id="clip" translate="no">.<a href="#clip">clip</a><span class="signature">( frustum : <span class="param-type"><a href="Frustum.html">Frustum</a></span>, radius : <span class="param-type">number</span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Cuts off the part of the light behind the current caster that is outside of the given frustum.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">frustum</strong>
+									</td>
+									<td class="description last">
+										<p>The frustum.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">radius</strong>
+									</td>
+									<td class="description last">
+										<p>The radius of the caster.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<h3 class="name name-method" id="collectMovers" translate="no">.<a href="#collectMovers">collectMovers</a><span class="signature">( object : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, motion : <span class="param-type"><a href="ShadowMotion.html">ShadowMotion</a></span>, layers : <span class="param-type"><a href="Layers.html">Layers</a></span>, lightMoved : <span class="param-type">boolean</span>, checkId : <span class="param-type">number</span> )</span><span class="type-signature"> : number</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Collects the casters that are not where they were when the shadow map was drawn.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">object</strong>
+									</td>
+									<td class="description last">
+										<p>The scene or one of its descendants.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">motion</strong>
+									</td>
+									<td class="description last">
+										<p>The shadow motion.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">layers</strong>
+									</td>
+									<td class="description last">
+										<p>The layers of the camera.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">lightMoved</strong>
+									</td>
+									<td class="description last">
+										<p>Whether the light has moved, and with it all shadows.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">checkId</strong>
+									</td>
+									<td class="description last">
+										<p>The ID of the current check.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The number of casters that are part of the shadow map.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="collectReceivers" translate="no">.<a href="#collectReceivers">collectReceivers</a><span class="signature">( object : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, layers : <span class="param-type"><a href="Layers.html">Layers</a></span>, motion : <span class="param-type"><a href="ShadowMotion.html">ShadowMotion</a></span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Collects the objects that a shadow can fall on, without the ones that take their shade along.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">object</strong>
+									</td>
+									<td class="description last">
+										<p>The scene or one of its descendants.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">layers</strong>
+									</td>
+									<td class="description last">
+										<p>The layers of the camera.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">motion</strong>
+									</td>
+									<td class="description last">
+										<p>The shadow motion.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
 					</div>
 					<h3 class="name name-method" id="collectSceneTriangles" translate="no">.<a href="#collectSceneTriangles">collectSceneTriangles</a><span class="signature">( scene : <span class="param-type"><a href="Scene.html">Scene</a></span>, options : <span class="param-type">Object</span> )</span><span class="type-signature"> : Object</span> </h3>
 					<div class="method">
@@ -2826,7 +3080,7 @@ Akin to CSS <code>object-fit: cover</code>.</p>
 						<div class="description">
 							<p>Creates a canvas element configured for block display.</p>
 <p>This is a convenience function that creates a canvas element with
-display style set to 'block', which is commonly used in three.js
+display style set to 'block', which is commonly used in Truce
 rendering contexts to avoid inline element spacing issues.</p>
 						</div>
 						<dl class="details">
@@ -3128,7 +3382,7 @@ faint, vertically-stretched grain, so trunks read near-black against bright fog.
 										<strong translate="no">parameters</strong>
 									</td>
 									<td class="description last">
-										<p><code>barkColor</code> ( a hex, THREE.Color or TSL node ) and <code>barkScale</code> ( a THREE.Vector3 ).</p>
+										<p><code>barkColor</code> ( a hex, TRUCE.Color or TSL node ) and <code>barkScale</code> ( a TRUCE.Vector3 ).</p>
 									</td>
 								</tr>
 							</tbody>
@@ -3282,10 +3536,10 @@ inflate the YCoCg AABB and cause aggressive clipping flicker.</p>
 					<h3 class="name name-method" id="error" translate="no">.<a href="#error">error</a><span class="signature">( &hellip;params : <span class="param-type"><a href="global.html#any">any</a></span> )</span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>Logs an error message with the 'THREE.' prefix.</p>
+							<p>Logs an error message with the 'TRUCE.' prefix.</p>
 <p>If a custom console function is set via setConsoleFunction(), it will be used
 instead of the native console.error. The first parameter is treated as the
-method name and is automatically prefixed with 'THREE.'.</p>
+method name and is automatically prefixed with 'TRUCE.'.</p>
 						</div>
 						<table class="params">
 							<tbody>
@@ -3295,7 +3549,7 @@ method name and is automatically prefixed with 'THREE.'.</p>
 									</td>
 									<td class="description last">
 										<p>The message components. The first param is used as
-the method name and prefixed with 'THREE.'.</p>
+the method name and prefixed with 'TRUCE.'.</p>
 									</td>
 								</tr>
 							</tbody>
@@ -3912,6 +4166,64 @@ are executed when its pass is submitted.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> The array.</dt>
 						</dl>
 					</div>
+					<h3 class="name name-method" id="getLocalBox" translate="no">.<a href="#getLocalBox">getLocalBox</a><span class="signature">( object : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, target : <span class="param-type"><a href="Box3.html">Box3</a></span> )</span><span class="type-signature"> : <a href="Box3.html">Box3</a></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Computes the bounding box of the given object in its local space.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">object</strong>
+									</td>
+									<td class="description last">
+										<p>The 3D object.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">target</strong>
+									</td>
+									<td class="description last">
+										<p>The target box.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The bounding box.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="getMatrixNode" translate="no">.<a href="#getMatrixNode">getMatrixNode</a><span class="signature">( matrices : <span class="param-type"><a href="TextureNode.html">TextureNode</a></span>, index : <span class="param-type"><a href="Node.html">Node</a>.&lt;int></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;mat4></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Creates the node that reads a matrix from the given texture.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">matrices</strong>
+									</td>
+									<td class="description last">
+										<p>The texture node.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">index</strong>
+									</td>
+									<td class="description last">
+										<p>The index of the matrix.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The matrix node.</dt>
+						</dl>
+					</div>
 					<h3 class="name name-method" id="getMembersLayout" translate="no">.<a href="#getMembersLayout">getMembersLayout</a><span class="signature">( members : <span class="param-type">Object.&lt;string, (string|Object)></span> )</span><span class="type-signature"> : Array.&lt;{name: string, type: string, atomic: boolean}></span> </h3>
 					<div class="method">
 						<div class="description">
@@ -4270,6 +4582,27 @@ It is created on first use and again after the instanced mesh released it.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> The skinned position.</dt>
 						</dl>
 					</div>
+					<h3 class="name name-method" id="getSource" translate="no">.<a href="#getSource">getSource</a><span class="signature">( object : <span class="param-type"><a href="Object3D.html">Object3D</a></span> )</span><span class="type-signature"> : <a href="InstancedBufferAttribute.html">InstancedBufferAttribute</a> | <a href="DataTexture.html">DataTexture</a></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Returns the attribute or texture that holds the matrices of the instances or bones of the given object.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">object</strong>
+									</td>
+									<td class="description last">
+										<p>The 3D object.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> The attribute or texture, <code>null</code> if the object moves as a whole.</dt>
+						</dl>
+					</div>
 					<h3 class="name name-method" id="getStrideLength" translate="no">.<a href="#getStrideLength">getStrideLength</a><span class="signature">( vectorLength : <span class="param-type">number</span> )</span><span class="type-signature"> : number</span> </h3>
 					<div class="method">
 						<div class="description">
@@ -4390,6 +4723,59 @@ density increases when moving away from the camera.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> Whether both tangent arrays are defined or not.</dt>
 						</dl>
 					</div>
+					<h3 class="name name-method" id="intersectBox" translate="no">.<a href="#intersectBox">intersectBox</a><span class="signature">( box : <span class="param-type"><a href="Box3.html">Box3</a></span>, matrixWorld : <span class="param-type"><a href="Matrix4.html">Matrix4</a></span>, radius : <span class="param-type">number</span>, start : <span class="param-type">number</span>, end : <span class="param-type">number</span> )</span><span class="type-signature"> : boolean</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Computes where the light through the current caster enters and leaves a box, with room for the size of the caster.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">box</strong>
+									</td>
+									<td class="description last">
+										<p>The box.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">matrixWorld</strong>
+									</td>
+									<td class="description last">
+										<p>The world matrix of the box.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">radius</strong>
+									</td>
+									<td class="description last">
+										<p>The radius of the caster.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">start</strong>
+									</td>
+									<td class="description last">
+										<p>The start of the light, as distance from the caster.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">end</strong>
+									</td>
+									<td class="description last">
+										<p>The end of the light.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether the light goes through the box or not.</dt>
+						</dl>
+					</div>
 					<h3 class="name name-method" id="intersectVolume" translate="no">.<a href="#intersectVolume">intersectVolume</a><span class="signature">( volume : <span class="param-type"><a href="VXGIVolume.html">VXGIVolume</a></span>, origin : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec3></span>, direction : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec3></span> )</span><span class="type-signature"> : Object</span> </h3>
 					<div class="method">
 						<div class="description">
@@ -4466,6 +4852,241 @@ factors outside of the closed interval <code>[0, 1]</code>.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> The interpolation factor.</dt>
 						</dl>
 					</div>
+					<h3 class="name name-method" id="isBoxLate" translate="no">.<a href="#isBoxLate">isBoxLate</a><span class="signature">( object : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, box : <span class="param-type"><a href="Box3.html">Box3</a></span>, matrixThen : <span class="param-type"><a href="Matrix4.html">Matrix4</a></span>, matrixNow : <span class="param-type"><a href="Matrix4.html">Matrix4</a></span>, appears : <span class="param-type">boolean</span> )</span><span class="type-signature"> : boolean</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Checks the corners of a box that has moved.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">object</strong>
+									</td>
+									<td class="description last">
+										<p>The caster.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">box</strong>
+									</td>
+									<td class="description last">
+										<p>The box.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">matrixThen</strong>
+									</td>
+									<td class="description last">
+										<p>The world matrix the box had when the shadow map was drawn.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">matrixNow</strong>
+									</td>
+									<td class="description last">
+										<p>The world matrix of the box.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">appears</strong>
+									</td>
+									<td class="description last">
+										<p>Whether the whole shadow has appeared or vanished.</p>
+										<p>Default is <code>false</code>.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether the shadow is late or not.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="isInDistance" translate="no">.<a href="#isInDistance">isInDistance</a><span class="signature">( lightVector : <span class="param-type"><a href="Node.html">Node</a>.&lt;vec3></span>, cutoffDistance : <span class="param-type"><a href="Node.html">Node</a>.&lt;float></span> )</span><span class="type-signature"> : <a href="Node.html">Node</a>.&lt;bool></span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Returns whether a point is closer to a light than the cutoff distance. <code>getDistanceAttenuation()</code> is exactly <code>0</code> for
+all other points.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">lightVector</strong>
+									</td>
+									<td class="description last">
+										<p>The vector from the point to the light.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">cutoffDistance</strong>
+									</td>
+									<td class="description last">
+										<p>The light's cutoff distance, which must not be <code>0</code>.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether the light reaches the point or not.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="isInShadowMap" translate="no">.<a href="#isInShadowMap">isInShadowMap</a><span class="signature">( radius : <span class="param-type">number</span> )</span><span class="type-signature"> : boolean</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Returns <code>true</code> if the current caster was completely inside the frustum of the shadow map.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">radius</strong>
+									</td>
+									<td class="description last">
+										<p>The radius of the caster.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether the caster was inside or not.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="isLateAt" translate="no">.<a href="#isLateAt">isLateAt</a><span class="signature">( box : <span class="param-type"><a href="Box3.html">Box3</a></span>, axis : <span class="param-type">number</span>, t : <span class="param-type">number</span>, back : <span class="param-type">boolean</span>, matrixWorld : <span class="param-type"><a href="Matrix4.html">Matrix4</a></span>, moved : <span class="param-type">boolean</span>, count : <span class="param-type">number</span>, appears : <span class="param-type">boolean</span> )</span><span class="type-signature"> : boolean</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Measures the lag on one side of a bounding box, or inside of it if the view ends there.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">box</strong>
+									</td>
+									<td class="description last">
+										<p>The bounding box of the receiver.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">axis</strong>
+									</td>
+									<td class="description last">
+										<p>The axis of the side, <code>-1</code> if the view ends inside of the box.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">t</strong>
+									</td>
+									<td class="description last">
+										<p>The distance from the caster.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">back</strong>
+									</td>
+									<td class="description last">
+										<p>Whether it is the side where the light leaves the box.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">matrixWorld</strong>
+									</td>
+									<td class="description last">
+										<p>The world matrix of the receiver.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">moved</strong>
+									</td>
+									<td class="description last">
+										<p>Whether the receiver has moved.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">count</strong>
+									</td>
+									<td class="description last">
+										<p>The number of points.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">appears</strong>
+									</td>
+									<td class="description last">
+										<p>Whether the whole shadow has appeared or vanished.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether the shadow is late or not.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="isLateOn" translate="no">.<a href="#isLateOn">isLateOn</a><span class="signature">( receiver : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, moved : <span class="param-type">boolean</span>, count : <span class="param-type">number</span>, radius : <span class="param-type">number</span>, appears : <span class="param-type">boolean</span> )</span><span class="type-signature"> : boolean</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Measures the lag on one receiver, whose surface is somewhere in its bounding box.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">receiver</strong>
+									</td>
+									<td class="description last">
+										<p>The receiver.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">moved</strong>
+									</td>
+									<td class="description last">
+										<p>Whether the receiver has moved. It takes its shade along, see <a href="ShadowMotion.html">ShadowMotion</a>.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">count</strong>
+									</td>
+									<td class="description last">
+										<p>The number of points.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">radius</strong>
+									</td>
+									<td class="description last">
+										<p>The radius of the caster.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">appears</strong>
+									</td>
+									<td class="description last">
+										<p>Whether the whole shadow has appeared or vanished.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether the shadow is late or not.</dt>
+						</dl>
+					</div>
 					<h3 class="name name-method" id="isOITCapable" translate="no">.<a href="#isOITCapable">isOITCapable</a><span class="signature">( material : <span class="param-type"><a href="Material.html">Material</a></span> )</span><span class="type-signature"> : boolean</span> </h3>
 					<div class="method">
 						<div class="description">
@@ -4485,6 +5106,35 @@ factors outside of the closed interval <code>[0, 1]</code>.</p>
 						</table>
 						<dl class="details">
 							<dt class="tag-returns"><strong>Returns:</strong> Whether the material qualifies for OIT or not.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="isObjectLate" translate="no">.<a href="#isObjectLate">isObjectLate</a><span class="signature">( object : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, checkId : <span class="param-type">number</span> )</span><span class="type-signature"> : boolean</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Returns <code>true</code> if one could see that the shadow of the given caster is late.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">object</strong>
+									</td>
+									<td class="description last">
+										<p>The caster.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">checkId</strong>
+									</td>
+									<td class="description last">
+										<p>The ID of the current check.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether the shadow is late or not.</dt>
 						</dl>
 					</div>
 					<h3 class="name name-method" id="isPowerOfTwo" translate="no">.<a href="#isPowerOfTwo">isPowerOfTwo</a><span class="signature">( value : <span class="param-type">number</span> )</span><span class="type-signature"> : boolean</span> </h3>
@@ -4508,6 +5158,44 @@ factors outside of the closed interval <code>[0, 1]</code>.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> Whether the given integer is a power of two or not.</dt>
 						</dl>
 					</div>
+					<h3 class="name name-method" id="isShadeLate" translate="no">.<a href="#isShadeLate">isShadeLate</a><span class="signature">( object : <span class="param-type"><a href="Object3D.html">Object3D</a></span>, radius : <span class="param-type">number</span>, distance : <span class="param-type">number</span> )</span><span class="type-signature"> : boolean</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Returns <code>true</code> if one could see that the current caster has moved while it keeps the shade
+of something that stands still.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">object</strong>
+									</td>
+									<td class="description last">
+										<p>The caster.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">radius</strong>
+									</td>
+									<td class="description last">
+										<p>The radius of the caster.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">distance</strong>
+									</td>
+									<td class="description last">
+										<p>How far the caster has moved.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether the shade is late or not.</dt>
+						</dl>
+					</div>
 					<h3 class="name name-method" id="isTypedArray" translate="no">.<a href="#isTypedArray">isTypedArray</a><span class="signature">( array : <span class="param-type"><a href="global.html#any">any</a></span> )</span><span class="type-signature"> : boolean</span> </h3>
 					<div class="method">
 						<div class="description">
@@ -4527,6 +5215,27 @@ factors outside of the closed interval <code>[0, 1]</code>.</p>
 						</table>
 						<dl class="details">
 							<dt class="tag-returns"><strong>Returns:</strong> Whether the given object is a typed array.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="isVisible" translate="no">.<a href="#isVisible">isVisible</a><span class="signature">( radius : <span class="param-type">number</span> )</span><span class="type-signature"> : boolean</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Computes which part of the light behind the current caster is inside the shadow map and the view.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">radius</strong>
+									</td>
+									<td class="description last">
+										<p>The radius of the caster.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether there is such a part or not.</dt>
 						</dl>
 					</div>
 					<h3 class="name name-method" id="lerp" translate="no">.<a href="#lerp">lerp</a><span class="signature">( x : <span class="param-type">number</span>, y : <span class="param-type">number</span>, t : <span class="param-type">number</span> )</span><span class="type-signature"> : number</span> </h3>
@@ -4570,10 +5279,10 @@ factors outside of the closed interval <code>[0, 1]</code>.</p>
 					<h3 class="name name-method" id="log" translate="no">.<a href="#log">log</a><span class="signature">( &hellip;params : <span class="param-type"><a href="global.html#any">any</a></span> )</span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>Logs an informational message with the 'THREE.' prefix.</p>
+							<p>Logs an informational message with the 'TRUCE.' prefix.</p>
 <p>If a custom console function is set via setConsoleFunction(), it will be used
 instead of the native console.log. The first parameter is treated as the
-method name and is automatically prefixed with 'THREE.'.</p>
+method name and is automatically prefixed with 'TRUCE.'.</p>
 						</div>
 						<table class="params">
 							<tbody>
@@ -4583,7 +5292,7 @@ method name and is automatically prefixed with 'THREE.'.</p>
 									</td>
 									<td class="description last">
 										<p>The message components. The first param is used as
-the method name and prefixed with 'THREE.'.</p>
+the method name and prefixed with 'TRUCE.'.</p>
 									</td>
 								</tr>
 							</tbody>
@@ -4691,6 +5400,32 @@ for the given value. <code>a2</code> must be greater than <code>a1</code>.</p>
 							<dt class="tag-returns"><strong>Returns:</strong> The mapped value.</dt>
 						</dl>
 					</div>
+					<h3 class="name name-method" id="measureReceiver" translate="no">.<a href="#measureReceiver">measureReceiver</a><span class="signature">( matrixThen : <span class="param-type"><a href="Matrix4.html">Matrix4</a></span>, matrixNow : <span class="param-type"><a href="Matrix4.html">Matrix4</a></span> )</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Updates how far the receivers have moved and turned at most.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">matrixThen</strong>
+									</td>
+									<td class="description last">
+										<p>The world matrix the receiver had when the shadow map was drawn.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">matrixNow</strong>
+									</td>
+									<td class="description last">
+										<p>The world matrix of the receiver.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
 					<h3 class="name name-method" id="normalize" translate="no">.<a href="#normalize">normalize</a><span class="signature">( value : <span class="param-type">number</span>, array : <span class="param-type">TypedArray</span> )</span><span class="type-signature"> : number</span> </h3>
 					<div class="method">
 						<div class="description">
@@ -4791,6 +5526,35 @@ The matrices are kept since the node refers to them, rendering the mesh again re
 						</table>
 						<dl class="details">
 							<dt class="tag-returns"><strong>Returns:</strong> The alternated value.</dt>
+						</dl>
+					</div>
+					<h3 class="name name-method" id="project" translate="no">.<a href="#project">project</a><span class="signature">( point : <span class="param-type"><a href="Vector3.html">Vector3</a></span>, target : <span class="param-type"><a href="Vector3.html">Vector3</a></span> )</span><span class="type-signature"> : boolean</span> </h3>
+					<div class="method">
+						<div class="description">
+							<p>Follows the current ray from the given point to the current surface, and projects the hit to the screen.</p>
+						</div>
+						<table class="params">
+							<tbody>
+								<tr>
+									<td class="name">
+										<strong translate="no">point</strong>
+									</td>
+									<td class="description last">
+										<p>The point.</p>
+									</td>
+								</tr>
+								<tr>
+									<td class="name">
+										<strong translate="no">target</strong>
+									</td>
+									<td class="description last">
+										<p>The position on the screen in pixels.</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<dl class="details">
+							<dt class="tag-returns"><strong>Returns:</strong> Whether there is a position on the screen or not.</dt>
 						</dl>
 					</div>
 					<h3 class="name name-method" id="radToDeg" translate="no">.<a href="#radToDeg">radToDeg</a><span class="signature">( radians : <span class="param-type">number</span> )</span><span class="type-signature"> : number</span> </h3>
@@ -5133,7 +5897,7 @@ direction components. The block is selected arithmetically, so the lookup does n
 						<div class="description">
 							<p>Sets a custom function to handle console output.</p>
 <p>This allows external code to intercept and handle console.log, console.warn,
-and console.error calls made by three.js, which is useful for custom logging,
+and console.error calls made by Truce, which is useful for custom logging,
 testing, or debugging workflows.</p>
 						</div>
 						<table class="params">
@@ -5763,10 +6527,10 @@ single faces that still fail are excluded.</dt>
 					<h3 class="name name-method" id="warn" translate="no">.<a href="#warn">warn</a><span class="signature">( &hellip;params : <span class="param-type"><a href="global.html#any">any</a></span> )</span> </h3>
 					<div class="method">
 						<div class="description">
-							<p>Logs a warning message with the 'THREE.' prefix.</p>
+							<p>Logs a warning message with the 'TRUCE.' prefix.</p>
 <p>If a custom console function is set via setConsoleFunction(), it will be used
 instead of the native console.warn. The first parameter is treated as the
-method name and is automatically prefixed with 'THREE.'.</p>
+method name and is automatically prefixed with 'TRUCE.'.</p>
 						</div>
 						<table class="params">
 							<tbody>
@@ -5776,7 +6540,7 @@ method name and is automatically prefixed with 'THREE.'.</p>
 									</td>
 									<td class="description last">
 										<p>The message components. The first param is used as
-the method name and prefixed with 'THREE.'.</p>
+the method name and prefixed with 'TRUCE.'.</p>
 									</td>
 								</tr>
 							</tbody>
@@ -6129,7 +6893,7 @@ Uses scheduler.yield() when available (Chrome 115+), falls back to requestAnimat
 <span class="param-type">boolean</span>
 				</td>
 			<td class="description last">
-				<p>Whether shader errors should be checked or not.</p>
+				<p>Has no effect. A shader that does not compile always throws an error.</p>
 			</td>
 		</tr>
 		<tr>
@@ -6174,7 +6938,7 @@ Uses scheduler.yield() when available (Chrome 115+), falls back to requestAnimat
 <span class="param-type">function</span>
 				</td>
 			<td class="description last">
-				<p>A callback function that is executed when a shader error happens. Only supported with WebGL 2 right now.</p>
+				<p>A callback function that is executed before the error of a shader is thrown. Only supported with WebGL 2 right now.</p>
 			</td>
 		</tr>
 		<tr>

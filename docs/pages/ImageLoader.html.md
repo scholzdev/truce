@@ -4,12 +4,12 @@
 
 A loader for loading images. The class loads images with the HTML `Image` API.
 
-Please note that `ImageLoader` has dropped support for progress events in `r84`. For an `ImageLoader` that supports progress events, see [this thread](https://github.com/mrdoob/three.js/issues/10439#issuecomment-275785639).
+Please note that `ImageLoader` has dropped support for progress events in `r84`. For an `ImageLoader` that supports progress events, see upstream #10439.
 
 ## Code Example
 
 ```js
-const loader = new THREE.ImageLoader();
+const loader = new TRUCE.ImageLoader();
 const image = await loader.loadAsync( 'image.png' );
 ```
 
@@ -51,4 +51,4 @@ Executed when errors occur. Receives the image's `error` event, not an `Error` i
 
 ## Source
 
-[src/loaders/ImageLoader.js](https://github.com/mrdoob/three.js/blob/master/src/loaders/ImageLoader.js)
+[src/loaders/ImageLoader.js](https://github.com/scholzdev/truce/blob/main/src/loaders/ImageLoader.js)

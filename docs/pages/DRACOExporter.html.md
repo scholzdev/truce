@@ -18,10 +18,10 @@ const data = await exporter.parseAsync( mesh, options );
 
 ## Import
 
-DRACOExporter is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+DRACOExporter is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { DRACOExporter } from 'three/addons/exporters/DRACOExporter.js';
+import { DRACOExporter } from 'truce/addons/exporters/DRACOExporter.js';
 ```
 
 ## Constructor
@@ -119,4 +119,4 @@ Default is `false`.
 
 ## Source
 
-[examples/jsm/exporters/DRACOExporter.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/exporters/DRACOExporter.js)
+[examples/jsm/exporters/DRACOExporter.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/exporters/DRACOExporter.js)

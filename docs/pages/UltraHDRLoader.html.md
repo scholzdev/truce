@@ -24,17 +24,17 @@ Current feature set:
 ```js
 const loader = new UltraHDRLoader();
 const texture = await loader.loadAsync( 'textures/equirectangular/ice_planet_close.jpg' );
-texture.mapping = THREE.EquirectangularReflectionMapping;
+texture.mapping = TRUCE.EquirectangularReflectionMapping;
 scene.background = texture;
 scene.environment = texture;
 ```
 
 ## Import
 
-UltraHDRLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+UltraHDRLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { UltraHDRLoader } from 'three/addons/loaders/UltraHDRLoader.js';
+import { UltraHDRLoader } from 'truce/addons/loaders/UltraHDRLoader.js';
 ```
 
 ## Constructor
@@ -107,4 +107,4 @@ The texture type to set.
 
 ## Source
 
-[examples/jsm/loaders/UltraHDRLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/UltraHDRLoader.js)
+[examples/jsm/loaders/UltraHDRLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/UltraHDRLoader.js)

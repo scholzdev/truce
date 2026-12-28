@@ -56,6 +56,18 @@ The angle to compute the spot attenuation for.
 
 **Returns:** The spot attenuation.
 
+### .setupRange( builder : NodeBuilder ) : Node.<bool>
+
+Overwritten to skip the pixels outside of the cone, and the ones that are further away than the distance of the light.
+
+**builder**
+
+The builder object used for setting up the light.
+
+**Overrides:** [AnalyticLightNode#setupRange](AnalyticLightNode.html#setupRange)
+
+**Returns:** Whether the light reaches the pixel.
+
 ### .update( frame : NodeFrame )
 
 Overwritten to updated spot light specific uniforms.
@@ -68,4 +80,4 @@ A reference to the current node frame.
 
 ## Source
 
-[src/nodes/lighting/SpotLightNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/lighting/SpotLightNode.js)
+[src/nodes/lighting/SpotLightNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/lighting/SpotLightNode.js)

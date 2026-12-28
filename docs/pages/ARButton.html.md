@@ -10,10 +10,10 @@ document.body.appendChild( ARButton.createButton( renderer ) );
 
 ## Import
 
-ARButton is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ARButton is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ARButton } from 'three/addons/webxr/ARButton.js';
+import { ARButton } from 'truce/addons/webxr/ARButton.js';
 ```
 
 ## Static Methods
@@ -34,4 +34,4 @@ The a configuration object for the AR session.
 
 ## Source
 
-[examples/jsm/webxr/ARButton.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/webxr/ARButton.js)
+[examples/jsm/webxr/ARButton.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/webxr/ARButton.js)

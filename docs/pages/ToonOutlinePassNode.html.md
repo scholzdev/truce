@@ -74,4 +74,4 @@ Frees internal resources. Should be called when the node is no longer in use.
 
 ## Source
 
-[src/nodes/display/ToonOutlinePassNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/display/ToonOutlinePassNode.js)
+[src/nodes/display/ToonOutlinePassNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/display/ToonOutlinePassNode.js)

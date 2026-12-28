@@ -9,9 +9,9 @@ Sprites do not cast shadows, setting [Object3D#castShadow](Object3D.html#castSha
 ## Code Example
 
 ```js
-const map = new THREE.TextureLoader().load( 'sprite.png' );
-const material = new THREE.SpriteMaterial( { map: map } );
-const sprite = new THREE.Sprite( material );
+const map = new TRUCE.TextureLoader().load( 'sprite.png' );
+const material = new TRUCE.SpriteMaterial( { map: map } );
+const sprite = new TRUCE.Sprite( material );
 scene.add( sprite );
 ```
 
@@ -83,4 +83,4 @@ The target array that holds the intersection points.
 
 ## Source
 
-[src/objects/Sprite.js](https://github.com/mrdoob/three.js/blob/master/src/objects/Sprite.js)
+[src/objects/Sprite.js](https://github.com/scholzdev/truce/blob/main/src/objects/Sprite.js)

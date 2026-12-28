@@ -133,4 +133,4 @@ Default is `1`.
 
 ## Source
 
-[src/nodes/core/MRTNode.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/core/MRTNode.js)
+[src/nodes/core/MRTNode.js](https://github.com/scholzdev/truce/blob/main/src/nodes/core/MRTNode.js)

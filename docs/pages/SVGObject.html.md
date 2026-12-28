@@ -6,10 +6,10 @@ Can be used to wrap SVG elements into a 3D object.
 
 ## Import
 
-SVGObject is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+SVGObject is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { SVGObject } from 'three/addons/renderers/SVGRenderer.js';
+import { SVGObject } from 'truce/addons/renderers/SVGRenderer.js';
 ```
 
 ## Constructor
@@ -36,4 +36,4 @@ This SVG element.
 
 ## Source
 
-[examples/jsm/renderers/SVGRenderer.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/renderers/SVGRenderer.js)
+[examples/jsm/renderers/SVGRenderer.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/renderers/SVGRenderer.js)

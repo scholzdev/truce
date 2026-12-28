@@ -24,4 +24,4 @@ The lights node.
 
 ## Source
 
-[src/nodes/functions/VolumetricLightingModel.js](https://github.com/mrdoob/three.js/blob/master/src/nodes/functions/VolumetricLightingModel.js)
+[src/nodes/functions/VolumetricLightingModel.js](https://github.com/scholzdev/truce/blob/main/src/nodes/functions/VolumetricLightingModel.js)

@@ -29,10 +29,10 @@ scene.add( object );
 
 ## Import
 
-ThreeMFLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+ThreeMFLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
+import { ThreeMFLoader } from 'truce/addons/loaders/3MFLoader.js';
 ```
 
 ## Constructor
@@ -97,4 +97,4 @@ The raw 3MF asset data as an array buffer.
 
 ## Source
 
-[examples/jsm/loaders/3MFLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/3MFLoader.js)
+[examples/jsm/loaders/3MFLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/3MFLoader.js)

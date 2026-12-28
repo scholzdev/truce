@@ -15,10 +15,10 @@ scene.add( helper );
 
 ## Import
 
-LightProbeGridHelperWebGL is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+LightProbeGridHelperWebGL is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { LightProbeGridHelperWebGL } from 'three/addons/helpers/LightProbeGridHelperWebGL.js';
+import { LightProbeGridHelperWebGL } from 'truce/addons/helpers/LightProbeGridHelperWebGL.js';
 ```
 
 ## Constructor
@@ -57,4 +57,4 @@ Rebuilds instance matrices and UVW attributes from the current probe grid. Call 
 
 ## Source
 
-[examples/jsm/helpers/LightProbeGridHelperWebGL.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/helpers/LightProbeGridHelperWebGL.js)
+[examples/jsm/helpers/LightProbeGridHelperWebGL.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/helpers/LightProbeGridHelperWebGL.js)

@@ -17,10 +17,10 @@ objLoader.setMaterials( materials );
 
 ## Import
 
-MTLLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://threejs.org/manual/#installation#addons).
+MTLLoader is an addon, and must be imported explicitly, see [Installation#Addons](https://github.com/scholzdev/truce).
 
 ```js
-import { MTLLoader } from 'three/addons/loaders/MTLLoader.js';
+import { MTLLoader } from 'truce/addons/loaders/MTLLoader.js';
 ```
 
 ## Constructor
@@ -113,4 +113,4 @@ Default is `false`.
 
 ## Source
 
-[examples/jsm/loaders/MTLLoader.js](https://github.com/mrdoob/three.js/blob/master/examples/jsm/loaders/MTLLoader.js)
+[examples/jsm/loaders/MTLLoader.js](https://github.com/scholzdev/truce/blob/main/examples/jsm/loaders/MTLLoader.js)
