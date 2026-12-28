@@ -393,6 +393,7 @@ function clone( source ) {
 
 	const sourceLookup = new Map();
 	const cloneLookup = new Map();
+	const skeletonLookup = new Map();
 
 	const clone = source.clone();
 
@@ -409,18 +410,22 @@ function clone( source ) {
 
 		const clonedMesh = node;
 		const sourceMesh = sourceLookup.get( node );
-		const sourceBones = sourceMesh.skeleton.bones;
+		const sourceSkeleton = sourceMesh.skeleton;
 
-		clonedMesh.skeleton = sourceMesh.skeleton.clone();
+		// meshes that share a skeleton still do, so its bones are only updated and uploaded once per frame
+
+		let skeleton = skeletonLookup.get( sourceSkeleton );
+
+		if ( skeleton === undefined ) {
+
+			skeleton = sourceSkeleton.clone();
+			skeleton.bones = sourceSkeleton.bones.map( ( bone ) => cloneLookup.get( bone ) );
+			skeletonLookup.set( sourceSkeleton, skeleton );
+
+		}
+
 		clonedMesh.bindMatrix.copy( sourceMesh.bindMatrix );
-
-		clonedMesh.skeleton.bones = sourceBones.map( function ( bone ) {
-
-			return cloneLookup.get( bone );
-
-		} );
-
-		clonedMesh.bind( clonedMesh.skeleton, clonedMesh.bindMatrix );
+		clonedMesh.bind( skeleton, clonedMesh.bindMatrix );
 
 	} );
 
