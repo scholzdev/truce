@@ -1,5 +1,4 @@
 import { clamp } from './MathUtils.js';
-import { warn } from '../utils.js';
 
 /**
  * Class for representing a Quaternion. Quaternions are used in three.js to represent rotations.
@@ -358,7 +357,7 @@ class Quaternion {
 				break;
 
 			default:
-				warn( 'Quaternion: .setFromEuler() encountered an unknown order: ' + order );
+				throw new Error( `THREE.Quaternion: setFromEuler() does not know the order "${ order }". Use XYZ, YZX, ZXY, XZY, YXZ or ZYX.` );
 
 		}
 

@@ -1,7 +1,6 @@
 import { Line } from './Line.js';
 import { Vector3 } from '../math/Vector3.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
-import { warn } from '../utils.js';
 
 const _start = /*@__PURE__*/ new Vector3();
 const _end = /*@__PURE__*/ new Vector3();
@@ -40,30 +39,22 @@ class LineSegments extends Line {
 
 		const geometry = this.geometry;
 
-		// we assume non-indexed geometry
+		if ( geometry.index !== null ) throw new Error( 'THREE.LineSegments: computeLineDistances() needs a geometry without an index. Use geometry.toNonIndexed().' );
 
-		if ( geometry.index === null ) {
+		const positionAttribute = geometry.attributes.position;
+		const lineDistances = [];
 
-			const positionAttribute = geometry.attributes.position;
-			const lineDistances = [];
+		for ( let i = 0, l = positionAttribute.count; i < l; i += 2 ) {
 
-			for ( let i = 0, l = positionAttribute.count; i < l; i += 2 ) {
+			_start.fromBufferAttribute( positionAttribute, i );
+			_end.fromBufferAttribute( positionAttribute, i + 1 );
 
-				_start.fromBufferAttribute( positionAttribute, i );
-				_end.fromBufferAttribute( positionAttribute, i + 1 );
-
-				lineDistances[ i ] = ( i === 0 ) ? 0 : lineDistances[ i - 1 ];
-				lineDistances[ i + 1 ] = lineDistances[ i ] + _start.distanceTo( _end );
-
-			}
-
-			geometry.setAttribute( 'lineDistance', new Float32BufferAttribute( lineDistances, 1 ) );
-
-		} else {
-
-			warn( 'LineSegments.computeLineDistances(): Computation only possible with non-indexed BufferGeometry.' );
+			lineDistances[ i ] = ( i === 0 ) ? 0 : lineDistances[ i - 1 ];
+			lineDistances[ i + 1 ] = lineDistances[ i ] + _start.distanceTo( _end );
 
 		}
+
+		geometry.setAttribute( 'lineDistance', new Float32BufferAttribute( lineDistances, 1 ) );
 
 		return this;
 

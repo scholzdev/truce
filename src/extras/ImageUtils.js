@@ -1,4 +1,4 @@
-import { createElementNS, warn } from '../utils.js';
+import { createElementNS } from '../utils.js';
 import { SRGBToLinear } from '../math/ColorManagement.js';
 
 let _canvas;
@@ -125,8 +125,7 @@ class ImageUtils {
 
 		} else {
 
-			warn( 'ImageUtils.sRGBToLinear(): Unsupported image type. No color space conversion applied.' );
-			return image;
+			throw new Error( 'THREE.ImageUtils: sRGBToLinear() needs an image, a canvas, an ImageBitmap or an object with data.' );
 
 		}
 

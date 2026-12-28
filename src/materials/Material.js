@@ -2,7 +2,6 @@ import { Color } from '../math/Color.js';
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import { FrontSide, NormalBlending, LessEqualDepth, AddEquation, OneMinusSrcAlphaFactor, SrcAlphaFactor, AlwaysStencilFunc, KeepStencilOp } from '../constants.js';
 import { generateUUID } from '../math/MathUtils.js';
-import { warn } from '../utils.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Plane } from '../math/Plane.js';
 
@@ -561,6 +560,7 @@ class Material extends EventDispatcher {
 	 * of materials.
 	 *
 	 * @param {Object} [values] - The material values to set.
+	 * @throws {Error} If a value is undefined, or if the material has no such property.
 	 */
 	setValues( values ) {
 
@@ -572,8 +572,7 @@ class Material extends EventDispatcher {
 
 			if ( newValue === undefined ) {
 
-				warn( `Material: parameter '${ key }' has value of undefined.` );
-				continue;
+				throw new Error( `THREE.Material: The value of "${ key }" for a ${ this.type } is undefined. Leave it out, or set it to null.` );
 
 			}
 
@@ -581,8 +580,7 @@ class Material extends EventDispatcher {
 
 			if ( currentValue === undefined ) {
 
-				warn( `Material: '${ key }' is not a property of THREE.${ this.type }.` );
-				continue;
+				throw new Error( `THREE.Material: A ${ this.type } has no property "${ key }".` );
 
 			}
 
@@ -933,6 +931,14 @@ class Material extends EventDispatcher {
 	 */
 	fromJSON( json, textures ) {
 
+		const getTexture = ( uuid ) => {
+
+			if ( textures[ uuid ] === undefined ) throw new Error( `THREE.Material: The material${ json.name ? ` "${ json.name }"` : '' } uses the texture ${ uuid }, but it does not exist. See MaterialLoader.setTextures().` );
+
+			return textures[ uuid ];
+
+		};
+
 		if ( json.uuid !== undefined ) this.uuid = json.uuid;
 		if ( json.name !== undefined ) this.name = json.name;
 		if ( json.color !== undefined && this.color !== undefined ) this.color.setHex( json.color );
@@ -1056,15 +1062,15 @@ class Material extends EventDispatcher {
 
 		// maps
 
-		if ( json.map !== undefined ) this.map = textures[ json.map ] || null;
-		if ( json.matcap !== undefined ) this.matcap = textures[ json.matcap ] || null;
+		if ( json.map !== undefined ) this.map = getTexture( json.map );
+		if ( json.matcap !== undefined ) this.matcap = getTexture( json.matcap );
 
-		if ( json.alphaMap !== undefined ) this.alphaMap = textures[ json.alphaMap ] || null;
+		if ( json.alphaMap !== undefined ) this.alphaMap = getTexture( json.alphaMap );
 
-		if ( json.bumpMap !== undefined ) this.bumpMap = textures[ json.bumpMap ] || null;
+		if ( json.bumpMap !== undefined ) this.bumpMap = getTexture( json.bumpMap );
 		if ( json.bumpScale !== undefined ) this.bumpScale = json.bumpScale;
 
-		if ( json.normalMap !== undefined ) this.normalMap = textures[ json.normalMap ] || null;
+		if ( json.normalMap !== undefined ) this.normalMap = getTexture( json.normalMap );
 		if ( json.normalMapType !== undefined ) this.normalMapType = json.normalMapType;
 		if ( json.normalScale !== undefined ) {
 
@@ -1082,52 +1088,52 @@ class Material extends EventDispatcher {
 
 		}
 
-		if ( json.displacementMap !== undefined ) this.displacementMap = textures[ json.displacementMap ] || null;
+		if ( json.displacementMap !== undefined ) this.displacementMap = getTexture( json.displacementMap );
 		if ( json.displacementScale !== undefined ) this.displacementScale = json.displacementScale;
 		if ( json.displacementBias !== undefined ) this.displacementBias = json.displacementBias;
 
-		if ( json.roughnessMap !== undefined ) this.roughnessMap = textures[ json.roughnessMap ] || null;
-		if ( json.metalnessMap !== undefined ) this.metalnessMap = textures[ json.metalnessMap ] || null;
+		if ( json.roughnessMap !== undefined ) this.roughnessMap = getTexture( json.roughnessMap );
+		if ( json.metalnessMap !== undefined ) this.metalnessMap = getTexture( json.metalnessMap );
 
-		if ( json.emissiveMap !== undefined ) this.emissiveMap = textures[ json.emissiveMap ] || null;
+		if ( json.emissiveMap !== undefined ) this.emissiveMap = getTexture( json.emissiveMap );
 		if ( json.emissiveIntensity !== undefined ) this.emissiveIntensity = json.emissiveIntensity;
 
-		if ( json.specularMap !== undefined ) this.specularMap = textures[ json.specularMap ] || null;
-		if ( json.specularIntensityMap !== undefined ) this.specularIntensityMap = textures[ json.specularIntensityMap ] || null;
-		if ( json.specularColorMap !== undefined ) this.specularColorMap = textures[ json.specularColorMap ] || null;
+		if ( json.specularMap !== undefined ) this.specularMap = getTexture( json.specularMap );
+		if ( json.specularIntensityMap !== undefined ) this.specularIntensityMap = getTexture( json.specularIntensityMap );
+		if ( json.specularColorMap !== undefined ) this.specularColorMap = getTexture( json.specularColorMap );
 
-		if ( json.envMap !== undefined ) this.envMap = textures[ json.envMap ] || null;
+		if ( json.envMap !== undefined ) this.envMap = getTexture( json.envMap );
 		if ( json.envMapRotation !== undefined ) this.envMapRotation.fromArray( json.envMapRotation );
 		if ( json.envMapIntensity !== undefined ) this.envMapIntensity = json.envMapIntensity;
 
 		if ( json.reflectivity !== undefined ) this.reflectivity = json.reflectivity;
 		if ( json.refractionRatio !== undefined ) this.refractionRatio = json.refractionRatio;
 
-		if ( json.lightMap !== undefined ) this.lightMap = textures[ json.lightMap ] || null;
+		if ( json.lightMap !== undefined ) this.lightMap = getTexture( json.lightMap );
 		if ( json.lightMapIntensity !== undefined ) this.lightMapIntensity = json.lightMapIntensity;
 
-		if ( json.aoMap !== undefined ) this.aoMap = textures[ json.aoMap ] || null;
+		if ( json.aoMap !== undefined ) this.aoMap = getTexture( json.aoMap );
 		if ( json.aoMapIntensity !== undefined ) this.aoMapIntensity = json.aoMapIntensity;
 
-		if ( json.gradientMap !== undefined ) this.gradientMap = textures[ json.gradientMap ] || null;
+		if ( json.gradientMap !== undefined ) this.gradientMap = getTexture( json.gradientMap );
 
-		if ( json.clearcoatMap !== undefined ) this.clearcoatMap = textures[ json.clearcoatMap ] || null;
-		if ( json.clearcoatRoughnessMap !== undefined ) this.clearcoatRoughnessMap = textures[ json.clearcoatRoughnessMap ] || null;
-		if ( json.clearcoatNormalMap !== undefined ) this.clearcoatNormalMap = textures[ json.clearcoatNormalMap ] || null;
+		if ( json.clearcoatMap !== undefined ) this.clearcoatMap = getTexture( json.clearcoatMap );
+		if ( json.clearcoatRoughnessMap !== undefined ) this.clearcoatRoughnessMap = getTexture( json.clearcoatRoughnessMap );
+		if ( json.clearcoatNormalMap !== undefined ) this.clearcoatNormalMap = getTexture( json.clearcoatNormalMap );
 		if ( json.clearcoatNormalScale !== undefined ) this.clearcoatNormalScale = new Vector2().fromArray( json.clearcoatNormalScale );
-		if ( json.diffuseRoughnessMap !== undefined ) this.diffuseRoughnessMap = textures[ json.diffuseRoughnessMap ] || null;
-		if ( json.retroreflectivityMap !== undefined ) this.retroreflectivityMap = textures[ json.retroreflectivityMap ] || null;
+		if ( json.diffuseRoughnessMap !== undefined ) this.diffuseRoughnessMap = getTexture( json.diffuseRoughnessMap );
+		if ( json.retroreflectivityMap !== undefined ) this.retroreflectivityMap = getTexture( json.retroreflectivityMap );
 
-		if ( json.iridescenceMap !== undefined ) this.iridescenceMap = textures[ json.iridescenceMap ] || null;
-		if ( json.iridescenceThicknessMap !== undefined ) this.iridescenceThicknessMap = textures[ json.iridescenceThicknessMap ] || null;
+		if ( json.iridescenceMap !== undefined ) this.iridescenceMap = getTexture( json.iridescenceMap );
+		if ( json.iridescenceThicknessMap !== undefined ) this.iridescenceThicknessMap = getTexture( json.iridescenceThicknessMap );
 
-		if ( json.transmissionMap !== undefined ) this.transmissionMap = textures[ json.transmissionMap ] || null;
-		if ( json.thicknessMap !== undefined ) this.thicknessMap = textures[ json.thicknessMap ] || null;
+		if ( json.transmissionMap !== undefined ) this.transmissionMap = getTexture( json.transmissionMap );
+		if ( json.thicknessMap !== undefined ) this.thicknessMap = getTexture( json.thicknessMap );
 
-		if ( json.anisotropyMap !== undefined ) this.anisotropyMap = textures[ json.anisotropyMap ] || null;
+		if ( json.anisotropyMap !== undefined ) this.anisotropyMap = getTexture( json.anisotropyMap );
 
-		if ( json.sheenColorMap !== undefined ) this.sheenColorMap = textures[ json.sheenColorMap ] || null;
-		if ( json.sheenRoughnessMap !== undefined ) this.sheenRoughnessMap = textures[ json.sheenRoughnessMap ] || null;
+		if ( json.sheenColorMap !== undefined ) this.sheenColorMap = getTexture( json.sheenColorMap );
+		if ( json.sheenRoughnessMap !== undefined ) this.sheenRoughnessMap = getTexture( json.sheenRoughnessMap );
 
 		return this;
 

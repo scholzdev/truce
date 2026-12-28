@@ -6,7 +6,6 @@ import { Vector3 } from '../math/Vector3.js';
 import { Vector4 } from '../math/Vector4.js';
 import { Ray } from '../math/Ray.js';
 import { AttachedBindMode, DetachedBindMode } from '../constants.js';
-import { warn } from '../utils.js';
 
 const _baseVector = /*@__PURE__*/ new Vector4();
 
@@ -315,7 +314,7 @@ class SkinnedMesh extends Mesh {
 
 		} else {
 
-			warn( 'SkinnedMesh: Unrecognized bindMode: ' + this.bindMode );
+			throw new Error( `THREE.SkinnedMesh: Unsupported bindMode${ this.name ? ` of "${ this.name }"` : '' }: ${ this.bindMode }. Use AttachedBindMode or DetachedBindMode.` );
 
 		}
 

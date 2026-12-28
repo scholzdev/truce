@@ -1,6 +1,6 @@
 import { ImageUtils } from '../extras/ImageUtils.js';
 import { generateUUID } from '../math/MathUtils.js';
-import { warn, warnOnce } from '../utils.js';
+import { warnOnce } from '../utils.js';
 
 let _sourceId = 0;
 
@@ -218,8 +218,7 @@ function serializeImage( image ) {
 
 		} else {
 
-			warn( 'Texture: Unable to serialize Texture.' );
-			return {};
+			throw new Error( 'THREE.TextureSource: The image of a texture can\'t be saved, because it has no data. Only images, canvases, image bitmaps and data textures can be saved.' );
 
 		}
 

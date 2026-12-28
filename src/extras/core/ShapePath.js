@@ -4,7 +4,6 @@ import { Vector2 } from '../../math/Vector2.js';
 import { Path } from './Path.js';
 import { Shape } from './Shape.js';
 import { ShapeUtils } from '../ShapeUtils.js';
-import { warn } from '../../utils.js';
 
 /**
  * This class is used to convert a series of paths to an array of
@@ -215,12 +214,11 @@ class ShapePath {
 		}
 
 		// Resolve fill-rule. Defaults to 'nonzero'.
-		let fillRule = ( this.userData.style && this.userData.style.fillRule ) || 'nonzero';
+		const fillRule = ( this.userData.style && this.userData.style.fillRule ) || 'nonzero';
 
 		if ( fillRule !== 'nonzero' && fillRule !== 'evenodd' ) {
 
-			warn( 'Fill-rule "' + fillRule + '" is not supported, falling back to "nonzero".' );
-			fillRule = 'nonzero';
+			throw new Error( `THREE.ShapePath: Unsupported fill rule "${ fillRule }". Use "nonzero" or "evenodd".` );
 
 		}
 

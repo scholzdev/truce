@@ -8,7 +8,7 @@ import { Object3D } from './Object3D.js';
 import { Matrix4 } from '../math/Matrix4.js';
 import { Matrix3 } from '../math/Matrix3.js';
 import { generateUUID } from '../math/MathUtils.js';
-import { arrayNeedsUint32, warn, error } from '../utils.js';
+import { arrayNeedsUint32, warn } from '../utils.js';
 
 let _id = 0;
 
@@ -20,6 +20,40 @@ const _boxMorphTargets = /*@__PURE__*/ new Box3();
 const _vector = /*@__PURE__*/ new Vector3();
 const _min = /*@__PURE__*/ new Vector3();
 const _max = /*@__PURE__*/ new Vector3();
+
+/**
+ * Describes a geometry in an error message.
+ *
+ * @private
+ * @param {BufferGeometry} geometry - The geometry.
+ * @return {string} The description.
+ */
+function describe( { type, name } ) {
+
+	return name ? `the ${ type } "${ name }"` : `a ${ type }`;
+
+}
+
+/**
+ * Returns the message for a geometry whose positions are not all numbers.
+ *
+ * @private
+ * @param {BufferGeometry} geometry - The geometry.
+ * @return {string} The message.
+ */
+function getNaNMessage( geometry ) {
+
+	const { position } = geometry.attributes;
+
+	let vertex = 0;
+
+	while ( vertex < position.count && ! Number.isNaN( position.getX( vertex ) + position.getY( vertex ) + ( position.itemSize > 2 ? position.getZ( vertex ) : 0 ) ) ) vertex ++;
+
+	const place = vertex < position.count ? `The vertex ${ vertex } of ${ describe( geometry ) } has a position with NaN` : `The morph targets of ${ describe( geometry ) } have positions with NaN`;
+
+	return `THREE.BufferGeometry: ${ place }, so its bounds can't be computed.`;
+
+}
 
 /**
  * A representation of mesh, line, or point geometry. Includes vertex
@@ -615,18 +649,16 @@ class BufferGeometry extends EventDispatcher {
 
 		} else {
 
-			const l = Math.min( points.length, positionAttribute.count ); // make sure data do not exceed buffer size
+			if ( points.length > positionAttribute.count ) {
 
-			for ( let i = 0; i < l; i ++ ) {
-
-				const point = points[ i ];
-				positionAttribute.setXYZ( i, point.x, point.y, point.z || 0 );
+				throw new Error( `THREE.BufferGeometry: setFromPoints() got ${ points.length } points, but the geometry only has room for ${ positionAttribute.count }. Call dispose() and create a new geometry.` );
 
 			}
 
-			if ( points.length > positionAttribute.count ) {
+			for ( let i = 0, l = points.length; i < l; i ++ ) {
 
-				warn( 'BufferGeometry: Buffer size too small for points data. Use .dispose() and create a new geometry.' );
+				const point = points[ i ];
+				positionAttribute.setXYZ( i, point.x, point.y, point.z || 0 );
 
 			}
 
@@ -642,28 +674,23 @@ class BufferGeometry extends EventDispatcher {
 	 * Computes the bounding box of the geometry, and updates the `boundingBox` member.
 	 * The bounding box is not computed by the engine; it must be computed by your app.
 	 * You may need to recompute the bounding box if the geometry vertices are modified.
+	 *
+	 * @throws {Error} If the positions contain NaN values, or if they are only known to the graphics card (`GLBufferAttribute`).
 	 */
 	computeBoundingBox() {
-
-		if ( this.boundingBox === null ) {
-
-			this.boundingBox = new Box3();
-
-		}
 
 		const position = this.attributes.position;
 		const morphAttributesPosition = this.morphAttributes.position;
 
 		if ( position && position.isGLBufferAttribute ) {
 
-			error( 'BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.', this );
+			throw new Error( `THREE.BufferGeometry: The bounding box of ${ describe( this ) } can't be computed, because its positions are a GLBufferAttribute. Set geometry.boundingBox instead.` );
 
-			this.boundingBox.set(
-				new Vector3( - Infinity, - Infinity, - Infinity ),
-				new Vector3( + Infinity, + Infinity, + Infinity )
-			);
+		}
 
-			return;
+		if ( this.boundingBox === null ) {
+
+			this.boundingBox = new Box3();
 
 		}
 
@@ -707,7 +734,9 @@ class BufferGeometry extends EventDispatcher {
 
 		if ( isNaN( this.boundingBox.min.x ) || isNaN( this.boundingBox.min.y ) || isNaN( this.boundingBox.min.z ) ) {
 
-			error( 'BufferGeometry.computeBoundingBox(): Computed min/max have NaN values. The "position" attribute is likely to have NaN values.', this );
+			this.boundingBox = null;
+
+			throw new Error( getNaNMessage( this ) );
 
 		}
 
@@ -717,25 +746,23 @@ class BufferGeometry extends EventDispatcher {
 	 * Computes the bounding sphere of the geometry, and updates the `boundingSphere` member.
 	 * The engine automatically computes the bounding sphere when it is needed, e.g., for ray casting or view frustum culling.
 	 * You may need to recompute the bounding sphere if the geometry vertices are modified.
+	 *
+	 * @throws {Error} If the positions contain NaN values, or if they are only known to the graphics card (`GLBufferAttribute`).
 	 */
 	computeBoundingSphere() {
-
-		if ( this.boundingSphere === null ) {
-
-			this.boundingSphere = new Sphere();
-
-		}
 
 		const position = this.attributes.position;
 		const morphAttributesPosition = this.morphAttributes.position;
 
 		if ( position && position.isGLBufferAttribute ) {
 
-			error( 'BufferGeometry.computeBoundingSphere(): GLBufferAttribute requires a manual bounding sphere.', this );
+			throw new Error( `THREE.BufferGeometry: The bounding sphere of ${ describe( this ) } can't be computed, because its positions are a GLBufferAttribute. Set geometry.boundingSphere instead, for example to new Sphere( new Vector3(), Infinity ).` );
 
-			this.boundingSphere.set( new Vector3(), Infinity );
+		}
 
-			return;
+		if ( this.boundingSphere === null ) {
+
+			this.boundingSphere = new Sphere();
 
 		}
 
@@ -822,7 +849,9 @@ class BufferGeometry extends EventDispatcher {
 
 			if ( isNaN( this.boundingSphere.radius ) ) {
 
-				error( 'BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values.', this );
+				this.boundingSphere = null;
+
+				throw new Error( getNaNMessage( this ) );
 
 			}
 
@@ -836,6 +865,8 @@ class BufferGeometry extends EventDispatcher {
 	 * The computation is only supported for indexed geometries and if position, normal, and uv attributes
 	 * are defined. When using a tangent space normal map, prefer the MikkTSpace algorithm provided by
 	 * {@link module:BufferGeometryUtils~computeMikkTSpaceTangents | BufferGeometryUtils.computeMikkTSpaceTangents()} instead.
+	 *
+	 * @throws {Error} If the index or one of the attributes is missing.
 	 */
 	computeTangents() {
 
@@ -850,8 +881,7 @@ class BufferGeometry extends EventDispatcher {
 			 attributes.normal === undefined ||
 			 attributes.uv === undefined ) {
 
-			error( 'BufferGeometry: .computeTangents() failed. Missing required attributes (index, position, normal or uv)' );
-			return;
+			throw new Error( `THREE.BufferGeometry: The tangents of ${ describe( this ) } can't be computed. This needs an index, and the attributes "position", "normal" and "uv".` );
 
 		}
 
