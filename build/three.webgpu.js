@@ -3,9 +3,9 @@
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
  */
-import { Material, LineBasicMaterial, LineDashedMaterial, NoBlending, warnOnce, MeshNormalMaterial, SRGBColorSpace, RenderTarget, CubeTexture, BoxGeometry, BackSide, Mesh, Scene, LinearMipmapLinearFilter, LinearFilter, CubeCamera, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeReflectionMapping, CubeRefractionMapping, warn, AddOperation, MixOperation, MultiplyOperation, MeshBasicMaterial, MeshLambertMaterial, MeshPhongMaterial, MeshStandardMaterial, MeshPhysicalMaterial, MeshToonMaterial, MeshMatcapMaterial, SpriteMaterial, PointsMaterial, Vector2, ShadowMaterial, WebGLCoordinateSystem, Vector3, DataTexture, RGBAFormat, FloatType, Matrix3, hasCallback, nthDecal, DynamicDrawUsage, Uint32BufferAttribute, Uint16BufferAttribute, error, ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType, IntType, UnsignedIntType, AlphaFormat, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, getByteLength, NormalBlending, LessEqualDepth, LessDepth, DoubleSide, Vector4, DepthTexture, ColorManagement, SRGBTransfer, SphereGeometry, Color, Matrix2, Matrix4, LinearMipmapNearestFilter, NearestMipmapLinearFilter, REVISION, Data3DTexture, Texture, Plane, EventDispatcher, PerspectiveCamera, ArrayCamera, PlaneGeometry, FrontSide, CustomBlending, AddEquation, ZeroFactor, CylinderGeometry, Quaternion, WebXRController, toNormalizedProjectionMatrix, toReversedProjectionMatrix, RAD2DEG, FramebufferTexture, Frustum, FrustumArray, getZLayer, LinearSRGBColorSpace, floorPowerOfTwo, NoToneMapping, PCFShadowMap, PCFSoftShadowMap, RenderObjectRefreshType, VSMShadowMap, yieldToMain, NoColorSpace, createCanvasElement, RGBAIntegerFormat, MaxEquation, MinEquation, ReverseSubtractEquation, SubtractEquation, OneMinusConstantAlphaFactor, ConstantAlphaFactor, OneMinusConstantColorFactor, ConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, DstAlphaFactor, DstColorFactor, SrcAlphaSaturateFactor, SrcAlphaFactor, SrcColorFactor, OneFactor, CullFaceNone, CullFaceBack, CullFaceFront, MaterialBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, AlwaysDepth, NeverDepth, ReversedDepthFuncs, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NearestMipmapNearestFilter, NearestFilter, NotEqualCompare, GreaterCompare, GreaterEqualCompare, EqualCompare, LessEqualCompare, LessCompare, AlwaysCompare, NeverCompare, LinearTransfer, Compatibility, isTypedArray, NotEqualStencilFunc, GreaterStencilFunc, GreaterEqualStencilFunc, EqualStencilFunc, LessEqualStencilFunc, LessStencilFunc, AlwaysStencilFunc, NeverStencilFunc, DecrementWrapStencilOp, IncrementWrapStencilOp, DecrementStencilOp, IncrementStencilOp, InvertStencilOp, ReplaceStencilOp, ZeroStencilOp, KeepStencilOp, WebGPUCoordinateSystem, SpotLight, PointLight, DirectionalLight, RectAreaLight, AmbientLight, HemisphereLight, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, AgXToneMapping, NeutralToneMapping, Group, Loader, FileLoader, MaterialLoader, ObjectLoader } from './three.core.js';
+import { Material, LineBasicMaterial, LineDashedMaterial, NoBlending, warnOnce, MeshNormalMaterial, SRGBColorSpace, RenderTarget, CubeTexture, BoxGeometry, BackSide, Mesh, Scene, LinearMipmapLinearFilter, LinearFilter, CubeCamera, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeReflectionMapping, CubeRefractionMapping, warn, AddOperation, MixOperation, MultiplyOperation, MeshBasicMaterial, MeshLambertMaterial, MeshPhongMaterial, MeshStandardMaterial, MeshPhysicalMaterial, MeshToonMaterial, MeshMatcapMaterial, SpriteMaterial, PointsMaterial, Vector2, ShadowMaterial, WebGLCoordinateSystem, Vector3, DataTexture, RGBAFormat, FloatType, Matrix4, Matrix3, hasCallback, nthDecal, DynamicDrawUsage, Uint32BufferAttribute, Uint16BufferAttribute, error, ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType, IntType, UnsignedIntType, AlphaFormat, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, getByteLength, NormalBlending, LessEqualDepth, LessDepth, DoubleSide, Vector4, DepthTexture, ColorManagement, SRGBTransfer, SphereGeometry, Color, Matrix2, LinearMipmapNearestFilter, NearestMipmapLinearFilter, REVISION, Data3DTexture, Texture, Plane, EventDispatcher, PerspectiveCamera, ArrayCamera, PlaneGeometry, FrontSide, CustomBlending, AddEquation, ZeroFactor, CylinderGeometry, Quaternion, WebXRController, toNormalizedProjectionMatrix, toReversedProjectionMatrix, RAD2DEG, FramebufferTexture, Frustum, FrustumArray, getZLayer, LinearSRGBColorSpace, floorPowerOfTwo, NoToneMapping, PCFShadowMap, PCFSoftShadowMap, RenderObjectRefreshType, VSMShadowMap, yieldToMain, NoColorSpace, createCanvasElement, RGBAIntegerFormat, MaxEquation, MinEquation, ReverseSubtractEquation, SubtractEquation, OneMinusConstantAlphaFactor, ConstantAlphaFactor, OneMinusConstantColorFactor, ConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, DstAlphaFactor, DstColorFactor, SrcAlphaSaturateFactor, SrcAlphaFactor, SrcColorFactor, OneFactor, CullFaceNone, CullFaceBack, CullFaceFront, MaterialBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, AlwaysDepth, NeverDepth, ReversedDepthFuncs, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NearestMipmapNearestFilter, NearestFilter, NotEqualCompare, GreaterCompare, GreaterEqualCompare, EqualCompare, LessEqualCompare, LessCompare, AlwaysCompare, NeverCompare, LinearTransfer, Compatibility, isTypedArray, NotEqualStencilFunc, GreaterStencilFunc, GreaterEqualStencilFunc, EqualStencilFunc, LessEqualStencilFunc, LessStencilFunc, AlwaysStencilFunc, NeverStencilFunc, DecrementWrapStencilOp, IncrementWrapStencilOp, DecrementStencilOp, IncrementStencilOp, InvertStencilOp, ReplaceStencilOp, ZeroStencilOp, KeepStencilOp, WebGPUCoordinateSystem, SpotLight, PointLight, DirectionalLight, RectAreaLight, AmbientLight, HemisphereLight, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, AgXToneMapping, NeutralToneMapping, Group, Loader, FileLoader, MaterialLoader, ObjectLoader } from './three.core.js';
 export { AdditiveAnimationBlendMode, AnimationAction, AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, AnimationUtils, ArcCurve, ArrowHelper, AttachedBindMode, Audio, AudioAnalyser, AudioContext, AudioListener, AudioLoader, AxesHelper, BasicDepthPacking, BasicShadowMap, BatchedMesh, BezierInterpolant, Bone, BooleanKeyframeTrack, Box2, Box3, Box3Helper, BoxHelper, BufferAttribute, BufferGeometry, BufferGeometryLoader, Cache, Camera, CameraHelper, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CircleGeometry, Clock, ColorKeyframeTrack, CompressedArrayTexture, CompressedCubeTexture, CompressedTexture, CompressedTextureLoader, ConeGeometry, Controls, CubeDepthTexture, CubeTextureLoader, CubicBezierCurve, CubicBezierCurve3, CubicInterpolant, CullFaceFrontBack, Curve, CurvePath, CustomToneMapping, Cylindrical, DataArrayTexture, DataTextureLoader, DataUtils, Decal, DefaultLoadingManager, DetachedBindMode, DirectionalLightHelper, DiscreteInterpolant, DodecahedronGeometry, DynamicCopyUsage, DynamicReadUsage, EdgesGeometry, EllipseCurve, Euler, ExternalTexture, ExtrudeGeometry, Float16BufferAttribute, Float32BufferAttribute, Fog, FogExp2, GLBufferAttribute, GLSL1, GLSL3, GridHelper, HTMLTexture, HemisphereLightHelper, IcosahedronGeometry, ImageBitmapLoader, ImageLoader, ImageUtils, InstancedBufferAttribute, InstancedBufferGeometry, InstancedInterleavedBuffer, InstancedMesh, Int16BufferAttribute, Int32BufferAttribute, Int8BufferAttribute, InterleavedBuffer, InterleavedBufferAttribute, Interpolant, InterpolateBezier, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolationSamplingMode, InterpolationSamplingType, KeyframeTrack, LOD, LatheGeometry, Layers, Light, LightProbe, LightShadow, Line, Line3, LineCurve, LineCurve3, LineLoop, LineSegments, LinearInterpolant, LinearMipMapLinearFilter, LinearMipMapNearestFilter, LoaderUtils, LoadingManager, LoopOnce, LoopPingPong, LoopRepeat, MOUSE, MathUtils, MeshDepthMaterial, MeshDistanceMaterial, NearestMipMapLinearFilter, NearestMipMapNearestFilter, NoNormalPacking, NormalAnimationBlendMode, NormalGAPacking, NormalRGPacking, NumberKeyframeTrack, Object3D, ObjectSpaceNormalMap, OctahedronGeometry, OrthographicCamera, Path, PlaneHelper, PointLightHelper, Points, PolarGridHelper, PolyhedronGeometry, PositionalAudio, PropertyBinding, PropertyMixer, QuadraticBezierCurve, QuadraticBezierCurve3, QuaternionKeyframeTrack, QuaternionLinearInterpolant, RGBADepthPacking, RGBDepthPacking, RGDepthPacking, RawShaderMaterial, Ray, Raycaster, RenderTarget3D, RingGeometry, ShaderMaterial, Shape, ShapeGeometry, ShapePath, ShapeUtils, Skeleton, SkeletonHelper, SkinnedMesh, Source, Sphere, Spherical, SphericalHarmonics3, SplineCurve, SpotLightHelper, Sprite, StaticCopyUsage, StaticDrawUsage, StaticReadUsage, StereoCamera, StreamCopyUsage, StreamDrawUsage, StreamReadUsage, StringKeyframeTrack, TOUCH, TangentSpaceNormalMap, TetrahedronGeometry, TextureLoader, TextureSource, TextureUtils, Timer, TimestampQuery, TorusGeometry, TorusKnotGeometry, Triangle, TriangleFanDrawMode, TriangleStripDrawMode, TrianglesDrawMode, TubeGeometry, UVMapping, Uint8BufferAttribute, Uint8ClampedBufferAttribute, Uniform, UniformsGroup, VectorKeyframeTrack, VideoFrameTexture, VideoTexture, WebGL3DRenderTarget, WebGLArrayRenderTarget, WebGLRenderTarget, WireframeGeometry, WrapAroundEnding, ZeroCurvatureEnding, ZeroSlopeEnding, assertNoFights, getConsoleFunction, log, setConsoleFunction } from './three.core.js';
-import { NodeMaterial, float, materialLineDashOffset, materialLineScale, materialLineDashSize, materialLineGapSize, dashSize, gapSize, varying, attribute, varyingProperty, Fn, cameraProjectionMatrix, vec2, vec4, modelViewMatrix, viewport, If, positionGeometry, mix, vec3, materialLineWidth, screenDPR, uv, smoothstep, diffuseColor, viewportOpaqueMipTexture, cameraProjectionMatrixInverse, modelWorldMatrixInverse, cameraWorldMatrix, positionLocal, positionPrevious, materialOpacity, colorSpaceToWorking, packNormalToRGB, normalView, equirectUV, positionWorldDirection, texture, Node, cubeTexture, NodeUpdateType, nodeProxy, LightingNode, materialEnvRotation, materialSpecularStrength, materialReflectivity, negateOnBackSide, normalViewGeometry, materialLightMap, BRDF_Lambert, positionViewDirection, F_Schlick, specularColor, shininess, materialShininess, materialSpecular, iridescenceThickness, iridescenceIOR, metalness, Schlick_to_F0, cameraPosition, positionWorld, normalWorld, roughness, diffuseContribution, specularColorBlended, specularF90, modelWorldMatrix, cameraViewMatrix, ior, thickness, attenuationColor, attenuationDistance, dispersion, transmission, DFGLUT, EON_DirectionalAlbedo, diffuseRoughness, iridescence, EnvironmentBRDF_MultiScattering, BRDF_Sheen, sheenRoughness, sheen, clearcoatNormalView, BRDF_GGX, clearcoatRoughness, retroreflectivity, BRDF_EON, positionView, LTC_Uv, mat3, LTC_Evaluate, bentNormalView, EnvironmentBRDF, clearcoat, pow4, Loop, length, refract, normalize, div, cameraViewport, screenSize, log2, textureBicubicLevel, log, exp, viewportMipTexture, clamp, pmremTexture, renderGroup, isolate, materialEnvIntensity, materialMetalness, materialRoughness, getRoughness, materialIOR, materialSpecularColor, materialSpecularIntensity, min, pow2, materialDiffuseRoughness, materialClearcoat, materialClearcoatRoughness, materialSheen, materialSheenRoughness, materialRetroreflectivity, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialAnisotropy, anisotropy, alphaT, anisotropyT, TBNViewMatrix, anisotropyB, materialTransmission, materialThickness, materialAttenuationDistance, materialAttenuationColor, materialDispersion, materialClearcoatNormal, subBuild, materialReference, matcapUV, reference$1 as reference, materialRotation, rotate, materialPointSize, viewportSize, uniform, property, max, depthToViewZ, cameraNear, cameraFar, Discard, int, Break, LTC_Evaluate_Volume, BasicPointShadowFilter, BasicShadowFilter, VSMShadowFilter, OBJECTS_PER_LINE, TEXELS_PER_OBJECT, getZLayerShift, hashString, hasZLayerShift, hashArray, ChainMap, Color4, backgroundIntensity, backgroundBlurriness, backgroundRotation, normalWorldGeometry, abs, select, textureSize, floor, nodeObject, stack, getTextureType, shaderStages, mergeContext, getTypeFromLength, setCurrentStack, FunctionNode, ParameterNode, isArrayAsParameter, defaultBuildStages, getCurrentStack, texture3D, AnalyticLightNode, lightTargetDirection, lightPosition, lightProjectionUV, getDistanceAttenuation, remap, atan, lightShadowMatrix, sub, acos, saturate, lightViewPosition, StackTrace, hasNodeProperty, textureMatrix, screenUV, reference as reference$1, fog, densityFogFactor, rangeFogFactor, builtin, LightsNode, context, renderOutput, cross, sqrt, inverseSqrt, dot, ggxConvolution, uint, ggxIntegration, sphericalGaussianBlur, InspectorBase, ObjectTableNode, highpModelViewMatrix, highpModelNormalViewMatrix, QuadMesh, CodeNode, TextureNode, vectorComponents, NodeAccess, VarNode, ExpressionNode, updatePipelineState, PointLightNode, linearToneMapping, reinhardToneMapping, cineonToneMapping, acesFilmicToneMapping, agxToneMapping, neutralToneMapping, output, StorageBufferAttribute } from './three.nodes.js';
+import { NodeMaterial, float, materialLineDashOffset, materialLineScale, materialLineDashSize, materialLineGapSize, dashSize, gapSize, varying, attribute, varyingProperty, Fn, cameraProjectionMatrix, vec2, vec4, modelViewMatrix, viewport, If, positionGeometry, mix, vec3, materialLineWidth, screenDPR, uv, smoothstep, diffuseColor, viewportOpaqueMipTexture, cameraProjectionMatrixInverse, modelWorldMatrixInverse, cameraWorldMatrix, positionLocal, positionPrevious, materialOpacity, colorSpaceToWorking, packNormalToRGB, normalView, equirectUV, positionWorldDirection, texture, Node, cubeTexture, NodeUpdateType, nodeProxy, LightingNode, materialEnvRotation, materialSpecularStrength, materialReflectivity, negateOnBackSide, normalViewGeometry, materialLightMap, BRDF_Lambert, positionViewDirection, F_Schlick, specularColor, shininess, materialShininess, materialSpecular, iridescenceThickness, iridescenceIOR, metalness, Schlick_to_F0, cameraPosition, positionWorld, normalWorld, roughness, diffuseContribution, specularColorBlended, specularF90, modelWorldMatrix, cameraViewMatrix, ior, thickness, attenuationColor, attenuationDistance, dispersion, transmission, DFGLUT, EON_DirectionalAlbedo, diffuseRoughness, iridescence, EnvironmentBRDF_MultiScattering, BRDF_Sheen, sheenRoughness, sheen, clearcoatNormalView, BRDF_GGX, clearcoatRoughness, retroreflectivity, BRDF_EON, positionView, LTC_Uv, mat3, LTC_Evaluate, bentNormalView, EnvironmentBRDF, clearcoat, pow4, Loop, length, refract, normalize, div, cameraViewport, screenSize, log2, textureBicubicLevel, log, exp, viewportMipTexture, clamp, pmremTexture, renderGroup, isolate, materialEnvIntensity, materialMetalness, materialRoughness, getRoughness, materialIOR, materialSpecularColor, materialSpecularIntensity, min, pow2, materialDiffuseRoughness, materialClearcoat, materialClearcoatRoughness, materialSheen, materialSheenRoughness, materialRetroreflectivity, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialAnisotropy, anisotropy, alphaT, anisotropyT, TBNViewMatrix, anisotropyB, materialTransmission, materialThickness, materialAttenuationDistance, materialAttenuationColor, materialDispersion, materialClearcoatNormal, subBuild, materialReference, matcapUV, reference$1 as reference, materialRotation, rotate, materialPointSize, viewportSize, uniform, property, max, depthToViewZ, cameraNear, cameraFar, Discard, int, Break, LTC_Evaluate_Volume, BasicPointShadowFilter, BasicShadowFilter, VSMShadowFilter, MATRICES_PER_LINE, getMotionMatrix, getShadowMotionVersion, OBJECTS_PER_LINE, TEXELS_PER_OBJECT, getZLayerShift, hashString, hasZLayerShift, hashArray, ChainMap, Color4, backgroundIntensity, backgroundBlurriness, backgroundRotation, normalWorldGeometry, abs, select, textureSize, floor, nodeObject, stack, getTextureType, shaderStages, mergeContext, getTypeFromLength, setCurrentStack, FunctionNode, ParameterNode, isArrayAsParameter, defaultBuildStages, getCurrentStack, texture3D, AnalyticLightNode, lightTargetDirection, lightPosition, lightProjectionUV, getDistanceAttenuation, remap, atan, lightShadowMatrix, sub, acos, saturate, lightViewPosition, StackTrace, hasNodeProperty, textureMatrix, screenUV, reference as reference$1, fog, densityFogFactor, rangeFogFactor, builtin, LightsNode, context, renderOutput, cross, sqrt, inverseSqrt, dot, ggxConvolution, uint, ggxIntegration, sphericalGaussianBlur, InspectorBase, ObjectTableNode, MotionTableNode, highpModelViewMatrix, highpModelNormalViewMatrix, QuadMesh, CodeNode, TextureNode, vectorComponents, NodeAccess, VarNode, ExpressionNode, updatePipelineState, PointLightNode, linearToneMapping, reinhardToneMapping, cineonToneMapping, acesFilmicToneMapping, agxToneMapping, neutralToneMapping, output, StorageBufferAttribute } from './three.nodes.js';
 export { AONode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BarrierNode, BitcastNode, BitcountNode, BlendMode, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ClippingNode, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, ConstNode, ContextNode, ConvertNode, CubeTextureNode, DebugNode, DeferredNode, EventNode, FlipNode, FrontFacingNode, FunctionCallNode, FunctionOverloadingNode, IndexNode, InputNode, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LightingContextNode, LoopNode, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, NodeError, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUtils, NormalMapNode, Object3DNode, OperatorNode, OutputStructNode, OverrideContextNode, PMREMNode, PackFloatNode, Packed4x8IntegerNode, PassNode, PointShadowNode, PointUVNode, PropertyNode, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, RotateNode, SampleNode, SetNode, ShadowBaseNode, ShadowNode, SplitNode, StackNode, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Three_Nodes as TSL, Texture3DNode, TextureSizeNode, ToneMappingNode, ToonOutlinePassNode, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, defaultShaderStages } from './three.nodes.js';
 
 /**
@@ -5585,6 +5585,453 @@ class Animation {
 
 }
 
+const TEXELS_PER_MATRIX = 4;
+const FLOATS_PER_MATRIX = TEXELS_PER_MATRIX * 4;
+
+const _identity = /*@__PURE__*/ new Matrix4();
+const _matrix = /*@__PURE__*/ new Matrix4();
+
+/**
+ * Holds how the objects of an {@link ObjectTable} have moved since the shadow maps were drawn that are not
+ * drawn every frame, see {@link ShadowMotion}. Each shadow with moved objects has a block with a matrix for
+ * each row of the object table. The other shadows have no block, so their shaders do not read the texture.
+ *
+ * @private
+ */
+class ShadowMotionTable {
+
+	/**
+	 * Constructs a new shadow motion table.
+	 */
+	constructor() {
+
+		/**
+		 * The texture with the matrices, `null` as long as nothing has moved.
+		 *
+		 * @type {?DataTexture}
+		 * @default null
+		 */
+		this.texture = null;
+
+		/**
+		 * Whether the current render call uses the table or not. The passes of the shadow maps receive no shadows.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.enabled = false;
+
+		/**
+		 * The number of rows of a block.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.count = 0;
+
+		/**
+		 * The IDs of the objects in the rows, `-1` if a row has to be checked again in any case.
+		 *
+		 * @type {Int32Array}
+		 */
+		this.ids = new Int32Array( 0 );
+
+		/**
+		 * Whether the object of a row has moved for one of the shadows or not.
+		 *
+		 * @type {Uint8Array}
+		 */
+		this.moved = new Uint8Array( 0 );
+
+		/**
+		 * Whether a row was checked in this render call because something could have changed or not.
+		 *
+		 * @type {Uint8Array}
+		 */
+		this.checked = new Uint8Array( 0 );
+
+		/**
+		 * The version of all shadow maps when the rows were checked.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.version = -1;
+
+		/**
+		 * The shadows with a block, and the version of their shadow map the block belongs to.
+		 *
+		 * @type {Map<ShadowMotion, {index: number, version: number}>}
+		 */
+		this.blocks = new Map();
+
+		/**
+		 * The blocks of the previous render call.
+		 *
+		 * @type {Map<ShadowMotion, {index: number, version: number}>}
+		 */
+		this.previousBlocks = this.blocks;
+
+		/**
+		 * The number of rows of a block in the previous render call.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.previousCount = 0;
+
+		/**
+		 * The versions of the shadow maps when the shaders of this render call got their block.
+		 *
+		 * @type {Map<ShadowMotion, number>}
+		 */
+		this.usedVersions = new Map();
+
+		/**
+		 * The first line that changed with the last write.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.firstChangedLine = 0;
+
+		/**
+		 * The last line that changed with the last write, smaller than the first one if nothing changed.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.lastChangedLine = -1;
+
+	}
+
+	/**
+	 * Begins a render call. After that, {@link ShadowMotionTable#check} has to be called for each row.
+	 *
+	 * @param {number} count - The number of objects.
+	 * @param {boolean} isShadowPass - Whether the objects are drawn into a shadow map.
+	 */
+	begin( count, isShadowPass ) {
+
+		const version = getShadowMotionVersion();
+
+		this.enabled = isShadowPass === false && version > 0;
+		this.previousBlocks = this.blocks;
+		this.previousCount = this.count;
+		this.blocks = new Map();
+		this.count = count;
+		this.usedVersions.clear();
+
+		if ( this.enabled === false ) {
+
+			this.version = -1;
+			return;
+
+		}
+
+		if ( count > this.ids.length ) {
+
+			this.ids = new Int32Array( count * 2 );
+			this.moved = new Uint8Array( count * 2 );
+			this.checked = new Uint8Array( count * 2 );
+			this.version = -1;
+
+		}
+
+		if ( this.version !== version ) this.ids.fill( -1 );
+
+		this.version = version;
+
+	}
+
+	/**
+	 * Checks whether the object of a row has moved. Most objects stand still, so only their ID is compared.
+	 *
+	 * @param {number} row - The row.
+	 * @param {Object3D} object - The 3D object.
+	 * @param {boolean} isPlain - Whether the object is drawn with the table or not.
+	 * @param {boolean} changed - Whether the world matrix in the row is a new one or not.
+	 */
+	check( row, object, isPlain, changed ) {
+
+		const { ids, moved, checked } = this;
+		const id = isPlain === true ? object.id : -1;
+
+		if ( id !== -1 && ids[ row ] === id && changed === false ) {
+
+			checked[ row ] = 0;
+			if ( moved[ row ] === 1 ) this._addBlocks( object );
+
+		} else {
+
+			ids[ row ] = id;
+			checked[ row ] = 1;
+			moved[ row ] = id !== -1 && this._addBlocks( object ) === true ? 1 : 0;
+
+		}
+
+	}
+
+	/**
+	 * Writes the matrices of all objects of the render call after they were checked.
+	 *
+	 * @param {Array<Array<Object>>} lists - The render lists.
+	 * @return {boolean} Whether the texture has to be uploaded or not.
+	 */
+	write( lists ) {
+
+		const { blocks, previousBlocks, checked, count } = this;
+
+		if ( blocks.size === 0 ) return false;
+
+		const isNew = this._ensureSize( blocks.size * count );
+
+		let hasSameBlocks = isNew === false && previousBlocks.size === blocks.size && this.previousCount === count;
+
+		for ( const [ motion, { index, version } ] of blocks ) {
+
+			const previousBlock = previousBlocks.get( motion );
+
+			if ( previousBlock === undefined || previousBlock.index !== index || previousBlock.version !== version ) hasSameBlocks = false;
+
+		}
+
+		this._resetChanges();
+
+		let row = 0;
+
+		for ( const list of lists ) {
+
+			for ( let i = 0, l = list.length; i < l; i ++, row ++ ) {
+
+				if ( hasSameBlocks === false || checked[ row ] === 1 ) this._writeRow( row, this.moved[ row ] === 1 ? list[ i ].object : null );
+
+			}
+
+		}
+
+		return this.lastChangedLine >= this.firstChangedLine;
+
+	}
+
+	/**
+	 * Writes the matrices of some objects again after custom code could change them.
+	 *
+	 * @param {Array<Object>} list - The render list.
+	 * @param {number} start - The index of the first object.
+	 * @param {number} count - The number of objects.
+	 * @param {number} row - The row of the first object.
+	 * @return {{changed: boolean, valid: boolean}} Whether a matrix changed, and whether the table can hold the motion of all objects.
+	 */
+	updateRows( list, start, count, row ) {
+
+		this._resetChanges();
+
+		let valid = true;
+
+		if ( this.enabled === false ) return { changed: false, valid };
+
+		for ( let i = 0; i < count; i ++ ) {
+
+			const { object } = list[ start + i ];
+			const records = object._shadowRecords;
+
+			this.ids[ row + i ] = -1;
+
+			if ( records === null ) continue;
+
+			for ( const { motion, version, matrixWorld } of records ) {
+
+				const usedVersion = this.usedVersions.get( motion );
+
+				// the shaders already read another block, or none
+
+				if ( usedVersion !== undefined && usedVersion !== motion.version ) valid = false;
+				else if ( this._getBlock( motion ) === null && version === motion.version && matrixWorld.equals( object.matrixWorld ) === false ) valid = false;
+
+			}
+
+			this._writeRow( row + i, object );
+
+		}
+
+		return { changed: this.lastChangedLine >= this.firstChangedLine, valid };
+
+	}
+
+	/**
+	 * Returns the index of the first matrix of a shadow. The shaders get it once per render call.
+	 *
+	 * @param {ShadowMotion} motion - The shadow motion.
+	 * @return {number} The index, `-1` if no object has moved.
+	 */
+	getFirstMatrix( motion ) {
+
+		this.usedVersions.set( motion, motion.version );
+
+		const block = this._getBlock( motion );
+
+		return block !== null ? block.index * this.count : -1;
+
+	}
+
+	/**
+	 * Returns the part of the texture that has to be uploaded after a write.
+	 *
+	 * @return {{image: Object, width: number, height: number, y: number}} The options for the texture update.
+	 */
+	getUpdate() {
+
+		const { data, width } = this.texture.image;
+		const y = this.firstChangedLine;
+		const height = this.lastChangedLine - y + 1;
+
+		return { image: { data: data.subarray( y * width * 4 ), width, height }, width, height, y };
+
+	}
+
+	/**
+	 * Frees internal resources.
+	 */
+	dispose() {
+
+		if ( this.texture !== null ) this.texture.dispose();
+
+	}
+
+	/**
+	 * Returns the block of a shadow. A shadow map that was drawn since then holds the objects where they are.
+	 *
+	 * @private
+	 * @param {ShadowMotion} motion - The shadow motion.
+	 * @return {?{index: number, version: number}} The block, `null` if there is none.
+	 */
+	_getBlock( motion ) {
+
+		const block = this.blocks.get( motion );
+
+		return block !== undefined && block.version === motion.version ? block : null;
+
+	}
+
+	/**
+	 * Adds a block for each shadow for which the given object has moved.
+	 *
+	 * @private
+	 * @param {Object3D} object - The 3D object.
+	 * @return {boolean} Whether the object has moved for one of the shadows or not.
+	 */
+	_addBlocks( object ) {
+
+		const { blocks } = this;
+		const records = object._shadowRecords;
+
+		let moved = false;
+
+		if ( records !== null ) {
+
+			for ( let i = 0; i < records.length; i ++ ) {
+
+				const record = records[ i ];
+				const { motion } = record;
+
+				if ( record.version === motion.version && record.matrixWorld.equals( object.matrixWorld ) === false ) {
+
+					moved = true;
+					if ( blocks.has( motion ) === false ) blocks.set( motion, { index: blocks.size, version: motion.version } );
+
+				}
+
+			}
+
+		}
+
+		return moved;
+
+	}
+
+	/**
+	 * Forgets which lines changed.
+	 *
+	 * @private
+	 */
+	_resetChanges() {
+
+		this.firstChangedLine = Infinity;
+		this.lastChangedLine = -1;
+
+	}
+
+	/**
+	 * Makes room for the given number of matrices.
+	 *
+	 * @private
+	 * @param {number} count - The number of matrices.
+	 * @return {boolean} Whether the texture is a new one or not.
+	 */
+	_ensureSize( count ) {
+
+		if ( this.texture !== null && count <= this.texture.image.height * MATRICES_PER_LINE ) return false;
+
+		let lines = 1;
+		while ( lines * MATRICES_PER_LINE < count ) lines *= 2;
+
+		this.dispose();
+
+		this.texture = new DataTexture( new Float32Array( lines * MATRICES_PER_LINE * FLOATS_PER_MATRIX ), MATRICES_PER_LINE * TEXELS_PER_MATRIX, lines, RGBAFormat, FloatType );
+		this.texture.name = 'ShadowMotionTable';
+		this.texture.needsUpdate = true;
+
+		return true;
+
+	}
+
+	/**
+	 * Writes the matrices of an object, one for each block.
+	 *
+	 * @private
+	 * @param {number} row - The row of the object.
+	 * @param {?Object3D} object - The 3D object, `null` if it has not moved.
+	 */
+	_writeRow( row, object ) {
+
+		for ( const [ motion, { index } ] of this.blocks ) {
+
+			const { data } = this.texture.image;
+			const { elements } = object !== null ? getMotionMatrix( motion.getRecord( object ), object, _matrix ) : _identity;
+			const i = index * this.count + row;
+			const offset = i * FLOATS_PER_MATRIX;
+
+			let changed = false;
+
+			for ( let j = 0; j < 16; j ++ ) {
+
+				const value = Math.fround( elements[ j ] );
+
+				if ( data[ offset + j ] !== value ) {
+
+					data[ offset + j ] = value;
+					changed = true;
+
+				}
+
+			}
+
+			if ( changed === true ) {
+
+				const line = Math.floor( i / MATRICES_PER_LINE );
+
+				this.firstChangedLine = Math.min( this.firstChangedLine, line );
+				this.lastChangedLine = Math.max( this.lastChangedLine, line );
+
+			}
+
+		}
+
+	}
+
+}
+
 const FLOATS_PER_OBJECT = TEXELS_PER_OBJECT * 4;
 
 // shortcut: more objects per render than a texture of 2048 lines can hold (the smallest limit of WebGL 2) are drawn
@@ -5652,6 +6099,13 @@ class ObjectTable {
 		 * @default null
 		 */
 		this.texture = null;
+
+		/**
+		 * How the objects have moved since the shadow maps were drawn.
+		 *
+		 * @type {ShadowMotionTable}
+		 */
+		this.motions = new ShadowMotionTable();
 
 		/**
 		 * The world matrices of the rows in the precision of the objects.
@@ -5747,9 +6201,10 @@ class ObjectTable {
 	 *
 	 * @param {RenderList} renderList - The sorted render list.
 	 * @param {number} [epoch=0] - The ID of the first epoch.
+	 * @param {boolean} [isShadowPass=false] - Whether the objects are drawn into a shadow map.
 	 * @return {boolean} Whether the texture has to be uploaded or not.
 	 */
-	begin( renderList, epoch = 0 ) {
+	begin( renderList, epoch = 0, isShadowPass = false ) {
 
 		const lists = this.lists = [ renderList.opaque, renderList.transparentDoublePass, renderList.transparent ];
 
@@ -5761,7 +6216,9 @@ class ObjectTable {
 
 		if ( this.enabled === false ) return false;
 
-		this._ensureSize( this.count );
+		const { motions, kinds } = this._ensureSize( this.count );
+
+		motions.begin( this.count, isShadowPass );
 
 		let row = 0;
 		let changed = false;
@@ -5770,13 +6227,17 @@ class ObjectTable {
 
 			for ( let i = 0, l = list.length; i < l; i ++, row ++ ) {
 
-				if ( this._writeRow( row, list[ i ] ) === true ) {
+				const hasRowChanged = this._writeRow( row, list[ i ] );
+
+				if ( hasRowChanged === true ) {
 
 					if ( changed === false ) this.firstChangedRow = row;
 					this.lastChangedRow = row;
 					changed = true;
 
 				}
+
+				if ( motions.enabled === true ) motions.check( row, list[ i ].object, ( kinds[ row ] & ( PLAIN | RECEIVE_SHADOW ) ) === ( PLAIN | RECEIVE_SHADOW ), hasRowChanged );
 
 			}
 
@@ -5888,6 +6349,8 @@ class ObjectTable {
 
 		if ( this.texture !== null ) this.texture.dispose();
 
+		this.motions.dispose();
+
 	}
 
 	/**
@@ -5895,17 +6358,18 @@ class ObjectTable {
 	 *
 	 * @private
 	 * @param {number} count - The number of rows.
+	 * @return {ObjectTable} A reference to this object table.
 	 */
 	_ensureSize( count ) {
 
-		if ( count <= this.kinds.length ) return;
+		if ( count <= this.kinds.length ) return this;
 
 		let lines = 1;
 		while ( lines * OBJECTS_PER_LINE < count ) lines *= 2;
 
 		const rows = lines * OBJECTS_PER_LINE;
 
-		this.dispose();
+		if ( this.texture !== null ) this.texture.dispose();
 
 		this.texture = new DataTexture( new Float32Array( rows * FLOATS_PER_OBJECT ), OBJECTS_PER_LINE * TEXELS_PER_OBJECT, lines, RGBAFormat, FloatType );
 		this.texture.name = 'ObjectTable';
@@ -5913,6 +6377,8 @@ class ObjectTable {
 
 		this.matrices = new Float64Array( rows * 16 );
 		this.kinds = new Uint8Array( rows );
+
+		return this;
 
 	}
 
@@ -15127,6 +15593,22 @@ class NodeBuilder {
 		this.flowsData = new WeakMap();
 
 		/**
+		 * The matrix of the current instance of an instanced or batched mesh.
+		 *
+		 * @type {?Node<mat4>}
+		 * @default null
+		 */
+		this.instanceMatrixNode = null;
+
+		/**
+		 * The bone matrices of a skinned mesh, with the `element()` interface of a buffer node.
+		 *
+		 * @type {?Object}
+		 * @default null
+		 */
+		this.boneMatricesNode = null;
+
+		/**
 		 * The current shader stage.
 		 *
 		 * @type {?('vertex'|'fragment'|'compute'|'any')}
@@ -20154,6 +20636,10 @@ const _outputLayerIndex = /*@__PURE__*/ uniform( 0, 'int' ).setGroup( renderGrou
 
 const OVERRIDDEN_PROPERTIES = [ 'alphaMap', 'alphaTest', 'displacementMap', 'displacementScale', 'displacementBias' ];
 
+// The textures that every device supports in a fragment shader.
+
+const MAX_TEXTURES = 16;
+
 /**
  * Adds to the state of a node builder that reads the object table how the state depends on the drawn object.
  *
@@ -20167,6 +20653,7 @@ function analyzeObjectAccess( builder, state, frame ) {
 	const { material, renderer } = frame;
 	const { observer } = state;
 	const isObserved = ( property ) => observer.refreshUniforms.includes( property ) && ( material.isShadowPassMaterial !== true || OVERRIDDEN_PROPERTIES.includes( property ) === false );
+	const textures = builder.uniforms.fragment.filter( ( { node } ) => node.isTextureNode === true );
 	const observedNodes = new Set();
 	const textureUniforms = new Set();
 
@@ -20210,6 +20697,8 @@ function analyzeObjectAccess( builder, state, frame ) {
 		state.nodeAttributes.some( ( { node } ) => node && node.attribute ) ||
 		// the texture units of the fragment stage belong to the material
 		builder.uniforms.fragment.some( ( { node } ) => node.isTextureNode === true && node.getBase() === renderer._objectTableNode ) ||
+		// only the motion of the objects takes one if it is free
+		( textures.length > MAX_TEXTURES && textures.some( ( { node } ) => node.getBase() === renderer._motionTableNode ) ) ||
 		state.updateNodes.some( ( node ) => readsObject( node, node.getUpdateType( frame ) ) ) ||
 		state.updateBeforeNodes.some( ( node ) => readsObject( node, node.getUpdateBeforeType( frame ) ) ) ||
 		state.updateAfterNodes.some( ( node ) => readsObject( node, node.getUpdateAfterType( frame ) ) );
@@ -26670,6 +27159,14 @@ class Renderer {
 		this._objectTableNode = new ObjectTableNode();
 
 		/**
+		 * The texture with the motion of the objects since the shadow maps were drawn, for the shaders.
+		 *
+		 * @private
+		 * @type {MotionTableNode}
+		 */
+		this._motionTableNode = new MotionTableNode();
+
+		/**
 		 * The number of `render()` calls in progress, and of objects that `compileAsync()` prepares. Unlike
 		 * `_callDepth`, it still counts the outer call while `Scene.onAfterRender()` runs.
 		 *
@@ -28399,7 +28896,7 @@ class Renderer {
 
 		if ( objectTable !== undefined ) {
 
-			if ( objectTable.enabled === true ) this._objectTableNode.value = objectTable.texture;
+			if ( objectTable.enabled === true ) this._setObjectTable( objectTable );
 
 			// the nested render call can have custom code
 			objectTable.stale = true;
@@ -28434,15 +28931,31 @@ class Renderer {
 		// a context can replace every node of a shader
 		if ( Object.keys( this.contextNode.value ).length > 0 ) return;
 
-		const needsUpload = objectTable.begin( renderList, this._nodes.nodeFrame.renderId );
+		const needsUpload = objectTable.begin( renderList, this._nodes.nodeFrame.renderId, renderObjectFunction !== null );
 
 		if ( objectTable.enabled === true ) {
 
-			this._objectTableNode.value = objectTable.texture;
+			const needsMotionUpload = objectTable.motions.write( objectTable.lists );
+
+			this._setObjectTable( objectTable );
 
 			if ( needsUpload === true ) this._uploadObjectTable( objectTable );
+			if ( needsMotionUpload === true ) this._uploadObjectTable( objectTable.motions );
 
 		}
+
+	}
+
+	/**
+	 * Gives the textures of an object table to the shaders.
+	 *
+	 * @private
+	 * @param {ObjectTable} objectTable - The object table.
+	 */
+	_setObjectTable( objectTable ) {
+
+		this._objectTableNode.value = objectTable.texture;
+		this._motionTableNode.value = objectTable.motions.texture || ObjectTableNode.getEmptyTexture();
 
 	}
 
@@ -28450,7 +28963,7 @@ class Renderer {
 	 * Uploads the changed rows of an object table.
 	 *
 	 * @private
-	 * @param {ObjectTable} objectTable - The object table.
+	 * @param {ObjectTable|ShadowMotionTable} objectTable - The object table.
 	 */
 	_uploadObjectTable( objectTable ) {
 
@@ -30589,14 +31102,17 @@ class Renderer {
 	 */
 	_updateRun( objectTable ) {
 
+		const { run, motions } = objectTable;
 		const { changed, valid } = objectTable.updateRun();
+		const motion = motions.updateRows( run.list, run.start, run.count, run.row );
 
-		objectTable.run.epoch = objectTable.epoch;
+		run.epoch = objectTable.epoch;
 
 		// the rows of other draw calls keep their values
 		if ( changed === true ) this._uploadObjectTable( objectTable );
+		if ( motion.changed === true ) this._uploadObjectTable( motions );
 
-		return valid;
+		return valid && motion.valid;
 
 	}
 

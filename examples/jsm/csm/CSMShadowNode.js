@@ -534,6 +534,16 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		}
 
+		// a cascade that is no longer drawn every frame needs other materials, see ShadowBaseNode
+
+		for ( let i = 0; i < this._shadowNodes.length; i ++ ) {
+
+			const shadowNode = this._shadowNodes[ i ];
+
+			if ( shadowNode.shadow.autoUpdate === false && shadowNode.motion === null ) this.needsUpdate = true;
+
+		}
+
 		_lightDirection.subVectors( light.target.position, light.position ).normalize();
 
 		// for each frustum we need to find its min-max box aligned with the light orientation

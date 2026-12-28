@@ -24,6 +24,10 @@ const _outputLayerIndex = /*@__PURE__*/ uniform( 0, 'int' ).setGroup( renderGrou
 
 const OVERRIDDEN_PROPERTIES = [ 'alphaMap', 'alphaTest', 'displacementMap', 'displacementScale', 'displacementBias' ];
 
+// The textures that every device supports in a fragment shader.
+
+const MAX_TEXTURES = 16;
+
 /**
  * Adds to the state of a node builder that reads the object table how the state depends on the drawn object.
  *
@@ -37,6 +41,7 @@ function analyzeObjectAccess( builder, state, frame ) {
 	const { material, renderer } = frame;
 	const { observer } = state;
 	const isObserved = ( property ) => observer.refreshUniforms.includes( property ) && ( material.isShadowPassMaterial !== true || OVERRIDDEN_PROPERTIES.includes( property ) === false );
+	const textures = builder.uniforms.fragment.filter( ( { node } ) => node.isTextureNode === true );
 	const observedNodes = new Set();
 	const textureUniforms = new Set();
 
@@ -80,6 +85,8 @@ function analyzeObjectAccess( builder, state, frame ) {
 		state.nodeAttributes.some( ( { node } ) => node && node.attribute ) ||
 		// the texture units of the fragment stage belong to the material
 		builder.uniforms.fragment.some( ( { node } ) => node.isTextureNode === true && node.getBase() === renderer._objectTableNode ) ||
+		// only the motion of the objects takes one if it is free
+		( textures.length > MAX_TEXTURES && textures.some( ( { node } ) => node.getBase() === renderer._motionTableNode ) ) ||
 		state.updateNodes.some( ( node ) => readsObject( node, node.getUpdateType( frame ) ) ) ||
 		state.updateBeforeNodes.some( ( node ) => readsObject( node, node.getUpdateBeforeType( frame ) ) ) ||
 		state.updateAfterNodes.some( ( node ) => readsObject( node, node.getUpdateAfterType( frame ) ) );

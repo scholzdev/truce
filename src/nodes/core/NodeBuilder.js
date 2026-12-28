@@ -635,6 +635,22 @@ class NodeBuilder {
 		this.flowsData = new WeakMap();
 
 		/**
+		 * The matrix of the current instance of an instanced or batched mesh.
+		 *
+		 * @type {?Node<mat4>}
+		 * @default null
+		 */
+		this.instanceMatrixNode = null;
+
+		/**
+		 * The bone matrices of a skinned mesh, with the `element()` interface of a buffer node.
+		 *
+		 * @type {?Object}
+		 * @default null
+		 */
+		this.boneMatricesNode = null;
+
+		/**
 		 * The current shader stage.
 		 *
 		 * @type {?('vertex'|'fragment'|'compute'|'any')}

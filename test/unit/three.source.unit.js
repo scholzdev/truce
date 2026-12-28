@@ -288,6 +288,8 @@ import './src/nodes/display/ViewportDepthTextureNode.tests.js';
 //src/nodes/lighting
 import './src/nodes/lighting/EnvironmentNode.tests.js';
 import './src/nodes/lighting/LightRange.tests.js';
+import './src/nodes/lighting/ShadowLag.tests.js';
+import './src/nodes/lighting/ShadowMotion.tests.js';
 
 //src/objects
 import './src/objects/DecalRendering.tests.js';

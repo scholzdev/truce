@@ -1,6 +1,7 @@
 
 import { Fn, add, uniform, int, ivec2, mat3, mat4 } from '../tsl/TSLBase.js';
 import { attribute } from '../core/AttributeNode.js';
+import { updateSkeleton } from '../core/NodeUtils.js';
 import { OnObjectUpdate } from '../utils/EventNode.js';
 import { normalLocal } from './Normal.js';
 import { positionLocal, positionPrevious } from './Position.js';
@@ -16,7 +17,6 @@ import { DataTexture } from '../../textures/DataTexture.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { RGBAFormat, FloatType } from '../../constants.js';
 
-const _skeletonsUpdated = /*@__PURE__*/ new WeakMap();
 const _bindMatrices = /*@__PURE__*/ new WeakMap();
 
 /**
@@ -252,31 +252,15 @@ export const skinning = /*@__PURE__*/ Fn( ( [ skinnedMesh ], builder ) => {
 	const boneMatricesNode = getBoneMatricesNode( skinnedMesh.skeleton );
 	const needsPreviousData = builder.needsPreviousData();
 
+	builder.boneMatricesNode = boneMatricesNode;
+
 	OnObjectUpdate( ( { object, frameId } ) => {
 
 		const skeleton = object.skeleton;
 
 		if ( needsPreviousData ) setupPreviousBoneData( skeleton );
 
-		if ( _skeletonsUpdated.get( skeleton ) !== frameId ) {
-
-			_skeletonsUpdated.set( skeleton, frameId );
-
-			if ( skeleton.previousBoneMatrices !== null ) {
-
-				skeleton.previousBoneMatrices.set( skeleton.boneMatrices );
-
-				if ( skeleton.previousBoneTexture !== null ) {
-
-					skeleton.previousBoneTexture.needsUpdate = true;
-
-				}
-
-			}
-
-			skeleton.update();
-
-		}
+		updateSkeleton( skeleton, frameId );
 
 	} );
 
@@ -335,25 +319,7 @@ export const computeSkinning = /*@__PURE__*/ Fn( ( [ skinnedMesh, toPosition = n
 
 	OnObjectUpdate( ( { frameId } ) => {
 
-		if ( _skeletonsUpdated.get( skeleton ) !== frameId ) {
-
-			_skeletonsUpdated.set( skeleton, frameId );
-
-			if ( skeleton.previousBoneMatrices !== null ) {
-
-				skeleton.previousBoneMatrices.set( skeleton.boneMatrices );
-
-				if ( skeleton.previousBoneTexture !== null ) {
-
-					skeleton.previousBoneTexture.needsUpdate = true;
-
-				}
-
-			}
-
-			skeleton.update();
-
-		}
+		updateSkeleton( skeleton, frameId );
 
 	} );
 

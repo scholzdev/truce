@@ -26,6 +26,10 @@ poster.scale.set( 2, 1, 0.2 );
 wall.add( poster );
 ```
 
+**Moving objects do not lie in their own old shadow.** A shadow map that is not drawn every frame (`shadow.autoUpdate = false`) shows an object where it was. Truce remembers that place and looks the shadow up there, so a boat in the waves keeps its lit side lit until the map is drawn again. This works for meshes, instances, batches and skinned meshes. `node test/truce/shadows.js` measures it.
+
+**Shadows do not lag behind.** The ground cannot know that something above it has moved. So before each frame Truce measures how far the shadow of everything that moved, appeared or vanished is from its place on the screen, and draws the map again only if one could see it. The limit is `shadow.maxLag = 1`, in pixels. `Infinity` freezes the map until `shadow.needsUpdate = true`.
+
 **A check for tests.** `assertNoFights( scene )` throws and lists every pair of meshes that would still flicker, with the place and a way to fix it.
 
 A poster that lies exactly on a wall, share of wrong pixels:
@@ -75,7 +79,7 @@ import * as THREE from 'truce/webgpu';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 ```
 
-**Convert existing code.** First, change the name in the imports. Search your source files for the regular expression `(['"])three(['"/])` and replace it with `$1truce$2`. Then give every object that is added to a scene a `zLayer`. `test/truce/add-z-layers.mjs` did this for the examples in this repository.
+**Convert existing code.** [MIGRATION.md](MIGRATION.md) describes every step, with commands and checks. You can also tell a coding agent to read it and to migrate your project. In short: First, change the name in the imports. Search your source files for the regular expression `(['"])three(['"/])` and replace it with `$1truce$2`. Then give every object that is added to a scene a `zLayer`. `test/truce/add-z-layers.mjs` did this for the examples in this repository.
 
 **Libraries that import `three`,** like react-three-fiber, drei or three-mesh-bvh, need the same folder under that name too:
 

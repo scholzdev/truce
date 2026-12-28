@@ -377,6 +377,15 @@ class Object3D extends EventDispatcher {
 		this._effectiveZLayer = null;
 
 		/**
+		 * Where the object was when the shadow maps were drawn that are not drawn every frame, see {@link ShadowMotion}.
+		 *
+		 * @private
+		 * @type {?Array<Object>}
+		 * @default null
+		 */
+		this._shadowRecords = null;
+
+		/**
 		 * An array holding the animation clips of the 3D object.
 		 *
 		 * @type {Array<AnimationClip>}

@@ -548,6 +548,37 @@ export function base64ToArrayBuffer( base64 ) {
 
 }
 
+const _skeletonsUpdated = /*@__PURE__*/ new WeakMap();
+
+/**
+ * Updates the bone matrices of the given skeleton, once per frame.
+ *
+ * @private
+ * @param {Skeleton} skeleton - The skeleton.
+ * @param {number} frameId - The ID of the current frame.
+ */
+export function updateSkeleton( skeleton, frameId ) {
+
+	if ( _skeletonsUpdated.get( skeleton ) === frameId ) return;
+
+	_skeletonsUpdated.set( skeleton, frameId );
+
+	if ( skeleton.previousBoneMatrices !== null ) {
+
+		skeleton.previousBoneMatrices.set( skeleton.boneMatrices );
+
+		if ( skeleton.previousBoneTexture !== null ) {
+
+			skeleton.previousBoneTexture.needsUpdate = true;
+
+		}
+
+	}
+
+	skeleton.update();
+
+}
+
 export function isArrayAsParameter( params ) {
 
 	return ( params[ 0 ] !== undefined && params[ 0 ] !== null ) && ( params[ 0 ].isNode || Object.getPrototypeOf( params[ 0 ] ) !== Object.prototype );

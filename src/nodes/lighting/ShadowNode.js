@@ -1,11 +1,11 @@
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
 import ShadowBaseNode, { shadowPositionWorld } from './ShadowBaseNode.js';
+import { shadowPositionOffset } from './ShadowMotion.js';
 import { float, vec2, vec3, vec4, int, Fn } from '../tsl/TSLCore.js';
 import { reference } from '../accessors/ReferenceNode.js';
 import { texture } from '../accessors/TextureNode.js';
 import { cubeTexture } from '../accessors/CubeTextureNode.js';
-import { normalWorld } from '../accessors/Normal.js';
 import { mix, sqrt } from '../math/MathNode.js';
 import { add } from '../math/OperatorNode.js';
 import { DepthTexture } from '../../textures/DepthTexture.js';
@@ -233,6 +233,15 @@ class ShadowNode extends ShadowBaseNode {
 		 * @default null
 		 */
 		this._currentFilterNode = null;
+
+		/**
+		 * The shadow motion the output node of this shadow node was set up with.
+		 *
+		 * @type {?ShadowMotion}
+		 * @private
+		 * @default null
+		 */
+		this._currentMotion = null;
 
 		/**
 		 * This flag can be used for type testing.
@@ -472,8 +481,9 @@ class ShadowNode extends ShadowBaseNode {
 		const shadowIntensity = reference( 'intensity', 'float', shadow ).setGroup( renderGroup );
 		const normalBias = reference( 'normalBias', 'float', shadow ).setGroup( renderGroup );
 
+		const motion = this.getMotion();
 		const shadowMatrix = lightShadowMatrix( light );
-		const shadowNormalBias = normalWorld.mul( normalBias );
+		const shadowNormalBias = this.getShadowNormal().mul( normalBias );
 
 		let shadowPosition;
 
@@ -485,11 +495,13 @@ class ShadowNode extends ShadowBaseNode {
 
 			const highpShadowModelMatrix = uniform( 'mat4' ).onObjectUpdate( ( { object }, self ) => {
 
-				return self.value.multiplyMatrices( shadowMatrix.value, object.matrixWorld );
+				return self.value.multiplyMatrices( shadowMatrix.value, motion !== null ? motion.getMatrixWorld( object ) : object.matrixWorld );
 
 			} );
 
-			shadowPosition = highpShadowModelMatrix.mul( positionLocal ).add( shadowMatrix.mul( vec4( shadowNormalBias, 0 ) ) );
+			const offset = motion !== null ? shadowNormalBias.add( shadowPositionOffset ) : shadowNormalBias;
+
+			shadowPosition = highpShadowModelMatrix.mul( positionLocal ).add( shadowMatrix.mul( vec4( offset, 0 ) ) );
 
 		}
 
@@ -615,8 +627,9 @@ class ShadowNode extends ShadowBaseNode {
 			const currentShadowType = builder.renderer.shadowMap.type;
 			const currentTransmitted = builder.renderer.shadowMap.transmitted;
 			const currentFilterNode = this.shadow.filterNode;
+			const currentMotion = this.getMotion();
 
-			if ( this._currentShadowType !== currentShadowType || this._currentTransmitted !== currentTransmitted || this._currentFilterNode !== currentFilterNode ) {
+			if ( this._currentShadowType !== currentShadowType || this._currentTransmitted !== currentTransmitted || this._currentFilterNode !== currentFilterNode || this._currentMotion !== currentMotion ) {
 
 				this._reset();
 				this._node = null;
@@ -633,6 +646,7 @@ class ShadowNode extends ShadowBaseNode {
 				this._currentShadowType = currentShadowType;
 				this._currentTransmitted = currentTransmitted;
 				this._currentFilterNode = currentFilterNode;
+				this._currentMotion = currentMotion;
 
 			}
 

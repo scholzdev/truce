@@ -39,7 +39,7 @@ import { DoubleSide, BackSide, FrontSide, SRGBColorSpace, NoToneMapping, LinearF
 import { float, vec3, vec4, Fn } from '../../nodes/tsl/TSLCore.js';
 import { reference } from '../../nodes/accessors/ReferenceNode.js';
 import { highpModelNormalViewMatrix, highpModelViewMatrix } from '../../nodes/accessors/ModelNode.js';
-import { ObjectTableNode } from '../../nodes/accessors/ObjectTable.js';
+import { MotionTableNode, ObjectTableNode } from '../../nodes/accessors/ObjectTable.js';
 import { context } from '../../nodes/core/ContextNode.js';
 import { error, warn, warnOnce, yieldToMain } from '../../utils.js';
 
@@ -810,6 +810,14 @@ class Renderer {
 		 * @type {ObjectTableNode}
 		 */
 		this._objectTableNode = new ObjectTableNode();
+
+		/**
+		 * The texture with the motion of the objects since the shadow maps were drawn, for the shaders.
+		 *
+		 * @private
+		 * @type {MotionTableNode}
+		 */
+		this._motionTableNode = new MotionTableNode();
 
 		/**
 		 * The number of `render()` calls in progress, and of objects that `compileAsync()` prepares. Unlike
@@ -2541,7 +2549,7 @@ class Renderer {
 
 		if ( objectTable !== undefined ) {
 
-			if ( objectTable.enabled === true ) this._objectTableNode.value = objectTable.texture;
+			if ( objectTable.enabled === true ) this._setObjectTable( objectTable );
 
 			// the nested render call can have custom code
 			objectTable.stale = true;
@@ -2576,15 +2584,31 @@ class Renderer {
 		// a context can replace every node of a shader
 		if ( Object.keys( this.contextNode.value ).length > 0 ) return;
 
-		const needsUpload = objectTable.begin( renderList, this._nodes.nodeFrame.renderId );
+		const needsUpload = objectTable.begin( renderList, this._nodes.nodeFrame.renderId, renderObjectFunction !== null );
 
 		if ( objectTable.enabled === true ) {
 
-			this._objectTableNode.value = objectTable.texture;
+			const needsMotionUpload = objectTable.motions.write( objectTable.lists );
+
+			this._setObjectTable( objectTable );
 
 			if ( needsUpload === true ) this._uploadObjectTable( objectTable );
+			if ( needsMotionUpload === true ) this._uploadObjectTable( objectTable.motions );
 
 		}
+
+	}
+
+	/**
+	 * Gives the textures of an object table to the shaders.
+	 *
+	 * @private
+	 * @param {ObjectTable} objectTable - The object table.
+	 */
+	_setObjectTable( objectTable ) {
+
+		this._objectTableNode.value = objectTable.texture;
+		this._motionTableNode.value = objectTable.motions.texture || ObjectTableNode.getEmptyTexture();
 
 	}
 
@@ -2592,7 +2616,7 @@ class Renderer {
 	 * Uploads the changed rows of an object table.
 	 *
 	 * @private
-	 * @param {ObjectTable} objectTable - The object table.
+	 * @param {ObjectTable|ShadowMotionTable} objectTable - The object table.
 	 */
 	_uploadObjectTable( objectTable ) {
 
@@ -4768,14 +4792,17 @@ class Renderer {
 	 */
 	_updateRun( objectTable ) {
 
+		const { run, motions } = objectTable;
 		const { changed, valid } = objectTable.updateRun();
+		const motion = motions.updateRows( run.list, run.start, run.count, run.row );
 
-		objectTable.run.epoch = objectTable.epoch;
+		run.epoch = objectTable.epoch;
 
 		// the rows of other draw calls keep their values
 		if ( changed === true ) this._uploadObjectTable( objectTable );
+		if ( motion.changed === true ) this._uploadObjectTable( motions );
 
-		return valid;
+		return valid && motion.valid;
 
 	}
 

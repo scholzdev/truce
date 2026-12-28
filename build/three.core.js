@@ -12446,6 +12446,15 @@ class Object3D extends EventDispatcher {
 		this._effectiveZLayer = null;
 
 		/**
+		 * Where the object was when the shadow maps were drawn that are not drawn every frame, see {@link ShadowMotion}.
+		 *
+		 * @private
+		 * @type {?Array<Object>}
+		 * @default null
+		 */
+		this._shadowRecords = null;
+
+		/**
 		 * An array holding the animation clips of the 3D object.
 		 *
 		 * @type {Array<AnimationClip>}
@@ -47427,6 +47436,20 @@ class LightShadow {
 		 */
 		this.needsUpdate = false;
 
+		/**
+		 * How many pixels a shadow may be late on the screen if {@link LightShadow#autoUpdate} is `false`.
+		 * If something that casts a shadow has moved, appeared or vanished since the shadow map was drawn,
+		 * and one could see that its shadow is farther than this from its place, the shadow map is drawn
+		 * again without {@link LightShadow#needsUpdate}. Set it to `Infinity` to only draw the shadow map
+		 * on demand.
+		 *
+		 * Only supported with `WebGPURenderer`.
+		 *
+		 * @type {number}
+		 * @default 1
+		 */
+		this.maxLag = 1;
+
 		this._frustum = new Frustum();
 		this._frameExtents = new Vector2( 1, 1 );
 
@@ -47597,6 +47620,7 @@ class LightShadow {
 
 		this.autoUpdate = source.autoUpdate;
 		this.needsUpdate = source.needsUpdate;
+		this.maxLag = source.maxLag;
 		this.normalBias = source.normalBias;
 		this.blurSamples = source.blurSamples;
 
@@ -47636,6 +47660,7 @@ class LightShadow {
 		object.normalBias = this.normalBias;
 		object.radius = this.radius;
 		object.autoUpdate = this.autoUpdate;
+		object.maxLag = this.maxLag === Infinity ? null : this.maxLag; // JSON has no infinity
 		object.blurSamples = this.blurSamples;
 		object.mapSize = this.mapSize.toArray();
 		object.mapType = this.mapType;
@@ -51344,6 +51369,7 @@ class ObjectLoader extends Loader {
 			if ( data.shadow.normalBias !== undefined ) object.shadow.normalBias = data.shadow.normalBias;
 			if ( data.shadow.radius !== undefined ) object.shadow.radius = data.shadow.radius;
 			if ( data.shadow.autoUpdate !== undefined ) object.shadow.autoUpdate = data.shadow.autoUpdate;
+			if ( data.shadow.maxLag !== undefined ) object.shadow.maxLag = data.shadow.maxLag !== null ? data.shadow.maxLag : Infinity;
 			if ( data.shadow.blurSamples !== undefined ) object.shadow.blurSamples = data.shadow.blurSamples;
 			if ( data.shadow.focus !== undefined ) object.shadow.focus = data.shadow.focus;
 			if ( data.shadow.aspect !== undefined ) object.shadow.aspect = data.shadow.aspect;
