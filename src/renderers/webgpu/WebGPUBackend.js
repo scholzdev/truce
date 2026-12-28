@@ -2646,6 +2646,7 @@ class WebGPUBackend extends Backend {
 
 		const utils = this.utils;
 		const renderContext = renderObject.context;
+		const { mrt, textures } = renderContext;
 
 		// meshes with negative scale have a different frontFace render pipeline
 		// descriptor value so the following must be honored in the cache key
@@ -2666,6 +2667,7 @@ class WebGPUBackend extends Backend {
 			frontFaceCW,
 			utils.getSampleCountRenderContext( renderContext ),
 			utils.getCurrentColorSpace( renderContext ), utils.getCurrentColorFormats( renderContext ).join(), utils.getCurrentDepthStencilFormat( renderContext ),
+			mrt !== null && textures !== null ? textures.map( ( { name } ) => mrt.getBlendMode( name ).getCacheKey() ).join() : '',
 			utils.getPrimitiveTopology( object, material ), utils.getStripIndexFormat( object, geometry ),
 			this.attributeUtils.getVertexBufferLayoutCacheKey( renderObject ),
 			renderObject.clippingContextCacheKey

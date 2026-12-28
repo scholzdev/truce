@@ -467,8 +467,7 @@ class WebGLState {
 						break;
 
 					default:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA );
-						break;
+						throw createError( 'blending', blendingType, 'NormalBlending' );
 
 				}
 
@@ -485,16 +484,13 @@ class WebGLState {
 						break;
 
 					case SubtractiveBlending:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.ZERO, gl.ONE_MINUS_SRC_COLOR, gl.ZERO, gl.ONE );
-						break;
+						throw new Error( 'THREE.WebGPURenderer: SubtractiveBlending needs premultiplyAlpha = true in the BlendMode, or material.premultipliedAlpha = true.' );
 
 					case MultiplyBlending:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.DST_COLOR, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE );
-						break;
+						throw new Error( 'THREE.WebGPURenderer: MultiplyBlending needs premultiplyAlpha = true in the BlendMode, or material.premultipliedAlpha = true.' );
 
 					default:
-						drawBuffersIndexedExt.blendFuncSeparateiOES( index, gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA );
-						break;
+						throw createError( 'blending', blendingType, 'NormalBlending' );
 
 				}
 

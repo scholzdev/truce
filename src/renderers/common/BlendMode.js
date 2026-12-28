@@ -107,6 +107,33 @@ class BlendMode {
 	}
 
 	/**
+	 * The value of {@link BlendMode#premultiplyAlpha}, with the same name as in {@link Material#premultipliedAlpha}.
+	 *
+	 * @type {boolean}
+	 * @readonly
+	 */
+	get premultipliedAlpha() {
+
+		return this.premultiplyAlpha;
+
+	}
+
+	/**
+	 * Returns a key that identifies the blending in pipelines.
+	 *
+	 * @return {string} The cache key.
+	 */
+	getCacheKey() {
+
+		return [
+			this.blending, this.premultiplyAlpha,
+			this.blendSrc, this.blendDst, this.blendEquation,
+			this.blendSrcAlpha, this.blendDstAlpha, this.blendEquationAlpha
+		].join();
+
+	}
+
+	/**
 	 * Copies the blending properties from the given source to this instance.
 	 *
 	 * @param {BlendMode} source - The blending configuration to copy from.
