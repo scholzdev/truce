@@ -294,18 +294,11 @@ class PointShadowNode extends ShadowNode {
 
 		shadowMap.setSize( shadow.mapSize.width, shadow.mapSize.width );
 
-		//
-
-		const previousAutoClear = renderer.autoClear;
-
-		renderer.autoClear = false;
-
 		// Render each cube face
 		for ( let face = 0; face < 6; face ++ ) {
 
-			// Set render target to the specific cube face
+			// Set render target to the specific cube face, the render call clears it
 			renderer.setRenderTarget( shadowMap, face );
-			renderer.clear();
 
 			// Update shadow camera matrices for this face
 
@@ -343,10 +336,6 @@ class PointShadowNode extends ShadowNode {
 			scene.name = currentSceneName;
 
 		}
-
-		//
-
-		renderer.autoClear = previousAutoClear;
 
 	}
 
