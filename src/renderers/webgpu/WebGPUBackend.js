@@ -2075,6 +2075,38 @@ class WebGPUBackend extends Backend {
 	}
 
 	/**
+	 * Returns the backend data of the bind groups and buffers of a render object. The data objects are
+	 * kept until an attribute is disposed, since every lookup is slow when all objects are different.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {Array<BindGroup>} bindings - The bind groups.
+	 * @param {Array<BufferAttribute>} vertexBuffers - The vertex buffers.
+	 * @param {?BufferAttribute} index - The index.
+	 * @return {{bindingsData: Array<Object>, vertexBuffersData: Array<Object>, indexData: ?Object}} The data.
+	 */
+	_getDrawData( renderObject, bindings, vertexBuffers, index ) {
+
+		const data = this.get( renderObject );
+		const { disposeVersion } = this.renderer._attributes;
+
+		if ( data.vertexBuffers !== vertexBuffers || data.index !== index || data.disposeVersion !== disposeVersion ) {
+
+			data.vertexBuffers = vertexBuffers;
+			data.index = index;
+			data.disposeVersion = disposeVersion;
+
+			data.bindingsData = bindings.map( ( bindGroup ) => this.get( bindGroup ) );
+			data.vertexBuffersData = vertexBuffers.map( ( vertexBuffer ) => this.get( vertexBuffer ) );
+			data.indexData = index !== null ? this.get( index ) : null;
+
+		}
+
+		return data;
+
+	}
+
+	/**
 	 * Internal draw function that performs the draw with the given pass encoder.
 	 *
 	 * @private
@@ -2095,6 +2127,8 @@ class WebGPUBackend extends Backend {
 
 		const index = renderObject.getIndex();
 		const hasIndex = ( index !== null );
+
+		const { bindingsData, vertexBuffersData, indexData } = this._getDrawData( renderObject, bindings, vertexBuffers, index );
 
 		// pipeline
 
@@ -2117,8 +2151,7 @@ class WebGPUBackend extends Backend {
 
 			// compare native bind groups
 
-			const bindGroup = bindings[ i ];
-			const bindGroupGPU = this.get( bindGroup ).group;
+			const bindGroupGPU = bindingsData[ i ].group;
 
 			if ( currentBindingGroups[ i ] !== bindGroupGPU ) {
 
@@ -2137,7 +2170,7 @@ class WebGPUBackend extends Backend {
 
 			if ( currentSets.index !== index ) {
 
-				const buffer = this.get( index ).buffer;
+				const buffer = indexData.buffer;
 				const indexFormat = ( index.array instanceof Uint16Array ) ? GPUIndexFormat.Uint16 : GPUIndexFormat.Uint32;
 
 				passEncoderGPU.setIndexBuffer( buffer, indexFormat );
@@ -2154,7 +2187,7 @@ class WebGPUBackend extends Backend {
 
 			if ( currentSets.attributes[ i ] !== vertexBuffer ) {
 
-				const buffer = this.get( vertexBuffer ).buffer;
+				const buffer = vertexBuffersData[ i ].buffer;
 				passEncoderGPU.setVertexBuffer( i, buffer );
 
 				currentSets.attributes[ i ] = vertexBuffer;
