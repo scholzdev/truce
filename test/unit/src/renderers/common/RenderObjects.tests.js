@@ -263,10 +263,10 @@ export default QUnit.module( 'Renderers', () => {
 				const scene = new Scene();
 				const camera = new OrthographicCamera( - 1, 1, 1, - 1, 0.1, 10 );
 				camera.position.z = 5;
-				const target = new RenderTarget( 16, 16 );
-				target.texture.colorSpace = LinearSRGBColorSpace;
+				const defaultTarget = new RenderTarget( 16, 16 );
+				defaultTarget.texture.colorSpace = LinearSRGBColorSpace;
 
-				const draw = async () => {
+				const draw = async ( target = defaultTarget ) => {
 
 					const previousTarget = renderer.getRenderTarget();
 					renderer.setRenderTarget( target );
@@ -284,7 +284,7 @@ export default QUnit.module( 'Renderers', () => {
 
 				} finally {
 
-					target.dispose();
+					defaultTarget.dispose();
 
 					scene.traverse( ( { geometry, material } ) => {
 
@@ -357,6 +357,52 @@ export default QUnit.module( 'Renderers', () => {
 				await check( [ 60, 0 ], 'object space again' );
 
 				normalMap.dispose();
+
+			} );
+
+			pixelTest( 'a shader that returns to its first render target', async ( assert, scene, draw, renderer ) => {
+
+				// Like post-processing that is switched on, and off again after the model was replaced.
+
+				const otherTarget = new RenderTarget( 16, 16, { samples: 4 } );
+				otherTarget.texture.colorSpace = LinearSRGBColorSpace;
+
+				const replace = ( color ) => {
+
+					for ( const mesh of scene.children ) {
+
+						mesh.geometry.dispose();
+						mesh.material.dispose();
+
+					}
+
+					const mesh = new Mesh( new PlaneGeometry( 2, 2 ), new MeshBasicMaterial( { color } ) );
+					mesh.zLayer = 0;
+					scene.clear();
+					scene.add( mesh );
+
+				};
+
+				const check = async ( red, message, target ) => assert.deepEqual( await draw( target ), new Array( 16 ).fill( red ), message );
+
+				replace( 0xff0000 );
+				await check( 255, 'first target' );
+				await check( 255, 'second target', otherTarget );
+
+				replace( 0x000000 );
+
+				for ( let i = 0; i < 4; i ++ ) {
+
+					renderer.updateFrame();
+					await check( 0, `second target, frame ${ i }`, otherTarget );
+
+				}
+
+				await check( 0, 'first target again' );
+				scene.children[ 0 ].material.color.set( 0xff0000 );
+				await check( 255, 'another color' );
+
+				otherTarget.dispose();
 
 			} );
 

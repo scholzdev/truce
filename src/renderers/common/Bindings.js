@@ -201,9 +201,10 @@ class Bindings extends DataMap {
 
 		if ( sharedBindGroup === undefined ) {
 
-			// make sure shared bindings are cloned per render context
+			// a clone for each render context. the given bind group belongs to the shader, which can outlive the
+			// render context, so its textures must not be released
 
-			sharedBindGroup = this.has( bindGroup ) ? bindGroup.clone() : bindGroup;
+			sharedBindGroup = bindGroup.clone();
 
 			bindGroupsCache.set( cacheKey, sharedBindGroup );
 
