@@ -1,6 +1,6 @@
 import Node from '../core/Node.js';
-import { addMethodChaining, nodeArray, nodeObject, nodeObjects, float } from '../tsl/TSLCore.js';
-import { error } from '../../utils.js';
+import { addMethodChaining, nodeArray, nodeObject, nodeObjects } from '../tsl/TSLCore.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * This module represents the call of a {@link FunctionNode}. Developers are usually not confronted
@@ -172,21 +172,9 @@ class FunctionCallNode extends Node {
 
 		if ( Array.isArray( parameters ) ) {
 
-			if ( parameters.length > inputs.length ) {
+			if ( parameters.length !== inputs.length ) {
 
-				error( 'TSL: The number of provided parameters exceeds the expected number of inputs in \'Fn()\'.' );
-
-				parameters.length = inputs.length;
-
-			} else if ( parameters.length < inputs.length ) {
-
-				error( 'TSL: The number of provided parameters is less than the expected number of inputs in \'Fn()\'.' );
-
-				while ( parameters.length < inputs.length ) {
-
-					parameters.push( float( 0 ) );
-
-				}
+				throw new NodeError( `THREE.TSL: A function with ${ inputs.length } inputs${ inputs.length > 0 ? ` (${ inputs.map( ( { name } ) => name ).join( ', ' ) })` : '' } got ${ parameters.length } parameters.`, this.stackTrace );
 
 			}
 
@@ -202,17 +190,9 @@ class FunctionCallNode extends Node {
 
 				const node = parameters[ inputNode.name ];
 
-				if ( node !== undefined ) {
+				if ( node === undefined ) throw new NodeError( `THREE.TSL: The input "${ inputNode.name }" of a function is missing.`, this.stackTrace );
 
-					params.push( generateInput( node, inputNode ) );
-
-				} else {
-
-					error( `TSL: Input '${ inputNode.name }' not found in \'Fn()\'.` );
-
-					params.push( generateInput( float( 0 ), inputNode ) );
-
-				}
+				params.push( generateInput( node, inputNode ) );
 
 			}
 

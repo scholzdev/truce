@@ -1,4 +1,4 @@
-import { error } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 import Node from '../core/Node.js';
 import { nodeProxy } from '../tsl/TSLCore.js';
 
@@ -48,7 +48,7 @@ class BarrierNode extends Node {
 
 		if ( shaderStage !== 'compute' ) {
 
-			error( `TSL: "${barrierMethod}" is not supported in the ${shaderStage} stage and can only be executed in compute.` );
+			throw new NodeError( `THREE.TSL: "${ barrierMethod }()" can't be used in the ${ shaderStage } stage, only in a compute shader.`, this.stackTrace );
 
 		}
 

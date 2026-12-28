@@ -7,9 +7,9 @@ import SetNode from '../utils/SetNode.js';
 import FlipNode from '../utils/FlipNode.js';
 import ConstNode from '../core/ConstNode.js';
 import MemberNode from '../utils/MemberNode.js';
+import NodeError from '../core/NodeError.js';
 import StackTrace from '../core/StackTrace.js';
 import { getValueFromType, getValueType, isArrayAsParameter } from '../core/NodeUtils.js';
-import { warn, error } from '../../utils.js';
 
 let currentStack = null;
 
@@ -30,14 +30,9 @@ export function addMethodChaining( name, nodeElement ) {
 
 	// No require StackTrace because this is internal API
 
-	if ( NodeElements.has( name ) ) {
-
-		warn( `TSL: Redefinition of method chaining '${ name }'.` );
-		return;
-
-	}
-
 	if ( typeof nodeElement !== 'function' ) throw new Error( `THREE.TSL: Node element ${ name } is not a function` );
+
+	if ( NodeElements.has( name ) ) throw new Error( `THREE.TSL: The method "${ name }()" of the nodes already exists. Use another name.` );
 
 	NodeElements.set( name, nodeElement );
 
@@ -76,7 +71,7 @@ NodeChaining.assign = function ( ...params ) {
 
 		} else {
 
-			error( 'TSL: No stack defined for assign operation. Make sure the assign is inside a Fn().', new StackTrace() );
+			throw new NodeError( 'THREE.TSL: A value can only be assigned inside of a Fn().', new StackTrace() );
 
 		}
 
@@ -398,15 +393,17 @@ const ShaderNodeProxy = function ( NodeClass, scope = null, factor = null, setti
 
 		if ( minParams !== undefined && params.length < minParams ) {
 
-			error( `TSL: "${ tslName }" parameter length is less than minimum required.`, new StackTrace() );
-
-			return params.concat( new Array( minParams - params.length ).fill( 0 ) );
+			throw new NodeError( `THREE.TSL: "${ tslName }" needs at least ${ minParams } parameters, but it got ${ params.length }.`, new StackTrace() );
 
 		} else if ( maxParams !== undefined && params.length > maxParams ) {
 
-			error( `TSL: "${ tslName }" parameter length exceeds limit.`, new StackTrace() );
+			throw new NodeError( `THREE.TSL: "${ tslName }" takes at most ${ maxParams } parameters, but it got ${ params.length }.`, new StackTrace() );
 
-			return params.slice( 0, maxParams );
+		}
+
+		for ( let i = 0; i < params.length && ( i < minParams || maxParams === Infinity ); i ++ ) {
+
+			if ( params[ i ] === undefined ) throw new NodeError( `THREE.TSL: Parameter ${ i + 1 } of "${ tslName }" is undefined. Is it a property or a swizzle that does not exist?`, new StackTrace() );
 
 		}
 
@@ -634,9 +631,17 @@ class ShaderCallNodeInternal extends Node {
 			const previousFunctionStack = currentFunctionStack;
 			currentFunctionStack = shaderNode.isCode === true ? currentStack : null;
 
-			const outputNode = hasParameters || jsFunc.length > 1 ? jsFunc( inputs, secureNodeBuilder ) : jsFunc( secureNodeBuilder );
+			let outputNode;
 
-			currentFunctionStack = previousFunctionStack;
+			try {
+
+				outputNode = hasParameters || jsFunc.length > 1 ? jsFunc( inputs, secureNodeBuilder ) : jsFunc( secureNodeBuilder );
+
+			} finally {
+
+				currentFunctionStack = previousFunctionStack;
+
+			}
 
 			result = nodeObject( outputNode );
 
@@ -1053,9 +1058,7 @@ const ConvertType = function ( type, cacheMap = null ) {
 
 			if ( param === undefined ) {
 
-				error( `TSL: Invalid parameter for the type "${ type }".`, new StackTrace() );
-
-				return new ConstNode( 0, type );
+				throw new NodeError( `THREE.TSL: A parameter of "${ type }()" is undefined. Is it a property or a swizzle that does not exist?`, new StackTrace() );
 
 			}
 
@@ -1209,7 +1212,7 @@ class FnNode extends Node {
 
 				} else {
 
-					error( 'TSL: Invalid layout type.', new StackTrace() );
+					throw new NodeError( 'THREE.TSL: Invalid layout of a Fn(). It must be a type like "vec3", or an object with the types of the inputs and of the return value.', new StackTrace() );
 
 				}
 
@@ -1296,13 +1299,9 @@ class FnNode extends Node {
 
 	}
 
-	generate( builder ) {
+	generate( /*builder*/ ) {
 
-		const type = this.getNodeType( builder );
-
-		error( 'TSL: "Fn()" was declared but not invoked. Try calling it like "Fn()( ...params )".', this.stackTrace );
-
-		return builder.generateConst( type );
+		throw new NodeError( 'THREE.TSL: A Fn() is used as a value, but it was not called. Call it like "Fn( () => { ... } )()".', this.stackTrace );
 
 	}
 
@@ -1364,6 +1363,22 @@ export const setCurrentStack = ( stack ) => {
 export const getCurrentStack = () => currentStack;
 
 /**
+ * Returns the current stack for a statement.
+ *
+ * @private
+ * @param {string} name - The name of the statement.
+ * @returns {StackNode} The current stack.
+ * @throws {NodeError} If there is none, so the statement would get lost.
+ */
+export const getStatementStack = ( name ) => {
+
+	if ( currentStack === null ) throw new NodeError( `THREE.TSL: "${ name }()" can only be used inside of a Fn().`, new StackTrace() );
+
+	return currentStack;
+
+};
+
+/**
  * Represent a conditional node using if/else statements.
  *
  * ```js
@@ -1376,7 +1391,7 @@ export const getCurrentStack = () => currentStack;
  * @param {...any} params - The parameters for the conditional node.
  * @returns {StackNode} The conditional node.
  */
-export const If = ( ...params ) => currentStack.If( ...params );
+export const If = ( ...params ) => getStatementStack( 'If' ).If( ...params );
 
 /**
  * Represent a conditional node using switch/case statements.
@@ -1392,7 +1407,7 @@ export const If = ( ...params ) => currentStack.If( ...params );
  * @param {...any} params - The parameters for the conditional node.
  * @returns {StackNode} The conditional node.
  */
-export const Switch = ( ...params ) => currentStack.Switch( ...params );
+export const Switch = ( ...params ) => getStatementStack( 'Switch' ).Switch( ...params );
 
 /**
  * Add the given node to the current stack.

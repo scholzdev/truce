@@ -29,6 +29,8 @@ import { vertexColor } from '../../nodes/accessors/VertexColorNode.js';
 import { premultiplyAlpha } from '../../nodes/display/PremultiplyAlphaFunctions.js';
 import { subBuild } from '../../nodes/core/SubBuildNode.js';
 import { mrt } from '../../nodes/core/MRTNode.js';
+import { getMissingAttributeMessage } from '../../nodes/core/AttributeNode.js';
+import NodeError from '../../nodes/core/NodeError.js';
 
 /**
  * Base class for all node materials.
@@ -888,6 +890,10 @@ class NodeMaterial extends Material {
 		if ( vertexColorNode !== null ) {
 
 			colorNode = colorNode.mul( vertexColorNode );
+
+		} else if ( this.vertexColors === true && geometry.hasAttribute( 'instanceColorStart' ) === false ) {
+
+			throw new NodeError( getMissingAttributeMessage( 'color' ) );
 
 		}
 

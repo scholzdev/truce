@@ -1,5 +1,5 @@
 import Node from '../core/Node.js';
-import { warn } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * Base class for representing member access on an object-like
@@ -107,11 +107,7 @@ class MemberNode extends Node {
 
 		if ( this.hasMember( builder ) === false ) {
 
-			warn( `TSL: Member "${ this.property }" does not exist in struct.`, this.stackTrace );
-
-			const type = this.getNodeType( builder );
-
-			return builder.generateConst( type );
+			throw new NodeError( `THREE.TSL: The struct has no member "${ this.property }".`, this.stackTrace );
 
 		}
 

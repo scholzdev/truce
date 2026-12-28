@@ -20,7 +20,7 @@ import {
 	DepthStencilFormat
 } from '../../constants.js';
 
-import { error } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 import StackTrace from '../core/StackTrace.js';
 
 // cyrb53 (c) 2018 bryc (github.com/bryc). License: Public domain. Attribution appreciated.
@@ -170,7 +170,7 @@ export function getLengthFromType( type ) {
 	if ( /mat3/.test( type ) ) return 9;
 	if ( /mat4/.test( type ) ) return 16;
 
-	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
+	throw new NodeError( `THREE.TSL: Unsupported type "${ type }".`, new StackTrace() );
 
 }
 
@@ -192,7 +192,7 @@ export function getMemoryLengthFromType( type ) {
 	if ( /mat3/.test( type ) ) return 12;
 	if ( /mat4/.test( type ) ) return 16;
 
-	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
+	throw new NodeError( `THREE.TSL: Unsupported type "${ type }".`, new StackTrace() );
 
 }
 
@@ -214,7 +214,7 @@ export function getAlignmentFromType( type ) {
 	if ( /mat3/.test( type ) ) return 4;
 	if ( /mat4/.test( type ) ) return 4;
 
-	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
+	throw new NodeError( `THREE.TSL: Unsupported type "${ type }".`, new StackTrace() );
 
 }
 

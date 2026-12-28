@@ -1,6 +1,22 @@
 import Node from './Node.js';
 import { varying } from '../tsl/TSLBase.js';
-import { warn } from '../../utils.js';
+import NodeError from './NodeError.js';
+
+const _hints = {
+	normal: 'Call geometry.computeVertexNormals(), or set material.flatShading = true.',
+	tangent: 'Call geometry.computeTangents().',
+	color: 'Add it, or set material.vertexColors = false.',
+	lineDistance: 'Call line.computeLineDistances().'
+};
+
+/**
+ * Returns the message of the error for a missing vertex attribute.
+ *
+ * @private
+ * @param {string} name - The name of the attribute.
+ * @return {string} The message.
+ */
+export const getMissingAttributeMessage = ( name ) => `THREE.AttributeNode: The shader needs the vertex attribute "${ name }", but the geometry has no attribute "${ name }". ${ _hints[ name ] || 'Add it with geometry.setAttribute().' }`;
 
 /**
  * Base class for representing shader attributes as nodes.
@@ -142,32 +158,33 @@ class AttributeNode extends Node {
 
 		const attributeName = this.getAttributeName( builder );
 		const nodeType = this.getNodeType( builder );
-		const geometryAttribute = builder.hasGeometryAttribute( attributeName );
 
-		if ( geometryAttribute === true ) {
+		if ( builder.geometry === null ) {
 
-			const attribute = builder.geometry.getAttribute( attributeName );
-			const attributeType = builder.getTypeFromAttribute( attribute );
+			throw new NodeError( `THREE.AttributeNode: A compute shader has no vertex attribute "${ attributeName }". Use a storage buffer, for example with storage( geometry.attributes.${ attributeName } ).`, this.stackTrace );
 
-			const nodeAttribute = builder.getAttribute( attributeName, attributeType );
+		}
 
-			if ( builder.shaderStage === 'vertex' ) {
+		if ( builder.hasGeometryAttribute( attributeName ) === false ) {
 
-				return builder.format( nodeAttribute.name, attributeType, nodeType );
+			throw new NodeError( getMissingAttributeMessage( attributeName ), this.stackTrace );
 
-			} else {
+		}
 
-				const nodeVarying = varying( this );
+		const attribute = builder.geometry.getAttribute( attributeName );
+		const attributeType = builder.getTypeFromAttribute( attribute );
 
-				return nodeVarying.build( builder, nodeType );
+		const nodeAttribute = builder.getAttribute( attributeName, attributeType );
 
-			}
+		if ( builder.shaderStage === 'vertex' ) {
+
+			return builder.format( nodeAttribute.name, attributeType, nodeType );
 
 		} else {
 
-			warn( `AttributeNode: Vertex attribute "${ attributeName }" not found on geometry.` );
+			const nodeVarying = varying( this );
 
-			return builder.generateConst( nodeType );
+			return nodeVarying.build( builder, nodeType );
 
 		}
 

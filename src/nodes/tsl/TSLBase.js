@@ -1,5 +1,3 @@
-import { warn } from '../../utils.js';
-
 // Non-PURE exports list, side-effects are required here.
 // TSL Base Syntax
 
@@ -31,6 +29,6 @@ export * from '../core/InspectorNode.js'; // inspector(), .toInspector()
 
 export function addNodeElement( name/*, nodeElement*/ ) {
 
-	warn( 'TSL: AddNodeElement has been removed in favor of tree-shaking. Trying add', name );
+	throw new Error( `THREE.TSL: addNodeElement() has been removed in favor of tree-shaking, so "${ name }" can't be added. Use addMethodChaining() instead.` );
 
 }

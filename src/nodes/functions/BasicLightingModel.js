@@ -4,7 +4,6 @@ import { MultiplyOperation, MixOperation, AddOperation } from '../../constants.j
 import { materialSpecularStrength, materialReflectivity } from '../accessors/MaterialNode.js';
 import { mix } from '../math/MathNode.js';
 import { vec4 } from '../tsl/TSLBase.js';
-import { warn } from '../../utils.js';
 
 /**
  * Represents the lighting model for unlit materials. The only light contribution
@@ -99,8 +98,7 @@ class BasicLightingModel extends LightingModel {
 					break;
 
 				default:
-					warn( 'BasicLightingModel: Unsupported .combine value:', material.combine );
-					break;
+					throw new Error( `THREE.BasicLightingModel: Unsupported value of material.combine: ${ material.combine }. Use MultiplyOperation, MixOperation or AddOperation.` );
 
 			}
 

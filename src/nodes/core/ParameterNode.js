@@ -1,5 +1,4 @@
-import { error } from '../../utils.js';
-import StackTrace from '../core/StackTrace.js';
+import NodeError from './NodeError.js';
 import PropertyNode from './PropertyNode.js';
 
 /**
@@ -48,21 +47,13 @@ class ParameterNode extends PropertyNode {
 		const type = this.getNodeType( builder );
 		const struct = builder.getStructTypeNode( type );
 
-		let memberType;
+		if ( struct === null ) {
 
-		if ( struct !== null ) {
-
-			memberType = struct.getMemberType( builder, name );
-
-		} else {
-
-			error( `TSL: Member "${ name }" not found in struct "${ type }".`, new StackTrace() );
-
-			memberType = 'float';
+			throw new NodeError( `THREE.TSL: The parameter "${ this.name }" has no member "${ name }", because its type "${ type }" is not a struct.`, this.stackTrace );
 
 		}
 
-		return memberType;
+		return struct.getMemberType( builder, name );
 
 	}
 

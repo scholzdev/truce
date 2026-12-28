@@ -1,5 +1,5 @@
 import Node from '../core/Node.js';
-import { error } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * A node allowing the user to create a 'workgroup' scoped buffer within the
@@ -170,7 +170,7 @@ class WorkgroupInfoNode extends Node {
 
 		if ( builder.shaderStage !== 'compute' ) {
 
-			error( 'TSL: "workgroupArray()" can only be executed within the compute shader stage' );
+			throw new NodeError( `THREE.TSL: "workgroupArray()" can't be used in the ${ builder.shaderStage } stage, only in a compute shader.`, this.stackTrace );
 
 		}
 

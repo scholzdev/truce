@@ -1,5 +1,5 @@
 import Node from '../core/Node.js';
-import { error } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * This module is part of the TSL core and usually not used in app level code.
@@ -69,23 +69,15 @@ class JoinNode extends Node {
 
 		for ( const input of nodes ) {
 
-			if ( length >= maxLength ) {
-
-				error( `TSL: Length of parameters exceeds maximum length of function '${ type }()' type.`, this.stackTrace );
-				break;
-
-			}
-
-			let inputType = input.getNodeType( builder );
-			let inputTypeLength = builder.getTypeLength( inputType );
+			const inputType = input.getNodeType( builder );
+			const inputTypeLength = builder.getTypeLength( inputType );
 			let inputSnippet;
 
 			if ( length + inputTypeLength > maxLength ) {
 
-				error( `TSL: Length of '${ type }()' data exceeds maximum length of output type.`, this.stackTrace );
+				const types = nodes.map( ( node ) => node.getNodeType( builder ) ).join( ', ' );
 
-				inputTypeLength = maxLength - length;
-				inputType = builder.getTypeFromLength( inputTypeLength );
+				throw new NodeError( `THREE.TSL: "${ type }( ${ types } )" has too many values, "${ type }" only takes ${ maxLength }.`, this.stackTrace );
 
 			}
 

@@ -1,5 +1,5 @@
 import Node from '../core/Node.js';
-import { warn } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * `ComputeBuiltinNode` represents a compute-scope builtin value that expose information
@@ -110,16 +110,13 @@ class ComputeBuiltinNode extends Node {
 		const builtinName = this.getBuiltinName( builder );
 		const nodeType = this.getNodeType( builder );
 
-		if ( builder.shaderStage === 'compute' ) {
+		if ( builder.shaderStage !== 'compute' ) {
 
-			return builder.format( builtinName, nodeType, output );
-
-		} else {
-
-			warn( `TSL: Compute built-in value "${builtinName}" can not be accessed in the ${builder.shaderStage} stage` );
-			return builder.generateConst( nodeType );
+			throw new NodeError( `THREE.TSL: "${ builtinName }" can't be used in the ${ builder.shaderStage } stage, only in a compute shader.`, this.stackTrace );
 
 		}
+
+		return builder.format( builtinName, nodeType, output );
 
 	}
 

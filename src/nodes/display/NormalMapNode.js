@@ -1,13 +1,12 @@
 import Node from '../core/Node.js';
 
-import { normalView, transformNormalToView } from '../accessors/Normal.js';
+import { transformNormalToView } from '../accessors/Normal.js';
 import { TBNViewMatrix } from '../accessors/AccessorsUtils.js';
 import { nodeProxy, vec3 } from '../tsl/TSLBase.js';
 
 import { TangentSpaceNormalMap, ObjectSpaceNormalMap, NoNormalPacking, NormalRGPacking, NormalGAPacking } from '../../constants.js';
 import { negateOnBackSide } from './FrontFacingNode.js';
 import { unpackNormal } from '../utils/Packing.js';
-import { error } from '../../utils.js';
 
 /**
  * This class can be used for applying normals maps to materials.
@@ -87,7 +86,7 @@ class NormalMapNode extends Node {
 
 			} else if ( unpackNormalMode !== NoNormalPacking ) {
 
-				error( `THREE.NodeMaterial: Unexpected unpack normal mode: ${ unpackNormalMode }` );
+				throw new Error( `THREE.NodeMaterial: Unsupported packing of a normal map: ${ unpackNormalMode }. Use NoNormalPacking, NormalRGPacking or NormalGAPacking.` );
 
 			}
 
@@ -109,7 +108,7 @@ class NormalMapNode extends Node {
 
 			if ( unpackNormalMode !== NoNormalPacking ) {
 
-				error( `THREE.NodeMaterial: Normal map type '${ normalMapType }' is not compatible with unpack normal mode '${ unpackNormalMode }'` );
+				throw new Error( `THREE.NodeMaterial: A normal map with the packing "${ unpackNormalMode }" needs the type TangentSpaceNormalMap.` );
 
 			}
 
@@ -127,9 +126,7 @@ class NormalMapNode extends Node {
 
 		} else {
 
-			error( `NodeMaterial: Unsupported normal map type: ${ normalMapType }` );
-
-			output = normalView; // Fallback to default normal view
+			throw new Error( `THREE.NodeMaterial: Unsupported normalMapType: ${ normalMapType }. Use TangentSpaceNormalMap or ObjectSpaceNormalMap.` );
 
 		}
 

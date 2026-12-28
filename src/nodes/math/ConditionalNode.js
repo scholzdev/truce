@@ -1,8 +1,9 @@
 import Node from '../core/Node.js';
 import { property } from '../core/PropertyNode.js';
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
-import { warn } from '../../utils.js';
 import NodeError from '../core/NodeError.js';
+
+const _returnError = 'THREE.TSL: An If() can only return a value if its Fn() has a layout. Assign the value to a variable that the Fn() returns instead.';
 
 /**
  * Represents a logical `if/else` statement. Can be used as an alternative
@@ -255,15 +256,9 @@ class ConditionalNode extends Node {
 
 			} else {
 
+				if ( functionNode === null ) throw new NodeError( _returnError, this.stackTrace );
+
 				ifSnippet = 'return ' + ifSnippet + ';';
-
-				if ( functionNode === null ) {
-
-					warn( 'TSL: Return statement used in an inline \'Fn()\'. Define a layout struct to allow return values.', this.stackTrace );
-
-					ifSnippet = '// ' + ifSnippet;
-
-				}
 
 			}
 
@@ -289,15 +284,9 @@ class ConditionalNode extends Node {
 
 				} else {
 
+					if ( functionNode === null ) throw new NodeError( _returnError, this.stackTrace );
+
 					elseSnippet = 'return ' + elseSnippet + ';';
-
-					if ( functionNode === null ) {
-
-						warn( 'TSL: Return statement used in an inline \'Fn()\'. Define a layout struct to allow return values.', this.stackTrace );
-
-						elseSnippet = '// ' + elseSnippet;
-
-					}
 
 				}
 

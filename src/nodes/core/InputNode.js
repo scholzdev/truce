@@ -1,6 +1,5 @@
 import Node from './Node.js';
 import { getValueType, getValueFromType, arrayBufferToBase64 } from './NodeUtils.js';
-import { warn } from '../../utils.js';
 
 /**
  * Base class for representing data input nodes.
@@ -133,7 +132,7 @@ class InputNode extends Node {
 
 	generate( /*builder, output*/ ) {
 
-		warn( 'Abstract function.' );
+		throw new Error( `THREE.InputNode: "${ this.type }" does not implement generate().` );
 
 	}
 

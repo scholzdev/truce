@@ -13,9 +13,10 @@ import { getTextureType, hash } from '../core/NodeUtils.js';
 import { Compatibility, GreaterCompare, GreaterEqualCompare, IntType, LessCompare, LessEqualCompare, NearestFilter, UnsignedIntType } from '../../constants.js';
 
 import { Texture } from '../../textures/Texture.js';
-import { warn, warnOnce } from '../../utils.js';
+import { warnOnce } from '../../utils.js';
 
 import NodeError from '../core/NodeError.js';
+import StackTrace from '../core/StackTrace.js';
 
 const EmptyTexture = /*@__PURE__*/ new Texture();
 const _uvMatrices = /*@__PURE__*/ new WeakMap();
@@ -821,9 +822,7 @@ class TextureNode extends UniformNode {
 
 		if ( textureNode.generateMipmaps === false && ( map && map.generateMipmaps === false || map.minFilter === NearestFilter || map.magFilter === NearestFilter ) ) {
 
-			warn( 'TSL: texture().blur() requires mipmaps and sampling. Use .generateMipmaps=true and .minFilter/.magFilter=THREE.LinearFilter in the Texture.' );
-
-			textureNode.biasNode = null;
+			throw new NodeError( 'THREE.TSL: texture().blur() needs mipmaps and a linear filter. Set generateMipmaps = true, and minFilter and magFilter to LinearFilter.', new StackTrace() );
 
 		}
 

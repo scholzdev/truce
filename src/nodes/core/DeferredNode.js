@@ -1,5 +1,5 @@
 import Node from './Node.js';
-import { error, warn } from '../../utils.js';
+import NodeError from './NodeError.js';
 
 /**
  * Calls a method of the node that the given node resolves to during the build.
@@ -109,9 +109,7 @@ class DeferredNode extends Node {
 
 			if ( properties.outputNode === null ) {
 
-				error( `TSL: Method "${ name }()" is not available in the resolved node.`, this.stackTrace );
-
-				properties.outputNode = this.node;
+				throw new NodeError( `THREE.TSL: The method "${ name }()" does not exist for this node.`, this.stackTrace );
 
 			}
 
@@ -139,12 +137,7 @@ export default DeferredNode;
  */
 export function addDeferredMethod( name ) {
 
-	if ( Node.prototype[ name ] !== undefined ) {
-
-		warn( `TSL: Redefinition of method '${ name }'.` );
-		return;
-
-	}
+	if ( Node.prototype[ name ] !== undefined ) throw new Error( `THREE.TSL: The method "${ name }()" of the nodes already exists.` );
 
 	Node.prototype[ name ] = function ( ...params ) {
 

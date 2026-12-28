@@ -1,7 +1,6 @@
 import Node from '../core/Node.js';
 import { property, vec3 } from '../tsl/TSLBase.js';
 import { hashArray } from '../core/NodeUtils.js';
-import { warn } from '../../utils.js';
 
 /**
  * A node representing the total diffuse light.
@@ -268,8 +267,7 @@ class LightsNode extends Node {
 
 					if ( lightNodeClass === undefined ) {
 
-						warn( `LightsNode.setupNodeLights: Light node not found for ${ light.constructor.name }` );
-						continue;
+						throw new Error( `THREE.LightsNode: The renderer does not know how a ${ light.type }${ light.name ? ` "${ light.name }"` : '' } shines. Assign a node to its class with registerNode().` );
 
 					}
 

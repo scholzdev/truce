@@ -1,4 +1,4 @@
-import { error } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 import Node from '../core/Node.js';
 import { nodeProxyAssignable } from '../tsl/TSLCore.js';
 
@@ -100,7 +100,7 @@ class SubgroupFunctionNode extends Node {
 
 		if ( builder.shaderStage === 'vertex' ) {
 
-			error( `TSL: "${this.method}" is not supported in the vertex shader stage.` );
+			throw new NodeError( `THREE.TSL: "${ this.method }()" can't be used in the vertex stage.`, this.stackTrace );
 
 		}
 

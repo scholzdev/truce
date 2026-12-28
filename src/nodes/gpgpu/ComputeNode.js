@@ -4,7 +4,7 @@ import StackTrace from '../core/StackTrace.js';
 import { uniform } from '../core/UniformNode.js';
 import { NodeUpdateType } from '../core/constants.js';
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
-import { error } from '../../utils.js';
+import NodeError from '../core/NodeError.js';
 
 /**
  * Represents a compute shader node.
@@ -246,7 +246,7 @@ export const computeKernel = ( node, workgroupSize = [ 64 ] ) => {
 
 	if ( workgroupSize.length === 0 || workgroupSize.length > 3 ) {
 
-		error( 'TSL: compute() workgroupSize must have 1, 2, or 3 elements', new StackTrace() );
+		throw new NodeError( `THREE.TSL: The workgroupSize of a compute shader must have 1, 2 or 3 elements, but it has ${ workgroupSize.length }.`, new StackTrace() );
 
 	}
 
@@ -256,7 +256,7 @@ export const computeKernel = ( node, workgroupSize = [ 64 ] ) => {
 
 		if ( typeof val !== 'number' || val <= 0 || ! Number.isInteger( val ) ) {
 
-			error( `TSL: compute() workgroupSize element at index [ ${ i } ] must be a positive integer`, new StackTrace() );
+			throw new NodeError( `THREE.TSL: The elements of the workgroupSize of a compute shader must be positive integers, but one of [ ${ workgroupSize.join( ', ' ) } ] is not.`, new StackTrace() );
 
 		}
 

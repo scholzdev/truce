@@ -5,7 +5,6 @@ import { nodeObject, nodeProxy, vec3 } from '../tsl/TSLBase.js';
 import { CubeReflectionMapping, CubeRefractionMapping, WebGPUCoordinateSystem } from '../../constants.js';
 
 import { CubeTexture } from '../../textures/CubeTexture.js';
-import { error } from '../../utils.js';
 
 const EmptyTexture = /*@__PURE__*/ new CubeTexture();
 
@@ -94,9 +93,7 @@ class CubeTextureNode extends TextureNode {
 
 		} else {
 
-			error( 'CubeTextureNode: Mapping "%s" not supported.', texture.mapping );
-
-			return vec3( 0, 0, 0 );
+			throw new Error( `THREE.CubeTextureNode: Unsupported mapping of the cube texture${ texture.name ? ` "${ texture.name }"` : '' }: ${ texture.mapping }. Use CubeReflectionMapping or CubeRefractionMapping.` );
 
 		}
 
