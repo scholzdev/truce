@@ -5,7 +5,7 @@ import {
 } from '../../../../../src/Three.Core.js';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
 import { texture } from 'three/tsl';
-import { getSharedRenderer } from '../tsl/gpu-test-utils.js';
+import { countBuiltPrograms, getSharedRenderer } from '../tsl/gpu-test-utils.js';
 
 function createEnvironment( red, blue, width ) {
 
@@ -90,15 +90,17 @@ export default QUnit.module( 'Nodes', () => {
 
 							await checkColors( [ 0, 2, 0 ] );
 
-							const programs = renderer.info.memory.programs;
+							const programs = await countBuiltPrograms( renderer, async () => {
 
-							materials[ 2 ].envMap = blue;
-							await checkColors( [ 0, 2, 2 ] );
+								materials[ 2 ].envMap = blue;
+								await checkColors( [ 0, 2, 2 ] );
 
-							materials[ 2 ].envMap = red;
-							await checkColors( [ 0, 2, 0 ] );
+								materials[ 2 ].envMap = red;
+								await checkColors( [ 0, 2, 0 ] );
 
-							assert.strictEqual( renderer.info.memory.programs, programs, 'Switching environments reuses the existing shaders' );
+							} );
+
+							assert.strictEqual( programs, 0, 'Switching environments reuses the existing shaders' );
 
 							materials[ 2 ].envMap = null;
 							renderer.render( scene, camera );

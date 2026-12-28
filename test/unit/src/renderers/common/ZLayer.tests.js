@@ -5,7 +5,7 @@ import {
 } from '../../../../../src/Three.Core.js';
 import { BundleGroup, CubeRenderTarget, MeshBasicNodeMaterial, PMREMGenerator, RenderPipeline, WebGPURenderer } from 'three/webgpu';
 import { modelViewProjection, pass, positionLocal } from 'three/tsl';
-import { getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
+import { countBuiltPrograms, getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 const RED = [ 255, 0, 0 ];
 const GREEN = [ 0, 255, 0 ];
@@ -239,8 +239,12 @@ export default QUnit.module( 'Renderers', () => {
 				scene.add( outside, new Line( plane, new LineBasicMaterial() ), new Points( plane, new PointsMaterial() ), new Sprite( new SpriteMaterial() ) );
 
 				const calls = renderer.info.render.drawCalls;
-				const programs = renderer.info.memory.programs;
-				const message = getMessage( () => renderer.render( scene, camera ) );
+				let message;
+				const programs = await countBuiltPrograms( renderer, () => {
+
+					message = getMessage( () => renderer.render( scene, camera ) );
+
+				} );
 
 				assert.deepEqual( message.split( '\n' ).slice( 0, - 1 ), [
 					'THREE.WebGPURenderer: 5 objects have no zLayer, so nothing was drawn:',
@@ -252,7 +256,7 @@ export default QUnit.module( 'Renderers', () => {
 				] );
 				assert.ok( message.includes( 'object.zLayer = 0' ), 'Tells the fix' );
 				assert.strictEqual( renderer.info.render.drawCalls, calls, 'Nothing was drawn' );
-				assert.strictEqual( renderer.info.memory.programs, programs, 'Nothing was compiled' );
+				assert.strictEqual( programs, 0, 'Nothing was compiled' );
 
 				assert.ok( getMessage( () => renderer.render( room.children[ 1 ], camera ) ).includes( '1 object has no zLayer' ), 'An object without a scene' );
 

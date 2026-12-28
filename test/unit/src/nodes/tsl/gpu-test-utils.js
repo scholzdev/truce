@@ -273,6 +273,37 @@ export async function getSharedRenderer( backend ) {
 
 }
 
+// Runs `run` and returns how many shader programs the renderer built meanwhile.
+// `renderer.info.memory.programs` does not tell: the programs of disposed objects
+// are freed some frames later, so an earlier test can make the number go down.
+export async function countBuiltPrograms( renderer, run ) {
+
+	const { backend } = renderer;
+	const createProgram = backend.createProgram;
+
+	let count = 0;
+
+	backend.createProgram = ( program ) => {
+
+		count ++;
+		createProgram.call( backend, program );
+
+	};
+
+	try {
+
+		await run();
+
+	} finally {
+
+		delete backend.createProgram; // the method of the prototype again
+
+	}
+
+	return count;
+
+}
+
 function diffComponents( actual, expected, tolerance, kind ) {
 
 	const diffs = [];
