@@ -237,6 +237,7 @@ import './src/renderers/WebGLRenderTarget.tests.js';
 
 //src/renderers/common
 import './src/renderers/common/ClippingContext.tests.js';
+import './src/renderers/common/ObjectTable.tests.js';
 import './src/renderers/common/ZLayer.tests.js';
 
 //src/renderers/shaders

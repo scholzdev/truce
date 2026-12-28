@@ -1,0 +1,111 @@
+import { BoxGeometry, Matrix3, Mesh, MeshBasicMaterial } from '../../../../../src/Three.Core.js';
+import ObjectTable, { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
+
+const geometry = new BoxGeometry();
+const material = new MeshBasicMaterial();
+const clippingContext = { unionPlanes: [], intersectionPlanes: [] };
+
+function createItem( x, properties = {} ) {
+
+	const object = Object.assign( new Mesh( geometry, material ), properties );
+	object.position.x = x;
+	object.updateMatrixWorld();
+
+	return { object, geometry, material, group: null, clippingContext };
+
+}
+
+const createList = ( ...opaque ) => ( { opaque, transparentDoublePass: [], transparent: [] } );
+
+export default QUnit.module( 'Renderers', () => {
+
+	QUnit.module( 'ObjectTable', () => {
+
+		QUnit.test( 'rows', ( assert ) => {
+
+			const table = new ObjectTable();
+			const items = [ createItem( 1 ), createItem( 2 ) ];
+			const list = { opaque: [ items[ 0 ] ], transparentDoublePass: [], transparent: [ items[ 1 ] ] };
+
+			assert.true( table.begin( list ), 'new rows' );
+			assert.false( table.begin( list ), 'unchanged rows' );
+
+			items[ 1 ].object.position.x = 3;
+			items[ 1 ].object.rotation.z = 1;
+			items[ 1 ].object.scale.y = 2;
+			items[ 1 ].object.updateMatrixWorld();
+			assert.true( table.begin( list ), 'moved object' );
+
+			const row = table.getFirstRow( list.transparent );
+			assert.strictEqual( row, 1, 'the transparent objects follow the opaque ones' );
+
+			const texels = Array.from( table.texture.image.data.slice( row * 28, row * 28 + 28 ) );
+			const world = items[ 1 ].object.matrixWorld;
+			const normal = new Matrix3().getNormalMatrix( world ).elements;
+			assert.deepEqual( texels.slice( 0, 16 ), Array.from( new Float32Array( world.elements ) ), 'world matrix' );
+			assert.deepEqual( [ 0, 1, 2 ].flatMap( ( i ) => texels.slice( 16 + i * 4, 19 + i * 4 ) ), Array.from( new Float32Array( normal ) ), 'normal matrix' );
+
+		} );
+
+		QUnit.test( 'neighbors of one draw call', ( assert ) => {
+
+			const getLength = ( ...items ) => {
+
+				const table = new ObjectTable();
+				const list = createList( ...items );
+				table.begin( list );
+				return table.getRunLength( list.opaque, 0, 0 );
+
+			};
+
+			assert.strictEqual( getLength( createItem( 0 ), createItem( 1 ), createItem( 2 ) ), 3, 'equal objects' );
+			assert.strictEqual( getLength( createItem( 0 ), { ...createItem( 1 ), material: new MeshBasicMaterial() } ), 1, 'material' );
+			assert.strictEqual( getLength( createItem( 0 ), createItem( 1, { receiveShadow: true } ) ), 1, 'shadow' );
+			assert.strictEqual( getLength( createItem( 0 ), createItem( 1, { _effectiveZLayer: 1 } ) ), 1, 'layer' );
+
+			const mirrored = createItem( 1 );
+			mirrored.object.scale.x = - 1;
+			mirrored.object.updateMatrixWorld();
+			assert.strictEqual( getLength( createItem( 0 ), mirrored ), 1, 'mirrored' );
+
+		} );
+
+		QUnit.test( 'objects that are drawn on their own', ( assert ) => {
+
+			const isPlain = ( item ) => {
+
+				const table = new ObjectTable();
+				table.begin( createList( item ) );
+				return ( table.kinds[ 0 ] & PLAIN ) !== 0;
+
+			};
+
+			assert.true( isPlain( createItem( 0 ) ), 'mesh' );
+			assert.false( isPlain( createItem( 0, { onBeforeRender() {} } ) ), 'callback' );
+			assert.false( isPlain( createItem( 0, { isSkinnedMesh: true } ) ), 'skinning' );
+			assert.false( isPlain( createItem( 0, { occlusionTest: true } ) ), 'occlusion test' );
+			assert.false( isPlain( { ...createItem( 0 ), clippingContext: { unionPlanes: [ null ], intersectionPlanes: [] } } ), 'clipping' );
+
+		} );
+
+		QUnit.test( 'custom code changes the objects of a draw call', ( assert ) => {
+
+			const table = new ObjectTable();
+			const items = [ createItem( 0 ), createItem( 1 ) ];
+			const list = createList( ...items );
+			table.begin( list );
+			table.run = { list: list.opaque, start: 0, count: 2, row: 0, kind: table.kinds[ 0 ] };
+			assert.deepEqual( table.updateRun(), { changed: false, valid: true }, 'nothing changed' );
+
+			items[ 1 ].object.matrixWorld.elements[ 12 ] = 5;
+			assert.deepEqual( table.updateRun(), { changed: true, valid: true }, 'moved' );
+			assert.strictEqual( table.texture.image.data[ 28 + 12 ], 5, 'new position' );
+
+			items[ 1 ].object.receiveShadow = true;
+			assert.deepEqual( table.updateRun(), { changed: false, valid: false }, 'other kind' );
+
+		} );
+
+	} );
+
+} );
