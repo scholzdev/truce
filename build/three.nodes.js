@@ -3,7 +3,7 @@
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
  */
-import { Color, Vector2, Vector3, Vector4, Matrix2, Matrix3, Matrix4, error, UnsignedIntType, IntType, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, AlphaFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, EventDispatcher, generateUUID, warn, WebGLCoordinateSystem, WebGPUCoordinateSystem, ColorManagement, SRGBTransfer, NoToneMapping, StaticDrawUsage, InterleavedBufferAttribute, InterleavedBuffer, DynamicDrawUsage, NoColorSpace, log as log$1, warnOnce, NormalBlending, SrcAlphaFactor, OneMinusSrcAlphaFactor, AddEquation, MaterialBlending, NoBlending, Sphere, BackSide, DoubleSide, Texture, Compatibility, LessCompare, LessEqualCompare, GreaterCompare, GreaterEqualCompare, NearestFilter, FramebufferTexture, LinearMipmapLinearFilter, DepthTexture, RenderTarget, Object3D, HalfFloatType, LinearMipMapLinearFilter, Plane, CubeTexture, CubeReflectionMapping, CubeRefractionMapping, TangentSpaceNormalMap, NoNormalPacking, NormalRGPacking, NormalGAPacking, ObjectSpaceNormalMap, RED_GREEN_RGTC2_Format, RG11_EAC_Format, DataTexture, nthDecal, getZLayer, RGBAFormat, FloatType, InstancedBufferAttribute, DataArrayTexture, RenderObjectRefreshType, Material, Mesh, OrthographicCamera, BufferGeometry, Float32BufferAttribute, BufferAttribute, UVMapping, LinearSRGBColorSpace, UnsignedInt248Type, VSMShadowMap, PCFShadowMap, LinearFilter, BasicShadowMap, CubeDepthTexture, ClampToEdgeWrapping } from './three.core.js';
+import { Color, Vector2, Vector3, Vector4, Matrix2, Matrix3, Matrix4, error, UnsignedIntType, IntType, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, AlphaFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, EventDispatcher, generateUUID, warn, WebGLCoordinateSystem, WebGPUCoordinateSystem, ColorManagement, SRGBTransfer, NoToneMapping, StaticDrawUsage, InterleavedBufferAttribute, InterleavedBuffer, DynamicDrawUsage, NoColorSpace, log as log$1, warnOnce, NormalBlending, SrcAlphaFactor, OneMinusSrcAlphaFactor, AddEquation, MaterialBlending, NoBlending, Sphere, Texture, Compatibility, LessCompare, LessEqualCompare, GreaterCompare, GreaterEqualCompare, NearestFilter, BackSide, DoubleSide, FramebufferTexture, LinearMipmapLinearFilter, DepthTexture, RenderTarget, Object3D, HalfFloatType, LinearMipMapLinearFilter, Plane, CubeTexture, CubeReflectionMapping, CubeRefractionMapping, TangentSpaceNormalMap, NoNormalPacking, NormalRGPacking, NormalGAPacking, ObjectSpaceNormalMap, RED_GREEN_RGTC2_Format, RG11_EAC_Format, DataTexture, nthDecal, getZLayer, RGBAFormat, FloatType, InstancedBufferAttribute, DataArrayTexture, hasCallback, RenderObjectRefreshType, Material, Mesh, OrthographicCamera, BufferGeometry, Float32BufferAttribute, BufferAttribute, UVMapping, LinearSRGBColorSpace, UnsignedInt248Type, VSMShadowMap, PCFShadowMap, LinearFilter, BasicShadowMap, CubeDepthTexture, ClampToEdgeWrapping } from './three.core.js';
 
 /**
  * Possible shader stages.
@@ -10915,7 +10915,12 @@ class IndexNode extends Node {
 
 		} else if ( scope === IndexNode.INSTANCE ) {
 
-			propertyName = builder.getInstanceIndex();
+			// the instances of a draw with the object table are different objects
+			propertyName = builder.useObjectTable === true ? '0u' : builder.getInstanceIndex();
+
+		} else if ( scope === IndexNode.OBJECT ) {
+
+			propertyName = builder.getObjectIndex();
 
 		} else if ( scope === IndexNode.DRAW ) {
 
@@ -10965,6 +10970,7 @@ IndexNode.SUBGROUP = 'subgroup';
 IndexNode.INVOCATION_LOCAL = 'invocationLocal';
 IndexNode.INVOCATION_SUBGROUP = 'invocationSubgroup';
 IndexNode.DRAW = 'draw';
+IndexNode.OBJECT = 'object';
 
 /**
  * TSL object that represents the index of a vertex within a mesh.
@@ -11078,6 +11084,14 @@ const invocationLocalIndex = /*@__PURE__*/ nodeImmutable( IndexNode, IndexNode.I
  * @type {IndexNode}
  */
 const drawIndex = /*@__PURE__*/ nodeImmutable( IndexNode, IndexNode.DRAW );
+
+/**
+ * The index of the drawn object in the object table.
+ *
+ * @private
+ * @type {IndexNode}
+ */
+const objectIndex = /*@__PURE__*/ nodeImmutable( IndexNode, IndexNode.OBJECT );
 
 /**
  * Represents a compute shader node.
@@ -17413,381 +17427,6 @@ const cameraViewport = /*@__PURE__*/ ( Fn( ( { camera, renderer } ) => {
 
 } ).once() )();
 
-const _modelViewMatrix = /*@__PURE__*/ new Matrix4();
-
-/**
- * This type of node is a specialized version of `Object3DNode`
- * with larger set of model related metrics. Unlike `Object3DNode`,
- * `ModelNode` extracts the reference to the 3D object from the
- * current node frame state.
- *
- * @augments Object3DNode
- */
-class ModelNode extends Object3DNode {
-
-	static get type() {
-
-		return 'ModelNode';
-
-	}
-
-	/**
-	 * Constructs a new object model node.
-	 *
-	 * @param {('position'|'viewPosition'|'direction'|'scale'|'worldMatrix')} scope - The node represents a different type of transformation depending on the scope.
-	 */
-	constructor( scope ) {
-
-		super( scope );
-
-	}
-
-	/**
-	 * Extracts the model reference from the frame state and then
-	 * updates the uniform value depending on the scope.
-	 *
-	 * @param {NodeFrame} frame - The current node frame.
-	 */
-	update( frame ) {
-
-		this.object3d = frame.object;
-
-		super.update( frame );
-
-	}
-
-}
-
-/**
- * TSL object that represents the object's direction in world space.
- *
- * @tsl
- * @type {ModelNode<vec3>}
- */
-const modelDirection = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.DIRECTION );
-
-/**
- * TSL object that represents the object's world matrix.
- *
- * @tsl
- * @type {ModelNode<mat4>}
- */
-const modelWorldMatrix = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.WORLD_MATRIX );
-
-/**
- * TSL object that represents the object's position in world space.
- *
- * @tsl
- * @type {ModelNode<vec3>}
- */
-const modelPosition = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.POSITION );
-
-/**
- * TSL object that represents the object's scale in world space.
- *
- * @tsl
- * @type {ModelNode<vec3>}
- */
-const modelScale = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.SCALE );
-
-/**
- * TSL object that represents the object's position in view/camera space.
- *
- * @tsl
- * @type {ModelNode<vec3>}
- */
-const modelViewPosition = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.VIEW_POSITION );
-
-/**
- * TSL object that represents the object's radius.
- *
- * @tsl
- * @type {ModelNode<float>}
- */
-const modelRadius = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.RADIUS );
-
-/**
- * TSL object that represents the normal matrix of the object's world matrix. It transforms
- * normals from local to world space. Unlike {@link Object3D#normalMatrix}, it does not
- * include the camera's view matrix.
- *
- * @tsl
- * @type {UniformNode<mat3>}
- */
-const modelNormalMatrix = /*@__PURE__*/ uniform( new Matrix3() ).onObjectUpdate( ( { object }, self ) => self.value.getNormalMatrix( object.matrixWorld ) );
-
-/**
- * TSL object that represents the object's inverse world matrix.
- *
- * @tsl
- * @type {UniformNode<mat4>}
- */
-const modelWorldMatrixInverse = /*@__PURE__*/ uniform( new Matrix4() ).onObjectUpdate( ( { object }, self ) => self.value.copy( object.matrixWorld ).invert() );
-
-/**
- * TSL object that represents the object's model view matrix.
- *
- * @tsl
- * @type {Node<mat4>}
- */
-const modelViewMatrix = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	return builder.context.modelViewMatrix || mediumpModelViewMatrix;
-
-} ).once() )().toVar( 'modelViewMatrix' );
-
-// GPU Precision
-
-/**
- * TSL object that represents the object's model view in `mediump` precision.
- *
- * @tsl
- * @type {Node<mat4>}
- */
-const mediumpModelViewMatrix = /*@__PURE__*/ cameraViewMatrix.mul( modelWorldMatrix );
-
-// CPU Precision
-
-/**
- * TSL object that represents the object's model view in `highp` precision
- * which is achieved by computing the matrix in JS and not in the shader.
- *
- * @tsl
- * @type {Node<mat4>}
- */
-const highpModelViewMatrix = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	builder.context.isHighPrecisionModelViewMatrix = true;
-
-	const camera = builder.camera;
-
-	let highpModelViewMatrix;
-
-	if ( camera.isArrayCamera && camera.cameras.length > 0 ) {
-
-		const matrices = [];
-
-		for ( let i = 0; i < camera.cameras.length; i ++ ) {
-
-			matrices.push( new Matrix4() );
-
-		}
-
-		const modelViewMatrices = uniformArray( matrices ).onObjectUpdate( ( { object, camera }, self ) => {
-
-			const subCameras = camera.cameras;
-			const array = self.array;
-
-			for ( let i = 0, l = subCameras.length; i < l; i ++ ) {
-
-				array[ i ].multiplyMatrices( subCameras[ i ].matrixWorldInverse, object.matrixWorld );
-
-			}
-
-		} );
-
-		highpModelViewMatrix = modelViewMatrices.element( camera.isMultiViewCamera ? builtin( 'gl_ViewID_OVR' ) : cameraIndex );
-
-	} else {
-
-		highpModelViewMatrix = uniform( 'mat4' ).onObjectUpdate( ( { object, camera } ) => {
-
-			return object.modelViewMatrix.multiplyMatrices( camera.matrixWorldInverse, object.matrixWorld );
-
-		} );
-
-	}
-
-	return highpModelViewMatrix;
-
-} ).once() )().toVar( 'highpModelViewMatrix' );
-
-/**
- * TSL object that represents the object's model normal view in `highp` precision
- * which is achieved by computing the matrix in JS and not in the shader.
- *
- * @tsl
- * @type {Node<mat3>}
- */
-const highpModelNormalViewMatrix = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	const isHighPrecisionModelViewMatrix = builder.context.isHighPrecisionModelViewMatrix;
-
-	const camera = builder.camera;
-
-	let highpModelNormalViewMatrix;
-
-	if ( camera.isArrayCamera && camera.cameras.length > 0 ) {
-
-		const matrices = [];
-
-		for ( let i = 0; i < camera.cameras.length; i ++ ) {
-
-			matrices.push( new Matrix3() );
-
-		}
-
-		const normalViewMatrices = uniformArray( matrices ).onObjectUpdate( ( { object, camera }, self ) => {
-
-			const subCameras = camera.cameras;
-			const array = self.array;
-
-			for ( let i = 0, l = subCameras.length; i < l; i ++ ) {
-
-				_modelViewMatrix.multiplyMatrices( subCameras[ i ].matrixWorldInverse, object.matrixWorld );
-
-				array[ i ].getNormalMatrix( _modelViewMatrix );
-
-			}
-
-		} );
-
-		highpModelNormalViewMatrix = normalViewMatrices.element( camera.isMultiViewCamera ? builtin( 'gl_ViewID_OVR' ) : cameraIndex );
-
-	} else {
-
-		highpModelNormalViewMatrix = uniform( 'mat3' ).onObjectUpdate( ( { object, camera } ) => {
-
-			if ( isHighPrecisionModelViewMatrix !== true ) {
-
-				object.modelViewMatrix.multiplyMatrices( camera.matrixWorldInverse, object.matrixWorld );
-
-			}
-
-			return object.normalMatrix.getNormalMatrix( object.modelViewMatrix );
-
-		} );
-
-	}
-
-	return highpModelNormalViewMatrix;
-
-} ).once() )().toVar( 'highpModelNormalViewMatrix' );
-
-/**
- * TSL object that represents the clip space position of the current rendered object.
- *
- * @tsl
- * @type {VaryingNode<vec4>}
- */
-const clipSpace = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	if ( builder.shaderStage !== 'fragment' ) {
-
-		warnOnce( 'TSL: `clipSpace` is only available in fragment stage.' );
-
-		return vec4();
-
-	}
-
-	return builder.context.clipSpace.toVarying( 'v_clipSpace' );
-
-} ).once() )();
-
-/**
- * TSL object that represents the position attribute of the current rendered object.
- *
- * @tsl
- * @type {AttributeNode<vec3>}
- */
-const positionGeometry = /*@__PURE__*/ attribute( 'position', 'vec3' );
-
-/**
- * TSL object that represents the transformed vertex position in local space of the current rendered object.
- *
- * The term "transformed" indicates that an object or material's properties, such as skinning, batch,
- * instancing, or displacement mapping, will change the vertex position of the node when present.
- * To use the pre-transformed local space position of the object, use {@link positionGeometry}.
- *
- * @tsl
- * @type {AttributeNode<vec3>}
- */
-const positionLocal = /*@__PURE__*/ positionGeometry.toVarying( 'positionLocal' );
-
-/**
- * TSL object that represents the previous vertex position in local space of the current rendered object.
- * Used in context of {@link VelocityNode} for rendering motion vectors.
- *
- * @tsl
- * @type {AttributeNode<vec3>}
- */
-const positionPrevious = /*@__PURE__*/ positionGeometry.toVarying( 'positionPrevious' );
-
-/**
- * TSL object that represents the vertex position in world space of the current rendered object.
- *
- * @tsl
- * @type {VaryingNode<vec3>}
- */
-const positionWorld = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	return modelWorldMatrix.mul( positionLocal ).xyz.toVarying( builder.getSubBuildProperty( 'v_positionWorld' ) );
-
-}, 'vec3' ).once( [ 'POSITION' ] ) )();
-
-/**
- * TSL object that represents the normalized direction from the origin of the current rendered
- * object to the vertex in world space. The rotation and scale of the world matrix are applied,
- * the translation is ignored.
- *
- * @tsl
- * @type {Node<vec3>}
- */
-const positionWorldDirection = /*@__PURE__*/ ( Fn( () => {
-
-	const vertexPWD = positionLocal.transformDirection( modelWorldMatrix ).toVarying( 'v_positionWorldDirection' );
-
-	return vertexPWD.normalize().toVar( 'positionWorldDirection' );
-
-}, 'vec3' ).once( [ 'POSITION' ] ) )();
-
-/**
- * TSL object that represents the vertex position in view space of the current rendered object.
- *
- * @tsl
- * @type {VaryingNode<vec3>}
- */
-const positionView = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	if ( builder.shaderStage === 'fragment' && builder.material.vertexNode ) {
-
-		// reconstruct view position from clip space
-
-		const viewPos = cameraProjectionMatrixInverse.mul( clipSpace );
-
-		return viewPos.xyz.div( viewPos.w ).toVar( 'positionView' );
-
-	}
-
-	return builder.context.setupPositionView().toVarying( 'v_positionView' );
-
-}, 'vec3' ).once( [ 'POSITION', 'VERTEX' ] ) )();
-
-/**
- * TSL object that represents the normalized direction from the fragment toward the camera
- * in view space. For orthographic cameras, the value is `( 0, 0, 1 )`.
- *
- * @tsl
- * @type {VaryingNode<vec3>}
- */
-const positionViewDirection = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	let output;
-
-	if ( builder.camera.isOrthographicCamera ) {
-
-		output = vec3( 0, 0, 1 );
-
-	} else {
-
-		output = positionView.negate().toVarying( 'v_positionViewDirection' ).normalize();
-
-	}
-
-	return output.toVar( 'positionViewDirection' );
-
-}, 'vec3' ).once( [ 'POSITION' ] ) )();
-
 /**
  * TSL function for creating an uv attribute node with the given index.
  *
@@ -17799,245 +17438,29 @@ const positionViewDirection = /*@__PURE__*/ ( Fn( ( builder ) => {
 const uv$1 = ( index = 0 ) => attribute( 'uv' + ( index > 0 ? index : '' ), 'vec2' );
 
 /**
- * TSL function for creating an equirect uv node.
- *
- * Can be used to compute texture coordinates for projecting an
- * equirectangular texture onto a mesh for using it as the scene's
- * background.
- *
- * ```js
- * scene.backgroundNode = texture( equirectTexture, equirectUV() );
- * ```
- *
- * @tsl
- * @function
- * @param {?Node<vec3>} [direction=positionWorldDirection] - A direction vector for sampling which is by default `positionWorldDirection`.
- * @returns {Node<vec2>}
- */
-const equirectUV = /*@__PURE__*/ Fn( ( [ direction = positionWorldDirection ] ) => {
-
-	const u = direction.z.atan( direction.x ).mul( 1 / ( Math.PI * 2 ) ).add( 0.5 );
-	const v = direction.y.clamp( -1, 1.0 ).asin().mul( 1 / Math.PI ).add( 0.5 );
-
-	return vec2( u, v );
-
-} );
-
-/**
- * TSL function for creating an equirect direction node.
- *
- * Can be used to compute a direction vector from the given equirectangular
- * UV coordinates.
- *
- * @tsl
- * @function
- * @param {?Node<vec2>} [uv=UV()] - The equirectangular UV coordinates.
- * @returns {Node<vec3>} The computed direction vector.
- */
-const equirectDirection = /*@__PURE__*/ Fn( ( [ uv = uv$1() ] ) => {
-
-	const theta = uv.x.sub( 0.5 ).mul( Math.PI * 2 );
-	const phi = uv.y.sub( 0.5 ).mul( Math.PI );
-	const cosPhi = phi.cos();
-	const x = cosPhi.mul( theta.cos() );
-	const y = phi.sin();
-	const z = cosPhi.mul( theta.sin() );
-
-	return vec3( x, y, z );
-
-} );
-
-/**
- * This class allows to define multiple overloaded versions
- * of the same function. Depending on the parameters of the function
- * call, the node picks the best-fit overloaded version.
+ * A node that represents the dimensions of a texture. The texture size is
+ * retrieved in the shader via built-in shader functions like `textureDimensions()`
+ * or `textureSize()`.
  *
  * @augments Node
  */
-class FunctionOverloadingNode extends Node {
+class TextureSizeNode extends Node {
 
 	static get type() {
 
-		return 'FunctionOverloadingNode';
+		return 'TextureSizeNode';
 
 	}
 
 	/**
-	 * Constructs a new function overloading node.
+	 * Constructs a new texture size node.
 	 *
-	 * @param {Array<Function>} functionNodes - Array of `Fn` function definitions.
-	 * @param {...Node} parametersNodes - A list of parameter nodes.
+	 * @param {TextureNode} textureNode - A texture node which size should be retrieved.
+	 * @param {?Node<int>} [levelNode=null] - A level node which defines the requested mip.
 	 */
-	constructor( functionNodes = [], ...parametersNodes ) {
+	constructor( textureNode, levelNode = null ) {
 
-		super();
-
-		/**
-		 * Array of `Fn` function definitions.
-		 *
-		 * @type {Array<Function>}
-		 */
-		this.functionNodes = functionNodes;
-
-		/**
-		 * A list of parameter nodes.
-		 *
-		 * @type {Array<Node>}
-		 */
-		this.parametersNodes = parametersNodes;
-
-		/**
-		 * The selected overloaded function call.
-		 *
-		 * @private
-		 * @type {ShaderCallNodeInternal}
-		 */
-		this._candidateFn = null;
-
-		/**
-		 * This node is marked as global.
-		 *
-		 * @type {boolean}
-		 * @default true
-		 */
-		this.global = true;
-
-	}
-
-	isCacheable( /*builder*/ ) {
-
-		return false;
-
-	}
-
-	/**
-	 * This method is overwritten since the node type is inferred from
-	 * the function's return type.
-	 *
-	 * @param {NodeBuilder} builder - The current node builder.
-	 * @return {string} The node type.
-	 */
-	generateNodeType( builder ) {
-
-		const candidateFn = this.getCandidateFn( builder );
-
-		return candidateFn.shaderNode.layout.type;
-
-	}
-
-	/**
-	 * Returns the candidate function for the current parameters.
-	 *
-	 * @param {NodeBuilder} builder - The current node builder.
-	 * @return {FunctionNode} The candidate function.
-	 */
-	getCandidateFn( builder ) {
-
-		const params = this.parametersNodes;
-
-		let candidateFn = this._candidateFn;
-
-		if ( candidateFn === null ) {
-
-			let bestCandidateFn = null;
-			let bestScore = -1;
-
-			for ( const functionNode of this.functionNodes ) {
-
-				const shaderNode = functionNode.shaderNode;
-				const layout = shaderNode.layout;
-
-				if ( layout === null ) {
-
-					throw new Error( 'THREE.FunctionOverloadingNode: FunctionNode must be a layout.' );
-
-				}
-
-				const inputs = layout.inputs;
-
-				if ( params.length === inputs.length ) {
-
-					let currentScore = 0;
-
-					for ( let i = 0; i < params.length; i ++ ) {
-
-						const param = params[ i ];
-						const input = inputs[ i ];
-
-						if ( builder.getVectorType( param.getNodeType( builder ) ) === input.type ) {
-
-							currentScore ++;
-
-						}
-
-					}
-
-					if ( currentScore > bestScore ) {
-
-						bestCandidateFn = functionNode;
-						bestScore = currentScore;
-
-					}
-
-				}
-
-			}
-
-			this._candidateFn = candidateFn = bestCandidateFn;
-
-		}
-
-		return candidateFn;
-
-	}
-
-	/**
-	 * Sets up the node for the current parameters.
-	 *
-	 * @param {NodeBuilder} builder - The current node builder.
-	 * @return {Node} The setup node.
-	 */
-	setup( builder ) {
-
-		const candidateFn = this.getCandidateFn( builder );
-
-		return candidateFn( ...this.parametersNodes );
-
-	}
-
-}
-
-const overloadingBaseFn = /*@__PURE__*/ nodeProxy( FunctionOverloadingNode );
-
-/**
- * TSL function for creating a function overloading node.
- *
- * @tsl
- * @function
- * @param {Array<Function>} functionNodes - Array of `Fn` function definitions.
- * @returns {FunctionOverloadingNode}
- */
-const overloadingFn = ( functionNodes ) => ( ...params ) => overloadingBaseFn( functionNodes, ...params );
-
-/**
- * This node can be used to evaluate whether a primitive is front or back facing.
- *
- * @augments Node
- */
-class FrontFacingNode extends Node {
-
-	static get type() {
-
-		return 'FrontFacingNode';
-
-	}
-
-	/**
-	 * Constructs a new front facing node.
-	 */
-	constructor() {
-
-		super( 'bool' );
+		super( 'uvec2' );
 
 		/**
 		 * This flag can be used for type testing.
@@ -18046,7 +17469,22 @@ class FrontFacingNode extends Node {
 		 * @readonly
 		 * @default true
 		 */
-		this.isFrontFacingNode = true;
+		this.isTextureSizeNode = true;
+
+		/**
+		 * A texture node which size should be retrieved.
+		 *
+		 * @type {TextureNode}
+		 */
+		this.textureNode = textureNode;
+
+		/**
+		 * A level node which defines the requested mip.
+		 *
+		 * @type {Node<int>}
+		 * @default null
+		 */
+		this.levelNode = levelNode;
 
 	}
 
@@ -18058,311 +17496,27 @@ class FrontFacingNode extends Node {
 
 	generate( builder ) {
 
-		if ( builder.shaderStage !== 'fragment' ) return 'true';
+		const textureProperty = this.textureNode.build( builder, 'property' );
+		const level = this.levelNode === null ? '0' : this.levelNode.build( builder, 'int' );
 
-		//
+		const snippet = builder.generateTextureSize( this.textureNode.value, textureProperty, level );
 
-		const { material } = builder;
-
-		if ( material.side === BackSide ) {
-
-			return 'false';
-
-		}
-
-		return builder.getFrontFacing();
+		return builder.format( snippet, this.getNodeType( builder ) );
 
 	}
 
 }
 
 /**
- * TSL object that represents whether a primitive is front or back facing
- *
- * @tsl
- * @type {FrontFacingNode<bool>}
- */
-const frontFacing = /*@__PURE__*/ nodeImmutable( FrontFacingNode );
-
-/**
- * TSL object that represents the front facing status as a number instead of a bool.
- * `1` means front facing, `-1` means back facing.
- *
- * @tsl
- * @type {Node<float>}
- */
-const faceDirection = /*@__PURE__*/ float( frontFacing ).mul( 2.0 ).sub( 1.0 );
-
-/**
- * Negates a vector if the rendering occurs on the back side of a face,
- * based on the material's side configuration.
- *
- * - If the material's side is `BackSide`, the vector is inverted (negated).
- * - If the material's side is `DoubleSide`, the vector is multiplied by `faceDirection`
- *   (negated only for back-facing fragments).
- * - If the material's side is `FrontSide` (default), the vector remains unchanged.
+ * TSL function for creating a texture size node.
  *
  * @tsl
  * @function
- * @param {Node<vec3>} vector - The vector to process.
- * @returns {Node<vec3>} The processed vector.
+ * @param {TextureNode} textureNode - A texture node which size should be retrieved.
+ * @param {?Node<int>} [levelNode=null] - A level node which defines the requested mip.
+ * @returns {TextureSizeNode}
  */
-const negateOnBackSide = /*@__PURE__*/ Fn( ( [ vector ], { material } ) => {
-
-	const side = material.side;
-
-	if ( side === BackSide ) {
-
-		vector = vector.mul( -1 );
-
-	} else if ( side === DoubleSide ) {
-
-		vector = vector.mul( faceDirection );
-
-	}
-
-	return vector;
-
-} );
-
-/**
- * Negates a vector if the rendering occurs on the back side of a face,
- * based on the material's side configuration.
- *
- * - If the material's side is `BackSide`, the vector is inverted (negated).
- * - If the material's side is `DoubleSide`, the vector is multiplied by `faceDirection`
- *   (negated only for back-facing fragments).
- * - If the material's side is `FrontSide` (default), the vector remains unchanged.
- *
- * @tsl
- * @function
- * @deprecated since r185. Use {@link negateOnBackSide} instead.
- * @param {Node<vec3>} vector - The vector to convert.
- * @returns {Node<vec3>} The converted vector.
- */
-const directionToFaceDirection = ( vector ) => {
-
-	warnOnce( 'TSL: "directionToFaceDirection()" has been renamed to "negateOnBackSide()".' ); // @deprecated r185
-
-	return negateOnBackSide( vector );
-
-};
-
-/**
- * TSL object that represents the normal attribute of the current rendered object in local space.
- *
- * @tsl
- * @type {Node<vec3>}
- */
-const normalGeometry = /*@__PURE__*/ attribute( 'normal', 'vec3' );
-
-/**
- * TSL object that represents the vertex normal of the current rendered object in local space.
- *
- * @tsl
- * @type {Node<vec3>}
- */
-const normalLocal = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	if ( builder.geometry.hasAttribute( 'normal' ) === false ) {
-
-		warn( 'TSL: Vertex attribute "normal" not found on geometry.' );
-
-		return vec3( 0, 1, 0 );
-
-	}
-
-	return normalGeometry;
-
-}, 'vec3' ).once() )().toVar( 'normalLocal' );
-
-/**
- * TSL object that represents the flat vertex normal of the current rendered object in view space.
- *
- * @tsl
- * @type {Node<vec3>}
- */
-const normalFlat = /*@__PURE__*/ positionView.dFdx().cross( positionView.dFdy() ).normalize().toVar( 'normalFlat' );
-
-/**
- * TSL object that represents the vertex normal of the current rendered object in view space.
- *
- * @tsl
- * @type {Node<vec3>}
- */
-const normalViewGeometry = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	let node;
-
-	if ( builder.isFlatShading() ) {
-
-		node = normalFlat;
-
-	} else {
-
-		node = transformNormalToView( normalLocal ).toVarying( 'v_normalViewGeometry' ).normalize();
-
-	}
-
-	return node;
-
-}, 'vec3' ).once() )().toVar( 'normalViewGeometry' );
-
-/**
- * TSL object that represents the vertex normal of the current rendered object in world space.
- *
- * @tsl
- * @type {Node<vec3>}
- */
-const normalWorldGeometry = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	let normal = normalViewGeometry.transformNormalByInverseViewMatrix( cameraViewMatrix );
-
-	if ( builder.isFlatShading() !== true ) {
-
-		normal = normal.toVarying( 'v_normalWorldGeometry' );
-
-	}
-
-	return normal.normalize().toVar( 'normalWorldGeometry' );
-
-}, 'vec3' ).once() )();
-
-/**
- * TSL object that represents the shading normal of the current rendered object in view space.
- * In the fragment stage, the value is the material's `normalNode` if set, otherwise the
- * normal with the material's normal or bump mapping applied, flipped on back faces
- * (`MeshBasicNodeMaterial` always uses the vertex normal). Use {@link normalViewGeometry}
- * for the unperturbed vertex normal.
- *
- * @tsl
- * @type {Node<vec3>}
- */
-const normalView = /*@__PURE__*/ ( Fn( ( builder ) => {
-
-	let node;
-
-	if ( builder.subBuildFn === 'NORMAL' || builder.subBuildFn === 'VERTEX' ) {
-
-		node = normalViewGeometry;
-
-		if ( builder.isFlatShading() !== true ) {
-
-			node = negateOnBackSide( node );
-
-		}
-
-	} else {
-
-		// Use custom context to avoid side effects from nodes overwriting getUV, getTextureLevel in the context (e.g. EnvironmentNode)
-
-		node = builder.context.setupNormal().context( { getUV: null, getTextureLevel: null } );
-
-	}
-
-	return node;
-
-}, 'vec3' ).once( [ 'NORMAL', 'VERTEX' ] ) )().toVar( 'normalView' );
-
-/**
- * TSL object that represents the shading normal of the current rendered object in world space.
- * It is derived from {@link normalView}, so it includes normal or bump mapping. Use
- * {@link normalWorldGeometry} for the unperturbed vertex normal.
- *
- * @tsl
- * @type {Node<vec3>}
- */
-const normalWorld = /*@__PURE__*/ normalView.transformNormalByInverseViewMatrix( cameraViewMatrix ).toVar( 'normalWorld' );
-
-/**
- * TSL object that represents the clearcoat normal of the current rendered object in view space.
- * In the fragment stage, the value includes the material's `clearcoatNormalMap` (or `clearcoatNormalNode`).
- *
- * @tsl
- * @type {Node<vec3>}
- */
-const clearcoatNormalView = /*@__PURE__*/ ( Fn( ( { subBuildFn, context } ) => {
-
-	let node;
-
-	if ( subBuildFn === 'NORMAL' || subBuildFn === 'VERTEX' ) {
-
-		node = normalView;
-
-	} else {
-
-		// Use custom context to avoid side effects from nodes overwriting getUV, getTextureLevel in the context (e.g. EnvironmentNode)
-
-		node = context.setupClearcoatNormal().context( { getUV: null, getTextureLevel: null } );
-
-	}
-
-	return node;
-
-}, 'vec3' ).once( [ 'NORMAL', 'VERTEX' ] ) )().toVar( 'clearcoatNormalView' );
-
-/**
- * Transforms the normal by the normal matrix of the given matrix and then normalizes the result.
- *
- * @tsl
- * @function
- * @param {Node<vec3>} normal - The normal.
- * @param {Node<mat3|mat4>} [matrix=modelWorldMatrix] - The matrix.
- * @return {Node<vec3>} The transformed normal.
- */
-const transformNormal = /*@__PURE__*/ Fn( ( [ normal, matrix = modelWorldMatrix ] ) => {
-
-	const normalMatrix = mat3( matrix ).inverse().transpose();
-
-	return normalMatrix.mul( normal ).normalize();
-
-} );
-
-addMethodChaining( 'transformNormal', transformNormal );
-
-/**
- * Transforms the given normal from local to view space.
- *
- * @tsl
- * @function
- * @param {Node<vec3>} normal - The normal.
- * @return {Node<vec3>} The transformed normal.
- */
-const transformNormalToView = /*@__PURE__*/ Fn( ( [ normal ], builder ) => {
-
-	const modelNormalViewMatrix = builder.context.modelNormalViewMatrix;
-
-	if ( modelNormalViewMatrix ) {
-
-		return normal.transformNormalByViewMatrix( modelNormalViewMatrix );
-
-	}
-
-	//
-
-	const transformedNormal = modelNormalMatrix.mul( normal );
-
-	return transformedNormal.transformNormalByViewMatrix( cameraViewMatrix );
-
-} );
-
-/**
- * TSL object that represents the matcap uv coordinates.
- *
- * Can be used to compute texture coordinates for projecting a
- * matcap onto a mesh. Used by {@link MeshMatcapNodeMaterial}.
- *
- * @tsl
- * @type {Node<vec2>}
- */
-const matcapUV = /*@__PURE__*/ Fn( () => {
-
-	const x = vec3( positionViewDirection.z, 0, positionViewDirection.x.negate() ).normalize();
-	const y = positionViewDirection.cross( x );
-
-	return vec2( x.dot( normalView ), y.dot( normalView ) ).mul( 0.495 ).add( 0.5 ); // 0.495 to remove artifacts caused by undersized matcap disks
-
-} ).once( [ 'NORMAL', 'VERTEX' ] )().toVar( 'matcapUV' );
+const textureSize = /*@__PURE__*/ nodeProxy( TextureSizeNode ).setParameterLength( 1, 2 );
 
 /**
  * A special type of uniform node that computes the
@@ -18461,585 +17615,6 @@ class MaxMipLevelNode extends UniformNode {
  * @returns {MaxMipLevelNode}
  */
 const maxMipLevel = /*@__PURE__*/ nodeProxy( MaxMipLevelNode ).setParameterLength( 1 );
-
-/**
- * Represents the elapsed time in seconds.
- *
- * @tsl
- * @type {UniformNode<float>}
- */
-const time = /*@__PURE__*/ uniform( 0 ).setGroup( renderGroup ).onRenderUpdate( ( frame ) => frame.time );
-
-/**
- * Represents the delta time in seconds.
- *
- * @tsl
- * @type {UniformNode<float>}
- */
-const deltaTime = /*@__PURE__*/ uniform( 0 ).setGroup( renderGroup ).onRenderUpdate( ( frame ) => frame.deltaTime );
-
-/**
- * Represents the current frame ID.
- *
- * @tsl
- * @type {UniformNode<uint>}
- */
-const frameId = /*@__PURE__*/ uniform( 0, 'uint' ).setGroup( renderGroup ).onRenderUpdate( ( frame ) => frame.frameId );
-
-/**
- * Generates a sine wave oscillation based on a timer.
- *
- * @tsl
- * @function
- * @param {Node<float>} [t=time] - The timer to generate the oscillation with.
- * @return {Node<float>} The oscillation node.
- */
-const oscSine = ( t = time ) => t.add( 0.75 ).mul( Math.PI * 2 ).sin().mul( 0.5 ).add( 0.5 );
-
-/**
- * Generates a square wave oscillation based on a timer.
- *
- * @tsl
- * @function
- * @param {Node<float>} [t=time] - The timer to generate the oscillation with.
- * @return {Node<float>} The oscillation node.
- */
-const oscSquare = ( t = time ) => t.fract().round();
-
-/**
- * Generates a triangle wave oscillation based on a timer.
- *
- * @tsl
- * @function
- * @param {Node<float>} [t=time] - The timer to generate the oscillation with.
- * @return {Node<float>} The oscillation node.
- */
-const oscTriangle = ( t = time ) => t.add( 0.5 ).fract().mul( 2 ).sub( 1 ).abs();
-
-/**
- * Generates a sawtooth wave oscillation based on a timer.
- *
- * @tsl
- * @function
- * @param {Node<float>} [t=time] - The timer to generate the oscillation with.
- * @return {Node<float>} The oscillation node.
- */
-const oscSawtooth = ( t = time ) => t.fract();
-
-/**
- * Packs a normal vector into a color value.
- *
- * @tsl
- * @function
- * @param {Node<vec3>} node - The direction to pack.
- * @return {Node<vec3>} The color.
- */
-const packNormalToRGB = ( node ) => nodeObject( node ).mul( 0.5 ).add( 0.5 );
-
-/**
- * Unpacks a color value into a normal vector.
- *
- * @tsl
- * @function
- * @param {Node<vec3>} node - The color to unpack.
- * @return {Node<vec3>} The direction.
- */
-const unpackRGBToNormal = ( node ) => nodeObject( node ).mul( 2.0 ).sub( 1 );
-
-/**
- * Encodes a nonzero direction as signed octahedral coordinates in `[-1, 1]`
- * (Cigolle et al., {@link https://jcgt.org/published/0003/02/01/ A Survey of Efficient Representations for Independent Unit Vectors}, 2014).
- * Store the result in a signed two-channel format such as RG16F or RG16 snorm. The input does not need to be normalized.
- *
- * @tsl
- * @function
- * @param {Node<vec3>} normal - The nonzero direction to encode.
- * @return {Node<vec2>} The signed octahedral coordinates.
- */
-const packNormalToOctahedral = /*@__PURE__*/ Fn( ( [ normal ] ) => {
-
-	const p = normal.xy.div( normal.x.abs().add( normal.y.abs() ).add( normal.z.abs() ) ).toVar();
-
-	// zero counts as positive, otherwise the negative Z pole collapses onto the positive one
-
-	const signNotZero = vec2( p.x.greaterThanEqual( 0 ).select( 1, -1 ), p.y.greaterThanEqual( 0 ).select( 1, -1 ) );
-	return normal.z.lessThan( 0 ).select( p.yx.abs().oneMinus().mul( signNotZero ), p );
-
-}, { normal: 'vec3', return: 'vec2' } );
-
-/**
- * Decodes signed octahedral coordinates into a unit direction.
- *
- * @tsl
- * @function
- * @param {Node<vec2>} encoded - The signed octahedral coordinates in `[-1, 1]`.
- * @return {Node<vec3>} The normalized direction.
- */
-const unpackOctahedralToNormal = /*@__PURE__*/ Fn( ( [ encoded ] ) => {
-
-	// Rune Stubbe's decoder, see https://x.com/Stubbesaurus/status/937994790553227264
-
-	const normal = vec3( encoded, float( 1 ).sub( encoded.x.abs() ).sub( encoded.y.abs() ) ).toVar();
-	const t = normal.z.negate().max( 0 ).toVar();
-	normal.x.addAssign( normal.x.greaterThanEqual( 0 ).select( t.negate(), t ) );
-	normal.y.addAssign( normal.y.greaterThanEqual( 0 ).select( t.negate(), t ) );
-	return normal.normalize();
-
-}, { encoded: 'vec2', return: 'vec3' } );
-
-/**
- * Unpacks a tangent space normal, reconstructing the Z component by projecting the X,Y coordinates onto the hemisphere.
- * The X,Y coordinates are expected to be in the [-1, 1] range.
- *
- * @tsl
- * @function
- * @param {Node<vec2>} xy - The X,Y coordinates of the normal.
- * @return {Node<vec3>} The resulting normal.
- */
-const unpackNormal = ( xy ) => vec3( xy, sqrt( saturate( float( 1.0 ).sub( dot( xy, xy ) ) ) ) );
-
-/**
- * @tsl
- * @function
- * @deprecated since r185. Use {@link packNormalToRGB} instead.
- * @param {Node<vec3>} node - The direction to pack.
- * @returns {Node<vec3>}
- */
-const directionToColor = ( node ) => {
-
-	warnOnce( 'TSL: "directionToColor()" has been renamed to "packNormalToRGB()".' ); // @deprecated r185
-
-	return packNormalToRGB( node );
-
-};
-
-/**
- * @tsl
- * @function
- * @deprecated since r185. Use {@link unpackRGBToNormal} instead.
- * @param {Node<vec3>} node - The color to unpack.
- * @returns {Node<vec3>}
- */
-const colorToDirection = ( node ) => {
-
-	warnOnce( 'TSL: "colorToDirection()" has been renamed to "unpackRGBToNormal()".' ); // @deprecated r185
-
-	return unpackRGBToNormal( node );
-
-};
-
-/**
- * Applies a rotation to the given position node.
- *
- * @augments Node
- */
-class RotateNode extends Node {
-
-	static get type() {
-
-		return 'RotateNode';
-
-	}
-
-	/**
-	 * Constructs a new rotate node.
-	 *
-	 * @param {Node} positionNode - The position node.
-	 * @param {Node} rotationNode - Represents the rotation that is applied to the position node. Depending
-	 * on whether the position data are 2D or 3D, the rotation is expressed a single float value or an Euler value.
-	 * @param {string} [order='XYZ'] - The Euler rotation order. Only used for 3D rotation.
-	 */
-	constructor( positionNode, rotationNode, order = 'XYZ' ) {
-
-		super();
-
-		/**
-		 * The position node.
-		 *
-		 * @type {Node}
-		 */
-		this.positionNode = positionNode;
-
-		/**
-		 * Represents the rotation that is applied to the position node.
-		 * Depending on whether the position data are 2D or 3D, the rotation is expressed a single float value or an Euler value.
-		 *
-		 * @type {Node}
-		 */
-		this.rotationNode = rotationNode;
-
-		/**
-		 * The Euler rotation order.
-		 *
-		 * @private
-		 * @type {string}
-		 * @default 'XYZ'
-		 */
-		this._order = order;
-
-	}
-
-	/**
-	 * Overwrites the default `customCacheKey()` implementation by including the
-	 * Euler order into the cache key.
-	 *
-	 * @return {number} The hash.
-	 */
-	customCacheKey() {
-
-		return hashString( this._order );
-
-	}
-
-	/**
-	 * Sets the Euler rotation order.
-	 *
-	 * @param {string} value - The Euler rotation order.
-	 * @return {RotateNode} A reference to this node.
-	 */
-	setOrder( value ) {
-
-		this._order = value;
-
-		return this;
-
-	}
-
-	/**
-	 * Gets the Euler rotation order.
-	 *
-	 * @return {string} The Euler rotation order.
-	 */
-	getOrder() {
-
-		return this._order;
-
-	}
-
-	/**
-	 * The type of the {@link RotateNode#positionNode} defines the node's type.
-	 *
-	 * @param {NodeBuilder} builder - The current node builder.
-	 * @return {string} The node's type.
-	 */
-	generateNodeType( builder ) {
-
-		return this.positionNode.getNodeType( builder );
-
-	}
-
-	setup( builder ) {
-
-		const { rotationNode, positionNode } = this;
-
-		const nodeType = this.getNodeType( builder );
-
-		if ( nodeType === 'vec2' ) {
-
-			const cosAngle = rotationNode.cos();
-			const sinAngle = rotationNode.sin();
-
-			const rotationMatrix = mat2(
-				cosAngle, sinAngle,
-				sinAngle.negate(), cosAngle
-			);
-
-			return rotationMatrix.mul( positionNode );
-
-		} else {
-
-			const rotation = rotationNode;
-			const order = this._order;
-
-			const rotationXMatrix = mat4( vec4( 1.0, 0.0, 0.0, 0.0 ), vec4( 0.0, cos( rotation.x ), sin( rotation.x ), 0.0 ), vec4( 0.0, sin( rotation.x ).negate(), cos( rotation.x ), 0.0 ), vec4( 0.0, 0.0, 0.0, 1.0 ) );
-			const rotationYMatrix = mat4( vec4( cos( rotation.y ), 0.0, sin( rotation.y ).negate(), 0.0 ), vec4( 0.0, 1.0, 0.0, 0.0 ), vec4( sin( rotation.y ), 0.0, cos( rotation.y ), 0.0 ), vec4( 0.0, 0.0, 0.0, 1.0 ) );
-			const rotationZMatrix = mat4( vec4( cos( rotation.z ), sin( rotation.z ), 0.0, 0.0 ), vec4( sin( rotation.z ).negate(), cos( rotation.z ), 0.0, 0.0 ), vec4( 0.0, 0.0, 1.0, 0.0 ), vec4( 0.0, 0.0, 0.0, 1.0 ) );
-
-			const matrixMap = {
-				'X': rotationXMatrix,
-				'Y': rotationYMatrix,
-				'Z': rotationZMatrix
-			};
-
-			const matrixChain = matrixMap[ order.charAt( 0 ) ]
-				.mul( matrixMap[ order.charAt( 1 ) ] )
-				.mul( matrixMap[ order.charAt( 2 ) ] );
-
-			return matrixChain.mul( vec4( positionNode, 1.0 ) ).xyz;
-
-		}
-
-	}
-
-	serialize( data ) {
-
-		super.serialize( data );
-
-		data.order = this._order;
-
-	}
-
-	deserialize( data ) {
-
-		super.deserialize( data );
-
-		this._order = data.order;
-
-	}
-
-}
-
-/**
- * TSL function for creating a rotate node.
- *
- * @tsl
- * @function
- * @param {Node} positionNode - The position node.
- * @param {Node} rotationNode - Represents the rotation that is applied to the position node. Depending
- * on whether the position data are 2D or 3D, the rotation is expressed a single float value or an Euler value.
- * @param {string} [order='XYZ'] - The Euler rotation order. Only used for 3D rotation.
- * @returns {RotateNode}
- */
-const rotate = /*@__PURE__*/ nodeProxy( RotateNode ).setParameterLength( 2, 3 );
-
-/**
- * Replaces the default UV coordinates used in texture lookups.
- *
- * ```js
- *material.contextNode = replaceDefaultUV( ( textureNode ) => {
- *
- *	// ...
- *	return customUVCoordinates;
- *
- *} );
- *```
- *
- * @tsl
- * @function
- * @param {function(Node):Node<vec2>|Node<vec2>} callback - A callback that receives the texture node
- * and must return the new uv coordinates.
- * @param {Node} [node=null] - An optional node to which the context will be applied.
- * @return {ContextNode} A context node that replaces the default UV coordinates.
- */
-function replaceDefaultUV( callback, node = null ) {
-
-	const getUV = typeof callback === 'function' ? callback : () => callback;
-
-	return context( node, { getUV } );
-
-}
-
-/**
- * Rotates the given uv coordinates around a center point
- *
- * @tsl
- * @function
- * @param {Node<vec2>} uv - The uv coordinates.
- * @param {Node<float>} rotation - The rotation defined in radians.
- * @param {Node<vec2>} [center=vec2(0.5)] - The center of rotation
- * @return {Node<vec2>} The rotated uv coordinates.
- */
-const rotateUV = /*@__PURE__*/ Fn( ( [ uv, rotation, center = vec2( 0.5 ) ] ) => {
-
-	return rotate( uv.sub( center ), rotation ).add( center );
-
-}, { uv: 'vec2', rotation: 'float', center: 'vec2', return: 'vec2' } );
-
-/**
- * Applies a spherical warping effect to the given uv coordinates.
- *
- * @tsl
- * @function
- * @param {Node<vec2>} uv - The uv coordinates.
- * @param {Node<float>} strength - The strength of the effect.
- * @param {Node<vec2>} [center=vec2(0.5)] - The center point
- * @return {Node<vec2>} The updated uv coordinates.
- */
-const spherizeUV = /*@__PURE__*/ Fn( ( [ uv, strength, center = vec2( 0.5 ) ] ) => {
-
-	const delta = uv.sub( center );
-	const delta2 = delta.dot( delta );
-	const delta4 = delta2.mul( delta2 );
-	const deltaOffset = delta4.mul( strength );
-
-	return uv.add( delta.mul( deltaOffset ) );
-
-}, { uv: 'vec2', strength: 'float', center: 'vec2', return: 'vec2' } );
-
-/**
- * This can be used to achieve a billboarding behavior for flat meshes. That means they are
- * oriented always towards the camera.
- *
- * ```js
- * material.vertexNode = billboarding();
- * ```
- *
- * @tsl
- * @function
- * @param {Object} config - The configuration object.
- * @param {?Node<vec3>} [config.position=null] - Can be used to define the billboard center position directly.
- * When null, the center is derived automatically from `positionWorld`.
- * @param {boolean} [config.horizontal=true] - Whether to follow the camera rotation horizontally or not.
- * @param {boolean} [config.vertical=false] - Whether to follow the camera rotation vertically or not.
- * @param {boolean} [config.horizontalRotation=false] - Whether to rotate around the Y axis to face the camera.
- * @return {Node<vec4>} The updated vertex position in clip space.
- */
-const billboarding = /*@__PURE__*/ Fn( ( { position = null, horizontal = true, vertical = false, horizontalRotation = false } ) => {
-
-	let center;
-
-	if ( position !== null ) {
-
-		center = nodeObject( position );
-
-	} else {
-
-		center = positionWorld.sub( modelWorldMatrix.mul( vec4( positionGeometry, 0 ) ).xyz );
-
-	}
-
-	const worldMatrix = modelWorldMatrix.toVar();
-	worldMatrix[ 3 ][ 0 ] = center.x;
-	worldMatrix[ 3 ][ 1 ] = center.y;
-	worldMatrix[ 3 ][ 2 ] = center.z;
-
-	const modelViewMatrix = cameraViewMatrix.mul( worldMatrix );
-
-	const scaleX = modelWorldMatrix[ 0 ].length();
-	const scaleY = modelWorldMatrix[ 1 ].length();
-	const scaleZ = modelWorldMatrix[ 2 ].length();
-
-	let right, up, forward;
-
-	if ( defined( horizontalRotation ) ) {
-
-		const worldPosition = worldMatrix[ 3 ].xyz;
-		const look = cameraPosition.sub( worldPosition );
-		const lookXZ = vec3( look.x, 0, look.z ).normalize();
-
-		const right_w = vec3( lookXZ.z, 0, lookXZ.x.negate() );
-
-		right = cameraViewMatrix.mul( vec4( right_w, 0 ) ).xyz.mul( scaleX );
-		up = cameraViewMatrix[ 1 ].xyz.mul( scaleY );
-		forward = cameraViewMatrix.mul( vec4( lookXZ, 0 ) ).xyz.mul( scaleZ );
-
-	} else {
-
-		if ( defined( horizontal ) ) right = vec3( scaleX, 0, 0 );
-		if ( defined( vertical ) ) up = vec3( 0, scaleY, 0 );
-
-		forward = vec3( 0, 0, 1 );
-
-	}
-
-	if ( right ) {
-
-		modelViewMatrix[ 0 ][ 0 ] = right.x;
-		modelViewMatrix[ 0 ][ 1 ] = right.y;
-		modelViewMatrix[ 0 ][ 2 ] = right.z;
-
-	}
-
-	if ( up ) {
-
-		modelViewMatrix[ 1 ][ 0 ] = up.x;
-		modelViewMatrix[ 1 ][ 1 ] = up.y;
-		modelViewMatrix[ 1 ][ 2 ] = up.z;
-
-	}
-
-	if ( forward ) {
-
-		modelViewMatrix[ 2 ][ 0 ] = forward.x;
-		modelViewMatrix[ 2 ][ 1 ] = forward.y;
-		modelViewMatrix[ 2 ][ 2 ] = forward.z;
-
-	}
-
-	return cameraProjectionMatrix.mul( modelViewMatrix ).mul( positionGeometry );
-
-} );
-
-/**
- * A node that represents the dimensions of a texture. The texture size is
- * retrieved in the shader via built-in shader functions like `textureDimensions()`
- * or `textureSize()`.
- *
- * @augments Node
- */
-class TextureSizeNode extends Node {
-
-	static get type() {
-
-		return 'TextureSizeNode';
-
-	}
-
-	/**
-	 * Constructs a new texture size node.
-	 *
-	 * @param {TextureNode} textureNode - A texture node which size should be retrieved.
-	 * @param {?Node<int>} [levelNode=null] - A level node which defines the requested mip.
-	 */
-	constructor( textureNode, levelNode = null ) {
-
-		super( 'uvec2' );
-
-		/**
-		 * This flag can be used for type testing.
-		 *
-		 * @type {boolean}
-		 * @readonly
-		 * @default true
-		 */
-		this.isTextureSizeNode = true;
-
-		/**
-		 * A texture node which size should be retrieved.
-		 *
-		 * @type {TextureNode}
-		 */
-		this.textureNode = textureNode;
-
-		/**
-		 * A level node which defines the requested mip.
-		 *
-		 * @type {Node<int>}
-		 * @default null
-		 */
-		this.levelNode = levelNode;
-
-	}
-
-	isCacheable( /*builder*/ ) {
-
-		return false;
-
-	}
-
-	generate( builder ) {
-
-		const textureProperty = this.textureNode.build( builder, 'property' );
-		const level = this.levelNode === null ? '0' : this.levelNode.build( builder, 'int' );
-
-		const snippet = builder.generateTextureSize( this.textureNode.value, textureProperty, level );
-
-		return builder.format( snippet, this.getNodeType( builder ) );
-
-	}
-
-}
-
-/**
- * TSL function for creating a texture size node.
- *
- * @tsl
- * @function
- * @param {TextureNode} textureNode - A texture node which size should be retrieved.
- * @param {?Node<int>} [levelNode=null] - A level node which defines the requested mip.
- * @returns {TextureSizeNode}
- */
-const textureSize = /*@__PURE__*/ nodeProxy( TextureSizeNode ).setParameterLength( 1, 2 );
 
 /**
  * Calls a method of the node that the given node resolves to during the build.
@@ -19574,13 +18149,17 @@ class TextureNode extends UniformNode {
 
 		if ( baseNode._flipYUniform === null ) {
 
-			baseNode._flipYUniform = uniform( false ).onObjectUpdate( () => {
+			const isFlipped = () => {
 
 				const texture = baseNode.value;
 
 				return ( texture.image instanceof ImageBitmap && texture.flipY === true ) || texture.isRenderTargetTexture === true || texture.isFramebufferTexture === true || texture.isDepthTexture === true;
 
-			} );
+			};
+
+			// a texture of the render group doesn't need a uniform per object
+
+			baseNode._flipYUniform = baseNode.groupNode === renderGroup ? uniform( false ).setGroup( renderGroup ).onRenderUpdate( isFlipped ) : uniform( false ).onObjectUpdate( isFlipped );
 
 		}
 
@@ -20187,6 +18766,7 @@ class TextureNode extends UniformNode {
 		newNode.gradNode = this.gradNode;
 		newNode.gatherNode = this.gatherNode;
 		newNode.offsetNode = this.offsetNode;
+		newNode.groupNode = this.groupNode;
 
 		return newNode;
 
@@ -20340,6 +18920,1552 @@ const sampler = ( value ) => ( value.isNode === true ? value : texture( value ) 
  * @returns {Node}
  */
 const samplerComparison = ( value ) => ( value.isNode === true ? value : texture( value ) ).convert( 'samplerComparison' );
+
+/**
+ * The texels of an object: the columns of its world matrix and of its normal matrix. The free component
+ * of the first normal column holds the shift of its layer.
+ *
+ * @private
+ * @type {number}
+ */
+const TEXELS_PER_OBJECT = 7;
+
+/**
+ * The objects in one line of the texture.
+ *
+ * @private
+ * @type {number}
+ */
+const OBJECTS_PER_LINE = 128;
+
+/**
+ * The texture with the rows of the object table, see {@link ObjectTable}. The renderer replaces its value
+ * before every render call.
+ *
+ * @private
+ * @augments TextureNode
+ */
+class ObjectTableNode extends TextureNode {
+
+	static get type() {
+
+		return 'ObjectTableNode';
+
+	}
+
+	/**
+	 * Constructs a new object table node.
+	 */
+	constructor() {
+
+		super( undefined, ivec2( 0 ) );
+
+		this.name = 'objectTable';
+		this.sampler = false;
+		this.groupNode = renderGroup;
+
+	}
+
+	/**
+	 * Overwritten because the rows are never flipped.
+	 *
+	 * @param {NodeBuilder} builder - The current node builder.
+	 * @param {Node<ivec2>} uvNode - The uv node to setup.
+	 * @return {Node<ivec2>} The unchanged uv node.
+	 */
+	setupUV( builder, uvNode ) {
+
+		return uvNode;
+
+	}
+
+}
+
+const objectTexel = ( i ) => ( Fn( ( { renderer } ) => {
+
+	const x = objectIndex.mod( OBJECTS_PER_LINE ).mul( TEXELS_PER_OBJECT ).add( i );
+	const y = objectIndex.div( OBJECTS_PER_LINE );
+
+	return renderer._objectTableNode.load( ivec2( x, y ) );
+
+} ).once() )();
+
+/**
+ * The world matrix of an object that is drawn with the object table, see {@link ObjectTable}.
+ *
+ * @private
+ * @type {Node<mat4>}
+ */
+const objectTableWorldMatrix = /*@__PURE__*/ mat4( objectTexel( 0 ), objectTexel( 1 ), objectTexel( 2 ), objectTexel( 3 ) ).toVar( 'objectTableWorldMatrix' );
+
+const normalColumn = /*@__PURE__*/ objectTexel( 4 );
+
+/**
+ * The normal matrix of an object that is drawn with the object table.
+ *
+ * @private
+ * @type {Node<mat3>}
+ */
+const objectTableNormalMatrix = /*@__PURE__*/ mat3( normalColumn.xyz, objectTexel( 5 ).xyz, objectTexel( 6 ).xyz ).toVar( 'objectTableNormalMatrix' );
+
+/**
+ * The depth shift of the layer of an object that is drawn with the object table.
+ *
+ * @private
+ * @type {Node<float>}
+ */
+const objectTableShift = /*@__PURE__*/ ( Fn( () => normalColumn.w ).once() )();
+
+const _modelViewMatrix = /*@__PURE__*/ new Matrix4();
+
+/**
+ * This type of node is a specialized version of `Object3DNode`
+ * with larger set of model related metrics. Unlike `Object3DNode`,
+ * `ModelNode` extracts the reference to the 3D object from the
+ * current node frame state.
+ *
+ * @augments Object3DNode
+ */
+class ModelNode extends Object3DNode {
+
+	static get type() {
+
+		return 'ModelNode';
+
+	}
+
+	/**
+	 * Constructs a new object model node.
+	 *
+	 * @param {('position'|'viewPosition'|'direction'|'scale'|'worldMatrix')} scope - The node represents a different type of transformation depending on the scope.
+	 */
+	constructor( scope ) {
+
+		super( scope );
+
+	}
+
+	/**
+	 * Extracts the model reference from the frame state and then
+	 * updates the uniform value depending on the scope.
+	 *
+	 * @param {NodeFrame} frame - The current node frame.
+	 */
+	update( frame ) {
+
+		this.object3d = frame.object;
+
+		super.update( frame );
+
+	}
+
+}
+
+/**
+ * TSL object that represents the object's direction in world space.
+ *
+ * @tsl
+ * @type {ModelNode<vec3>}
+ */
+const modelDirection = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.DIRECTION );
+
+const uniformWorldMatrix = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.WORLD_MATRIX );
+
+/**
+ * TSL object that represents the object's world matrix.
+ *
+ * @tsl
+ * @type {Node<mat4>}
+ */
+const modelWorldMatrix = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	return builder.useObjectTable === true ? objectTableWorldMatrix : uniformWorldMatrix;
+
+} ).once() )();
+
+/**
+ * TSL object that represents the object's position in world space.
+ *
+ * @tsl
+ * @type {ModelNode<vec3>}
+ */
+const modelPosition = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.POSITION );
+
+/**
+ * TSL object that represents the object's scale in world space.
+ *
+ * @tsl
+ * @type {ModelNode<vec3>}
+ */
+const modelScale = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.SCALE );
+
+/**
+ * TSL object that represents the object's position in view/camera space.
+ *
+ * @tsl
+ * @type {ModelNode<vec3>}
+ */
+const modelViewPosition = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.VIEW_POSITION );
+
+/**
+ * TSL object that represents the object's radius.
+ *
+ * @tsl
+ * @type {ModelNode<float>}
+ */
+const modelRadius = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.RADIUS );
+
+const uniformNormalMatrix = /*@__PURE__*/ uniform( new Matrix3() ).onObjectUpdate( ( { object }, self ) => self.value.getNormalMatrix( object.matrixWorld ) );
+
+/**
+ * TSL object that represents the normal matrix of the object's world matrix. It transforms
+ * normals from local to world space. Unlike {@link Object3D#normalMatrix}, it does not
+ * include the camera's view matrix.
+ *
+ * @tsl
+ * @type {Node<mat3>}
+ */
+const modelNormalMatrix = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	return builder.useObjectTable === true ? objectTableNormalMatrix : uniformNormalMatrix;
+
+} ).once() )();
+
+/**
+ * TSL object that represents the object's inverse world matrix.
+ *
+ * @tsl
+ * @type {UniformNode<mat4>}
+ */
+const modelWorldMatrixInverse = /*@__PURE__*/ uniform( new Matrix4() ).onObjectUpdate( ( { object }, self ) => self.value.copy( object.matrixWorld ).invert() );
+
+/**
+ * TSL object that represents the object's model view matrix.
+ *
+ * @tsl
+ * @type {Node<mat4>}
+ */
+const modelViewMatrix = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	return builder.context.modelViewMatrix || mediumpModelViewMatrix;
+
+} ).once() )().toVar( 'modelViewMatrix' );
+
+// GPU Precision
+
+/**
+ * TSL object that represents the object's model view in `mediump` precision.
+ *
+ * @tsl
+ * @type {Node<mat4>}
+ */
+const mediumpModelViewMatrix = /*@__PURE__*/ cameraViewMatrix.mul( modelWorldMatrix );
+
+// CPU Precision
+
+/**
+ * TSL object that represents the object's model view in `highp` precision
+ * which is achieved by computing the matrix in JS and not in the shader.
+ *
+ * @tsl
+ * @type {Node<mat4>}
+ */
+const highpModelViewMatrix = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	builder.context.isHighPrecisionModelViewMatrix = true;
+
+	const camera = builder.camera;
+
+	let highpModelViewMatrix;
+
+	if ( camera.isArrayCamera && camera.cameras.length > 0 ) {
+
+		const matrices = [];
+
+		for ( let i = 0; i < camera.cameras.length; i ++ ) {
+
+			matrices.push( new Matrix4() );
+
+		}
+
+		const modelViewMatrices = uniformArray( matrices ).onObjectUpdate( ( { object, camera }, self ) => {
+
+			const subCameras = camera.cameras;
+			const array = self.array;
+
+			for ( let i = 0, l = subCameras.length; i < l; i ++ ) {
+
+				array[ i ].multiplyMatrices( subCameras[ i ].matrixWorldInverse, object.matrixWorld );
+
+			}
+
+		} );
+
+		highpModelViewMatrix = modelViewMatrices.element( camera.isMultiViewCamera ? builtin( 'gl_ViewID_OVR' ) : cameraIndex );
+
+	} else {
+
+		highpModelViewMatrix = uniform( 'mat4' ).onObjectUpdate( ( { object, camera } ) => {
+
+			return object.modelViewMatrix.multiplyMatrices( camera.matrixWorldInverse, object.matrixWorld );
+
+		} );
+
+	}
+
+	return highpModelViewMatrix;
+
+} ).once() )().toVar( 'highpModelViewMatrix' );
+
+/**
+ * TSL object that represents the object's model normal view in `highp` precision
+ * which is achieved by computing the matrix in JS and not in the shader.
+ *
+ * @tsl
+ * @type {Node<mat3>}
+ */
+const highpModelNormalViewMatrix = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	const isHighPrecisionModelViewMatrix = builder.context.isHighPrecisionModelViewMatrix;
+
+	const camera = builder.camera;
+
+	let highpModelNormalViewMatrix;
+
+	if ( camera.isArrayCamera && camera.cameras.length > 0 ) {
+
+		const matrices = [];
+
+		for ( let i = 0; i < camera.cameras.length; i ++ ) {
+
+			matrices.push( new Matrix3() );
+
+		}
+
+		const normalViewMatrices = uniformArray( matrices ).onObjectUpdate( ( { object, camera }, self ) => {
+
+			const subCameras = camera.cameras;
+			const array = self.array;
+
+			for ( let i = 0, l = subCameras.length; i < l; i ++ ) {
+
+				_modelViewMatrix.multiplyMatrices( subCameras[ i ].matrixWorldInverse, object.matrixWorld );
+
+				array[ i ].getNormalMatrix( _modelViewMatrix );
+
+			}
+
+		} );
+
+		highpModelNormalViewMatrix = normalViewMatrices.element( camera.isMultiViewCamera ? builtin( 'gl_ViewID_OVR' ) : cameraIndex );
+
+	} else {
+
+		highpModelNormalViewMatrix = uniform( 'mat3' ).onObjectUpdate( ( { object, camera } ) => {
+
+			if ( isHighPrecisionModelViewMatrix !== true ) {
+
+				object.modelViewMatrix.multiplyMatrices( camera.matrixWorldInverse, object.matrixWorld );
+
+			}
+
+			return object.normalMatrix.getNormalMatrix( object.modelViewMatrix );
+
+		} );
+
+	}
+
+	return highpModelNormalViewMatrix;
+
+} ).once() )().toVar( 'highpModelNormalViewMatrix' );
+
+/**
+ * TSL object that represents the clip space position of the current rendered object.
+ *
+ * @tsl
+ * @type {VaryingNode<vec4>}
+ */
+const clipSpace = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	if ( builder.shaderStage !== 'fragment' ) {
+
+		warnOnce( 'TSL: `clipSpace` is only available in fragment stage.' );
+
+		return vec4();
+
+	}
+
+	return builder.context.clipSpace.toVarying( 'v_clipSpace' );
+
+} ).once() )();
+
+/**
+ * TSL object that represents the position attribute of the current rendered object.
+ *
+ * @tsl
+ * @type {AttributeNode<vec3>}
+ */
+const positionGeometry = /*@__PURE__*/ attribute( 'position', 'vec3' );
+
+/**
+ * TSL object that represents the transformed vertex position in local space of the current rendered object.
+ *
+ * The term "transformed" indicates that an object or material's properties, such as skinning, batch,
+ * instancing, or displacement mapping, will change the vertex position of the node when present.
+ * To use the pre-transformed local space position of the object, use {@link positionGeometry}.
+ *
+ * @tsl
+ * @type {AttributeNode<vec3>}
+ */
+const positionLocal = /*@__PURE__*/ positionGeometry.toVarying( 'positionLocal' );
+
+/**
+ * TSL object that represents the previous vertex position in local space of the current rendered object.
+ * Used in context of {@link VelocityNode} for rendering motion vectors.
+ *
+ * @tsl
+ * @type {AttributeNode<vec3>}
+ */
+const positionPrevious = /*@__PURE__*/ positionGeometry.toVarying( 'positionPrevious' );
+
+/**
+ * TSL object that represents the vertex position in world space of the current rendered object.
+ *
+ * @tsl
+ * @type {VaryingNode<vec3>}
+ */
+const positionWorld = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	return modelWorldMatrix.mul( positionLocal ).xyz.toVarying( builder.getSubBuildProperty( 'v_positionWorld' ) );
+
+}, 'vec3' ).once( [ 'POSITION' ] ) )();
+
+/**
+ * TSL object that represents the normalized direction from the origin of the current rendered
+ * object to the vertex in world space. The rotation and scale of the world matrix are applied,
+ * the translation is ignored.
+ *
+ * @tsl
+ * @type {Node<vec3>}
+ */
+const positionWorldDirection = /*@__PURE__*/ ( Fn( () => {
+
+	const vertexPWD = positionLocal.transformDirection( modelWorldMatrix ).toVarying( 'v_positionWorldDirection' );
+
+	return vertexPWD.normalize().toVar( 'positionWorldDirection' );
+
+}, 'vec3' ).once( [ 'POSITION' ] ) )();
+
+/**
+ * TSL object that represents the vertex position in view space of the current rendered object.
+ *
+ * @tsl
+ * @type {VaryingNode<vec3>}
+ */
+const positionView = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	if ( builder.shaderStage === 'fragment' && builder.material.vertexNode ) {
+
+		// reconstruct view position from clip space
+
+		const viewPos = cameraProjectionMatrixInverse.mul( clipSpace );
+
+		return viewPos.xyz.div( viewPos.w ).toVar( 'positionView' );
+
+	}
+
+	return builder.context.setupPositionView().toVarying( 'v_positionView' );
+
+}, 'vec3' ).once( [ 'POSITION', 'VERTEX' ] ) )();
+
+/**
+ * TSL object that represents the normalized direction from the fragment toward the camera
+ * in view space. For orthographic cameras, the value is `( 0, 0, 1 )`.
+ *
+ * @tsl
+ * @type {VaryingNode<vec3>}
+ */
+const positionViewDirection = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	let output;
+
+	if ( builder.camera.isOrthographicCamera ) {
+
+		output = vec3( 0, 0, 1 );
+
+	} else {
+
+		output = positionView.negate().toVarying( 'v_positionViewDirection' ).normalize();
+
+	}
+
+	return output.toVar( 'positionViewDirection' );
+
+}, 'vec3' ).once( [ 'POSITION' ] ) )();
+
+/**
+ * TSL function for creating an equirect uv node.
+ *
+ * Can be used to compute texture coordinates for projecting an
+ * equirectangular texture onto a mesh for using it as the scene's
+ * background.
+ *
+ * ```js
+ * scene.backgroundNode = texture( equirectTexture, equirectUV() );
+ * ```
+ *
+ * @tsl
+ * @function
+ * @param {?Node<vec3>} [direction=positionWorldDirection] - A direction vector for sampling which is by default `positionWorldDirection`.
+ * @returns {Node<vec2>}
+ */
+const equirectUV = /*@__PURE__*/ Fn( ( [ direction = positionWorldDirection ] ) => {
+
+	const u = direction.z.atan( direction.x ).mul( 1 / ( Math.PI * 2 ) ).add( 0.5 );
+	const v = direction.y.clamp( -1, 1.0 ).asin().mul( 1 / Math.PI ).add( 0.5 );
+
+	return vec2( u, v );
+
+} );
+
+/**
+ * TSL function for creating an equirect direction node.
+ *
+ * Can be used to compute a direction vector from the given equirectangular
+ * UV coordinates.
+ *
+ * @tsl
+ * @function
+ * @param {?Node<vec2>} [uv=UV()] - The equirectangular UV coordinates.
+ * @returns {Node<vec3>} The computed direction vector.
+ */
+const equirectDirection = /*@__PURE__*/ Fn( ( [ uv = uv$1() ] ) => {
+
+	const theta = uv.x.sub( 0.5 ).mul( Math.PI * 2 );
+	const phi = uv.y.sub( 0.5 ).mul( Math.PI );
+	const cosPhi = phi.cos();
+	const x = cosPhi.mul( theta.cos() );
+	const y = phi.sin();
+	const z = cosPhi.mul( theta.sin() );
+
+	return vec3( x, y, z );
+
+} );
+
+/**
+ * This class allows to define multiple overloaded versions
+ * of the same function. Depending on the parameters of the function
+ * call, the node picks the best-fit overloaded version.
+ *
+ * @augments Node
+ */
+class FunctionOverloadingNode extends Node {
+
+	static get type() {
+
+		return 'FunctionOverloadingNode';
+
+	}
+
+	/**
+	 * Constructs a new function overloading node.
+	 *
+	 * @param {Array<Function>} functionNodes - Array of `Fn` function definitions.
+	 * @param {...Node} parametersNodes - A list of parameter nodes.
+	 */
+	constructor( functionNodes = [], ...parametersNodes ) {
+
+		super();
+
+		/**
+		 * Array of `Fn` function definitions.
+		 *
+		 * @type {Array<Function>}
+		 */
+		this.functionNodes = functionNodes;
+
+		/**
+		 * A list of parameter nodes.
+		 *
+		 * @type {Array<Node>}
+		 */
+		this.parametersNodes = parametersNodes;
+
+		/**
+		 * The selected overloaded function call.
+		 *
+		 * @private
+		 * @type {ShaderCallNodeInternal}
+		 */
+		this._candidateFn = null;
+
+		/**
+		 * This node is marked as global.
+		 *
+		 * @type {boolean}
+		 * @default true
+		 */
+		this.global = true;
+
+	}
+
+	isCacheable( /*builder*/ ) {
+
+		return false;
+
+	}
+
+	/**
+	 * This method is overwritten since the node type is inferred from
+	 * the function's return type.
+	 *
+	 * @param {NodeBuilder} builder - The current node builder.
+	 * @return {string} The node type.
+	 */
+	generateNodeType( builder ) {
+
+		const candidateFn = this.getCandidateFn( builder );
+
+		return candidateFn.shaderNode.layout.type;
+
+	}
+
+	/**
+	 * Returns the candidate function for the current parameters.
+	 *
+	 * @param {NodeBuilder} builder - The current node builder.
+	 * @return {FunctionNode} The candidate function.
+	 */
+	getCandidateFn( builder ) {
+
+		const params = this.parametersNodes;
+
+		let candidateFn = this._candidateFn;
+
+		if ( candidateFn === null ) {
+
+			let bestCandidateFn = null;
+			let bestScore = -1;
+
+			for ( const functionNode of this.functionNodes ) {
+
+				const shaderNode = functionNode.shaderNode;
+				const layout = shaderNode.layout;
+
+				if ( layout === null ) {
+
+					throw new Error( 'THREE.FunctionOverloadingNode: FunctionNode must be a layout.' );
+
+				}
+
+				const inputs = layout.inputs;
+
+				if ( params.length === inputs.length ) {
+
+					let currentScore = 0;
+
+					for ( let i = 0; i < params.length; i ++ ) {
+
+						const param = params[ i ];
+						const input = inputs[ i ];
+
+						if ( builder.getVectorType( param.getNodeType( builder ) ) === input.type ) {
+
+							currentScore ++;
+
+						}
+
+					}
+
+					if ( currentScore > bestScore ) {
+
+						bestCandidateFn = functionNode;
+						bestScore = currentScore;
+
+					}
+
+				}
+
+			}
+
+			this._candidateFn = candidateFn = bestCandidateFn;
+
+		}
+
+		return candidateFn;
+
+	}
+
+	/**
+	 * Sets up the node for the current parameters.
+	 *
+	 * @param {NodeBuilder} builder - The current node builder.
+	 * @return {Node} The setup node.
+	 */
+	setup( builder ) {
+
+		const candidateFn = this.getCandidateFn( builder );
+
+		return candidateFn( ...this.parametersNodes );
+
+	}
+
+}
+
+const overloadingBaseFn = /*@__PURE__*/ nodeProxy( FunctionOverloadingNode );
+
+/**
+ * TSL function for creating a function overloading node.
+ *
+ * @tsl
+ * @function
+ * @param {Array<Function>} functionNodes - Array of `Fn` function definitions.
+ * @returns {FunctionOverloadingNode}
+ */
+const overloadingFn = ( functionNodes ) => ( ...params ) => overloadingBaseFn( functionNodes, ...params );
+
+/**
+ * This node can be used to evaluate whether a primitive is front or back facing.
+ *
+ * @augments Node
+ */
+class FrontFacingNode extends Node {
+
+	static get type() {
+
+		return 'FrontFacingNode';
+
+	}
+
+	/**
+	 * Constructs a new front facing node.
+	 */
+	constructor() {
+
+		super( 'bool' );
+
+		/**
+		 * This flag can be used for type testing.
+		 *
+		 * @type {boolean}
+		 * @readonly
+		 * @default true
+		 */
+		this.isFrontFacingNode = true;
+
+	}
+
+	isCacheable( /*builder*/ ) {
+
+		return false;
+
+	}
+
+	generate( builder ) {
+
+		if ( builder.shaderStage !== 'fragment' ) return 'true';
+
+		//
+
+		const { material } = builder;
+
+		if ( material.side === BackSide ) {
+
+			return 'false';
+
+		}
+
+		return builder.getFrontFacing();
+
+	}
+
+}
+
+/**
+ * TSL object that represents whether a primitive is front or back facing
+ *
+ * @tsl
+ * @type {FrontFacingNode<bool>}
+ */
+const frontFacing = /*@__PURE__*/ nodeImmutable( FrontFacingNode );
+
+/**
+ * TSL object that represents the front facing status as a number instead of a bool.
+ * `1` means front facing, `-1` means back facing.
+ *
+ * @tsl
+ * @type {Node<float>}
+ */
+const faceDirection = /*@__PURE__*/ float( frontFacing ).mul( 2.0 ).sub( 1.0 );
+
+/**
+ * Negates a vector if the rendering occurs on the back side of a face,
+ * based on the material's side configuration.
+ *
+ * - If the material's side is `BackSide`, the vector is inverted (negated).
+ * - If the material's side is `DoubleSide`, the vector is multiplied by `faceDirection`
+ *   (negated only for back-facing fragments).
+ * - If the material's side is `FrontSide` (default), the vector remains unchanged.
+ *
+ * @tsl
+ * @function
+ * @param {Node<vec3>} vector - The vector to process.
+ * @returns {Node<vec3>} The processed vector.
+ */
+const negateOnBackSide = /*@__PURE__*/ Fn( ( [ vector ], { material } ) => {
+
+	const side = material.side;
+
+	if ( side === BackSide ) {
+
+		vector = vector.mul( -1 );
+
+	} else if ( side === DoubleSide ) {
+
+		vector = vector.mul( faceDirection );
+
+	}
+
+	return vector;
+
+} );
+
+/**
+ * Negates a vector if the rendering occurs on the back side of a face,
+ * based on the material's side configuration.
+ *
+ * - If the material's side is `BackSide`, the vector is inverted (negated).
+ * - If the material's side is `DoubleSide`, the vector is multiplied by `faceDirection`
+ *   (negated only for back-facing fragments).
+ * - If the material's side is `FrontSide` (default), the vector remains unchanged.
+ *
+ * @tsl
+ * @function
+ * @deprecated since r185. Use {@link negateOnBackSide} instead.
+ * @param {Node<vec3>} vector - The vector to convert.
+ * @returns {Node<vec3>} The converted vector.
+ */
+const directionToFaceDirection = ( vector ) => {
+
+	warnOnce( 'TSL: "directionToFaceDirection()" has been renamed to "negateOnBackSide()".' ); // @deprecated r185
+
+	return negateOnBackSide( vector );
+
+};
+
+/**
+ * TSL object that represents the normal attribute of the current rendered object in local space.
+ *
+ * @tsl
+ * @type {Node<vec3>}
+ */
+const normalGeometry = /*@__PURE__*/ attribute( 'normal', 'vec3' );
+
+/**
+ * TSL object that represents the vertex normal of the current rendered object in local space.
+ *
+ * @tsl
+ * @type {Node<vec3>}
+ */
+const normalLocal = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	if ( builder.geometry.hasAttribute( 'normal' ) === false ) {
+
+		warn( 'TSL: Vertex attribute "normal" not found on geometry.' );
+
+		return vec3( 0, 1, 0 );
+
+	}
+
+	return normalGeometry;
+
+}, 'vec3' ).once() )().toVar( 'normalLocal' );
+
+/**
+ * TSL object that represents the flat vertex normal of the current rendered object in view space.
+ *
+ * @tsl
+ * @type {Node<vec3>}
+ */
+const normalFlat = /*@__PURE__*/ positionView.dFdx().cross( positionView.dFdy() ).normalize().toVar( 'normalFlat' );
+
+/**
+ * TSL object that represents the vertex normal of the current rendered object in view space.
+ *
+ * @tsl
+ * @type {Node<vec3>}
+ */
+const normalViewGeometry = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	let node;
+
+	if ( builder.isFlatShading() ) {
+
+		node = normalFlat;
+
+	} else {
+
+		node = transformNormalToView( normalLocal ).toVarying( 'v_normalViewGeometry' ).normalize();
+
+	}
+
+	return node;
+
+}, 'vec3' ).once() )().toVar( 'normalViewGeometry' );
+
+/**
+ * TSL object that represents the vertex normal of the current rendered object in world space.
+ *
+ * @tsl
+ * @type {Node<vec3>}
+ */
+const normalWorldGeometry = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	let normal = normalViewGeometry.transformNormalByInverseViewMatrix( cameraViewMatrix );
+
+	if ( builder.isFlatShading() !== true ) {
+
+		normal = normal.toVarying( 'v_normalWorldGeometry' );
+
+	}
+
+	return normal.normalize().toVar( 'normalWorldGeometry' );
+
+}, 'vec3' ).once() )();
+
+/**
+ * TSL object that represents the shading normal of the current rendered object in view space.
+ * In the fragment stage, the value is the material's `normalNode` if set, otherwise the
+ * normal with the material's normal or bump mapping applied, flipped on back faces
+ * (`MeshBasicNodeMaterial` always uses the vertex normal). Use {@link normalViewGeometry}
+ * for the unperturbed vertex normal.
+ *
+ * @tsl
+ * @type {Node<vec3>}
+ */
+const normalView = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	let node;
+
+	if ( builder.subBuildFn === 'NORMAL' || builder.subBuildFn === 'VERTEX' ) {
+
+		node = normalViewGeometry;
+
+		if ( builder.isFlatShading() !== true ) {
+
+			node = negateOnBackSide( node );
+
+		}
+
+	} else {
+
+		// Use custom context to avoid side effects from nodes overwriting getUV, getTextureLevel in the context (e.g. EnvironmentNode)
+
+		node = builder.context.setupNormal().context( { getUV: null, getTextureLevel: null } );
+
+	}
+
+	return node;
+
+}, 'vec3' ).once( [ 'NORMAL', 'VERTEX' ] ) )().toVar( 'normalView' );
+
+/**
+ * TSL object that represents the shading normal of the current rendered object in world space.
+ * It is derived from {@link normalView}, so it includes normal or bump mapping. Use
+ * {@link normalWorldGeometry} for the unperturbed vertex normal.
+ *
+ * @tsl
+ * @type {Node<vec3>}
+ */
+const normalWorld = /*@__PURE__*/ normalView.transformNormalByInverseViewMatrix( cameraViewMatrix ).toVar( 'normalWorld' );
+
+/**
+ * TSL object that represents the clearcoat normal of the current rendered object in view space.
+ * In the fragment stage, the value includes the material's `clearcoatNormalMap` (or `clearcoatNormalNode`).
+ *
+ * @tsl
+ * @type {Node<vec3>}
+ */
+const clearcoatNormalView = /*@__PURE__*/ ( Fn( ( { subBuildFn, context } ) => {
+
+	let node;
+
+	if ( subBuildFn === 'NORMAL' || subBuildFn === 'VERTEX' ) {
+
+		node = normalView;
+
+	} else {
+
+		// Use custom context to avoid side effects from nodes overwriting getUV, getTextureLevel in the context (e.g. EnvironmentNode)
+
+		node = context.setupClearcoatNormal().context( { getUV: null, getTextureLevel: null } );
+
+	}
+
+	return node;
+
+}, 'vec3' ).once( [ 'NORMAL', 'VERTEX' ] ) )().toVar( 'clearcoatNormalView' );
+
+/**
+ * Transforms the normal by the normal matrix of the given matrix and then normalizes the result.
+ *
+ * @tsl
+ * @function
+ * @param {Node<vec3>} normal - The normal.
+ * @param {Node<mat3|mat4>} [matrix=modelWorldMatrix] - The matrix.
+ * @return {Node<vec3>} The transformed normal.
+ */
+const transformNormal = /*@__PURE__*/ Fn( ( [ normal, matrix = modelWorldMatrix ] ) => {
+
+	const normalMatrix = mat3( matrix ).inverse().transpose();
+
+	return normalMatrix.mul( normal ).normalize();
+
+} );
+
+addMethodChaining( 'transformNormal', transformNormal );
+
+/**
+ * Transforms the given normal from local to view space.
+ *
+ * @tsl
+ * @function
+ * @param {Node<vec3>} normal - The normal.
+ * @return {Node<vec3>} The transformed normal.
+ */
+const transformNormalToView = /*@__PURE__*/ Fn( ( [ normal ], builder ) => {
+
+	const modelNormalViewMatrix = builder.context.modelNormalViewMatrix;
+
+	if ( modelNormalViewMatrix ) {
+
+		return normal.transformNormalByViewMatrix( modelNormalViewMatrix );
+
+	}
+
+	//
+
+	const transformedNormal = modelNormalMatrix.mul( normal );
+
+	return transformedNormal.transformNormalByViewMatrix( cameraViewMatrix );
+
+} );
+
+/**
+ * TSL object that represents the matcap uv coordinates.
+ *
+ * Can be used to compute texture coordinates for projecting a
+ * matcap onto a mesh. Used by {@link MeshMatcapNodeMaterial}.
+ *
+ * @tsl
+ * @type {Node<vec2>}
+ */
+const matcapUV = /*@__PURE__*/ Fn( () => {
+
+	const x = vec3( positionViewDirection.z, 0, positionViewDirection.x.negate() ).normalize();
+	const y = positionViewDirection.cross( x );
+
+	return vec2( x.dot( normalView ), y.dot( normalView ) ).mul( 0.495 ).add( 0.5 ); // 0.495 to remove artifacts caused by undersized matcap disks
+
+} ).once( [ 'NORMAL', 'VERTEX' ] )().toVar( 'matcapUV' );
+
+/**
+ * Represents the elapsed time in seconds.
+ *
+ * @tsl
+ * @type {UniformNode<float>}
+ */
+const time = /*@__PURE__*/ uniform( 0 ).setGroup( renderGroup ).onRenderUpdate( ( frame ) => frame.time );
+
+/**
+ * Represents the delta time in seconds.
+ *
+ * @tsl
+ * @type {UniformNode<float>}
+ */
+const deltaTime = /*@__PURE__*/ uniform( 0 ).setGroup( renderGroup ).onRenderUpdate( ( frame ) => frame.deltaTime );
+
+/**
+ * Represents the current frame ID.
+ *
+ * @tsl
+ * @type {UniformNode<uint>}
+ */
+const frameId = /*@__PURE__*/ uniform( 0, 'uint' ).setGroup( renderGroup ).onRenderUpdate( ( frame ) => frame.frameId );
+
+/**
+ * Generates a sine wave oscillation based on a timer.
+ *
+ * @tsl
+ * @function
+ * @param {Node<float>} [t=time] - The timer to generate the oscillation with.
+ * @return {Node<float>} The oscillation node.
+ */
+const oscSine = ( t = time ) => t.add( 0.75 ).mul( Math.PI * 2 ).sin().mul( 0.5 ).add( 0.5 );
+
+/**
+ * Generates a square wave oscillation based on a timer.
+ *
+ * @tsl
+ * @function
+ * @param {Node<float>} [t=time] - The timer to generate the oscillation with.
+ * @return {Node<float>} The oscillation node.
+ */
+const oscSquare = ( t = time ) => t.fract().round();
+
+/**
+ * Generates a triangle wave oscillation based on a timer.
+ *
+ * @tsl
+ * @function
+ * @param {Node<float>} [t=time] - The timer to generate the oscillation with.
+ * @return {Node<float>} The oscillation node.
+ */
+const oscTriangle = ( t = time ) => t.add( 0.5 ).fract().mul( 2 ).sub( 1 ).abs();
+
+/**
+ * Generates a sawtooth wave oscillation based on a timer.
+ *
+ * @tsl
+ * @function
+ * @param {Node<float>} [t=time] - The timer to generate the oscillation with.
+ * @return {Node<float>} The oscillation node.
+ */
+const oscSawtooth = ( t = time ) => t.fract();
+
+/**
+ * Packs a normal vector into a color value.
+ *
+ * @tsl
+ * @function
+ * @param {Node<vec3>} node - The direction to pack.
+ * @return {Node<vec3>} The color.
+ */
+const packNormalToRGB = ( node ) => nodeObject( node ).mul( 0.5 ).add( 0.5 );
+
+/**
+ * Unpacks a color value into a normal vector.
+ *
+ * @tsl
+ * @function
+ * @param {Node<vec3>} node - The color to unpack.
+ * @return {Node<vec3>} The direction.
+ */
+const unpackRGBToNormal = ( node ) => nodeObject( node ).mul( 2.0 ).sub( 1 );
+
+/**
+ * Encodes a nonzero direction as signed octahedral coordinates in `[-1, 1]`
+ * (Cigolle et al., {@link https://jcgt.org/published/0003/02/01/ A Survey of Efficient Representations for Independent Unit Vectors}, 2014).
+ * Store the result in a signed two-channel format such as RG16F or RG16 snorm. The input does not need to be normalized.
+ *
+ * @tsl
+ * @function
+ * @param {Node<vec3>} normal - The nonzero direction to encode.
+ * @return {Node<vec2>} The signed octahedral coordinates.
+ */
+const packNormalToOctahedral = /*@__PURE__*/ Fn( ( [ normal ] ) => {
+
+	const p = normal.xy.div( normal.x.abs().add( normal.y.abs() ).add( normal.z.abs() ) ).toVar();
+
+	// zero counts as positive, otherwise the negative Z pole collapses onto the positive one
+
+	const signNotZero = vec2( p.x.greaterThanEqual( 0 ).select( 1, -1 ), p.y.greaterThanEqual( 0 ).select( 1, -1 ) );
+	return normal.z.lessThan( 0 ).select( p.yx.abs().oneMinus().mul( signNotZero ), p );
+
+}, { normal: 'vec3', return: 'vec2' } );
+
+/**
+ * Decodes signed octahedral coordinates into a unit direction.
+ *
+ * @tsl
+ * @function
+ * @param {Node<vec2>} encoded - The signed octahedral coordinates in `[-1, 1]`.
+ * @return {Node<vec3>} The normalized direction.
+ */
+const unpackOctahedralToNormal = /*@__PURE__*/ Fn( ( [ encoded ] ) => {
+
+	// Rune Stubbe's decoder, see https://x.com/Stubbesaurus/status/937994790553227264
+
+	const normal = vec3( encoded, float( 1 ).sub( encoded.x.abs() ).sub( encoded.y.abs() ) ).toVar();
+	const t = normal.z.negate().max( 0 ).toVar();
+	normal.x.addAssign( normal.x.greaterThanEqual( 0 ).select( t.negate(), t ) );
+	normal.y.addAssign( normal.y.greaterThanEqual( 0 ).select( t.negate(), t ) );
+	return normal.normalize();
+
+}, { encoded: 'vec2', return: 'vec3' } );
+
+/**
+ * Unpacks a tangent space normal, reconstructing the Z component by projecting the X,Y coordinates onto the hemisphere.
+ * The X,Y coordinates are expected to be in the [-1, 1] range.
+ *
+ * @tsl
+ * @function
+ * @param {Node<vec2>} xy - The X,Y coordinates of the normal.
+ * @return {Node<vec3>} The resulting normal.
+ */
+const unpackNormal = ( xy ) => vec3( xy, sqrt( saturate( float( 1.0 ).sub( dot( xy, xy ) ) ) ) );
+
+/**
+ * @tsl
+ * @function
+ * @deprecated since r185. Use {@link packNormalToRGB} instead.
+ * @param {Node<vec3>} node - The direction to pack.
+ * @returns {Node<vec3>}
+ */
+const directionToColor = ( node ) => {
+
+	warnOnce( 'TSL: "directionToColor()" has been renamed to "packNormalToRGB()".' ); // @deprecated r185
+
+	return packNormalToRGB( node );
+
+};
+
+/**
+ * @tsl
+ * @function
+ * @deprecated since r185. Use {@link unpackRGBToNormal} instead.
+ * @param {Node<vec3>} node - The color to unpack.
+ * @returns {Node<vec3>}
+ */
+const colorToDirection = ( node ) => {
+
+	warnOnce( 'TSL: "colorToDirection()" has been renamed to "unpackRGBToNormal()".' ); // @deprecated r185
+
+	return unpackRGBToNormal( node );
+
+};
+
+/**
+ * Applies a rotation to the given position node.
+ *
+ * @augments Node
+ */
+class RotateNode extends Node {
+
+	static get type() {
+
+		return 'RotateNode';
+
+	}
+
+	/**
+	 * Constructs a new rotate node.
+	 *
+	 * @param {Node} positionNode - The position node.
+	 * @param {Node} rotationNode - Represents the rotation that is applied to the position node. Depending
+	 * on whether the position data are 2D or 3D, the rotation is expressed a single float value or an Euler value.
+	 * @param {string} [order='XYZ'] - The Euler rotation order. Only used for 3D rotation.
+	 */
+	constructor( positionNode, rotationNode, order = 'XYZ' ) {
+
+		super();
+
+		/**
+		 * The position node.
+		 *
+		 * @type {Node}
+		 */
+		this.positionNode = positionNode;
+
+		/**
+		 * Represents the rotation that is applied to the position node.
+		 * Depending on whether the position data are 2D or 3D, the rotation is expressed a single float value or an Euler value.
+		 *
+		 * @type {Node}
+		 */
+		this.rotationNode = rotationNode;
+
+		/**
+		 * The Euler rotation order.
+		 *
+		 * @private
+		 * @type {string}
+		 * @default 'XYZ'
+		 */
+		this._order = order;
+
+	}
+
+	/**
+	 * Overwrites the default `customCacheKey()` implementation by including the
+	 * Euler order into the cache key.
+	 *
+	 * @return {number} The hash.
+	 */
+	customCacheKey() {
+
+		return hashString( this._order );
+
+	}
+
+	/**
+	 * Sets the Euler rotation order.
+	 *
+	 * @param {string} value - The Euler rotation order.
+	 * @return {RotateNode} A reference to this node.
+	 */
+	setOrder( value ) {
+
+		this._order = value;
+
+		return this;
+
+	}
+
+	/**
+	 * Gets the Euler rotation order.
+	 *
+	 * @return {string} The Euler rotation order.
+	 */
+	getOrder() {
+
+		return this._order;
+
+	}
+
+	/**
+	 * The type of the {@link RotateNode#positionNode} defines the node's type.
+	 *
+	 * @param {NodeBuilder} builder - The current node builder.
+	 * @return {string} The node's type.
+	 */
+	generateNodeType( builder ) {
+
+		return this.positionNode.getNodeType( builder );
+
+	}
+
+	setup( builder ) {
+
+		const { rotationNode, positionNode } = this;
+
+		const nodeType = this.getNodeType( builder );
+
+		if ( nodeType === 'vec2' ) {
+
+			const cosAngle = rotationNode.cos();
+			const sinAngle = rotationNode.sin();
+
+			const rotationMatrix = mat2(
+				cosAngle, sinAngle,
+				sinAngle.negate(), cosAngle
+			);
+
+			return rotationMatrix.mul( positionNode );
+
+		} else {
+
+			const rotation = rotationNode;
+			const order = this._order;
+
+			const rotationXMatrix = mat4( vec4( 1.0, 0.0, 0.0, 0.0 ), vec4( 0.0, cos( rotation.x ), sin( rotation.x ), 0.0 ), vec4( 0.0, sin( rotation.x ).negate(), cos( rotation.x ), 0.0 ), vec4( 0.0, 0.0, 0.0, 1.0 ) );
+			const rotationYMatrix = mat4( vec4( cos( rotation.y ), 0.0, sin( rotation.y ).negate(), 0.0 ), vec4( 0.0, 1.0, 0.0, 0.0 ), vec4( sin( rotation.y ), 0.0, cos( rotation.y ), 0.0 ), vec4( 0.0, 0.0, 0.0, 1.0 ) );
+			const rotationZMatrix = mat4( vec4( cos( rotation.z ), sin( rotation.z ), 0.0, 0.0 ), vec4( sin( rotation.z ).negate(), cos( rotation.z ), 0.0, 0.0 ), vec4( 0.0, 0.0, 1.0, 0.0 ), vec4( 0.0, 0.0, 0.0, 1.0 ) );
+
+			const matrixMap = {
+				'X': rotationXMatrix,
+				'Y': rotationYMatrix,
+				'Z': rotationZMatrix
+			};
+
+			const matrixChain = matrixMap[ order.charAt( 0 ) ]
+				.mul( matrixMap[ order.charAt( 1 ) ] )
+				.mul( matrixMap[ order.charAt( 2 ) ] );
+
+			return matrixChain.mul( vec4( positionNode, 1.0 ) ).xyz;
+
+		}
+
+	}
+
+	serialize( data ) {
+
+		super.serialize( data );
+
+		data.order = this._order;
+
+	}
+
+	deserialize( data ) {
+
+		super.deserialize( data );
+
+		this._order = data.order;
+
+	}
+
+}
+
+/**
+ * TSL function for creating a rotate node.
+ *
+ * @tsl
+ * @function
+ * @param {Node} positionNode - The position node.
+ * @param {Node} rotationNode - Represents the rotation that is applied to the position node. Depending
+ * on whether the position data are 2D or 3D, the rotation is expressed a single float value or an Euler value.
+ * @param {string} [order='XYZ'] - The Euler rotation order. Only used for 3D rotation.
+ * @returns {RotateNode}
+ */
+const rotate = /*@__PURE__*/ nodeProxy( RotateNode ).setParameterLength( 2, 3 );
+
+/**
+ * Replaces the default UV coordinates used in texture lookups.
+ *
+ * ```js
+ *material.contextNode = replaceDefaultUV( ( textureNode ) => {
+ *
+ *	// ...
+ *	return customUVCoordinates;
+ *
+ *} );
+ *```
+ *
+ * @tsl
+ * @function
+ * @param {function(Node):Node<vec2>|Node<vec2>} callback - A callback that receives the texture node
+ * and must return the new uv coordinates.
+ * @param {Node} [node=null] - An optional node to which the context will be applied.
+ * @return {ContextNode} A context node that replaces the default UV coordinates.
+ */
+function replaceDefaultUV( callback, node = null ) {
+
+	const getUV = typeof callback === 'function' ? callback : () => callback;
+
+	return context( node, { getUV } );
+
+}
+
+/**
+ * Rotates the given uv coordinates around a center point
+ *
+ * @tsl
+ * @function
+ * @param {Node<vec2>} uv - The uv coordinates.
+ * @param {Node<float>} rotation - The rotation defined in radians.
+ * @param {Node<vec2>} [center=vec2(0.5)] - The center of rotation
+ * @return {Node<vec2>} The rotated uv coordinates.
+ */
+const rotateUV = /*@__PURE__*/ Fn( ( [ uv, rotation, center = vec2( 0.5 ) ] ) => {
+
+	return rotate( uv.sub( center ), rotation ).add( center );
+
+}, { uv: 'vec2', rotation: 'float', center: 'vec2', return: 'vec2' } );
+
+/**
+ * Applies a spherical warping effect to the given uv coordinates.
+ *
+ * @tsl
+ * @function
+ * @param {Node<vec2>} uv - The uv coordinates.
+ * @param {Node<float>} strength - The strength of the effect.
+ * @param {Node<vec2>} [center=vec2(0.5)] - The center point
+ * @return {Node<vec2>} The updated uv coordinates.
+ */
+const spherizeUV = /*@__PURE__*/ Fn( ( [ uv, strength, center = vec2( 0.5 ) ] ) => {
+
+	const delta = uv.sub( center );
+	const delta2 = delta.dot( delta );
+	const delta4 = delta2.mul( delta2 );
+	const deltaOffset = delta4.mul( strength );
+
+	return uv.add( delta.mul( deltaOffset ) );
+
+}, { uv: 'vec2', strength: 'float', center: 'vec2', return: 'vec2' } );
+
+/**
+ * This can be used to achieve a billboarding behavior for flat meshes. That means they are
+ * oriented always towards the camera.
+ *
+ * ```js
+ * material.vertexNode = billboarding();
+ * ```
+ *
+ * @tsl
+ * @function
+ * @param {Object} config - The configuration object.
+ * @param {?Node<vec3>} [config.position=null] - Can be used to define the billboard center position directly.
+ * When null, the center is derived automatically from `positionWorld`.
+ * @param {boolean} [config.horizontal=true] - Whether to follow the camera rotation horizontally or not.
+ * @param {boolean} [config.vertical=false] - Whether to follow the camera rotation vertically or not.
+ * @param {boolean} [config.horizontalRotation=false] - Whether to rotate around the Y axis to face the camera.
+ * @return {Node<vec4>} The updated vertex position in clip space.
+ */
+const billboarding = /*@__PURE__*/ Fn( ( { position = null, horizontal = true, vertical = false, horizontalRotation = false } ) => {
+
+	let center;
+
+	if ( position !== null ) {
+
+		center = nodeObject( position );
+
+	} else {
+
+		center = positionWorld.sub( modelWorldMatrix.mul( vec4( positionGeometry, 0 ) ).xyz );
+
+	}
+
+	const worldMatrix = modelWorldMatrix.toVar();
+	worldMatrix[ 3 ][ 0 ] = center.x;
+	worldMatrix[ 3 ][ 1 ] = center.y;
+	worldMatrix[ 3 ][ 2 ] = center.z;
+
+	const modelViewMatrix = cameraViewMatrix.mul( worldMatrix );
+
+	const scaleX = modelWorldMatrix[ 0 ].length();
+	const scaleY = modelWorldMatrix[ 1 ].length();
+	const scaleZ = modelWorldMatrix[ 2 ].length();
+
+	let right, up, forward;
+
+	if ( defined( horizontalRotation ) ) {
+
+		const worldPosition = worldMatrix[ 3 ].xyz;
+		const look = cameraPosition.sub( worldPosition );
+		const lookXZ = vec3( look.x, 0, look.z ).normalize();
+
+		const right_w = vec3( lookXZ.z, 0, lookXZ.x.negate() );
+
+		right = cameraViewMatrix.mul( vec4( right_w, 0 ) ).xyz.mul( scaleX );
+		up = cameraViewMatrix[ 1 ].xyz.mul( scaleY );
+		forward = cameraViewMatrix.mul( vec4( lookXZ, 0 ) ).xyz.mul( scaleZ );
+
+	} else {
+
+		if ( defined( horizontal ) ) right = vec3( scaleX, 0, 0 );
+		if ( defined( vertical ) ) up = vec3( 0, scaleY, 0 );
+
+		forward = vec3( 0, 0, 1 );
+
+	}
+
+	if ( right ) {
+
+		modelViewMatrix[ 0 ][ 0 ] = right.x;
+		modelViewMatrix[ 0 ][ 1 ] = right.y;
+		modelViewMatrix[ 0 ][ 2 ] = right.z;
+
+	}
+
+	if ( up ) {
+
+		modelViewMatrix[ 1 ][ 0 ] = up.x;
+		modelViewMatrix[ 1 ][ 1 ] = up.y;
+		modelViewMatrix[ 1 ][ 2 ] = up.z;
+
+	}
+
+	if ( forward ) {
+
+		modelViewMatrix[ 2 ][ 0 ] = forward.x;
+		modelViewMatrix[ 2 ][ 1 ] = forward.y;
+		modelViewMatrix[ 2 ][ 2 ] = forward.z;
+
+	}
+
+	return cameraProjectionMatrix.mul( modelViewMatrix ).mul( positionGeometry );
+
+} );
 
 const _size$3 = /*@__PURE__*/ new Vector2();
 
@@ -20665,7 +20791,8 @@ class ViewportDepthTextureNode extends ViewportTextureNode {
 }
 
 /**
- * TSL function for a viewport depth texture node.
+ * TSL function for a viewport depth texture node. It returns the values of the depth buffer, which is
+ * reversed (`1` at the near plane) or logarithmic. Use {@link viewDepth} to convert them to metres.
  *
  * @tsl
  * @function
@@ -20810,7 +20937,8 @@ ViewportDepthNode.LINEAR_DEPTH = 'linearDepth';
 // NOTE: viewZ, the z-coordinate in camera space, is negative for points in front of the camera
 
 /**
- * TSL function for converting a viewZ value to an orthographic depth value.
+ * TSL function for converting a viewZ value to an orthographic depth value. It goes from `0` at the near plane
+ * to `1` at the far plane, a reversed depth buffer holds {@link viewZToReversedOrthographicDepth}.
  *
  * @tsl
  * @function
@@ -20834,11 +20962,12 @@ const viewZToOrthographicDepth = ( viewZ, near, far ) => viewZ.add( near ).div( 
 const viewZToReversedOrthographicDepth = ( viewZ, near, far ) => viewZ.add( far ).div( far.sub( near ) );
 
 /**
- * TSL function for converting an orthographic depth value to a viewZ value.
+ * TSL function for converting an orthographic depth value to a viewZ value, which is negative in front
+ * of the camera. Use {@link viewDepth} for the distance in metres.
  *
  * @tsl
  * @function
- * @param {Node<float>} depth - The orthographic depth.
+ * @param {Node<float>} depth - The orthographic depth as in the depth buffer, so `1` at the near plane if it is reversed.
  * @param {Node<float>} near - The camera's near value.
  * @param {Node<float>} far - The camera's far value.
  * @returns {Node<float>}
@@ -20858,7 +20987,8 @@ const orthographicDepthToViewZ = /*@__PURE__*/ Fn( ( [ depth, near, far ], build
 } );
 
 /**
- * TSL function for converting a viewZ value to a perspective depth value.
+ * TSL function for converting a viewZ value to a perspective depth value. It goes from `0` at the near plane
+ * to `1` at the far plane, a reversed depth buffer holds {@link viewZToReversedPerspectiveDepth}.
  *
  * Note: {link https://twitter.com/gonnavis/status/1377183786949959682}.
  *
@@ -20884,11 +21014,12 @@ const viewZToPerspectiveDepth = ( viewZ, near, far ) => near.add( viewZ ).mul( f
 const viewZToReversedPerspectiveDepth = ( viewZ, near, far ) => near.mul( viewZ.add( far ) ).div( viewZ.mul( near.sub( far ) ) );
 
 /**
- * TSL function for converting a perspective depth value to a viewZ value.
+ * TSL function for converting a perspective depth value to a viewZ value, which is negative in front
+ * of the camera. Use {@link viewDepth} for the distance in metres.
  *
  * @tsl
  * @function
- * @param {Node<float>} depth - The perspective depth.
+ * @param {Node<float>} depth - The perspective depth as in the depth buffer, so `1` at the near plane if it is reversed. It must not be logarithmic.
  * @param {Node<float>} near - The camera's near value.
  * @param {Node<float>} far - The camera's far value.
  * @returns {Node<float>}
@@ -20997,13 +21128,14 @@ const projectionDepth = /*@__PURE__*/ Fn( ( [ depth, near, far ], builder ) => {
 } );
 
 /**
- * TSL function for converting a depth value to a viewZ value.
+ * TSL function for converting a depth value to a viewZ value, which is negative in front of the camera.
  *
- * It supports perspective and orthographic cameras and any depth buffer type.
+ * It supports perspective and orthographic cameras and any depth buffer type. {@link viewDepth} does the
+ * same without `near`, `far` and `camera`, and returns the distance in metres.
  *
  * @tsl
  * @function
- * @param {Node<float>} depth - The depth value.
+ * @param {Node<float>} depth - The depth value as in the depth buffer.
  * @param {Node<float>} near - The camera's near value.
  * @param {Node<float>} far - The camera's far value.
  * @param {Camera} camera - The camera that produced the depth value.
@@ -21040,6 +21172,12 @@ const depthBase = /*@__PURE__*/ nodeProxy( ViewportDepthNode, ViewportDepthNode.
 /**
  * TSL object that represents the depth value for the current fragment.
  *
+ * It always goes from `0` at the near plane to `1` at the far plane. This is not the value in the depth
+ * buffer, which is reversed (`1` to `0`) or logarithmic, so do not compare it with a depth texture and do not
+ * convert it with {@link linearDepth} or {@link depthToViewZ}. Use {@link viewDepth} for the distance in metres.
+ *
+ * A value that is assigned to it, or to the `depthNode` of a material, goes to the depth buffer as it is.
+ *
  * @tsl
  * @type {ViewportDepthNode}
  */
@@ -21048,6 +21186,9 @@ const depth = /*@__PURE__*/ nodeImmutable( ViewportDepthNode, ViewportDepthNode.
 /**
  * TSL function for converting a depth buffer value to linear depth in the `[0, 1]` range (near to far).
  * Perspective, orthographic and logarithmic depth are handled according to the camera and renderer.
+ *
+ * The camera is the one that renders the material. This is wrong for the depth of a pass in post-processing,
+ * use {@link PassNode#getLinearDepthNode} there. Use {@link viewDepth} for the distance in metres.
  *
  * @tsl
  * @function
@@ -21059,7 +21200,8 @@ const linearDepth = /*@__PURE__*/ nodeProxy( ViewportDepthNode, ViewportDepthNod
 /**
  * TSL object that represents the linear (orthographic) depth stored in the viewport depth texture
  * at the current fragment's screen position, i.e. the depth of the geometry behind the fragment.
- * Use `linearDepth()` for the depth of the current fragment itself.
+ * Use `linearDepth()` for the depth of the current fragment itself, and `viewDepth( viewportDepthTexture() )`
+ * for the distance in metres instead of the `[0, 1]` range.
  *
  * @tsl
  * @type {ViewportDepthNode}
@@ -21067,6 +21209,123 @@ const linearDepth = /*@__PURE__*/ nodeProxy( ViewportDepthNode, ViewportDepthNod
 const viewportLinearDepth = /*@__PURE__*/ linearDepth( viewportDepthTexture() );
 
 depth.assign = ( value ) => depthBase( value );
+
+// The camera whose projection matrix has drawn a depth, the first one of an array camera.
+const getDrawCamera = ( camera ) => camera.isArrayCamera === true && camera.cameras.length > 0 ? camera.cameras[ 0 ] : camera;
+
+/**
+ * Returns the distance that the projection matrix of the current camera has turned into the given depth.
+ * `near` and `far` are not enough for it: each sub camera of an array camera can have its own, and the camera
+ * of a mirror has a tilted near plane.
+ *
+ * @private
+ * @param {Node<float>} value - The depth buffer value.
+ * @param {Camera} camera - The camera that has drawn the depth.
+ * @param {NodeBuilder} builder - The current node builder.
+ * @return {Node<float>} The distance.
+ */
+function invertProjection( value, camera, builder ) {
+
+	const x = cameraProjectionMatrix.element( 0 );
+	const y = cameraProjectionMatrix.element( 1 );
+	const z = cameraProjectionMatrix.element( 2 );
+	const w = cameraProjectionMatrix.element( 3 );
+
+	if ( builder.renderer.reversedDepthBuffer !== true ) value = value.mul( 2 ).sub( 1 );
+
+	// with a tilted near plane, the depth also depends on the place on the screen. a function with a layout does not know it
+
+	if ( builder.currentFunctionNode === null ) {
+
+		const ray = camera.isOrthographicCamera === true ? positionView.xy : positionView.xy.div( positionView.z.negate() );
+
+		value = value.sub( x.z.mul( ray.x ) ).sub( y.z.mul( ray.y ) );
+
+	}
+
+	return w.z.sub( value.mul( w.w ) ).div( z.z.sub( value.mul( z.w ) ) );
+
+}
+
+/**
+ * TSL function for the distance in metres (world units): how far something is away from the camera
+ * along its view direction. It is positive in front of the camera, the same value as
+ * `positionView.z.negate()`, for every camera and every kind of depth buffer.
+ *
+ * ```js
+ * viewDepth(); // the surface that is drawn
+ * viewDepth( viewportDepthTexture() ); // the scene behind a transparent object
+ * scenePass.getViewDepthNode(); // the scene of a pass, for post-processing
+ * viewDepth( texture( renderTarget.depthTexture ), otherCamera ); // a scene that another camera has drawn
+ * ```
+ *
+ * Where nothing was drawn, a depth buffer returns the `far` value of the camera. It also contains the shift of
+ * {@link Object3D#zLayer}, which is 0.028 % of the distance per layer. In post-processing, all sub cameras
+ * of an array camera need the same `near` and `far`.
+ *
+ * @tsl
+ * @function
+ * @param {?Node<float>} [value=null] - The depth buffer value. If `null` is provided, the distance of the current fragment is returned.
+ * @param {?Camera} [camera=null] - The camera that has drawn the depth. By default, the camera of the pass if the value is the depth of a pass, otherwise the current camera.
+ * @return {Node<float>} The distance.
+ */
+const viewDepth = /*@__PURE__*/ Fn( ( [ value = null, camera = null ], builder ) => {
+
+	// a swizzle, a conversion or a variable can be around the node with the depth
+
+	let source = value;
+
+	while ( source && source !== depth && source.isPassTextureNode !== true ) source = source.node;
+
+	// a full-screen quad has a camera of its own, so the texture of a pass knows which camera has drawn it
+
+	const passNode = camera === null && source?.isPassTextureNode === true ? source.passNode : null;
+	const isCurrentCamera = camera === null && passNode === null;
+
+	if ( isCurrentCamera && ( builder.camera === null || builder.object.isQuadMesh === true ) ) {
+
+		warnOnce( 'TSL: "viewDepth()" has no camera in a full-screen pass or a compute shader. Use "getViewDepthNode()" of the scene pass or "viewDepth( depth, camera )".' );
+
+	}
+
+	if ( value === null || source === depth ) return positionView.z.negate();
+
+	//
+
+	const { reversedDepthBuffer, logarithmicDepthBuffer } = builder.renderer;
+
+	const getCamera = () => passNode !== null ? passNode.camera : camera;
+	const drawCamera = getDrawCamera( getCamera() || builder.camera );
+	const isLogarithmic = logarithmicDepthBuffer === true && drawCamera.isOrthographicCamera !== true;
+
+	let near = cameraNear;
+	let far = cameraFar;
+
+	if ( isCurrentCamera === false ) {
+
+		// an array camera draws a logarithmic depth with its own near and far, otherwise the sub cameras have them
+
+		const getRange = () => isLogarithmic ? getCamera() : getDrawCamera( getCamera() );
+
+		near = uniform( 0 ).setGroup( renderGroup ).onRenderUpdate( () => getRange().near );
+		far = uniform( 0 ).setGroup( renderGroup ).onRenderUpdate( () => getRange().far );
+
+	}
+
+	value = float( value );
+
+	const isProjected = isCurrentCamera && isLogarithmic === false;
+	const distance = isProjected ? invertProjection( value, drawCamera, builder ) : depthToViewZ( value, near, far, drawCamera ).negate();
+
+	// the projection of a sub camera returns its own far where nothing was drawn, but the one of a mirror does not
+
+	if ( isProjected && drawCamera !== builder.camera ) return distance;
+
+	const isBackground = reversedDepthBuffer === true ? value.lessThanEqual( 0 ) : value.greaterThanEqual( 1 );
+
+	return isBackground.select( far, distance );
+
+} );
 
 /**
  * A special version of a screen uv function that involves a depth comparison
@@ -25548,13 +25807,28 @@ const STEP = 0.00028;
 const MIN_ORTHOGRAPHIC_STEP = 2 ** -21;
 
 /**
- * The part of its distance by which the rendered object is moved towards the camera. It walks to the
+ * Returns the part of its distance by which an object is moved towards the camera. It walks to the
  * ancestors, because the objects of a recorded render bundle are not projected again.
  *
  * @private
- * @type {UniformNode<float>}
+ * @param {Object3D} object - The 3D object.
+ * @return {number} The shift.
  */
-const zLayerShift = /*@__PURE__*/ uniform( 0 ).onObjectUpdate( ( { object } ) => getZLayer( object ) * STEP );
+const getZLayerShift = ( object ) => getZLayer( object ) * STEP;
+
+const uniformShift = /*@__PURE__*/ uniform( 0 ).onObjectUpdate( ( { object } ) => getZLayerShift( object ) );
+
+/**
+ * The shift of the rendered object.
+ *
+ * @private
+ * @type {Node<float>}
+ */
+const zLayerShift = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	return builder.useObjectTable === true ? objectTableShift : uniformShift;
+
+} ).once() )();
 
 /**
  * Whether the shader of an object has to shift the depth. `WebGLRenderer` ignores layers.
@@ -26986,6 +27260,41 @@ const clippingAlpha = () => new ClippingNode( ClippingNode.ALPHA_TO_COVERAGE );
  */
 const hardwareClipping = () => new ClippingNode( ClippingNode.HARDWARE );
 
+/**
+ * Copies the properties of a material that are part of its render pipelines. `side` is not one of them,
+ * because the renderer changes it while a double-sided material is drawn.
+ *
+ * @private
+ * @param {Object} data - The object with the copies.
+ * @param {Material} material - The material.
+ * @return {boolean} Whether a property was different or not.
+ */
+function updatePipelineState( data, material ) {
+
+	if ( data.transparent === material.transparent && data.blending === material.blending && data.premultipliedAlpha === material.premultipliedAlpha &&
+		data.blendSrc === material.blendSrc && data.blendDst === material.blendDst && data.blendEquation === material.blendEquation &&
+		data.blendSrcAlpha === material.blendSrcAlpha && data.blendDstAlpha === material.blendDstAlpha && data.blendEquationAlpha === material.blendEquationAlpha &&
+		data.colorWrite === material.colorWrite && data.depthWrite === material.depthWrite && data.depthTest === material.depthTest && data.depthFunc === material.depthFunc &&
+		data.stencilWrite === material.stencilWrite && data.stencilFunc === material.stencilFunc &&
+		data.stencilFail === material.stencilFail && data.stencilZFail === material.stencilZFail && data.stencilZPass === material.stencilZPass &&
+		data.stencilFuncMask === material.stencilFuncMask && data.stencilWriteMask === material.stencilWriteMask &&
+		data.polygonOffset === material.polygonOffset && data.polygonOffsetFactor === material.polygonOffsetFactor && data.polygonOffsetUnits === material.polygonOffsetUnits &&
+		data.alphaToCoverage === material.alphaToCoverage ) return false;
+
+	data.transparent = material.transparent; data.blending = material.blending; data.premultipliedAlpha = material.premultipliedAlpha;
+	data.blendSrc = material.blendSrc; data.blendDst = material.blendDst; data.blendEquation = material.blendEquation;
+	data.blendSrcAlpha = material.blendSrcAlpha; data.blendDstAlpha = material.blendDstAlpha; data.blendEquationAlpha = material.blendEquationAlpha;
+	data.colorWrite = material.colorWrite; data.depthWrite = material.depthWrite; data.depthTest = material.depthTest; data.depthFunc = material.depthFunc;
+	data.stencilWrite = material.stencilWrite; data.stencilFunc = material.stencilFunc;
+	data.stencilFail = material.stencilFail; data.stencilZFail = material.stencilZFail; data.stencilZPass = material.stencilZPass;
+	data.stencilFuncMask = material.stencilFuncMask; data.stencilWriteMask = material.stencilWriteMask;
+	data.polygonOffset = material.polygonOffset; data.polygonOffsetFactor = material.polygonOffsetFactor; data.polygonOffsetUnits = material.polygonOffsetUnits;
+	data.alphaToCoverage = material.alphaToCoverage;
+
+	return true;
+
+}
+
 const refreshUniforms = [
 	'alphaMap',
 	'alphaTest',
@@ -27070,7 +27379,7 @@ const refreshUniforms = [
 
 /**
  * A WeakMap to cache lights data for node materials.
- * Cache lights data by render ID to avoid unnecessary recalculations.
+ * Cache lights data by epoch to avoid unnecessary recalculations.
  *
  * @private
  * @type {WeakMap<LightsNode,Object>}
@@ -27109,6 +27418,27 @@ const _textureCache = new WeakMap();
  */
 const _outputTargetCache = new WeakMap();
 
+let _sceneVersion = 0;
+
+/**
+ * Whether a property of the given material is a node.
+ *
+ * @private
+ * @param {Material} material - The material.
+ * @return {boolean} Whether the material has nodes or not.
+ */
+function hasNodeProperty( material ) {
+
+	for ( const property in material ) {
+
+		if ( material[ property ] && material[ property ].isNode === true ) return true;
+
+	}
+
+	return false;
+
+}
+
 /**
  * This class is used by {@link WebGPURenderer} as management component.
  * It's primary purpose is to determine whether render objects require a
@@ -27124,12 +27454,28 @@ class NodeMaterialObserver {
 	constructor( builder ) {
 
 		/**
-		 * A node material can be used by more than one render object so the
-		 * monitor must maintain a list of render objects.
+		 * The state of the scenes per render context, see {@link NodeMaterialObserver#updateSceneVersion}.
 		 *
-		 * @type {WeakMap<RenderObject,Object>}
+		 * @type {WeakMap<RenderContext,{key: string, version: number, outputTarget: Object}>}
 		 */
-		this.renderObjects = new WeakMap();
+		this.scenes = new WeakMap();
+
+		/**
+		 * The scene version of the current epoch.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.sceneVersion = 0;
+
+		/**
+		 * The epoch of the scene version. It is the render ID until custom code runs in a render call with an
+		 * object table, see {@link ObjectTable#epoch}.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.epoch = 0;
 
 		/**
 		 * Whether the builder's context uses node objects or not.
@@ -27166,15 +27512,23 @@ class NodeMaterialObserver {
 	 * Returns `true` if the given render object is verified for the first time of this observer.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
+	 * @param {number} epoch - The current epoch.
 	 * @return {boolean} Whether the given render object is verified for the first time of this observer.
 	 */
-	firstInitialization( renderObject ) {
+	firstInitialization( renderObject, epoch ) {
 
-		const hasInitialized = this.renderObjects.has( renderObject );
+		if ( renderObject.monitorData === null ) {
 
-		if ( hasInitialized === false ) {
+			const data = this.getRenderObjectData( renderObject );
 
-			this.getRenderObjectData( renderObject );
+			// it is drawn with the current values. the ones that all objects share can be older, then a change back to them
+			// would not be noticed
+
+			this.updateMaterialVersion( renderObject.material, data.materialData, epoch );
+			this.updateGeometryVersion( renderObject.geometry, data.geometryData, epoch );
+
+			data.materialVersion = data.materialData._version;
+			data.geometryVersion = data.geometryData._version;
 
 			return true;
 
@@ -27220,19 +27574,31 @@ class NodeMaterialObserver {
 	 */
 	getRenderObjectData( renderObject ) {
 
-		let data = this.renderObjects.get( renderObject );
+		let data = renderObject.monitorData;
 
-		if ( data === undefined ) {
+		if ( data === null ) {
 
-			const { geometry, object } = renderObject;
+			const { geometry, material, object } = renderObject;
+
+			// a callback can give each object other values of the same material, so it is compared on its own
+
+			const hasOwnMaterialData = hasCallback( object );
+			const materialData = hasOwnMaterialData === true ? this.createMaterialData( material ) : this.getMaterialData( material );
 
 			data = {
 				geometryId: geometry.id,
+				geometryData: this.getGeometryData( geometry ),
 				geometryVersion: this.getGeometryData( geometry )._version,
-				materialVersion: this.getMaterialData( renderObject.material )._version,
+				hasOwnMaterialData,
+				materialData,
+				materialVersion: materialData._version,
+				sceneVersion: 0,
+				side: renderObject.material.side,
+				transparent: renderObject.material.transparent,
 				attributesDisposeVersion: renderObject._geometries.attributes.disposeVersion,
-				worldMatrix: object.matrixWorld.clone(),
-				zLayer: hasZLayerShift( renderObject ) ? object._effectiveZLayer : null
+				// the object table of a shared render object holds the values of its objects
+				worldMatrix: renderObject.kind === null ? object.matrixWorld.clone() : null,
+				zLayer: renderObject.kind === null && hasZLayerShift( renderObject ) ? object._effectiveZLayer : null
 			};
 
 			if ( object.center ) {
@@ -27285,7 +27651,7 @@ class NodeMaterialObserver {
 
 			data.lights = this.getLightsData( renderObject.lightsNode.getBuiltinLights(), [] );
 
-			this.renderObjects.set( renderObject, data );
+			renderObject.monitorData = data;
 
 		}
 
@@ -27376,14 +27742,8 @@ class NodeMaterialObserver {
 
 		// material
 
-		const material = builder.material;
-
-		for ( const property in material ) {
-
-			if ( material[ property ] && material[ property ].isNode )
-				return true;
-
-		}
+		if ( hasNodeProperty( builder.material ) )
+			return true;
 
 		// context
 
@@ -27408,7 +27768,7 @@ class NodeMaterialObserver {
 		if ( data === undefined ) {
 
 			data = {
-				_renderId: -1,
+				_epoch: -1,
 				_version: 0,
 
 				attributes: this.getAttributesData( geometry.attributes ),
@@ -27513,9 +27873,7 @@ class NodeMaterialObserver {
 	}
 
 	/**
-	 * Returns a material data structure holding the material property values for
-	 * monitoring. The monitored property names and their values are kept in two
-	 * parallel arrays so the per-render check can walk them by index.
+	 * Returns the material data structure that all objects with the given material share.
 	 *
 	 * @param {Material} material - The material.
 	 * @return {Object} An object for monitoring material properties.
@@ -27526,25 +27884,42 @@ class NodeMaterialObserver {
 
 		if ( data === undefined ) {
 
-			const properties = [];
-			const values = [];
-
-			for ( const property of this.refreshUniforms ) {
-
-				const value = material[ property ];
-
-				if ( value === undefined ) continue;
-
-				properties.push( property );
-				values.push( value !== null && value.isTexture === true ? this.getTexturePropertyData( value, 0 ) : this.getPropertyData( value ) );
-
-			}
-
-			data = { _renderId: -1, _version: 0, properties, values };
+			data = this.createMaterialData( material );
 
 			_materialCache.set( material, data );
 
 		}
+
+		return data;
+
+	}
+
+	/**
+	 * Creates a material data structure holding the material property values for
+	 * monitoring. The monitored property names and their values are kept in two
+	 * parallel arrays so the per-render check can walk them by index.
+	 *
+	 * @param {Material} material - The material.
+	 * @return {Object} An object for monitoring material properties.
+	 */
+	createMaterialData( material ) {
+
+		const properties = [];
+		const values = [];
+
+		for ( const property of this.refreshUniforms ) {
+
+			const value = material[ property ];
+
+			if ( value === undefined ) continue;
+
+			properties.push( property );
+			values.push( value !== null && value.isTexture === true ? this.getTexturePropertyData( value, 0 ) : this.getPropertyData( value ) );
+
+		}
+
+		const data = { _epoch: -1, _version: 0, properties, values, pipelineState: {} };
+		updatePipelineState( data.pipelineState, material );
 
 		return data;
 
@@ -27631,7 +28006,11 @@ class NodeMaterialObserver {
 
 				const textureData = this.getTextureData( mtlValue );
 
-				if ( value.id !== mtlValue.id || value.version !== mtlValue.version || value.cacheVersion !== textureData._version || this.equalsTextureTransform( value.transform, mtlValue ) === false ) {
+				// a compute shader changes a storage texture without a new version, and a refresh updates its mipmaps
+
+				const needsMipmaps = mtlValue.isStorageTexture === true && mtlValue.generateMipmaps === true && mtlValue.mipmapsAutoUpdate === true;
+
+				if ( needsMipmaps === true || value.id !== mtlValue.id || value.version !== mtlValue.version || value.cacheVersion !== textureData._version || this.equalsTextureTransform( value.transform, mtlValue ) === false ) {
 
 					value.id = mtlValue.id;
 					value.version = mtlValue.version;
@@ -27661,14 +28040,129 @@ class NodeMaterialObserver {
 	}
 
 	/**
+	 * Increases the version of the material data if a property of the material changed. The properties are
+	 * checked just once per epoch for all render objects.
+	 *
+	 * @param {Material} material - The material.
+	 * @param {Object} materialData - The cached material data.
+	 * @param {number} epoch - The current epoch.
+	 */
+	updateMaterialVersion( material, materialData, epoch ) {
+
+		if ( materialData._epoch === epoch ) return;
+
+		materialData._epoch = epoch;
+
+		const hasNewState = updatePipelineState( materialData.pipelineState, material );
+
+		if ( this.equalsMaterialData( material, materialData ) === false || hasNewState === true ) materialData._version ++;
+
+	}
+
+	/**
+	 * Increases the version of the geometry data if an attribute, the index or the draw range of the geometry
+	 * changed. They are checked just once per epoch for all render objects.
+	 *
+	 * @param {BufferGeometry} geometry - The geometry.
+	 * @param {Object} geometryData - The cached geometry data.
+	 * @param {number} epoch - The current epoch.
+	 */
+	updateGeometryVersion( geometry, geometryData, epoch ) {
+
+		if ( geometryData._epoch === epoch ) return;
+
+		geometryData._epoch = epoch;
+
+		let changed = false;
+
+		// attributes
+
+		const attributes = geometry.attributes;
+		const storedAttributes = geometryData.attributes;
+
+		let currentAttributeCount = 0;
+		let storedAttributeCount = 0;
+
+		for ( const _ in attributes ) currentAttributeCount ++; // eslint-disable-line no-unused-vars
+
+		for ( const name in storedAttributes ) {
+
+			storedAttributeCount ++;
+
+			const storedAttributeData = storedAttributes[ name ];
+			const attribute = attributes[ name ];
+
+			if ( attribute === undefined ) {
+
+				// attribute was removed
+				delete storedAttributes[ name ];
+
+				changed = true;
+				continue;
+
+			}
+
+			const id = attribute.isInterleavedBufferAttribute ? attribute.data.uuid : attribute.id;
+			const version = attribute.isInterleavedBufferAttribute ? attribute.data.version : attribute.version;
+
+			if ( storedAttributeData.id !== id || storedAttributeData.version !== version ) {
+
+				storedAttributeData.id = id;
+				storedAttributeData.version = version;
+
+				changed = true;
+
+			}
+
+		}
+
+		if ( storedAttributeCount !== currentAttributeCount ) {
+
+			geometryData.attributes = this.getAttributesData( attributes );
+
+			changed = true;
+
+		}
+
+		// check index
+
+		const index = geometry.index;
+		const currentIndexId = index ? index.id : null;
+		const currentIndexVersion = index ? index.version : null;
+
+		if ( geometryData.indexId !== currentIndexId || geometryData.indexVersion !== currentIndexVersion ) {
+
+			geometryData.indexId = currentIndexId;
+			geometryData.indexVersion = currentIndexVersion;
+
+			changed = true;
+
+		}
+
+		// check drawRange
+
+		if ( geometryData.drawRange.start !== geometry.drawRange.start || geometryData.drawRange.count !== geometry.drawRange.count ) {
+
+			geometryData.drawRange.start = geometry.drawRange.start;
+			geometryData.drawRange.count = geometry.drawRange.count;
+
+			changed = true;
+
+		}
+
+		if ( changed === true ) geometryData._version ++;
+
+	}
+
+	/**
 	 * Returns `true` if the given render object has not changed its state.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {Array<Object>} lightsData - The lights data of the current material lights.
-	 * @param {number} renderId - The current render ID.
+	 * @param {number} epoch - The current epoch.
 	 * @return {boolean} Whether the given render object is equal to its cached state or not.
 	 */
-	equals( renderObject, lightsData, renderId ) {
+	equals( renderObject, lightsData, epoch ) {
 
 		const { object, material, geometry } = renderObject;
 
@@ -27676,7 +28170,7 @@ class NodeMaterialObserver {
 
 		// world matrix
 
-		if ( renderObjectData.worldMatrix.equals( object.matrixWorld ) !== true ) {
+		if ( renderObjectData.worldMatrix !== null && renderObjectData.worldMatrix.equals( object.matrixWorld ) !== true ) {
 
 			renderObjectData.worldMatrix.copy( object.matrixWorld );
 
@@ -27704,17 +28198,19 @@ class NodeMaterialObserver {
 
 		// material
 
-		const materialData = this.getMaterialData( renderObject.material );
+		if ( renderObjectData.hasOwnMaterialData === false && hasCallback( object ) === true ) {
 
-		// check the material properties just once per render for all render objects
+			// the object got a callback
 
-		if ( materialData._renderId !== renderId ) {
-
-			materialData._renderId = renderId;
-
-			if ( this.equalsMaterialData( material, materialData ) === false ) materialData._version ++;
+			renderObjectData.hasOwnMaterialData = true;
+			renderObjectData.materialData = this.createMaterialData( material );
+			renderObjectData.materialVersion = -1;
 
 		}
+
+		const { materialData } = renderObjectData;
+
+		this.updateMaterialVersion( material, materialData, epoch );
 
 		// a version mismatch means the material has changed since this render object was last refreshed
 
@@ -27743,100 +28239,16 @@ class NodeMaterialObserver {
 		if ( renderObjectData.geometryId !== geometry.id ) {
 
 			renderObjectData.geometryId = geometry.id;
-			renderObjectData.geometryVersion = this.getGeometryData( geometry )._version;
+			renderObjectData.geometryData = this.getGeometryData( geometry );
+			renderObjectData.geometryVersion = renderObjectData.geometryData._version;
 
 			return false;
 
 		}
 
-		const geometryData = this.getGeometryData( renderObject.geometry );
+		const { geometryData } = renderObjectData;
 
-		// check the geometry properties just once per render for all render objects
-
-		if ( geometryData._renderId !== renderId ) {
-
-			geometryData._renderId = renderId;
-
-			let changed = false;
-
-			// attributes
-
-			const attributes = geometry.attributes;
-			const storedAttributes = geometryData.attributes;
-
-			let currentAttributeCount = 0;
-			let storedAttributeCount = 0;
-
-			for ( const _ in attributes ) currentAttributeCount ++; // eslint-disable-line no-unused-vars
-
-			for ( const name in storedAttributes ) {
-
-				storedAttributeCount ++;
-
-				const storedAttributeData = storedAttributes[ name ];
-				const attribute = attributes[ name ];
-
-				if ( attribute === undefined ) {
-
-					// attribute was removed
-					delete storedAttributes[ name ];
-
-					changed = true;
-					continue;
-
-				}
-
-				const id = attribute.isInterleavedBufferAttribute ? attribute.data.uuid : attribute.id;
-				const version = attribute.isInterleavedBufferAttribute ? attribute.data.version : attribute.version;
-
-				if ( storedAttributeData.id !== id || storedAttributeData.version !== version ) {
-
-					storedAttributeData.id = id;
-					storedAttributeData.version = version;
-
-					changed = true;
-
-				}
-
-			}
-
-			if ( storedAttributeCount !== currentAttributeCount ) {
-
-				geometryData.attributes = this.getAttributesData( attributes );
-
-				changed = true;
-
-			}
-
-			// check index
-
-			const index = geometry.index;
-			const currentIndexId = index ? index.id : null;
-			const currentIndexVersion = index ? index.version : null;
-
-			if ( geometryData.indexId !== currentIndexId || geometryData.indexVersion !== currentIndexVersion ) {
-
-				geometryData.indexId = currentIndexId;
-				geometryData.indexVersion = currentIndexVersion;
-
-				changed = true;
-
-			}
-
-			// check drawRange
-
-			if ( geometryData.drawRange.start !== geometry.drawRange.start || geometryData.drawRange.count !== geometry.drawRange.count ) {
-
-				geometryData.drawRange.start = geometry.drawRange.start;
-				geometryData.drawRange.count = geometry.drawRange.count;
-
-				changed = true;
-
-			}
-
-			if ( changed === true ) geometryData._version ++;
-
-		}
+		this.updateGeometryVersion( geometry, geometryData, epoch );
 
 		// a version mismatch means the geometry has changed since this render object was last refreshed
 
@@ -27919,6 +28331,16 @@ class NodeMaterialObserver {
 		// lights
 
 		if ( renderObjectData.lights ) {
+
+			// the shadow passes draw with the same render objects for every number of lights
+
+			if ( renderObjectData.lights.length !== lightsData.length ) {
+
+				renderObjectData.lights = this.getLightsData( renderObject.lightsNode.getBuiltinLights(), [] );
+
+				return false;
+
+			}
 
 			for ( let i = 0; i < lightsData.length; i ++ ) {
 
@@ -28033,30 +28455,30 @@ class NodeMaterialObserver {
 	}
 
 	/**
-	 * Returns the lights for the given lights node and render ID.
+	 * Returns the lights for the given lights node and epoch.
 	 *
 	 * @param {LightsNode} lightsNode - The lights node.
-	 * @param {number} renderId - The render ID.
-	 * @return {Array<Object>} The lights for the given lights node and render ID.
+	 * @param {number} epoch - The current epoch.
+	 * @return {Array<Object>} The lights for the given lights node and epoch.
 	 */
-	getLights( lightsNode, renderId ) {
+	getLights( lightsNode, epoch ) {
 
 		let cached = _lightsCache.get( lightsNode );
 
 		if ( cached === undefined ) {
 
-			cached = { renderId: -1, lightsData: [] };
+			cached = { epoch: -1, lightsData: [] };
 			_lightsCache.set( lightsNode, cached );
 
 		}
 
-		if ( cached.renderId === renderId ) {
+		if ( cached.epoch === epoch ) {
 
 			return cached.lightsData;
 
 		}
 
-		cached.renderId = renderId;
+		cached.epoch = epoch;
 		this.getLightsData( lightsNode.getBuiltinLights(), cached.lightsData );
 
 		return cached.lightsData;
@@ -28092,15 +28514,111 @@ class NodeMaterialObserver {
 	}
 
 	/**
+	 * Updates the version for everything the render objects of a render call have in common. It only stays the
+	 * same if the scene, the lights and the output of a render context did not change.
+	 *
+	 * @param {RenderObject} renderObject - One of the render objects.
+	 * @param {number} epoch - The current epoch.
+	 */
+	updateSceneVersion( renderObject, epoch ) {
+
+		if ( this.epoch === epoch ) return;
+
+		this.epoch = epoch;
+
+		const { context, scene, lightsNode, renderer } = renderObject;
+		const { environment, environmentIntensity, environmentRotation } = scene;
+
+		const outputTarget = this.getOutputTarget( renderer );
+		const lightsData = this.getLights( lightsNode, epoch );
+
+		const key = [
+			scene.id, lightsNode.id, renderObject.getDynamicCacheKey(), renderObject._geometries.attributes.disposeVersion,
+			this.getOutputTargetData( outputTarget, context )._version, environmentIntensity, environmentRotation.toArray(),
+			environment !== null ? this.getTextureData( environment )._version : 0,
+			// the formats of the render pipelines
+			context.sampleCount, renderer.currentSamples, renderer.outputColorSpace,
+			...[ context.depthTexture, ...( context.textures || [] ) ].map( ( texture ) => texture && [ texture.format, texture.type, texture.internalFormat, texture.colorSpace ] ),
+			...lightsData.map( ( { map, cacheVersion, shadowMapWidth, shadowMapHeight } ) => [ map, cacheVersion, shadowMapWidth, shadowMapHeight ] )
+		].join();
+
+		let sceneData = this.scenes.get( context );
+
+		if ( sceneData === undefined ) {
+
+			sceneData = {};
+			this.scenes.set( context, sceneData );
+
+		}
+
+		if ( sceneData.key !== key || sceneData.outputTarget !== outputTarget ) {
+
+			sceneData.key = key;
+			sceneData.outputTarget = outputTarget;
+			sceneData.version = ++ _sceneVersion;
+
+		}
+
+		this.sceneVersion = sceneData.version;
+
+	}
+
+	/**
+	 * Whether the nodes of a render object can have values the observer doesn't know. The nodes of a render
+	 * object that is shared with the object table were already analyzed.
+	 *
+	 * @param {RenderObject} renderObject - The render object.
+	 * @return {boolean} Whether there can be unknown values or not.
+	 */
+	hasUnknownNode( renderObject ) {
+
+		return this.hasNode === true && ( renderObject.kind === null || renderObject.getNodeBuilderState().isObserved === false );
+
+	}
+
+	/**
+	 * Whether nothing changed since the last refresh of a render object that is shared with the object table.
+	 * This is a short version of {@link NodeMaterialObserver#needsRefresh} that only compares versions. The
+	 * first render object of a render call always has to take the long way.
+	 *
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {number} renderId - The current render ID.
+	 * @param {number} epoch - The current epoch.
+	 * @return {boolean} Whether the render object is unchanged or not.
+	 */
+	isUnchanged( renderObject, renderId, epoch ) {
+
+		if ( this.renderId !== renderId || this.hasUnknownNode( renderObject ) ) return false;
+
+		this.updateSceneVersion( renderObject, epoch );
+
+		const { material, geometry, _sourceMaterial } = renderObject;
+		const renderObjectData = renderObject.monitorData;
+
+		if ( renderObjectData === null || renderObjectData.sceneVersion !== this.sceneVersion ||
+			renderObjectData.side !== material.side || renderObjectData.transparent !== material.transparent || renderObject.version !== material.version ||
+			( _sourceMaterial !== null && renderObject.sourceMaterialVersion !== _sourceMaterial.version ) ) return false;
+
+		const { materialData, geometryData } = renderObjectData;
+
+		this.updateMaterialVersion( material, materialData, epoch );
+		this.updateGeometryVersion( geometry, geometryData, epoch );
+
+		return renderObjectData.materialVersion === materialData._version && renderObjectData.geometryVersion === geometryData._version;
+
+	}
+
+	/**
 	 * Checks if the given render object requires a refresh.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {NodeFrame} nodeFrame - The current node frame.
+	 * @param {number} [epoch=nodeFrame.renderId] - The current epoch.
 	 * @return {number} The refresh type, see {@link RenderObjectRefreshType}.
 	 */
-	needsRefresh( renderObject, nodeFrame ) {
+	needsRefresh( renderObject, nodeFrame, epoch = nodeFrame.renderId ) {
 
-		if ( this.hasNode || this.hasAnimation || this.hasDynamicInstancing( renderObject.object ) || nthDecal( renderObject.object, 0 ) !== null || this.firstInitialization( renderObject ) || this.needsVelocity( nodeFrame.renderer ) )
+		if ( this.hasUnknownNode( renderObject ) || this.hasAnimation || this.hasDynamicInstancing( renderObject.object ) || nthDecal( renderObject.object, 0 ) !== null || this.firstInitialization( renderObject, epoch ) || this.needsVelocity( nodeFrame.renderer ) )
 			return RenderObjectRefreshType.FULL;
 
 		const { renderId } = nodeFrame;
@@ -28119,6 +28637,10 @@ class NodeMaterialObserver {
 			refreshType = RenderObjectRefreshType.SHARED;
 
 		}
+
+		// only the shared render objects compare it, see `isUnchanged()`
+
+		if ( renderObject.kind !== null ) this.updateSceneVersion( renderObject, epoch );
 
 		// bindings might refer to per-target resources so a target switch needs a full refresh
 
@@ -28149,13 +28671,17 @@ class NodeMaterialObserver {
 		if ( isStatic || isBundle )
 			return refreshType;
 
-		const lightsData = this.getLights( renderObject.lightsNode, renderId );
+		const lightsData = this.getLights( renderObject.lightsNode, epoch );
 
-		if ( this.equals( renderObject, lightsData, renderId ) === false ) {
+		if ( this.equals( renderObject, lightsData, epoch ) === false ) {
 
 			refreshType = RenderObjectRefreshType.FULL;
 
 		}
+
+		renderObjectData.sceneVersion = this.sceneVersion;
+		renderObjectData.side = renderObject.material.side;
+		renderObjectData.transparent = renderObject.material.transparent;
 
 		return refreshType;
 
@@ -32638,6 +33164,14 @@ class PassNode extends Node {
 		this._viewZNodes = {};
 
 		/**
+		 * A dictionary holding the internal view depth nodes.
+		 *
+		 * @private
+		 * @type {Object}
+		 */
+		this._viewDepthNodes = {};
+
+		/**
 		 * A dictionary holding the texture data of the previous frame.
 		 * Used for computing velocity/motion vectors.
 		 *
@@ -32993,7 +33527,31 @@ class PassNode extends Node {
 	}
 
 	/**
-	 * Returns a viewZ node of this pass.
+	 * Returns a node of this pass with the distance of the scene in metres, see {@link viewDepth}.
+	 *
+	 * ```js
+	 * const fogFactor = scenePass.getViewDepthNode().smoothstep( 10, 50 );
+	 * ```
+	 *
+	 * @param {string} [name='depth'] - The output name to get the view depth node for. In most cases the default `'depth'` can be used however the parameter exists for custom depth outputs.
+	 * @return {Node<float>} The view depth node.
+	 */
+	getViewDepthNode( name = 'depth' ) {
+
+		let viewDepthNode = this._viewDepthNodes[ name ];
+
+		if ( viewDepthNode === undefined ) {
+
+			this._viewDepthNodes[ name ] = viewDepthNode = viewDepth( this.getTextureNode( name ) );
+
+		}
+
+		return viewDepthNode;
+
+	}
+
+	/**
+	 * Returns a viewZ node of this pass. The values are negative in front of the camera.
 	 *
 	 * @param {string} [name='depth'] - The output name to get the viewZ node for. In most cases the default `'depth'` can be used however the parameter exists for custom depth outputs.
 	 * @return {Node} The viewZ node.
@@ -33016,7 +33574,7 @@ class PassNode extends Node {
 	}
 
 	/**
-	 * Returns a linear depth node of this pass.
+	 * Returns a linear depth node of this pass. The values are in the `[0, 1]` range (near to far).
 	 *
 	 * @param {string} [name='depth'] - The output name to get the linear depth node for. In most cases the default `'depth'` can be used however the parameter exists for custom depth outputs.
 	 * @return {Node} The linear depth node.
@@ -37163,10 +37721,11 @@ class ShadowBaseNode extends Node {
  */
 const shadowPositionWorld = /*@__PURE__*/ property( 'vec3', 'shadowPositionWorld' );
 
-// the uniforms of the shadows used by the filters. the filters are called for each material, the uniforms are
-// created once per shadow so the materials share the uniforms of the render group
+// the uniforms and textures of the shadows used by the filters. the filters are called for each material, the
+// uniforms and texture nodes are created once per shadow so the materials share the bindings of the render group
 
 const _shadowUniforms = /*@__PURE__*/ new WeakMap();
+const _shadowTextures = /*@__PURE__*/ new WeakMap();
 
 function getShadowUniforms( shadow ) {
 
@@ -37188,6 +37747,29 @@ function getShadowUniforms( shadow ) {
 }
 
 /**
+ * Returns the texture node of a texture of a shadow map. Use `sample()` to read it.
+ *
+ * @private
+ * @param {Texture} map - The texture.
+ * @return {TextureNode} The texture node.
+ */
+function getShadowTexture( map ) {
+
+	let node = _shadowTextures.get( map );
+
+	if ( node === undefined ) {
+
+		node = ( map.isCubeTexture ? cubeTexture( map, vec3( 0 ) ) : texture( map, vec2( 0 ) ) ).setGroup( renderGroup );
+
+		_shadowTextures.set( map, node );
+
+	}
+
+	return node;
+
+}
+
+/**
  * A shadow filtering function performing basic filtering. This is in fact an unfiltered version of the shadow map
  * with a binary `[0,1]` result.
  *
@@ -37199,7 +37781,7 @@ function getShadowUniforms( shadow ) {
  */
 const BasicShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, depthLayer } ) => {
 
-	let basic = texture( depthTexture, shadowCoord.xy ).setName( 't_basic' );
+	let basic = getShadowTexture( depthTexture ).sample( shadowCoord.xy ).setName( 't_basic' );
 
 	if ( depthTexture.isArrayTexture ) {
 
@@ -37229,7 +37811,7 @@ const PCFShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, shadow,
 
 	const depthCompare = ( uv, compare ) => {
 
-		let depth = texture( depthTexture, uv );
+		let depth = getShadowTexture( depthTexture ).sample( uv );
 
 		if ( depthTexture.isArrayTexture ) {
 
@@ -37271,7 +37853,7 @@ const PCFShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, shadow,
  */
 const VSMShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, depthLayer }, builder ) => {
 
-	let distribution = texture( depthTexture ).sample( shadowCoord.xy ).level( 0 );
+	let distribution = getShadowTexture( depthTexture ).sample( shadowCoord.xy ).level( 0 );
 
 	if ( depthTexture.isArrayTexture ) {
 
@@ -37797,20 +38379,12 @@ class ShadowNode extends ShadowBaseNode {
 
 		if ( renderer.shadowMap.transmitted === true ) {
 
-			if ( shadowMap.texture.isCubeTexture ) {
+			// cube shadow maps (point lights) use vec3 coordinates
+			shadowColor = getShadowTexture( shadowMap.texture ).sample( shadowMap.texture.isCubeTexture ? shadowCoord.xyz : shadowCoord );
 
-				// For cube shadow maps (point lights), use cubeTexture with vec3 coordinates
-				shadowColor = cubeTexture( shadowMap.texture, shadowCoord.xyz );
+			if ( shadowMap.texture.isCubeTexture !== true && depthTexture.isArrayTexture ) {
 
-			} else {
-
-				shadowColor = texture( shadowMap.texture, shadowCoord );
-
-				if ( depthTexture.isArrayTexture ) {
-
-					shadowColor = shadowColor.depth( this.depthLayer );
-
-				}
+				shadowColor = shadowColor.depth( this.depthLayer );
 
 			}
 
@@ -38195,7 +38769,7 @@ const getPointShadowDepthFn = ( distance, near, far, bias, renderer ) => {
 
 const BasicPointShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, bd3D, dp } ) => {
 
-	return cubeTexture( depthTexture, bd3D ).compare( dp );
+	return getShadowTexture( depthTexture ).sample( bd3D ).compare( dp );
 
 } );
 
@@ -38246,7 +38820,7 @@ const PointShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, bd3D, distance, sh
 		const absDirection = abs( direction ).toConst();
 		const maxAbs = max( absDirection.x, absDirection.y, absDirection.z ).toConst();
 
-		result.addAssign( cubeTexture( depthTexture, direction ).compare( getDepth( maxAbs ) ) );
+		result.addAssign( getShadowTexture( depthTexture ).sample( direction ).compare( getDepth( maxAbs ) ) );
 
 	} );
 
@@ -39297,6 +39871,22 @@ class PMREMNode extends Node {
 		this._texture.value = texture;
 		this._maxLod.value = mipmaps.length - 1;
 		this._size.value = mipmaps[ 0 ].width;
+
+	}
+
+	/**
+	 * Sets the uniform group of the PMREM.
+	 *
+	 * @param {UniformGroupNode} group - The uniform group.
+	 * @return {PMREMNode} A reference to this node.
+	 */
+	setGroup( group ) {
+
+		this._texture.setGroup( group );
+		this._maxLod.setGroup( group );
+		this._size.setGroup( group );
+
+		return this;
 
 	}
 
@@ -41481,13 +42071,13 @@ const DATA = new Uint16Array( [
 	0x3c00, 0x0000, 0x3c00, 0x0001, 0x3bff, 0x0015, 0x3bfb, 0x0059, 0x3bf2, 0x00fd, 0x3bdd, 0x01df, 0x3bb7, 0x031c, 0x3b79, 0x047c, 0x3b1d, 0x05d4, 0x3aa0, 0x06d5, 0x3a08, 0x075a, 0x395d, 0x075e, 0x38aa, 0x06f7, 0x37f4, 0x0648, 0x36ac, 0x0576, 0x3586, 0x049f
 ] );
 
-let lut = null;
+let lutNode = null;
 
 const DFGLUT = /*@__PURE__*/ Fn( ( { roughness, dotNV } ) => {
 
-	if ( lut === null ) {
+	if ( lutNode === null ) {
 
-		lut = new DataTexture( DATA, 16, 16, RGFormat, HalfFloatType );
+		const lut = new DataTexture( DATA, 16, 16, RGFormat, HalfFloatType );
 		lut.name = 'DFG_LUT';
 		lut.minFilter = LinearFilter;
 		lut.magFilter = LinearFilter;
@@ -41496,11 +42086,14 @@ const DFGLUT = /*@__PURE__*/ Fn( ( { roughness, dotNV } ) => {
 		lut.generateMipmaps = false;
 		lut.needsUpdate = true;
 
+		// one node for all materials, so they share the bind group of the render group
+		lutNode = texture( lut, vec2( 0 ) ).setGroup( renderGroup );
+
 	}
 
-	const uv = vec2( roughness, dotNV );
+	const uv = vec2( roughness, dotNV ).toConst();
 
-	return texture( lut, uv ).level( 0 ).rg;
+	return lutNode.sample( uv ).level( 0 ).rg;
 
 } );
 
@@ -42233,6 +42826,7 @@ var Three_Nodes = /*#__PURE__*/Object.freeze({
 	numWorkgroups: numWorkgroups,
 	objectDirection: objectDirection,
 	objectGroup: objectGroup,
+	objectIndex: objectIndex,
 	objectPosition: objectPosition,
 	objectRadius: objectRadius,
 	objectScale: objectScale,
@@ -42465,6 +43059,7 @@ var Three_Nodes = /*#__PURE__*/Object.freeze({
 	vertexIndex: vertexIndex,
 	vertexStage: vertexStage,
 	vibrance: vibrance,
+	viewDepth: viewDepth,
 	viewZToLogarithmicDepth: viewZToLogarithmicDepth,
 	viewZToOrthographicDepth: viewZToOrthographicDepth,
 	viewZToPerspectiveDepth: viewZToPerspectiveDepth,
@@ -42492,4 +43087,4 @@ var Three_Nodes = /*#__PURE__*/Object.freeze({
 	xor: xor
 });
 
-export { AONode, AnalyticLightNode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BRDF_EON, BRDF_GGX, BRDF_Lambert, BRDF_Sheen, BarrierNode, BasicPointShadowFilter, BasicShadowFilter, BitcastNode, BitcountNode, BlendMode, Break, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ChainMap, ClippingNode, CodeNode, Color4, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, Const, ConstNode, ContextNode, Continue, ConvertNode, CubeTextureNode, DFGLUT, D_GGX, D_GGX_Anisotropic, DebugNode, DeferredNode, Discard, EON_DirectionalAlbedo, EPSILON, EnvironmentBRDF, EnvironmentBRDF_MultiScattering, EventNode, ExpressionNode, F_Schlick, FlipNode, Fn, FrontFacingNode, FunctionCallNode, FunctionNode, FunctionOverloadingNode, HALF_PI, INFINITY, If, IndexNode, InputNode, InspectorBase, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LTC_Evaluate, LTC_Evaluate_Volume, LTC_Uv, LightingContextNode, LightingNode, LightsNode, Loop, LoopNode, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, Node, NodeAccess, NodeError, NodeMaterial, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUpdateType, NodeUtils, NormalMapNode, Object3DNode, OnAfterObjectUpdate, OnAfterRenderPipeline, OnBeforeFrameUpdate, OnBeforeMaterialUpdate, OnBeforeObjectUpdate, OnBeforeRenderPipeline, OnFrameUpdate, OnMaterialUpdate, OnObjectUpdate, OperatorNode, OutputStructNode, OverrideContextNode, PCFShadowFilter, PI, PI2, PMREMNode, PackFloatNode, Packed4x8IntegerNode, ParameterNode, PassNode, PointLightNode, PointShadowFilter, PointShadowNode, PointUVNode, PropertyNode, QuadMesh, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, Return, RotateNode, SampleNode, Schlick_to_F0, SetNode, ShaderNode, ShadowBaseNode, ShadowNode, SplitNode, Stack, StackNode, StackTrace, StorageBufferAttribute, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Switch, TBNViewMatrix, TWO_PI, Texture3DNode, TextureNode, TextureSizeNode, Three_Nodes, ToneMappingNode, ToonOutlinePassNode, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VSMShadowFilter, V_GGX_SmithCorrelated, V_GGX_SmithCorrelated_Anisotropic, Var, VarNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, abs, acesFilmicToneMapping, acos, acosh, add, addMethodChaining, addNodeElement, agxToneMapping, all, alphaT, ambientOcclusion, and, anisotropy, anisotropyB, anisotropyT, any, array, asin, asinh, assign, atan, atanh, atomicAdd, atomicAnd, atomicCompareExchangeWeak, atomicExchange, atomicFunc, atomicLoad, atomicMax, atomicMin, atomicOr, atomicStore, atomicSub, atomicXor, attenuationColor, attenuationDistance, attribute, attributeArray, backgroundBlurriness, backgroundIntensity, backgroundRotation, batch, batchColor, batchIndirectIndex, bentNormalView, billboarding, bitAnd, bitNot, bitOr, bitXor, bitangentGeometry, bitangentLocal, bitangentView, bitangentViewFrame, bitangentWorld, bitcast, blendBurn, blendColor, blendDodge, blendOverlay, blendScreen, bool, buffer, bufferAttribute, builtin, builtinAOContext, builtinIndirectDiffuseContext, builtinIndirectSpecularContext, builtinShadowContext, bumpMap, bvec2, bvec3, bvec4, bypass, cache, call, cameraFar, cameraIndex, cameraNear, cameraNormalMatrix, cameraPosition, cameraProjectionMatrix, cameraProjectionMatrixInverse, cameraViewMatrix, cameraViewport, cameraWorldMatrix, cbrt, cdl, ceil, checker, cineonToneMapping, clamp, clearcoat, clearcoatNormalView, clearcoatRoughness, clipSpace, clipping, clippingAlpha, code, color, colorSpaceToWorking, colorToDirection, compute, computeKernel, computeSkinning, context, convert, convertColorSpace, convertToTexture, cos, cosh, countLeadingZeros, countOneBits, countTrailingZeros, cross, cubeTexture, cubeTextureBase, dFdx, dFdy, dashSize, debug, decrement, decrementBefore, defaultBuildStages, defaultShaderStages, defined, degrees, deltaTime, densityFogFactor, depth, depthPass, depthToViewZ, determinant, difference, diffuseColor, diffuseContribution, diffuseRoughness, directPointLight, directionToColor, directionToFaceDirection, dispersion, distance, dither, div, dot, dot4I8Packed, dot4U8Packed, drawIndex, dynamicBufferAttribute, element, emissive, equal, equirectDirection, equirectUV, exp, exp2, exponentialHeightFogFactor, expression, faceDirection, faceForward, faceforward, float, floatBitsToInt, floatBitsToUint, floor, fog, fract, frameGroup, frameId, frontFacing, fwidth, gain, gapSize, getConstNodeType, getCurrentStack, getDistanceAttenuation, getGeometryRoughness, getNormalFromDepth, getParallaxCorrectNormal, getRoughness, getScreenPosition, getScreenPositionAndDepth, getScreenPositionFromClip, getShIrradianceAt, getTextureType, getTypeFromLength, getViewPosition, ggxConvolution, ggxIntegration, globalId, glsl, glslFn, grayscale, greaterThan, greaterThanEqual, hardwareClipping, hasZLayerShift, hash, hashArray, hashString, highpModelNormalViewMatrix, highpModelViewMatrix, hue, increment, incrementBefore, inspect, instance, instanceColor, instanceIndex, instancedArray, instancedBufferAttribute, instancedDynamicBufferAttribute, instancedMesh, int, intBitsToFloat, interleavedGradientNoise, inverse, inverseSqrt, inversesqrt, invocationLocalIndex, invocationSubgroupIndex, ior, iridescence, iridescenceIOR, iridescenceThickness, isArrayAsParameter, isBackgroundDepth, isDepthInFront, isolate, ivec2, ivec3, ivec4, js, length, lengthSq, lessThan, lessThanEqual, lightPosition, lightProjectionUV, lightShadowMatrix, lightTargetDirection, lightTargetPosition, lightViewPosition, lightingContext, lights, linearDepth, linearToneMapping, localId, lodDither, lodTransition, lodTransitionState, log, log2, logarithmicDepthToViewZ, luminance, mat2, mat3, mat4, matcapUV, materialAO, materialAlphaTest, materialAnisotropy, materialAnisotropyVector, materialAttenuationColor, materialAttenuationDistance, materialClearcoat, materialClearcoatNormal, materialClearcoatRoughness, materialColor, materialDiffuseRoughness, materialDispersion, materialEmissive, materialEnvIntensity, materialEnvRotation, materialIOR, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialLightMap, materialLineDashOffset, materialLineDashSize, materialLineGapSize, materialLineScale, materialLineWidth, materialMetalness, materialNormal, materialOpacity, materialPointSize, materialReference, materialReflectivity, materialRefractionRatio, materialRetroreflectivity, materialRotation, materialRoughness, materialSheen, materialSheenRoughness, materialShininess, materialSpecular, materialSpecularColor, materialSpecularIntensity, materialSpecularStrength, materialThickness, materialTransmission, max, maxMipLevel, mediumpModelViewMatrix, mergeContext, metalness, min, mix, mixElement, mod, modelDirection, modelNormalMatrix, modelPosition, modelRadius, modelScale, modelViewMatrix, modelViewPosition, modelViewProjection, modelWorldMatrix, modelWorldMatrixInverse, morphColor, morphReference, mrt, mul, mx_aastep, mx_add, mx_atan2, mx_cell_noise_float, mx_cell_noise_vec3, mx_contrast, mx_divide, mx_fractal_noise_float, mx_fractal_noise_float_2d, mx_fractal_noise_vec2, mx_fractal_noise_vec3, mx_fractal_noise_vec4, mx_frame, mx_heighttonormal, mx_hsvtorgb, mx_ifequal, mx_ifgreater, mx_ifgreatereq, mx_invert, mx_modulo, mx_multiply, mx_noise_float, mx_noise_vec3, mx_noise_vec4, mx_place2d, mx_power, mx_ramp4, mx_ramplr, mx_ramptb, mx_rgbtohsv, mx_rotate2d, mx_rotate3d, mx_safepower, mx_separate, mx_smoothstep, mx_splitlr, mx_splittb, mx_srgb_texture_to_lin_rec709, mx_subtract, mx_timer, mx_transform_uv, mx_unifiednoise2d, mx_unifiednoise3d, mx_worley_noise_float, mx_worley_noise_float_2d, mx_worley_noise_float_3d, mx_worley_noise_vec2, mx_worley_noise_vec3, mx_worley_noise_vec3_style, negate, negateOnBackSide, neutralToneMapping, nodeArray, nodeImmutable, nodeObject, nodeObjectAssignable, nodeObjects, nodeProxy, nodeProxyAssignable, nodeProxyConstructor, normalFlat, normalGeometry, normalLocal, normalMap, normalView, normalViewGeometry, normalWorld, normalWorldGeometry, normalize, not, notEqual, numWorkgroups, objectDirection, objectGroup, objectPosition, objectRadius, objectScale, objectViewPosition, objectWorldMatrix, oneMinus, or, orthographicDepthToViewZ, orthonormalBasis, oscSawtooth, oscSine, oscSquare, oscTriangle, output, outputStruct, overloadingFn, overrideNode, overrideNodes, pack4xI8, pack4xI8Clamp, pack4xU8, pack4xU8Clamp, packHalf2x16, packNormalToOctahedral, packNormalToRGB, packSnorm2x16, packSnorm4x8, packUnorm2x16, packUnorm4x8, parabola, parallaxDirection, parallaxUV, parameter, pass, passTexture, pcurve, perspectiveDepthToViewZ, pmremTexture, pointShadow, pointUV, pointWidth, positionGeometry, positionLocal, positionPrevious, positionView, positionViewDirection, positionWorld, positionWorldDirection, posterize, pow, pow2, pow3, pow4, premultiplyAlpha, projectionDepth, property, quadBroadcast, quadSwapDiagonal, quadSwapX, quadSwapY, radians, rand, range, rangeFogFactor, reciprocal, reference, reference$1, referenceAttribute, referenceBuffer, reflect, reflectVector, reflectView, reflector, refract, refractVector, refractView, reinhardToneMapping, remap, remapClamp, renderGroup, renderOutput, rendererReference, replaceDefaultUV, retroreflectivity, rotate, rotateUV, roughness, round, rtt, sRGBTransferEOTF, sRGBTransferOETF, safeHalfFloat, sample, sampler, samplerComparison, saturate, saturation, screenCoordinate, screenDPR, screenSize, screenUV, select, setCurrentStack, setName, shaderStages, shadow, shadowPositionWorld, shapeCircle, sharedUniformGroup, sheen, sheenRoughness, shiftLeft, shiftRight, shininess, sign, sin, sinc, sinh, skinning, smoothstep, smoothstepElement, specularColor, specularColorBlended, specularF90, sphericalGaussianBlur, spherizeUV, split, spritesheetUV, sqrt, stack, step, stepElement, storage, storageBarrier, storageStruct, storageTexture, storageTexture3D, struct, sub, subBuild, subgroupAdd, subgroupAll, subgroupAnd, subgroupAny, subgroupBallot, subgroupBroadcast, subgroupBroadcastFirst, subgroupElect, subgroupExclusiveAdd, subgroupExclusiveMul, subgroupInclusiveAdd, subgroupInclusiveMul, subgroupIndex, subgroupMax, subgroupMin, subgroupMul, subgroupOr, subgroupShuffle, subgroupShuffleDown, subgroupShuffleUp, subgroupShuffleXor, subgroupSize, subgroupXor, tan, tangentGeometry, tangentLocal, tangentView, tangentViewFrame, tangentWorld, tanh, texture, texture3D, texture3DLevel, texture3DLoad, textureBarrier, textureBicubic, textureBicubicLevel, textureLevel, textureLoad, textureMatrix, textureSize, textureStore, thickness, time, toneMapping, toneMappingExposure, toonOutlinePass, transformDirection, transformNormal, transformNormalByInverseViewMatrix, transformNormalByViewMatrix, transformNormalToView, transmission, transpose, triNoise3D, triplanarTexture, triplanarTextures, trunc, uint, uintBitsToFloat, uniform, uniformArray, uniformCubeTexture, uniformFlow, uniformGroup, uniformTexture, unpack4xI8, unpack4xU8, unpackHalf2x16, unpackNormal, unpackOctahedralToNormal, unpackRGBToNormal, unpackSnorm2x16, unpackSnorm4x8, unpackUnorm2x16, unpackUnorm4x8, unpremultiplyAlpha, userData, uv$1 as uv, uvec2, uvec3, uvec4, varying, varyingProperty, vec2, vec3, vec4, vectorComponents, velocity, velocityViewZ, vertexColor, vertexIndex, vertexStage, vibrance, viewZToLogarithmicDepth, viewZToOrthographicDepth, viewZToPerspectiveDepth, viewZToReversedOrthographicDepth, viewZToReversedPerspectiveDepth, viewport, viewportCoordinate, viewportDepthTexture, viewportLinearDepth, viewportMipTexture, viewportOpaqueMipTexture, viewportSafeUV, viewportSharedTexture, viewportSize, viewportTexture, viewportUV, vogelDiskSample, wgsl, wgslFn, workgroupArray, workgroupBarrier, workgroupId, workingLuminanceCoefficients, workingToColorSpace, xor };
+export { AONode, AnalyticLightNode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BRDF_EON, BRDF_GGX, BRDF_Lambert, BRDF_Sheen, BarrierNode, BasicPointShadowFilter, BasicShadowFilter, BitcastNode, BitcountNode, BlendMode, Break, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ChainMap, ClippingNode, CodeNode, Color4, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, Const, ConstNode, ContextNode, Continue, ConvertNode, CubeTextureNode, DFGLUT, D_GGX, D_GGX_Anisotropic, DebugNode, DeferredNode, Discard, EON_DirectionalAlbedo, EPSILON, EnvironmentBRDF, EnvironmentBRDF_MultiScattering, EventNode, ExpressionNode, F_Schlick, FlipNode, Fn, FrontFacingNode, FunctionCallNode, FunctionNode, FunctionOverloadingNode, HALF_PI, INFINITY, If, IndexNode, InputNode, InspectorBase, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LTC_Evaluate, LTC_Evaluate_Volume, LTC_Uv, LightingContextNode, LightingNode, LightsNode, Loop, LoopNode, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, Node, NodeAccess, NodeError, NodeMaterial, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUpdateType, NodeUtils, NormalMapNode, OBJECTS_PER_LINE, Object3DNode, ObjectTableNode, OnAfterObjectUpdate, OnAfterRenderPipeline, OnBeforeFrameUpdate, OnBeforeMaterialUpdate, OnBeforeObjectUpdate, OnBeforeRenderPipeline, OnFrameUpdate, OnMaterialUpdate, OnObjectUpdate, OperatorNode, OutputStructNode, OverrideContextNode, PCFShadowFilter, PI, PI2, PMREMNode, PackFloatNode, Packed4x8IntegerNode, ParameterNode, PassNode, PointLightNode, PointShadowFilter, PointShadowNode, PointUVNode, PropertyNode, QuadMesh, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, Return, RotateNode, SampleNode, Schlick_to_F0, SetNode, ShaderNode, ShadowBaseNode, ShadowNode, SplitNode, Stack, StackNode, StackTrace, StorageBufferAttribute, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Switch, TBNViewMatrix, TEXELS_PER_OBJECT, TWO_PI, Texture3DNode, TextureNode, TextureSizeNode, Three_Nodes, ToneMappingNode, ToonOutlinePassNode, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VSMShadowFilter, V_GGX_SmithCorrelated, V_GGX_SmithCorrelated_Anisotropic, Var, VarNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, abs, acesFilmicToneMapping, acos, acosh, add, addMethodChaining, addNodeElement, agxToneMapping, all, alphaT, ambientOcclusion, and, anisotropy, anisotropyB, anisotropyT, any, array, asin, asinh, assign, atan, atanh, atomicAdd, atomicAnd, atomicCompareExchangeWeak, atomicExchange, atomicFunc, atomicLoad, atomicMax, atomicMin, atomicOr, atomicStore, atomicSub, atomicXor, attenuationColor, attenuationDistance, attribute, attributeArray, backgroundBlurriness, backgroundIntensity, backgroundRotation, batch, batchColor, batchIndirectIndex, bentNormalView, billboarding, bitAnd, bitNot, bitOr, bitXor, bitangentGeometry, bitangentLocal, bitangentView, bitangentViewFrame, bitangentWorld, bitcast, blendBurn, blendColor, blendDodge, blendOverlay, blendScreen, bool, buffer, bufferAttribute, builtin, builtinAOContext, builtinIndirectDiffuseContext, builtinIndirectSpecularContext, builtinShadowContext, bumpMap, bvec2, bvec3, bvec4, bypass, cache, call, cameraFar, cameraIndex, cameraNear, cameraNormalMatrix, cameraPosition, cameraProjectionMatrix, cameraProjectionMatrixInverse, cameraViewMatrix, cameraViewport, cameraWorldMatrix, cbrt, cdl, ceil, checker, cineonToneMapping, clamp, clearcoat, clearcoatNormalView, clearcoatRoughness, clipSpace, clipping, clippingAlpha, code, color, colorSpaceToWorking, colorToDirection, compute, computeKernel, computeSkinning, context, convert, convertColorSpace, convertToTexture, cos, cosh, countLeadingZeros, countOneBits, countTrailingZeros, cross, cubeTexture, cubeTextureBase, dFdx, dFdy, dashSize, debug, decrement, decrementBefore, defaultBuildStages, defaultShaderStages, defined, degrees, deltaTime, densityFogFactor, depth, depthPass, depthToViewZ, determinant, difference, diffuseColor, diffuseContribution, diffuseRoughness, directPointLight, directionToColor, directionToFaceDirection, dispersion, distance, dither, div, dot, dot4I8Packed, dot4U8Packed, drawIndex, dynamicBufferAttribute, element, emissive, equal, equirectDirection, equirectUV, exp, exp2, exponentialHeightFogFactor, expression, faceDirection, faceForward, faceforward, float, floatBitsToInt, floatBitsToUint, floor, fog, fract, frameGroup, frameId, frontFacing, fwidth, gain, gapSize, getConstNodeType, getCurrentStack, getDistanceAttenuation, getGeometryRoughness, getNormalFromDepth, getParallaxCorrectNormal, getRoughness, getScreenPosition, getScreenPositionAndDepth, getScreenPositionFromClip, getShIrradianceAt, getTextureType, getTypeFromLength, getViewPosition, getZLayerShift, ggxConvolution, ggxIntegration, globalId, glsl, glslFn, grayscale, greaterThan, greaterThanEqual, hardwareClipping, hasNodeProperty, hasZLayerShift, hash, hashArray, hashString, highpModelNormalViewMatrix, highpModelViewMatrix, hue, increment, incrementBefore, inspect, instance, instanceColor, instanceIndex, instancedArray, instancedBufferAttribute, instancedDynamicBufferAttribute, instancedMesh, int, intBitsToFloat, interleavedGradientNoise, inverse, inverseSqrt, inversesqrt, invocationLocalIndex, invocationSubgroupIndex, ior, iridescence, iridescenceIOR, iridescenceThickness, isArrayAsParameter, isBackgroundDepth, isDepthInFront, isolate, ivec2, ivec3, ivec4, js, length, lengthSq, lessThan, lessThanEqual, lightPosition, lightProjectionUV, lightShadowMatrix, lightTargetDirection, lightTargetPosition, lightViewPosition, lightingContext, lights, linearDepth, linearToneMapping, localId, lodDither, lodTransition, lodTransitionState, log, log2, logarithmicDepthToViewZ, luminance, mat2, mat3, mat4, matcapUV, materialAO, materialAlphaTest, materialAnisotropy, materialAnisotropyVector, materialAttenuationColor, materialAttenuationDistance, materialClearcoat, materialClearcoatNormal, materialClearcoatRoughness, materialColor, materialDiffuseRoughness, materialDispersion, materialEmissive, materialEnvIntensity, materialEnvRotation, materialIOR, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialLightMap, materialLineDashOffset, materialLineDashSize, materialLineGapSize, materialLineScale, materialLineWidth, materialMetalness, materialNormal, materialOpacity, materialPointSize, materialReference, materialReflectivity, materialRefractionRatio, materialRetroreflectivity, materialRotation, materialRoughness, materialSheen, materialSheenRoughness, materialShininess, materialSpecular, materialSpecularColor, materialSpecularIntensity, materialSpecularStrength, materialThickness, materialTransmission, max, maxMipLevel, mediumpModelViewMatrix, mergeContext, metalness, min, mix, mixElement, mod, modelDirection, modelNormalMatrix, modelPosition, modelRadius, modelScale, modelViewMatrix, modelViewPosition, modelViewProjection, modelWorldMatrix, modelWorldMatrixInverse, morphColor, morphReference, mrt, mul, mx_aastep, mx_add, mx_atan2, mx_cell_noise_float, mx_cell_noise_vec3, mx_contrast, mx_divide, mx_fractal_noise_float, mx_fractal_noise_float_2d, mx_fractal_noise_vec2, mx_fractal_noise_vec3, mx_fractal_noise_vec4, mx_frame, mx_heighttonormal, mx_hsvtorgb, mx_ifequal, mx_ifgreater, mx_ifgreatereq, mx_invert, mx_modulo, mx_multiply, mx_noise_float, mx_noise_vec3, mx_noise_vec4, mx_place2d, mx_power, mx_ramp4, mx_ramplr, mx_ramptb, mx_rgbtohsv, mx_rotate2d, mx_rotate3d, mx_safepower, mx_separate, mx_smoothstep, mx_splitlr, mx_splittb, mx_srgb_texture_to_lin_rec709, mx_subtract, mx_timer, mx_transform_uv, mx_unifiednoise2d, mx_unifiednoise3d, mx_worley_noise_float, mx_worley_noise_float_2d, mx_worley_noise_float_3d, mx_worley_noise_vec2, mx_worley_noise_vec3, mx_worley_noise_vec3_style, negate, negateOnBackSide, neutralToneMapping, nodeArray, nodeImmutable, nodeObject, nodeObjectAssignable, nodeObjects, nodeProxy, nodeProxyAssignable, nodeProxyConstructor, normalFlat, normalGeometry, normalLocal, normalMap, normalView, normalViewGeometry, normalWorld, normalWorldGeometry, normalize, not, notEqual, numWorkgroups, objectDirection, objectGroup, objectIndex, objectPosition, objectRadius, objectScale, objectViewPosition, objectWorldMatrix, oneMinus, or, orthographicDepthToViewZ, orthonormalBasis, oscSawtooth, oscSine, oscSquare, oscTriangle, output, outputStruct, overloadingFn, overrideNode, overrideNodes, pack4xI8, pack4xI8Clamp, pack4xU8, pack4xU8Clamp, packHalf2x16, packNormalToOctahedral, packNormalToRGB, packSnorm2x16, packSnorm4x8, packUnorm2x16, packUnorm4x8, parabola, parallaxDirection, parallaxUV, parameter, pass, passTexture, pcurve, perspectiveDepthToViewZ, pmremTexture, pointShadow, pointUV, pointWidth, positionGeometry, positionLocal, positionPrevious, positionView, positionViewDirection, positionWorld, positionWorldDirection, posterize, pow, pow2, pow3, pow4, premultiplyAlpha, projectionDepth, property, quadBroadcast, quadSwapDiagonal, quadSwapX, quadSwapY, radians, rand, range, rangeFogFactor, reciprocal, reference, reference$1, referenceAttribute, referenceBuffer, reflect, reflectVector, reflectView, reflector, refract, refractVector, refractView, reinhardToneMapping, remap, remapClamp, renderGroup, renderOutput, rendererReference, replaceDefaultUV, retroreflectivity, rotate, rotateUV, roughness, round, rtt, sRGBTransferEOTF, sRGBTransferOETF, safeHalfFloat, sample, sampler, samplerComparison, saturate, saturation, screenCoordinate, screenDPR, screenSize, screenUV, select, setCurrentStack, setName, shaderStages, shadow, shadowPositionWorld, shapeCircle, sharedUniformGroup, sheen, sheenRoughness, shiftLeft, shiftRight, shininess, sign, sin, sinc, sinh, skinning, smoothstep, smoothstepElement, specularColor, specularColorBlended, specularF90, sphericalGaussianBlur, spherizeUV, split, spritesheetUV, sqrt, stack, step, stepElement, storage, storageBarrier, storageStruct, storageTexture, storageTexture3D, struct, sub, subBuild, subgroupAdd, subgroupAll, subgroupAnd, subgroupAny, subgroupBallot, subgroupBroadcast, subgroupBroadcastFirst, subgroupElect, subgroupExclusiveAdd, subgroupExclusiveMul, subgroupInclusiveAdd, subgroupInclusiveMul, subgroupIndex, subgroupMax, subgroupMin, subgroupMul, subgroupOr, subgroupShuffle, subgroupShuffleDown, subgroupShuffleUp, subgroupShuffleXor, subgroupSize, subgroupXor, tan, tangentGeometry, tangentLocal, tangentView, tangentViewFrame, tangentWorld, tanh, texture, texture3D, texture3DLevel, texture3DLoad, textureBarrier, textureBicubic, textureBicubicLevel, textureLevel, textureLoad, textureMatrix, textureSize, textureStore, thickness, time, toneMapping, toneMappingExposure, toonOutlinePass, transformDirection, transformNormal, transformNormalByInverseViewMatrix, transformNormalByViewMatrix, transformNormalToView, transmission, transpose, triNoise3D, triplanarTexture, triplanarTextures, trunc, uint, uintBitsToFloat, uniform, uniformArray, uniformCubeTexture, uniformFlow, uniformGroup, uniformTexture, unpack4xI8, unpack4xU8, unpackHalf2x16, unpackNormal, unpackOctahedralToNormal, unpackRGBToNormal, unpackSnorm2x16, unpackSnorm4x8, unpackUnorm2x16, unpackUnorm4x8, unpremultiplyAlpha, updatePipelineState, userData, uv$1 as uv, uvec2, uvec3, uvec4, varying, varyingProperty, vec2, vec3, vec4, vectorComponents, velocity, velocityViewZ, vertexColor, vertexIndex, vertexStage, vibrance, viewDepth, viewZToLogarithmicDepth, viewZToOrthographicDepth, viewZToPerspectiveDepth, viewZToReversedOrthographicDepth, viewZToReversedPerspectiveDepth, viewport, viewportCoordinate, viewportDepthTexture, viewportLinearDepth, viewportMipTexture, viewportOpaqueMipTexture, viewportSafeUV, viewportSharedTexture, viewportSize, viewportTexture, viewportUV, vogelDiskSample, wgsl, wgslFn, workgroupArray, workgroupBarrier, workgroupId, workingLuminanceCoefficients, workingToColorSpace, xor };

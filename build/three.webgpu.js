@@ -3,9 +3,9 @@
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
  */
-import { Material, LineBasicMaterial, LineDashedMaterial, NoBlending, warnOnce, MeshNormalMaterial, SRGBColorSpace, RenderTarget, CubeTexture, BoxGeometry, BackSide, Mesh, Scene, LinearMipmapLinearFilter, LinearFilter, CubeCamera, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeReflectionMapping, CubeRefractionMapping, warn, AddOperation, MixOperation, MultiplyOperation, MeshBasicMaterial, MeshLambertMaterial, MeshPhongMaterial, MeshStandardMaterial, MeshPhysicalMaterial, MeshToonMaterial, MeshMatcapMaterial, SpriteMaterial, PointsMaterial, Vector2, ShadowMaterial, WebGLCoordinateSystem, Vector3, nthDecal, DynamicDrawUsage, Uint32BufferAttribute, Uint16BufferAttribute, error, ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType, IntType, UnsignedIntType, FloatType, AlphaFormat, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, getByteLength, DoubleSide, Vector4, DepthTexture, ColorManagement, SRGBTransfer, SphereGeometry, Color, Matrix2, Matrix3, Matrix4, NormalBlending, LinearMipmapNearestFilter, NearestMipmapLinearFilter, REVISION, Data3DTexture, Texture, Plane, EventDispatcher, PerspectiveCamera, ArrayCamera, PlaneGeometry, RGBAFormat, FrontSide, CustomBlending, AddEquation, ZeroFactor, CylinderGeometry, Quaternion, WebXRController, toNormalizedProjectionMatrix, toReversedProjectionMatrix, RAD2DEG, FramebufferTexture, Frustum, FrustumArray, getZLayer, LinearSRGBColorSpace, floorPowerOfTwo, NoToneMapping, PCFShadowMap, PCFSoftShadowMap, RenderObjectRefreshType, VSMShadowMap, yieldToMain, NoColorSpace, createCanvasElement, DataTexture, RGBAIntegerFormat, MaxEquation, MinEquation, ReverseSubtractEquation, SubtractEquation, OneMinusConstantAlphaFactor, ConstantAlphaFactor, OneMinusConstantColorFactor, ConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, DstAlphaFactor, DstColorFactor, SrcAlphaSaturateFactor, SrcAlphaFactor, SrcColorFactor, OneFactor, CullFaceNone, CullFaceBack, CullFaceFront, MaterialBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, LessEqualDepth, LessDepth, AlwaysDepth, NeverDepth, ReversedDepthFuncs, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NearestMipmapNearestFilter, NearestFilter, NotEqualCompare, GreaterCompare, GreaterEqualCompare, EqualCompare, LessEqualCompare, LessCompare, AlwaysCompare, NeverCompare, LinearTransfer, Compatibility, isTypedArray, NotEqualStencilFunc, GreaterStencilFunc, GreaterEqualStencilFunc, EqualStencilFunc, LessEqualStencilFunc, LessStencilFunc, AlwaysStencilFunc, NeverStencilFunc, DecrementWrapStencilOp, IncrementWrapStencilOp, DecrementStencilOp, IncrementStencilOp, InvertStencilOp, ReplaceStencilOp, ZeroStencilOp, KeepStencilOp, WebGPUCoordinateSystem, SpotLight, PointLight, DirectionalLight, RectAreaLight, AmbientLight, HemisphereLight, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, AgXToneMapping, NeutralToneMapping, Group, Loader, FileLoader, MaterialLoader, ObjectLoader } from './three.core.js';
+import { Material, LineBasicMaterial, LineDashedMaterial, NoBlending, warnOnce, MeshNormalMaterial, SRGBColorSpace, RenderTarget, CubeTexture, BoxGeometry, BackSide, Mesh, Scene, LinearMipmapLinearFilter, LinearFilter, CubeCamera, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeReflectionMapping, CubeRefractionMapping, warn, AddOperation, MixOperation, MultiplyOperation, MeshBasicMaterial, MeshLambertMaterial, MeshPhongMaterial, MeshStandardMaterial, MeshPhysicalMaterial, MeshToonMaterial, MeshMatcapMaterial, SpriteMaterial, PointsMaterial, Vector2, ShadowMaterial, WebGLCoordinateSystem, Vector3, DataTexture, RGBAFormat, FloatType, Matrix3, hasCallback, nthDecal, DynamicDrawUsage, Uint32BufferAttribute, Uint16BufferAttribute, error, ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType, IntType, UnsignedIntType, AlphaFormat, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, getByteLength, NormalBlending, LessEqualDepth, LessDepth, DoubleSide, Vector4, DepthTexture, ColorManagement, SRGBTransfer, SphereGeometry, Color, Matrix2, Matrix4, LinearMipmapNearestFilter, NearestMipmapLinearFilter, REVISION, Data3DTexture, Texture, Plane, EventDispatcher, PerspectiveCamera, ArrayCamera, PlaneGeometry, FrontSide, CustomBlending, AddEquation, ZeroFactor, CylinderGeometry, Quaternion, WebXRController, toNormalizedProjectionMatrix, toReversedProjectionMatrix, RAD2DEG, FramebufferTexture, Frustum, FrustumArray, getZLayer, LinearSRGBColorSpace, floorPowerOfTwo, NoToneMapping, PCFShadowMap, PCFSoftShadowMap, RenderObjectRefreshType, VSMShadowMap, yieldToMain, NoColorSpace, createCanvasElement, RGBAIntegerFormat, MaxEquation, MinEquation, ReverseSubtractEquation, SubtractEquation, OneMinusConstantAlphaFactor, ConstantAlphaFactor, OneMinusConstantColorFactor, ConstantColorFactor, OneMinusDstAlphaFactor, OneMinusDstColorFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, DstAlphaFactor, DstColorFactor, SrcAlphaSaturateFactor, SrcAlphaFactor, SrcColorFactor, OneFactor, CullFaceNone, CullFaceBack, CullFaceFront, MaterialBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, AlwaysDepth, NeverDepth, ReversedDepthFuncs, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NearestMipmapNearestFilter, NearestFilter, NotEqualCompare, GreaterCompare, GreaterEqualCompare, EqualCompare, LessEqualCompare, LessCompare, AlwaysCompare, NeverCompare, LinearTransfer, Compatibility, isTypedArray, NotEqualStencilFunc, GreaterStencilFunc, GreaterEqualStencilFunc, EqualStencilFunc, LessEqualStencilFunc, LessStencilFunc, AlwaysStencilFunc, NeverStencilFunc, DecrementWrapStencilOp, IncrementWrapStencilOp, DecrementStencilOp, IncrementStencilOp, InvertStencilOp, ReplaceStencilOp, ZeroStencilOp, KeepStencilOp, WebGPUCoordinateSystem, SpotLight, PointLight, DirectionalLight, RectAreaLight, AmbientLight, HemisphereLight, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, AgXToneMapping, NeutralToneMapping, Group, Loader, FileLoader, MaterialLoader, ObjectLoader } from './three.core.js';
 export { AdditiveAnimationBlendMode, AnimationAction, AnimationClip, AnimationLoader, AnimationMixer, AnimationObjectGroup, AnimationUtils, ArcCurve, ArrowHelper, AttachedBindMode, Audio, AudioAnalyser, AudioContext, AudioListener, AudioLoader, AxesHelper, BasicDepthPacking, BasicShadowMap, BatchedMesh, BezierInterpolant, Bone, BooleanKeyframeTrack, Box2, Box3, Box3Helper, BoxHelper, BufferAttribute, BufferGeometry, BufferGeometryLoader, Cache, Camera, CameraHelper, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CircleGeometry, Clock, ColorKeyframeTrack, CompressedArrayTexture, CompressedCubeTexture, CompressedTexture, CompressedTextureLoader, ConeGeometry, Controls, CubeDepthTexture, CubeTextureLoader, CubicBezierCurve, CubicBezierCurve3, CubicInterpolant, CullFaceFrontBack, Curve, CurvePath, CustomToneMapping, Cylindrical, DataArrayTexture, DataTextureLoader, DataUtils, Decal, DefaultLoadingManager, DetachedBindMode, DirectionalLightHelper, DiscreteInterpolant, DodecahedronGeometry, DynamicCopyUsage, DynamicReadUsage, EdgesGeometry, EllipseCurve, Euler, ExternalTexture, ExtrudeGeometry, Float16BufferAttribute, Float32BufferAttribute, Fog, FogExp2, GLBufferAttribute, GLSL1, GLSL3, GridHelper, HTMLTexture, HemisphereLightHelper, IcosahedronGeometry, ImageBitmapLoader, ImageLoader, ImageUtils, InstancedBufferAttribute, InstancedBufferGeometry, InstancedInterleavedBuffer, InstancedMesh, Int16BufferAttribute, Int32BufferAttribute, Int8BufferAttribute, InterleavedBuffer, InterleavedBufferAttribute, Interpolant, InterpolateBezier, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolationSamplingMode, InterpolationSamplingType, KeyframeTrack, LOD, LatheGeometry, Layers, Light, LightProbe, LightShadow, Line, Line3, LineCurve, LineCurve3, LineLoop, LineSegments, LinearInterpolant, LinearMipMapLinearFilter, LinearMipMapNearestFilter, LoaderUtils, LoadingManager, LoopOnce, LoopPingPong, LoopRepeat, MOUSE, MathUtils, MeshDepthMaterial, MeshDistanceMaterial, NearestMipMapLinearFilter, NearestMipMapNearestFilter, NoNormalPacking, NormalAnimationBlendMode, NormalGAPacking, NormalRGPacking, NumberKeyframeTrack, Object3D, ObjectSpaceNormalMap, OctahedronGeometry, OrthographicCamera, Path, PlaneHelper, PointLightHelper, Points, PolarGridHelper, PolyhedronGeometry, PositionalAudio, PropertyBinding, PropertyMixer, QuadraticBezierCurve, QuadraticBezierCurve3, QuaternionKeyframeTrack, QuaternionLinearInterpolant, RGBADepthPacking, RGBDepthPacking, RGDepthPacking, RawShaderMaterial, Ray, Raycaster, RenderTarget3D, RingGeometry, ShaderMaterial, Shape, ShapeGeometry, ShapePath, ShapeUtils, Skeleton, SkeletonHelper, SkinnedMesh, Source, Sphere, Spherical, SphericalHarmonics3, SplineCurve, SpotLightHelper, Sprite, StaticCopyUsage, StaticDrawUsage, StaticReadUsage, StereoCamera, StreamCopyUsage, StreamDrawUsage, StreamReadUsage, StringKeyframeTrack, TOUCH, TangentSpaceNormalMap, TetrahedronGeometry, TextureLoader, TextureSource, TextureUtils, Timer, TimestampQuery, TorusGeometry, TorusKnotGeometry, Triangle, TriangleFanDrawMode, TriangleStripDrawMode, TrianglesDrawMode, TubeGeometry, UVMapping, Uint8BufferAttribute, Uint8ClampedBufferAttribute, Uniform, UniformsGroup, VectorKeyframeTrack, VideoFrameTexture, VideoTexture, WebGL3DRenderTarget, WebGLArrayRenderTarget, WebGLRenderTarget, WireframeGeometry, WrapAroundEnding, ZeroCurvatureEnding, ZeroSlopeEnding, assertNoFights, getConsoleFunction, log, setConsoleFunction } from './three.core.js';
-import { NodeMaterial, float, materialLineDashOffset, materialLineScale, materialLineDashSize, materialLineGapSize, dashSize, gapSize, varying, attribute, varyingProperty, Fn, cameraProjectionMatrix, vec2, vec4, modelViewMatrix, viewport, If, positionGeometry, mix, vec3, materialLineWidth, screenDPR, uv, smoothstep, diffuseColor, viewportOpaqueMipTexture, cameraProjectionMatrixInverse, modelWorldMatrixInverse, cameraWorldMatrix, positionLocal, positionPrevious, materialOpacity, colorSpaceToWorking, packNormalToRGB, normalView, equirectUV, positionWorldDirection, texture, Node, cubeTexture, NodeUpdateType, nodeProxy, LightingNode, materialEnvRotation, materialSpecularStrength, materialReflectivity, negateOnBackSide, normalViewGeometry, materialLightMap, BRDF_Lambert, positionViewDirection, F_Schlick, specularColor, shininess, materialShininess, materialSpecular, iridescenceThickness, iridescenceIOR, metalness, Schlick_to_F0, cameraPosition, positionWorld, normalWorld, roughness, diffuseContribution, specularColorBlended, specularF90, modelWorldMatrix, cameraViewMatrix, ior, thickness, attenuationColor, attenuationDistance, dispersion, transmission, DFGLUT, EON_DirectionalAlbedo, diffuseRoughness, iridescence, EnvironmentBRDF_MultiScattering, BRDF_Sheen, sheenRoughness, sheen, clearcoatNormalView, BRDF_GGX, clearcoatRoughness, retroreflectivity, BRDF_EON, positionView, LTC_Uv, mat3, LTC_Evaluate, bentNormalView, EnvironmentBRDF, clearcoat, pow4, Loop, length, refract, normalize, div, cameraViewport, screenSize, log2, textureBicubicLevel, log, exp, viewportMipTexture, clamp, pmremTexture, isolate, materialEnvIntensity, materialMetalness, materialRoughness, getRoughness, materialIOR, materialSpecularColor, materialSpecularIntensity, min, pow2, materialDiffuseRoughness, materialClearcoat, materialClearcoatRoughness, materialSheen, materialSheenRoughness, materialRetroreflectivity, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialAnisotropy, anisotropy, alphaT, anisotropyT, TBNViewMatrix, anisotropyB, materialTransmission, materialThickness, materialAttenuationDistance, materialAttenuationColor, materialDispersion, materialClearcoatNormal, subBuild, materialReference, matcapUV, reference$1 as reference, materialRotation, rotate, materialPointSize, viewportSize, uniform, renderGroup, property, max, depthToViewZ, cameraNear, cameraFar, Discard, int, Break, LTC_Evaluate_Volume, BasicPointShadowFilter, BasicShadowFilter, VSMShadowFilter, hashString, hasZLayerShift, hashArray, ChainMap, Color4, backgroundIntensity, backgroundBlurriness, backgroundRotation, normalWorldGeometry, abs, select, textureSize, floor, nodeObject, stack, getTextureType, shaderStages, mergeContext, getTypeFromLength, setCurrentStack, FunctionNode, ParameterNode, isArrayAsParameter, defaultBuildStages, getCurrentStack, texture3D, AnalyticLightNode, lightTargetDirection, lightPosition, lightProjectionUV, getDistanceAttenuation, remap, atan, lightShadowMatrix, sub, acos, saturate, lightViewPosition, StackTrace, textureMatrix, screenUV, reference as reference$1, fog, densityFogFactor, rangeFogFactor, builtin, LightsNode, context, renderOutput, cross, sqrt, inverseSqrt, dot, ggxConvolution, uint, ggxIntegration, sphericalGaussianBlur, InspectorBase, highpModelViewMatrix, highpModelNormalViewMatrix, QuadMesh, CodeNode, TextureNode, vectorComponents, NodeAccess, VarNode, ExpressionNode, PointLightNode, linearToneMapping, reinhardToneMapping, cineonToneMapping, acesFilmicToneMapping, agxToneMapping, neutralToneMapping, output, StorageBufferAttribute } from './three.nodes.js';
+import { NodeMaterial, float, materialLineDashOffset, materialLineScale, materialLineDashSize, materialLineGapSize, dashSize, gapSize, varying, attribute, varyingProperty, Fn, cameraProjectionMatrix, vec2, vec4, modelViewMatrix, viewport, If, positionGeometry, mix, vec3, materialLineWidth, screenDPR, uv, smoothstep, diffuseColor, viewportOpaqueMipTexture, cameraProjectionMatrixInverse, modelWorldMatrixInverse, cameraWorldMatrix, positionLocal, positionPrevious, materialOpacity, colorSpaceToWorking, packNormalToRGB, normalView, equirectUV, positionWorldDirection, texture, Node, cubeTexture, NodeUpdateType, nodeProxy, LightingNode, materialEnvRotation, materialSpecularStrength, materialReflectivity, negateOnBackSide, normalViewGeometry, materialLightMap, BRDF_Lambert, positionViewDirection, F_Schlick, specularColor, shininess, materialShininess, materialSpecular, iridescenceThickness, iridescenceIOR, metalness, Schlick_to_F0, cameraPosition, positionWorld, normalWorld, roughness, diffuseContribution, specularColorBlended, specularF90, modelWorldMatrix, cameraViewMatrix, ior, thickness, attenuationColor, attenuationDistance, dispersion, transmission, DFGLUT, EON_DirectionalAlbedo, diffuseRoughness, iridescence, EnvironmentBRDF_MultiScattering, BRDF_Sheen, sheenRoughness, sheen, clearcoatNormalView, BRDF_GGX, clearcoatRoughness, retroreflectivity, BRDF_EON, positionView, LTC_Uv, mat3, LTC_Evaluate, bentNormalView, EnvironmentBRDF, clearcoat, pow4, Loop, length, refract, normalize, div, cameraViewport, screenSize, log2, textureBicubicLevel, log, exp, viewportMipTexture, clamp, pmremTexture, renderGroup, isolate, materialEnvIntensity, materialMetalness, materialRoughness, getRoughness, materialIOR, materialSpecularColor, materialSpecularIntensity, min, pow2, materialDiffuseRoughness, materialClearcoat, materialClearcoatRoughness, materialSheen, materialSheenRoughness, materialRetroreflectivity, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialAnisotropy, anisotropy, alphaT, anisotropyT, TBNViewMatrix, anisotropyB, materialTransmission, materialThickness, materialAttenuationDistance, materialAttenuationColor, materialDispersion, materialClearcoatNormal, subBuild, materialReference, matcapUV, reference$1 as reference, materialRotation, rotate, materialPointSize, viewportSize, uniform, property, max, depthToViewZ, cameraNear, cameraFar, Discard, int, Break, LTC_Evaluate_Volume, BasicPointShadowFilter, BasicShadowFilter, VSMShadowFilter, OBJECTS_PER_LINE, TEXELS_PER_OBJECT, getZLayerShift, hashString, hasZLayerShift, hashArray, ChainMap, Color4, backgroundIntensity, backgroundBlurriness, backgroundRotation, normalWorldGeometry, abs, select, textureSize, floor, nodeObject, stack, getTextureType, shaderStages, mergeContext, getTypeFromLength, setCurrentStack, FunctionNode, ParameterNode, isArrayAsParameter, defaultBuildStages, getCurrentStack, texture3D, AnalyticLightNode, lightTargetDirection, lightPosition, lightProjectionUV, getDistanceAttenuation, remap, atan, lightShadowMatrix, sub, acos, saturate, lightViewPosition, StackTrace, hasNodeProperty, textureMatrix, screenUV, reference as reference$1, fog, densityFogFactor, rangeFogFactor, builtin, LightsNode, context, renderOutput, cross, sqrt, inverseSqrt, dot, ggxConvolution, uint, ggxIntegration, sphericalGaussianBlur, InspectorBase, ObjectTableNode, highpModelViewMatrix, highpModelNormalViewMatrix, QuadMesh, CodeNode, TextureNode, vectorComponents, NodeAccess, VarNode, ExpressionNode, updatePipelineState, PointLightNode, linearToneMapping, reinhardToneMapping, cineonToneMapping, acesFilmicToneMapping, agxToneMapping, neutralToneMapping, output, StorageBufferAttribute } from './three.nodes.js';
 export { AONode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BarrierNode, BitcastNode, BitcountNode, BlendMode, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ClippingNode, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, ConstNode, ContextNode, ConvertNode, CubeTextureNode, DebugNode, DeferredNode, EventNode, FlipNode, FrontFacingNode, FunctionCallNode, FunctionOverloadingNode, IndexNode, InputNode, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LightingContextNode, LoopNode, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, NodeError, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUtils, NormalMapNode, Object3DNode, OperatorNode, OutputStructNode, OverrideContextNode, PMREMNode, PackFloatNode, Packed4x8IntegerNode, PassNode, PointShadowNode, PointUVNode, PropertyNode, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, RotateNode, SampleNode, SetNode, ShadowBaseNode, ShadowNode, SplitNode, StackNode, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Three_Nodes as TSL, Texture3DNode, TextureSizeNode, ToneMappingNode, ToonOutlinePassNode, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, defaultShaderStages } from './three.nodes.js';
 
 /**
@@ -3222,6 +3222,10 @@ class EnvironmentNode extends LightingNode {
 
 				pmremNode = pmremTexture( this._getEnvTexture( builder ) );
 
+				// all objects without an own environment use the same texture
+				if ( envNode.isTextureNode ) pmremNode.setGroup( renderGroup );
+
+
 				cache.set( envNode, pmremNode );
 
 			}
@@ -3270,6 +3274,18 @@ class EnvironmentNode extends LightingNode {
 			clearcoatRadiance.addAssign( isolateClearcoatRadiance );
 
 		}
+
+	}
+
+	/**
+	 * The PMREM only depends on the material if the environment does.
+	 *
+	 * @param {NodeFrame} frame - The current node frame.
+	 * @return {(Material|EnvironmentNode)} The object the update belongs to.
+	 */
+	updateReference( frame ) {
+
+		return this.envNode.isMaterialReferenceNode ? frame.material : this;
 
 	}
 
@@ -5569,6 +5585,422 @@ class Animation {
 
 }
 
+const FLOATS_PER_OBJECT = TEXELS_PER_OBJECT * 4;
+
+// shortcut: more objects per render than a texture of 2048 lines can hold (the smallest limit of WebGL 2) are drawn
+// one by one, split them into several textures if a scene needs more
+const MAX_OBJECTS = OBJECTS_PER_LINE * 2048;
+
+// The properties of an object that need a shader, a pipeline or a pass of their own.
+const RECEIVE_SHADOW = 1;
+const SHIFTED = 2;
+const MIRRORED = 4;
+const CAST_SHADOW = 8;
+const PLAIN = 16;
+
+const _normalMatrix = /*@__PURE__*/ new Matrix3();
+
+/**
+ * Whether the object table holds everything in which an object differs from other objects with the same
+ * geometry and material.
+ *
+ * @private
+ * @param {Object} renderItem - The render item.
+ * @return {boolean} Whether the object can be drawn with the object table or not.
+ */
+function isPlainMesh( { object, geometry, clippingContext } ) {
+
+	const { morphAttributes } = geometry;
+
+	return object.isMesh === true && object.count === 1 && object.geometry === geometry &&
+		object.isSkinnedMesh !== true && object.isInstancedMesh !== true && object.isBatchedMesh !== true &&
+		object.static !== true && object.occlusionTest !== true && hasCallback( object ) === false &&
+		( object.children.length === 0 || nthDecal( object, 0 ) === null ) &&
+		geometry.isInstancedBufferGeometry !== true && geometry.indirect === null &&
+		morphAttributes.position === undefined && morphAttributes.normal === undefined && morphAttributes.color === undefined &&
+		clippingContext !== null && clippingContext.unionPlanes.length === 0 && clippingContext.intersectionPlanes.length === 0;
+
+}
+
+/**
+ * Holds the values that differ between the plain meshes of a render call: the world matrix, the normal matrix
+ * and the shift of the layer. A draw call only selects its rows, so meshes with the same geometry and
+ * material share their bindings, and neighbors in the render list become the instances of one draw call.
+ *
+ * @private
+ */
+class ObjectTable {
+
+	/**
+	 * Constructs a new object table.
+	 *
+	 * @param {NodeManager} nodes - Renderer component for managing nodes related logic.
+	 */
+	constructor( nodes ) {
+
+		/**
+		 * Renderer component for managing nodes related logic.
+		 *
+		 * @type {NodeManager}
+		 */
+		this.nodes = nodes;
+
+		/**
+		 * The texture with the rows.
+		 *
+		 * @type {?DataTexture}
+		 * @default null
+		 */
+		this.texture = null;
+
+		/**
+		 * The world matrices of the rows in the precision of the objects.
+		 *
+		 * @type {Float64Array}
+		 */
+		this.matrices = new Float64Array( 0 );
+
+		/**
+		 * The kinds of the objects. Only objects of the same kind share a render object.
+		 *
+		 * @type {Uint8Array}
+		 */
+		this.kinds = new Uint8Array( 0 );
+
+		/**
+		 * The number of used rows.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.count = 0;
+
+		/**
+		 * Whether the current render call uses the table or not.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.enabled = false;
+
+		/**
+		 * The version of the rows. Several render calls can use the same rows, so each render object
+		 * compares it with the version of its last refresh.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.version = 0;
+
+		/**
+		 * The first row that changed with the last write.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.firstChangedRow = 0;
+
+		/**
+		 * The last row that changed with the last write.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.lastChangedRow = 0;
+
+		/**
+		 * Whether custom code could change the objects after the rows were written or not.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.stale = false;
+
+		/**
+		 * The ID of the part of the render call in which no custom code runs. A callback can change materials,
+		 * so they are checked again in each epoch, and draw calls of different epochs can't share changed bindings.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.epoch = 0;
+
+		/**
+		 * The render lists of the current render call.
+		 *
+		 * @type {Array<Array<Object>>}
+		 */
+		this.lists = [];
+
+		/**
+		 * The part of a render list that is drawn next, `null` for objects without the table.
+		 *
+		 * @type {?{list: Array<Object>, start: number, count: number, row: number, kind: number, epoch: number}}
+		 * @default null
+		 */
+		this.run = null;
+
+	}
+
+	/**
+	 * Writes the rows of all objects of a render call.
+	 *
+	 * @param {RenderList} renderList - The sorted render list.
+	 * @param {number} [epoch=0] - The ID of the first epoch.
+	 * @return {boolean} Whether the texture has to be uploaded or not.
+	 */
+	begin( renderList, epoch = 0 ) {
+
+		const lists = this.lists = [ renderList.opaque, renderList.transparentDoublePass, renderList.transparent ];
+
+		this.count = lists[ 0 ].length + lists[ 1 ].length + lists[ 2 ].length;
+		this.enabled = this.count > 0 && this.count <= MAX_OBJECTS;
+		this.stale = false;
+		this.epoch = epoch;
+		this.run = null;
+
+		if ( this.enabled === false ) return false;
+
+		this._ensureSize( this.count );
+
+		let row = 0;
+		let changed = false;
+
+		for ( const list of lists ) {
+
+			for ( let i = 0, l = list.length; i < l; i ++, row ++ ) {
+
+				if ( this._writeRow( row, list[ i ] ) === true ) {
+
+					if ( changed === false ) this.firstChangedRow = row;
+					this.lastChangedRow = row;
+					changed = true;
+
+				}
+
+			}
+
+		}
+
+		if ( changed === true ) this.version ++;
+
+		return changed;
+
+	}
+
+	/**
+	 * Returns the part of the texture that has to be uploaded after a write: the lines with changed rows,
+	 * without the unused texels of a single line.
+	 *
+	 * @return {{image: Object, width: number, height: number, y: number}} The options for the texture update.
+	 */
+	getUpdate() {
+
+		const { image } = this.texture;
+		const y = Math.floor( this.firstChangedRow / OBJECTS_PER_LINE );
+		const width = Math.min( image.width, this.count * TEXELS_PER_OBJECT );
+		const height = Math.floor( this.lastChangedRow / OBJECTS_PER_LINE ) - y + 1;
+
+		return { image: { data: image.data.subarray( y * image.width * 4 ), width, height }, width, height, y };
+
+	}
+
+	/**
+	 * Returns the row of the first object of a render list.
+	 *
+	 * @param {Array<Object>} list - One of the lists of the current render call.
+	 * @return {number} The row.
+	 */
+	getFirstRow( list ) {
+
+		const { lists } = this;
+
+		return list === lists[ 0 ] ? 0 : lists[ 0 ].length + ( list === lists[ 1 ] ? 0 : lists[ 1 ].length );
+
+	}
+
+	/**
+	 * Returns the number of objects that can be drawn with the given one: its neighbors with the same geometry,
+	 * material and kind.
+	 *
+	 * @param {Array<Object>} list - The render list.
+	 * @param {number} start - The index of the first object.
+	 * @param {number} row - The row of the first object.
+	 * @return {number} The number of objects.
+	 */
+	getRunLength( list, start, row ) {
+
+		const { geometry, material, group, clippingContext } = list[ start ];
+		const { kinds } = this;
+		const kind = kinds[ row ];
+
+		let end = start + 1;
+
+		for ( ; end < list.length; end ++ ) {
+
+			const item = list[ end ];
+
+			if ( item.geometry !== geometry || item.material !== material || item.group !== group || item.clippingContext !== clippingContext ||
+				kinds[ row + end - start ] !== kind ) break;
+
+		}
+
+		return end - start;
+
+	}
+
+	/**
+	 * Writes the rows of the current run again if custom code could change its objects.
+	 *
+	 * @return {{changed: boolean, valid: boolean}} Whether a row changed, and whether all objects are still of the same kind.
+	 */
+	updateRun() {
+
+		const { list, start, count, row, kind } = this.run;
+
+		let changed = false;
+		let valid = true;
+
+		for ( let i = 0; i < count; i ++ ) {
+
+			if ( this._writeRow( row + i, list[ start + i ] ) === true ) {
+
+				if ( changed === false ) this.firstChangedRow = row + i;
+				this.lastChangedRow = row + i;
+				changed = true;
+
+			}
+
+			if ( this.kinds[ row + i ] !== kind ) valid = false;
+
+		}
+
+		if ( changed === true ) this.version ++;
+
+		return { changed, valid };
+
+	}
+
+	/**
+	 * Frees internal resources.
+	 */
+	dispose() {
+
+		if ( this.texture !== null ) this.texture.dispose();
+
+	}
+
+	/**
+	 * Makes room for the given number of rows.
+	 *
+	 * @private
+	 * @param {number} count - The number of rows.
+	 */
+	_ensureSize( count ) {
+
+		if ( count <= this.kinds.length ) return;
+
+		let lines = 1;
+		while ( lines * OBJECTS_PER_LINE < count ) lines *= 2;
+
+		const rows = lines * OBJECTS_PER_LINE;
+
+		this.dispose();
+
+		this.texture = new DataTexture( new Float32Array( rows * FLOATS_PER_OBJECT ), OBJECTS_PER_LINE * TEXELS_PER_OBJECT, lines, RGBAFormat, FloatType );
+		this.texture.name = 'ObjectTable';
+		this.texture.needsUpdate = true;
+
+		this.matrices = new Float64Array( rows * 16 );
+		this.kinds = new Uint8Array( rows );
+
+	}
+
+	/**
+	 * Writes the row of an object.
+	 *
+	 * @private
+	 * @param {number} row - The row.
+	 * @param {Object} renderItem - The render item of the object.
+	 * @return {boolean} Whether the row changed or not.
+	 */
+	_writeRow( row, renderItem ) {
+
+		const { matrices, kinds } = this;
+
+		// the shader of a material with nodes can depend on the object
+		if ( isPlainMesh( renderItem ) === false || this.nodes.hasNodes( renderItem.material ) === true ) {
+
+			kinds[ row ] &= MIRRORED;
+
+			return false;
+
+		}
+
+		const { object } = renderItem;
+		const { data } = this.texture.image;
+		const elements = object.matrixWorld.elements;
+		const matrixOffset = row * 16;
+		const offset = row * FLOATS_PER_OBJECT;
+
+		let kind = PLAIN | ( kinds[ row ] & MIRRORED );
+		let changed = false;
+
+		for ( let i = 0; i < 16; i ++ ) {
+
+			if ( matrices[ matrixOffset + i ] !== elements[ i ] ) {
+
+				changed = true;
+				break;
+
+			}
+
+		}
+
+		if ( changed === true ) {
+
+			for ( let i = 0; i < 16; i ++ ) matrices[ matrixOffset + i ] = data[ offset + i ] = elements[ i ];
+
+			const normal = _normalMatrix.getNormalMatrix( object.matrixWorld ).elements;
+
+			for ( let i = 0, j = offset + 16; i < 9; i += 3, j += 4 ) {
+
+				data[ j ] = normal[ i ];
+				data[ j + 1 ] = normal[ i + 1 ];
+				data[ j + 2 ] = normal[ i + 2 ];
+
+			}
+
+			kind = object.matrixWorld.determinantAffine() < 0 ? PLAIN | MIRRORED : PLAIN;
+
+		}
+
+		if ( object.receiveShadow ) kind |= RECEIVE_SHADOW;
+		if ( object.castShadow === true ) kind |= CAST_SHADOW;
+
+		if ( object._effectiveZLayer !== 0 && object._effectiveZLayer !== null ) {
+
+			const shift = Math.fround( getZLayerShift( object ) );
+
+			if ( data[ offset + 19 ] !== shift ) {
+
+				data[ offset + 19 ] = shift;
+				changed = true;
+
+			}
+
+			kind |= SHIFTED;
+
+		}
+
+		kinds[ row ] = kind;
+
+		return changed;
+
+	}
+
+}
+
 let _id$a = 0;
 const _protoKeysCache = new WeakMap();
 const _cacheKeyValues$1 = [ 0, 0, 0, 0, 0, 0 ];
@@ -5663,8 +6095,9 @@ class RenderObject {
 	 * @param {LightsNode} lightsNode - The lights node.
 	 * @param {RenderContext} renderContext - The render context.
 	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {?number} [kind=null] - The kind of the objects if several objects share the render object with the object table.
 	 */
-	constructor( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext ) {
+	constructor( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, kind = null ) {
 
 		this.id = _id$a ++;
 
@@ -5843,6 +6276,23 @@ class RenderObject {
 		this.clippingContextCacheKey = clippingContext !== null ? clippingContext.cacheKey : '';
 
 		/**
+		 * The kind of the objects that share this render object with the object table, `null` if it belongs
+		 * to a single object. `object` is one of the objects then.
+		 *
+		 * @type {?number}
+		 * @default null
+		 */
+		this.kind = kind;
+
+		/**
+		 * The ID of the pass in which the render object is shared.
+		 *
+		 * @type {?string}
+		 * @default null
+		 */
+		this.passId = null;
+
+		/**
 		 * The initial node cache key.
 		 *
 		 * @type {number}
@@ -5891,6 +6341,14 @@ class RenderObject {
 		this._monitor = null;
 
 		/**
+		 * The values the node material observer has seen at the last refresh.
+		 *
+		 * @type {?Object}
+		 * @default null
+		 */
+		this.monitorData = null;
+
+		/**
 		 * The object's original material when this render object is drawn with an
 		 * override material.
 		 *
@@ -5908,12 +6366,76 @@ class RenderObject {
 		this.sourceMaterialVersion = this._sourceMaterial !== null ? this._sourceMaterial.version : 0;
 
 		/**
+		 * The rows of the object table that are drawn. Only relevant if the render object is shared.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.firstInstance = 0;
+
+		/**
+		 * The number of objects that are drawn. Only relevant if the render object is shared.
+		 *
+		 * @type {number}
+		 * @default 1
+		 */
+		this.instanceCount = 1;
+
+		/**
+		 * The render call in which the shared render object was updated.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.renderId = -1;
+
+		/**
+		 * The version of the object table at the last refresh of the shared render object.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.tableVersion = -1;
+
+		/**
+		 * The epoch of the object table in which the shared render object was used, see {@link ObjectTable#epoch}.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.epoch = -1;
+
+		/**
+		 * The index of the copy that is used in the epoch.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.copy = 0;
+
+		/**
+		 * Whether the objects of one draw call can share this render object or not.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.isShareable = false;
+
+		/**
 		 * An event listener which is defined by `RenderObjects`. It performs
 		 * clean up tasks when `dispose()` on this render object.
 		 *
 		 * @method
 		 */
 		this.onDispose = null;
+
+		/**
+		 * An event listener which is defined by `RenderObjects`. It is executed when the
+		 * geometry of a shared render object is disposed.
+		 *
+		 * @method
+		 */
+		this.onRelease = null;
 
 		/**
 		 * This flag can be used for type testing.
@@ -5943,6 +6465,14 @@ class RenderObject {
 		 * @method
 		 */
 		this.onGeometryDispose = () => {
+
+			if ( this.kind !== null ) {
+
+				this.onRelease();
+				this.kind = null; // render items don't use it anymore
+				return;
+
+			}
 
 			this._geometries.deleteNodeAttributes( this );
 			this._geometries.deleteVertexState( this );
@@ -5979,7 +6509,7 @@ class RenderObject {
 
 		};
 
-		this.object.addEventListener( 'dispose', this.onObjectDispose );
+		if ( this.kind === null ) this.object.addEventListener( 'dispose', this.onObjectDispose );
 		this.material.addEventListener( 'dispose', this.onMaterialDispose );
 		this.geometry.addEventListener( 'dispose', this.onGeometryDispose );
 
@@ -6125,13 +6655,15 @@ class RenderObject {
 	 */
 	getChainArray() {
 
+		const key = this.kind !== null ? this.geometry : this.object;
+
 		if ( this._sourceMaterial !== null ) {
 
-			return [ this.object, this.material, this.context, this.lightsNode, this._sourceMaterial ];
+			return [ key, this.material, this.context, this.lightsNode, this._sourceMaterial ];
 
 		}
 
-		return [ this.object, this.material, this.context, this.lightsNode ];
+		return [ key, this.material, this.context, this.lightsNode ];
 
 	}
 
@@ -6268,6 +6800,13 @@ class RenderObject {
 		}
 
 		if ( instanceCount === 0 ) return null;
+
+		if ( this.kind !== null ) {
+
+			instanceCount = this.instanceCount;
+			drawParams.firstInstance = this.firstInstance;
+
+		}
 
 		drawParams.instanceCount = instanceCount;
 
@@ -6624,13 +7163,36 @@ class RenderObject {
 	}
 
 	/**
-	 * Returns the render object's cache key.
+	 * Returns the render object's cache key. The shader that reads the object table has the negative key of the
+	 * shader for a single object.
 	 *
 	 * @return {number} The cache key.
 	 */
 	getCacheKey() {
 
-		return this.getMaterialCacheKey() + this.getDynamicCacheKey();
+		const cacheKey = this.getMaterialCacheKey() + this.getDynamicCacheKey();
+
+		return this.kind !== null ? - cacheKey : cacheKey;
+
+	}
+
+	/**
+	 * Drops everything that only a draw call needs, so that a removed model does not stay in memory. What is
+	 * left are the shader and the pipeline, see `RenderObjects`.
+	 */
+	release() {
+
+		this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+
+		this.object = null;
+		this.geometry = null;
+		this.scene = null;
+		this.camera = null;
+		this.drawRange = null;
+		this.group = null;
+		this.attributes = null;
+		this.vertexBuffers = null;
+		this.monitorData = null;
 
 	}
 
@@ -6639,9 +7201,14 @@ class RenderObject {
 	 */
 	dispose() {
 
-		this.object.removeEventListener( 'dispose', this.onObjectDispose );
+		if ( this.geometry !== null ) {
+
+			this.object.removeEventListener( 'dispose', this.onObjectDispose );
+			this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+
+		}
+
 		this.material.removeEventListener( 'dispose', this.onMaterialDispose );
-		this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
 
 		this.lightsNode.removeEventListener( 'dispose', this.onLightsNodeDispose );
 
@@ -6653,12 +7220,32 @@ class RenderObject {
 
 		this.onDispose();
 
+		// render items don't use it anymore
+		this.kind = null;
+
 	}
 
 }
 
 const _chainKeys$3 = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
+const _rejectedKeys = [ null, null, null, null ];
+
+/**
+ * Whether objects with the given attribute need their own render objects. An instanced attribute would be read with
+ * the row of the object table, and a dynamic one is uploaded whenever an object changes, see `Attributes.update()`.
+ *
+ * @private
+ * @param {BufferAttribute|InterleavedBufferAttribute} attribute - The attribute.
+ * @return {boolean} Whether the objects can't share a render object or not.
+ */
+function isUnshareable( attribute ) {
+
+	const buffer = attribute.isInterleavedBufferAttribute === true ? attribute.data : attribute;
+
+	return buffer.isInstancedBufferAttribute === true || buffer.isInstancedInterleavedBuffer === true || buffer.usage === DynamicDrawUsage;
+
+}
 
 /**
  * This module manages the render objects of the renderer.
@@ -6738,6 +7325,40 @@ class RenderObjects {
 		 */
 		this._renderObjects = new Set();
 
+		/**
+		 * The shared render objects that were disposed, or whose geometry was disposed, during a render call.
+		 * A draw call of an unfinished pass can still use their bindings.
+		 *
+		 * @private
+		 * @type {Set<RenderObject>}
+		 */
+		this._unfinishedObjects = new Set();
+
+		/**
+		 * The materials whose objects are drawn one by one, because their shader reads more of an object than the object
+		 * table holds. There is a chain map for each kind of objects. Its keys (the render context, the lights node, the
+		 * material of the pass and the one of the object) and its values (the state of the lights, the environment, the
+		 * fog and the material) are everything this depends on. Only a custom node could make it depend on the geometry.
+		 *
+		 * @private
+		 * @type {Array<ChainMap>}
+		 */
+		this._rejectedMaterials = [];
+
+	}
+
+	/**
+	 * Must be called when the outermost render call is finished. Frees the shared render objects that were
+	 * disposed in the meantime.
+	 */
+	finishRender() {
+
+		if ( this._unfinishedObjects.size === 0 ) return;
+
+		for ( const renderObject of this._unfinishedObjects ) this._free( renderObject );
+
+		this._unfinishedObjects.clear();
+
 	}
 
 	/**
@@ -6751,20 +7372,20 @@ class RenderObjects {
 	 * @param {RenderContext} renderContext - The render context.
 	 * @param {ClippingContext} clippingContext - The clipping context.
 	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {?number} [kind=null] - The kind of the object if the render object is shared with the object table.
 	 * @return {RenderObject} The render object.
 	 */
-	get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) {
+	get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind = null ) {
 
 		const chainMap = this.getChainMap( passId );
 
 		const sourceMaterial = this.renderer._currentSourceMaterial;
-		const sourceMaterialVersion = sourceMaterial !== null ? sourceMaterial.version : 0;
 
 		// set chain keys
 
 		const chainKeys = sourceMaterial !== null ? _overrideChainKeys : _chainKeys$3;
 
-		chainKeys[ 0 ] = object;
+		chainKeys[ 0 ] = kind !== null ? object.geometry : object;
 		chainKeys[ 1 ] = material;
 		chainKeys[ 2 ] = renderContext;
 		chainKeys[ 3 ] = lightsNode;
@@ -6777,54 +7398,13 @@ class RenderObjects {
 
 		if ( renderObject === undefined ) {
 
-			renderObject = this.createRenderObject( this.nodes, this.geometries, this.renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
+			renderObject = this.createRenderObject( this.nodes, this.geometries, this.renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
 
 			chainMap.set( chainKeys, renderObject );
 
 		} else {
 
-			let force = false;
-
-			// update references
-
-			renderObject.camera = camera;
-
-			// clipping and geometry updates
-
-			renderObject.updateClipping( clippingContext );
-
-			if ( renderObject.needsGeometryUpdate ) {
-
-				renderObject.setGeometry( object.geometry );
-
-				// structural change, force into rebuild
-
-				if ( renderObject.initialGeometryCacheKey !== renderObject.getGeometryCacheKey() ) {
-
-					force = true;
-
-				}
-
-			}
-
-			// check if a new render object (rebuild) is required
-
-			if ( renderObject.version !== material.version || renderObject.sourceMaterialVersion !== sourceMaterialVersion || renderObject.needsUpdate || force ) {
-
-				if ( renderObject.initialCacheKey !== renderObject.getCacheKey() ) {
-
-					renderObject.dispose();
-
-					renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
-
-				} else {
-
-					renderObject.version = material.version;
-					renderObject.sourceMaterialVersion = sourceMaterialVersion;
-
-				}
-
-			}
+			renderObject = this._update( renderObject, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
 
 		}
 
@@ -6840,6 +7420,245 @@ class RenderObjects {
 		//
 
 		return renderObject;
+
+	}
+
+	/**
+	 * Updates an existing render object before it is used, or replaces it if its shader is outdated.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {Object3D} object - The 3D object.
+	 * @param {Material} material - The 3D object's material.
+	 * @param {Scene} scene - The scene the 3D object belongs to.
+	 * @param {Camera} camera - The camera the 3D object should be rendered with.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {?number} [kind=null] - The kind of the object if the render object is shared with the object table.
+	 * @return {RenderObject} The render object.
+	 */
+	_update( renderObject, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind ) {
+
+		const sourceMaterial = this.renderer._currentSourceMaterial;
+		const sourceMaterialVersion = sourceMaterial !== null ? sourceMaterial.version : 0;
+
+		let force = false;
+
+		// update references
+
+		renderObject.object = object;
+		renderObject.camera = camera;
+
+		// clipping and geometry updates
+
+		renderObject.updateClipping( clippingContext );
+
+		if ( renderObject.needsGeometryUpdate ) {
+
+			renderObject.setGeometry( object.geometry );
+
+			// structural change, force into rebuild
+
+			if ( renderObject.initialGeometryCacheKey !== renderObject.getGeometryCacheKey() ) {
+
+				force = true;
+
+			}
+
+		}
+
+		// check if a new render object (rebuild) is required
+
+		if ( renderObject.version !== material.version || renderObject.sourceMaterialVersion !== sourceMaterialVersion || renderObject.needsUpdate || force ) {
+
+			if ( renderObject.initialCacheKey !== renderObject.getCacheKey() ) {
+
+				renderObject.dispose();
+
+				renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
+
+			} else {
+
+				renderObject.version = material.version;
+				renderObject.sourceMaterialVersion = sourceMaterialVersion;
+
+			}
+
+		}
+
+		return renderObject;
+
+	}
+
+	/**
+	 * Returns the render object that draws the current run of the object table. It is shared by all objects
+	 * of the same kind with the same geometry and material.
+	 *
+	 * @param {ObjectTable} objectTable - The object table.
+	 * @param {number} renderId - The ID of the render call.
+	 * @param {Object3D} object - The first 3D object of the run.
+	 * @param {Material} material - The 3D object's material.
+	 * @param {Scene} scene - The scene the 3D object belongs to.
+	 * @param {Camera} camera - The camera the 3D object should be rendered with.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {string} [passId='default'] - An optional ID for identifying the pass.
+	 * @return {?RenderObject} The render object. `null` if the objects have to be drawn one by one.
+	 */
+	getShared( objectTable, renderId, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId = 'default' ) {
+
+		const { run, epoch } = objectTable;
+		const kind = run.kind & ~ CAST_SHADOW;
+		const renderItem = run.list[ run.start ];
+
+		let renderObject = renderItem.renderObject;
+
+		if ( renderObject !== null && renderObject.geometry === object.geometry && renderObject.material === material && renderObject.kind === kind &&
+			renderObject.context === renderContext && renderObject.lightsNode === lightsNode && renderObject.passId === passId &&
+			renderObject._sourceMaterial === this.renderer._currentSourceMaterial ) {
+
+			// nothing can change until the next epoch
+			if ( renderObject.epoch === epoch && renderObject.copy === 0 ) return renderObject.isShareable === true ? renderObject : null;
+
+			renderObject.object = object;
+			renderObject.camera = camera;
+
+			// it can be drawn without an update, even if another epoch already uses its bindings
+
+			if ( ( ( epoch === renderId && renderObject.tableVersion === objectTable.version ) || renderObject.getNodeBuilderState().isObserved === true ) &&
+				renderObject.getMonitor().isUnchanged( renderObject, renderId, epoch ) === true && renderObject.isShareable === true ) {
+
+				// the number of copies this render call already uses must not get lost
+				if ( renderObject.renderId !== renderId ) renderObject.copy = 0;
+
+				renderObject.renderId = renderId;
+				renderObject.epoch = epoch;
+
+				return renderObject;
+
+			}
+
+			renderObject = this._update( renderObject, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId + kind, kind );
+
+		} else if ( this._isRejected( material, scene, lightsNode, renderContext, kind ) === true ) {
+
+			renderObject = null;
+
+		} else {
+
+			renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId + kind, kind );
+
+		}
+
+		// the shader of a new render object can read more of the object than the table holds
+
+		if ( renderObject !== null && renderObject.epoch === -1 && this.nodes.readsObject( renderObject ) === true ) {
+
+			// remember it for the other geometries with this material
+
+			const objectMaterial = this.renderer._currentSourceMaterial || material;
+			const chainMap = this._rejectedMaterials[ kind ] || ( this._rejectedMaterials[ kind ] = new ChainMap() );
+
+			chainMap.set( [ renderContext, lightsNode, material, objectMaterial ], this.nodes.getCacheKey( scene, lightsNode ) + objectMaterial.version );
+
+			// and for the other materials with this shader
+
+			this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ).getNodeBuilderState().readsObject = true;
+
+			renderObject.dispose();
+			renderObject = null;
+
+		}
+
+		renderItem.renderObject = renderObject;
+
+		if ( renderObject === null ) return null;
+
+		renderObject.passId = passId;
+
+		// `getVertexBuffers()` still has the old buffers after an attribute was replaced
+
+		const index = renderObject.getIndex();
+
+		renderObject.isShareable = renderObject.getAttributes().some( isUnshareable ) === false && ( index === null || isUnshareable( index ) === false );
+
+		if ( renderObject.isShareable === false ) {
+
+			renderObject.renderId = renderId;
+			renderObject.epoch = epoch;
+
+			return null;
+
+		}
+
+		if ( renderObject.renderId !== renderId ) {
+
+			renderObject.epoch = epoch;
+			renderObject.copy = 0;
+
+		} else if ( renderObject.epoch !== epoch ) {
+
+			renderObject.epoch = epoch;
+			renderObject.copy ++;
+
+		}
+
+		if ( renderObject.copy === 0 ) return renderObject;
+
+		// the bindings of the first render object are already used by a draw call, so they can't be updated anymore.
+		// a callback can change the side without a new version of the material, but the shader depends on it
+
+		const getCopy = () => this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ renderObject.copy }-${ material.side }`, kind );
+
+		let copy = getCopy();
+
+		// a new first render object does not know which copies the other epochs of this render call already use
+
+		while ( copy.renderId === renderId && copy.epoch !== epoch ) {
+
+			renderObject.copy ++;
+			copy = getCopy();
+
+		}
+
+		copy.epoch = epoch;
+
+		return copy;
+
+	}
+
+	/**
+	 * Whether the objects with the given material have to be drawn one by one, see `_rejectedMaterials`.
+	 *
+	 * @private
+	 * @param {Material} material - The material.
+	 * @param {Scene} scene - The scene.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @param {number} kind - The kind of the objects.
+	 * @return {boolean} Whether the material was rejected or not.
+	 */
+	_isRejected( material, scene, lightsNode, renderContext, kind ) {
+
+		const chainMap = this._rejectedMaterials[ kind ];
+
+		if ( chainMap === undefined ) return false;
+
+		const objectMaterial = this.renderer._currentSourceMaterial || material;
+
+		_rejectedKeys[ 0 ] = renderContext;
+		_rejectedKeys[ 1 ] = lightsNode;
+		_rejectedKeys[ 2 ] = material;
+		_rejectedKeys[ 3 ] = objectMaterial;
+
+		const rejectedState = chainMap.get( _rejectedKeys );
+
+		_rejectedKeys.fill( null );
+
+		return rejectedState !== undefined && rejectedState === this.nodes.getCacheKey( scene, lightsNode ) + objectMaterial.version;
 
 	}
 
@@ -6866,9 +7685,43 @@ class RenderObjects {
 
 		}
 
+		this.finishRender();
+
 		this._renderObjects.clear();
 
 		this._chainMaps = {};
+		this._rejectedMaterials = [];
+
+	}
+
+	/**
+	 * Frees the resources of a disposed render object. If only the geometry was disposed and nothing else uses the
+	 * shader or the pipeline, it keeps them until the material is disposed, because the next geometry with the
+	 * material needs them again.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 */
+	_free( renderObject ) {
+
+		this.geometries.deleteVertexState( renderObject );
+		this.bindings.deleteForRender( renderObject );
+
+		if ( this._renderObjects.has( renderObject ) === true ) {
+
+			renderObject.release();
+
+			const { nodeBuilderState } = this.nodes.get( renderObject );
+			const { pipeline } = this.pipelines.get( renderObject );
+
+			if ( ( nodeBuilderState === undefined || nodeBuilderState.usedTimes > 1 ) && ( pipeline === undefined || pipeline.usedTimes > 1 ) ) renderObject.dispose();
+
+			return;
+
+		}
+
+		this.pipelines.delete( renderObject );
+		this.nodes.delete( renderObject );
 
 	}
 
@@ -6886,24 +7739,29 @@ class RenderObjects {
 	 * @param {RenderContext} renderContext - The render context.
 	 * @param {ClippingContext} clippingContext - The clipping context.
 	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {?number} [kind=null] - The kind of the object if the render object is shared with the object table.
 	 * @return {RenderObject} The render object.
 	 */
-	createRenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) {
+	createRenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind = null ) {
 
 		const chainMap = this.getChainMap( passId );
 
-		const renderObject = new RenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext );
+		const renderObject = new RenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, kind );
 
-		renderObject.onDispose = () => {
-
-			this.geometries.deleteVertexState( renderObject );
-			this.pipelines.delete( renderObject );
-			this.bindings.deleteForRender( renderObject );
-			this.nodes.delete( renderObject );
+		renderObject.onRelease = () => {
 
 			chainMap.delete( renderObject.getChainArray() );
 
+			if ( kind !== null && this.renderer._openRenderCalls > 0 ) this._unfinishedObjects.add( renderObject );
+			else this._free( renderObject );
+
+		};
+
+		renderObject.onDispose = () => {
+
 			this._renderObjects.delete( renderObject );
+
+			renderObject.onRelease();
 
 		};
 
@@ -7516,7 +8374,9 @@ class Geometries extends DataMap {
 
 		const bufferAttribute = this.backend.getBufferAttribute( attribute );
 
-		if ( this.attributeCall.get( bufferAttribute ) !== callId ) {
+		// a callback can dispose the geometry in the middle of a render call
+
+		if ( this.attributeCall.get( bufferAttribute ) !== callId || this.attributes.has( bufferAttribute ) === false ) {
 
 			this.attributes.update( bufferAttribute, type );
 
@@ -8681,10 +9541,9 @@ class Pipelines extends DataMap {
 	 */
 	isReady( renderObject ) {
 
-		const data = this.get( renderObject );
-		const pipeline = data.pipeline;
+		const { pipeline } = renderObject;
 
-		if ( pipeline === undefined ) return false;
+		if ( pipeline === null ) return false;
 
 		const pipelineData = this.backend.get( pipeline );
 
@@ -9101,7 +9960,7 @@ class Bindings extends DataMap {
 
 			} else {
 
-				cacheKeyString += binding.nodeUniform.id + ',';
+				cacheKeyString += binding.isSampler === true ? `${ binding.textureNode.getBase().id }-${ binding.name }-${ binding.visibility },` : binding.nodeUniform.id + ',';
 
 			}
 
@@ -9127,9 +9986,10 @@ class Bindings extends DataMap {
 
 		if ( sharedBindGroup === undefined ) {
 
-			// make sure shared bindings are cloned per render context
+			// a clone for each render context. the given bind group belongs to the shader, which can outlive the
+			// render context, so its textures must not be released
 
-			sharedBindGroup = this.has( bindGroup ) ? bindGroup.clone() : bindGroup;
+			sharedBindGroup = bindGroup.clone();
 
 			bindGroupsCache.set( cacheKey, sharedBindGroup );
 
@@ -9166,7 +10026,7 @@ class Bindings extends DataMap {
 	}
 
 	/**
-	 * Updates only the shared uniform and storage buffers of the given render object.
+	 * Updates only the shared bindings of the given render object.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 */
@@ -9176,29 +10036,7 @@ class Bindings extends DataMap {
 
 		for ( const bindGroup of bindings ) {
 
-			for ( const binding of bindGroup.bindings ) {
-
-				const isSharedBinding = ( binding.isNodeUniformsGroup === true || binding.isNodeUniformBuffer === true || binding.isNodeStorageBuffer === true ) && binding.groupNode.shared === true;
-
-				if ( isSharedBinding ) {
-
-					if ( binding.isNodeStorageBuffer === true ) {
-
-						this._updateStorageBuffer( binding );
-
-					} else {
-
-						if ( this.nodes.updateGroup( binding ) === true ) {
-
-							this._updateUniformBuffer( binding );
-
-						}
-
-					}
-
-				}
-
-			}
+			if ( bindGroup.bindings[ 0 ].groupNode.shared === true ) this._update( bindGroup, bindings );
 
 		}
 
@@ -9226,6 +10064,9 @@ class Bindings extends DataMap {
 	 * @param {RenderObject} renderObject - The renderObject.
 	 */
 	deleteForRender( renderObject ) {
+
+		// a render object that was never drawn doesn't use its bindings
+		if ( this.has( renderObject ) === false ) return;
 
 		const bindings = renderObject.getBindings();
 
@@ -9572,7 +10413,94 @@ class Bindings extends DataMap {
 const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
 
 /**
- * Default sorting function for opaque render items.
+ * Default sorting function for opaque render items. It makes neighbors of the items that the object table can
+ * draw with one draw call, a batch. `RenderList._sortBatches()` then sorts the batches.
+ *
+ * @private
+ * @function
+ * @param {Object} a - The first render item.
+ * @param {Object} b - The second render item.
+ * @return {number} A numeric value which defines the sort order.
+ */
+function batchSortStable( a, b ) {
+
+	if ( a.batch !== b.batch ) {
+
+		if ( a.groupOrder !== b.groupOrder ) {
+
+			return a.groupOrder - b.groupOrder;
+
+		} else if ( a.renderOrder !== b.renderOrder ) {
+
+			return a.renderOrder - b.renderOrder;
+
+		} else if ( a.section !== b.section ) {
+
+			return a.section - b.section;
+
+		} else if ( a.zLayer !== b.zLayer ) {
+
+			return a.zLayer - b.zLayer;
+
+		} else if ( a.materialId !== b.materialId ) {
+
+			return a.materialId - b.materialId;
+
+		} else if ( a.variant !== b.variant ) {
+
+			return a.variant - b.variant;
+
+		}
+
+	}
+
+	return a.z !== b.z ? a.z - b.z : a.id - b.id || a.index - b.index;
+
+}
+
+/**
+ * Default sorting function for the batches of opaque render items. The nearest ones come first, so that the
+ * GPU can reject the hidden pixels of the others early.
+ *
+ * @private
+ * @function
+ * @param {Object} a - The first batch.
+ * @param {Object} b - The second batch.
+ * @return {number} A numeric value which defines the sort order.
+ */
+function nearestSortStable( { nearest: a, start: startA }, { nearest: b, start: startB } ) {
+
+	if ( a.groupOrder !== b.groupOrder ) {
+
+		return a.groupOrder - b.groupOrder;
+
+	} else if ( a.renderOrder !== b.renderOrder ) {
+
+		return a.renderOrder - b.renderOrder;
+
+	} else if ( a.section !== b.section ) {
+
+		return a.section - b.section;
+
+	} else if ( a.zLayer !== b.zLayer ) {
+
+		return a.zLayer - b.zLayer;
+
+	} else if ( a.z !== b.z ) {
+
+		return a.z - b.z;
+
+	} else {
+
+		return startA - startB;
+
+	}
+
+}
+
+/**
+ * Default sorting function for opaque render items if the order of all of them is visible, and if there are
+ * occlusion queries. Their results depend on the objects in front being drawn first.
  *
  * @private
  * @function
@@ -9646,6 +10574,57 @@ function needsDoublePass( material ) {
 	const hasTransmission = material.transmission > 0 || ( material.transmissionNode && material.transmissionNode.isNode );
 
 	return hasTransmission && material.side === DoubleSide && material.forceSinglePass === false;
+
+}
+
+/**
+ * Returns `true` if the picture depends on the order in which objects with the given opaque material and
+ * the objects around them are drawn.
+ *
+ * @private
+ * @function
+ * @param {Material} material - The opaque material.
+ * @return {boolean} Whether the order is visible or not.
+ */
+function isOrderVisible( material ) {
+
+	return material.depthTest === false || material.depthWrite === false || material.colorWrite === false || material.stencilWrite === true ||
+		material.blending > NormalBlending || ( material.depthFunc !== LessEqualDepth && material.depthFunc !== LessDepth );
+
+}
+
+/**
+ * Returns a number that differs between items of the same material which need different draw calls.
+ *
+ * @private
+ * @function
+ * @param {Object3D} object - The 3D object.
+ * @param {BufferGeometry} geometry - The 3D object's geometry.
+ * @param {?Object} group - The group of the geometry.
+ * @return {number} The variant.
+ */
+function getVariant( object, geometry, group ) {
+
+	const part = geometry.id * 64 + ( group !== null ? group.materialIndex % 64 : 0 );
+	const isMirrored = object.matrixWorld.determinantAffine() < 0;
+
+	return part * 8 + ( object.receiveShadow ? 1 : 0 ) + ( object.castShadow === true ? 2 : 0 ) + ( isMirrored ? 4 : 0 );
+
+}
+
+/**
+ * Returns `true` if the given render items only differ in depth.
+ *
+ * @private
+ * @function
+ * @param {Object} a - The first render item.
+ * @param {Object} b - The second render item.
+ * @return {boolean} Whether the items belong to the same batch or not.
+ */
+function isSameBatch( a, b ) {
+
+	return a.section === b.section && ( a.batch === b.batch || ( a.materialId === b.materialId && a.variant === b.variant && a.zLayer === b.zLayer &&
+		a.renderOrder === b.renderOrder && a.groupOrder === b.groupOrder ) );
 
 }
 
@@ -9781,6 +10760,46 @@ class RenderList {
 		 */
 		this._lastOcclusionObject = null;
 
+		/**
+		 * The opaque items of the last frame in the order in which they were pushed.
+		 *
+		 * @private
+		 * @type {Array<Object>}
+		 */
+		this._pushedItems = [];
+
+		/**
+		 * The opaque items of the last frame, sorted into batches.
+		 *
+		 * @private
+		 * @type {Array<Object>}
+		 */
+		this._sortedItems = [];
+
+		/**
+		 * The parts of the sorted opaque items that can be drawn with one draw call. They are reused.
+		 *
+		 * @private
+		 * @type {Array<{nearest: Object, start: number, end: number}>}
+		 */
+		this._batches = [];
+
+		/**
+		 * The batches of the last frame, sorted front to back.
+		 *
+		 * @private
+		 * @type {Array<{nearest: Object, start: number, end: number}>}
+		 */
+		this._sortedBatches = [];
+
+		/**
+		 * The opaque items with a visible order. The array is reused.
+		 *
+		 * @private
+		 * @type {Array<Object>}
+		 */
+		this._orderedItems = [];
+
 	}
 
 	/**
@@ -9825,11 +10844,20 @@ class RenderList {
 	 */
 	getNextRenderItem( object, geometry, material, groupOrder, z, group, clippingContext ) {
 
+		const zLayer = object._effectiveZLayer || 0; // the meshes of a drawing pipeline can have none
+
+		// items with a visible order are sorted by depth only, and no batch crosses them, see `_setSections()`
+
+		const hasVisibleOrder = isOrderVisible( material );
+		const materialId = hasVisibleOrder ? Infinity : material.id;
+		const variant = hasVisibleOrder ? 0 : getVariant( object, geometry, group );
+
 		let renderItem = this.renderItems[ this.renderItemsIndex ];
 
 		if ( renderItem === undefined ) {
 
 			renderItem = {
+				index: this.renderItemsIndex,
 				id: object.id,
 				object: object,
 				geometry: geometry,
@@ -9837,13 +10865,23 @@ class RenderList {
 				groupOrder: groupOrder,
 				renderOrder: object.renderOrder,
 				z: z,
+				zLayer: zLayer,
+				materialId: materialId,
+				variant: variant,
+				section: 0,
+				batch: this.renderItemsIndex,
 				group: group,
-				clippingContext: clippingContext
+				clippingContext: clippingContext,
+				renderObject: null // the shared render object of the last draw call, see `RenderObjects.getShared()`
 			};
 
 			this.renderItems[ this.renderItemsIndex ] = renderItem;
 
 		} else {
+
+			// a render object of another geometry or material can't be used again, it would only keep removed objects in memory
+
+			if ( renderItem.geometry !== geometry || renderItem.material !== material ) renderItem.renderObject = null;
 
 			renderItem.id = object.id;
 			renderItem.object = object;
@@ -9852,8 +10890,23 @@ class RenderList {
 			renderItem.groupOrder = groupOrder;
 			renderItem.renderOrder = object.renderOrder;
 			renderItem.z = z;
+			renderItem.zLayer = zLayer;
+			renderItem.materialId = materialId;
+			renderItem.variant = variant;
+			renderItem.section = 0;
+			renderItem.batch = this.renderItemsIndex;
 			renderItem.group = group;
 			renderItem.clippingContext = clippingContext;
+
+		}
+
+		// neighbors that only differ in depth share a number, which makes sorting them cheap
+
+		if ( this.renderItemsIndex > 0 ) {
+
+			const previous = this.renderItems[ this.renderItemsIndex - 1 ];
+
+			if ( isSameBatch( previous, renderItem ) ) renderItem.batch = previous.batch;
 
 		}
 
@@ -9965,12 +11018,122 @@ class RenderList {
 	 *
 	 * @param {?function(any, any): number} customOpaqueSort - A custom sort function for opaque objects.
 	 * @param {?function(any, any): number} customTransparentSort -  A custom sort function for transparent objects.
+	 * @param {boolean} [hasDepthBuffer=true] - Whether the objects are drawn with a depth buffer or not. Without one, the order of all opaque objects is visible.
 	 */
-	sort( customOpaqueSort, customTransparentSort ) {
+	sort( customOpaqueSort, customTransparentSort, hasDepthBuffer = true ) {
 
-		if ( this.opaque.length > 1 ) this.opaque.sort( customOpaqueSort || painterSortStable );
+		if ( this.opaque.length > 1 ) {
+
+			const { overrideMaterial } = this.scene;
+			const isOrdered = this.occlusionQueryCount > 0 || hasDepthBuffer === false || ( overrideMaterial && isOrderVisible( overrideMaterial ) );
+
+			if ( customOpaqueSort || isOrdered ) this.opaque.sort( customOpaqueSort || painterSortStable );
+			else this._sortBatches();
+
+		}
+
 		if ( this.transparentDoublePass.length > 1 ) this.transparentDoublePass.sort( customTransparentSort || reversePainterSortStable );
 		if ( this.transparent.length > 1 ) this.transparent.sort( customTransparentSort || reversePainterSortStable );
+
+	}
+
+	/**
+	 * Items with a visible order divide the list by depth. They are drawn after the items in front of them and
+	 * before the ones behind them, so a batch only joins the items of one section.
+	 *
+	 * @private
+	 */
+	_setSections() {
+
+		const { opaque, _orderedItems: ordered } = this;
+
+		ordered.length = 0;
+
+		for ( let i = 0, l = opaque.length; i < l; i ++ ) if ( opaque[ i ].materialId === Infinity ) ordered.push( opaque[ i ] );
+
+		if ( ordered.length === 0 ) return;
+
+		ordered.sort( painterSortStable );
+
+		for ( let i = 0, l = ordered.length; i < l; i ++ ) ordered[ i ].section = i + 0.5;
+
+		for ( let i = 0, l = opaque.length; i < l; i ++ ) {
+
+			const item = opaque[ i ];
+
+			if ( item.materialId === Infinity ) continue;
+
+			let start = 0;
+			let end = ordered.length;
+
+			while ( start < end ) {
+
+				const middle = ( start + end ) >> 1;
+
+				if ( ( painterSortStable( ordered[ middle ], item ) || ordered[ middle ].index - item.index ) < 0 ) start = middle + 1;
+				else end = middle;
+
+			}
+
+			item.section = start;
+
+		}
+
+		ordered.length = 0;
+
+	}
+
+	/**
+	 * Sorts the opaque render items into batches and the batches front to back. Both sorts start with the order
+	 * of the last frame if it holds the same entries, because an almost sorted array sorts in linear time.
+	 *
+	 * @private
+	 */
+	_sortBatches() {
+
+		const { opaque, _pushedItems: pushed, _batches: batches } = this;
+
+		this._setSections();
+
+		if ( opaque.length !== pushed.length || opaque.some( ( item, i ) => item !== pushed[ i ] ) ) {
+
+			this._pushedItems = opaque.slice();
+			this._sortedItems = opaque.slice();
+
+		}
+
+		const items = this._sortedItems.sort( batchSortStable );
+
+		let batch = null;
+		let count = 0;
+
+		for ( let i = 0, l = items.length; i < l; i ++ ) {
+
+			const item = items[ i ];
+
+			if ( batch === null || item.materialId === Infinity || isSameBatch( batch.nearest, item ) === false ) {
+
+				if ( count === batches.length ) batches.push( { nearest: null, start: 0, end: 0 } );
+
+				batch = batches[ count ++ ];
+				batch.nearest = item;
+				batch.start = i;
+
+			}
+
+			batch.end = i + 1;
+
+		}
+
+		if ( this._sortedBatches.length !== count ) this._sortedBatches = batches.slice( 0, count );
+
+		let index = 0;
+
+		for ( const { start, end } of this._sortedBatches.sort( nearestSortStable ) ) {
+
+			for ( let i = start; i < end; i ++ ) opaque[ index ++ ] = items[ i ];
+
+		}
 
 	}
 
@@ -10036,8 +11199,14 @@ function resetRenderItem( renderItem ) {
 	renderItem.groupOrder = null;
 	renderItem.renderOrder = null;
 	renderItem.z = null;
+	renderItem.zLayer = null;
+	renderItem.materialId = null;
+	renderItem.variant = null;
+	renderItem.section = null;
+	renderItem.batch = null;
 	renderItem.group = null;
 	renderItem.clippingContext = null;
+	renderItem.renderObject = null;
 
 }
 
@@ -11752,6 +12921,24 @@ class NodeBuilderState {
 		 * @type {number}
 		 */
 		this.usedTimes = 0;
+
+		/**
+		 * Whether the shader reads values of the drawn object that are not in the object table.
+		 * Only set if the shader reads the table, or if it is used instead of such a shader.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.readsObject = false;
+
+		/**
+		 * Whether the observer sees all changes of the bindings that are not shared.
+		 * Only set if the shader reads the object table.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.isObserved = false;
 
 	}
 
@@ -13499,6 +14686,15 @@ class NodeBuilder {
 		this.objectSpecific = false;
 
 		/**
+		 * Whether the shader reads the world matrix, the normal matrix and the layer of the object
+		 * from the object table. Its instances are different objects then.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.useObjectTable = false;
+
+		/**
 		 * The generated vertex shader.
 		 *
 		 * @type {?string}
@@ -14403,6 +15599,18 @@ class NodeBuilder {
 	 * @return {string} The instanceIndex shader string.
 	 */
 	getInstanceIndex() {
+
+		warn( 'Abstract function.' );
+
+	}
+
+	/**
+	 * Returns the index of the drawn object in the object table as a native shader string.
+	 *
+	 * @abstract
+	 * @return {string} The objectIndex shader string.
+	 */
+	getObjectIndex() {
 
 		warn( 'Abstract function.' );
 
@@ -18733,6 +19941,82 @@ const _cacheKeyValues = [];
 // This is separate from cameraIndex to avoid the sharedUniformGroup complexity
 const _outputLayerIndex = /*@__PURE__*/ uniform( 0, 'int' ).setGroup( renderGroup );
 
+// Every object of a shadow pass gives its values to the material of the pass, see `Renderer.renderObject()`.
+
+const OVERRIDDEN_PROPERTIES = [ 'alphaMap', 'alphaTest', 'displacementMap', 'displacementScale', 'displacementBias' ];
+
+/**
+ * Adds to the state of a node builder that reads the object table how the state depends on the drawn object.
+ *
+ * @private
+ * @param {NodeBuilder} builder - The node builder.
+ * @param {NodeBuilderState} state - The state of the node builder.
+ * @param {NodeFrame} frame - The node frame of the object the shader was built for.
+ */
+function analyzeObjectAccess( builder, state, frame ) {
+
+	const { material, renderer } = frame;
+	const { observer } = state;
+	const isObserved = ( property ) => observer.refreshUniforms.includes( property ) && ( material.isShadowPassMaterial !== true || OVERRIDDEN_PROPERTIES.includes( property ) === false );
+	const observedNodes = new Set();
+	const textureUniforms = new Set();
+
+	// nodes that are updated per object are only the same for all objects if they read the material or a fixed target
+
+	const readsObject = ( node, updateType ) => {
+
+		const reference = node.updateReference( frame );
+
+		if ( reference === material ) return false;
+
+		if ( updateType !== NodeUpdateType.OBJECT ) return reference !== node && reference.isTexture !== true;
+
+		return node.isUniformGroup !== true && textureUniforms.has( node ) === false && ( node.object === undefined || node.object === null );
+
+	};
+
+	for ( const node of state.updateNodes ) {
+
+		const valueNode = node.node || node;
+		const uniforms = [ valueNode ];
+
+		if ( valueNode.isTextureNode === true && readsObject( node, NodeUpdateType.OBJECT ) === false ) {
+
+			uniforms.push( textureMatrix( valueNode ), valueNode._flipYUniform );
+			uniforms.forEach( ( uniform ) => textureUniforms.add( uniform ) );
+
+		}
+
+		if ( node.updateReference( frame ) === material && ( node.property === undefined || isObserved( node.property ) ) ) {
+
+			uniforms.forEach( ( uniform ) => observedNodes.add( uniform ) );
+
+		}
+
+	}
+
+	state.readsObject = builder.objectSpecific === true ||
+		// the node materials of the shadow passes have no nodes of their own
+		( observer.hasNode === true && material.isShadowPassMaterial !== true ) ||
+		state.nodeAttributes.some( ( { node } ) => node && node.attribute ) ||
+		// the texture units of the fragment stage belong to the material
+		builder.uniforms.fragment.some( ( { node } ) => node.isTextureNode === true && node.getBase() === renderer._objectTableNode ) ||
+		state.updateNodes.some( ( node ) => readsObject( node, node.getUpdateType( frame ) ) ) ||
+		state.updateBeforeNodes.some( ( node ) => readsObject( node, node.getUpdateBeforeType( frame ) ) ) ||
+		state.updateAfterNodes.some( ( node ) => readsObject( node, node.getUpdateAfterType( frame ) ) );
+
+	// the observer sees the changes of the material, but not the changes of other values
+
+	state.isObserved = state.bindings.every( ( { bindings } ) => bindings[ 0 ].groupNode.shared === true || bindings.every( ( binding ) => {
+
+		if ( binding.isNodeUniformsGroup === true ) return binding.uniforms.every( ( { nodeUniform } ) => observedNodes.has( nodeUniform.node ) );
+
+		return binding.textureNode !== undefined && observedNodes.has( binding.textureNode.getBase() );
+
+	} ) );
+
+}
+
 /**
  * This renderer module manages node-related objects and is the
  * primary interface between the renderer and the node system.
@@ -18876,6 +20160,7 @@ class NodeManager extends DataMap {
 		nodeBuilder.environmentNode = this.getEnvironmentNode( renderObject.scene );
 		nodeBuilder.fogNode = this.getFogNode( renderObject.scene );
 		nodeBuilder.clippingContext = renderObject.clippingContext;
+		nodeBuilder.useObjectTable = renderObject.kind !== null;
 
 		if ( this.renderer.getOutputRenderTarget() ? this.renderer.getOutputRenderTarget().multiview : false ) {
 
@@ -18936,6 +20221,8 @@ class NodeManager extends DataMap {
 
 				nodeBuilderState = this._createNodeBuilderState( nodeBuilder );
 
+				if ( nodeBuilder.useObjectTable === true ) analyzeObjectAccess( nodeBuilder, nodeBuilderState, this.getNodeFrameForRender( renderObject ) );
+
 				if ( nodeBuilder.objectSpecific === false ) nodeBuilderCache.set( cacheKey, nodeBuilderState );
 
 			}
@@ -18947,6 +20234,23 @@ class NodeManager extends DataMap {
 		}
 
 		return nodeBuilderState;
+
+	}
+
+	/**
+	 * Whether the shader of a render object that is shared with the object table reads values of the drawn object
+	 * that are not in the table. It is not built if the shader for a single object already knows it.
+	 *
+	 * @param {RenderObject} renderObject - The shared render object.
+	 * @return {boolean} Whether the shader reads other values of the object or not.
+	 */
+	readsObject( renderObject ) {
+
+		const nodeBuilderState = this.nodeBuilderCache.get( - this.getForRenderCacheKey( renderObject ) );
+
+		if ( nodeBuilderState !== undefined && nodeBuilderState.readsObject === true ) return true;
+
+		return renderObject.getNodeBuilderState().readsObject;
 
 	}
 
@@ -19118,6 +20422,27 @@ class NodeManager extends DataMap {
 		this.updateFog( scene );
 
 		return scene.fogNode || this.get( scene ).fogNode || null;
+
+	}
+
+	/**
+	 * Whether a property of the given material is a node. The result is cached per material version.
+	 *
+	 * @param {Material} material - The material.
+	 * @return {boolean} Whether the material has nodes or not.
+	 */
+	hasNodes( material ) {
+
+		const materialData = this.get( material );
+
+		if ( materialData.nodesVersion !== material.version ) {
+
+			materialData.nodesVersion = material.version;
+			materialData.hasNodes = hasNodeProperty( material );
+
+		}
+
+		return materialData.hasNodes;
 
 	}
 
@@ -19677,14 +21002,15 @@ class NodeManager extends DataMap {
 	 * Returns the refresh type of the given render object.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
+	 * @param {number} [epoch] - The epoch of the object table if the render object is shared.
 	 * @return {number} The refresh type, see `RenderObjectRefreshType`.
 	 */
-	needsRefresh( renderObject ) {
+	needsRefresh( renderObject, epoch ) {
 
 		const nodeFrame = this.getNodeFrameForRender( renderObject );
 		const monitor = renderObject.getMonitor();
 
-		return monitor.needsRefresh( renderObject, nodeFrame );
+		return monitor.needsRefresh( renderObject, nodeFrame, epoch );
 
 	}
 
@@ -19888,6 +21214,8 @@ class ClippingContext {
 			this.unionPlanes = Array.from( parentContext.unionPlanes );
 			this.parentVersion = parentContext.version;
 
+			update = true;
+
 		}
 
 		if ( this.clipIntersection !== clippingGroup.clipIntersection ) {
@@ -19943,7 +21271,9 @@ class ClippingContext {
 		if ( update ) {
 
 			this.version ++;
-			this.cacheKey = `${ this.id }:${ this.intersectionPlanes.length }:${ this.unionPlanes.length }`;
+
+			// the objects of a group without planes share their render objects with the objects outside of it
+			this.cacheKey = this.intersectionPlanes.length + this.unionPlanes.length > 0 ? `${ this.id }:${ this.intersectionPlanes.length }:${ this.unionPlanes.length }` : '';
 
 		}
 
@@ -24368,6 +25698,9 @@ const _drawingBufferSize = /*@__PURE__*/ new Vector2();
 const _screen = /*@__PURE__*/ new Vector4();
 const _vector4 = /*@__PURE__*/ new Vector4();
 
+// Unique for all renderers, because they check the changes of shared materials and geometries once per ID.
+let _renderId = 0;
+
 const _shadowSide = { [ FrontSide ]: BackSide, [ BackSide ]: FrontSide, [ DoubleSide ]: DoubleSide };
 
 // The maximum number of pipelines an async compilation creates at the same time.
@@ -25110,8 +26443,24 @@ class Renderer {
 		this._callDepth = -1;
 
 		/**
-		 * The number of `render()` calls in progress. Unlike `_callDepth`, it still counts the
-		 * outer call while `Scene.onAfterRender()` runs.
+		 * The object tables, one per call depth. A nested render call must not overwrite the rows of the outer one.
+		 *
+		 * @private
+		 * @type {Array<ObjectTable>}
+		 */
+		this._objectTables = [];
+
+		/**
+		 * The node with the texture of the current object table.
+		 *
+		 * @private
+		 * @type {ObjectTableNode}
+		 */
+		this._objectTableNode = new ObjectTableNode();
+
+		/**
+		 * The number of `render()` calls in progress, and of objects that `compileAsync()` prepares. Unlike
+		 * `_callDepth`, it still counts the outer call while `Scene.onAfterRender()` runs.
 		 *
 		 * @private
 		 * @type {number}
@@ -25474,7 +26823,7 @@ class Renderer {
 
 			this._compilationPromises = compilationPromises;
 
-			nodeFrame.renderId ++;
+			nodeFrame.renderId = ++ _renderId;
 
 			//
 
@@ -25553,6 +26902,8 @@ class Renderer {
 
 			}
 
+			this._beginObjectTable( renderList, sceneRef, camera, scene.isQuadMesh === true );
+
 			// process render lists - _createObjectPipeline queues work in _compilationPromises
 
 			const opaqueObjects = renderList.opaque;
@@ -25616,16 +26967,19 @@ class Renderer {
 
 			try {
 
-				const renderObject = this._objects.get( item.object, item.material, item.scene, item.camera, item.lightsNode, item.renderContext, item.clippingContext, item.passId );
-				renderObject.drawRange = item.object.geometry.drawRange;
-				renderObject.group = item.group;
+				for ( const renderObject of this._getCompilationObjects( item ) ) {
 
-				this._nodes.updateBefore( renderObject );
-				this._geometries.updateForRender( renderObject );
-				this._nodes.updateForRender( renderObject );
-				this._bindings.updateForRender( renderObject );
-				this._pipelines.getForRender( renderObject, pipelinePromises );
-				this._nodes.updateAfter( renderObject );
+					renderObject.drawRange = renderObject.geometry.drawRange;
+					renderObject.group = item.group;
+
+					this._nodes.updateBefore( renderObject );
+					this._geometries.updateForRender( renderObject );
+					this._nodes.updateForRender( renderObject );
+					this._bindings.updateForRender( renderObject );
+					this._pipelines.getForRender( renderObject, pipelinePromises );
+					this._nodes.updateAfter( renderObject );
+
+				}
 
 			} finally {
 
@@ -25721,6 +27075,7 @@ class Renderer {
 		}
 
 		this._callDepth ++;
+		this._openRenderCalls ++;
 
 		// node builds take their shared bind groups from the current render context
 
@@ -25753,7 +27108,11 @@ class Renderer {
 
 		this._callDepth --;
 
+		this._restoreObjectTable();
+
 		this._precompilationState = precompilationState.previousPrecompilationState;
+
+		this._closeRenderCall();
 
 	}
 
@@ -26287,13 +27646,26 @@ class Renderer {
 
 		} finally {
 
-			this._openRenderCalls --;
+			this._closeRenderCall();
 
 		}
 
 		// a render call in Scene.onAfterRender() leaves the error to the outer one
 
 		if ( this._callDepth === -1 && this._openRenderCalls === 0 ) this._throwNestedZLayerError();
+
+	}
+
+	/**
+	 * Must be called when a render call or the preparation of an object is finished.
+	 *
+	 * @private
+	 */
+	_closeRenderCall() {
+
+		this._openRenderCalls --;
+
+		if ( this._openRenderCalls === 0 ) this._objects.finishRender();
 
 	}
 
@@ -26567,7 +27939,7 @@ class Renderer {
 		this.info.render.frameCalls ++;
 		this.info.beginRender( scene, camera, renderTarget, this.getActiveCubeFace(), this.getActiveMipmapLevel() );
 
-		nodeFrame.renderId = this.info.calls;
+		nodeFrame.renderId = ++ _renderId;
 
 		//
 
@@ -26658,7 +28030,7 @@ class Renderer {
 
 		if ( this.sortObjects === true ) {
 
-			renderList.sort( this._opaqueSort, this._transparentSort );
+			renderList.sort( this._opaqueSort, this._transparentSort, renderTarget !== null ? renderTarget.depthBuffer : this.depth );
 
 		}
 
@@ -26726,6 +28098,9 @@ class Renderer {
 		//
 
 		renderContext.camera = camera;
+
+		this._beginObjectTable( renderList, sceneRef, camera, scene.isQuadMesh === true );
+
 		this.backend.beginRender( renderContext );
 
 		// process render lists
@@ -26793,6 +28168,83 @@ class Renderer {
 		this.lighting.finishRender( scene );
 
 		this._callDepth --;
+
+		this._restoreObjectTable();
+
+	}
+
+	/**
+	 * Restores the object table of the outer render call after a nested one.
+	 *
+	 * @private
+	 */
+	_restoreObjectTable() {
+
+		const objectTable = this._objectTables[ this._callDepth ];
+
+		if ( objectTable !== undefined ) {
+
+			if ( objectTable.enabled === true ) this._objectTableNode.value = objectTable.texture;
+
+			// the nested render call can have custom code
+			objectTable.stale = true;
+			objectTable.epoch = ++ _renderId;
+
+		}
+
+	}
+
+	/**
+	 * Writes the object table of the current render call.
+	 *
+	 * @private
+	 * @param {RenderList} renderList - The render list.
+	 * @param {Scene} scene - The scene.
+	 * @param {Camera} camera - The camera.
+	 * @param {boolean} isQuad - Whether a full-screen quad is rendered instead of the scene. It must not overwrite the rows of the scene.
+	 */
+	_beginObjectTable( renderList, scene, camera, isQuad ) {
+
+		const objectTable = this._objectTables[ this._callDepth ] || ( this._objectTables[ this._callDepth ] = new ObjectTable( this._nodes ) );
+		const renderObjectFunction = this._renderObjectFunction;
+
+		objectTable.enabled = false;
+		objectTable.epoch = this._nodes.nodeFrame.renderId; // the objects without the table are checked once per epoch, too
+
+		if ( camera.isArrayCamera === true || isQuad === true ) return;
+		if ( renderObjectFunction !== null && renderObjectFunction.shadowType === undefined ) return;
+		if ( scene.overrideMaterial !== null && scene.overrideMaterial.isShadowPassMaterial !== true ) return;
+		if ( this._mrt !== null && this._mrt.has( 'velocity' ) ) return;
+
+		// a context can replace every node of a shader
+		if ( Object.keys( this.contextNode.value ).length > 0 ) return;
+
+		const needsUpload = objectTable.begin( renderList, this._nodes.nodeFrame.renderId );
+
+		if ( objectTable.enabled === true ) {
+
+			this._objectTableNode.value = objectTable.texture;
+
+			if ( needsUpload === true ) this._uploadObjectTable( objectTable );
+
+		}
+
+	}
+
+	/**
+	 * Uploads the changed rows of an object table.
+	 *
+	 * @private
+	 * @param {ObjectTable} objectTable - The object table.
+	 */
+	_uploadObjectTable( objectTable ) {
+
+		const { texture } = objectTable;
+
+		// creates the texture
+		this._textures.updateTexture( texture );
+
+		this.backend.updateTexture( texture, objectTable.getUpdate() );
 
 	}
 
@@ -27660,6 +29112,10 @@ class Renderer {
 
 			this._destroyCanvasTarget( this._canvasTarget );
 
+			for ( const objectTable of this._objectTables ) objectTable.dispose();
+
+			this._objectTables = [];
+
 			this._textures.dispose();
 			this.info.dispose();
 
@@ -27872,7 +29328,7 @@ class Renderer {
 		this.info.compute.frameCalls ++;
 		this.info.beginCompute( computeNodes );
 
-		nodeFrame.renderId = this.info.calls;
+		nodeFrame.renderId = ++ _renderId;
 
 		//
 
@@ -28292,11 +29748,56 @@ class Renderer {
 	 */
 	_renderObjects( renderList, camera, scene, lightsNode, passId = null ) {
 
-		for ( let i = 0, il = renderList.length; i < il; i ++ ) {
+		const objectTable = this._objectTables[ this._callDepth ];
+		const useObjectTable = this._currentRenderBundle === null && objectTable !== undefined && objectTable.enabled === true && objectTable.lists.includes( renderList );
+		const firstRow = useObjectTable === true ? objectTable.getFirstRow( renderList ) : 0;
+
+		for ( let i = 0, il = renderList.length; i < il; ) {
 
 			const { object, geometry, material, group, clippingContext } = renderList[ i ];
 
+			const row = firstRow + i;
+
+			let count = 1;
+
+			if ( useObjectTable === true && ( objectTable.kinds[ row ] & PLAIN ) !== 0 ) {
+
+				// the two sides of a transparent object are drawn before the next object
+				const isDoublePass = material.transparent === true && material.side === DoubleSide && material.forceSinglePass === false;
+
+				if ( isDoublePass === false ) count = objectTable.getRunLength( renderList, i, row );
+
+				objectTable.run = { list: renderList, start: i, count, row, kind: objectTable.kinds[ row ], epoch: -1 };
+
+				// if custom code changed one of the objects, for example whether it casts a shadow, each one is asked on its own
+
+				if ( objectTable.stale === true && this._updateRun( objectTable ) === false ) {
+
+					objectTable.run = null;
+					count = 1;
+
+				}
+
+			} else if ( objectTable !== undefined ) {
+
+				// also the objects of a bundle can have custom code
+				objectTable.stale = true;
+
+			}
+
+			const hasCustomCode = hasCallback( object ); // a callback can remove itself
+
 			this._currentRenderObjectFunction( object, scene, camera, geometry, material, group, lightsNode, clippingContext, passId );
+
+			if ( objectTable !== undefined ) {
+
+				objectTable.run = null;
+
+				if ( hasCustomCode === true ) objectTable.epoch = ++ _renderId;
+
+			}
+
+			i += count;
 
 		}
 
@@ -28693,6 +30194,26 @@ class Renderer {
 	 */
 	_renderObjectDirect( object, material, scene, camera, lightsNode, group, clippingContext, passId ) {
 
+		const objectTable = this._objectTables[ this._callDepth ];
+
+		if ( objectTable.run !== null ) {
+
+			const { run } = objectTable;
+
+			if ( this._renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId ) === false ) {
+
+				objectTable.run = null;
+
+				for ( let i = 0; i < run.count; i ++ ) this._renderObjectDirect( run.list[ run.start + i ].object, material, scene, camera, lightsNode, group, clippingContext, passId );
+
+				objectTable.run = run;
+
+			}
+
+			return;
+
+		}
+
 		const renderObject = this._objects.get( object, material, scene, camera, lightsNode, this._currentRenderContext, clippingContext, passId );
 		renderObject.drawRange = object.geometry.drawRange;
 		renderObject.group = group;
@@ -28709,7 +30230,37 @@ class Renderer {
 
 		//
 
-		const refreshType = this._nodes.needsRefresh( renderObject );
+		// the callbacks of the object can change its material and its geometry right before it is drawn
+
+		const epoch = hasCallback( object ) === true ? ++ _renderId : objectTable.epoch;
+		const refreshType = this._nodes.needsRefresh( renderObject, epoch );
+
+		this._refreshRenderObject( renderObject, refreshType );
+
+		//
+
+		if ( this._pipelines.isReady( renderObject ) ) {
+
+			this.backend.draw( renderObject, this.info );
+
+			if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
+
+		} else if ( this._currentRenderBundle !== null ) {
+
+			this.backend.get( this._currentRenderBundle ).version = -1;
+
+		}
+
+	}
+
+	/**
+	 * Updates the nodes, the geometry, the bindings and the pipeline of a render object before it is drawn.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {number} refreshType - The refresh type.
+	 */
+	_refreshRenderObject( renderObject, refreshType ) {
 
 		if ( refreshType === RenderObjectRefreshType.FULL ) {
 
@@ -28731,19 +30282,97 @@ class Renderer {
 
 		this._pipelines.updateForRender( renderObject );
 
-		//
+	}
+
+	/**
+	 * Draws the current run of the object table: neighbors in the render list with the same geometry, material
+	 * and kind. Their render object is only checked at its first use in a render call, because custom code that
+	 * could change it starts a new epoch of the table.
+	 *
+	 * @private
+	 * @param {ObjectTable} objectTable - The object table.
+	 * @param {Object3D} object - The first 3D object.
+	 * @param {Material} material - The object's material.
+	 * @param {Scene} scene - The scene the 3D object belongs to.
+	 * @param {Camera} camera - The camera the object should be rendered with.
+	 * @param {LightsNode} lightsNode - The current lights node.
+	 * @param {?{start: number, count: number}} group - Only relevant for objects using multiple materials.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @return {boolean} Whether the objects were drawn. If not, they have to be drawn one by one.
+	 */
+	_renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId ) {
+
+		if ( objectTable.stale === true && objectTable.run.epoch !== objectTable.epoch && this._updateRun( objectTable ) === false ) return false;
+
+		const { run, epoch } = objectTable;
+		const { renderId } = this._nodes.nodeFrame;
+		const renderObject = this._objects.getShared( objectTable, renderId, object, material, scene, camera, lightsNode, this._currentRenderContext, clippingContext, passId );
+
+		if ( renderObject === null ) return false;
+
+		renderObject.drawRange = object.geometry.drawRange;
+		renderObject.group = group;
+
+		let refreshType = RenderObjectRefreshType.NONE;
+
+		if ( renderObject.renderId !== renderId ) {
+
+			refreshType = this._nodes.needsRefresh( renderObject, epoch );
+
+			if ( renderObject.tableVersion !== objectTable.version && renderObject.getNodeBuilderState().isObserved === false ) refreshType = RenderObjectRefreshType.FULL;
+
+			this._refreshRenderObject( renderObject, refreshType );
+
+			renderObject.renderId = renderId;
+			renderObject.tableVersion = objectTable.version;
+
+			// the nodes can start a nested render call, whose custom code can change everything that was checked
+
+			if ( objectTable.epoch !== epoch ) {
+
+				const isDrawn = this._renderRun( ...arguments );
+
+				if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
+
+				return isDrawn;
+
+			}
+
+		}
 
 		if ( this._pipelines.isReady( renderObject ) ) {
+
+			renderObject.firstInstance = run.row;
+			renderObject.instanceCount = run.count;
 
 			this.backend.draw( renderObject, this.info );
 
 			if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
 
-		} else if ( this._currentRenderBundle !== null ) {
-
-			this.backend.get( this._currentRenderBundle ).version = -1;
-
 		}
+
+		return true;
+
+	}
+
+	/**
+	 * Writes the rows of the current run again after custom code could change its objects.
+	 *
+	 * @private
+	 * @param {ObjectTable} objectTable - The object table.
+	 * @return {boolean} Whether the objects are still of the same kind or not.
+	 */
+	_updateRun( objectTable ) {
+
+		const { changed, valid } = objectTable.updateRun();
+
+		objectTable.run.epoch = objectTable.epoch;
+
+		// the rows of other draw calls keep their values
+		if ( changed === true ) this._uploadObjectTable( objectTable );
+
+		return valid;
 
 	}
 
@@ -28762,6 +30391,9 @@ class Renderer {
 	 */
 	_createObjectPipeline( object, material, scene, camera, lightsNode, group, clippingContext, passId ) {
 
+		const objectTable = this._objectTables[ this._callDepth ];
+		const run = objectTable !== undefined ? objectTable.run : null;
+
 		// Store work items instead of promises - will be processed sequentially.
 		// The side is stored since the renderer might have changed it temporarily.
 		this._compilationPromises.push( {
@@ -28774,9 +30406,31 @@ class Renderer {
 			group,
 			clippingContext,
 			passId,
+			// a copy, because the next render call uses the render items again
+			run: run !== null ? { kind: run.kind, start: 0, list: run.list.slice( run.start, run.start + run.count ).map( ( { object } ) => ( { object, renderObject: null } ) ) } : null,
 			renderContext: this._currentRenderContext,
 			precompilationState: this._getPrecompilationState()
 		} );
+
+	}
+
+	/**
+	 * Returns the render objects a work item of `compileAsync()` has to prepare.
+	 *
+	 * @private
+	 * @param {Object} item - The work item.
+	 * @return {Array<RenderObject>} The render objects.
+	 */
+	_getCompilationObjects( { object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, run } ) {
+
+		if ( run === null ) return [ this._objects.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) ];
+
+		const { renderId } = this._nodes.nodeFrame;
+		const renderObject = this._objects.getShared( { run, epoch: renderId, version: null }, renderId, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
+
+		if ( renderObject !== null ) return [ renderObject ];
+
+		return run.list.map( ( { object } ) => this._objects.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) );
 
 	}
 
@@ -31532,6 +33186,17 @@ ${ flowData.code }
 	}
 
 	/**
+	 * Returns the row of the object table of the drawn object.
+	 *
+	 * @return {string} The object index.
+	 */
+	getObjectIndex() {
+
+		return '( nodeUniformFirstInstance + uint( gl_InstanceID ) )';
+
+	}
+
+	/**
 	 * Returns a builtin representing the index of an invocation within its workgroup.
 	 *
 	 * @return {string} The invocation local index.
@@ -32043,6 +33708,8 @@ void main() {
 					stageData.uniforms += '\nuniform uint nodeUniformDrawId;\n';
 
 				}
+
+				if ( this.useObjectTable === true ) stageData.uniforms += '\nuniform uint nodeUniformFirstInstance;\n';
 
 			}
 
@@ -33237,6 +34904,8 @@ class WebGLAttributeUtils {
 
 		if ( backend.get( bufferAttribute ).bufferGPU !== undefined ) return;
 
+		backend.vertexArrayUtils.version ++;
+
 		const array = attribute.array;
 		const usage = attribute.usage || gl.STATIC_DRAW;
 
@@ -33567,6 +35236,14 @@ class WebGLVertexArrayUtils {
 		 */
 		this.cache = new Map();
 
+		/**
+		 * Increases when an attribute gets another GPU buffer. Owners with the same
+		 * attributes keep their VAO until then.
+		 *
+		 * @type {number}
+		 */
+		this.version = 0;
+
 	}
 
 	/**
@@ -33582,8 +35259,16 @@ class WebGLVertexArrayUtils {
 		const backend = this.backend;
 		const ownerData = backend.get( owner );
 
+		if ( ownerData.vaoVersion === this.version && ownerData.vaoAttributes === attributes && ownerData.vaoIndex === index ) return ownerData.vaoGPU;
+
+		ownerData.vaoVersion = this.version;
+		ownerData.vaoAttributes = attributes;
+		ownerData.vaoIndex = index;
+
 		const indexData = ( index !== null ) ? backend.get( index ) : null;
 		const indexGPU = ( indexData !== null ) ? indexData.bufferGPU : null;
+
+		ownerData.indexType = ( indexData !== null ) ? indexData.type : null;
 
 		if ( this._needsUpdate( ownerData, attributes, indexGPU ) === false ) return ownerData.vaoGPU;
 
@@ -33687,6 +35372,7 @@ class WebGLVertexArrayUtils {
 		this._releaseEntry( ownerData.vaoKey );
 
 		ownerData.vaoKey = undefined;
+		ownerData.vaoVersion = undefined;
 		ownerData.vaoGPU = undefined;
 		ownerData.vertexBuffers = undefined;
 		ownerData.indexBuffer = undefined;
@@ -33701,6 +35387,8 @@ class WebGLVertexArrayUtils {
 	 * @param {Object} bufferData - The backend data of the attribute buffer.
 	 */
 	releaseBuffer( bufferData ) {
+
+		this.version ++;
 
 		if ( bufferData.vaoKeys === undefined ) return;
 
@@ -33916,8 +35604,10 @@ class WebGLState {
 		// Below properties are intended to cache
 		// the WebGL state and are not explicitly
 		// documented for convenience reasons.
+		// Maps are used for WebGL constants because
+		// objects are slow with such large keys.
 
-		this.enabled = {};
+		this.enabled = new Map();
 		this.parameters = {};
 		this.currentFlipSided = null;
 		this.currentCullFace = null;
@@ -33957,8 +35647,8 @@ class WebGLState {
 
 		this.maxTextures = this.gl.getParameter( this.gl.MAX_TEXTURE_IMAGE_UNITS );
 		this.currentTextureSlot = null;
-		this.currentBoundTextures = {};
-		this.currentBoundBufferBases = {};
+		this.currentBoundTextures = new Map();
+		this.currentBoundBufferBases = new Map();
 
 		this._init();
 
@@ -34023,10 +35713,10 @@ class WebGLState {
 
 		const { enabled } = this;
 
-		if ( enabled[ id ] !== true ) {
+		if ( enabled.get( id ) !== true ) {
 
 			this.gl.enable( id );
-			enabled[ id ] = true;
+			enabled.set( id, true );
 
 		}
 
@@ -34044,10 +35734,10 @@ class WebGLState {
 
 		const { enabled } = this;
 
-		if ( enabled[ id ] !== false ) {
+		if ( enabled.get( id ) !== false ) {
 
 			this.gl.disable( id );
-			enabled[ id ] = false;
+			enabled.set( id, false );
 
 		}
 
@@ -35145,12 +36835,12 @@ class WebGLState {
 
 		}
 
-		let boundTexture = currentBoundTextures[ webglSlot ];
+		let boundTexture = currentBoundTextures.get( webglSlot );
 
 		if ( boundTexture === undefined ) {
 
 			boundTexture = { type: undefined, texture: undefined };
-			currentBoundTextures[ webglSlot ] = boundTexture;
+			currentBoundTextures.set( webglSlot, boundTexture );
 
 		}
 
@@ -35187,12 +36877,19 @@ class WebGLState {
 
 		const { gl } = this;
 
-		const key = `${target}-${index}`;
+		let buffers = this.currentBoundBufferBases.get( target );
 
-		if ( this.currentBoundBufferBases[ key ] !== buffer ) {
+		if ( buffers === undefined ) {
+
+			buffers = [];
+			this.currentBoundBufferBases.set( target, buffers );
+
+		}
+
+		if ( buffers[ index ] !== buffer ) {
 
 			gl.bindBufferBase( target, index, buffer );
-			this.currentBoundBufferBases[ key ] = buffer;
+			buffers[ index ] = buffer;
 
 			return true;
 
@@ -35212,7 +36909,7 @@ class WebGLState {
 
 		const { gl, currentTextureSlot, currentBoundTextures } = this;
 
-		const boundTexture = currentBoundTextures[ currentTextureSlot ];
+		const boundTexture = currentBoundTextures.get( currentTextureSlot );
 
 		if ( boundTexture !== undefined && boundTexture.type !== undefined ) {
 
@@ -35337,7 +37034,7 @@ class WebGLState {
 
 		// reset internal cache
 
-		this.enabled = {};
+		this.enabled = new Map();
 		this.parameters = {};
 		this.currentFlipSided = null;
 		this.currentCullFace = null;
@@ -35372,8 +37069,8 @@ class WebGLState {
 		this.currentDrawbuffers = new WeakMap();
 
 		this.currentTextureSlot = null;
-		this.currentBoundTextures = {};
-		this.currentBoundBufferBases = {};
+		this.currentBoundTextures = new Map();
+		this.currentBoundBufferBases = new Map();
 
 		this.currentScissor.set( 0, 0, gl.canvas.width, gl.canvas.height );
 		this.currentViewport.set( 0, 0, gl.canvas.width, gl.canvas.height );
@@ -36253,7 +37950,7 @@ class WebGLTextureUtils {
 	updateTexture( texture, options ) {
 
 		const { gl } = this;
-		const { width, height } = options;
+		const { width, height, y = 0 } = options;
 		const textureData = this.backend.get( texture );
 		const { textureGPU, glTextureType, glFormat, glType, glInternalFormat } = textureData;
 
@@ -36491,7 +38188,7 @@ class WebGLTextureUtils {
 			} else {
 
 				const image = getImage( options.image );
-				gl.texSubImage2D( glTextureType, 0, 0, 0, width, height, glFormat, glType, image );
+				gl.texSubImage2D( glTextureType, 0, 0, y, width, height, glFormat, glType, image );
 
 			}
 
@@ -38721,7 +40418,7 @@ class WebGLBackend extends Backend {
 
 		state.useProgram( programGPU );
 
-		this._bindUniforms( bindings );
+		this._bindUniforms( this._getBindingsData( bindings ) );
 
 		// the buffers are only bound to the default transform feedback object during the dispatch so
 		// no transform feedback object keeps the memory of disposed buffers allocated
@@ -38783,8 +40480,9 @@ class WebGLBackend extends Backend {
 
 			dualAttributeData.switchBuffers();
 
-
 		}
+
+		this.vertexArrayUtils.version ++;
 
 	}
 
@@ -38899,7 +40597,8 @@ class WebGLBackend extends Backend {
 	draw( renderObject/*, info*/ ) {
 
 		const { object, pipeline, material, context, hardwareClippingPlanes } = renderObject;
-		const { programGPU } = this.get( pipeline );
+		const pipelineData = this.get( pipeline );
+		const { programGPU } = pipelineData;
 
 		const { gl, state } = this;
 
@@ -38909,7 +40608,11 @@ class WebGLBackend extends Backend {
 
 		//
 
-		this._bindUniforms( renderObject.getBindings() );
+		const renderObjectData = this.get( renderObject );
+
+		if ( renderObjectData.bindingsData === undefined ) renderObjectData.bindingsData = this._getBindingsData( renderObject.getBindings() );
+
+		this._bindUniforms( renderObjectData.bindingsData );
 
 		const frontFaceCW = ( object.isMesh && object.matrixWorld.determinantAffine() < 0 );
 
@@ -38922,6 +40625,16 @@ class WebGLBackend extends Backend {
 		}
 
 		state.useProgram( programGPU );
+
+		// the rows of the object table, WebGL 2 has no first instance
+
+		if ( renderObject.kind !== null ) {
+
+			if ( pipelineData.firstInstanceLocation === undefined ) pipelineData.firstInstanceLocation = gl.getUniformLocation( programGPU, 'nodeUniformFirstInstance' );
+
+			gl.uniform1ui( pipelineData.firstInstanceLocation, drawParams.firstInstance );
+
+		}
 
 		// vertex state
 
@@ -38999,10 +40712,8 @@ class WebGLBackend extends Backend {
 
 			firstVertex *= index.array.BYTES_PER_ELEMENT;
 
-			const indexData = this.get( index );
-
 			renderer.index = index.count;
-			renderer.type = indexData.type;
+			renderer.type = renderObjectData.indexType;
 
 		} else {
 
@@ -40425,38 +42136,61 @@ class WebGLBackend extends Backend {
 	}
 
 	/**
-	 * Binds the given uniforms.
+	 * Returns the backend data of the given bindings in the order of their binding points. The data objects are
+	 * kept as long as the bindings are used.
 	 *
 	 * @private
 	 * @param {Array<BindGroup>} bindings - The bindings.
+	 * @return {{uniformBuffers: Array<Object>, textures: Array<Object>}} The data of the uniform buffers and textures.
 	 */
-	_bindUniforms( bindings ) {
+	_getBindingsData( bindings ) {
 
-		const { gl, state } = this;
-
-		let uniformBuffers = 0;
-		let textures = 0;
+		const uniformBuffers = [];
+		const textures = [];
 
 		for ( const bindGroup of bindings ) {
 
 			for ( const binding of bindGroup.bindings ) {
 
-				const bindingData = this.get( binding );
-
 				if ( binding.isUniformsGroup || binding.isUniformBuffer ) {
 
-					const index = uniformBuffers ++;
-					// TODO USE bindBufferRange to group multiple uniform buffers
-					state.bindBufferBase( gl.UNIFORM_BUFFER, index, bindingData.bufferGPU );
+					uniformBuffers.push( this.get( binding ) );
 
 				} else if ( binding.isSampledTexture ) {
 
-					const index = textures ++;
-					state.bindTexture( bindingData.glTextureType, bindingData.textureGPU, gl.TEXTURE0 + index );
+					textures.push( this.get( binding ) );
 
 				}
 
 			}
+
+		}
+
+		return { uniformBuffers, textures };
+
+	}
+
+	/**
+	 * Binds the given uniforms.
+	 *
+	 * @private
+	 * @param {{uniformBuffers: Array<Object>, textures: Array<Object>}} bindingsData - The backend data of the bindings.
+	 */
+	_bindUniforms( { uniformBuffers, textures } ) {
+
+		const { gl, state } = this;
+
+		for ( let i = 0; i < uniformBuffers.length; i ++ ) {
+
+			// TODO USE bindBufferRange to group multiple uniform buffers
+
+			state.bindBufferBase( gl.UNIFORM_BUFFER, i, uniformBuffers[ i ].bufferGPU );
+
+		}
+
+		for ( let i = 0; i < textures.length; i ++ ) {
+
+			state.bindTexture( textures[ i ].glTextureType, textures[ i ].textureGPU, gl.TEXTURE0 + i );
 
 		}
 
@@ -43715,7 +45449,7 @@ class WebGPUTextureUtils {
 
 			} else {
 
-				this._copyBufferToTexture( options.image, textureData.texture, textureDescriptorGPU, 0, texture.flipY );
+				this._copyBufferToTexture( options.image, textureData.texture, textureDescriptorGPU, 0, texture.flipY, 0, 0, options.y );
 
 			}
 
@@ -44139,8 +45873,9 @@ class WebGPUTextureUtils {
 	 * @param {boolean} flipY - Whether to flip texture data along their vertical axis or not.
 	 * @param {number} [depth=0] - The depth offset when copying array or 3D texture data.
 	 * @param {number} [mipLevel=0] - The mip level where the data should be copied to.
+	 * @param {number} [originY=0] - The first line of the texture where the data should be copied to.
 	 */
-	_copyBufferToTexture( image, textureGPU, textureDescriptorGPU, originDepth, flipY, depth = 0, mipLevel = 0 ) {
+	_copyBufferToTexture( image, textureGPU, textureDescriptorGPU, originDepth, flipY, depth = 0, mipLevel = 0, originY = 0 ) {
 
 		// @TODO: Consider to use GPUCommandEncoder.copyBufferToTexture()
 		// @TODO: Consider to support valid buffer layouts with other formats like RGB
@@ -44154,6 +45889,7 @@ class WebGPUTextureUtils {
 
 		_texelCopyTextureInfo.texture = textureGPU;
 		_texelCopyTextureInfo.mipLevel = mipLevel;
+		_texelCopyTextureInfo.origin.y = originY;
 		_texelCopyTextureInfo.origin.z = originDepth;
 
 		_texelCopyBufferLayout.offset = image.width * image.height * bytesPerTexel * depth;
@@ -46830,6 +48566,16 @@ ${ flowData.code }
 
 	}
 
+	/**
+	 * Returns the index of the drawn object in the object table. The first instance of a draw is its first object.
+	 *
+	 * @return {string} The object index.
+	 */
+	getObjectIndex() {
+
+		return this.getInstanceIndex();
+
+	}
 
 	/**
 	 * Returns a builtin representing the index of a compute invocation within the scope of a workgroup load.
@@ -51961,6 +53707,9 @@ class WebGPUBackend extends Backend {
 
 		const renderContextData = this.get( renderContext );
 
+		// they can't change during the render pass
+		renderContextData.formats = this._getFormats( renderContext );
+
 		//
 
 		const device = this.device;
@@ -52509,6 +54258,8 @@ class WebGPUBackend extends Backend {
 	finishRender( renderContext ) {
 
 		const renderContextData = this.get( renderContext );
+		renderContextData.formats = null;
+
 		const occlusionQueryCount = renderContext.occlusionQueryCount;
 		const occlusionData = this.getOcclusionData( renderContext );
 
@@ -53132,6 +54883,38 @@ class WebGPUBackend extends Backend {
 	}
 
 	/**
+	 * Returns the backend data of the bind groups and buffers of a render object. The data objects are
+	 * kept until an attribute is disposed, since every lookup is slow when all objects are different.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {Array<BindGroup>} bindings - The bind groups.
+	 * @param {Array<BufferAttribute>} vertexBuffers - The vertex buffers.
+	 * @param {?BufferAttribute} index - The index.
+	 * @return {{bindingsData: Array<Object>, vertexBuffersData: Array<Object>, indexData: ?Object}} The data.
+	 */
+	_getDrawData( renderObject, bindings, vertexBuffers, index ) {
+
+		const data = this.get( renderObject );
+		const { disposeVersion } = this.renderer._attributes;
+
+		if ( data.vertexBuffers !== vertexBuffers || data.index !== index || data.disposeVersion !== disposeVersion ) {
+
+			data.vertexBuffers = vertexBuffers;
+			data.index = index;
+			data.disposeVersion = disposeVersion;
+
+			data.bindingsData = bindings.map( ( bindGroup ) => this.get( bindGroup ) );
+			data.vertexBuffersData = vertexBuffers.map( ( vertexBuffer ) => this.get( vertexBuffer ) );
+			data.indexData = index !== null ? this.get( index ) : null;
+
+		}
+
+		return data;
+
+	}
+
+	/**
 	 * Internal draw function that performs the draw with the given pass encoder.
 	 *
 	 * @private
@@ -53152,6 +54935,8 @@ class WebGPUBackend extends Backend {
 
 		const index = renderObject.getIndex();
 		const hasIndex = ( index !== null );
+
+		const { bindingsData, vertexBuffersData, indexData } = this._getDrawData( renderObject, bindings, vertexBuffers, index );
 
 		// pipeline
 
@@ -53174,8 +54959,7 @@ class WebGPUBackend extends Backend {
 
 			// compare native bind groups
 
-			const bindGroup = bindings[ i ];
-			const bindGroupGPU = this.get( bindGroup ).group;
+			const bindGroupGPU = bindingsData[ i ].group;
 
 			if ( currentBindingGroups[ i ] !== bindGroupGPU ) {
 
@@ -53194,7 +54978,7 @@ class WebGPUBackend extends Backend {
 
 			if ( currentSets.index !== index ) {
 
-				const buffer = this.get( index ).buffer;
+				const buffer = indexData.buffer;
 				const indexFormat = ( index.array instanceof Uint16Array ) ? GPUIndexFormat.Uint16 : GPUIndexFormat.Uint32;
 
 				passEncoderGPU.setIndexBuffer( buffer, indexFormat );
@@ -53211,7 +54995,7 @@ class WebGPUBackend extends Backend {
 
 			if ( currentSets.attributes[ i ] !== vertexBuffer ) {
 
-				const buffer = this.get( vertexBuffer ).buffer;
+				const buffer = vertexBuffersData[ i ].buffer;
 				passEncoderGPU.setVertexBuffer( i, buffer );
 
 				currentSets.attributes[ i ] = vertexBuffer;
@@ -53283,7 +55067,7 @@ class WebGPUBackend extends Backend {
 
 		} else if ( hasIndex === true ) {
 
-			const { vertexCount: indexCount, instanceCount, firstVertex: firstIndex } = drawParams;
+			const { vertexCount: indexCount, instanceCount, firstVertex: firstIndex, firstInstance } = drawParams;
 
 			const indirect = renderObject.getIndirect();
 
@@ -53301,7 +55085,7 @@ class WebGPUBackend extends Backend {
 
 			} else {
 
-				passEncoderGPU.drawIndexed( indexCount, instanceCount, firstIndex, 0, 0 );
+				passEncoderGPU.drawIndexed( indexCount, instanceCount, firstIndex, 0, firstInstance );
 
 				info.update( object, indexCount, instanceCount );
 
@@ -53309,7 +55093,7 @@ class WebGPUBackend extends Backend {
 
 		} else {
 
-			const { vertexCount, instanceCount, firstVertex } = drawParams;
+			const { vertexCount, instanceCount, firstVertex, firstInstance } = drawParams;
 
 			const indirect = renderObject.getIndirect();
 
@@ -53327,7 +55111,7 @@ class WebGPUBackend extends Backend {
 
 			} else {
 
-				passEncoderGPU.draw( vertexCount, instanceCount, firstVertex, 0 );
+				passEncoderGPU.draw( vertexCount, instanceCount, firstVertex, firstInstance );
 
 				info.update( object, vertexCount, instanceCount );
 
@@ -53503,6 +55287,26 @@ class WebGPUBackend extends Backend {
 
 	}
 
+	/**
+	 * Returns the formats of a render context that are part of its render pipelines.
+	 *
+	 * @private
+	 * @param {RenderContext} renderContext - The render context.
+	 * @return {{sampleCount: number, colorSpace: string, colorFormat: string, depthStencilFormat: string}} The formats.
+	 */
+	_getFormats( renderContext ) {
+
+		const utils = this.utils;
+
+		return {
+			sampleCount: utils.getSampleCountRenderContext( renderContext ),
+			colorSpace: utils.getCurrentColorSpace( renderContext ),
+			colorFormat: utils.getCurrentColorFormats( renderContext ).join(),
+			depthStencilFormat: utils.getCurrentDepthStencilFormat( renderContext )
+		};
+
+	}
+
 	// cache key
 
 	/**
@@ -53519,26 +55323,15 @@ class WebGPUBackend extends Backend {
 
 		const utils = this.utils;
 
-		const sampleCount = utils.getSampleCountRenderContext( renderObject.context );
-		const colorSpace = utils.getCurrentColorSpace( renderObject.context );
-		const colorFormat = utils.getCurrentColorFormats( renderObject.context ).join();
-		const depthStencilFormat = utils.getCurrentDepthStencilFormat( renderObject.context );
+		const { sampleCount, colorSpace, colorFormat, depthStencilFormat } = this.get( renderObject.context ).formats || this._getFormats( renderObject.context );
 		const primitiveTopology = utils.getPrimitiveTopology( object, material );
 		const stripIndexFormat = utils.getStripIndexFormat( object, geometry );
 		const frontFaceCW = ( object.isMesh && object.matrixWorld.determinantAffine() < 0 );
 
 		let needsUpdate = false;
 
-		if ( data.material !== material || data.materialVersion !== material.version ||
-			data.transparent !== material.transparent || data.blending !== material.blending || data.premultipliedAlpha !== material.premultipliedAlpha ||
-			data.blendSrc !== material.blendSrc || data.blendDst !== material.blendDst || data.blendEquation !== material.blendEquation ||
-			data.blendSrcAlpha !== material.blendSrcAlpha || data.blendDstAlpha !== material.blendDstAlpha || data.blendEquationAlpha !== material.blendEquationAlpha ||
-			data.colorWrite !== material.colorWrite || data.depthWrite !== material.depthWrite || data.depthTest !== material.depthTest || data.depthFunc !== material.depthFunc ||
-			data.stencilWrite !== material.stencilWrite || data.stencilFunc !== material.stencilFunc ||
-			data.stencilFail !== material.stencilFail || data.stencilZFail !== material.stencilZFail || data.stencilZPass !== material.stencilZPass ||
-			data.stencilFuncMask !== material.stencilFuncMask || data.stencilWriteMask !== material.stencilWriteMask ||
-			data.polygonOffset !== material.polygonOffset || data.polygonOffsetFactor !== material.polygonOffsetFactor || data.polygonOffsetUnits !== material.polygonOffsetUnits ||
-			data.side !== material.side || data.alphaToCoverage !== material.alphaToCoverage ||
+		if ( updatePipelineState( data, material ) === true || data.material !== material || data.materialVersion !== material.version ||
+			data.side !== material.side ||
 			data.sampleCount !== sampleCount || data.colorSpace !== colorSpace ||
 			data.colorFormat !== colorFormat || data.depthStencilFormat !== depthStencilFormat ||
 			data.primitiveTopology !== primitiveTopology || data.stripIndexFormat !== stripIndexFormat ||
@@ -53548,16 +55341,7 @@ class WebGPUBackend extends Backend {
 		) {
 
 			data.material = material; data.materialVersion = material.version;
-			data.transparent = material.transparent; data.blending = material.blending; data.premultipliedAlpha = material.premultipliedAlpha;
-			data.blendSrc = material.blendSrc; data.blendDst = material.blendDst; data.blendEquation = material.blendEquation;
-			data.blendSrcAlpha = material.blendSrcAlpha; data.blendDstAlpha = material.blendDstAlpha; data.blendEquationAlpha = material.blendEquationAlpha;
-			data.colorWrite = material.colorWrite;
-			data.depthWrite = material.depthWrite; data.depthTest = material.depthTest; data.depthFunc = material.depthFunc;
-			data.stencilWrite = material.stencilWrite; data.stencilFunc = material.stencilFunc;
-			data.stencilFail = material.stencilFail; data.stencilZFail = material.stencilZFail; data.stencilZPass = material.stencilZPass;
-			data.stencilFuncMask = material.stencilFuncMask; data.stencilWriteMask = material.stencilWriteMask;
-			data.polygonOffset = material.polygonOffset; data.polygonOffsetFactor = material.polygonOffsetFactor; data.polygonOffsetUnits = material.polygonOffsetUnits;
-			data.side = material.side; data.alphaToCoverage = material.alphaToCoverage;
+			data.side = material.side;
 			data.sampleCount = sampleCount;
 			data.colorSpace = colorSpace;
 			data.colorFormat = colorFormat;
