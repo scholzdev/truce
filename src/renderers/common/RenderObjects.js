@@ -401,7 +401,22 @@ class RenderObjects {
 		// the bindings of the first render object are already used by a draw call, so they can't be updated anymore.
 		// a callback can change the side without a new version of the material, but the shader depends on it
 
-		return this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ renderObject.copy }-${ material.side }`, kind );
+		const getCopy = () => this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ renderObject.copy }-${ material.side }`, kind );
+
+		let copy = getCopy();
+
+		// a new first render object does not know which copies the other epochs of this render call already use
+
+		while ( copy.renderId === renderId && copy.epoch !== epoch ) {
+
+			renderObject.copy ++;
+			copy = getCopy();
+
+		}
+
+		copy.epoch = epoch;
+
+		return copy;
 
 	}
 

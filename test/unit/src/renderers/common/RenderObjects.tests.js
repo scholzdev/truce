@@ -517,6 +517,50 @@ export default QUnit.module( 'Renderers', () => {
 
 			} );
 
+			pixelTest( 'callbacks that need more than one copy of the bindings', async ( assert, scene, draw ) => {
+
+				// Eight planes, each one 2 pixels wide. The odd ones have callbacks that change the material of the even ones.
+
+				const geometry = new PlaneGeometry( 0.25, 2 );
+				const material = new MeshBasicMaterial();
+				const { color } = material;
+
+				const meshes = Array.from( { length: 8 }, ( _, i ) => {
+
+					const mesh = new Mesh( geometry, i % 2 ? new MeshBasicMaterial( { color: 0 } ) : material );
+					mesh.position.x = ( i - 3.5 ) / 4;
+					mesh.renderOrder = i;
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				} );
+
+				const check = async ( colors, message ) => {
+
+					color.setRGB( 1, 1, 1 );
+					assert.deepEqual( await draw(), colors.flatMap( ( red ) => [ red, red, 0, 0 ] ), message );
+
+				};
+
+				await check( [ 255, 255, 255, 255 ], 'without callbacks' );
+
+				meshes[ 1 ].onBeforeRender = () => color.setRGB( 0.2, 0, 0 );
+				meshes[ 3 ].onBeforeRender = () => {
+
+					color.setRGB( 0.4, 0, 0 );
+					material.needsUpdate = true;
+
+				};
+
+				meshes[ 5 ].onBeforeRender = () => color.setRGB( 0.6, 0, 0 );
+
+				material.side = DoubleSide; // noticed with the new version
+
+				for ( let i = 0; i < 3; i ++ ) await check( [ 255, 51, 102, 153 ], `frame ${ i }` );
+
+			} );
+
 			pixelTest( 'a value that changes back', async ( assert, scene, draw ) => {
 
 				const createMap = ( red ) => {
