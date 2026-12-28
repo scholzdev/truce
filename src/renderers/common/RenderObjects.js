@@ -6,6 +6,7 @@ const _chainKeys = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
 
 const isInstanced = ( buffer ) => buffer.isInstancedBufferAttribute === true || buffer.isInstancedInterleavedBuffer === true;
+const isShareable = ( renderObject ) => renderObject.getNodeBuilderState().readsObject === false && renderObject.getVertexBuffers().some( isInstanced ) === false;
 
 /**
  * This module manages the render objects of the renderer.
@@ -106,7 +107,6 @@ class RenderObjects {
 		const chainMap = this.getChainMap( passId );
 
 		const sourceMaterial = this.renderer._currentSourceMaterial;
-		const sourceMaterialVersion = sourceMaterial !== null ? sourceMaterial.version : 0;
 
 		// set chain keys
 
@@ -131,49 +131,7 @@ class RenderObjects {
 
 		} else {
 
-			let force = false;
-
-			// update references
-
-			renderObject.object = object;
-			renderObject.camera = camera;
-
-			// clipping and geometry updates
-
-			renderObject.updateClipping( clippingContext );
-
-			if ( renderObject.needsGeometryUpdate ) {
-
-				renderObject.setGeometry( object.geometry );
-
-				// structural change, force into rebuild
-
-				if ( renderObject.initialGeometryCacheKey !== renderObject.getGeometryCacheKey() ) {
-
-					force = true;
-
-				}
-
-			}
-
-			// check if a new render object (rebuild) is required
-
-			if ( renderObject.version !== material.version || renderObject.sourceMaterialVersion !== sourceMaterialVersion || renderObject.needsUpdate || force ) {
-
-				if ( renderObject.initialCacheKey !== renderObject.getCacheKey() ) {
-
-					renderObject.dispose();
-
-					renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
-
-				} else {
-
-					renderObject.version = material.version;
-					renderObject.sourceMaterialVersion = sourceMaterialVersion;
-
-				}
-
-			}
+			renderObject = this._update( renderObject, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
 
 		}
 
@@ -187,6 +145,75 @@ class RenderObjects {
 		if ( sourceMaterial !== null ) chainKeys[ 4 ] = null;
 
 		//
+
+		return renderObject;
+
+	}
+
+	/**
+	 * Updates an existing render object before it is used, or replaces it if its shader is outdated.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {Object3D} object - The 3D object.
+	 * @param {Material} material - The 3D object's material.
+	 * @param {Scene} scene - The scene the 3D object belongs to.
+	 * @param {Camera} camera - The camera the 3D object should be rendered with.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {?number} [kind=null] - The kind of the object if the render object is shared with the object table.
+	 * @return {RenderObject} The render object.
+	 */
+	_update( renderObject, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind ) {
+
+		const sourceMaterial = this.renderer._currentSourceMaterial;
+		const sourceMaterialVersion = sourceMaterial !== null ? sourceMaterial.version : 0;
+
+		let force = false;
+
+		// update references
+
+		renderObject.object = object;
+		renderObject.camera = camera;
+
+		// clipping and geometry updates
+
+		renderObject.updateClipping( clippingContext );
+
+		if ( renderObject.needsGeometryUpdate ) {
+
+			renderObject.setGeometry( object.geometry );
+
+			// structural change, force into rebuild
+
+			if ( renderObject.initialGeometryCacheKey !== renderObject.getGeometryCacheKey() ) {
+
+				force = true;
+
+			}
+
+		}
+
+		// check if a new render object (rebuild) is required
+
+		if ( renderObject.version !== material.version || renderObject.sourceMaterialVersion !== sourceMaterialVersion || renderObject.needsUpdate || force ) {
+
+			if ( renderObject.initialCacheKey !== renderObject.getCacheKey() ) {
+
+				renderObject.dispose();
+
+				renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
+
+			} else {
+
+				renderObject.version = material.version;
+				renderObject.sourceMaterialVersion = sourceMaterialVersion;
+
+			}
+
+		}
 
 		return renderObject;
 
@@ -212,11 +239,51 @@ class RenderObjects {
 
 		const { run, epoch } = objectTable;
 		const kind = run.kind & ~ CAST_SHADOW;
-		const sharedId = `${ passId }-${ kind }`;
+		const renderItem = run.list[ run.start ];
 
-		const renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, sharedId, kind );
+		let renderObject = renderItem.renderObject;
 
-		if ( renderObject.getNodeBuilderState().readsObject === true || renderObject.getVertexBuffers().some( isInstanced ) ) return null;
+		if ( renderObject !== null && renderObject.geometry === object.geometry && renderObject.material === material && renderObject.kind === kind &&
+			renderObject.context === renderContext && renderObject.lightsNode === lightsNode && renderObject.passId === passId &&
+			renderObject._sourceMaterial === this.renderer._currentSourceMaterial ) {
+
+			// nothing can change until the next render call or the next epoch
+			if ( renderObject.renderId === renderId && renderObject.epoch === epoch && renderObject.copy === 0 ) return isShareable( renderObject ) === true ? renderObject : null;
+
+			// it can be drawn without an update
+
+			if ( epoch === 0 && ( objectTable.changed === false || renderObject.getNodeBuilderState().isObserved === true ) &&
+				renderObject.getMonitor().isUnchanged( renderObject, renderId ) === true && isShareable( renderObject ) === true ) {
+
+				renderObject.object = object;
+				renderObject.camera = camera;
+				renderObject.renderId = renderId;
+				renderObject.epoch = 0;
+				renderObject.copy = 0;
+
+				return renderObject;
+
+			}
+
+			renderObject = this._update( renderObject, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId + kind, kind );
+
+		} else {
+
+			renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId + kind, kind );
+
+		}
+
+		renderObject.passId = passId;
+		renderItem.renderObject = renderObject;
+
+		if ( isShareable( renderObject ) === false ) {
+
+			renderObject.renderId = renderId;
+			renderObject.epoch = epoch;
+
+			return null;
+
+		}
 
 		if ( renderObject.renderId !== renderId ) {
 
@@ -234,7 +301,7 @@ class RenderObjects {
 
 		// the bindings of the first render object are already used by a draw call, so they can't be updated anymore
 
-		return this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ sharedId }-${ renderObject.copy }`, kind );
+		return this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ passId + kind }-${ renderObject.copy }`, kind );
 
 	}
 

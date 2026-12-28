@@ -19,6 +19,7 @@ const RECEIVE_SHADOW = 1;
 const SHIFTED = 2;
 const MIRRORED = 4;
 export const CAST_SHADOW = 8;
+export const PLAIN = 16;
 
 const { onBeforeRender, onAfterRender, onBeforeShadow, onAfterShadow } = Object3D.prototype;
 
@@ -43,12 +44,10 @@ export function hasCallback( object ) {
  * geometry and material.
  *
  * @private
- * @param {Object3D} object - The 3D object.
- * @param {BufferGeometry} geometry - The geometry of its render item.
- * @param {ClippingContext} clippingContext - The clipping context.
+ * @param {Object} renderItem - The render item.
  * @return {boolean} Whether the object can be drawn with the object table or not.
  */
-export function isPlainMesh( object, geometry, clippingContext ) {
+function isPlainMesh( { object, geometry, clippingContext } ) {
 
 	const { morphAttributes } = geometry;
 
@@ -254,9 +253,7 @@ class ObjectTable {
 
 			for ( let i = 0, l = list.length; i < l; i ++, row ++ ) {
 
-				const { object } = list[ i ];
-
-				if ( object.isMesh === true && this._writeRow( row, object ) === true ) this.changed = true;
+				if ( this._writeRow( row, list[ i ] ) === true ) this.changed = true;
 
 			}
 
@@ -302,7 +299,7 @@ class ObjectTable {
 			const item = list[ end ];
 
 			if ( item.geometry !== geometry || item.material !== material || item.group !== group || item.clippingContext !== clippingContext ||
-				kinds[ row + end - start ] !== kind || isPlainMesh( item.object, geometry, clippingContext ) === false ) break;
+				kinds[ row + end - start ] !== kind ) break;
 
 		}
 
@@ -324,7 +321,7 @@ class ObjectTable {
 
 		for ( let i = 0; i < count; i ++ ) {
 
-			if ( this._writeRow( row + i, list[ start + i ].object ) === true ) changed = true;
+			if ( this._writeRow( row + i, list[ start + i ] ) === true ) changed = true;
 			if ( this.kinds[ row + i ] !== kind ) valid = false;
 
 		}
@@ -373,18 +370,28 @@ class ObjectTable {
 	 *
 	 * @private
 	 * @param {number} row - The row.
-	 * @param {Object3D} object - The 3D object.
+	 * @param {Object} renderItem - The render item of the object.
 	 * @return {boolean} Whether the row changed or not.
 	 */
-	_writeRow( row, object ) {
+	_writeRow( row, renderItem ) {
 
 		const { matrices, kinds } = this;
+
+		if ( isPlainMesh( renderItem ) === false ) {
+
+			kinds[ row ] &= MIRRORED;
+
+			return false;
+
+		}
+
+		const { object } = renderItem;
 		const { data } = this.texture.image;
 		const elements = object.matrixWorld.elements;
 		const matrixOffset = row * 16;
 		const offset = row * FLOATS_PER_OBJECT;
 
-		let kind = kinds[ row ] & MIRRORED;
+		let kind = PLAIN | ( kinds[ row ] & MIRRORED );
 		let changed = false;
 
 		for ( let i = 0; i < 16; i ++ ) {
@@ -412,7 +419,7 @@ class ObjectTable {
 
 			}
 
-			kind = object.matrixWorld.determinantAffine() < 0 ? MIRRORED : 0;
+			kind = object.matrixWorld.determinantAffine() < 0 ? PLAIN | MIRRORED : PLAIN;
 
 		}
 

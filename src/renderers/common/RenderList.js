@@ -269,7 +269,8 @@ class RenderList {
 				renderOrder: object.renderOrder,
 				z: z,
 				group: group,
-				clippingContext: clippingContext
+				clippingContext: clippingContext,
+				renderObject: null // the shared render object of the last draw call, see `RenderObjects.getShared()`
 			};
 
 			this.renderItems[ this.renderItemsIndex ] = renderItem;
@@ -469,6 +470,7 @@ function resetRenderItem( renderItem ) {
 	renderItem.z = null;
 	renderItem.group = null;
 	renderItem.clippingContext = null;
+	renderItem.renderObject = null;
 
 }
 

@@ -286,6 +286,14 @@ class RenderObject {
 		this.kind = kind;
 
 		/**
+		 * The ID of the pass in which the render object is shared.
+		 *
+		 * @type {?string}
+		 * @default null
+		 */
+		this.passId = null;
+
+		/**
 		 * The initial node cache key.
 		 *
 		 * @type {number}
@@ -1153,6 +1161,9 @@ class RenderObject {
 		}
 
 		this.onDispose();
+
+		// render items don't use it anymore
+		this.kind = null;
 
 	}
 

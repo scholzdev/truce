@@ -5,6 +5,7 @@ import { GPUFeatureName, GPULoadOp, GPUStoreOp, GPUIndexFormat, GPUTextureViewDi
 
 import WGSLNodeBuilder from './nodes/WGSLNodeBuilder.js';
 import Backend from '../common/Backend.js';
+import { updatePipelineState } from '../common/PipelineState.js';
 
 import WebGPUUtils, { submit } from './utils/WebGPUUtils.js';
 import WebGPUAttributeUtils from './utils/WebGPUAttributeUtils.js';
@@ -898,6 +899,9 @@ class WebGPUBackend extends Backend {
 
 		const renderContextData = this.get( renderContext );
 
+		// they can't change during the render pass
+		renderContextData.formats = this._getFormats( renderContext );
+
 		//
 
 		const device = this.device;
@@ -1446,6 +1450,8 @@ class WebGPUBackend extends Backend {
 	finishRender( renderContext ) {
 
 		const renderContextData = this.get( renderContext );
+		renderContextData.formats = null;
+
 		const occlusionQueryCount = renderContext.occlusionQueryCount;
 		const occlusionData = this.getOcclusionData( renderContext );
 
@@ -2440,6 +2446,26 @@ class WebGPUBackend extends Backend {
 
 	}
 
+	/**
+	 * Returns the formats of a render context that are part of its render pipelines.
+	 *
+	 * @private
+	 * @param {RenderContext} renderContext - The render context.
+	 * @return {{sampleCount: number, colorSpace: string, colorFormat: string, depthStencilFormat: string}} The formats.
+	 */
+	_getFormats( renderContext ) {
+
+		const utils = this.utils;
+
+		return {
+			sampleCount: utils.getSampleCountRenderContext( renderContext ),
+			colorSpace: utils.getCurrentColorSpace( renderContext ),
+			colorFormat: utils.getCurrentColorFormats( renderContext ).join(),
+			depthStencilFormat: utils.getCurrentDepthStencilFormat( renderContext )
+		};
+
+	}
+
 	// cache key
 
 	/**
@@ -2456,26 +2482,15 @@ class WebGPUBackend extends Backend {
 
 		const utils = this.utils;
 
-		const sampleCount = utils.getSampleCountRenderContext( renderObject.context );
-		const colorSpace = utils.getCurrentColorSpace( renderObject.context );
-		const colorFormat = utils.getCurrentColorFormats( renderObject.context ).join();
-		const depthStencilFormat = utils.getCurrentDepthStencilFormat( renderObject.context );
+		const { sampleCount, colorSpace, colorFormat, depthStencilFormat } = this.get( renderObject.context ).formats || this._getFormats( renderObject.context );
 		const primitiveTopology = utils.getPrimitiveTopology( object, material );
 		const stripIndexFormat = utils.getStripIndexFormat( object, geometry );
 		const frontFaceCW = ( object.isMesh && object.matrixWorld.determinantAffine() < 0 );
 
 		let needsUpdate = false;
 
-		if ( data.material !== material || data.materialVersion !== material.version ||
-			data.transparent !== material.transparent || data.blending !== material.blending || data.premultipliedAlpha !== material.premultipliedAlpha ||
-			data.blendSrc !== material.blendSrc || data.blendDst !== material.blendDst || data.blendEquation !== material.blendEquation ||
-			data.blendSrcAlpha !== material.blendSrcAlpha || data.blendDstAlpha !== material.blendDstAlpha || data.blendEquationAlpha !== material.blendEquationAlpha ||
-			data.colorWrite !== material.colorWrite || data.depthWrite !== material.depthWrite || data.depthTest !== material.depthTest || data.depthFunc !== material.depthFunc ||
-			data.stencilWrite !== material.stencilWrite || data.stencilFunc !== material.stencilFunc ||
-			data.stencilFail !== material.stencilFail || data.stencilZFail !== material.stencilZFail || data.stencilZPass !== material.stencilZPass ||
-			data.stencilFuncMask !== material.stencilFuncMask || data.stencilWriteMask !== material.stencilWriteMask ||
-			data.polygonOffset !== material.polygonOffset || data.polygonOffsetFactor !== material.polygonOffsetFactor || data.polygonOffsetUnits !== material.polygonOffsetUnits ||
-			data.side !== material.side || data.alphaToCoverage !== material.alphaToCoverage ||
+		if ( updatePipelineState( data, material ) === true || data.material !== material || data.materialVersion !== material.version ||
+			data.side !== material.side ||
 			data.sampleCount !== sampleCount || data.colorSpace !== colorSpace ||
 			data.colorFormat !== colorFormat || data.depthStencilFormat !== depthStencilFormat ||
 			data.primitiveTopology !== primitiveTopology || data.stripIndexFormat !== stripIndexFormat ||
@@ -2485,16 +2500,7 @@ class WebGPUBackend extends Backend {
 		) {
 
 			data.material = material; data.materialVersion = material.version;
-			data.transparent = material.transparent; data.blending = material.blending; data.premultipliedAlpha = material.premultipliedAlpha;
-			data.blendSrc = material.blendSrc; data.blendDst = material.blendDst; data.blendEquation = material.blendEquation;
-			data.blendSrcAlpha = material.blendSrcAlpha; data.blendDstAlpha = material.blendDstAlpha; data.blendEquationAlpha = material.blendEquationAlpha;
-			data.colorWrite = material.colorWrite;
-			data.depthWrite = material.depthWrite; data.depthTest = material.depthTest; data.depthFunc = material.depthFunc;
-			data.stencilWrite = material.stencilWrite; data.stencilFunc = material.stencilFunc;
-			data.stencilFail = material.stencilFail; data.stencilZFail = material.stencilZFail; data.stencilZPass = material.stencilZPass;
-			data.stencilFuncMask = material.stencilFuncMask; data.stencilWriteMask = material.stencilWriteMask;
-			data.polygonOffset = material.polygonOffset; data.polygonOffsetFactor = material.polygonOffsetFactor; data.polygonOffsetUnits = material.polygonOffsetUnits;
-			data.side = material.side; data.alphaToCoverage = material.alphaToCoverage;
+			data.side = material.side;
 			data.sampleCount = sampleCount;
 			data.colorSpace = colorSpace;
 			data.colorFormat = colorFormat;

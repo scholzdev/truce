@@ -2,6 +2,7 @@ import { RenderObjectRefreshType, DynamicDrawUsage } from '../../../constants.js
 import { getZLayer } from '../../../core/Object3D.js';
 import { hasZLayerShift } from '../../../nodes/accessors/ZLayer.js';
 import { nthDecal } from '../../../objects/Decal.js';
+import { updatePipelineState } from '../../../renderers/common/PipelineState.js';
 
 const refreshUniforms = [
 	'alphaMap',
@@ -126,6 +127,8 @@ const _textureCache = new WeakMap();
  */
 const _outputTargetCache = new WeakMap();
 
+let _sceneVersion = 0;
+
 /**
  * This class is used by {@link WebGPURenderer} as management component.
  * It's primary purpose is to determine whether render objects require a
@@ -147,6 +150,21 @@ class NodeMaterialObserver {
 		 * @type {WeakMap<RenderObject,Object>}
 		 */
 		this.renderObjects = new WeakMap();
+
+		/**
+		 * The state of the scenes per render context, see {@link NodeMaterialObserver#getSceneVersion}.
+		 *
+		 * @type {WeakMap<RenderContext,{key: string, version: number, outputTarget: Object}>}
+		 */
+		this.scenes = new WeakMap();
+
+		/**
+		 * The scene version of the current render ID.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.sceneVersion = 0;
 
 		/**
 		 * Whether the builder's context uses node objects or not.
@@ -245,8 +263,12 @@ class NodeMaterialObserver {
 
 			data = {
 				geometryId: geometry.id,
+				geometryData: this.getGeometryData( geometry ),
 				geometryVersion: this.getGeometryData( geometry )._version,
+				materialData: this.getMaterialData( renderObject.material ),
 				materialVersion: this.getMaterialData( renderObject.material )._version,
+				sceneVersion: 0,
+				side: renderObject.material.side,
 				attributesDisposeVersion: renderObject._geometries.attributes.disposeVersion,
 				// the object table of a shared render object holds the values of its objects
 				worldMatrix: renderObject.kind === null ? object.matrixWorld.clone() : null,
@@ -558,7 +580,8 @@ class NodeMaterialObserver {
 
 			}
 
-			data = { _renderId: - 1, _version: 0, properties, values };
+			data = { _renderId: - 1, _version: 0, properties, values, pipelineState: {} };
+			updatePipelineState( data.pipelineState, material );
 
 			_materialCache.set( material, data );
 
@@ -679,6 +702,121 @@ class NodeMaterialObserver {
 	}
 
 	/**
+	 * Increases the version of the material data if a property of the material changed. The properties are
+	 * checked just once per render for all render objects.
+	 *
+	 * @param {Material} material - The material.
+	 * @param {Object} materialData - The cached material data.
+	 * @param {number} renderId - The current render ID.
+	 */
+	updateMaterialVersion( material, materialData, renderId ) {
+
+		if ( materialData._renderId === renderId ) return;
+
+		materialData._renderId = renderId;
+
+		const hasNewState = updatePipelineState( materialData.pipelineState, material );
+
+		if ( this.equalsMaterialData( material, materialData ) === false || hasNewState === true ) materialData._version ++;
+
+	}
+
+	/**
+	 * Increases the version of the geometry data if an attribute, the index or the draw range of the geometry
+	 * changed. They are checked just once per render for all render objects.
+	 *
+	 * @param {BufferGeometry} geometry - The geometry.
+	 * @param {Object} geometryData - The cached geometry data.
+	 * @param {number} renderId - The current render ID.
+	 */
+	updateGeometryVersion( geometry, geometryData, renderId ) {
+
+		if ( geometryData._renderId === renderId ) return;
+
+		geometryData._renderId = renderId;
+
+		let changed = false;
+
+		// attributes
+
+		const attributes = geometry.attributes;
+		const storedAttributes = geometryData.attributes;
+
+		let currentAttributeCount = 0;
+		let storedAttributeCount = 0;
+
+		for ( const _ in attributes ) currentAttributeCount ++; // eslint-disable-line no-unused-vars
+
+		for ( const name in storedAttributes ) {
+
+			storedAttributeCount ++;
+
+			const storedAttributeData = storedAttributes[ name ];
+			const attribute = attributes[ name ];
+
+			if ( attribute === undefined ) {
+
+				// attribute was removed
+				delete storedAttributes[ name ];
+
+				changed = true;
+				continue;
+
+			}
+
+			const id = attribute.isInterleavedBufferAttribute ? attribute.data.uuid : attribute.id;
+			const version = attribute.isInterleavedBufferAttribute ? attribute.data.version : attribute.version;
+
+			if ( storedAttributeData.id !== id || storedAttributeData.version !== version ) {
+
+				storedAttributeData.id = id;
+				storedAttributeData.version = version;
+
+				changed = true;
+
+			}
+
+		}
+
+		if ( storedAttributeCount !== currentAttributeCount ) {
+
+			geometryData.attributes = this.getAttributesData( attributes );
+
+			changed = true;
+
+		}
+
+		// check index
+
+		const index = geometry.index;
+		const currentIndexId = index ? index.id : null;
+		const currentIndexVersion = index ? index.version : null;
+
+		if ( geometryData.indexId !== currentIndexId || geometryData.indexVersion !== currentIndexVersion ) {
+
+			geometryData.indexId = currentIndexId;
+			geometryData.indexVersion = currentIndexVersion;
+
+			changed = true;
+
+		}
+
+		// check drawRange
+
+		if ( geometryData.drawRange.start !== geometry.drawRange.start || geometryData.drawRange.count !== geometry.drawRange.count ) {
+
+			geometryData.drawRange.start = geometry.drawRange.start;
+			geometryData.drawRange.count = geometry.drawRange.count;
+
+			changed = true;
+
+		}
+
+		if ( changed === true ) geometryData._version ++;
+
+	}
+
+	/**
 	 * Returns `true` if the given render object has not changed its state.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
@@ -722,17 +860,9 @@ class NodeMaterialObserver {
 
 		// material
 
-		const materialData = this.getMaterialData( renderObject.material );
+		const { materialData } = renderObjectData;
 
-		// check the material properties just once per render for all render objects
-
-		if ( materialData._renderId !== renderId ) {
-
-			materialData._renderId = renderId;
-
-			if ( this.equalsMaterialData( material, materialData ) === false ) materialData._version ++;
-
-		}
+		this.updateMaterialVersion( material, materialData, renderId );
 
 		// a version mismatch means the material has changed since this render object was last refreshed
 
@@ -761,100 +891,16 @@ class NodeMaterialObserver {
 		if ( renderObjectData.geometryId !== geometry.id ) {
 
 			renderObjectData.geometryId = geometry.id;
-			renderObjectData.geometryVersion = this.getGeometryData( geometry )._version;
+			renderObjectData.geometryData = this.getGeometryData( geometry );
+			renderObjectData.geometryVersion = renderObjectData.geometryData._version;
 
 			return false;
 
 		}
 
-		const geometryData = this.getGeometryData( renderObject.geometry );
+		const { geometryData } = renderObjectData;
 
-		// check the geometry properties just once per render for all render objects
-
-		if ( geometryData._renderId !== renderId ) {
-
-			geometryData._renderId = renderId;
-
-			let changed = false;
-
-			// attributes
-
-			const attributes = geometry.attributes;
-			const storedAttributes = geometryData.attributes;
-
-			let currentAttributeCount = 0;
-			let storedAttributeCount = 0;
-
-			for ( const _ in attributes ) currentAttributeCount ++; // eslint-disable-line no-unused-vars
-
-			for ( const name in storedAttributes ) {
-
-				storedAttributeCount ++;
-
-				const storedAttributeData = storedAttributes[ name ];
-				const attribute = attributes[ name ];
-
-				if ( attribute === undefined ) {
-
-					// attribute was removed
-					delete storedAttributes[ name ];
-
-					changed = true;
-					continue;
-
-				}
-
-				const id = attribute.isInterleavedBufferAttribute ? attribute.data.uuid : attribute.id;
-				const version = attribute.isInterleavedBufferAttribute ? attribute.data.version : attribute.version;
-
-				if ( storedAttributeData.id !== id || storedAttributeData.version !== version ) {
-
-					storedAttributeData.id = id;
-					storedAttributeData.version = version;
-
-					changed = true;
-
-				}
-
-			}
-
-			if ( storedAttributeCount !== currentAttributeCount ) {
-
-				geometryData.attributes = this.getAttributesData( attributes );
-
-				changed = true;
-
-			}
-
-			// check index
-
-			const index = geometry.index;
-			const currentIndexId = index ? index.id : null;
-			const currentIndexVersion = index ? index.version : null;
-
-			if ( geometryData.indexId !== currentIndexId || geometryData.indexVersion !== currentIndexVersion ) {
-
-				geometryData.indexId = currentIndexId;
-				geometryData.indexVersion = currentIndexVersion;
-
-				changed = true;
-
-			}
-
-			// check drawRange
-
-			if ( geometryData.drawRange.start !== geometry.drawRange.start || geometryData.drawRange.count !== geometry.drawRange.count ) {
-
-				geometryData.drawRange.start = geometry.drawRange.start;
-				geometryData.drawRange.count = geometry.drawRange.count;
-
-				changed = true;
-
-			}
-
-			if ( changed === true ) geometryData._version ++;
-
-		}
+		this.updateGeometryVersion( geometry, geometryData, renderId );
 
 		// a version mismatch means the geometry has changed since this render object was last refreshed
 
@@ -1110,6 +1156,82 @@ class NodeMaterialObserver {
 	}
 
 	/**
+	 * Returns a version for everything the render objects of a render call have in common. It only stays the
+	 * same if the scene, the lights and the output of a render context did not change.
+	 *
+	 * @param {RenderObject} renderObject - One of the render objects.
+	 * @param {NodeFrame} nodeFrame - The current node frame.
+	 * @return {number} The scene version.
+	 */
+	getSceneVersion( renderObject, nodeFrame ) {
+
+		const { context, scene, lightsNode } = renderObject;
+		const { environment, environmentIntensity, environmentRotation } = scene;
+		const { renderer } = nodeFrame;
+
+		const outputTarget = this.getOutputTarget( renderer );
+		const lightsData = this.getLights( lightsNode, nodeFrame.renderId );
+
+		const key = [
+			scene.id, lightsNode.id, renderObject.getDynamicCacheKey(), renderObject._geometries.attributes.disposeVersion,
+			this.getOutputTargetData( outputTarget, context )._version, environmentIntensity, environmentRotation.toArray(),
+			environment !== null ? this.getTextureData( environment )._version : 0,
+			// the formats of the render pipelines
+			context.sampleCount, renderer.currentSamples, renderer.outputColorSpace,
+			...[ context.depthTexture, ...( context.textures || [] ) ].map( ( texture ) => texture && [ texture.format, texture.type, texture.internalFormat, texture.colorSpace ] ),
+			...lightsData.map( ( { map, cacheVersion, shadowMapWidth, shadowMapHeight } ) => [ map, cacheVersion, shadowMapWidth, shadowMapHeight ] )
+		].join();
+
+		let sceneData = this.scenes.get( context );
+
+		if ( sceneData === undefined ) {
+
+			sceneData = {};
+			this.scenes.set( context, sceneData );
+
+		}
+
+		if ( sceneData.key !== key || sceneData.outputTarget !== outputTarget ) {
+
+			sceneData.key = key;
+			sceneData.outputTarget = outputTarget;
+			sceneData.version = ++ _sceneVersion;
+
+		}
+
+		return sceneData.version;
+
+	}
+
+	/**
+	 * Whether nothing changed since the last refresh of a render object that is shared with the object table.
+	 * This is a short version of {@link NodeMaterialObserver#needsRefresh} that only compares versions. The
+	 * first render object of a render call always has to take the long way.
+	 *
+	 * @param {RenderObject} renderObject - The render object.
+	 * @param {number} renderId - The current render ID.
+	 * @return {boolean} Whether the render object is unchanged or not.
+	 */
+	isUnchanged( renderObject, renderId ) {
+
+		if ( this.renderId !== renderId || this.hasNode === true ) return false;
+
+		const { material, geometry } = renderObject;
+		const renderObjectData = this.renderObjects.get( renderObject );
+
+		if ( renderObjectData === undefined || renderObjectData.sceneVersion !== this.sceneVersion ||
+			renderObjectData.side !== material.side || renderObject.version !== material.version ) return false;
+
+		const { materialData, geometryData } = renderObjectData;
+
+		this.updateMaterialVersion( material, materialData, renderId );
+		this.updateGeometryVersion( geometry, geometryData, renderId );
+
+		return renderObjectData.materialVersion === materialData._version && renderObjectData.geometryVersion === geometryData._version;
+
+	}
+
+	/**
 	 * Checks if the given render object requires a refresh.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
@@ -1131,6 +1253,7 @@ class NodeMaterialObserver {
 		if ( this.renderId !== renderId ) {
 
 			this.renderId = renderId;
+			this.sceneVersion = this.getSceneVersion( renderObject, nodeFrame );
 
 			// no early out here. instead, use the equals() code path below so the internal cache state gets synched
 
@@ -1174,6 +1297,9 @@ class NodeMaterialObserver {
 			refreshType = RenderObjectRefreshType.FULL;
 
 		}
+
+		renderObjectData.sceneVersion = this.sceneVersion;
+		renderObjectData.side = renderObject.material.side;
 
 		return refreshType;
 

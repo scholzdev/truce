@@ -19,7 +19,7 @@ import Lighting from './Lighting.js';
 import XRManager from './XRManager.js';
 import InspectorBase from './InspectorBase.js';
 import CanvasTarget from './CanvasTarget.js';
-import ObjectTable, { hasCallback, isPlainMesh } from './ObjectTable.js';
+import ObjectTable, { hasCallback, PLAIN } from './ObjectTable.js';
 import { AttributeType } from './Constants.js';
 import StandardDrawingPipeline from './StandardDrawingPipeline.js';
 import BackgroundBlurGenerator from './extras/BackgroundBlurGenerator.js';
@@ -4065,17 +4065,19 @@ class Renderer {
 
 		for ( let i = 0, il = renderList.length; i < il; ) {
 
-			const { object, geometry, material, group, clippingContext } = renderList[ i ];
+			const { object, geometry, material, group, clippingContext, renderObject } = renderList[ i ];
 
 			let count = 1;
 
 			if ( useObjectTable === true ) {
 
-				if ( isPlainMesh( object, geometry, clippingContext ) && this._nodes.hasNodes( material ) === false ) {
+				const row = firstRow + i;
+				const isShared = renderObject !== null && renderObject.material === material;
+
+				if ( ( objectTable.kinds[ row ] & PLAIN ) !== 0 && ( isShared || this._nodes.hasNodes( material ) === false ) ) {
 
 					// the two sides of a transparent object are drawn before the next object
 					const isDoublePass = material.transparent === true && material.side === DoubleSide && material.forceSinglePass === false;
-					const row = firstRow + i;
 
 					if ( isDoublePass === false ) count = objectTable.getRunLength( renderList, i, row );
 
