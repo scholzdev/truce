@@ -188,6 +188,8 @@ class ClippingContext {
 			this.unionPlanes = Array.from( parentContext.unionPlanes );
 			this.parentVersion = parentContext.version;
 
+			update = true;
+
 		}
 
 		if ( this.clipIntersection !== clippingGroup.clipIntersection ) {

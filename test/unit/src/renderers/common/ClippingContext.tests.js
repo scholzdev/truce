@@ -70,8 +70,14 @@ export default QUnit.module( 'Renderers', () => {
 				root.updateGlobal( new Scene(), new PerspectiveCamera() );
 				assert.notStrictEqual( root.getGroupContext( group ).cacheKey, root.cacheKey, 'a plane needs its own shader' );
 
+				const inner = new ClippingGroup();
+				inner.clippingPlanes = [ new Plane() ];
+				assert.notStrictEqual( root.getGroupContext( group ).getGroupContext( inner ).cacheKey, root.cacheKey, 'a nested group' );
+
 				group.clippingPlanes = [];
+				inner.clippingPlanes = [];
 				assert.strictEqual( root.getGroupContext( group ).cacheKey, root.cacheKey, 'the same key as outside of the group' );
+				assert.strictEqual( root.getGroupContext( group ).getGroupContext( inner ).cacheKey, root.cacheKey, 'both groups lost their planes' );
 
 			} );
 
