@@ -17,7 +17,7 @@ import VarNode from '../../../nodes/core/VarNode.js';
 import ExpressionNode from '../../../nodes/code/ExpressionNode.js';
 
 import { FloatType, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, Compatibility, ShortType, UnsignedShortType } from '../../../constants.js';
-import { warn, error } from '../../../utils.js';
+import NodeError from '../../../nodes/core/NodeError.js';
 
 import { GPUShaderStage } from '../utils/WebGPUConstants.js';
 
@@ -518,9 +518,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 				} else {
 
-					code += `\t\tcoord.${ axis }`;
-
-					warn( `WebGPURenderer: Unsupported texture wrap type "${ wrap }" for vertex shader.` );
+					throw new Error( `THREE.WebGPURenderer: Unsupported wrapS, wrapT or wrapR of a texture: ${ wrap }. Use RepeatWrapping, ClampToEdgeWrapping or MirroredRepeatWrapping.` );
 
 				}
 
@@ -972,7 +970,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		} else {
 
-			error( `WebGPURenderer: THREE.TextureNode.gradient() does not support ${ shaderStage } shader.` );
+			throw new NodeError( `THREE.TSL: "grad()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -1017,7 +1015,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		} else {
 
-			error( `WebGPURenderer: THREE.DepthTexture.compareFunction() does not support ${ shaderStage } shader.` );
+			throw new NodeError( `THREE.TSL: "compare()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -1220,7 +1218,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		} else {
 
-			error( `WebGPURenderer: THREE.TextureNode.biasNode does not support ${ shaderStage } shader.` );
+			throw new NodeError( `THREE.TSL: "bias()" and "blur()" of a texture can't be used in the ${ shaderStage } stage, only in the fragment stage.` );
 
 		}
 
@@ -1363,9 +1361,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 				if ( shaderStage === 'vertex' ) {
 
-					warn( 'WebGPURenderer: Atomic operations are not supported in the vertex stage. They are only available in the fragment and compute stages.' );
-
-					return NodeAccess.READ_ONLY;
+					throw new NodeError( 'THREE.TSL: An atomic buffer can\'t be used in the vertex stage, only in the fragment stage and in compute shaders.', node.stackTrace );
 
 				}
 
@@ -1615,7 +1611,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		if ( this.isUnfilterableFormat( textureNode.value ) ) {
 
-			error( `TSL: The texture passed to '${ name }' must have a filterable format, e.g. not an integer or multisampled texture.` );
+			throw new NodeError( `THREE.TSL: The texture for the input "${ name }" can't be filtered, because it contains integers or several samples per pixel.`, textureNode.stackTrace );
 
 		}
 
@@ -1855,12 +1851,7 @@ ${ flowData.code }
 	 */
 	enableSubGroups() {
 
-		if ( this.renderer.hasFeature( 'subgroups' ) === false ) {
-
-			error( 'WGSLNodeBuilder: The \'subgroups\' feature is not supported by the current device.' );
-
-		}
-
+		this._requireFeature( 'subgroups' );
 		this.enableDirective( 'subgroups' );
 
 	}
@@ -1879,6 +1870,7 @@ ${ flowData.code }
 	 */
 	enableShaderF16() {
 
+		this._requireFeature( 'shader-f16' );
 		this.enableDirective( 'f16' );
 
 	}
@@ -1888,7 +1880,25 @@ ${ flowData.code }
 	 */
 	enableDualSourceBlending() {
 
+		this._requireFeature( 'dual-source-blending' );
 		this.enableDirective( 'dual_source_blending' );
+
+	}
+
+	/**
+	 * Checks whether the device has a feature that the shader uses.
+	 *
+	 * @private
+	 * @param {string} name - The name of the feature.
+	 * @throws {Error} If the device does not have the feature.
+	 */
+	_requireFeature( name ) {
+
+		if ( this.renderer.hasFeature( name ) === false ) {
+
+			throw new NodeError( `THREE.TSL: The shader uses the feature "${ name }", but this device does not have it. Check it before with renderer.hasFeature( '${ name }' ).` );
+
+		}
 
 	}
 

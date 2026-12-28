@@ -631,7 +631,7 @@ class ReflectorBaseNode extends Node {
 
 		_inReflector = false;
 
-		this.forceUpdate = false;
+		if ( renderer._hasErrors() === false ) this.forceUpdate = false;
 
 	}
 

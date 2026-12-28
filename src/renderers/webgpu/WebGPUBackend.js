@@ -17,7 +17,6 @@ import WebGPUTextureUtils from './utils/WebGPUTextureUtils.js';
 import { WebGPUCoordinateSystem, REVISION, HalfFloatType, Compatibility, CustomBlending } from '../../constants.js';
 import { Color } from '../../math/Color.js';
 import WebGPUTimestampQueryPool from './utils/WebGPUTimestampQueryPool.js';
-import { error, warnOnce } from '../../utils.js';
 
 import GPUBufferDescriptor from './descriptors/GPUBufferDescriptor.js';
 import GPUCommandEncoderDescriptor from './descriptors/GPUCommandEncoderDescriptor.js';
@@ -1651,6 +1650,65 @@ class WebGPUBackend extends Backend {
 	}
 
 	/**
+	 * Ends a render call that was interrupted by an error. The commands are not submitted, so nothing is drawn.
+	 *
+	 * @param {RenderContext} renderContext - The render context.
+	 */
+	cancelRender( renderContext ) {
+
+		const renderContextData = this.get( renderContext );
+
+		renderContextData.formats = null;
+		renderContextData.currentPass = null;
+		renderContextData.encoder = null;
+		renderContextData.renderBundles = [];
+		renderContextData._currentPass = null;
+		renderContextData._currentSets = null;
+
+		if ( renderContext.occlusionQueryCount > 0 ) {
+
+			// the results of the previous render call are still valid
+
+			const occlusionData = this.getOcclusionData( renderContext );
+
+			occlusionData.occlusionQuerySet.destroy();
+
+			occlusionData.occlusionQuerySet = occlusionData.currentOcclusionQuerySet;
+			occlusionData.occlusionQueryBuffer = occlusionData.currentOcclusionQueryBuffer;
+			occlusionData.occlusionQueryObjects = occlusionData.currentOcclusionQueryObjects;
+			occlusionData.currentOcclusionQuerySet = null;
+			occlusionData.currentOcclusionQueryBuffer = null;
+			occlusionData.currentOcclusionQueryObjects = null;
+			occlusionData.lastOcclusionObject = null;
+
+		}
+
+	}
+
+	/**
+	 * Resolves when everything that was sent to the graphics card until now is checked,
+	 * and its errors are reported.
+	 *
+	 * @async
+	 * @return {Promise} A Promise that resolves when the check is finished.
+	 */
+	async waitForValidation() {
+
+		this.device.pushErrorScope( 'validation' );
+
+		try {
+
+			await this.device.popErrorScope();
+
+		} catch ( _ ) {
+
+			// the device is lost, see `onDeviceLost()`
+
+		}
+
+	}
+
+	/**
 	 * Returns `true` if the given 3D object is fully occluded by other
 	 * 3D objects in the scene.
 	 *
@@ -1963,11 +2021,7 @@ class WebGPUBackend extends Backend {
 
 		// pipeline
 
-		const pipelineData = this.get( pipeline );
-
-		if ( pipelineData.error === true ) return;
-
-		const pipelineGPU = pipelineData.pipeline;
+		const pipelineGPU = this.get( pipeline ).pipeline;
 
 		if ( groupGPU.currentPipeline !== pipelineGPU ) {
 
@@ -2071,6 +2125,20 @@ class WebGPUBackend extends Backend {
 		groupData.passEncoderGPU.end();
 
 		submit( this.device, groupData.cmdEncoderGPU.finish() );
+
+	}
+
+	/**
+	 * Ends a compute call that was interrupted by an error. The commands are not submitted.
+	 *
+	 * @param {Node|Array<Node>} computeGroup - The compute node(s).
+	 */
+	cancelCompute( computeGroup ) {
+
+		const groupData = this.get( computeGroup );
+
+		groupData.passEncoderGPU = null;
+		groupData.cmdEncoderGPU = null;
 
 	}
 
@@ -2325,10 +2393,7 @@ class WebGPUBackend extends Backend {
 
 		const { object, context, pipeline } = renderObject;
 		const renderContextData = this.get( context );
-		const pipelineData = this.get( pipeline );
-		const pipelineGPU = pipelineData.pipeline;
-
-		if ( pipelineData.error === true ) return;
+		const pipelineGPU = this.get( pipeline ).pipeline;
 
 		const drawParams = renderObject.getDrawParameters();
 		if ( drawParams === null ) return;
@@ -2440,7 +2505,7 @@ class WebGPUBackend extends Backend {
 
 					if ( object.occlusionTest === true ) {
 
-						warnOnce( 'WebGPUBackend: Occlusion queries can not be recorded into render bundles.' );
+						throw new Error( 'THREE.WebGPUBackend: An object with occlusionTest = true can\'t be part of a BundleGroup.' );
 
 					}
 
@@ -2804,10 +2869,16 @@ class WebGPUBackend extends Backend {
 		_shaderModuleDescriptor.label = program.stage + ( program.name !== '' ? `_${ program.name }` : '' );
 		_shaderModuleDescriptor.code = program.code;
 
+		// errors in the code are reported by the pipelines that use the module, together with the material
+
+		this.device.pushErrorScope( 'validation' );
+
 		programGPU.module = {
 			module: this.device.createShaderModule( _shaderModuleDescriptor ),
 			entryPoint: 'main'
 		};
+
+		this.device.popErrorScope().catch( () => {} );
 
 		_shaderModuleDescriptor.reset();
 
@@ -2843,11 +2914,12 @@ class WebGPUBackend extends Backend {
 	 *
 	 * @param {ComputePipeline} computePipeline - The compute pipeline.
 	 * @param {Array<BindGroup>} bindings - The bindings.
-	 * @param {?Array<Promise>} [promises=null] - Optional compilation promises.
+	 * @param {?Array<Promise>} promises - Optional compilation promises.
+	 * @param {ComputeNode} computeNode - The compute node.
 	 */
-	createComputePipeline( computePipeline, bindings, promises = null ) {
+	createComputePipeline( computePipeline, bindings, promises, computeNode ) {
 
-		this.pipelineUtils.createComputePipeline( computePipeline, bindings, promises );
+		this.pipelineUtils.createComputePipeline( computePipeline, bindings, promises, computeNode );
 
 	}
 
@@ -3292,9 +3364,7 @@ class WebGPUBackend extends Backend {
 
 		if ( sourceGPU.format !== destinationGPU.format ) {
 
-			error( 'WebGPUBackend: copyFramebufferToTexture: Source and destination formats do not match.', sourceGPU.format, destinationGPU.format );
-
-			return;
+			throw new Error( `THREE.WebGPUBackend: copyFramebufferToTexture() needs two textures with the same format, but the framebuffer has "${ sourceGPU.format }" and the texture "${ destinationGPU.format }".` );
 
 		}
 

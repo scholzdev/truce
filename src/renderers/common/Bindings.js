@@ -99,7 +99,17 @@ class Bindings extends DataMap {
 
 			// bind groups are created once per object
 
-			this._createBindings( bindings );
+			try {
+
+				this._createBindings( bindings );
+
+			} catch ( error ) {
+
+				renderObject._bindings = null; // they were released
+
+				throw error;
+
+			}
 
 			renderObjectData.initialized = true;
 
@@ -128,9 +138,21 @@ class Bindings extends DataMap {
 
 				this._destroyBindings( computeNodeData.bindings );
 
+				computeNodeData.bindings = undefined;
+
 			}
 
-			this._createBindings( bindings );
+			try {
+
+				this._createBindings( bindings );
+
+			} catch ( error ) {
+
+				this.nodes.delete( computeNode ); // they were released, so the shader has to create new ones
+
+				throw error;
+
+			}
 
 			computeNodeData.initialized = true;
 			computeNodeData.bindings = bindings;
@@ -264,10 +286,9 @@ class Bindings extends DataMap {
 	 */
 	deleteForCompute( computeNode ) {
 
-		const computeNodeData = this.get( computeNode );
-		const bindings = computeNodeData.bindings || this.nodes.getForCompute( computeNode ).bindings;
+		const { bindings } = this.get( computeNode );
 
-		this._destroyBindings( bindings );
+		if ( bindings !== undefined ) this._destroyBindings( bindings ); // there are none if the shader has a mistake
 
 		this.delete( computeNode );
 
@@ -341,32 +362,19 @@ class Bindings extends DataMap {
 
 				// initialize
 
-				for ( const binding of bindGroup.bindings ) {
+				try {
 
-					if ( binding.isUniformBuffer ) {
+					this._initBindGroup( bindGroup, bindings );
 
-						this.backend.createUniformBuffer( binding );
-						this.info.createUniformBuffer( binding );
+				} catch ( error ) {
 
-					} else if ( binding.isSampledTexture ) {
+					// the next draw call starts from the beginning
 
-						binding.generation = this.textures.updateTexture( binding.texture );
+					this._destroyBindings( bindings.slice( 0, bindings.indexOf( bindGroup ) ) );
 
-					} else if ( binding.isSampler ) {
-
-						binding.samplerKey = this.textures.updateSampler( binding );
-
-					} else if ( binding.isStorageBuffer ) {
-
-						this._updateStorageBuffer( binding );
-
-					}
+					throw error;
 
 				}
-
-				// each object defines an array of bindings (ubos, textures, samplers etc.)
-
-				this.backend.createBindings( bindGroup, bindings, '' );
 
 				groupData.bindGroup = bindGroup;
 				groupData.usedTimes = 1;
@@ -379,6 +387,53 @@ class Bindings extends DataMap {
 			}
 
 		}
+
+	}
+
+	/**
+	 * Creates the buffers, textures and samplers of a bind group.
+	 *
+	 * @private
+	 * @param {BindGroup} bindGroup - The bind group.
+	 * @param {Array<BindGroup>} bindings - All bind groups.
+	 * @throws {Error} If something can't be created, for example an unsupported texture.
+	 */
+	_initBindGroup( bindGroup, bindings ) {
+
+		for ( const binding of bindGroup.bindings ) {
+
+			if ( binding.isSampledTexture ) {
+
+				binding.generation = this.textures.updateTexture( binding.texture );
+
+			} else if ( binding.isSampler ) {
+
+				binding.samplerKey = this.textures.updateSampler( binding );
+
+			} else if ( binding.isStorageBuffer ) {
+
+				this._updateStorageBuffer( binding );
+
+			}
+
+		}
+
+		// nothing can go wrong anymore
+
+		for ( const binding of bindGroup.bindings ) {
+
+			if ( binding.isUniformBuffer ) {
+
+				this.backend.createUniformBuffer( binding );
+				this.info.createUniformBuffer( binding );
+
+			}
+
+		}
+
+		// each object defines an array of bindings (ubos, textures, samplers etc.)
+
+		this.backend.createBindings( bindGroup, bindings, '' );
 
 	}
 
@@ -572,7 +627,19 @@ class Bindings extends DataMap {
 
 					// version: update the texture data or create a new one
 
-					const generation = this.textures.updateTexture( texture );
+					let generation;
+
+					try {
+
+						generation = this.textures.updateTexture( texture );
+
+					} catch ( error ) {
+
+						binding.reset(); // it is not updated
+
+						throw error;
+
+					}
 
 					// generation: update the bindings if the binding refers to a different texture object
 

@@ -1,4 +1,4 @@
-import { warn, warnOnce } from '../../../utils.js';
+import { warnOnce } from '../../../utils.js';
 
 /**
  * The purpose of a node library is to assign node implementations
@@ -153,12 +153,7 @@ class NodeLibrary {
 	 */
 	addType( nodeClass, type, library ) {
 
-		if ( library.has( type ) ) {
-
-			warn( `Redefinition of node ${ type }` );
-			return;
-
-		}
+		if ( library.has( type ) ) throw new Error( `THREE.NodeLibrary: There already is a node for "${ type }".` );
 
 		if ( typeof nodeClass !== 'function' ) throw new Error( `THREE.NodeLibrary: Node class ${ nodeClass.name } is not a class.` );
 		if ( typeof type === 'function' || typeof type === 'object' ) throw new Error( `THREE.NodeLibrary: Base class ${ type } is not a class.` );

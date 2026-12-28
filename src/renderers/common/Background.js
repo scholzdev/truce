@@ -6,7 +6,6 @@ import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
 import { Mesh } from '../../objects/Mesh.js';
 import { SphereGeometry } from '../../geometries/SphereGeometry.js';
 import { BackSide } from '../../constants.js';
-import { error } from '../../utils.js';
 
 const _clearColor = /*@__PURE__*/ new Color4();
 
@@ -163,7 +162,7 @@ class Background extends DataMap {
 
 		} else {
 
-			error( 'Renderer: Unsupported background configuration.', background );
+			throw new Error( 'THREE.Renderer: Unsupported background of the scene. scene.background must be a Color, a Texture or a CubeTexture, scene.backgroundNode a node.' );
 
 		}
 

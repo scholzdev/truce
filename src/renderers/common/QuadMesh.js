@@ -104,6 +104,8 @@ class QuadMesh extends Mesh {
 
 		renderer.render( this, _camera );
 
+		await renderer._checkDevice();
+
 	}
 
 	/**

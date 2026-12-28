@@ -3,7 +3,7 @@ import { submit } from './WebGPUUtils.js';
 import GPUBufferDescriptor from '../descriptors/GPUBufferDescriptor.js';
 import GPUCommandEncoderDescriptor from '../descriptors/GPUCommandEncoderDescriptor.js';
 
-import { isTypedArray, error } from '../../../utils.js';
+import { isTypedArray } from '../../../utils.js';
 
 const _bufferDescriptor = new GPUBufferDescriptor();
 const _commandEncoderDescriptor = new GPUCommandEncoderDescriptor();
@@ -636,6 +636,8 @@ class WebGPUAttributeUtils {
 		const { itemSize, normalized } = geometryAttribute;
 		const ArrayType = geometryAttribute.array.constructor;
 
+		const createFormatError = () => new Error( `THREE.WebGPURenderer: WebGPU can't read an attribute with ${ itemSize } values of a ${ ArrayType.name }${ normalized ? ' with normalized = true' : '' } per vertex.` );
+
 		let format;
 
 		if ( itemSize === 1 ) {
@@ -645,6 +647,9 @@ class WebGPUAttributeUtils {
 		} else {
 
 			const prefixOptions = typedArraysToVertexFormatPrefix.get( ArrayType );
+
+			if ( prefixOptions === undefined ) throw createFormatError();
+
 			const prefix = prefixOptions[ normalized ? 1 : 0 ];
 
 			if ( prefix ) {
@@ -655,7 +660,7 @@ class WebGPUAttributeUtils {
 
 				if ( paddedItemSize % 1 ) {
 
-					throw new Error( 'THREE.WebGPUAttributeUtils: Bad vertex format item size.' );
+					throw createFormatError();
 
 				}
 
@@ -665,11 +670,7 @@ class WebGPUAttributeUtils {
 
 		}
 
-		if ( ! format ) {
-
-			error( 'WebGPUAttributeUtils: Vertex format not supported yet.' );
-
-		}
+		if ( ! format ) throw createFormatError();
 
 		return format;
 

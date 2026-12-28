@@ -1,4 +1,3 @@
-import { error } from '../../utils.js';
 import { getByteLength } from '../../extras/TextureUtils.js';
 import {
 	ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType,
@@ -248,7 +247,7 @@ class Info {
 
 		} else {
 
-			error( 'WebGPUInfo: Unknown object type.' );
+			throw new Error( `THREE.WebGPURenderer: An object of the type "${ object.type }" can't be drawn. It must be a mesh, a sprite, points or a line.` );
 
 		}
 

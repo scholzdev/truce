@@ -42,7 +42,7 @@ import {
 } from '../../../constants.js';
 import { CubeTexture } from '../../../textures/CubeTexture.js';
 import { Texture } from '../../../textures/Texture.js';
-import { warn, error, warnOnce } from '../../../utils.js';
+import { warnOnce } from '../../../utils.js';
 
 const _compareToWebGPU = {
 	[ NeverCompare ]: 'never',
@@ -402,15 +402,6 @@ class WebGPUTextureUtils {
 
 		// texture creation
 
-		if ( format === undefined ) {
-
-			warn( 'WebGPURenderer: Texture format not supported.' );
-
-			this.createDefaultTexture( texture );
-			return;
-
-		}
-
 		if ( texture.isCubeTexture ) {
 
 			textureDescriptorGPU.textureBindingViewDimension = GPUTextureViewDimension.Cube;
@@ -421,11 +412,9 @@ class WebGPUTextureUtils {
 
 			textureData.texture = backend.device.createTexture( textureDescriptorGPU );
 
-		} catch ( e ) {
+		} catch ( error ) {
 
-			warn( 'WebGPURenderer: Failed to create texture with descriptor:', textureDescriptorGPU );
-			this.createDefaultTexture( texture );
-			return;
+			throw new Error( `THREE.WebGPURenderer: This device can't create the texture${ texture.name ? ` "${ texture.name }"` : '' } with ${ width } x ${ height } pixels and the format "${ format }": ${ error.message }`, { cause: error } );
 
 		}
 
@@ -733,7 +722,11 @@ class WebGPUTextureUtils {
 			const canvas = this.backend.renderer.domElement;
 			const image = texture.image;
 
-			if ( typeof device.queue.drawElementImageToTexture !== 'function' ) return;
+			if ( typeof device.queue.drawElementImageToTexture !== 'function' ) {
+
+				throw new Error( 'THREE.WebGPURenderer: This browser can\'t draw HTML elements into a texture, so there is no HTMLTexture.' );
+
+			}
 
 			const width = textureDescriptorGPU.size.width;
 			const height = textureDescriptorGPU.size.height;
@@ -1020,9 +1013,11 @@ class WebGPUTextureUtils {
 				_extent3D
 			);
 
-			// try/catch has been added to fix bad video frame data on certain devices, see #32391
+		} catch ( error ) {
 
-		} catch ( _ ) {
+			// certain devices have bad video frame data, see #32391
+
+			if ( isVideo( image ) === false ) throw new Error( `THREE.WebGPURenderer: The image of a texture can't be uploaded: ${ error.message }`, { cause: error } );
 
 		} finally {
 
@@ -1468,11 +1463,25 @@ class WebGPUTextureUtils {
 }
 
 /**
+ * Whether the given image is a video or one of its frames.
+ *
+ * @private
+ * @param {Object} image - The image.
+ * @return {boolean} Whether the image is a video or not.
+ */
+function isVideo( image ) {
+
+	return ( typeof HTMLVideoElement !== 'undefined' && image instanceof HTMLVideoElement ) || ( typeof VideoFrame !== 'undefined' && image instanceof VideoFrame );
+
+}
+
+/**
  * Returns the GPU format for the given texture.
  *
  * @param {Texture} texture - The texture.
  * @param {GPUDevice} device - The GPU device which is used for feature detection.
  * @return {string} The GPU format.
+ * @throws {Error} If there is no format for the texture.
  */
 export function getFormat( texture, device ) {
 
@@ -1484,19 +1493,15 @@ export function getFormat( texture, device ) {
 
 	let formatGPU;
 
-	let textureFormatsTier1 = false;
+	const textureFormatsTier1 = normalized === true && device.features.has( GPUFeatureName.TextureFormatsTier1 );
 
-	if ( normalized ) {
+	if ( normalized === true && textureFormatsTier1 === false && ( type === ShortType || type === UnsignedShortType ) ) {
 
-		textureFormatsTier1 = device.features.has( GPUFeatureName.TextureFormatsTier1 );
-
-		if ( textureFormatsTier1 === false ) {
-
-			warn( 'WebGPURenderer: Unable to use normalized textures without texture-formats-tier1 feature.' );
-
-		}
+		throw new Error( 'THREE.WebGPURenderer: This device can\'t use textures with 16 bit integers and normalized = true, because it has no feature "texture-formats-tier1". Use HalfFloatType.' );
 
 	}
+
+	const createTypeError = () => new Error( `THREE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a type (${ type }) that does not work with its format (${ format }) in WebGPU.${ format === RGBFormat ? ' Use RGBAFormat, because there are no textures with only red, green and blue.' : '' }` );
 
 	if ( texture.isCompressedTexture === true || texture.isCompressedArrayTexture === true ) {
 
@@ -1639,7 +1644,7 @@ export function getFormat( texture, device ) {
 				break;
 
 			default:
-				error( 'WebGPURenderer: Unsupported texture format.', format );
+				throw new Error( `THREE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a format that WebGPU does not have: ${ format }.` );
 
 		}
 
@@ -1684,7 +1689,7 @@ export function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RGBAFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -1703,7 +1708,7 @@ export function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RGBFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -1746,7 +1751,7 @@ export function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RedFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -1789,7 +1794,7 @@ export function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RGFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -1812,7 +1817,7 @@ export function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with DepthFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -1843,7 +1848,7 @@ export function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with DepthStencilFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -1862,7 +1867,7 @@ export function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RedIntegerFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -1881,7 +1886,7 @@ export function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RGIntegerFormat.', type );
+						throw createTypeError();
 
 				}
 
@@ -1900,14 +1905,14 @@ export function getFormat( texture, device ) {
 						break;
 
 					default:
-						error( 'WebGPURenderer: Unsupported texture type with RGBAIntegerFormat.', type );
+						throw createTypeError();
 
 				}
 
 				break;
 
 			default:
-				error( 'WebGPURenderer: Unsupported texture format.', format );
+				throw new Error( `THREE.WebGPURenderer: The texture${ texture.name ? ` "${ texture.name }"` : '' } has a format that WebGPU does not have: ${ format }.` );
 
 		}
 

@@ -20,6 +20,9 @@ import XRManager from './XRManager.js';
 import InspectorBase from './InspectorBase.js';
 import CanvasTarget from './CanvasTarget.js';
 import ObjectTable, { PLAIN } from './ObjectTable.js';
+import DeviceErrors from './DeviceErrors.js';
+import RenderError from './RenderError.js';
+import { restoreRendererState, saveRendererState } from './RendererUtils.js';
 import { AttributeType } from './Constants.js';
 import StandardDrawingPipeline from './StandardDrawingPipeline.js';
 import BackgroundBlurGenerator from './extras/BackgroundBlurGenerator.js';
@@ -747,11 +750,36 @@ class Renderer {
 		 * backend error is reported (e.g. a WebGPU validation/out-of-memory/internal
 		 * error raised outside an error scope). Applications can override this to
 		 * surface errors in their own UI without letting them escalate to a device
-		 * loss. The default implementation logs to the console.
+		 * loss. With the default implementation, the next call of `render()` or `compute()`
+		 * throws the error.
 		 *
 		 * @type {Function}
 		 */
 		this.onError = this._onError;
+
+		/**
+		 * The errors that the graphics card has reported after the call that caused them.
+		 *
+		 * @private
+		 * @type {DeviceErrors}
+		 */
+		this._deviceErrors = new DeviceErrors( this );
+
+		/**
+		 * The errors of the current render or compute call and the calls nested in it. The outermost call throws the first one.
+		 *
+		 * @private
+		 * @type {Array<Error>}
+		 */
+		this._errors = [];
+
+		/**
+		 * The state before the outermost render or compute call.
+		 *
+		 * @private
+		 * @type {Object}
+		 */
+		this._outerState = {};
 
 		/**
 		 * Defines the type of output buffers. The default `HalfFloatType` is recommend for
@@ -1103,7 +1131,7 @@ class Renderer {
 	 * @param {Camera} camera - The camera that is used to render the scene.
 	 * @param {?Scene} [targetScene=null] - If the first argument is a 3D object, this parameter must represent the scene the 3D object is going to be added.
 	 * @param {Renderer~CompileOptions} [options] - The compile options.
-	 * @return {Promise} A Promise that resolves when the compile has been finished.
+	 * @return {Promise} A Promise that resolves when the compile has been finished. It rejects if a material can't be compiled.
 	 */
 	async compileAsync( scene, camera, targetScene = null, options = {} ) {
 
@@ -1263,11 +1291,14 @@ class Renderer {
 			if ( this.opaque === true && opaqueObjects.length > 0 ) this._renderObjects( opaqueObjects, camera, sceneRef, lightsNode );
 			if ( this.transparent === true && transparentObjects.length > 0 ) this._renderTransparents( transparentObjects, transparentDoublePassObjects, camera, sceneRef, lightsNode );
 
-		} finally {
+		} catch ( error ) {
 
-			this._finishPreCompile();
+			this._errors.push( error );
 
 		}
+
+		this._finishPreCompile();
+		this._throwErrors();
 
 		// Process compilation work items sequentially and yield to the main thread after a
 		// time budget to keep animation smooth. Pipelines are compiled in parallel while
@@ -1321,22 +1352,31 @@ class Renderer {
 					renderObject.drawRange = renderObject.geometry.drawRange;
 					renderObject.group = item.group;
 
-					this._nodes.updateBefore( renderObject );
-					this._geometries.updateForRender( renderObject );
-					this._nodes.updateForRender( renderObject );
-					this._bindings.updateForRender( renderObject );
-					this._pipelines.getForRender( renderObject, pipelinePromises );
-					this._nodes.updateAfter( renderObject );
+					try {
+
+						this._nodes.updateBefore( renderObject );
+						this._geometries.updateForRender( renderObject );
+						this._nodes.updateForRender( renderObject );
+						this._bindings.updateForRender( renderObject );
+						this._pipelines.getForRender( renderObject, pipelinePromises );
+						this._nodes.updateAfter( renderObject );
+
+					} catch ( error ) {
+
+						throw RenderError.fromRenderObject( error, renderObject );
+
+					}
 
 				}
 
-			} finally {
+			} catch ( error ) {
 
-				this._finishPreCompile();
+				this._errors.push( error );
 
 			}
 
-			this._throwNestedZLayerError();
+			this._finishPreCompile();
+			this._throwErrors();
 
 			if ( pipelinePromises.length > 0 ) {
 
@@ -1362,6 +1402,7 @@ class Renderer {
 		}
 
 		await Promise.all( compilingPipelines );
+		await this._checkDevice();
 
 	}
 
@@ -1455,6 +1496,8 @@ class Renderer {
 		this._compilationPromises = precompilationState.previousCompilationPromises;
 		this._nodes.nodeFrame.renderId = precompilationState.previousRenderId;
 
+		this._leaveObjectTable();
+
 		this._callDepth --;
 
 		this._restoreObjectTable();
@@ -1473,7 +1516,7 @@ class Renderer {
 	 * @async
 	 * @param {Node|Array<Node>} computeNodes - The compute node(s).
 	 * @param {Renderer~CompileOptions} [options] - The compile options.
-	 * @return {Promise} A Promise that resolves when the compile has been finished.
+	 * @return {Promise} A Promise that resolves when the compile has been finished. It rejects if a compute node can't be compiled.
 	 */
 	async compileComputeAsync( computeNodes, options = {} ) {
 
@@ -1588,16 +1631,28 @@ class Renderer {
 
 			}
 
-			nodes.updateBeforeForCompute( computeNode );
-			nodes.updateForCompute( computeNode );
-			bindings.updateForCompute( computeNode );
-
-			const computeBindings = bindings.getForCompute( computeNode );
 			const compilationPromises = [];
 
-			pipelines.getForCompute( computeNode, computeBindings, compilationPromises );
+			this._openRenderCalls ++;
 
-			nodes.updateAfterForCompute( computeNode );
+			try {
+
+				nodes.updateBeforeForCompute( computeNode );
+				nodes.updateForCompute( computeNode );
+				bindings.updateForCompute( computeNode );
+
+				pipelines.getForCompute( computeNode, bindings.getForCompute( computeNode ), compilationPromises );
+
+				nodes.updateAfterForCompute( computeNode );
+
+			} catch ( error ) {
+
+				this._errors.push( RenderError.fromComputeNode( error, computeNode ) );
+
+			}
+
+			this._openRenderCalls --;
+			this._throwErrors();
 
 			// Pipelines are compiled in parallel while the next compute nodes are processed
 
@@ -1625,6 +1680,23 @@ class Renderer {
 		}
 
 		await Promise.all( compilingPipelines );
+		await this._checkDevice();
+
+	}
+
+	/**
+	 * Waits until the graphics card has checked everything it got until now, and throws the errors it has found.
+	 *
+	 * @private
+	 * @async
+	 * @return {Promise} A Promise that resolves if there are no errors.
+	 */
+	async _checkDevice() {
+
+		await this.backend.waitForValidation();
+		await this._deviceErrors.promise;
+
+		if ( this._deviceErrors.isEmpty === false ) this._deviceErrors.throw();
 
 	}
 
@@ -1635,7 +1707,7 @@ class Renderer {
 	 * @deprecated
 	 * @param {Object3D} scene - The scene or 3D object to render.
 	 * @param {Camera} camera - The camera.
-	 * @return {Promise} A Promise that resolves when the render has been finished.
+	 * @return {Promise} A Promise that resolves when the render has been finished. It rejects if there was an error, also if the graphics card has found it.
 	 */
 	async renderAsync( scene, camera ) {
 
@@ -1644,6 +1716,8 @@ class Renderer {
 		await this.init();
 
 		this.render( scene, camera );
+
+		await this._checkDevice();
 
 	}
 
@@ -1657,7 +1731,7 @@ class Renderer {
 	 */
 	async waitForGPU() {
 
-		error( 'Renderer: waitForGPU() has been removed. Read https://github.com/mrdoob/three.js/issues/32012 for more information.' );
+		throw new Error( 'THREE.Renderer: waitForGPU() has been removed. Read https://github.com/mrdoob/three.js/issues/32012 for more information.' );
 
 	}
 
@@ -1801,14 +1875,14 @@ class Renderer {
 	}
 
 	/**
-	 * Default implementation of the uncaptured backend error callback.
+	 * Default implementation of the uncaptured backend error callback. The next render or compute call throws the error.
 	 *
 	 * @private
 	 * @param {Object} info - Information about the uncaptured error.
 	 */
 	_onError( info ) {
 
-		let errorMessage = `WebGPURenderer: Uncaptured ${ info.api } ${ info.type }`;
+		let errorMessage = `THREE.WebGPURenderer: Uncaptured ${ info.api } ${ info.type }`;
 
 		if ( info.message ) {
 
@@ -1816,7 +1890,7 @@ class Renderer {
 
 		}
 
-		error( errorMessage );
+		this._deviceErrors.add( errorMessage );
 
 	}
 
@@ -1913,8 +1987,18 @@ class Renderer {
 				opaque: opaqueObjects
 			} = renderList;
 
-			if ( this.opaque === true && opaqueObjects.length > 0 ) this._renderObjects( opaqueObjects, camera, sceneRef, lightsNode );
-			if ( this.transparent === true && transparentObjects.length > 0 ) this._renderTransparents( transparentObjects, transparentDoublePassObjects, camera, sceneRef, lightsNode );
+			try {
+
+				if ( this.opaque === true && opaqueObjects.length > 0 ) this._renderObjects( opaqueObjects, camera, sceneRef, lightsNode );
+				if ( this.transparent === true && transparentObjects.length > 0 ) this._renderTransparents( transparentObjects, transparentDoublePassObjects, camera, sceneRef, lightsNode );
+
+			} catch ( error ) {
+
+				renderBundleData.version = - 1; // it is not complete
+
+				throw error;
+
+			}
 
 			this._currentRenderBundle = previousRenderBundle;
 
@@ -1932,26 +2016,9 @@ class Renderer {
 
 				const refreshType = this._nodes.needsRefresh( renderObject );
 
-				if ( refreshType === RenderObjectRefreshType.FULL ) {
+				this._refreshRenderObject( renderObject, refreshType, false );
 
-					this._nodes.updateBefore( renderObject );
-
-					this._geometries.updateForRender( renderObject );
-					this._nodes.updateForRender( renderObject );
-					this._bindings.updateForRender( renderObject );
-
-					this._nodes.updateAfter( renderObject );
-
-				} else if ( refreshType === RenderObjectRefreshType.SHARED ) {
-
-					this._nodes.updateBefore( renderObject );
-
-					this._nodes.updateForRender( renderObject );
-					this._bindings.updateSharedForRender( renderObject );
-
-					this._nodes.updateAfter( renderObject );
-
-				}
+				if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
 
 			}
 
@@ -1975,7 +2042,9 @@ class Renderer {
 	 *
 	 * @param {Object3D} scene - The scene or 3D object to render.
 	 * @param {Camera} camera - The camera to render the scene with.
-	 * @throws {Error} If a visible object has no {@link Object3D#zLayer}. Nothing is drawn then.
+	 * @throws {Error} If something in the scene is wrong, for example a visible object without a {@link Object3D#zLayer},
+	 * or a material with a mistake. Nothing is drawn then. Mistakes that only the graphics card finds, like in the code
+	 * of `wgslFn()`, are reported later. The next calls throw them, until the material is changed or disposed.
 	 */
 	render( scene, camera ) {
 
@@ -1987,25 +2056,109 @@ class Renderer {
 
 		this._animation.start();
 
-		const callDepth = this._callDepth;
-
-		this._openRenderCalls ++;
+		this._beginCall();
 
 		try {
 
 			this._renderScene( scene, camera );
 
-		} finally {
+		} catch ( error ) {
 
-			this._callDepth = callDepth; // a callback can throw an error
-
-			this._closeRenderCall();
+			this._catchError( error );
 
 		}
 
-		// a render call in Scene.onAfterRender() leaves the error to the outer one
+		this._closeRenderCall();
+		this._throwErrors();
 
-		if ( this._callDepth === - 1 && this._openRenderCalls === 0 ) this._throwNestedZLayerError();
+	}
+
+	/**
+	 * Must be called when a render or compute call begins.
+	 *
+	 * @private
+	 * @throws {Error} If the graphics card has reported an error in the meantime.
+	 */
+	_beginCall() {
+
+		if ( this._openRenderCalls === 0 ) {
+
+			if ( this._deviceErrors.isEmpty === false ) this._deviceErrors.throw();
+
+			const state = saveRendererState( this, this._outerState );
+			state.enabledXR = this.xr.enabled;
+			state.contextNode = this.contextNode;
+			state.convertsOutputInline = this._convertsOutputInline;
+
+		}
+
+		this._openRenderCalls ++;
+
+	}
+
+	/**
+	 * Remembers an error that has interrupted a render or compute call. A nested call returns as usual, so that everything
+	 * between it and the outermost one, like passes and shadows, can restore its state. The outermost one throws the error.
+	 *
+	 * @private
+	 * @param {any} error - The error.
+	 */
+	_catchError( error ) {
+
+		this._errors.push( error );
+
+		if ( this._openRenderCalls === 1 ) {
+
+			// a node or a callback that was interrupted could not do that
+
+			const state = this._outerState;
+
+			restoreRendererState( this, state );
+			this.xr.enabled = state.enabledXR;
+			this.contextNode = state.contextNode;
+			this._convertsOutputInline = state.convertsOutputInline;
+
+		}
+
+	}
+
+	/**
+	 * Whether the current call or one nested in it was interrupted by an error. What a node has rendered can be incomplete
+	 * then, so it has to be rendered again.
+	 *
+	 * @private
+	 * @return {boolean} Whether there was an error or not.
+	 */
+	_hasErrors() {
+
+		return this._errors.length > 0 || this.drawingPipeline.objectsWithoutZLayer.size > 0;
+
+	}
+
+	/**
+	 * Throws the errors of the current call if it is the outermost one. Must be called when it is finished.
+	 *
+	 * @private
+	 * @throws {Error} If there are errors.
+	 */
+	_throwErrors() {
+
+		if ( this._openRenderCalls > 0 ) return;
+
+		if ( this._errors.length === 0 ) {
+
+			this._throwNestedZLayerError();
+			return;
+
+		}
+
+		const [ error ] = this._errors;
+
+		this._errors.length = 0;
+		this.drawingPipeline.objectsWithoutZLayer.clear();
+		this._nodes.nodeFrame.frameId ++; // see `_throwNestedZLayerError()`
+
+		throw error;
 
 	}
 
@@ -2194,6 +2347,7 @@ class Renderer {
 	 * @param {Camera} camera - The camera to render the scene with.
 	 * @param {boolean} [useFrameBufferTarget=true] - Whether to use a framebuffer target or not.
 	 * @return {RenderContext} The current render context.
+	 * @throws {Error} If something is wrong. The renderer has the same state as before then.
 	 */
 	_renderScene( scene, camera, useFrameBufferTarget = true ) {
 
@@ -2213,13 +2367,21 @@ class Renderer {
 
 		// preserve render tree
 
-		const nodeFrame = this._nodes.nodeFrame;
-
-		const previousRenderId = nodeFrame.renderId;
-		const previousRenderContext = this._currentRenderContext;
-		const previousRenderObjectFunction = this._currentRenderObjectFunction;
-		const previousHandleObjectFunction = this._handleObjectFunction;
-		const previousRenderBundle = this._currentRenderBundle;
+		const pass = {
+			renderId: this._nodes.nodeFrame.renderId,
+			renderContext: this._currentRenderContext,
+			renderObjectFunction: this._currentRenderObjectFunction,
+			handleObjectFunction: this._handleObjectFunction,
+			renderBundle: this._currentRenderBundle,
+			renderTarget: this._renderTarget,
+			activeCubeFace: this._activeCubeFace,
+			activeMipmapLevel: this._activeMipmapLevel,
+			// how far it came, see `_cancelScene()`
+			currentContext: null,
+			isRecording: false,
+			isRestored: false,
+			onCancel: null
+		};
 
 		// a render nested in the recording of a render bundle draws its objects directly
 
@@ -2230,6 +2392,34 @@ class Renderer {
 		//
 
 		this._callDepth ++;
+
+		try {
+
+			return this._drawScene( scene, camera, frameBufferTarget, pass );
+
+		} catch ( error ) {
+
+			this._cancelScene( scene, pass );
+
+			throw error;
+
+		}
+
+	}
+
+	/**
+	 * Draws the scene or 3D object with the given camera, see `_renderScene()`.
+	 *
+	 * @private
+	 * @param {Object3D} scene - The scene or 3D object to render.
+	 * @param {Camera} camera - The camera to render the scene with.
+	 * @param {?RenderTarget} frameBufferTarget - The framebuffer target.
+	 * @param {Object} pass - The previous state of the renderer, and the progress of this method.
+	 * @return {RenderContext} The current render context.
+	 */
+	_drawScene( scene, camera, frameBufferTarget, pass ) {
+
+		const nodeFrame = this._nodes.nodeFrame;
 
 		const sceneRef = ( scene.isScene === true ) ? scene : _scene;
 
@@ -2300,6 +2490,8 @@ class Renderer {
 
 		this.inspector.beginRender( this.backend.getTimestampUID( renderContext ), scene, camera, renderTarget );
 
+		pass.currentContext = renderContext;
+
 		//
 
 		if ( scene.matrixWorldAutoUpdate === true ) scene.updateMatrixWorld();
@@ -2344,6 +2536,8 @@ class Renderer {
 
 		sceneRef.onBeforeRender( this, scene, camera, renderTarget );
 
+		pass.onCancel = () => sceneRef.onAfterRender( this, scene, camera, renderTarget );
+
 		//
 
 		this.drawingPipeline.begin( camera, renderContext );
@@ -2359,20 +2553,7 @@ class Renderer {
 
 		if ( this.drawingPipeline.missesZLayer === true ) {
 
-			if ( this._callDepth === 0 && this._openRenderCalls === 1 ) {
-
-				this._restoreRenderTree( scene, previousRenderId, previousRenderContext, previousRenderObjectFunction, previousHandleObjectFunction, previousRenderBundle );
-
-				if ( frameBufferTarget !== null ) this.setRenderTarget( outputRenderTarget, activeCubeFace, activeMipmapLevel );
-
-				sceneRef.onAfterRender( this, scene, camera, renderTarget );
-
-				this.inspector.finishRender( this.backend.getTimestampUID( renderContext ) );
-				this.info.finishRender();
-
-				this.drawingPipeline.throwZLayerError();
-
-			}
+			if ( this._callDepth === 0 && this._openRenderCalls === 1 ) this.drawingPipeline.throwZLayerError();
 
 			// the callers of a nested render, like passes and shadows, restore their state after it,
 			// so this one only draws nothing and the outermost render() throws
@@ -2456,6 +2637,8 @@ class Renderer {
 
 		this.backend.beginRender( renderContext );
 
+		pass.isRecording = true;
+
 		// process render lists
 
 		const {
@@ -2470,11 +2653,17 @@ class Renderer {
 		if ( this.opaque === true && opaqueObjects.length > 0 ) this._renderObjects( opaqueObjects, camera, sceneRef, lightsNode );
 		if ( this.transparent === true && transparentObjects.length > 0 ) this._renderTransparents( transparentObjects, transparentDoublePassObjects, camera, sceneRef, lightsNode );
 
+		// something is missing if a nested render call was interrupted
+
+		if ( this._errors.length > 0 ) throw this._errors[ 0 ];
+
 		// finish render pass
 
 		this.backend.finishRender( renderContext );
 
-		this._restoreRenderTree( scene, previousRenderId, previousRenderContext, previousRenderObjectFunction, previousHandleObjectFunction, previousRenderBundle );
+		pass.isRecording = false;
+
+		this._restoreRenderTree( scene, pass );
 
 		if ( frameBufferTarget !== null ) {
 
@@ -2485,6 +2674,8 @@ class Renderer {
 		}
 
 		//
+
+		pass.onCancel = null;
 
 		sceneRef.onAfterRender( this, scene, camera, renderTarget );
 
@@ -2504,25 +2695,78 @@ class Renderer {
 	 *
 	 * @private
 	 * @param {Object3D} scene - The rendered scene or 3D object.
-	 * @param {number} renderId - The previous render ID.
-	 * @param {?RenderContext} renderContext - The previous render context.
-	 * @param {?Function} renderObjectFunction - The previous render object function.
-	 * @param {?Function} handleObjectFunction - The previous handle object function.
-	 * @param {?RenderBundle} renderBundle - The previous render bundle.
+	 * @param {Object} pass - The previous state.
 	 */
-	_restoreRenderTree( scene, renderId, renderContext, renderObjectFunction, handleObjectFunction, renderBundle ) {
+	_restoreRenderTree( scene, pass ) {
 
-		this._nodes.nodeFrame.renderId = renderId;
-		this._currentRenderContext = renderContext;
-		this._currentRenderObjectFunction = renderObjectFunction;
-		this._handleObjectFunction = handleObjectFunction;
-		this._currentRenderBundle = renderBundle;
+		this._nodes.nodeFrame.renderId = pass.renderId;
+		this._currentRenderContext = pass.renderContext;
+		this._currentRenderObjectFunction = pass.renderObjectFunction;
+		this._handleObjectFunction = pass.handleObjectFunction;
+		this._currentRenderBundle = pass.renderBundle;
 
 		this.lighting.finishRender( scene );
+
+		this._leaveObjectTable();
 
 		this._callDepth --;
 
 		this._restoreObjectTable();
+
+		pass.isRestored = true;
+
+	}
+
+	/**
+	 * Finishes a render call that was interrupted by an error, without drawing anything. The renderer has the same state
+	 * as before the call then.
+	 *
+	 * @private
+	 * @param {Object3D} scene - The scene or 3D object.
+	 * @param {Object} pass - The previous state of the renderer, and the progress of the call.
+	 */
+	_cancelScene( scene, pass ) {
+
+		const { currentContext } = pass;
+
+		if ( pass.isRecording === true ) this.backend.cancelRender( currentContext );
+		if ( pass.isRestored === false ) this._restoreRenderTree( scene, pass );
+
+		this.setRenderTarget( pass.renderTarget, pass.activeCubeFace, pass.activeMipmapLevel );
+
+		if ( pass.onCancel !== null ) {
+
+			try {
+
+				pass.onCancel();
+
+			} catch ( error ) {
+
+				this._errors.push( error ); // the first error tells more
+
+			}
+
+		}
+
+		if ( currentContext !== null ) {
+
+			this.inspector.finishRender( this.backend.getTimestampUID( currentContext ) );
+			this.info.finishRender();
+
+		}
+
+	}
+
+	/**
+	 * Forgets which objects of the current render call were drawn last.
+	 *
+	 * @private
+	 */
+	_leaveObjectTable() {
+
+		const objectTable = this._objectTables[ this._callDepth ];
+
+		if ( objectTable !== undefined ) objectTable.run = null;
 
 	}
 
@@ -2662,11 +2906,17 @@ class Renderer {
 
 		this.autoClear = false;
 		this.xr.enabled = false;
-		this._renderOutputLayers( quad, renderTarget );
 
-		this.autoClear = currentAutoClear;
-		this.xr.enabled = currentXR;
+		try {
 
+			this._renderOutputLayers( quad, renderTarget );
+
+		} finally {
+
+			this.autoClear = currentAutoClear;
+			this.xr.enabled = currentXR;
+
+		}
 
 	}
 
@@ -3639,6 +3889,8 @@ class Renderer {
 	 *   In an indirect dispatch, the [x, y, z] dimensions of the workgroup grid are defined by the first three values
 	 *   stored in the IndirectStorageBufferAttribute. WebGPU backend only.
 	 * @return {Promise|undefined} A Promise that resolve when the compute has finished. Only returned when the renderer has not been initialized.
+	 * @throws {Error} If a compute node contains a mistake. Mistakes that only the graphics card finds are reported later. The next calls throw
+	 * them, until the compute node is changed or disposed.
 	 */
 	compute( computeNodes, dispatchSize = null ) {
 
@@ -3670,6 +3922,8 @@ class Renderer {
 
 		this._animation.start();
 
+		this._beginCall();
+
 		const nodeFrame = this._nodes.nodeFrame;
 
 		const previousRenderId = nodeFrame.renderId;
@@ -3691,14 +3945,55 @@ class Renderer {
 
 		//
 
+		try {
+
+			this.backend.beginCompute( computeNodes );
+
+			for ( const computeNode of computeList ) this._compute( computeNode, computeNodes, dispatchSize );
+
+			this.backend.finishCompute( computeNodes );
+
+		} catch ( error ) {
+
+			this.backend.cancelCompute( computeNodes );
+
+			this._catchError( error );
+
+		}
+
+		//
+
+		nodeFrame.renderId = previousRenderId;
+
+		//
+
+		this.inspector.finishCompute( this.backend.getTimestampUID( computeNodes ) );
+		this.info.finishCompute();
+
+		//
+
+		this._openRenderCalls --;
+		this._throwErrors();
+
+	}
+
+	/**
+	 * Executes a compute node of the current compute call.
+	 *
+	 * @private
+	 * @param {ComputeNode} computeNode - The compute node.
+	 * @param {Node|Array<Node>} computeNodes - All compute node(s) of the call.
+	 * @param {?(number|Array<number>|IndirectStorageBufferAttribute)} dispatchSize - The dispatch size of the call.
+	 * @throws {Error} If the compute node contains a mistake.
+	 */
+	_compute( computeNode, computeNodes, dispatchSize ) {
+
 		const backend = this.backend;
 		const pipelines = this._pipelines;
 		const bindings = this._bindings;
 		const nodes = this._nodes;
 
-		backend.beginCompute( computeNodes );
-
-		for ( const computeNode of computeList ) {
+		try {
 
 			// onInit
 
@@ -3741,18 +4036,11 @@ class Renderer {
 
 			nodes.updateAfterForCompute( computeNode );
 
+		} catch ( error ) {
+
+			throw RenderError.fromComputeNode( error, computeNode );
+
 		}
-
-		backend.finishCompute( computeNodes );
-
-		//
-
-		nodeFrame.renderId = previousRenderId;
-
-		//
-
-		this.inspector.finishCompute( this.backend.getTimestampUID( computeNodes ) );
-		this.info.finishCompute();
 
 	}
 
@@ -3773,13 +4061,15 @@ class Renderer {
 	 * - A IndirectStorageBufferAttribute will run an indirect compute dispatch.
 	 *   In an indirect dispatch, the [x, y, z] dimensions of the workgroup grid are defined by the first three values
 	 *   stored in the IndirectStorageBufferAttribute. WebGPU backend only.
-	 * @return {Promise} A Promise that resolve when the compute has finished.
+	 * @return {Promise} A Promise that resolve when the compute has finished. It rejects if there was an error, also if the graphics card has found it.
 	 */
 	async computeAsync( computeNodes, dispatchSize = null ) {
 
 		if ( this._initialized === false ) await this.init();
 
 		this.compute( computeNodes, dispatchSize );
+
+		await this._checkDevice();
 
 	}
 
@@ -3934,9 +4224,7 @@ class Renderer {
 
 			} else {
 
-				error( 'Renderer.copyFramebufferToTexture: Invalid rectangle.' );
-
-				return;
+				throw new Error( 'THREE.Renderer: The rectangle of copyFramebufferToTexture() must be a Vector2 or a Vector4.' );
 
 			}
 
@@ -4053,31 +4341,25 @@ class Renderer {
 
 		if ( doublePassList.length > 0 ) {
 
-			// render back side
+			const setSide = ( side ) => doublePassList.forEach( ( { material } ) => material.side = side );
 
-			for ( const { material } of doublePassList ) {
+			try {
 
-				material.side = BackSide;
+				// render back side
 
-			}
+				setSide( BackSide );
 
-			this._renderObjects( doublePassList, camera, scene, lightsNode, 'backSide' );
+				this._renderObjects( doublePassList, camera, scene, lightsNode, 'backSide' );
 
-			// render front side
+				// render front side
 
-			for ( const { material } of doublePassList ) {
+				setSide( FrontSide );
 
-				material.side = FrontSide;
+				this._renderObjects( renderList, camera, scene, lightsNode );
 
-			}
+			} finally {
 
-			this._renderObjects( renderList, camera, scene, lightsNode );
-
-			// restore
-
-			for ( const { material } of doublePassList ) {
-
-				material.side = DoubleSide;
+				setSide( DoubleSide );
 
 			}
 
@@ -4195,7 +4477,7 @@ class Renderer {
 
 					if ( this.shadowMap.transmitted !== true ) {
 
-						warnOnce( 'Renderer: `shadowMap.transmitted` needs to be set to `true` when using `material.castShadowNode`.' );
+						throw new Error( `THREE.Renderer: "castShadowNode" of the ${ material.type }${ material.name ? ` "${ material.name }"` : '' } needs renderer.shadowMap.transmitted = true.` );
 
 					}
 
@@ -4416,9 +4698,10 @@ class Renderer {
 
 		if ( material.allowOverride === true && scene.overrideMaterial !== null ) {
 
-			this._currentSourceMaterial = material;
-
 			const overrideMaterial = scene.overrideMaterial;
+			const shadowNodes = overrideMaterial.isShadowPassMaterial ? this._getShadowNodes( material ) : null;
+
+			this._currentSourceMaterial = material;
 
 			materialOverride = true;
 
@@ -4446,9 +4729,9 @@ class Renderer {
 				( material.transmissionNode && material.transmissionNode.isNode ) ||
 				( material.backdropNode && material.backdropNode.isNode );
 
-			if ( overrideMaterial.isShadowPassMaterial ) {
+			if ( shadowNodes !== null ) {
 
-				const { colorNode, depthNode, positionNode } = this._getShadowNodes( material );
+				const { colorNode, depthNode, positionNode } = shadowNodes;
 
 				if ( this.shadowMap.type === VSMShadowMap ) {
 
@@ -4474,41 +4757,46 @@ class Renderer {
 
 		const isSinglePass = ( material.forceSinglePass === true || material.isShadowPassMaterial === true );
 
-		if ( material.transparent === true && material.side === DoubleSide && isSinglePass === false ) {
+		const isDoublePass = material.transparent === true && material.side === DoubleSide && isSinglePass === false;
 
-			material.side = BackSide;
-			this._handleObjectFunction( object, material, scene, camera, lightsNode, group, clippingContext, 'backSide' ); // create backSide pass id
+		try {
 
-			material.side = FrontSide;
+			if ( isDoublePass === true ) {
+
+				material.side = BackSide;
+				this._handleObjectFunction( object, material, scene, camera, lightsNode, group, clippingContext, 'backSide' ); // create backSide pass id
+
+				material.side = FrontSide;
+
+			}
+
 			this._handleObjectFunction( object, material, scene, camera, lightsNode, group, clippingContext, passId ); // use default pass id
 
-			material.side = DoubleSide;
+		} finally {
 
-		} else {
+			// also after an error, so that the next render call draws the right picture
 
-			this._handleObjectFunction( object, material, scene, camera, lightsNode, group, clippingContext, passId );
+			if ( isDoublePass === true ) material.side = DoubleSide;
+
+			if ( materialOverride ) {
+
+				scene.overrideMaterial.colorNode = materialColorNode;
+				scene.overrideMaterial.depthNode = materialDepthNode;
+				scene.overrideMaterial.positionNode = materialPositionNode;
+				scene.overrideMaterial.side = materialSide;
+				scene.overrideMaterial.displacementMap = materialDisplacementMap;
+				scene.overrideMaterial.displacementScale = materialDisplacementScale;
+				scene.overrideMaterial.displacementBias = materialDisplacementBias;
+
+			}
+
+			this._currentSourceMaterial = previousSourceMaterial;
+
+			//
+
+			object.onAfterRender( this, scene, camera, geometry, material, group );
 
 		}
-
-		//
-
-		if ( materialOverride ) {
-
-			scene.overrideMaterial.colorNode = materialColorNode;
-			scene.overrideMaterial.depthNode = materialDepthNode;
-			scene.overrideMaterial.positionNode = materialPositionNode;
-			scene.overrideMaterial.side = materialSide;
-			scene.overrideMaterial.displacementMap = materialDisplacementMap;
-			scene.overrideMaterial.displacementScale = materialDisplacementScale;
-			scene.overrideMaterial.displacementBias = materialDisplacementBias;
-
-		}
-
-		this._currentSourceMaterial = previousSourceMaterial;
-
-		//
-
-		object.onAfterRender( this, scene, camera, geometry, material, group );
 
 	}
 
@@ -4594,7 +4882,7 @@ class Renderer {
 
 		if ( this._pipelines.isReady( renderObject ) ) {
 
-			this.backend.draw( renderObject, this.info );
+			this._drawRenderObject( renderObject );
 
 			if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
 
@@ -4612,28 +4900,61 @@ class Renderer {
 	 * @private
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {number} refreshType - The refresh type.
+	 * @param {boolean} [updatePipeline=true] - Whether the pipeline is updated or not. A render bundle already contains it.
+	 * @throws {Error} If something can't be updated. The error names the object and its material.
 	 */
-	_refreshRenderObject( renderObject, refreshType ) {
+	_refreshRenderObject( renderObject, refreshType, updatePipeline = true ) {
 
-		if ( refreshType === RenderObjectRefreshType.FULL ) {
+		try {
 
-			this._nodes.updateBefore( renderObject );
+			if ( refreshType === RenderObjectRefreshType.FULL ) {
 
-			this._geometries.updateForRender( renderObject );
+				this._nodes.updateBefore( renderObject );
 
-			this._nodes.updateForRender( renderObject );
-			this._bindings.updateForRender( renderObject );
+				this._geometries.updateForRender( renderObject );
 
-		} else if ( refreshType === RenderObjectRefreshType.SHARED ) {
+				this._nodes.updateForRender( renderObject );
+				this._bindings.updateForRender( renderObject );
 
-			this._nodes.updateBefore( renderObject );
+			} else if ( refreshType === RenderObjectRefreshType.SHARED ) {
 
-			this._nodes.updateForRender( renderObject );
-			this._bindings.updateSharedForRender( renderObject );
+				this._nodes.updateBefore( renderObject );
+
+				this._nodes.updateForRender( renderObject );
+				this._bindings.updateSharedForRender( renderObject );
+
+			}
+
+			if ( updatePipeline === true ) this._pipelines.updateForRender( renderObject );
+
+		} catch ( error ) {
+
+			renderObject.monitorData = null; // the observer believes that everything is up to date
+
+			throw RenderError.fromRenderObject( error, renderObject );
 
 		}
 
-		this._pipelines.updateForRender( renderObject );
+	}
+
+	/**
+	 * Draws a render object with the selected backend.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @throws {Error} If it can't be drawn. The error names the object and its material.
+	 */
+	_drawRenderObject( renderObject ) {
+
+		try {
+
+			this.backend.draw( renderObject, this.info );
+
+		} catch ( error ) {
+
+			throw RenderError.fromRenderObject( error, renderObject );
+
+		}
 
 	}
 
@@ -4708,7 +5029,7 @@ class Renderer {
 			renderObject.firstInstance = run.row;
 			renderObject.instanceCount = run.count;
 
-			this.backend.draw( renderObject, this.info );
+			this._drawRenderObject( renderObject );
 
 			if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
 

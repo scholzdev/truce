@@ -14,7 +14,8 @@ import {
 	NeverStencilFunc, AlwaysStencilFunc, LessStencilFunc, LessEqualStencilFunc, EqualStencilFunc, GreaterEqualStencilFunc, GreaterStencilFunc, NotEqualStencilFunc
 } from '../../../constants.js';
 
-import { error, ReversedDepthFuncs, warn, warnOnce } from '../../../utils.js';
+import { ReversedDepthFuncs } from '../../../utils.js';
+import { getCodeExcerpt, getComputeCause, getRenderCause } from '../../common/RenderError.js';
 
 import GPUComputePipelineDescriptor from '../descriptors/GPUComputePipelineDescriptor.js';
 import GPUPipelineLayoutDescriptor from '../descriptors/GPUPipelineLayoutDescriptor.js';
@@ -74,10 +75,7 @@ class WebGPUPipelineUtils {
 		const { vertexProgram, fragmentProgram } = pipeline;
 
 		const backend = this.backend;
-		const device = backend.device;
 		const utils = backend.utils;
-
-		const pipelineData = backend.get( pipeline );
 
 		// bind group layouts
 
@@ -157,7 +155,15 @@ class WebGPUPipelineUtils {
 
 					} else {
 
-						warnOnce( 'WebGPURenderer: Multiple Render Targets (MRT) blending configuration is not fully supported in compatibility mode. The material blending will be used for all render targets.' );
+						// all targets need the same blending
+
+						const { blending: targetBlending } = mrt.getBlendMode( texture.name );
+
+						if ( targetBlending !== MaterialBlending && ( targetBlending !== NoBlending || materialBlending !== undefined ) ) {
+
+							throw new Error( `THREE.WebGPURenderer: This device can't blend the textures of a render target (MRT) in different ways, but "${ texture.name }" does not use the blending of the material. Set material.transparent = false, or a BlendMode( MaterialBlending ) for "${ texture.name }".` );
+
+						}
 
 						blending = materialBlending;
 
@@ -198,19 +204,12 @@ class WebGPUPipelineUtils {
 
 		const sampleCount = this._getSampleCount( renderObject.context );
 
-		_pipelineLayoutDescriptor.bindGroupLayouts = bindGroupLayouts;
-
-		const pipelineLayout = device.createPipelineLayout( _pipelineLayoutDescriptor );
-
-		_pipelineLayoutDescriptor.reset();
-
 		_renderPipelineDescriptor.label = `renderPipeline_${ material.name || material.type }_${ material.id }`;
 		_renderPipelineDescriptor.vertex = Object.assign( {}, vertexModule, { buffers: vertexBuffers } );
 		_renderPipelineDescriptor.fragment = Object.assign( {}, fragmentModule, { targets } );
 		_renderPipelineDescriptor.primitive = primitiveState;
 		_renderPipelineDescriptor.multisample.count = sampleCount;
 		_renderPipelineDescriptor.multisample.alphaToCoverageEnabled = material.alphaToCoverage && sampleCount > 1;
-		_renderPipelineDescriptor.layout = pipelineLayout;
 
 		const depthStencil = {};
 		const renderDepth = renderObject.context.depth;
@@ -249,97 +248,87 @@ class WebGPUPipelineUtils {
 
 		// create pipeline
 
-		device.pushErrorScope( 'validation' );
-
 		const stages = [
 			{ program: vertexProgram, module: vertexModule.module },
 			{ program: fragmentProgram, module: fragmentModule.module }
 		];
-		const pipelineLabel = _renderPipelineDescriptor.label;
+
+		this._createPipeline( pipeline, _renderPipelineDescriptor, bindGroupLayouts, promises, getRenderCause( renderObject ), stages );
+
+	}
+
+	/**
+	 * Creates a pipeline. If the graphics card can't use it, this is noticed later. The error is remembered then,
+	 * see {@link DeviceErrors}.
+	 *
+	 * @private
+	 * @param {Pipeline} pipeline - The pipeline.
+	 * @param {GPURenderPipelineDescriptor|GPUComputePipelineDescriptor} descriptor - The descriptor without the layout. It is reset afterwards.
+	 * @param {Array<GPUBindGroupLayout>} bindGroupLayouts - The layouts of the bind groups.
+	 * @param {?Array<Promise>} promises - The array for the compilation promise if the pipeline is created asynchronously.
+	 * @param {Object} cause - What the pipeline is created for, see {@link RenderError}.
+	 * @param {Array<{program: ProgrammableStage, module: GPUShaderModule}>} stages - The programs and their shader modules.
+	 */
+	_createPipeline( pipeline, descriptor, bindGroupLayouts, promises, cause, stages ) {
+
+		const { device, renderer } = this.backend;
+		const pipelineData = this.backend.get( pipeline );
+		const type = pipeline.isComputePipeline ? 'Compute' : 'Render';
+
+		const onError = ( message ) => {
+
+			pipelineData.pipeline = null; // it is not ready
+
+			renderer._deviceErrors.addPipeline( pipeline, cause, `THREE.WebGPURenderer: The graphics card can't use a shader: ${ message }`, this._getShaderErrors( stages ) );
+
+		};
+
+		device.pushErrorScope( 'validation' );
+
+		let pipelinePromise = null;
+		let errorScopePromise;
+
+		try {
+
+			_pipelineLayoutDescriptor.bindGroupLayouts = bindGroupLayouts;
+
+			descriptor.layout = device.createPipelineLayout( _pipelineLayoutDescriptor );
+
+			if ( promises === null ) pipelineData.pipeline = device[ `create${ type }Pipeline` ]( descriptor );
+			else pipelinePromise = device[ `create${ type }PipelineAsync` ]( descriptor );
+
+		} finally {
+
+			_pipelineLayoutDescriptor.reset();
+			descriptor.reset();
+
+			// Pop the error scope before awaiting the pipeline, so several pipelines
+			// can be created at the same time without mixing their error scopes.
+			errorScopePromise = device.popErrorScope().catch( () => null ); // the device can be lost
+
+		}
 
 		if ( promises === null ) {
 
-			pipelineData.pipeline = device.createRenderPipeline( _renderPipelineDescriptor );
+			errorScopePromise.then( ( error ) => {
 
-			_renderPipelineDescriptor.reset();
-
-			device.popErrorScope().then( ( err ) => {
-
-				if ( err !== null ) {
-
-					pipelineData.error = true;
-
-					error( `WebGPURenderer: Render pipeline creation failed (${ pipelineLabel }): ${ err.message }` );
-
-					this._reportShaderDiagnostics( stages, pipelineLabel );
-
-				}
+				if ( error !== null ) onError( error.message );
 
 			} );
 
 		} else {
 
-			const p = new Promise( async ( resolve /*, reject*/ ) => {
+			promises.push( pipelinePromise.then( ( pipelineGPU ) => {
 
-				try {
+				pipelineData.pipeline = pipelineGPU;
 
-					let asyncError = null;
-					let pipelinePromise = null;
+			}, async ( error ) => {
 
-					try {
+				const errorScope = await errorScopePromise;
 
-						pipelinePromise = device.createRenderPipelineAsync( _renderPipelineDescriptor );
+				if ( error.reason !== undefined || errorScope !== null ) onError( ( errorScope || error ).message );
 
-					} catch ( err ) {
-
-						asyncError = err;
-
-					}
-
-					_renderPipelineDescriptor.reset();
-
-					// Pop the error scope before awaiting the pipeline, so several pipelines
-					// can be created at the same time without mixing their error scopes.
-					const errorScopePromise = device.popErrorScope();
-
-					if ( pipelinePromise !== null ) {
-
-						try {
-
-							pipelineData.pipeline = await pipelinePromise;
-
-						} catch ( err ) {
-
-							asyncError = err;
-
-						}
-
-					}
-
-					const errorScope = await errorScopePromise;
-
-					if ( errorScope !== null || asyncError !== null ) {
-
-						pipelineData.error = true;
-
-						const reason = ( errorScope && errorScope.message ) || ( asyncError && asyncError.message ) || 'unknown';
-						error( `WebGPURenderer: Async render pipeline creation failed (${ pipelineLabel }): ${ reason }` );
-
-						await this._reportShaderDiagnostics( stages, pipelineLabel );
-
-					}
-
-				} finally {
-
-					// Guarantee resolution so `compileAsync`'s Promise.all cannot hang on an
-					// unexpected throw from any await above.
-					resolve();
-
-				}
-
-			} );
-
-			promises.push( p );
+			} ) );
 
 		}
 
@@ -379,16 +368,15 @@ class WebGPUPipelineUtils {
 	 *
 	 * @param {ComputePipeline} pipeline - The compute pipeline.
 	 * @param {Array<BindGroup>} bindings - The bindings.
-	 * @param {?Array<Promise>} [promises=null] - Optional compilation promises.
+	 * @param {?Array<Promise>} promises - Optional compilation promises.
+	 * @param {ComputeNode} computeNode - The compute node.
 	 */
-	createComputePipeline( pipeline, bindings, promises = null ) {
+	createComputePipeline( pipeline, bindings, promises, computeNode ) {
 
 		const backend = this.backend;
-		const device = backend.device;
 
-		const computeProgram = backend.get( pipeline.computeProgram ).module;
-
-		const pipelineGPU = backend.get( pipeline );
+		const program = pipeline.computeProgram;
+		const programGPU = backend.get( program ).module;
 
 		// bind group layouts
 
@@ -403,149 +391,42 @@ class WebGPUPipelineUtils {
 
 		}
 
-		const computeStage = pipeline.computeProgram;
-		const pipelineLabel = `computePipeline_${ computeStage.stage }${ computeStage.name ? `_${ computeStage.name }` : '' }`;
+		_computePipelineDescriptor.label = `computePipeline_${ program.stage }${ program.name ? `_${ program.name }` : '' }`;
+		_computePipelineDescriptor.compute = programGPU;
 
-		device.pushErrorScope( 'validation' );
-
-		_pipelineLayoutDescriptor.bindGroupLayouts = bindGroupLayouts;
-
-		const pipelineLayout = device.createPipelineLayout( _pipelineLayoutDescriptor );
-
-		_pipelineLayoutDescriptor.reset();
-
-		_computePipelineDescriptor.label = pipelineLabel;
-		_computePipelineDescriptor.compute = computeProgram;
-		_computePipelineDescriptor.layout = pipelineLayout;
-
-		if ( promises === null ) {
-
-			pipelineGPU.pipeline = device.createComputePipeline( _computePipelineDescriptor );
-
-			_computePipelineDescriptor.reset();
-
-			device.popErrorScope().then( ( err ) => {
-
-				if ( err !== null ) {
-
-					pipelineGPU.error = true;
-
-					error( `WebGPURenderer: Compute pipeline creation failed (${ pipelineLabel }): ${ err.message }` );
-
-					this._reportShaderDiagnostics( [ { program: computeStage, module: computeProgram.module } ], pipelineLabel );
-
-				}
-
-			} );
-
-		} else {
-
-			const promise = new Promise( async ( resolve /*, reject*/ ) => {
-
-				try {
-
-					let asyncError = null;
-					let pipelinePromise = null;
-
-					try {
-
-						pipelinePromise = device.createComputePipelineAsync( _computePipelineDescriptor );
-
-					} catch ( err ) {
-
-						asyncError = err;
-
-					}
-
-					_computePipelineDescriptor.reset();
-
-					// Pop the error scope before awaiting the pipeline, so several pipelines
-					// can be created at the same time without mixing their error scopes.
-					const errorScopePromise = device.popErrorScope();
-
-					if ( pipelinePromise !== null ) {
-
-						try {
-
-							pipelineGPU.pipeline = await pipelinePromise;
-
-						} catch ( err ) {
-
-							asyncError = err;
-
-						}
-
-					}
-
-					const errorScope = await errorScopePromise;
-
-					if ( errorScope !== null || asyncError !== null ) {
-
-						pipelineGPU.error = true;
-
-						const reason = ( errorScope && errorScope.message ) || ( asyncError && asyncError.message ) || 'unknown';
-						error( `WebGPURenderer: Async compute pipeline creation failed (${ pipelineLabel }): ${ reason }` );
-
-						await this._reportShaderDiagnostics( [ { program: computeStage, module: computeProgram.module } ], pipelineLabel );
-
-					}
-
-				} finally {
-
-					// Guarantee resolution so `compileComputeAsync`'s Promise.all cannot hang on an
-					// unexpected throw from any await above.
-					resolve();
-
-				}
-
-			} );
-
-			promises.push( promise );
-
-		}
+		this._createPipeline( pipeline, _computePipelineDescriptor, bindGroupLayouts, promises, getComputeCause( computeNode ), [ { program, module: programGPU.module } ] );
 
 	}
 
 	/**
-	 * Reads line-accurate diagnostics from shader modules and logs them.
-	 * Called from pipeline creation error paths to turn opaque validation
-	 * failures into actionable WGSL feedback.
+	 * Returns the errors in the code of shader modules, with the lines around them.
 	 *
 	 * @private
+	 * @async
 	 * @param {Array<{program: ProgrammableStage, module: GPUShaderModule}>} stages - Pairs of program + compiled shader module.
-	 * @param {string} pipelineLabel - Label of the owning pipeline, used as log prefix.
-	 * @return {Promise<void>}
+	 * @return {Promise<?string>} The message, or `null` if the error is not in the code.
 	 */
-	async _reportShaderDiagnostics( stages, pipelineLabel ) {
+	async _getShaderErrors( stages ) {
+
+		const errors = [];
 
 		for ( const { program, module } of stages ) {
 
-			const info = await module.getCompilationInfo();
-			if ( info.messages.length === 0 ) continue;
+			const { messages } = await module.getCompilationInfo();
 
-			const sourceLines = program.code.split( '\n' );
+			for ( const { type, message, lineNum, linePos } of messages ) {
 
-			for ( const msg of info.messages ) {
+				if ( type !== 'error' ) continue;
 
-				const location = msg.lineNum > 0
-					? ` at line ${ msg.lineNum }${ msg.linePos > 0 ? `:${ msg.linePos }` : '' }`
-					: '';
-
-				const header = `WebGPURenderer [${ pipelineLabel } / ${ program.stage } ${ msg.type }]${ location }: ${ msg.message }`;
-
-				let excerpt = '';
-				if ( msg.lineNum > 0 && msg.lineNum <= sourceLines.length ) {
-
-					excerpt = `\n  ${ sourceLines[ msg.lineNum - 1 ] }`;
-					if ( msg.linePos > 0 ) excerpt += `\n  ${ ' '.repeat( msg.linePos - 1 ) }^`;
-
-				}
-
-				( msg.type === 'error' ? error : warn )( header + excerpt );
+				errors.push( `${ message }\n${ getCodeExcerpt( program.code, lineNum, linePos ) }` );
 
 			}
 
+			if ( errors.length > 0 ) return `THREE.WebGPURenderer: The ${ program.stage } shader does not compile: ${ errors.slice( 0, 3 ).join( '\n' ) }`;
+
 		}
+
+		return null;
 
 	}
 
@@ -631,12 +512,10 @@ class WebGPUPipelineUtils {
 						break;
 
 					case SubtractiveBlending:
-						error( `WebGPURenderer: "SubtractiveBlending" requires "${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true".` );
-						break;
+						throw new Error( `THREE.WebGPURenderer: SubtractiveBlending needs ${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true.` );
 
 					case MultiplyBlending:
-						error( `WebGPURenderer: "MultiplyBlending" requires "${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true".` );
-						break;
+						throw new Error( `THREE.WebGPURenderer: MultiplyBlending needs ${ object.isMaterial ? 'material' : 'blendMode' }.premultipliedAlpha = true.` );
 
 				}
 
@@ -644,15 +523,13 @@ class WebGPUPipelineUtils {
 
 		}
 
-		if ( color !== undefined && alpha !== undefined ) {
+		if ( color === undefined || alpha === undefined ) {
 
-			return { color, alpha };
-
-		} else {
-
-			error( 'WebGPURenderer: Invalid blending: ', blending );
+			throw new Error( `THREE.WebGPURenderer: Unsupported blending: ${ blending }. Use one of the constants like NormalBlending.` );
 
 		}
+
+		return { color, alpha };
 
 	}
 	/**
@@ -749,7 +626,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				error( 'WebGPURenderer: Blend factor not supported.', blend );
+				throw new Error( `THREE.WebGPURenderer: Unsupported blendSrc or blendDst: ${ blend }. Use one of the constants like SrcAlphaFactor.` );
 
 		}
 
@@ -805,7 +682,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				error( 'WebGPURenderer: Invalid stencil function.', stencilFunc );
+				throw new Error( `THREE.WebGPURenderer: Unsupported stencilFunc: ${ stencilFunc }. Use one of the constants like EqualStencilFunc.` );
 
 		}
 
@@ -859,7 +736,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				error( 'WebGPURenderer: Invalid stencil operation.', stencilOperation );
+				throw new Error( `THREE.WebGPURenderer: Unsupported stencilFail, stencilZFail or stencilZPass: ${ op }. Use one of the constants like ReplaceStencilOp.` );
 
 		}
 
@@ -901,7 +778,7 @@ class WebGPUPipelineUtils {
 				break;
 
 			default:
-				error( 'WebGPUPipelineUtils: Blend equation not supported.', blendEquation );
+				throw new Error( `THREE.WebGPURenderer: Unsupported blendEquation: ${ blendEquation }. Use one of the constants like AddEquation.` );
 
 		}
 
@@ -1012,7 +889,7 @@ class WebGPUPipelineUtils {
 					break;
 
 				default:
-					error( 'WebGPUPipelineUtils: Invalid depth function.', depthFunc );
+					throw new Error( `THREE.WebGPURenderer: Unsupported depthFunc: ${ material.depthFunc }. Use one of the constants like LessEqualDepth.` );
 
 			}
 

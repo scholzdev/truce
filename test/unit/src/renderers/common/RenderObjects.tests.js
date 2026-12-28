@@ -82,7 +82,7 @@ function createDrawTest( readsObject ) {
 	};
 
 	const renderer = {
-		_currentSourceMaterial: null, _objectTableNode: tableNode, contextNode: { id: 0, version: 0 },
+		_currentSourceMaterial: null, _objectTableNode: tableNode, contextNode: { id: 0, version: 0 }, _errors: [],
 		lighting: { enabled: false }, debug: { onNodeBuilderCreated }, getOutputRenderTarget: () => null
 	};
 
@@ -319,7 +319,7 @@ export default QUnit.module( 'Renderers', () => {
 
 			assert.strictEqual( draw( meshes ), 4, 'the materials do not read the object anymore' );
 
-			scene.fogNode = { getCacheKey: () => 1 };
+			scene.fogNode = { isNode: true, getCacheKey: () => 1 };
 			assert.strictEqual( draw( meshes ), 0, 'the fog reads the object' );
 			scene.fogNode = null;
 			assert.strictEqual( draw( meshes ), 4, 'without fog' );
@@ -785,7 +785,7 @@ export default QUnit.module( 'Renderers', () => {
 
 			} );
 
-			pixelTest( 'a callback disposes a geometry that others still use', async ( assert, scene, draw ) => {
+			pixelTest( 'a callback disposes a geometry that others still use', async ( assert, scene, draw, renderer ) => {
 
 				const [ a, b, c, d ] = createRow( scene );
 
@@ -794,9 +794,13 @@ export default QUnit.module( 'Renderers', () => {
 				c.renderOrder = d.renderOrder = 2;
 
 				b.onBeforeRender = () => a.geometry.dispose();
-				await draw(); // WebGPU loses this frame, because the first object uses a destroyed buffer
+				await draw();
 
 				delete b.onBeforeRender;
+
+				// WebGPU loses this frame, because the first object uses a destroyed buffer, which is reported later
+
+				if ( renderer.backend.isWebGPUBackend === true ) await assert.rejects( renderer._checkDevice(), /destroyed/ );
 
 				for ( let i = 0; i < 2; i ++ ) assert.deepEqual( await draw(), new Array( 16 ).fill( 255 ), `frame ${ i } after it` );
 

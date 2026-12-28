@@ -3,12 +3,12 @@ import { FrustumArray } from '../../math/FrustumArray.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Vector4 } from '../../math/Vector4.js';
 import { getZLayer } from '../../core/Object3D.js';
-import { error } from '../../utils.js';
+import { describeObject } from './RenderError.js';
 
 const _vector4 = /*@__PURE__*/ new Vector4();
 
 /**
- * Describes an object without a layer, or the root of several, in a way that lets its author find it.
+ * Describes an object without a layer, or the root of several.
  *
  * @private
  * @param {Object3D} object - The 3D object.
@@ -16,21 +16,9 @@ const _vector4 = /*@__PURE__*/ new Vector4();
  */
 function describe( object ) {
 
-	const { name, type, geometry, parent } = object;
 	const zLayer = getZLayer( object );
 
-	let text = type;
-
-	if ( name ) text += ` "${ name }"`;
-	else if ( geometry !== undefined ) text += ` with a ${ geometry.type }`;
-
-	if ( parent !== null ) {
-
-		if ( ! name ) text += `, children[ ${ parent.children.indexOf( object ) } ]`;
-
-		text += ` in ${ parent.type }${ parent.name ? ` "${ parent.name }"` : '' }`;
-
-	}
+	let text = describeObject( object );
 
 	if ( zLayer !== null ) text += `: its zLayer ${ typeof zLayer === 'string' ? `"${ zLayer }"` : String( zLayer ) } is not a finite number`;
 
@@ -337,7 +325,7 @@ class StandardDrawingPipeline {
 
 			} else if ( object.isLineLoop ) {
 
-				error( 'Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments.' );
+				throw new Error( `THREE.WebGPURenderer: A LineLoop can't be drawn: ${ describeObject( object ) }. Use a Line whose last point is the first one again, or LineSegments.` );
 
 			} else if ( object.isMesh || object.isLine || object.isPoints ) {
 
