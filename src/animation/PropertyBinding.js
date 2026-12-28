@@ -479,6 +479,18 @@ class PropertyBinding {
 	}
 
 	/**
+	 * Whether the property was already found by `bind()` or not.
+	 *
+	 * @type {boolean}
+	 * @readonly
+	 */
+	get isBound() {
+
+		return this.getValue !== this._getValue_unbound;
+
+	}
+
+	/**
 	 * Creates a getter / setter pair for the property tracked by this binding.
 	 *
 	 * @throws {Error} If the property does not exist.

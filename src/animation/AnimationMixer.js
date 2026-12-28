@@ -22,7 +22,7 @@ function bindAll( bindings, clip ) {
 
 	for ( const { useCount, binding } of bindings ) {
 
-		if ( useCount > 0 ) continue;
+		if ( useCount > 0 || binding.isBound === true ) continue;
 
 		try {
 
