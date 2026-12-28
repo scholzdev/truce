@@ -16,12 +16,13 @@ const scenes = {
 	'10,000 of 100 kinds, moving': { count: 10000, geometries: 100, materials: 20, moving: true },
 	'3,000 all different, moving': { count: 3000, geometries: 3000, materials: 3000, moving: true },
 	'10,000 of 100 kinds, still, camera moves': { count: 10000, geometries: 100, materials: 20 },
-	'3,000 equal, moving, shadows': { count: 3000, geometries: 1, materials: 1, moving: true, shadows: true }
+	'3,000 equal, moving, shadows': { count: 3000, geometries: 1, materials: 1, moving: true, shadows: true },
+	'200 with 50,000 vertices each, moving': { count: 200, geometries: 20, materials: 20, moving: true, dense: true } // 44 MB of buffers, change the count if the old renderer needs less than 5 or more than 15 ms per frame
 };
 
 window.measure = async ( name, warmup, frames ) => {
 
-	const { count, geometries, materials, moving = false, shadows = false } = scenes[ name ];
+	const { count, geometries, materials, moving = false, shadows = false, dense = false } = scenes[ name ];
 	const THREE = await import( api === 'old' ? 'three' : 'three/webgpu' );
 	const renderer = api === 'old' ? new THREE.WebGLRenderer() : new THREE.WebGPURenderer( { forceWebGL: api === 'webgl2' } );
 	renderer.setSize( 1280, 720 );
@@ -38,7 +39,7 @@ window.measure = async ( name, warmup, frames ) => {
 	Object.assign( light.shadow.camera, { left: - 80, right: 80, top: 80, bottom: - 80, far: 400 } );
 	scene.add( light, new THREE.AmbientLight( 0xffffff, 0.5 ) );
 
-	const geometry = Array.from( { length: geometries }, () => new THREE.BoxGeometry( 0.5 + random(), 0.5 + random(), 0.5 + random() ) );
+	const geometry = Array.from( { length: geometries }, () => dense ? new THREE.TorusKnotGeometry( 1 + random(), 0.4, 624, 80 ) : new THREE.BoxGeometry( 0.5 + random(), 0.5 + random(), 0.5 + random() ) );
 	const material = Array.from( { length: materials }, () => new THREE.MeshStandardMaterial( { color: new THREE.Color( 0.3 + random() * 0.7, 0.3 + random() * 0.7, 0.3 + random() * 0.7 ), roughness: 0.3 + random() * 0.7 } ) );
 	const side = Math.ceil( Math.sqrt( count ) );
 

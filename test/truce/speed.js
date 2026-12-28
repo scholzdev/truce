@@ -1,6 +1,7 @@
-// Usage: node test/truce/speed.js <folder of an unmodified three.js build> [rounds] [part of a scene name]
+// Usage: node test/truce/speed.js <folder of an unmodified three.js build> [rounds] [comma separated parts of scene names without a comma, like equal,vertices]
 // Milliseconds per frame, median. "render" is the time the main thread spends in render(), "frame" the time
 // from one frame to the next without a frame rate limit, which includes the work of the GPU process.
+// The scene with 50,000 vertices per mesh is limited by the GPU, so only its "frame" counts.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { loadavg } from 'node:os';
@@ -43,7 +44,7 @@ async function open( variant, run ) {
 
 }
 
-const names = ( await open( 'three,old', ( page ) => page.evaluate( () => window.names ) ) ).filter( ( name ) => name.includes( filter ) );
+const names = ( await open( 'three,old', ( page ) => page.evaluate( () => window.names ) ) ).filter( ( name ) => filter.split( ',' ).some( ( part ) => name.includes( part ) ) );
 
 for ( const name of names ) {
 
