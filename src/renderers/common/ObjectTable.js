@@ -190,12 +190,13 @@ class ObjectTable {
 		this.enabled = false;
 
 		/**
-		 * Whether a row changed since the previous render call or not.
+		 * The version of the rows. Several render calls can use the same rows, so each render object
+		 * compares it with the version of its last refresh.
 		 *
-		 * @type {boolean}
-		 * @default false
+		 * @type {number}
+		 * @default 0
 		 */
-		this.changed = false;
+		this.version = 0;
 
 		/**
 		 * Whether custom code could change the objects after the rows were written or not.
@@ -243,7 +244,6 @@ class ObjectTable {
 
 		this.count = lists[ 0 ].length + lists[ 1 ].length + lists[ 2 ].length;
 		this.enabled = this.count > 0 && this.count <= MAX_OBJECTS;
-		this.changed = false;
 		this.stale = false;
 		this.epoch = 0;
 		this.run = null;
@@ -253,18 +253,21 @@ class ObjectTable {
 		this._ensureSize( this.count );
 
 		let row = 0;
+		let changed = false;
 
 		for ( const list of lists ) {
 
 			for ( let i = 0, l = list.length; i < l; i ++, row ++ ) {
 
-				if ( this._writeRow( row, list[ i ] ) === true ) this.changed = true;
+				if ( this._writeRow( row, list[ i ] ) === true ) changed = true;
 
 			}
 
 		}
 
-		return this.changed;
+		if ( changed === true ) this.version ++;
+
+		return changed;
 
 	}
 
@@ -330,6 +333,8 @@ class ObjectTable {
 			if ( this.kinds[ row + i ] !== kind ) valid = false;
 
 		}
+
+		if ( changed === true ) this.version ++;
 
 		return { changed, valid };
 

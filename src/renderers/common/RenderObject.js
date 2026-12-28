@@ -391,6 +391,14 @@ class RenderObject {
 		this.renderId = - 1;
 
 		/**
+		 * The version of the object table at the last refresh of the shared render object.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.tableVersion = - 1;
+
+		/**
 		 * The epoch of the object table in which the shared render object was used, see {@link ObjectTable#epoch}.
 		 *
 		 * @type {number}

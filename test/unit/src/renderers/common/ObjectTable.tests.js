@@ -47,6 +47,31 @@ export default QUnit.module( 'Renderers', () => {
 
 		} );
 
+		QUnit.test( 'version', ( assert ) => {
+
+			const table = new ObjectTable();
+			const item = createItem( 1 );
+			const list = createList( item );
+
+			table.begin( list );
+			const { version } = table;
+
+			// the second render call of a frame, for example with another target
+			table.begin( list );
+			assert.strictEqual( table.version, version, 'unchanged rows' );
+
+			item.object.matrixWorld.elements[ 12 ] = 5;
+			table.begin( list );
+			table.begin( list );
+			assert.strictEqual( table.version, version + 1, 'moved object' );
+
+			table.run = { list: list.opaque, start: 0, count: 1, row: 0, kind: table.kinds[ 0 ] };
+			item.object.matrixWorld.elements[ 12 ] = 6;
+			table.updateRun();
+			assert.strictEqual( table.version, version + 2, 'moved by custom code' );
+
+		} );
+
 		QUnit.test( 'neighbors of one draw call', ( assert ) => {
 
 			const getLength = ( ...items ) => {

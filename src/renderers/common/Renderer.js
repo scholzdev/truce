@@ -4638,7 +4638,7 @@ class Renderer {
 
 			refreshType = this._nodes.needsRefresh( renderObject );
 
-			if ( objectTable.epoch > 0 || ( objectTable.changed === true && renderObject.getNodeBuilderState().isObserved === false ) ) refreshType = RenderObjectRefreshType.FULL;
+			if ( objectTable.epoch > 0 || ( renderObject.tableVersion !== objectTable.version && renderObject.getNodeBuilderState().isObserved === false ) ) refreshType = RenderObjectRefreshType.FULL;
 
 			this._refreshRenderObject( renderObject, refreshType );
 
@@ -4646,6 +4646,7 @@ class Renderer {
 			if ( objectTable.stale === true && this._updateRun( objectTable ) === false ) return false;
 
 			renderObject.renderId = renderId;
+			renderObject.tableVersion = objectTable.version;
 
 		}
 
@@ -4731,7 +4732,7 @@ class Renderer {
 
 		if ( run === null ) return [ this._objects.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) ];
 
-		const renderObject = this._objects.getShared( { run, epoch: 0, changed: true }, this._nodes.nodeFrame.renderId, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
+		const renderObject = this._objects.getShared( { run, epoch: 0, version: null }, this._nodes.nodeFrame.renderId, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
 
 		if ( renderObject !== null ) return [ renderObject ];
 

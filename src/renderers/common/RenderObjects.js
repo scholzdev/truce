@@ -251,7 +251,7 @@ class RenderObjects {
 
 			// it can be drawn without an update
 
-			if ( epoch === 0 && ( objectTable.changed === false || renderObject.getNodeBuilderState().isObserved === true ) &&
+			if ( epoch === 0 && ( renderObject.tableVersion === objectTable.version || renderObject.getNodeBuilderState().isObserved === true ) &&
 				renderObject.getMonitor().isUnchanged( renderObject, renderId ) === true && renderObject.isShareable === true ) {
 
 				renderObject.object = object;
