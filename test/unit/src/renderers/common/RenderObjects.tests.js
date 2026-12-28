@@ -1,13 +1,13 @@
 import {
-	BoxGeometry, DataTexture, DirectionalLight, DoubleSide, DynamicDrawUsage, EventDispatcher, InstancedBufferAttribute, InterleavedBuffer, InterleavedBufferAttribute,
-	LinearSRGBColorSpace, Mesh, MeshBasicMaterial, MeshLambertMaterial, ObjectSpaceNormalMap, OrthographicCamera, PerspectiveCamera, PlaneGeometry,
+	BoxGeometry, DataTexture, DirectionalLight, DoubleSide, DynamicDrawUsage, EventDispatcher, InstancedBufferAttribute, InstancedMesh, InterleavedBuffer,
+	InterleavedBufferAttribute, LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, ObjectSpaceNormalMap, OrthographicCamera, PerspectiveCamera, PlaneGeometry,
 	RenderTarget, Scene, TangentSpaceNormalMap
 } from '../../../../../src/Three.Core.js';
 import NodeManager from '../../../../../src/renderers/common/nodes/NodeManager.js';
 import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
 import RenderObjects from '../../../../../src/renderers/common/RenderObjects.js';
 import { Node, NodeUpdateType } from 'truce/webgpu';
-import { color, float, fog } from 'truce/tsl';
+import { color, float, fog, uniform } from 'truce/tsl';
 import { countBuiltPrograms, getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 const scene = new Scene();
@@ -395,8 +395,16 @@ export default QUnit.module( 'Renderers', () => {
 
 					const previousTarget = renderer.getRenderTarget();
 					renderer.setRenderTarget( target );
-					renderer.render( scene, camera );
-					renderer.setRenderTarget( previousTarget );
+
+					try {
+
+						renderer.render( scene, camera );
+
+					} finally {
+
+						renderer.setRenderTarget( previousTarget );
+
+					}
 
 					const pixels = await renderer.readRenderTargetPixelsAsync( target, 0, 8, 16, 1 );
 					return Array.from( { length: 16 }, ( _, i ) => pixels[ i * 4 ] );
@@ -893,6 +901,97 @@ export default QUnit.module( 'Renderers', () => {
 				await check( 51, 'first map again' );
 
 				maps.forEach( ( map ) => map.dispose() );
+
+			} );
+
+			pixelTest( 'values that change together and back again', async ( assert, scene, draw ) => {
+
+				// drawn without the object table
+
+				const createMesh = ( x, mesh ) => {
+
+					mesh.position.x = x;
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				};
+
+				const geometry = new PlaneGeometry( 1, 4 );
+				const instances = createMesh( - 0.5, new InstancedMesh( geometry, new MeshBasicMaterial(), 1 ) );
+				instances.setMatrixAt( 0, new Matrix4() );
+				const mesh = createMesh( 0.5, new Mesh( geometry, new MeshBasicMaterial() ) );
+				mesh.onBeforeRender = () => {};
+
+				const check = async ( red, y, message ) => {
+
+					for ( const { position, material } of [ instances, mesh ] ) {
+
+						position.y = y;
+						material.color.setRGB( red, 0, 0 );
+
+					}
+
+					assert.deepEqual( await draw(), new Array( 16 ).fill( red * 255 ), message );
+
+				};
+
+				await check( 1, 0, 'first picture' );
+				await check( 1, 0, 'second picture' );
+				await check( 0.2, 0.5, 'the position and the color change' );
+				await check( 1, 0.5, 'the color changes back' );
+
+			} );
+
+			pixelTest( 'nodes that render the scene again', async ( assert, scene, draw ) => {
+
+				const target = new RenderTarget( 4, 4 );
+				let count = 0;
+
+				class NestedNode extends Node {
+
+					constructor() {
+
+						super( 'float' );
+						this.updateBeforeType = NodeUpdateType.RENDER;
+						this.isRendering = false;
+
+					}
+
+					updateBefore( { renderer, scene, camera } ) {
+
+						if ( this.isRendering === true || count > 100 ) return;
+
+						const previousTarget = renderer.getRenderTarget();
+						this.isRendering = true;
+						renderer.setRenderTarget( target );
+						renderer.render( scene, camera );
+						renderer.setRenderTarget( previousTarget );
+						this.isRendering = false;
+						count ++;
+
+					}
+
+					setup() {
+
+						return uniform( 0 );
+
+					}
+
+				}
+
+				createRow( scene );
+				scene.fogNode = fog( color( 0 ), new NestedNode() );
+
+				for ( let i = 0; i < 2; i ++ ) {
+
+					count = 0;
+					assert.deepEqual( await draw(), new Array( 16 ).fill( 255 ), `picture ${ i }` );
+					assert.ok( count <= 2, `${ count } nested render calls` );
+
+				}
+
+				target.dispose();
 
 			} );
 

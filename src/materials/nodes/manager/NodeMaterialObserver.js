@@ -877,13 +877,18 @@ class NodeMaterialObserver {
 
 		const renderObjectData = this.getRenderObjectData( renderObject );
 
+		// a refresh uploads all values, so all of them have to be stored, also after the first difference. otherwise it is
+		// not noticed if one of them changes back to the old value later
+
+		let isEqual = true;
+
 		// world matrix
 
 		if ( renderObjectData.worldMatrix !== null && renderObjectData.worldMatrix.equals( object.matrixWorld ) !== true ) {
 
 			renderObjectData.worldMatrix.copy( object.matrixWorld );
 
-			return false;
+			isEqual = false;
 
 		}
 
@@ -899,7 +904,7 @@ class NodeMaterialObserver {
 
 				renderObjectData.zLayer = zLayer;
 
-				return false;
+				isEqual = false;
 
 			}
 
@@ -927,7 +932,7 @@ class NodeMaterialObserver {
 
 			renderObjectData.materialVersion = materialData._version;
 
-			return false;
+			isEqual = false;
 
 		}
 
@@ -939,7 +944,7 @@ class NodeMaterialObserver {
 
 			renderObjectData.outputTargetVersion = outputTargetData._version;
 
-			return false;
+			isEqual = false;
 
 		}
 
@@ -951,7 +956,7 @@ class NodeMaterialObserver {
 			renderObjectData.geometryData = this.getGeometryData( geometry );
 			renderObjectData.geometryVersion = renderObjectData.geometryData._version;
 
-			return false;
+			isEqual = false;
 
 		}
 
@@ -965,7 +970,7 @@ class NodeMaterialObserver {
 
 			renderObjectData.geometryVersion = geometryData._version;
 
-			return false;
+			isEqual = false;
 
 		}
 
@@ -986,7 +991,7 @@ class NodeMaterialObserver {
 
 			}
 
-			if ( morphChanged ) return false;
+			if ( morphChanged ) isEqual = false;
 
 		}
 
@@ -1009,7 +1014,7 @@ class NodeMaterialObserver {
 				renderObjectData.instanceColorVersion = instanceColorVersion;
 				renderObjectData.morphTextureVersion = morphTextureVersion;
 
-				return false;
+				isEqual = false;
 
 			}
 
@@ -1031,7 +1036,7 @@ class NodeMaterialObserver {
 				renderObjectData.colorsTextureVersion = colorsTextureVersion;
 				renderObjectData.indirectTextureVersion = object._indirectTexture.version;
 
-				return false;
+				isEqual = false;
 
 			}
 
@@ -1047,24 +1052,26 @@ class NodeMaterialObserver {
 
 				renderObjectData.lights = this.getLightsData( renderObject.lightsNode.getBuiltinLights(), [] );
 
-				return false;
+				isEqual = false;
 
-			}
+			} else {
 
-			for ( let i = 0; i < lightsData.length; i ++ ) {
+				for ( let i = 0; i < lightsData.length; i ++ ) {
 
-				const lightData = renderObjectData.lights[ i ];
-				const currentLightData = lightsData[ i ];
+					const lightData = renderObjectData.lights[ i ];
+					const currentLightData = lightsData[ i ];
 
-				if ( lightData.map !== currentLightData.map || lightData.cacheVersion !== currentLightData.cacheVersion ||
-					lightData.shadowMapWidth !== currentLightData.shadowMapWidth || lightData.shadowMapHeight !== currentLightData.shadowMapHeight ) {
+					if ( lightData.map !== currentLightData.map || lightData.cacheVersion !== currentLightData.cacheVersion ||
+						lightData.shadowMapWidth !== currentLightData.shadowMapWidth || lightData.shadowMapHeight !== currentLightData.shadowMapHeight ) {
 
-					lightData.map = currentLightData.map;
-					lightData.cacheVersion = currentLightData.cacheVersion;
-					lightData.shadowMapWidth = currentLightData.shadowMapWidth;
-					lightData.shadowMapHeight = currentLightData.shadowMapHeight;
+						lightData.map = currentLightData.map;
+						lightData.cacheVersion = currentLightData.cacheVersion;
+						lightData.shadowMapWidth = currentLightData.shadowMapWidth;
+						lightData.shadowMapHeight = currentLightData.shadowMapHeight;
 
-					return false;
+						isEqual = false;
+
+					}
 
 				}
 
@@ -1088,7 +1095,7 @@ class NodeMaterialObserver {
 				renderObjectData.environmentRotation.copy( scene.environmentRotation );
 				renderObjectData.environmentVersion = environmentVersion;
 
-				return false;
+				isEqual = false;
 
 			}
 
@@ -1102,21 +1109,21 @@ class NodeMaterialObserver {
 
 				renderObjectData.center.copy( object.center );
 
-				return false;
+				isEqual = false;
 
 			}
 
 		}
 
-		// bundle
+		// a static bundle is not compared again until its next version, but only if nothing changes anymore
 
-		if ( renderObject.bundle !== null ) {
+		if ( renderObject.bundle !== null && isEqual === true ) {
 
 			renderObjectData.version = renderObject.bundle.version;
 
 		}
 
-		return true;
+		return isEqual;
 
 	}
 

@@ -4652,9 +4652,10 @@ class Renderer {
 	 * @param {?{start: number, count: number}} group - Only relevant for objects using multiple materials.
 	 * @param {ClippingContext} clippingContext - The clipping context.
 	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {boolean} [isRepeated=false] - Whether the method is called again after a nested render call.
 	 * @return {boolean} Whether the objects were drawn. If not, they have to be drawn one by one.
 	 */
-	_renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId ) {
+	_renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId, isRepeated = false ) {
 
 		if ( objectTable.stale === true && objectTable.run.epoch !== objectTable.epoch && this._updateRun( objectTable ) === false ) return false;
 
@@ -4684,11 +4685,19 @@ class Renderer {
 
 			if ( objectTable.epoch !== epoch ) {
 
-				const isDrawn = this._renderRun( ...arguments );
+				if ( isRepeated === false ) {
 
-				if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
+					const isDrawn = this._renderRun( objectTable, object, material, scene, camera, lightsNode, group, clippingContext, passId, true );
 
-				return isDrawn;
+					if ( refreshType !== RenderObjectRefreshType.NONE ) this._nodes.updateAfter( renderObject );
+
+					return isDrawn;
+
+				}
+
+				// the nodes do that at each refresh, so another one would never come to an end
+
+				if ( this._updateRun( objectTable ) === false ) return false;
 
 			}
 
