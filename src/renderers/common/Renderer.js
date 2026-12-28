@@ -1247,7 +1247,7 @@ class Renderer {
 
 			}
 
-			this._beginObjectTable( renderList, sceneRef, camera );
+			this._beginObjectTable( renderList, sceneRef, camera, scene.isQuadMesh === true );
 
 			// process render lists - _createObjectPipeline queues work in _compilationPromises
 
@@ -2428,7 +2428,7 @@ class Renderer {
 
 		renderContext.camera = camera;
 
-		this._beginObjectTable( renderList, sceneRef, camera );
+		this._beginObjectTable( renderList, sceneRef, camera, scene.isQuadMesh === true );
 
 		this.backend.beginRender( renderContext );
 
@@ -2529,15 +2529,16 @@ class Renderer {
 	 * @param {RenderList} renderList - The render list.
 	 * @param {Scene} scene - The scene.
 	 * @param {Camera} camera - The camera.
+	 * @param {boolean} isQuad - Whether a full-screen quad is rendered instead of the scene. It must not overwrite the rows of the scene.
 	 */
-	_beginObjectTable( renderList, scene, camera ) {
+	_beginObjectTable( renderList, scene, camera, isQuad ) {
 
 		const objectTable = this._objectTables[ this._callDepth ] || ( this._objectTables[ this._callDepth ] = new ObjectTable() );
 		const renderObjectFunction = this._renderObjectFunction;
 
 		objectTable.enabled = false;
 
-		if ( camera.isArrayCamera === true || scene.isQuadMesh === true ) return;
+		if ( camera.isArrayCamera === true || isQuad === true ) return;
 		if ( renderObjectFunction !== null && renderObjectFunction.shadowType === undefined ) return;
 		if ( scene.overrideMaterial !== null && scene.overrideMaterial.isShadowPassMaterial !== true ) return;
 		if ( this._mrt !== null && this._mrt.has( 'velocity' ) ) return;
