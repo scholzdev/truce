@@ -849,6 +849,25 @@ export default QUnit.module( 'Renderers', () => {
 				await Promise.all( pictures );
 				assert.ok( memory.uniformBuffers <= uniformBuffers + 2, `the buffers are freed: ${ uniformBuffers }, ${ memory.uniformBuffers }` );
 
+				// a new light needs another shader, the old ones must not pile up
+
+				const renderObjects = renderer._objects._renderObjects;
+				const { size } = renderObjects;
+
+				for ( let i = 0; i < 20; i ++ ) {
+
+					const mesh = spawn();
+					const light = new DirectionalLight();
+					scene.add( light );
+					await draw();
+					remove( mesh );
+					scene.remove( light );
+					light.dispose();
+
+				}
+
+				assert.strictEqual( renderObjects.size - size, 15, 'only the last ones are kept' );
+
 				material.dispose();
 				assert.strictEqual( memory.programs, programs, 'the shaders are freed with the material' );
 

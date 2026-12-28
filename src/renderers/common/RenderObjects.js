@@ -7,6 +7,9 @@ const _chainKeys = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
 const _rejectedKeys = [ null, null, null, null ];
 
+// more than the passes of a material need
+const MAX_KEPT_OBJECTS = 16;
+
 /**
  * Whether objects with the given attribute need their own render objects. An instanced attribute would be read with
  * the row of the object table, and a dynamic one is uploaded whenever an object changes, see `Attributes.update()`.
@@ -109,6 +112,15 @@ class RenderObjects {
 		 * @type {Set<RenderObject>}
 		 */
 		this._unfinishedObjects = new Set();
+
+		/**
+		 * The render objects without a geometry that only keep a shader and a pipeline for the next geometry with
+		 * their material, see `_free()`. The oldest one of a material is the first.
+		 *
+		 * @private
+		 * @type {WeakMap<Material,Set<RenderObject>>}
+		 */
+		this._keptObjects = new WeakMap();
 
 		/**
 		 * The materials whose objects are drawn one by one, because their shader reads more of an object than the object
@@ -490,14 +502,48 @@ class RenderObjects {
 			const { nodeBuilderState } = this.nodes.get( renderObject );
 			const { pipeline } = this.pipelines.get( renderObject );
 
-			if ( ( nodeBuilderState === undefined || nodeBuilderState.usedTimes > 1 ) && ( pipeline === undefined || pipeline.usedTimes > 1 ) ) renderObject.dispose();
+			if ( ( nodeBuilderState === undefined || nodeBuilderState.usedTimes > 1 ) && ( pipeline === undefined || pipeline.usedTimes > 1 ) ) {
+
+				renderObject.dispose();
+				return;
+
+			}
+
+			const keptObjects = this._getKeptObjects( renderObject );
+
+			keptObjects.add( renderObject );
+
+			// each new light leads to another shader, so they could pile up
+
+			if ( keptObjects.size > MAX_KEPT_OBJECTS ) keptObjects.values().next().value.dispose();
 
 			return;
 
 		}
 
+		this._getKeptObjects( renderObject ).delete( renderObject );
+
 		this.pipelines.delete( renderObject );
 		this.nodes.delete( renderObject );
+
+	}
+
+	/**
+	 * Returns the kept render objects with the same material as the given one.
+	 *
+	 * @private
+	 * @param {RenderObject} renderObject - The render object.
+	 * @return {Set<RenderObject>} The kept render objects.
+	 */
+	_getKeptObjects( renderObject ) {
+
+		const material = renderObject._sourceMaterial || renderObject.material;
+
+		let keptObjects = this._keptObjects.get( material );
+
+		if ( keptObjects === undefined ) this._keptObjects.set( material, keptObjects = new Set() );
+
+		return keptObjects;
 
 	}
 
