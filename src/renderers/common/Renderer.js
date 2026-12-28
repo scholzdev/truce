@@ -1249,6 +1249,8 @@ class Renderer {
 
 			}
 
+			this._beginObjectTable( renderList, sceneRef, camera );
+
 			// process render lists - _createObjectPipeline queues work in _compilationPromises
 
 			const opaqueObjects = renderList.opaque;
@@ -1312,16 +1314,19 @@ class Renderer {
 
 			try {
 
-				const renderObject = this._objects.get( item.object, item.material, item.scene, item.camera, item.lightsNode, item.renderContext, item.clippingContext, item.passId );
-				renderObject.drawRange = item.object.geometry.drawRange;
-				renderObject.group = item.group;
+				for ( const renderObject of this._getCompilationObjects( item ) ) {
 
-				this._nodes.updateBefore( renderObject );
-				this._geometries.updateForRender( renderObject );
-				this._nodes.updateForRender( renderObject );
-				this._bindings.updateForRender( renderObject );
-				this._pipelines.getForRender( renderObject, pipelinePromises );
-				this._nodes.updateAfter( renderObject );
+					renderObject.drawRange = renderObject.geometry.drawRange;
+					renderObject.group = item.group;
+
+					this._nodes.updateBefore( renderObject );
+					this._geometries.updateForRender( renderObject );
+					this._nodes.updateForRender( renderObject );
+					this._bindings.updateForRender( renderObject );
+					this._pipelines.getForRender( renderObject, pipelinePromises );
+					this._nodes.updateAfter( renderObject );
+
+				}
 
 			} finally {
 
@@ -1448,6 +1453,8 @@ class Renderer {
 		this._nodes.nodeFrame.renderId = precompilationState.previousRenderId;
 
 		this._callDepth --;
+
+		this._restoreObjectTable();
 
 		this._precompilationState = precompilationState.previousPrecompilationState;
 
@@ -2492,6 +2499,17 @@ class Renderer {
 		this.lighting.finishRender( scene );
 
 		this._callDepth --;
+
+		this._restoreObjectTable();
+
+	}
+
+	/**
+	 * Restores the object table of the outer render call after a nested one.
+	 *
+	 * @private
+	 */
+	_restoreObjectTable() {
 
 		const objectTable = this._objectTables[ this._callDepth ];
 
@@ -4680,6 +4698,9 @@ class Renderer {
 	 */
 	_createObjectPipeline( object, material, scene, camera, lightsNode, group, clippingContext, passId ) {
 
+		const objectTable = this._objectTables[ this._callDepth ];
+		const run = objectTable !== undefined ? objectTable.run : null;
+
 		// Store work items instead of promises - will be processed sequentially.
 		// The side is stored since the renderer might have changed it temporarily.
 		this._compilationPromises.push( {
@@ -4692,9 +4713,30 @@ class Renderer {
 			group,
 			clippingContext,
 			passId,
+			// a copy, because the next render call uses the render items again
+			run: run !== null ? { kind: run.kind, start: 0, list: run.list.slice( run.start, run.start + run.count ).map( ( { object } ) => ( { object, renderObject: null } ) ) } : null,
 			renderContext: this._currentRenderContext,
 			precompilationState: this._getPrecompilationState()
 		} );
+
+	}
+
+	/**
+	 * Returns the render objects a work item of `compileAsync()` has to prepare.
+	 *
+	 * @private
+	 * @param {Object} item - The work item.
+	 * @return {Array<RenderObject>} The render objects.
+	 */
+	_getCompilationObjects( { object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, run } ) {
+
+		if ( run === null ) return [ this._objects.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) ];
+
+		const renderObject = this._objects.getShared( { run, epoch: 0, changed: true }, this._nodes.nodeFrame.renderId, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
+
+		if ( renderObject !== null ) return [ renderObject ];
+
+		return run.list.map( ( { object } ) => this._objects.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) );
 
 	}
 
