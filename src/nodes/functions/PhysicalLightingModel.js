@@ -352,6 +352,8 @@ class PhysicalLightingModel extends LightingModel {
 
 		super();
 
+		this.isProportional = true;
+
 		/**
 		 * Whether clearcoat is supported or not.
 		 *

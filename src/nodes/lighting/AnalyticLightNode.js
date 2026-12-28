@@ -6,7 +6,9 @@ import { renderGroup } from '../core/UniformGroupNode.js';
 import { shadow } from './ShadowNode.js';
 import { nodeObject } from '../tsl/TSLCore.js';
 import { lightViewPosition } from '../accessors/Lights.js';
-import { positionView } from '../accessors/Position.js';
+import { normalView } from '../accessors/Normal.js';
+import { positionView, positionViewDirection } from '../accessors/Position.js';
+import { Fn, If } from '../tsl/TSLBase.js';
 
 /**
  * Base class for analytic light nodes.
@@ -243,6 +245,19 @@ class AnalyticLightNode extends LightingNode {
 	}
 
 	/**
+	 * Returns whether the light reaches the current pixel. The reflection of the light is only computed there, which
+	 * makes many lamps with a small range cheap.
+	 *
+	 * @param {NodeBuilder} builder - The builder object used for setting up the light.
+	 * @return {?Node<bool>} Whether the light reaches the pixel. `null` if it reaches all pixels, or if that is not known.
+	 */
+	setupRange( /*builder*/ ) {
+
+		return null;
+
+	}
+
+	/**
 	 * Unlike most other nodes, lighting nodes do not return a output node in {@link Node#setup}.
 	 * The main purpose of lighting nodes is to configure the current {@link LightingModel} and/or
 	 * invocate the respective interface methods.
@@ -272,7 +287,30 @@ class AnalyticLightNode extends LightingNode {
 
 		if ( directLightData ) {
 
-			builder.lightsNode.setupDirectLight( builder, this, directLightData );
+			const { lightingModel, reflectedLight } = builder.context;
+			const isInRange = lightingModel.isProportional === true ? this.setupRange( builder ) : null;
+
+			if ( isInRange === null ) {
+
+				builder.lightsNode.setupDirectLight( builder, this, directLightData );
+
+			} else {
+
+				// the values that all lights use must not be computed inside of the condition
+
+				for ( const node of [ normalView, positionViewDirection, reflectedLight.directDiffuse, reflectedLight.directSpecular ] ) node.toStack();
+
+				Fn( () => {
+
+					If( isInRange, () => {
+
+						builder.lightsNode.setupDirectLight( builder, this, directLightData );
+
+					} );
+
+				}, 'void' )();
+
+			}
 
 		}
 

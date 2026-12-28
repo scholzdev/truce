@@ -1,5 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
-import { getDistanceAttenuation } from './LightUtils.js';
+import { getDistanceAttenuation, isInDistance } from './LightUtils.js';
 import { uniform } from '../core/UniformNode.js';
 import { smoothstep } from '../math/MathNode.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
@@ -113,6 +113,35 @@ class SpotLightNode extends AnalyticLightNode {
 		}
 
 		return projectionUV;
+
+	}
+
+	/**
+	 * Overwritten to skip the pixels outside of the cone, and the ones that are further away than the distance of the light.
+	 *
+	 * @param {NodeBuilder} builder - The builder object used for setting up the light.
+	 * @return {?Node<bool>} Whether the light reaches the pixel.
+	 */
+	setupRange( builder ) {
+
+		const { light } = this;
+
+		// a shadow map and a projected image can only be sampled outside of a condition
+
+		if ( light.castShadow === true || light.map || light.colorNode ) return null;
+
+		const lightVector = this.getLightVector( builder );
+
+		// other light distributions, like IES profiles, do not end at the cone
+
+		const isInCone = this.getSpotAttenuation === SpotLightNode.prototype.getSpotAttenuation ?
+			lightVector.normalize().dot( lightTargetDirection( light ) ).greaterThan( this.coneCosNode ) : null;
+
+		if ( light.distance <= 0 ) return isInCone;
+
+		const isInRange = isInDistance( lightVector, this.cutoffDistanceNode );
+
+		return isInCone !== null ? isInRange.and( isInCone ) : isInRange;
 
 	}
 

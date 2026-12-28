@@ -176,6 +176,10 @@ class LightsNode extends Node {
 
 			}
 
+			// the shader only compares the distance if the light has one, see `AnalyticLightNode.setupRange()`
+
+			if ( light.isPointLight === true || light.isSpotLight === true ) _hashData.push( light.distance > 0 ? 1 : 0 );
+
 			if ( light.isSpotLight === true ) {
 
 				const hashMap = ( light.map !== null ) ? light.map.id : - 1;

@@ -23,3 +23,14 @@ export const getDistanceAttenuation = /*@__PURE__*/ Fn( ( { lightDistance, cutof
 	);
 
 }, { lightDistance: 'float', cutoffDistance: 'float', decayExponent: 'float', return: 'float' } ); // validated
+
+/**
+ * Returns whether a point is closer to a light than the cutoff distance. `getDistanceAttenuation()` is exactly `0` for
+ * all other points.
+ *
+ * @method
+ * @param {Node<vec3>} lightVector - The vector from the point to the light.
+ * @param {Node<float>} cutoffDistance - The light's cutoff distance, which must not be `0`.
+ * @return {Node<bool>} Whether the light reaches the point or not.
+ */
+export const isInDistance = ( lightVector, cutoffDistance ) => lightVector.dot( lightVector ).lessThan( cutoffDistance.mul( cutoffDistance ) );

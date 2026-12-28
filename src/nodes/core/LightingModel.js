@@ -7,6 +7,22 @@
 class LightingModel {
 
 	/**
+	 * Constructs a new lighting model.
+	 */
+	constructor() {
+
+		/**
+		 * Whether all that {@link LightingModel#direct} does is to add light in proportion to the light color. The
+		 * shader can then skip it for the pixels that a light does not reach.
+		 *
+		 * @type {boolean}
+		 * @default false
+		 */
+		this.isProportional = false;
+
+	}
+
+	/**
 	 * Whether the lighting model is required for the given lights. By default,
 	 * it is skipped if there are no lights.
 	 *

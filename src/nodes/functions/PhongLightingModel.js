@@ -47,6 +47,8 @@ class PhongLightingModel extends BasicLightingModel {
 
 		super();
 
+		this.isProportional = true;
+
 		/**
 		 * Whether specular is supported or not. Set this to `false` if you are
 		 * looking for a Lambert-like material meaning a material for non-shiny
