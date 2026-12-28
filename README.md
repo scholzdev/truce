@@ -26,6 +26,8 @@ poster.scale.set( 2, 1, 0.2 );
 wall.add( poster );
 ```
 
+**Moving objects do not lie in their own old shadow.** A shadow map that is not drawn every frame (`shadow.autoUpdate = false`) shows an object where it was. Truce remembers that place and looks the shadow up there, so a boat in the waves keeps its lit side lit until the map is drawn again. This works for meshes, instances, batches and skinned meshes. `node test/truce/shadows.js` measures it.
+
 **A check for tests.** `assertNoFights( scene )` throws and lists every pair of meshes that would still flicker, with the place and a way to fix it.
 
 A poster that lies exactly on a wall, share of wrong pixels:

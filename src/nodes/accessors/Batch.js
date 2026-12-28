@@ -148,6 +148,8 @@ export const batch = /*@__PURE__*/ Fn( ( [ batchMesh ], builder ) => {
 	const matricesTextureNode = textureLoad( batchMesh._matricesTexture ).onObjectUpdate( ( { object } ) => object._matricesTexture );
 	const batchingMatrix = createBatchingMatrixNode( matricesTextureNode, indirectId );
 
+	builder.instanceMatrixNode = batchingMatrix;
+
 	const colorsTexture = batchMesh._colorsTexture;
 
 	if ( colorsTexture !== null ) {

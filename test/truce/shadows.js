@@ -1,0 +1,110 @@
+// Usage: node test/truce/shadows.js [folder of another version of three.js or Truce] [part of a row name]
+// Shadow maps that are not drawn every frame, against the same pictures with a map that is. The other folder needs
+// build and examples/jsm.
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import puppeteer from 'puppeteer';
+
+const here = import.meta.dirname;
+const [ , , other, filter = '' ] = process.argv;
+
+const roots = { truce: resolve( here, '../..' ) };
+if ( other ) roots.other = resolve( other );
+
+const server = http.createServer( async ( request, response ) => {
+
+	const [ , root, file ] = request.url.match( /^\/(truce|other)\/((?:build|examples\/jsm)\/[\w./-]+)$/ ) ?? [];
+	const body = await readFile( root && ! file.includes( '..' ) ? join( roots[ root ], file ) : join( here, 'shadows.html' ) ).catch( () => null );
+	response.writeHead( body ? 200 : 404, { 'content-type': root ? 'text/javascript' : 'text/html' } ).end( body );
+
+} );
+
+await new Promise( ( done ) => server.listen( 0, '127.0.0.1', done ) );
+
+const browser = await puppeteer.launch( { headless: true, args: [ '--enable-unsafe-webgpu', '--use-angle=metal' ] } );
+
+async function measure( build, name, input ) {
+
+	const page = await browser.newPage();
+	const messages = new Set();
+	page.on( 'pageerror', ( error ) => messages.add( error.message ) );
+	page.on( 'console', ( message ) => [ 'error', 'warn' ].includes( message.type() ) && messages.add( message.text() ) );
+	await page.goto( `http://127.0.0.1:${ server.address().port }/?build=${ build }` );
+
+	try {
+
+		await page.waitForFunction( 'window.ready', { timeout: 15000 } );
+		return { ...await page.evaluate( ( name, input ) => window[ name ]( input ), name, input ), messages: [ ...messages ].join( ' | ' ).slice( 0, 300 ) };
+
+	} catch ( error ) {
+
+		return { failed: [ error.message.split( '\n' )[ 0 ], ...messages ].join( ' | ' ).slice( 0, 400 ) };
+
+	} finally {
+
+		await page.close();
+
+	}
+
+}
+
+const percent = ( value ) => ( value * 100 ).toFixed( 2 ) + ' %';
+
+async function table( title, name, cases, print ) {
+
+	const rows = {};
+
+	for ( const [ label, input ] of cases ) {
+
+		if ( label.includes( filter ) === false ) continue;
+
+		for ( const [ backend, forceWebGL ] of [[ 'webgpu', false ], [ 'webgl2', true ]] ) {
+
+			const row = rows[ `${ label } (${ backend })` ] = {};
+
+			for ( const build of Object.keys( roots ).reverse() ) {
+
+				const result = await measure( build, name, { ...input, forceWebGL } );
+				row[ build ] = result.failed ?? print( result ) + ( result.messages && ' ! ' + result.messages );
+
+			}
+
+		}
+
+	}
+
+	console.log( `\n${ title }` );
+	console.table( rows );
+
+}
+
+try {
+
+	await table( 'A moving object, its shadow map drawn every 5th frame: wrong pixels', 'measureHeld', [
+		[ 'box', { scene: 'moving' } ],
+		[ 'box, normalBias', { scene: 'moving', params: { normalBias: 0.05 } } ],
+		[ 'box, 5 km from the origin, high precision', { scene: 'moving', params: { far: 5000 }, highPrecision: true } ],
+		[ 'box, VSMShadowMap', { scene: 'moving', shadowType: 'VSMShadowMap' } ],
+		[ 'box without a shadow of its own, under a roof', { scene: 'moving', params: { roof: true } } ],
+		[ 'box that stops', { scene: 'moving', params: { stop: 3 } } ],
+		[ 'instances', { scene: 'moving', params: { what: 'instanced' } } ],
+		[ 'instances, high precision', { scene: 'moving', params: { what: 'instanced' }, highPrecision: true } ],
+		[ 'batch', { scene: 'moving', params: { what: 'batched' } } ],
+		[ 'skinned mesh', { scene: 'moving', params: { what: 'skinned' } } ],
+		[ 'spot light', { scene: 'moving', params: { light: 'spot' } } ],
+		[ 'point light', { scene: 'moving', params: { light: 'point' } } ],
+		[ 'TileShadowNode', { scene: 'moving', params: { light: 'tiles' } } ],
+		[ 'CSMShadowNode', { scene: 'moving', params: { light: 'cascades' } } ],
+		[ 'SunLight', { scene: 'moving', params: { light: 'sun' } } ],
+		[ 'boat with shadows on its deck', { scene: 'boat' } ],
+		[ 'boat, map drawn every frame, exact colors', { scene: 'boat', hold: 1, tolerance: 0 } ],
+		[ 'boat stands, camera turns', { scene: 'boat', params: { still: true }, frames: 30, tolerance: 0 } ]
+	], ( { worst, mean } ) => `${ percent( mean ) }, worst ${ percent( worst ) }` );
+
+} finally {
+
+	await browser.close();
+	server.close();
+
+}

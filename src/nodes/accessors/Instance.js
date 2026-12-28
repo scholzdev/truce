@@ -225,6 +225,8 @@ function canReferenceInstanceData( object, builder ) {
  */
 function transformInstance( builder, instanceMatrixNode, previousMatrixNode ) {
 
+	builder.instanceMatrixNode = instanceMatrixNode;
+
 	// POSITION
 
 	const instancePosition = instanceMatrixNode.mul( positionLocal ).xyz;

@@ -1,6 +1,7 @@
 import { RenderObjectRefreshType, DynamicDrawUsage } from '../../../constants.js';
 import { getZLayer, hasCallback } from '../../../core/Object3D.js';
 import { hasZLayerShift } from '../../../nodes/accessors/ZLayer.js';
+import { getShadowMotionVersion, hasShadowMotion } from '../../../nodes/lighting/ShadowMotion.js';
 import { nthDecal } from '../../../objects/Decal.js';
 import { updatePipelineState } from '../../../renderers/common/PipelineState.js';
 
@@ -307,7 +308,9 @@ class NodeMaterialObserver {
 				attributesDisposeVersion: renderObject._geometries.attributes.disposeVersion,
 				// the object table of a shared render object holds the values of its objects
 				worldMatrix: renderObject.kind === null ? object.matrixWorld.clone() : null,
-				zLayer: renderObject.kind === null && hasZLayerShift( renderObject ) ? object._effectiveZLayer : null
+				zLayer: renderObject.kind === null && hasZLayerShift( renderObject ) ? object._effectiveZLayer : null,
+				hasMoved: true,
+				shadowMotionVersion: 0
 			};
 
 			if ( object.center ) {
@@ -887,6 +890,7 @@ class NodeMaterialObserver {
 		if ( renderObjectData.worldMatrix !== null && renderObjectData.worldMatrix.equals( object.matrixWorld ) !== true ) {
 
 			renderObjectData.worldMatrix.copy( object.matrixWorld );
+			renderObjectData.hasMoved = true;
 
 			isEqual = false;
 
@@ -1013,6 +1017,7 @@ class NodeMaterialObserver {
 				renderObjectData.instanceColor = object.instanceColor;
 				renderObjectData.instanceColorVersion = instanceColorVersion;
 				renderObjectData.morphTextureVersion = morphTextureVersion;
+				renderObjectData.hasMoved = true;
 
 				isEqual = false;
 
@@ -1035,6 +1040,7 @@ class NodeMaterialObserver {
 				renderObjectData.matricesTextureVersion = object._matricesTexture.version;
 				renderObjectData.colorsTextureVersion = colorsTextureVersion;
 				renderObjectData.indirectTextureVersion = object._indirectTexture.version;
+				renderObjectData.hasMoved = true;
 
 				isEqual = false;
 
@@ -1397,7 +1403,9 @@ class NodeMaterialObserver {
 
 		renderObjectData.sceneVersion = this.sceneVersion;
 		renderObjectData.side = renderObject.material.side;
-		renderObjectData.transparent = renderObject.material.transparent;
+		renderObjectData.transparent = renderObject.material.transparent;,
+				hasMoved: true,
+				shadowMotionVersion: 0
 
 		return refreshType;
 

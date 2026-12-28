@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#000}</style>
+<script type="module">
+const { build } = Object.fromEntries( new URLSearchParams( location.search ) );
+
+const imports = { 'three': `/${ build }/build/three.webgpu.js`, 'three/webgpu': `/${ build }/build/three.webgpu.js`, 'three/tsl': `/${ build }/build/three.tsl.js` };
+const map = document.createElement( 'script' );
+map.type = 'importmap';
+map.textContent = JSON.stringify( { imports } );
+document.head.append( map );
+
+const SIZE = 512;
+const THREE = await import( 'three/webgpu' );
+const addon = ( path ) => import( `/${ build }/examples/jsm/${ path }` );
+
+async function setup( { forceWebGL = false, highPrecision = false, shadowType = 'PCFShadowMap' } ) {
+
+	const renderer = new THREE.WebGPURenderer( { antialias: false, forceWebGL } );
+	renderer.setSize( SIZE, SIZE );
+	renderer.shadowMap.enabled = true;
+	renderer.shadowMap.type = THREE[ shadowType ];
+	document.body.replaceChildren( renderer.domElement );
+	await renderer.init();
+	if ( highPrecision ) renderer.highPrecision = true;
+
+	const probe = new OffscreenCanvas( SIZE, SIZE ).getContext( '2d', { willReadFrequently: true } );
+
+	const read = ( scene, camera ) => {
+
+		renderer.render( scene, camera );
+		probe.drawImage( renderer.domElement, 0, 0 );
+		return probe.getImageData( 0, 0, SIZE, SIZE ).data;
+
+	};
+
+	return { renderer, read };
+
+}
+
+// The share of the painted pixels whose brightness is not the one of the other picture.
+function difference( a, b, tolerance ) {
+
+	let wrong = 0, covered = 0;
+
+	for ( let i = 0; i < a.length; i += 4 ) {
+
+		if ( b[ i ] + b[ i + 1 ] + b[ i + 2 ] === 0 ) continue;
+		covered ++;
+		if ( Math.abs( a[ i + 1 ] - b[ i + 1 ] ) > tolerance ) wrong ++;
+
+	}
+
+	if ( covered === 0 ) throw new Error( 'Nothing was drawn, so there is nothing to measure' );
+
+	return wrong / covered;
+
+}
+
+// Draws every picture twice: with a shadow map that is only drawn every `hold` frames, and with one that is
+// drawn for this picture. The scene is painted so that both have to look the same.
+window.measureHeld = async ( { scene: name, params = {}, frames = 15, hold = 5, tolerance = 24, ...options } ) => {
+
+	const pictures = [];
+
+	for ( const held of [ false, true ] ) {
+
+		const { renderer, read } = await setup( options );
+		const { scene, camera, shadows, move } = await SCENES[ name ]( params );
+
+		for ( const shadow of shadows() ) shadow.autoUpdate = ! held;
+
+		const list = [];
+
+		for ( let f = 0; f < frames; f ++ ) {
+
+			await new Promise( requestAnimationFrame );
+			move( f );
+			if ( held && f % hold === 0 ) for ( const shadow of shadows() ) shadow.needsUpdate = true;
+			list.push( read( scene, camera ) );
+
+		}
+
+		pictures.push( list );
+		renderer.dispose();
+
+	}
+
+	const wrong = pictures[ 0 ].map( ( picture, f ) => difference( pictures[ 1 ][ f ], picture, tolerance ) );
+
+	return { worst: Math.max( ...wrong ), mean: wrong.reduce( ( a, b ) => a + b ) / frames };
+
+};
+
+const SCENES = {
+
+	// Something without holes or overhangs that rolls and drives in the sun, so its lit sides must stay lit.
+	async moving( { what = 'mesh', light: type = 'directional', roof = false, still = false, stop = Infinity, normalBias = 0, far = 0 } ) {
+
+		const scene = new THREE.Scene();
+		const camera = new THREE.PerspectiveCamera( 40, 1, 0.1, 100 );
+		const origin = new THREE.Vector3( far, 0, far );
+		const { light, shadows } = await LIGHTS[ type ]( scene, camera, origin );
+		light.shadow.normalBias = normalBias;
+		scene.add( new THREE.AmbientLight( 0xffffff, 0.4 ) );
+
+		// both sides cast, as in most loaded models, so the lit side is right at the edge of its own shadow
+
+		const material = new THREE.MeshLambertMaterial( { color: 0xffffff, side: THREE.DoubleSide } );
+		const { object, animate } = OBJECTS[ what ]( material );
+		object.zLayer = 0;
+		object.castShadow = object.receiveShadow = true;
+		object.frustumCulled = false;
+		scene.add( object );
+
+		// something that stands still and throws its shadow on an object that has none
+
+		if ( roof ) {
+
+			const mesh = new THREE.Mesh( new THREE.BoxGeometry( 0.5, 0.2, 4 ), material );
+			mesh.position.set( 0.6, 2.4, 1 );
+			mesh.castShadow = true;
+			mesh.zLayer = 0;
+			scene.add( mesh );
+			object.castShadow = false;
+
+		}
+
+		if ( object.isSkinnedMesh ) scene.add( object.skeleton.bones[ 0 ] );
+
+		return { scene, camera, shadows, move( f ) {
+
+			const step = still ? 0 : Math.min( f, stop );
+			const position = new THREE.Vector3( step * 0.1 - 0.7, Math.sin( step * 0.5 ) * 0.2, 0 ).add( origin );
+			const rotation = new THREE.Euler( Math.sin( step * 0.4 ) * 0.2, 0.1, Math.cos( step * 0.3 ) * 0.2 );
+
+			animate( position, rotation );
+
+			// if everything stands still, the camera turns
+
+			const angle = still ? f * 0.05 : 0;
+			camera.position.set( Math.sin( angle ) * 7, 4, Math.cos( angle ) * 7 ).add( origin );
+			camera.lookAt( origin );
+
+		} };
+
+	},
+
+	// The same with the shape of a boat, which has real shadows on its deck.
+	async boat( params ) {
+
+		return SCENES.moving( { ...params, what: 'boat' } );
+
+	}
+
+};
+
+const OBJECTS = {
+
+	mesh( material ) {
+
+		const object = new THREE.Mesh( new THREE.BoxGeometry( 2, 1.5, 2, 4, 4, 4 ), material );
+		return { object, animate: ( position, rotation ) => object.position.copy( position ) && object.rotation.copy( rotation ) };
+
+	},
+
+	boat( material ) {
+
+		const object = new THREE.Group();
+		const parts = [[ 3, 0.2, 1.4, 0, 0, 0 ], [ 3, 0.6, 0.1, 0, 0.3, 0.7 ], [ 3, 0.6, 0.1, 0, 0.3, - 0.7 ], [ 1, 1, 0.8, - 0.5, 0.6, 0 ]];
+
+		for ( const [ w, h, d, x, y, z ] of parts ) {
+
+			const part = new THREE.Mesh( new THREE.BoxGeometry( w, h, d ), material );
+			part.position.set( x, y, z );
+			part.castShadow = part.receiveShadow = true;
+			object.add( part );
+
+		}
+
+		return { object, animate: ( position, rotation ) => object.position.copy( position ) && object.rotation.copy( rotation ) };
+
+	},
+
+	instanced( material ) {
+
+		const object = new THREE.InstancedMesh( new THREE.BoxGeometry( 1, 1, 1 ), material, 2 );
+		const animate = eachMatrix( ( i, matrix ) => {
+
+			object.setMatrixAt( i, matrix );
+			object.instanceMatrix.needsUpdate = true;
+
+		} );
+
+		return { object, animate };
+
+	},
+
+	batched( material ) {
+
+		const geometry = new THREE.BoxGeometry( 1, 1, 1 );
+		const object = new THREE.BatchedMesh( 2, 24, 36, material );
+		const id = object.addGeometry( geometry );
+		object.addInstance( id );
+		object.addInstance( id );
+
+		return { object, animate: eachMatrix( ( i, matrix ) => object.setMatrixAt( i, matrix ) ) };
+
+	},
+
+	// A box whose upper half bends with a bone.
+	skinned( material ) {
+
+		const geometry = new THREE.BoxGeometry( 1.2, 3, 1.2, 1, 12, 1 );
+		const { position } = geometry.attributes;
+		const index = [], weight = [];
+
+		for ( let i = 0; i < position.count; i ++ ) {
+
+			const t = THREE.MathUtils.clamp( position.getY( i ) + 0.5, 0, 1 );
+			index.push( 0, 1, 0, 0 );
+			weight.push( 1 - t, t, 0, 0 );
+
+		}
+
+		geometry.setAttribute( 'skinIndex', new THREE.Uint16BufferAttribute( index, 4 ) );
+		geometry.setAttribute( 'skinWeight', new THREE.Float32BufferAttribute( weight, 4 ) );
+
+		const object = new THREE.SkinnedMesh( geometry, material );
+		const root = new THREE.Bone(), tip = new THREE.Bone();
+		root.add( tip );
+		object.bind( new THREE.Skeleton( [ root, tip ] ) );
+
+		return { object, animate( position, rotation ) {
+
+			root.position.copy( position );
+			tip.rotation.set( rotation.x, 0, rotation.z * 1.5 );
+
+		} };
+
+	}
+
+};
+
+// Two boxes next to each other that move in opposite directions.
+function eachMatrix( set ) {
+
+	const matrix = new THREE.Matrix4(), quaternion = new THREE.Quaternion(), scale = new THREE.Vector3( 1, 1, 1 );
+
+	return ( position, rotation ) => {
+
+		for ( let i = 0; i < 2; i ++ ) {
+
+			const sign = i ? - 1 : 1;
+			const place = new THREE.Vector3( position.x, position.y * sign, position.z + sign * 1.2 );
+			set( i, matrix.compose( place, quaternion.setFromEuler( new THREE.Euler( rotation.x * sign, rotation.y, rotation.z ) ), scale ) );
+
+		}
+
+	};
+
+}
+
+function sun( scene, origin, light = new THREE.DirectionalLight( 0xffffff, 3 ) ) {
+
+	light.position.set( 3, 6, 5 ).add( origin );
+	light.target.position.copy( origin );
+	light.castShadow = true;
+	light.shadow.mapSize.set( 1024, 1024 );
+	light.shadow.bias = - 0.001;
+	light.shadow.camera.far = 20;
+	scene.add( light, light.target );
+	return light;
+
+}
+
+const LIGHTS = {
+
+	async directional( scene, camera, origin ) {
+
+		const light = sun( scene, origin );
+		return { light, shadows: () => [ light.shadow ] };
+
+	},
+
+	async spot( scene, camera, origin ) {
+
+		const light = sun( scene, origin, new THREE.SpotLight( 0xffffff, 300, 0, 0.6 ) );
+		light.shadow.camera.near = 2;
+		return { light, shadows: () => [ light.shadow ] };
+
+	},
+
+	async point( scene, camera, origin ) {
+
+		const light = new THREE.PointLight( 0xffffff, 300 );
+		light.position.set( 3, 6, 5 ).add( origin );
+		light.castShadow = true;
+		light.shadow.mapSize.set( 1024, 1024 );
+		light.shadow.bias = - 0.005;
+		light.shadow.camera.near = 1;
+		light.shadow.camera.far = 30;
+		scene.add( light );
+		return { light, shadows: () => [ light.shadow ] };
+
+	},
+
+	async tiles( scene, camera, origin ) {
+
+		const { TileShadowNode } = await addon( 'tsl/shadows/TileShadowNode.js' );
+		const light = sun( scene, origin );
+		light.shadow.shadowNode = new TileShadowNode( light, { tilesX: 2, tilesY: 2 } );
+		return { light, shadows: () => [ light.shadow ] };
+
+	},
+
+	async cascades( scene, camera, origin ) {
+
+		const { CSMShadowNode } = await addon( 'csm/CSMShadowNode.js' );
+		const light = sun( scene, origin );
+		light.shadow.mapSize.set( 2048, 2048 );
+		light.shadow.bias = - 0.0005;
+		light.shadow.camera.far = 60;
+		const csm = new CSMShadowNode( light, { cascades: 2, maxFar: 20, lightMargin: 10 } );
+		light.shadow.shadowNode = csm;
+		return { light, shadows: () => [ light.shadow, ...csm.lights.map( ( { shadow } ) => shadow ) ] };
+
+	},
+
+	async sun( scene ) {
+
+		const { SunLight } = await addon( 'lights/SunLight.js' );
+		const { SunLightNode } = await addon( 'lights/SunLightNode.js' );
+		const light = new SunLight( 0xffffff, 3 );
+		light._lightNode ??= SunLightNode;
+		light.position.set( 3, 6, 5 );
+		light.castShadow = true;
+		light.shadow.bias = - 0.001;
+		light.shadow.camera.far = 20;
+		scene.add( light );
+		return { light, shadows: () => [ light.shadow ] };
+
+	}
+
+};
+
+window.ready = true;
+</script>

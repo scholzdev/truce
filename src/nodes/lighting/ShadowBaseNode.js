@@ -2,8 +2,10 @@ import Node from '../core/Node.js';
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
 import ChainMap from '../../renderers/common/ChainMap.js';
 import { NodeUpdateType } from '../core/constants.js';
-import { property, vec4 } from '../tsl/TSLBase.js';
+import { property, vec3, vec4 } from '../tsl/TSLBase.js';
+import { normalWorld } from '../accessors/Normal.js';
 import { positionWorld } from '../accessors/Position.js';
+import ShadowMotion, { shadowNormalWorld, shadowPositionOffset } from './ShadowMotion.js';
 import { NoBlending, VSMShadowMap } from '../../constants.js';
 
 const _shadowMaterialLib = /*@__PURE__*/ new WeakMap();
@@ -171,6 +173,15 @@ class ShadowBaseNode extends Node {
 		this._lastUpdate = { frameId: - 1, callDepth: 0, sceneId: - 1, layersMask: 0 };
 
 		/**
+		 * Remembers where the objects were when the shadow map was drawn. Only exists if the
+		 * shadow map is not drawn every frame, see {@link LightShadow#autoUpdate}.
+		 *
+		 * @type {?ShadowMotion}
+		 * @default null
+		 */
+		this.motion = null;
+
+		/**
 		 * Overwritten since shadows are updated by default per render.
 		 *
 		 * @type {string}
@@ -236,11 +247,64 @@ class ShadowBaseNode extends Node {
 	 *
 	 * @param {NodeBuilder} object - A configuration object that must at least hold a material reference.
 	 */
-	setupShadowPosition( { context, material } ) {
+	setupShadowPosition( builder ) {
+
+		const { context, material } = builder;
 
 		// Use assign inside an Fn()
 
-		shadowPositionWorld.assign( material.receivedShadowPositionNode || context.shadowPositionWorld || positionWorld );
+		let position = material.receivedShadowPositionNode || context.shadowPositionWorld || positionWorld;
+
+		const motion = this.getMotion();
+
+		if ( motion !== null ) {
+
+			let normal = normalWorld;
+
+			// the samples of a volume do not move with an object
+
+			if ( material.receivedShadowPositionNode || ! context.shadowPositionWorld ) {
+
+				const offset = motion.getOffsetNode( builder );
+
+				position = motion.matrixNode.mul( vec4( position, 1 ) ).xyz;
+				normal = motion.matrixNode.mul( vec4( normal, 0 ) ).xyz.normalize();
+
+				if ( offset !== null ) position = position.add( offset );
+
+				if ( builder.renderer.highPrecision ) shadowPositionOffset.assign( offset !== null ? offset : vec3( 0 ) );
+
+			}
+
+			shadowNormalWorld.assign( normal );
+
+		}
+
+		shadowPositionWorld.assign( position );
+
+	}
+
+	/**
+	 * Returns the object that remembers where the objects were when the shadow map was drawn.
+	 *
+	 * @return {?ShadowMotion} The shadow motion, `null` if the shadow map has always been drawn every frame.
+	 */
+	getMotion() {
+
+		if ( this.motion === null && this.shadow.autoUpdate === false ) this.motion = new ShadowMotion();
+
+		return this.motion;
+
+	}
+
+	/**
+	 * Returns the normal for {@link LightShadow#normalBias}, turned the way the object was when the shadow map was drawn.
+	 *
+	 * @return {Node<vec3>} The normal in world space.
+	 */
+	getShadowNormal() {
+
+		return this.getMotion() !== null ? shadowNormalWorld : normalWorld;
 
 	}
 
@@ -290,7 +354,11 @@ class ShadowBaseNode extends Node {
 
 		if ( frame.renderer._precompilationState !== null ) return false;
 
-		const { shadow } = this;
+		const { shadow, motion } = this;
+
+		// the materials were built for a shadow map that is drawn every frame
+
+		if ( shadow.autoUpdate === false && motion === null ) this.needsUpdate = true;
 
 		let needsUpdate = shadow.needsUpdate || shadow.autoUpdate;
 
@@ -311,11 +379,36 @@ class ShadowBaseNode extends Node {
 			lastUpdate.sceneId = frame.scene.id;
 			lastUpdate.layersMask = frame.camera.layers.mask;
 
+			// first, since drawing the shadow map changes the scene and camera of the frame
+
+			if ( motion !== null ) {
+
+				if ( shadow.autoUpdate === true ) motion.invalidate();
+				else motion.capture( frame, shadow );
+
+			}
+
 			this.updateShadow( frame );
 
 			shadow.needsUpdate = false;
 
 		}
+
+	}
+
+	/**
+	 * Frees the internal resources of this shadow node.
+	 */
+	dispose() {
+
+		if ( this.motion !== null ) {
+
+			this.motion.dispose();
+			this.motion = null;
+
+		}
+
+		super.dispose();
 
 	}
 

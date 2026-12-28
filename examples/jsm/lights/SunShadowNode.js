@@ -10,7 +10,7 @@ import {
 	Vector2,
 	VSMShadowMap
 } from 'truce/webgpu';
-import { Fn, If, float, mix, normalWorld, positionView, reference, renderGroup, shadowPositionWorld, smoothstep, texture, uniform, vec4 } from 'truce/tsl';
+import { Fn, If, float, mix, positionView, reference, renderGroup, shadowPositionWorld, smoothstep, texture, uniform, vec4 } from 'truce/tsl';
 
 let _vsmWarned = false;
 
@@ -117,7 +117,7 @@ class SunShadowNode extends ShadowNode {
 		// evaluated outside the cascade branches so nodes shared with the rest of
 		// the shader, like the world normal, are not trapped in a branch scope
 
-		const shadowPosition = vec4( shadowPositionWorld.add( normalWorld.mul( normalBias ) ), 1 ).toVar();
+		const shadowPosition = vec4( shadowPositionWorld.add( this.getShadowNormal().mul( normalBias ) ), 1 ).toVar();
 		const viewDepth = positionView.z.negate().toVar();
 
 		const shadowValue = float( 1 ).toVar( 'shadowValue' );

@@ -18,7 +18,7 @@ import {
 	Quaternion
 } from 'truce/webgpu';
 
-import { Fn, int, lightShadowMatrix, mix, normalWorld, reference, renderGroup, shadow, shadowPositionWorld, texture, vec2, vec3, vec4, NodeUpdateType } from 'truce/tsl';
+import { Fn, int, lightShadowMatrix, mix, reference, renderGroup, shadow, shadowPositionWorld, texture, vec2, vec3, vec4, NodeUpdateType } from 'truce/tsl';
 
 const { resetRendererAndSceneState, restoreRendererAndSceneState } = RendererUtils;
 let _rendererState;
@@ -415,7 +415,7 @@ class TileShadowNode extends ShadowBaseNode {
 			const shadow = this.shadow;
 			const normalBias = reference( 'normalBias', 'float', shadow ).setGroup( renderGroup );
 
-			const shadowPosition = lightShadowMatrix( this.originalLight ).mul( vec4( shadowPositionWorld.add( normalWorld.mul( normalBias ) ), 1 ) );
+			const shadowPosition = lightShadowMatrix( this.originalLight ).mul( vec4( shadowPositionWorld.add( this.getShadowNormal().mul( normalBias ) ), 1 ) );
 			const shadowCoord = tileShadowNode.setupShadowCoord( builder, shadowPosition );
 
 			const grid = shadowCoord.xy.mul( vec2( tilesX, tilesY ) ); // tiles start from the top row
