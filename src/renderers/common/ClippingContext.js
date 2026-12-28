@@ -206,6 +206,8 @@ class ClippingContext {
 
 			}
 
+			update = true;
+
 		}
 
 		const srcClippingPlanes = clippingGroup.clippingPlanes;

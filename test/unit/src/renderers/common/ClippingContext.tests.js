@@ -18,6 +18,22 @@ export default QUnit.module( 'Renderers', () => {
 
 		QUnit.module( 'ClippingContext', () => {
 
+			QUnit.test( 'clipIntersection changes and all planes are removed', ( assert ) => {
+
+				const root = new ClippingContext();
+				root.updateGlobal( new Scene(), new PerspectiveCamera() );
+
+				const group = new ClippingGroup();
+				group.clippingPlanes = [ new Plane( new Vector3( 0, 1, 0 ), 0 ) ];
+				const { cacheKey } = root.getGroupContext( group );
+				assert.notStrictEqual( cacheKey, '', 'with a plane' );
+
+				group.clippingPlanes = [];
+				group.clipIntersection = true;
+				assert.strictEqual( root.getGroupContext( group ).cacheKey, '', 'like objects outside of the group' );
+
+			} );
+
 			QUnit.test( 'updateGlobal', ( assert ) => {
 
 				const scene = new Scene();
