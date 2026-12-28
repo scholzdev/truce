@@ -94,7 +94,7 @@ const getPointShadowDepthFn = ( distance, near, far, bias, renderer ) => {
 
 export const BasicPointShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, bd3D, dp } ) => {
 
-	return cubeTexture( depthTexture, bd3D ).compare( dp );
+	return cubeTexture( depthTexture, bd3D ).setGroup( renderGroup ).compare( dp );
 
 } );
 
@@ -145,7 +145,7 @@ export const PointShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, bd3D, dista
 		const absDirection = abs( direction ).toConst();
 		const maxAbs = max( absDirection.x, absDirection.y, absDirection.z ).toConst();
 
-		result.addAssign( cubeTexture( depthTexture, direction ).compare( getDepth( maxAbs ) ) );
+		result.addAssign( cubeTexture( depthTexture, direction ).setGroup( renderGroup ).compare( getDepth( maxAbs ) ) );
 
 	} );
 

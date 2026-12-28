@@ -1,6 +1,7 @@
 import { FloatType, RGBAFormat } from '../../constants.js';
 import { Matrix3 } from '../../math/Matrix3.js';
 import { OBJECTS_PER_LINE, TEXELS_PER_OBJECT } from '../../nodes/accessors/ObjectTable.js';
+import { textureMatrix } from '../../nodes/accessors/TextureNode.js';
 import { getZLayerShift } from '../../nodes/accessors/ZLayer.js';
 import { NodeUpdateType } from '../../nodes/core/constants.js';
 import { Object3D } from '../../core/Object3D.js';
@@ -73,7 +74,8 @@ export function analyzeObjectAccess( builder, state, frame ) {
 
 	const { material, renderer } = frame;
 	const { observer } = state;
-	const materialNodes = new Set();
+	const observedNodes = new Set();
+	const textureUniforms = new Set();
 
 	// nodes that are updated per object are only the same for all objects if they read the material or a fixed target
 
@@ -81,19 +83,33 @@ export function analyzeObjectAccess( builder, state, frame ) {
 
 		const reference = node.updateReference( frame );
 
-		if ( reference === material ) {
-
-			if ( node.property === undefined || observer.refreshUniforms.includes( node.property ) ) materialNodes.add( node.node || node );
-
-			return false;
-
-		}
+		if ( reference === material ) return false;
 
 		if ( updateType !== NodeUpdateType.OBJECT ) return reference !== node && reference.isTexture !== true;
 
-		return node.isUniformGroup !== true && ( node.object === undefined || node.object === null );
+		return node.isUniformGroup !== true && textureUniforms.has( node ) === false && ( node.object === undefined || node.object === null );
 
 	};
+
+	for ( const node of state.updateNodes ) {
+
+		const valueNode = node.node || node;
+		const uniforms = [ valueNode ];
+
+		if ( valueNode.isTextureNode === true && readsObject( node, NodeUpdateType.OBJECT ) === false ) {
+
+			uniforms.push( textureMatrix( valueNode ), valueNode._flipYUniform );
+			uniforms.forEach( ( uniform ) => textureUniforms.add( uniform ) );
+
+		}
+
+		if ( node.updateReference( frame ) === material && ( node.property === undefined || observer.refreshUniforms.includes( node.property ) ) ) {
+
+			uniforms.forEach( ( uniform ) => observedNodes.add( uniform ) );
+
+		}
+
+	}
 
 	state.readsObject = builder.objectSpecific === true ||
 		// the node materials of the shadow passes have no nodes of their own
@@ -109,9 +125,9 @@ export function analyzeObjectAccess( builder, state, frame ) {
 
 	state.isObserved = state.bindings.every( ( { bindings } ) => bindings[ 0 ].groupNode.shared === true || bindings.every( ( binding ) => {
 
-		if ( binding.isNodeUniformsGroup === true ) return binding.uniforms.every( ( { nodeUniform } ) => materialNodes.has( nodeUniform.node ) );
+		if ( binding.isNodeUniformsGroup === true ) return binding.uniforms.every( ( { nodeUniform } ) => observedNodes.has( nodeUniform.node ) );
 
-		return binding.textureNode !== undefined && materialNodes.has( binding.textureNode.getBase() );
+		return binding.textureNode !== undefined && observedNodes.has( binding.textureNode.getBase() );
 
 	} ) );
 

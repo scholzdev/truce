@@ -1,5 +1,6 @@
 import { Fn, vec2 } from '../../tsl/TSLBase.js';
 import { texture } from '../../accessors/TextureNode.js';
+import { renderGroup } from '../../core/UniformGroupNode.js';
 
 import { DataTexture } from '../../../textures/DataTexture.js';
 import { RGFormat, HalfFloatType, LinearFilter, ClampToEdgeWrapping } from '../../../constants.js';
@@ -50,7 +51,7 @@ const DFGLUT = /*@__PURE__*/ Fn( ( { roughness, dotNV } ) => {
 
 	const uv = vec2( roughness, dotNV );
 
-	return texture( lut, uv ).level( 0 ).rg;
+	return texture( lut, uv ).setGroup( renderGroup ).level( 0 ).rg;
 
 } );
 

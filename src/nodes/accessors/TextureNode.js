@@ -1011,6 +1011,7 @@ class TextureNode extends UniformNode {
 		newNode.gradNode = this.gradNode;
 		newNode.gatherNode = this.gatherNode;
 		newNode.offsetNode = this.offsetNode;
+		newNode.groupNode = this.groupNode;
 
 		return newNode;
 

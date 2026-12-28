@@ -1,5 +1,4 @@
 import { objectIndex } from '../core/IndexNode.js';
-import { renderGroup } from '../core/UniformGroupNode.js';
 import { Fn, ivec2, mat3, mat4 } from '../tsl/TSLBase.js';
 
 /**
@@ -24,7 +23,7 @@ const objectTexel = ( i ) => ( Fn( ( { renderer } ) => {
 	const x = objectIndex.mod( OBJECTS_PER_LINE ).mul( TEXELS_PER_OBJECT ).add( i );
 	const y = objectIndex.div( OBJECTS_PER_LINE );
 
-	return renderer._objectTableNode.load( ivec2( x, y ) ).setGroup( renderGroup ).setName( 'objectTable' );
+	return renderer._objectTableNode.load( ivec2( x, y ) ).setName( 'objectTable' );
 
 } ).once() )();
 

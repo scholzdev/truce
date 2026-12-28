@@ -43,7 +43,7 @@ function getShadowUniforms( shadow ) {
  */
 export const BasicShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, depthLayer } ) => {
 
-	let basic = texture( depthTexture, shadowCoord.xy ).setName( 't_basic' );
+	let basic = texture( depthTexture, shadowCoord.xy ).setGroup( renderGroup ).setName( 't_basic' );
 
 	if ( depthTexture.isArrayTexture ) {
 
@@ -73,7 +73,7 @@ export const PCFShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, 
 
 	const depthCompare = ( uv, compare ) => {
 
-		let depth = texture( depthTexture, uv );
+		let depth = texture( depthTexture, uv ).setGroup( renderGroup );
 
 		if ( depthTexture.isArrayTexture ) {
 
@@ -115,7 +115,7 @@ export const PCFShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, 
  */
 export const VSMShadowFilter = /*@__PURE__*/ Fn( ( { depthTexture, shadowCoord, depthLayer }, builder ) => {
 
-	let distribution = texture( depthTexture ).sample( shadowCoord.xy ).level( 0 );
+	let distribution = texture( depthTexture, shadowCoord.xy ).setGroup( renderGroup ).level( 0 );
 
 	if ( depthTexture.isArrayTexture ) {
 

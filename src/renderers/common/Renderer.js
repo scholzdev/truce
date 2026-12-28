@@ -40,6 +40,7 @@ import { highpModelNormalViewMatrix, highpModelViewMatrix } from '../../nodes/ac
 import { TEXELS_PER_OBJECT } from '../../nodes/accessors/ObjectTable.js';
 import { textureLoad } from '../../nodes/accessors/TextureNode.js';
 import { context } from '../../nodes/core/ContextNode.js';
+import { renderGroup } from '../../nodes/core/UniformGroupNode.js';
 import { error, warn, warnOnce, yieldToMain } from '../../utils.js';
 
 const _scene = /*@__PURE__*/ new Scene();
@@ -802,7 +803,7 @@ class Renderer {
 		 * @private
 		 * @type {TextureNode}
 		 */
-		this._objectTableNode = textureLoad( undefined, ivec2( 0 ) );
+		this._objectTableNode = textureLoad( undefined, ivec2( 0 ) ).setGroup( renderGroup );
 
 		/**
 		 * The number of `render()` calls in progress. Unlike `_callDepth`, it still counts the

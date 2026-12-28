@@ -108,10 +108,6 @@ class SunShadowNode extends ShadowNode {
 	 */
 	_setupCascades( builder, filterFn ) {
 
-		// Full node updates refresh resized atlas bindings, even for stationary objects.
-
-		builder.observer.hasNode = true;
-
 		const { shadow, shadowMap } = this;
 		const depthTexture = shadowMap.depthTexture;
 

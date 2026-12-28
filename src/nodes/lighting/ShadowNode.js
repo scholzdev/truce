@@ -516,11 +516,11 @@ class ShadowNode extends ShadowBaseNode {
 			if ( shadowMap.texture.isCubeTexture ) {
 
 				// For cube shadow maps (point lights), use cubeTexture with vec3 coordinates
-				shadowColor = cubeTexture( shadowMap.texture, shadowCoord.xyz );
+				shadowColor = cubeTexture( shadowMap.texture, shadowCoord.xyz ).setGroup( renderGroup );
 
 			} else {
 
-				shadowColor = texture( shadowMap.texture, shadowCoord );
+				shadowColor = texture( shadowMap.texture, shadowCoord ).setGroup( renderGroup );
 
 				if ( depthTexture.isArrayTexture ) {
 
