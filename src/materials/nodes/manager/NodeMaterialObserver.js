@@ -1,5 +1,5 @@
 import { RenderObjectRefreshType, DynamicDrawUsage } from '../../../constants.js';
-import { getZLayer } from '../../../core/Object3D.js';
+import { getZLayer, hasCallback } from '../../../core/Object3D.js';
 import { hasZLayerShift } from '../../../nodes/accessors/ZLayer.js';
 import { nthDecal } from '../../../objects/Decal.js';
 import { updatePipelineState } from '../../../renderers/common/PipelineState.js';
@@ -88,7 +88,7 @@ const refreshUniforms = [
 
 /**
  * A WeakMap to cache lights data for node materials.
- * Cache lights data by render ID to avoid unnecessary recalculations.
+ * Cache lights data by epoch to avoid unnecessary recalculations.
  *
  * @private
  * @type {WeakMap<LightsNode,Object>}
@@ -277,14 +277,20 @@ class NodeMaterialObserver {
 
 		if ( data === null ) {
 
-			const { geometry, object } = renderObject;
+			const { geometry, material, object } = renderObject;
+
+			// a callback can give each object other values of the same material, so it is compared on its own
+
+			const hasOwnMaterialData = hasCallback( object );
+			const materialData = hasOwnMaterialData === true ? this.createMaterialData( material ) : this.getMaterialData( material );
 
 			data = {
 				geometryId: geometry.id,
 				geometryData: this.getGeometryData( geometry ),
 				geometryVersion: this.getGeometryData( geometry )._version,
-				materialData: this.getMaterialData( renderObject.material ),
-				materialVersion: this.getMaterialData( renderObject.material )._version,
+				hasOwnMaterialData,
+				materialData,
+				materialVersion: materialData._version,
 				sceneVersion: 0,
 				side: renderObject.material.side,
 				transparent: renderObject.material.transparent,
@@ -461,7 +467,7 @@ class NodeMaterialObserver {
 		if ( data === undefined ) {
 
 			data = {
-				_renderId: - 1,
+				_epoch: - 1,
 				_version: 0,
 
 				attributes: this.getAttributesData( geometry.attributes ),
@@ -566,9 +572,7 @@ class NodeMaterialObserver {
 	}
 
 	/**
-	 * Returns a material data structure holding the material property values for
-	 * monitoring. The monitored property names and their values are kept in two
-	 * parallel arrays so the per-render check can walk them by index.
+	 * Returns the material data structure that all objects with the given material share.
 	 *
 	 * @param {Material} material - The material.
 	 * @return {Object} An object for monitoring material properties.
@@ -579,26 +583,42 @@ class NodeMaterialObserver {
 
 		if ( data === undefined ) {
 
-			const properties = [];
-			const values = [];
-
-			for ( const property of this.refreshUniforms ) {
-
-				const value = material[ property ];
-
-				if ( value === undefined ) continue;
-
-				properties.push( property );
-				values.push( value !== null && value.isTexture === true ? this.getTexturePropertyData( value, 0 ) : this.getPropertyData( value ) );
-
-			}
-
-			data = { _renderId: - 1, _version: 0, properties, values, pipelineState: {} };
-			updatePipelineState( data.pipelineState, material );
+			data = this.createMaterialData( material );
 
 			_materialCache.set( material, data );
 
 		}
+
+		return data;
+
+	}
+
+	/**
+	 * Creates a material data structure holding the material property values for
+	 * monitoring. The monitored property names and their values are kept in two
+	 * parallel arrays so the per-render check can walk them by index.
+	 *
+	 * @param {Material} material - The material.
+	 * @return {Object} An object for monitoring material properties.
+	 */
+	createMaterialData( material ) {
+
+		const properties = [];
+		const values = [];
+
+		for ( const property of this.refreshUniforms ) {
+
+			const value = material[ property ];
+
+			if ( value === undefined ) continue;
+
+			properties.push( property );
+			values.push( value !== null && value.isTexture === true ? this.getTexturePropertyData( value, 0 ) : this.getPropertyData( value ) );
+
+		}
+
+		const data = { _epoch: - 1, _version: 0, properties, values, pipelineState: {} };
+		updatePipelineState( data.pipelineState, material );
 
 		return data;
 
@@ -716,17 +736,17 @@ class NodeMaterialObserver {
 
 	/**
 	 * Increases the version of the material data if a property of the material changed. The properties are
-	 * checked just once per render for all render objects.
+	 * checked just once per epoch for all render objects.
 	 *
 	 * @param {Material} material - The material.
 	 * @param {Object} materialData - The cached material data.
-	 * @param {number} renderId - The current render ID.
+	 * @param {number} epoch - The current epoch.
 	 */
-	updateMaterialVersion( material, materialData, renderId ) {
+	updateMaterialVersion( material, materialData, epoch ) {
 
-		if ( materialData._renderId === renderId ) return;
+		if ( materialData._epoch === epoch ) return;
 
-		materialData._renderId = renderId;
+		materialData._epoch = epoch;
 
 		const hasNewState = updatePipelineState( materialData.pipelineState, material );
 
@@ -736,17 +756,17 @@ class NodeMaterialObserver {
 
 	/**
 	 * Increases the version of the geometry data if an attribute, the index or the draw range of the geometry
-	 * changed. They are checked just once per render for all render objects.
+	 * changed. They are checked just once per epoch for all render objects.
 	 *
 	 * @param {BufferGeometry} geometry - The geometry.
 	 * @param {Object} geometryData - The cached geometry data.
-	 * @param {number} renderId - The current render ID.
+	 * @param {number} epoch - The current epoch.
 	 */
-	updateGeometryVersion( geometry, geometryData, renderId ) {
+	updateGeometryVersion( geometry, geometryData, epoch ) {
 
-		if ( geometryData._renderId === renderId ) return;
+		if ( geometryData._epoch === epoch ) return;
 
-		geometryData._renderId = renderId;
+		geometryData._epoch = epoch;
 
 		let changed = false;
 
@@ -834,10 +854,10 @@ class NodeMaterialObserver {
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 * @param {Array<Object>} lightsData - The lights data of the current material lights.
-	 * @param {number} renderId - The current render ID.
+	 * @param {number} epoch - The current epoch.
 	 * @return {boolean} Whether the given render object is equal to its cached state or not.
 	 */
-	equals( renderObject, lightsData, renderId ) {
+	equals( renderObject, lightsData, epoch ) {
 
 		const { object, material, geometry } = renderObject;
 
@@ -873,9 +893,19 @@ class NodeMaterialObserver {
 
 		// material
 
+		if ( renderObjectData.hasOwnMaterialData === false && hasCallback( object ) === true ) {
+
+			// the object got a callback
+
+			renderObjectData.hasOwnMaterialData = true;
+			renderObjectData.materialData = this.createMaterialData( material );
+			renderObjectData.materialVersion = - 1;
+
+		}
+
 		const { materialData } = renderObjectData;
 
-		this.updateMaterialVersion( material, materialData, renderId );
+		this.updateMaterialVersion( material, materialData, epoch );
 
 		// a version mismatch means the material has changed since this render object was last refreshed
 
@@ -913,7 +943,7 @@ class NodeMaterialObserver {
 
 		const { geometryData } = renderObjectData;
 
-		this.updateGeometryVersion( geometry, geometryData, renderId );
+		this.updateGeometryVersion( geometry, geometryData, epoch );
 
 		// a version mismatch means the geometry has changed since this render object was last refreshed
 
@@ -1120,30 +1150,30 @@ class NodeMaterialObserver {
 	}
 
 	/**
-	 * Returns the lights for the given lights node and render ID.
+	 * Returns the lights for the given lights node and epoch.
 	 *
 	 * @param {LightsNode} lightsNode - The lights node.
-	 * @param {number} renderId - The render ID.
-	 * @return {Array<Object>} The lights for the given lights node and render ID.
+	 * @param {number} epoch - The current epoch.
+	 * @return {Array<Object>} The lights for the given lights node and epoch.
 	 */
-	getLights( lightsNode, renderId ) {
+	getLights( lightsNode, epoch ) {
 
 		let cached = _lightsCache.get( lightsNode );
 
 		if ( cached === undefined ) {
 
-			cached = { renderId: - 1, lightsData: [] };
+			cached = { epoch: - 1, lightsData: [] };
 			_lightsCache.set( lightsNode, cached );
 
 		}
 
-		if ( cached.renderId === renderId ) {
+		if ( cached.epoch === epoch ) {
 
 			return cached.lightsData;
 
 		}
 
-		cached.renderId = renderId;
+		cached.epoch = epoch;
 		this.getLightsData( lightsNode.getBuiltinLights(), cached.lightsData );
 
 		return cached.lightsData;
@@ -1303,7 +1333,9 @@ class NodeMaterialObserver {
 
 		}
 
-		this.updateSceneVersion( renderObject, epoch );
+		// only the shared render objects compare it, see `isUnchanged()`
+
+		if ( renderObject.kind !== null ) this.updateSceneVersion( renderObject, epoch );
 
 		// bindings might refer to per-target resources so a target switch needs a full refresh
 

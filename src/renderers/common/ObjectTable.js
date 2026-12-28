@@ -2,7 +2,7 @@ import { FloatType, RGBAFormat } from '../../constants.js';
 import { Matrix3 } from '../../math/Matrix3.js';
 import { OBJECTS_PER_LINE, TEXELS_PER_OBJECT } from '../../nodes/accessors/ObjectTable.js';
 import { getZLayerShift } from '../../nodes/accessors/ZLayer.js';
-import { Object3D } from '../../core/Object3D.js';
+import { hasCallback } from '../../core/Object3D.js';
 import { nthDecal } from '../../objects/Decal.js';
 import { DataTexture } from '../../textures/DataTexture.js';
 
@@ -19,23 +19,7 @@ const MIRRORED = 4;
 export const CAST_SHADOW = 8;
 export const PLAIN = 16;
 
-const { onBeforeRender, onAfterRender, onBeforeShadow, onAfterShadow } = Object3D.prototype;
-
 const _normalMatrix = /*@__PURE__*/ new Matrix3();
-
-/**
- * Whether an object can call custom code while the scene is rendered.
- *
- * @private
- * @param {Object3D} object - The 3D object.
- * @return {boolean} Whether the object has a callback or not.
- */
-export function hasCallback( object ) {
-
-	return object.onBeforeRender !== onBeforeRender || object.onAfterRender !== onAfterRender ||
-		object.onBeforeShadow !== onBeforeShadow || object.onAfterShadow !== onAfterShadow;
-
-}
 
 /**
  * Whether the object table holds everything in which an object differs from other objects with the same

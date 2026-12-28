@@ -1814,6 +1814,22 @@ class Object3D extends EventDispatcher {
  */
 Object3D.DEFAULT_UP = /*@__PURE__*/ new Vector3( 0, 1, 0 );
 
+const { onBeforeRender, onAfterRender, onBeforeShadow, onAfterShadow } = Object3D.prototype;
+
+/**
+ * Whether an object can call custom code while the scene is rendered.
+ *
+ * @private
+ * @param {Object3D} object - The 3D object.
+ * @return {boolean} Whether the object has a callback or not.
+ */
+function hasCallback( object ) {
+
+	return object.onBeforeRender !== onBeforeRender || object.onAfterRender !== onAfterRender ||
+		object.onBeforeShadow !== onBeforeShadow || object.onAfterShadow !== onAfterShadow;
+
+}
+
 /**
  * Returns the effective layer of the given object: its own `zLayer`, otherwise the one of the
  * nearest ancestor which has one. A scene is skipped, so nobody can set a layer for everything at once.
@@ -1830,4 +1846,4 @@ function getZLayer( object ) {
 
 }
 
-export { Object3D, getZLayer };
+export { Object3D, getZLayer, hasCallback };

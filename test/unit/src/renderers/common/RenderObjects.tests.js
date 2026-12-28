@@ -406,6 +406,117 @@ export default QUnit.module( 'Renderers', () => {
 
 			} );
 
+			// Four planes next to each other with one geometry and one material. Each one is 4 pixels wide.
+
+			const createRow = ( scene ) => {
+
+				const geometry = new PlaneGeometry( 0.5, 2 );
+				const material = new MeshBasicMaterial();
+
+				return [ - 0.75, - 0.25, 0.25, 0.75 ].map( ( x ) => {
+
+					const mesh = new Mesh( geometry, material );
+					mesh.position.x = x;
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				} );
+
+			};
+
+			const move = ( meshes ) => meshes.forEach( ( mesh ) => mesh.position.z -= 0.01 );
+			const toPixels = ( colors ) => colors.flatMap( ( color ) => new Array( 4 ).fill( color ) );
+
+			pixelTest( 'a callback colors a shared material', async ( assert, scene, draw ) => {
+
+				const [ a, b, c, d ] = createRow( scene );
+				const { color } = a.material;
+				let red = 1;
+
+				b.renderOrder = 1;
+				b.onBeforeRender = () => color.setRGB( red, 0, 0 );
+				b.onAfterRender = () => color.setRGB( 1, 1, 1 );
+
+				for ( red of [ 0.2, 0.4, 0, 0.6 ] ) {
+
+					move( [ a, c, d ] );
+					assert.deepEqual( await draw(), toPixels( [ 255, red * 255, 255, 255 ] ), `${ red }, only the others move` );
+
+				}
+
+				// a second one, and the color stays after the callback
+
+				d.renderOrder = 2;
+				d.onBeforeRender = () => color.setRGB( 1 - red, 0, 0 );
+				d.onAfterRender = () => color.setRGB( 1, 1, 1 );
+
+				for ( red of [ 0.6, 0.6, 0.2 ] ) assert.deepEqual( await draw(), toPixels( [ 255, red * 255, 255, Math.round( ( 1 - red ) * 255 ) ] ), `${ red }, two callbacks` );
+
+				delete b.onAfterRender;
+				c.renderOrder = 3;
+				assert.deepEqual( await draw(), toPixels( [ 255, 51, 255, 204 ] ), 'the second callback restores the color' );
+				delete d.onAfterRender;
+				assert.deepEqual( await draw(), toPixels( [ 255, 51, 204, 204 ] ), 'nothing restores the color' );
+				assert.deepEqual( await draw(), toPixels( [ 204, 51, 204, 204 ] ), 'the next frame begins with the last color' );
+
+			} );
+
+			pixelTest( 'a callback replaces an attribute', async ( assert, scene, draw ) => {
+
+				const [ a, b, c, d ] = createRow( scene );
+				const { geometry } = a;
+
+				b.renderOrder = 1;
+				c.renderOrder = d.renderOrder = 2;
+
+				await draw();
+
+				b.onBeforeRender = () => {
+
+					const position = geometry.attributes.position.clone();
+					for ( let i = 0; i < position.count; i ++ ) position.setX( i, position.getX( i ) / 2 );
+					geometry.setAttribute( 'position', position );
+
+				};
+
+				move( [ a, c, d ] );
+				const wide = [ 255, 255, 255, 255 ];
+				const narrow = [ 0, 255, 255, 0 ];
+				assert.deepEqual( await draw(), [ wide, narrow, narrow, narrow ].flat(), 'only the objects behind the callback' );
+
+				delete b.onBeforeRender;
+
+				for ( let i = 0; i < 2; i ++ ) {
+
+					move( [ a, c, d ] );
+					assert.deepEqual( await draw(), [ narrow, narrow, narrow, narrow ].flat(), 'all objects' );
+
+				}
+
+			} );
+
+			pixelTest( 'a callback that removes itself', async ( assert, scene, draw ) => {
+
+				const [ a, b, c, d ] = createRow( scene );
+
+				b.renderOrder = 1;
+				c.renderOrder = d.renderOrder = 2;
+				await draw();
+
+				b.onBeforeRender = () => {
+
+					delete b.onBeforeRender;
+					a.material.color.setRGB( 0.2, 0, 0 );
+
+				};
+
+				move( [ a, c, d ] );
+				assert.deepEqual( await draw(), toPixels( [ 255, 51, 51, 51 ] ), 'the objects behind it' );
+				assert.deepEqual( await draw(), toPixels( [ 51, 51, 51, 51 ] ), 'all objects' );
+
+			} );
+
 			pixelTest( 'dynamic attributes of a moving mesh', async ( assert, scene, draw ) => {
 
 				const mesh = new Mesh( new PlaneGeometry( 1, 2 ), new MeshBasicMaterial() );

@@ -19,7 +19,7 @@ import Lighting from './Lighting.js';
 import XRManager from './XRManager.js';
 import InspectorBase from './InspectorBase.js';
 import CanvasTarget from './CanvasTarget.js';
-import ObjectTable, { hasCallback, PLAIN } from './ObjectTable.js';
+import ObjectTable, { PLAIN } from './ObjectTable.js';
 import { AttributeType } from './Constants.js';
 import StandardDrawingPipeline from './StandardDrawingPipeline.js';
 import BackgroundBlurGenerator from './extras/BackgroundBlurGenerator.js';
@@ -31,6 +31,7 @@ import { Scene } from '../../scenes/Scene.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
 import { Vector2 } from '../../math/Vector2.js';
 import { Vector4 } from '../../math/Vector4.js';
+import { hasCallback } from '../../core/Object3D.js';
 import { RenderTarget } from '../../core/RenderTarget.js';
 import { DoubleSide, BackSide, FrontSide, SRGBColorSpace, NoToneMapping, LinearFilter, HalfFloatType, RGBAFormat, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, RenderObjectRefreshType } from '../../constants.js';
 
@@ -2515,9 +2516,9 @@ class Renderer {
 
 		const objectTable = this._objectTables[ this._callDepth ];
 
-		if ( objectTable !== undefined && objectTable.enabled === true ) {
+		if ( objectTable !== undefined ) {
 
-			this._objectTableNode.value = objectTable.texture;
+			if ( objectTable.enabled === true ) this._objectTableNode.value = objectTable.texture;
 
 			// the nested render call can have custom code
 			objectTable.stale = true;
@@ -2542,6 +2543,7 @@ class Renderer {
 		const renderObjectFunction = this._renderObjectFunction;
 
 		objectTable.enabled = false;
+		objectTable.epoch = this._nodes.nodeFrame.renderId; // the objects without the table are checked once per epoch, too
 
 		if ( camera.isArrayCamera === true || isQuad === true ) return;
 		if ( renderObjectFunction !== null && renderObjectFunction.shadowType === undefined ) return;
@@ -4106,13 +4108,15 @@ class Renderer {
 
 			}
 
+			const hasCustomCode = hasCallback( object ); // a callback can remove itself
+
 			this._currentRenderObjectFunction( object, scene, camera, geometry, material, group, lightsNode, clippingContext, passId );
 
 			if ( objectTable !== undefined ) {
 
 				objectTable.run = null;
 
-				if ( hasCallback( object ) === true ) objectTable.epoch = ++ _renderId;
+				if ( hasCustomCode === true ) objectTable.epoch = ++ _renderId;
 
 			}
 
@@ -4515,7 +4519,7 @@ class Renderer {
 
 		const objectTable = this._objectTables[ this._callDepth ];
 
-		if ( objectTable !== undefined && objectTable.run !== null ) {
+		if ( objectTable.run !== null ) {
 
 			const { run } = objectTable;
 
@@ -4549,7 +4553,10 @@ class Renderer {
 
 		//
 
-		const refreshType = this._nodes.needsRefresh( renderObject );
+		// the callbacks of the object can change its material and its geometry right before it is drawn
+
+		const epoch = hasCallback( object ) === true ? ++ _renderId : objectTable.epoch;
+		const refreshType = this._nodes.needsRefresh( renderObject, epoch );
 
 		this._refreshRenderObject( renderObject, refreshType );
 
