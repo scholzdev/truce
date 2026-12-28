@@ -149,6 +149,14 @@ class ObjectTable {
 		this.stale = false;
 
 		/**
+		 * The value of {@link Renderer#_customCode} when the rows were written.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.customCode = 0;
+
+		/**
 		 * The ID of the part of the render call in which no custom code runs. A callback can change materials,
 		 * so they are checked again in each epoch, and draw calls of different epochs can't share changed bindings.
 		 *

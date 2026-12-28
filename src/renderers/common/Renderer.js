@@ -860,6 +860,16 @@ class Renderer {
 		this._objectTables = [];
 
 		/**
+		 * Changes whenever something is drawn that can call custom code: a scene or an object with a callback, or a
+		 * material with nodes. If it is the same after a shadow map was drawn, no object can have changed.
+		 *
+		 * @private
+		 * @type {number}
+		 * @default 0
+		 */
+		this._customCode = 0;
+
+		/**
 		 * The node with the texture of the current object table.
 		 *
 		 * @private
@@ -2055,6 +2065,8 @@ class Renderer {
 
 			const { renderObjects } = renderBundleData;
 
+			this._customCode ++; // the recorded objects can have nodes
+
 			for ( let i = 0, l = renderObjects.length; i < l; i ++ ) {
 
 				const renderObject = renderObjects[ i ];
@@ -2581,6 +2593,8 @@ class Renderer {
 
 		//
 
+		if ( hasCallback( sceneRef ) === true ) this._customCode ++;
+
 		sceneRef.onBeforeRender( this, scene, camera, renderTarget );
 
 		pass.onCancel = () => sceneRef.onAfterRender( this, scene, camera, renderTarget );
@@ -2758,7 +2772,7 @@ class Renderer {
 
 		this._callDepth --;
 
-		this._restoreObjectTable();
+		this._restoreObjectTable( this._renderObjectFunction !== null && this._renderObjectFunction.shadowType !== undefined );
 
 		pass.isRestored = true;
 
@@ -2838,17 +2852,24 @@ class Renderer {
 	 * Restores the object table of the outer render call after a nested one.
 	 *
 	 * @private
+	 * @param {boolean} [isShadowPass=false] - Whether the nested render call has drawn a shadow map.
 	 */
-	_restoreObjectTable() {
+	_restoreObjectTable( isShadowPass = false ) {
 
 		const objectTable = this._objectTables[ this._callDepth ];
+
+		// other render calls belong to custom nodes or callbacks
+
+		if ( isShadowPass === false ) this._customCode ++;
 
 		if ( objectTable !== undefined ) {
 
 			if ( objectTable.enabled === true ) this._setObjectTable( objectTable );
 
-			// the nested render call can have custom code
-			objectTable.stale = true;
+			// custom code can have changed the objects
+
+			if ( objectTable.customCode !== this._customCode ) objectTable.stale = true;
+
 			objectTable.epoch = ++ _renderId;
 
 		}
@@ -2871,6 +2892,7 @@ class Renderer {
 
 		objectTable.enabled = false;
 		objectTable.epoch = this._nodes.nodeFrame.renderId; // the objects without the table are checked once per epoch, too
+		objectTable.customCode = this._customCode;
 
 		if ( camera.isArrayCamera === true || isQuad === true ) return;
 		if ( renderObjectFunction !== null && renderObjectFunction.shadowType === undefined ) return;
@@ -4470,6 +4492,7 @@ class Renderer {
 			const { object, geometry, material, group, clippingContext } = renderList[ i ];
 
 			const row = firstRow + i;
+			const hasCustomCode = hasCallback( object ); // a callback can remove itself
 
 			let count = 1;
 
@@ -4496,9 +4519,9 @@ class Renderer {
 				// also the objects of a bundle can have custom code
 				objectTable.stale = true;
 
-			}
+				if ( hasCustomCode === true || this._nodes.hasNodes( material ) === true ) this._customCode ++;
 
-			const hasCustomCode = hasCallback( object ); // a callback can remove itself
+			}
 
 			this._currentRenderObjectFunction( object, scene, camera, geometry, material, group, lightsNode, clippingContext, passId );
 

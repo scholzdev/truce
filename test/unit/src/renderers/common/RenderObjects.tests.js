@@ -4,10 +4,10 @@ import {
 	PointLight, RenderTarget, Scene, SpotLight, TangentSpaceNormalMap
 } from '../../../../../src/Truce.Core.js';
 import NodeManager from '../../../../../src/renderers/common/nodes/NodeManager.js';
-import { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
+import ObjectTable, { PLAIN } from '../../../../../src/renderers/common/ObjectTable.js';
 import RenderObjects from '../../../../../src/renderers/common/RenderObjects.js';
-import { MeshBasicNodeMaterial, Node, NodeUpdateType } from 'truce/webgpu';
-import { color, float, fog, uniform, vec4 } from 'truce/tsl';
+import { BundleGroup, MeshBasicNodeMaterial, Node, NodeUpdateType } from 'truce/webgpu';
+import { color, float, fog, positionLocal, uniform, vec3, vec4 } from 'truce/tsl';
 import { countBuiltPrograms, getSharedRenderer } from '../../nodes/tsl/gpu-test-utils.js';
 
 const scene = new Scene();
@@ -1242,6 +1242,145 @@ export default QUnit.module( 'Renderers', () => {
 				} finally {
 
 					renderer.shadowMap.enabled = isEnabled;
+					light.dispose();
+
+				}
+
+			} );
+
+			pixelTest( 'custom code in a shadow pass moves other objects', async ( assert, scene, draw, renderer ) => {
+
+				const meshes = createRow( scene );
+				const material = new MeshLambertMaterial( { emissive: 0xffffff } );
+				const light = new DirectionalLight();
+				light.position.z = 5;
+				light.castShadow = true;
+				scene.add( light );
+
+				for ( const mesh of meshes ) {
+
+					mesh.material = material;
+					mesh.castShadow = mesh.receiveShadow = true;
+
+				}
+
+				// something in the shadow map that the camera does not see
+
+				const hidden = new Mesh( new PlaneGeometry( 0.1, 0.1 ), new MeshLambertMaterial() );
+				hidden.castShadow = true;
+				hidden.zLayer = 0;
+				hidden.layers.set( 1 );
+				light.shadow.camera.layers.enable( 1 );
+				scene.add( hidden );
+
+				const { shadowMap } = renderer;
+				const isEnabled = shadowMap.enabled;
+				const { updateRun } = ObjectTable.prototype;
+				const [ , second, , last ] = meshes;
+				let checks = 0;
+
+				shadowMap.enabled = true;
+				ObjectTable.prototype.updateRun = function () {
+
+					checks ++;
+					return updateRun.call( this );
+
+				};
+
+				const lift = () => {
+
+					last.position.y = 5;
+					last.updateMatrixWorld();
+
+				};
+
+				const inShadowPass = ( callback ) => () => {
+
+					if ( scene.overrideMaterial !== null ) callback();
+
+				};
+
+				const callbackNode = ( type ) => {
+
+					const node = uniform( 0 );
+					node[ type ]( () => {
+
+						lift();
+						return 0;
+
+					} );
+					return positionLocal.add( vec3( 0, 0, node ) );
+
+				};
+
+				const { onBeforeRender, onAfterRender } = scene;
+
+				const cases = {
+					'nothing': () => {},
+					'an object before it is drawn': () => hidden.onBeforeShadow = lift,
+					'an object after it is drawn': () => hidden.onAfterRender = lift,
+					'the scene before it is drawn': () => scene.onBeforeRender = inShadowPass( lift ),
+					'the scene after it is drawn': () => scene.onAfterRender = inShadowPass( lift ),
+					'a node of an object': () => hidden.material.positionNode = callbackNode( 'onObjectUpdate' ),
+					'a node of a pass': () => hidden.material.castShadowPositionNode = callbackNode( 'onRenderUpdate' )
+				};
+
+				try {
+
+					for ( const name in cases ) {
+
+						// two pictures without the custom code. the second mesh is drawn on its own, after the shadow map
+
+						second.receiveShadow = false;
+						last.position.y = 0;
+						for ( const type of [ 'onBeforeShadow', 'onAfterRender' ] ) hidden[ type ] = Mesh.prototype[ type ];
+						Object.assign( scene, { onBeforeRender, onAfterRender } );
+						hidden.material.dispose();
+						hidden.material = new MeshLambertMaterial();
+
+						for ( let i = 0; i < 2; i ++ ) {
+
+							renderer.updateFrame();
+							checks = 0;
+							assert.deepEqual( await draw(), new Array( 16 ).fill( 255 ), `${ name }: picture ${ i } without custom code` );
+							assert.strictEqual( checks, 0, `${ name }: no object is checked again` );
+
+						}
+
+						cases[ name ]();
+						hidden.material.needsUpdate = true;
+						renderer.updateFrame();
+						assert.deepEqual( await draw(), toPixels( [ 255, 255, 255, name === 'nothing' ? 255 : 0 ] ), name );
+
+					}
+
+					// a render bundle only updates the nodes
+
+					let isMoving = false;
+					const bundle = new BundleGroup();
+					bundle.add( hidden );
+					scene.add( bundle );
+					last.position.y = 0;
+					hidden.material.castShadowPositionNode = positionLocal.add( vec3( 0, 0, uniform( 0 ).onObjectUpdate( () => {
+
+						if ( isMoving === true ) lift();
+						return 0;
+
+					} ) ) );
+					hidden.material.needsUpdate = true;
+
+					for ( const isLifted of [ false, false, true ] ) {
+
+						isMoving = isLifted;
+						renderer.updateFrame();
+						assert.deepEqual( await draw(), toPixels( [ 255, 255, 255, isLifted ? 0 : 255 ] ), `a node in a render bundle, moving: ${ isLifted }` );
+
+					}
+
+				} finally {
+
+					ObjectTable.prototype.updateRun = updateRun;
+					shadowMap.enabled = isEnabled;
 					light.dispose();
 
 				}
