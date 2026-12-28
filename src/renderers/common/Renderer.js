@@ -4088,33 +4088,30 @@ class Renderer {
 
 			const { object, geometry, material, group, clippingContext, renderObject } = renderList[ i ];
 
+			const row = firstRow + i;
+			const isShared = renderObject !== null && renderObject.material === material;
+
 			let count = 1;
 
-			if ( useObjectTable === true ) {
+			if ( useObjectTable === true && ( objectTable.kinds[ row ] & PLAIN ) !== 0 && ( isShared || this._nodes.hasNodes( material ) === false ) ) {
 
-				const row = firstRow + i;
-				const isShared = renderObject !== null && renderObject.material === material;
+				// the two sides of a transparent object are drawn before the next object
+				const isDoublePass = material.transparent === true && material.side === DoubleSide && material.forceSinglePass === false;
 
-				if ( ( objectTable.kinds[ row ] & PLAIN ) !== 0 && ( isShared || this._nodes.hasNodes( material ) === false ) ) {
+				if ( isDoublePass === false ) count = objectTable.getRunLength( renderList, i, row );
 
-					// the two sides of a transparent object are drawn before the next object
-					const isDoublePass = material.transparent === true && material.side === DoubleSide && material.forceSinglePass === false;
+				objectTable.run = { list: renderList, start: i, count, row, kind: objectTable.kinds[ row ] };
 
-					if ( isDoublePass === false ) count = objectTable.getRunLength( renderList, i, row );
+			} else if ( objectTable !== undefined ) {
 
-					objectTable.run = { list: renderList, start: i, count, row, kind: objectTable.kinds[ row ] };
-
-				} else {
-
-					objectTable.stale = true;
-
-				}
+				// also the objects of a bundle can have custom code
+				objectTable.stale = true;
 
 			}
 
 			this._currentRenderObjectFunction( object, scene, camera, geometry, material, group, lightsNode, clippingContext, passId );
 
-			if ( useObjectTable === true ) {
+			if ( objectTable !== undefined ) {
 
 				objectTable.run = null;
 
