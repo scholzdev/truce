@@ -3,7 +3,7 @@
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
  */
-import { Color, Vector2, Vector3, Vector4, Matrix2, Matrix3, Matrix4, error, UnsignedIntType, IntType, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, AlphaFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, EventDispatcher, generateUUID, warn, WebGLCoordinateSystem, WebGPUCoordinateSystem, ColorManagement, SRGBTransfer, NoToneMapping, StaticDrawUsage, InterleavedBufferAttribute, InterleavedBuffer, DynamicDrawUsage, NoColorSpace, log as log$1, warnOnce, NormalBlending, SrcAlphaFactor, OneMinusSrcAlphaFactor, AddEquation, MaterialBlending, NoBlending, Sphere, Texture, Compatibility, LessCompare, LessEqualCompare, GreaterCompare, GreaterEqualCompare, NearestFilter, BackSide, DoubleSide, FramebufferTexture, LinearMipmapLinearFilter, DepthTexture, RenderTarget, Object3D, HalfFloatType, LinearMipMapLinearFilter, Plane, CubeTexture, CubeReflectionMapping, CubeRefractionMapping, TangentSpaceNormalMap, NoNormalPacking, NormalRGPacking, NormalGAPacking, ObjectSpaceNormalMap, RED_GREEN_RGTC2_Format, RG11_EAC_Format, DataTexture, nthDecal, getZLayer, RGBAFormat, FloatType, InstancedBufferAttribute, DataArrayTexture, hasCallback, RenderObjectRefreshType, Material, Mesh, OrthographicCamera, BufferGeometry, Float32BufferAttribute, BufferAttribute, UVMapping, LinearSRGBColorSpace, UnsignedInt248Type, VSMShadowMap, PCFShadowMap, LinearFilter, BasicShadowMap, CubeDepthTexture, ClampToEdgeWrapping } from './three.core.js';
+import { Color, Vector2, Vector3, Vector4, Matrix2, Matrix3, Matrix4, error, UnsignedIntType, IntType, RedFormat, RedIntegerFormat, DepthFormat, DepthStencilFormat, AlphaFormat, RGFormat, RGIntegerFormat, RGBFormat, RGBIntegerFormat, EventDispatcher, generateUUID, warn, WebGLCoordinateSystem, WebGPUCoordinateSystem, ColorManagement, SRGBTransfer, NoToneMapping, StaticDrawUsage, InterleavedBufferAttribute, InterleavedBuffer, DynamicDrawUsage, NoColorSpace, log as log$1, warnOnce, NormalBlending, SrcAlphaFactor, OneMinusSrcAlphaFactor, AddEquation, MaterialBlending, NoBlending, Sphere, Texture, Compatibility, LessCompare, LessEqualCompare, GreaterCompare, GreaterEqualCompare, NearestFilter, DataTexture, RGBAFormat, FloatType, BackSide, DoubleSide, FramebufferTexture, LinearMipmapLinearFilter, DepthTexture, RenderTarget, Object3D, HalfFloatType, LinearMipMapLinearFilter, Plane, CubeTexture, CubeReflectionMapping, CubeRefractionMapping, TangentSpaceNormalMap, NoNormalPacking, NormalRGPacking, NormalGAPacking, ObjectSpaceNormalMap, RED_GREEN_RGTC2_Format, RG11_EAC_Format, nthDecal, getZLayer, InstancedBufferAttribute, DataArrayTexture, Layers, VSMShadowMap, hasCallback, RenderObjectRefreshType, Material, Mesh, OrthographicCamera, BufferGeometry, Float32BufferAttribute, BufferAttribute, UVMapping, LinearSRGBColorSpace, UnsignedInt248Type, PCFShadowMap, LinearFilter, BasicShadowMap, CubeDepthTexture, ClampToEdgeWrapping } from './three.core.js';
 
 /**
  * Possible shader stages.
@@ -737,6 +737,37 @@ function base64ToArrayBuffer( base64 ) {
 
 }
 
+const _skeletonsUpdated = /*@__PURE__*/ new WeakMap();
+
+/**
+ * Updates the bone matrices of the given skeleton, once per frame.
+ *
+ * @private
+ * @param {Skeleton} skeleton - The skeleton.
+ * @param {number} frameId - The ID of the current frame.
+ */
+function updateSkeleton( skeleton, frameId ) {
+
+	if ( _skeletonsUpdated.get( skeleton ) === frameId ) return;
+
+	_skeletonsUpdated.set( skeleton, frameId );
+
+	if ( skeleton.previousBoneMatrices !== null ) {
+
+		skeleton.previousBoneMatrices.set( skeleton.boneMatrices );
+
+		if ( skeleton.previousBoneTexture !== null ) {
+
+			skeleton.previousBoneTexture.needsUpdate = true;
+
+		}
+
+	}
+
+	skeleton.update();
+
+}
+
 function isArrayAsParameter( params ) {
 
 	return ( params[ 0 ] !== undefined && params[ 0 ] !== null ) && ( params[ 0 ].isNode || Object.getPrototypeOf( params[ 0 ] ) !== Object.prototype );
@@ -761,7 +792,8 @@ var NodeUtils = /*#__PURE__*/Object.freeze({
 	hashArray: hashArray,
 	hashString: hashString,
 	isArrayAsParameter: isArrayAsParameter,
-	mergeContext: mergeContext
+	mergeContext: mergeContext,
+	updateSkeleton: updateSkeleton
 });
 
 const _parentBuildStage = {
@@ -18939,8 +18971,18 @@ const TEXELS_PER_OBJECT = 7;
 const OBJECTS_PER_LINE = 128;
 
 /**
- * The texture with the rows of the object table, see {@link ObjectTable}. The renderer replaces its value
- * before every render call.
+ * The matrices in one line of the texture with the motion of the objects.
+ *
+ * @private
+ * @type {number}
+ */
+const MATRICES_PER_LINE = 256;
+
+let _emptyTexture = null;
+
+/**
+ * A texture with values of the objects of a render call, see {@link ObjectTable} and {@link ShadowMotionTable}.
+ * The renderer replaces its value before every render call.
  *
  * @private
  * @augments TextureNode
@@ -18958,11 +19000,29 @@ class ObjectTableNode extends TextureNode {
 	 */
 	constructor() {
 
-		super( undefined, ivec2( 0 ) );
+		super( ObjectTableNode.getEmptyTexture(), ivec2( 0 ) );
 
 		this.name = 'objectTable';
 		this.sampler = false;
 		this.groupNode = renderGroup;
+
+	}
+
+	/**
+	 * Returns the texture for render calls without values. It has the format of the others.
+	 *
+	 * @return {DataTexture} The texture.
+	 */
+	static getEmptyTexture() {
+
+		if ( _emptyTexture === null ) {
+
+			_emptyTexture = new DataTexture( new Float32Array( 4 ), 1, 1, RGBAFormat, FloatType );
+			_emptyTexture.needsUpdate = true;
+
+		}
+
+		return _emptyTexture;
 
 	}
 
@@ -18980,6 +19040,60 @@ class ObjectTableNode extends TextureNode {
 	}
 
 }
+
+/**
+ * The texture with the motion of the objects, see {@link ShadowMotionTable}.
+ *
+ * @private
+ * @augments ObjectTableNode
+ */
+class MotionTableNode extends ObjectTableNode {
+
+	static get type() {
+
+		return 'MotionTableNode';
+
+	}
+
+	/**
+	 * Constructs a new motion table node.
+	 */
+	constructor() {
+
+		super();
+
+		this.name = 'motionTable';
+
+	}
+
+}
+
+/**
+ * Creates the node that moves a point in world space from where the object is to where it was when a shadow map
+ * was drawn, see {@link ShadowMotionTable}.
+ *
+ * @private
+ * @param {Node<int>} firstMatrix - The index of the matrix of the first object, negative if no object has moved.
+ * @return {Node<mat4>} The matrix.
+ */
+const objectTableMotionMatrix = ( firstMatrix ) => Fn( ( { renderer } ) => {
+
+	const matrix = mat4( vec4( 1, 0, 0, 0 ), vec4( 0, 1, 0, 0 ), vec4( 0, 0, 1, 0 ), vec4( 0, 0, 0, 1 ) ).toVar();
+
+	If( firstMatrix.greaterThanEqual( 0 ), () => {
+
+		const index = firstMatrix.add( objectIndex ).toConst();
+		const x = index.mod( MATRICES_PER_LINE ).mul( 4 ).toConst();
+		const y = index.div( MATRICES_PER_LINE ).toConst();
+		const texel = ( i ) => renderer._motionTableNode.load( ivec2( x.add( i ), y ) );
+
+		matrix.assign( mat4( texel( 0 ), texel( 1 ), texel( 2 ), texel( 3 ) ) );
+
+	} );
+
+	return matrix;
+
+} )();
 
 const objectTexel = ( i ) => ( Fn( ( { renderer } ) => {
 
@@ -25400,6 +25514,8 @@ function canReferenceInstanceData( object, builder ) {
  */
 function transformInstance( builder, instanceMatrixNode, previousMatrixNode ) {
 
+	builder.instanceMatrixNode = instanceMatrixNode;
+
 	// POSITION
 
 	const instancePosition = instanceMatrixNode.mul( positionLocal ).xyz;
@@ -25691,6 +25807,8 @@ const batch = /*@__PURE__*/ Fn( ( [ batchMesh ], builder ) => {
 	const matricesTextureNode = textureLoad( batchMesh._matricesTexture ).onObjectUpdate( ( { object } ) => object._matricesTexture );
 	const batchingMatrix = createBatchingMatrixNode( matricesTextureNode, indirectId );
 
+	builder.instanceMatrixNode = batchingMatrix;
+
 	const colorsTexture = batchMesh._colorsTexture;
 
 	if ( colorsTexture !== null ) {
@@ -25901,7 +26019,6 @@ function shiftViewZ( viewZ ) {
 
 }
 
-const _skeletonsUpdated = /*@__PURE__*/ new WeakMap();
 const _bindMatrices = /*@__PURE__*/ new WeakMap();
 
 /**
@@ -26137,31 +26254,15 @@ const skinning = /*@__PURE__*/ Fn( ( [ skinnedMesh ], builder ) => {
 	const boneMatricesNode = getBoneMatricesNode( skinnedMesh.skeleton );
 	const needsPreviousData = builder.needsPreviousData();
 
+	builder.boneMatricesNode = boneMatricesNode;
+
 	OnObjectUpdate( ( { object, frameId } ) => {
 
 		const skeleton = object.skeleton;
 
 		if ( needsPreviousData ) setupPreviousBoneData( skeleton );
 
-		if ( _skeletonsUpdated.get( skeleton ) !== frameId ) {
-
-			_skeletonsUpdated.set( skeleton, frameId );
-
-			if ( skeleton.previousBoneMatrices !== null ) {
-
-				skeleton.previousBoneMatrices.set( skeleton.boneMatrices );
-
-				if ( skeleton.previousBoneTexture !== null ) {
-
-					skeleton.previousBoneTexture.needsUpdate = true;
-
-				}
-
-			}
-
-			skeleton.update();
-
-		}
+		updateSkeleton( skeleton, frameId );
 
 	} );
 
@@ -26220,25 +26321,7 @@ const computeSkinning = /*@__PURE__*/ Fn( ( [ skinnedMesh, toPosition = null ], 
 
 	OnObjectUpdate( ( { frameId } ) => {
 
-		if ( _skeletonsUpdated.get( skeleton ) !== frameId ) {
-
-			_skeletonsUpdated.set( skeleton, frameId );
-
-			if ( skeleton.previousBoneMatrices !== null ) {
-
-				skeleton.previousBoneMatrices.set( skeleton.boneMatrices );
-
-				if ( skeleton.previousBoneTexture !== null ) {
-
-					skeleton.previousBoneTexture.needsUpdate = true;
-
-				}
-
-			}
-
-			skeleton.update();
-
-		}
+		updateSkeleton( skeleton, frameId );
 
 	} );
 
@@ -27260,6 +27343,634 @@ const clippingAlpha = () => new ClippingNode( ClippingNode.ALPHA_TO_COVERAGE );
  */
 const hardwareClipping = () => new ClippingNode( ClippingNode.HARDWARE );
 
+const _inverse = /*@__PURE__*/ new Matrix4();
+
+let _version = 0;
+let _noMatrices = null;
+
+/**
+ * Returns a number that changes whenever a shadow map that is not drawn every frame is drawn.
+ * It is `0` as long as there is no such shadow map.
+ *
+ * @private
+ * @return {number} The version.
+ */
+function getShadowMotionVersion() {
+
+	return _version;
+
+}
+
+/**
+ * Returns `true` if the given object has moved since one of the shadow maps was drawn.
+ *
+ * @private
+ * @param {Object3D} object - The 3D object.
+ * @return {boolean} Whether the object has moved or not.
+ */
+function hasShadowMotion( object ) {
+
+	const records = object._shadowRecords;
+
+	if ( records !== null ) {
+
+		for ( let i = 0; i < records.length; i ++ ) {
+
+			const record = records[ i ];
+
+			if ( record.version !== record.motion.version ) continue;
+			if ( record.matrixWorld.equals( object.matrixWorld ) === false ) return true;
+			if ( record.source !== null && record.sourceVersion !== record.source.version ) return true;
+
+		}
+
+	}
+
+	return false;
+
+}
+
+/**
+ * Computes the matrix that moves a point in world space from where the given object is to where it was. It is
+ * exactly the identity matrix if the object has not moved, or if it is or was scaled to nothing, because then
+ * it has no place to go back to.
+ *
+ * @private
+ * @param {?Object} record - A record of the object.
+ * @param {Object3D} object - The 3D object.
+ * @param {Matrix4} target - The matrix the result is written to.
+ * @return {Matrix4} The matrix.
+ */
+function getMotionMatrix( record, object, target ) {
+
+	if ( record === null || record.isFlat === true || record.matrixWorld.equals( object.matrixWorld ) ) return target.identity();
+
+	_inverse.copy( object.matrixWorld ).invert();
+
+	return _inverse.elements[ 15 ] !== 0 ? target.multiplyMatrices( record.matrixWorld, _inverse ) : target.identity();
+
+}
+
+/**
+ * Returns the attribute or texture that holds the matrices of the instances or bones of the given object.
+ *
+ * @param {Object3D} object - The 3D object.
+ * @return {?(InstancedBufferAttribute|DataTexture)} The attribute or texture, `null` if the object moves as a whole.
+ */
+function getSource( object ) {
+
+	if ( object.isSkinnedMesh === true ) return object.skeleton.boneTexture;
+	if ( object.isBatchedMesh === true ) return object._matricesTexture;
+
+	// the CPU does not know the matrices of storage buffers
+
+	if ( object.isInstancedMesh === true && object.instanceMatrix.isStorageInstancedBufferAttribute !== true ) return object.instanceMatrix;
+
+	return null;
+
+}
+
+/**
+ * Creates the node that reads a matrix from the given texture.
+ *
+ * @param {TextureNode} matrices - The texture node.
+ * @param {Node<int>} index - The index of the matrix.
+ * @return {Node<mat4>} The matrix node.
+ */
+function getMatrixNode( matrices, index ) {
+
+	const size = int( textureSize( matrices, 0 ).x ).toConst();
+	const j = int( index ).mul( 4 ).toConst();
+	const x = j.mod( size ).toConst();
+	const y = j.div( size ).toConst();
+
+	return mat4(
+		textureLoad( matrices, ivec2( x, y ) ),
+		textureLoad( matrices, ivec2( x.add( 1 ), y ) ),
+		textureLoad( matrices, ivec2( x.add( 2 ), y ) ),
+		textureLoad( matrices, ivec2( x.add( 3 ), y ) )
+	);
+
+}
+
+/**
+ * Remembers where the objects of a scene were when a shadow map was drawn. An object that moves
+ * while the shadow map stays the same looks it up at that place, so it keeps its shade instead
+ * of moving through its own old shadow. Objects that are not in the shadow map have no old shadow,
+ * so they look it up where they are.
+ *
+ * Only used by shadows with {@link LightShadow#autoUpdate} set to `false`.
+ *
+ * @private
+ */
+class ShadowMotion {
+
+	/**
+	 * Constructs a new shadow motion.
+	 */
+	constructor() {
+
+		/**
+		 * Changes whenever the shadow map is drawn. Records with another version are outdated.
+		 *
+		 * @type {number}
+		 */
+		this.version = 0;
+
+		/**
+		 * The frame in which the shadow map was drawn.
+		 *
+		 * @type {number}
+		 */
+		this.frameId = -1;
+
+		/**
+		 * Whether the shadow motion was disposed or not.
+		 *
+		 * @type {boolean}
+		 */
+		this.disposed = false;
+
+		/**
+		 * The layers of the objects in the shadow map.
+		 *
+		 * @type {Layers}
+		 */
+		this.layers = new Layers();
+
+		/**
+		 * Whether objects that only receive shadows are in the shadow map as well.
+		 *
+		 * @type {boolean}
+		 */
+		this.isVSM = false;
+
+		/**
+		 * The textures with the remembered matrices of instances and bones.
+		 *
+		 * @type {Set<DataTexture>}
+		 */
+		this.textures = new Set();
+
+		/**
+		 * Moves a point in world space from where the object is to where it was. It is exactly the
+		 * identity matrix if the object has not moved.
+		 *
+		 * @type {UniformNode<mat4>}
+		 */
+		this.matrixNode = uniform( new Matrix4() ).onObjectUpdate( ( { object }, self ) => {
+
+			getMotionMatrix( this._getRecord( object ), object, self.value );
+
+		} );
+
+		/**
+		 * The index of the first matrix of this shadow in the {@link ShadowMotionTable}.
+		 *
+		 * @type {UniformNode<int>}
+		 */
+		this.firstMatrixNode = uniform( -1, 'int' ).setGroup( renderGroup ).onRenderUpdate( ( { renderer } ) => {
+
+			const objectTable = renderer._objectTables[ renderer._callDepth ];
+
+			return objectTable !== undefined && objectTable.enabled === true ? objectTable.motions.getFirstMatrix( this ) : -1;
+
+		} );
+
+	}
+
+	/**
+	 * Remembers the objects in the shadow map. Must be called right before it is drawn.
+	 *
+	 * @param {NodeFrame} frame - The current node frame.
+	 * @param {LightShadow} shadow - The light shadow.
+	 */
+	capture( frame, shadow ) {
+
+		const { mask } = shadow.camera.layers;
+
+		this.invalidate();
+		this.frameId = frame.frameId;
+		this.layers.mask = ( mask & 0xFFFFFFFE ) === 0 ? frame.camera.layers.mask : mask;
+		this.isVSM = frame.renderer.shadowMap.type === VSMShadowMap;
+
+		this._captureObject( frame.scene, frame.frameId );
+
+	}
+
+	/**
+	 * Forgets where the objects were.
+	 */
+	invalidate() {
+
+		this.version ++;
+		_version ++;
+
+	}
+
+	/**
+	 * Returns the world matrix the given object had when the shadow map was drawn.
+	 *
+	 * @param {Object3D} object - The 3D object.
+	 * @return {Matrix4} The world matrix. The current one if the object is not in the shadow map or was
+	 * scaled to nothing.
+	 */
+	getMatrixWorld( object ) {
+
+		const record = this._getRecord( object );
+
+		return record !== null && record.isFlat === false ? record.matrixWorld : object.matrixWorld;
+
+	}
+
+	/**
+	 * Returns the node that moves a point in world space from where the object is to where it was. Objects that
+	 * share a draw call have their matrices in a texture.
+	 *
+	 * @param {NodeBuilder} builder - The current node builder.
+	 * @return {Node<mat4>} The node.
+	 */
+	getMatrixNode( builder ) {
+
+		return builder.useObjectTable === true ? objectTableMotionMatrix( this.firstMatrixNode ) : this.matrixNode;
+
+	}
+
+	/**
+	 * Returns `true` if the given object belongs into the shadow map, provided that it is visible.
+	 *
+	 * @param {Object3D} object - The 3D object.
+	 * @return {boolean} Whether the object belongs into the shadow map or not.
+	 */
+	isCaster( object ) {
+
+		return ( object.castShadow === true || ( this.isVSM && object.receiveShadow === true ) ) && object.geometry !== undefined && object.layers.test( this.layers );
+
+	}
+
+	/**
+	 * Creates the node that holds how far a vertex of an instance, or of a skinned mesh, has to be
+	 * moved in world space in addition to {@link ShadowMotion#matrixNode}.
+	 *
+	 * @param {NodeBuilder} builder - The current node builder.
+	 * @return {?Node<vec3>} The offset, `null` if the object moves as a whole.
+	 */
+	getOffsetNode( builder ) {
+
+		const { object, instanceMatrixNode, boneMatricesNode } = builder;
+
+		if ( getSource( object ) === null ) return null;
+
+		// uniforms
+
+		if ( _noMatrices === null ) {
+
+			_noMatrices = new DataTexture( new Float32Array( 16 ), 4, 1, RGBAFormat, FloatType );
+			_noMatrices.needsUpdate = true;
+
+		}
+
+		const matrices = textureLoad( _noMatrices ).onObjectUpdate( ( { object, frameId } ) => {
+
+			const record = this._getMovedRecord( object, frameId );
+
+			return record !== null ? this._getTexture( record ) : _noMatrices;
+
+		} );
+
+		const count = uniform( 0, 'int' ).onObjectUpdate( ( { object, frameId } ) => {
+
+			const record = this._getMovedRecord( object, frameId );
+
+			return record !== null ? record.count : 0;
+
+		} );
+
+		// the vertex without the changes that are the same then and now
+
+		let getOffset, index;
+
+		if ( object.isSkinnedMesh === true && boneMatricesNode !== null ) {
+
+			index = int( 0 );
+
+			const bindMatrixInverse = uniform( new Matrix4() ).onObjectUpdate( ( { object }, self ) => {
+
+				const record = this._getRecord( object );
+
+				self.value.copy( record !== null ? record.bindMatrixInverse : object.bindMatrixInverse );
+
+			} );
+
+			getOffset = () => {
+
+				const skinIndex = attribute( 'skinIndex', 'uvec4' );
+				const skinWeight = attribute( 'skinWeight', 'vec4' );
+				const vertex = reference( 'bindMatrix', 'mat4' ).mul( vec4( positionGeometry, 1 ) ).toVar();
+
+				const then = vec4( 0 ).toVar();
+				const now = vec4( 0 ).toVar();
+
+				for ( const component of [ 'x', 'y', 'z', 'w' ] ) {
+
+					const bone = skinIndex[ component ];
+					const weight = skinWeight[ component ];
+
+					then.addAssign( getMatrixNode( matrices, bone ).mul( weight ).mul( vertex ) );
+					now.addAssign( boneMatricesNode.element( bone ).mul( weight ).mul( vertex ) );
+
+				}
+
+				return bindMatrixInverse.mul( then ).xyz.sub( reference( 'bindMatrixInverse', 'mat4' ).mul( now ).xyz );
+
+			};
+
+		} else if ( instanceMatrixNode !== null ) {
+
+			index = int( object.isBatchedMesh === true ? batchIndirectIndex : instanceIndex );
+
+			getOffset = () => {
+
+				const vertex = vec4( positionGeometry, 1 );
+
+				return getMatrixNode( matrices, index ).mul( vertex ).xyz.sub( instanceMatrixNode.mul( vertex ).xyz );
+
+			};
+
+		} else {
+
+			return null;
+
+		}
+
+		return Fn( () => {
+
+			const offset = vec3( 0 ).toVar();
+
+			If( index.lessThan( count ), () => {
+
+				offset.assign( this.matrixNode.mul( modelWorldMatrix.mul( vec4( getOffset(), 0 ) ) ).xyz );
+
+			} );
+
+			return offset;
+
+		} )().toVarying();
+
+	}
+
+	/**
+	 * Frees the internal resources.
+	 */
+	dispose() {
+
+		this.invalidate();
+		this.disposed = true;
+
+		for ( const texture of this.textures ) texture.dispose();
+
+		this.textures.clear();
+
+	}
+
+	/**
+	 * Remembers the given object and its descendants.
+	 *
+	 * @private
+	 * @param {Object3D} object - The 3D object.
+	 * @param {number} frameId - The ID of the current frame.
+	 */
+	_captureObject( object, frameId ) {
+
+		if ( object.visible === false ) return;
+
+		if ( object.receiveShadow === true && this.isCaster( object ) ) {
+
+			if ( object._shadowRecords === null ) object._shadowRecords = [];
+
+			const records = object._shadowRecords;
+
+			let record = null;
+
+			for ( let i = 0; i < records.length; i ++ ) {
+
+				if ( records[ i ].motion === this ) record = records[ i ];
+
+			}
+
+			if ( record === null ) {
+
+				record = {
+					motion: this,
+					version: 0,
+					matrixWorld: new Matrix4(),
+					isFlat: false,
+					bindMatrixInverse: object.isSkinnedMesh === true ? new Matrix4() : null,
+					source: null,
+					sourceVersion: -1,
+					count: 0,
+					matrices: null,
+					texture: null,
+					textureVersion: -1
+				};
+
+				// drop the records of disposed shadows
+
+				for ( let i = records.length - 1; i >= 0; i -- ) {
+
+					if ( records[ i ].motion.disposed === true ) records.splice( i, 1 );
+
+				}
+
+				records.push( record );
+
+			}
+
+			record.version = this.version;
+			record.matrixWorld.copy( object.matrixWorld );
+			record.isFlat = object.matrixWorld.determinant() === 0;
+
+			if ( object.isSkinnedMesh === true ) {
+
+				// a skinned mesh that casts no shadow was not updated yet
+
+				if ( object.skeleton.boneTexture === null ) object.skeleton.computeBoneTexture();
+
+				updateSkeleton( object.skeleton, frameId );
+
+				record.bindMatrixInverse.copy( object.bindMatrixInverse );
+
+			}
+
+			const source = getSource( object );
+
+			if ( source !== null ) captureMatrices( record, object, source );
+
+		}
+
+		const children = object.children;
+
+		for ( let i = 0, l = children.length; i < l; i ++ ) {
+
+			this._captureObject( children[ i ], frameId );
+
+		}
+
+	}
+
+	/**
+	 * Returns the record of the given object.
+	 *
+	 * @private
+	 * @param {Object3D} object - The 3D object.
+	 * @return {?Object} The record, `null` if the object is not in the shadow map.
+	 */
+	_getRecord( object ) {
+
+		const records = object._shadowRecords;
+
+		if ( records !== null ) {
+
+			for ( let i = 0; i < records.length; i ++ ) {
+
+				const record = records[ i ];
+
+				if ( record.motion === this ) return record.version === this.version ? record : null;
+
+			}
+
+		}
+
+		return null;
+
+	}
+
+	/**
+	 * Returns the record of the given object if its instances or bones might have moved.
+	 *
+	 * @private
+	 * @param {Object3D} object - The 3D object.
+	 * @param {number} frameId - The ID of the current frame.
+	 * @return {?Object} The record, `null` if nothing has moved.
+	 */
+	_getMovedRecord( object, frameId ) {
+
+		const record = this._getRecord( object );
+
+		if ( record === null || record.source === null || record.source !== getSource( object ) ) return null;
+
+		// skeletons are updated every frame, maybe after this check
+
+		const moved = object.isSkinnedMesh === true ? this.frameId !== frameId : record.sourceVersion !== record.source.version;
+
+		return moved ? record : null;
+
+	}
+
+	/**
+	 * Returns the texture with the remembered matrices. It is only created and uploaded if something moves.
+	 *
+	 * @private
+	 * @param {Object} record - The record.
+	 * @return {DataTexture} The texture.
+	 */
+	_getTexture( record ) {
+
+		if ( record.texture === null ) {
+
+			const size = Math.sqrt( record.matrices.length / 4 );
+			const texture = new DataTexture( record.matrices, size, size, RGBAFormat, FloatType );
+
+			record.texture = texture;
+			record.textureVersion = -1;
+
+			this.textures.add( texture );
+
+			// instanced meshes own their matrices, the other sources are textures
+
+			record.source.addEventListener( 'dispose', function onDispose( { target } ) {
+
+				target.removeEventListener( 'dispose', onDispose );
+
+				texture.dispose();
+				record.motion.textures.delete( texture );
+
+				if ( record.texture === texture ) record.texture = null;
+
+			} );
+
+		}
+
+		if ( record.textureVersion !== record.sourceVersion ) {
+
+			record.textureVersion = record.sourceVersion;
+			record.texture.needsUpdate = true;
+
+		}
+
+		return record.texture;
+
+	}
+
+}
+
+/**
+ * Copies the matrices of the instances or bones of the given object.
+ *
+ * @param {Object} record - The record of the object.
+ * @param {Object3D} object - The 3D object.
+ * @param {InstancedBufferAttribute|DataTexture} source - The attribute or texture with the matrices.
+ */
+function captureMatrices( record, object, source ) {
+
+	if ( object.isInstancedMesh === true ) record.count = object.count;
+	else if ( object.isBatchedMesh === true ) record.count = object._instanceInfo.length;
+	else record.count = object.skeleton.bones.length;
+
+	if ( record.source === source && record.sourceVersion === source.version ) return;
+
+	const array = source.isTexture === true ? source.image.data : source.array;
+
+	// a square texture with 4 texels for each matrix
+
+	const size = Math.max( Math.ceil( Math.sqrt( array.length / 4 ) / 4 ) * 4, 4 );
+
+	if ( record.matrices === null || record.matrices.length !== size * size * 4 ) {
+
+		if ( record.texture !== null ) {
+
+			record.texture.dispose();
+			record.motion.textures.delete( record.texture );
+			record.texture = null;
+
+		}
+
+		record.matrices = new Float32Array( size * size * 4 );
+
+	}
+
+	record.matrices.set( array );
+	record.source = source;
+	record.sourceVersion = source.version;
+
+}
+
+/**
+ * The world space normal, turned the way the object was when the shadow map was drawn.
+ *
+ * @private
+ * @type {PropertyNode<vec3>}
+ */
+const shadowNormalWorld = /*@__PURE__*/ property( 'vec3', 'shadowNormalWorld' );
+
+/**
+ * The value of {@link ShadowMotion#getOffsetNode}, for shadow nodes that do not use `shadowPositionWorld`.
+ *
+ * @private
+ * @type {PropertyNode<vec3>}
+ */
+const shadowPositionOffset = /*@__PURE__*/ property( 'vec3', 'shadowPositionOffset' );
+
 /**
  * Copies the properties of a material that are part of its render pipelines. `side` is not one of them,
  * because the renderer changes it while a double-sided material is drawn.
@@ -27598,7 +28309,9 @@ class NodeMaterialObserver {
 				attributesDisposeVersion: renderObject._geometries.attributes.disposeVersion,
 				// the object table of a shared render object holds the values of its objects
 				worldMatrix: renderObject.kind === null ? object.matrixWorld.clone() : null,
-				zLayer: renderObject.kind === null && hasZLayerShift( renderObject ) ? object._effectiveZLayer : null
+				zLayer: renderObject.kind === null && hasZLayerShift( renderObject ) ? object._effectiveZLayer : null,
+				hasMoved: true,
+				shadowMotionVersion: 0
 			};
 
 			if ( object.center ) {
@@ -28178,6 +28891,7 @@ class NodeMaterialObserver {
 		if ( renderObjectData.worldMatrix !== null && renderObjectData.worldMatrix.equals( object.matrixWorld ) !== true ) {
 
 			renderObjectData.worldMatrix.copy( object.matrixWorld );
+			renderObjectData.hasMoved = true;
 
 			isEqual = false;
 
@@ -28304,6 +29018,7 @@ class NodeMaterialObserver {
 				renderObjectData.instanceColor = object.instanceColor;
 				renderObjectData.instanceColorVersion = instanceColorVersion;
 				renderObjectData.morphTextureVersion = morphTextureVersion;
+				renderObjectData.hasMoved = true;
 
 				isEqual = false;
 
@@ -28326,6 +29041,7 @@ class NodeMaterialObserver {
 				renderObjectData.matricesTextureVersion = object._matricesTexture.version;
 				renderObjectData.colorsTextureVersion = colorsTextureVersion;
 				renderObjectData.indirectTextureVersion = object._indirectTexture.version;
+				renderObjectData.hasMoved = true;
 
 				isEqual = false;
 
@@ -28689,6 +29405,25 @@ class NodeMaterialObserver {
 		renderObjectData.sceneVersion = this.sceneVersion;
 		renderObjectData.side = renderObject.material.side;
 		renderObjectData.transparent = renderObject.material.transparent;
+
+		// an object looks up a shadow map at the place where it was when the map was drawn, so a new map changes
+		// the uniforms of an object that has moved, even if it stands still now. a shared refresh might draw the map.
+		// the objects of a shared render object have a table for that, see `ShadowMotionTable`
+
+		if ( renderObject.kind === null && renderObjectData.hasMoved === true ) {
+
+			const shadowMotionVersion = getShadowMotionVersion();
+
+			if ( shadowMotionVersion > 0 && ( refreshType === RenderObjectRefreshType.SHARED || renderObjectData.shadowMotionVersion !== shadowMotionVersion ) ) {
+
+				renderObjectData.shadowMotionVersion = shadowMotionVersion;
+				renderObjectData.hasMoved = hasShadowMotion( renderObject.object );
+
+				refreshType = RenderObjectRefreshType.FULL;
+
+			}
+
+		}
 
 		return refreshType;
 
@@ -37568,6 +38303,15 @@ class ShadowBaseNode extends Node {
 		this._lastUpdate = { frameId: -1, callDepth: 0, sceneId: -1, layersMask: 0 };
 
 		/**
+		 * Remembers where the objects were when the shadow map was drawn. Only exists if the
+		 * shadow map is not drawn every frame, see {@link LightShadow#autoUpdate}.
+		 *
+		 * @type {?ShadowMotion}
+		 * @default null
+		 */
+		this.motion = null;
+
+		/**
 		 * Overwritten since shadows are updated by default per render.
 		 *
 		 * @type {string}
@@ -37633,11 +38377,65 @@ class ShadowBaseNode extends Node {
 	 *
 	 * @param {NodeBuilder} object - A configuration object that must at least hold a material reference.
 	 */
-	setupShadowPosition( { context, material } ) {
+	setupShadowPosition( builder ) {
+
+		const { context, material } = builder;
 
 		// Use assign inside an Fn()
 
-		shadowPositionWorld.assign( material.receivedShadowPositionNode || context.shadowPositionWorld || positionWorld );
+		let position = material.receivedShadowPositionNode || context.shadowPositionWorld || positionWorld;
+
+		const motion = this.getMotion();
+
+		if ( motion !== null ) {
+
+			let normal = normalWorld;
+
+			// the samples of a volume do not move with an object
+
+			if ( material.receivedShadowPositionNode || ! context.shadowPositionWorld ) {
+
+				const matrix = motion.getMatrixNode( builder ).toVar();
+				const offset = motion.getOffsetNode( builder );
+
+				position = matrix.mul( vec4( position, 1 ) ).xyz;
+				normal = matrix.mul( vec4( normal, 0 ) ).xyz.normalize();
+
+				if ( offset !== null ) position = position.add( offset );
+
+				if ( builder.renderer.highPrecision ) shadowPositionOffset.assign( offset !== null ? offset : vec3( 0 ) );
+
+			}
+
+			shadowNormalWorld.assign( normal );
+
+		}
+
+		shadowPositionWorld.assign( position );
+
+	}
+
+	/**
+	 * Returns the object that remembers where the objects were when the shadow map was drawn.
+	 *
+	 * @return {?ShadowMotion} The shadow motion, `null` if the shadow map has always been drawn every frame.
+	 */
+	getMotion() {
+
+		if ( this.motion === null && this.shadow.autoUpdate === false ) this.motion = new ShadowMotion();
+
+		return this.motion;
+
+	}
+
+	/**
+	 * Returns the normal for {@link LightShadow#normalBias}, turned the way the object was when the shadow map was drawn.
+	 *
+	 * @return {Node<vec3>} The normal in world space.
+	 */
+	getShadowNormal() {
+
+		return this.getMotion() !== null ? shadowNormalWorld : normalWorld;
 
 	}
 
@@ -37687,7 +38485,11 @@ class ShadowBaseNode extends Node {
 
 		if ( frame.renderer._precompilationState !== null ) return false;
 
-		const { shadow } = this;
+		const { shadow, motion } = this;
+
+		// the materials were built for a shadow map that is drawn every frame
+
+		if ( shadow.autoUpdate === false && motion === null ) this.needsUpdate = true;
 
 		let needsUpdate = shadow.needsUpdate || shadow.autoUpdate;
 
@@ -37708,11 +38510,36 @@ class ShadowBaseNode extends Node {
 			lastUpdate.sceneId = frame.scene.id;
 			lastUpdate.layersMask = frame.camera.layers.mask;
 
+			// first, since drawing the shadow map changes the scene and camera of the frame
+
+			if ( motion !== null ) {
+
+				if ( shadow.autoUpdate === true ) motion.invalidate();
+				else motion.capture( frame, shadow );
+
+			}
+
 			this.updateShadow( frame );
 
 			shadow.needsUpdate = false;
 
 		}
+
+	}
+
+	/**
+	 * Frees the internal resources of this shadow node.
+	 */
+	dispose() {
+
+		if ( this.motion !== null ) {
+
+			this.motion.dispose();
+			this.motion = null;
+
+		}
+
+		super.dispose();
 
 	}
 
@@ -38108,6 +38935,15 @@ class ShadowNode extends ShadowBaseNode {
 		this._currentFilterNode = null;
 
 		/**
+		 * The shadow motion the output node of this shadow node was set up with.
+		 *
+		 * @type {?ShadowMotion}
+		 * @private
+		 * @default null
+		 */
+		this._currentMotion = null;
+
+		/**
 		 * This flag can be used for type testing.
 		 *
 		 * @type {boolean}
@@ -38345,8 +39181,9 @@ class ShadowNode extends ShadowBaseNode {
 		const shadowIntensity = reference( 'intensity', 'float', shadow ).setGroup( renderGroup );
 		const normalBias = reference( 'normalBias', 'float', shadow ).setGroup( renderGroup );
 
+		const motion = this.getMotion();
 		const shadowMatrix = lightShadowMatrix( light );
-		const shadowNormalBias = normalWorld.mul( normalBias );
+		const shadowNormalBias = this.getShadowNormal().mul( normalBias );
 
 		let shadowPosition;
 
@@ -38358,11 +39195,13 @@ class ShadowNode extends ShadowBaseNode {
 
 			const highpShadowModelMatrix = uniform( 'mat4' ).onObjectUpdate( ( { object }, self ) => {
 
-				return self.value.multiplyMatrices( shadowMatrix.value, object.matrixWorld );
+				return self.value.multiplyMatrices( shadowMatrix.value, motion !== null ? motion.getMatrixWorld( object ) : object.matrixWorld );
 
 			} );
 
-			shadowPosition = highpShadowModelMatrix.mul( positionLocal ).add( shadowMatrix.mul( vec4( shadowNormalBias, 0 ) ) );
+			const offset = motion !== null ? shadowNormalBias.add( shadowPositionOffset ) : shadowNormalBias;
+
+			shadowPosition = highpShadowModelMatrix.mul( positionLocal ).add( shadowMatrix.mul( vec4( offset, 0 ) ) );
 
 		}
 
@@ -38488,8 +39327,9 @@ class ShadowNode extends ShadowBaseNode {
 			const currentShadowType = builder.renderer.shadowMap.type;
 			const currentTransmitted = builder.renderer.shadowMap.transmitted;
 			const currentFilterNode = this.shadow.filterNode;
+			const currentMotion = this.getMotion();
 
-			if ( this._currentShadowType !== currentShadowType || this._currentTransmitted !== currentTransmitted || this._currentFilterNode !== currentFilterNode ) {
+			if ( this._currentShadowType !== currentShadowType || this._currentTransmitted !== currentTransmitted || this._currentFilterNode !== currentFilterNode || this._currentMotion !== currentMotion ) {
 
 				this._reset();
 				this._node = null;
@@ -38506,6 +39346,7 @@ class ShadowNode extends ShadowBaseNode {
 				this._currentShadowType = currentShadowType;
 				this._currentTransmitted = currentTransmitted;
 				this._currentFilterNode = currentFilterNode;
+				this._currentMotion = currentMotion;
 
 			}
 
@@ -43094,4 +43935,4 @@ var Three_Nodes = /*#__PURE__*/Object.freeze({
 	xor: xor
 });
 
-export { AONode, AnalyticLightNode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BRDF_EON, BRDF_GGX, BRDF_Lambert, BRDF_Sheen, BarrierNode, BasicPointShadowFilter, BasicShadowFilter, BitcastNode, BitcountNode, BlendMode, Break, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ChainMap, ClippingNode, CodeNode, Color4, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, Const, ConstNode, ContextNode, Continue, ConvertNode, CubeTextureNode, DFGLUT, D_GGX, D_GGX_Anisotropic, DebugNode, DeferredNode, Discard, EON_DirectionalAlbedo, EPSILON, EnvironmentBRDF, EnvironmentBRDF_MultiScattering, EventNode, ExpressionNode, F_Schlick, FlipNode, Fn, FrontFacingNode, FunctionCallNode, FunctionNode, FunctionOverloadingNode, HALF_PI, INFINITY, If, IndexNode, InputNode, InspectorBase, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LTC_Evaluate, LTC_Evaluate_Volume, LTC_Uv, LightingContextNode, LightingNode, LightsNode, Loop, LoopNode, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, Node, NodeAccess, NodeError, NodeMaterial, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUpdateType, NodeUtils, NormalMapNode, OBJECTS_PER_LINE, Object3DNode, ObjectTableNode, OnAfterObjectUpdate, OnAfterRenderPipeline, OnBeforeFrameUpdate, OnBeforeMaterialUpdate, OnBeforeObjectUpdate, OnBeforeRenderPipeline, OnFrameUpdate, OnMaterialUpdate, OnObjectUpdate, OperatorNode, OutputStructNode, OverrideContextNode, PCFShadowFilter, PI, PI2, PMREMNode, PackFloatNode, Packed4x8IntegerNode, ParameterNode, PassNode, PointLightNode, PointShadowFilter, PointShadowNode, PointUVNode, PropertyNode, QuadMesh, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, Return, RotateNode, SampleNode, Schlick_to_F0, SetNode, ShaderNode, ShadowBaseNode, ShadowNode, SplitNode, Stack, StackNode, StackTrace, StorageBufferAttribute, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Switch, TBNViewMatrix, TEXELS_PER_OBJECT, TWO_PI, Texture3DNode, TextureNode, TextureSizeNode, Three_Nodes, ToneMappingNode, ToonOutlinePassNode, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VSMShadowFilter, V_GGX_SmithCorrelated, V_GGX_SmithCorrelated_Anisotropic, Var, VarNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, abs, acesFilmicToneMapping, acos, acosh, add, addMethodChaining, addNodeElement, agxToneMapping, all, alphaT, ambientOcclusion, and, anisotropy, anisotropyB, anisotropyT, any, array, asin, asinh, assign, atan, atanh, atomicAdd, atomicAnd, atomicCompareExchangeWeak, atomicExchange, atomicFunc, atomicLoad, atomicMax, atomicMin, atomicOr, atomicStore, atomicSub, atomicXor, attenuationColor, attenuationDistance, attribute, attributeArray, backgroundBlurriness, backgroundIntensity, backgroundRotation, batch, batchColor, batchIndirectIndex, bentNormalView, billboarding, bitAnd, bitNot, bitOr, bitXor, bitangentGeometry, bitangentLocal, bitangentView, bitangentViewFrame, bitangentWorld, bitcast, blendBurn, blendColor, blendDodge, blendOverlay, blendScreen, bool, buffer, bufferAttribute, builtin, builtinAOContext, builtinIndirectDiffuseContext, builtinIndirectSpecularContext, builtinShadowContext, bumpMap, bvec2, bvec3, bvec4, bypass, cache, call, cameraFar, cameraIndex, cameraNear, cameraNormalMatrix, cameraPosition, cameraProjectionMatrix, cameraProjectionMatrixInverse, cameraViewMatrix, cameraViewport, cameraWorldMatrix, cbrt, cdl, ceil, checker, cineonToneMapping, clamp, clearcoat, clearcoatNormalView, clearcoatRoughness, clipSpace, clipping, clippingAlpha, code, color, colorSpaceToWorking, colorToDirection, compute, computeKernel, computeSkinning, context, convert, convertColorSpace, convertToTexture, cos, cosh, countLeadingZeros, countOneBits, countTrailingZeros, cross, cubeTexture, cubeTextureBase, dFdx, dFdy, dashSize, debug, decrement, decrementBefore, defaultBuildStages, defaultShaderStages, defined, degrees, deltaTime, densityFogFactor, depth, depthPass, depthToViewZ, determinant, difference, diffuseColor, diffuseContribution, diffuseRoughness, directPointLight, directionToColor, directionToFaceDirection, dispersion, distance, dither, div, dot, dot4I8Packed, dot4U8Packed, drawIndex, dynamicBufferAttribute, element, emissive, equal, equirectDirection, equirectUV, exp, exp2, exponentialHeightFogFactor, expression, faceDirection, faceForward, faceforward, float, floatBitsToInt, floatBitsToUint, floor, fog, fract, frameGroup, frameId, frontFacing, fwidth, gain, gapSize, getConstNodeType, getCurrentStack, getDistanceAttenuation, getGeometryRoughness, getNormalFromDepth, getParallaxCorrectNormal, getRoughness, getScreenPosition, getScreenPositionAndDepth, getScreenPositionFromClip, getShIrradianceAt, getTextureType, getTypeFromLength, getViewPosition, getZLayerShift, ggxConvolution, ggxIntegration, globalId, glsl, glslFn, grayscale, greaterThan, greaterThanEqual, hardwareClipping, hasNodeProperty, hasZLayerShift, hash, hashArray, hashString, highpModelNormalViewMatrix, highpModelViewMatrix, hue, increment, incrementBefore, inspect, instance, instanceColor, instanceIndex, instancedArray, instancedBufferAttribute, instancedDynamicBufferAttribute, instancedMesh, int, intBitsToFloat, interleavedGradientNoise, inverse, inverseSqrt, inversesqrt, invocationLocalIndex, invocationSubgroupIndex, ior, iridescence, iridescenceIOR, iridescenceThickness, isArrayAsParameter, isBackgroundDepth, isDepthInFront, isolate, ivec2, ivec3, ivec4, js, length, lengthSq, lessThan, lessThanEqual, lightPosition, lightProjectionUV, lightShadowMatrix, lightTargetDirection, lightTargetPosition, lightViewPosition, lightingContext, lights, linearDepth, linearToneMapping, localId, lodDither, lodTransition, lodTransitionState, log, log2, logarithmicDepthToViewZ, luminance, mat2, mat3, mat4, matcapUV, materialAO, materialAlphaTest, materialAnisotropy, materialAnisotropyVector, materialAttenuationColor, materialAttenuationDistance, materialClearcoat, materialClearcoatNormal, materialClearcoatRoughness, materialColor, materialDiffuseRoughness, materialDispersion, materialEmissive, materialEnvIntensity, materialEnvRotation, materialIOR, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialLightMap, materialLineDashOffset, materialLineDashSize, materialLineGapSize, materialLineScale, materialLineWidth, materialMetalness, materialNormal, materialOpacity, materialPointSize, materialReference, materialReflectivity, materialRefractionRatio, materialRetroreflectivity, materialRotation, materialRoughness, materialSheen, materialSheenRoughness, materialShininess, materialSpecular, materialSpecularColor, materialSpecularIntensity, materialSpecularStrength, materialThickness, materialTransmission, max, maxMipLevel, mediumpModelViewMatrix, mergeContext, metalness, min, mix, mixElement, mod, modelDirection, modelNormalMatrix, modelPosition, modelRadius, modelScale, modelViewMatrix, modelViewPosition, modelViewProjection, modelWorldMatrix, modelWorldMatrixInverse, morphColor, morphReference, mrt, mul, mx_aastep, mx_add, mx_atan2, mx_cell_noise_float, mx_cell_noise_vec3, mx_contrast, mx_divide, mx_fractal_noise_float, mx_fractal_noise_float_2d, mx_fractal_noise_vec2, mx_fractal_noise_vec3, mx_fractal_noise_vec4, mx_frame, mx_heighttonormal, mx_hsvtorgb, mx_ifequal, mx_ifgreater, mx_ifgreatereq, mx_invert, mx_modulo, mx_multiply, mx_noise_float, mx_noise_vec3, mx_noise_vec4, mx_place2d, mx_power, mx_ramp4, mx_ramplr, mx_ramptb, mx_rgbtohsv, mx_rotate2d, mx_rotate3d, mx_safepower, mx_separate, mx_smoothstep, mx_splitlr, mx_splittb, mx_srgb_texture_to_lin_rec709, mx_subtract, mx_timer, mx_transform_uv, mx_unifiednoise2d, mx_unifiednoise3d, mx_worley_noise_float, mx_worley_noise_float_2d, mx_worley_noise_float_3d, mx_worley_noise_vec2, mx_worley_noise_vec3, mx_worley_noise_vec3_style, negate, negateOnBackSide, neutralToneMapping, nodeArray, nodeImmutable, nodeObject, nodeObjectAssignable, nodeObjects, nodeProxy, nodeProxyAssignable, nodeProxyConstructor, normalFlat, normalGeometry, normalLocal, normalMap, normalView, normalViewGeometry, normalWorld, normalWorldGeometry, normalize, not, notEqual, numWorkgroups, objectDirection, objectGroup, objectIndex, objectPosition, objectRadius, objectScale, objectViewPosition, objectWorldMatrix, oneMinus, or, orthographicDepthToViewZ, orthonormalBasis, oscSawtooth, oscSine, oscSquare, oscTriangle, output, outputStruct, overloadingFn, overrideNode, overrideNodes, pack4xI8, pack4xI8Clamp, pack4xU8, pack4xU8Clamp, packHalf2x16, packNormalToOctahedral, packNormalToRGB, packSnorm2x16, packSnorm4x8, packUnorm2x16, packUnorm4x8, parabola, parallaxDirection, parallaxUV, parameter, pass, passTexture, pcurve, perspectiveDepthToViewZ, pmremTexture, pointShadow, pointUV, pointWidth, positionGeometry, positionLocal, positionPrevious, positionView, positionViewDirection, positionWorld, positionWorldDirection, posterize, pow, pow2, pow3, pow4, premultiplyAlpha, projectionDepth, property, quadBroadcast, quadSwapDiagonal, quadSwapX, quadSwapY, radians, rand, range, rangeFogFactor, reciprocal, reference, reference$1, referenceAttribute, referenceBuffer, reflect, reflectVector, reflectView, reflector, refract, refractVector, refractView, reinhardToneMapping, remap, remapClamp, renderGroup, renderOutput, rendererReference, replaceDefaultUV, retroreflectivity, rotate, rotateUV, roughness, round, rtt, sRGBTransferEOTF, sRGBTransferOETF, safeHalfFloat, sample, sampler, samplerComparison, saturate, saturation, screenCoordinate, screenDPR, screenSize, screenUV, select, setCurrentStack, setName, shaderStages, shadow, shadowPositionWorld, shapeCircle, sharedUniformGroup, sheen, sheenRoughness, shiftLeft, shiftRight, shininess, sign, sin, sinc, sinh, skinning, smoothstep, smoothstepElement, specularColor, specularColorBlended, specularF90, sphericalGaussianBlur, spherizeUV, split, spritesheetUV, sqrt, stack, step, stepElement, storage, storageBarrier, storageStruct, storageTexture, storageTexture3D, struct, sub, subBuild, subgroupAdd, subgroupAll, subgroupAnd, subgroupAny, subgroupBallot, subgroupBroadcast, subgroupBroadcastFirst, subgroupElect, subgroupExclusiveAdd, subgroupExclusiveMul, subgroupInclusiveAdd, subgroupInclusiveMul, subgroupIndex, subgroupMax, subgroupMin, subgroupMul, subgroupOr, subgroupShuffle, subgroupShuffleDown, subgroupShuffleUp, subgroupShuffleXor, subgroupSize, subgroupXor, tan, tangentGeometry, tangentLocal, tangentView, tangentViewFrame, tangentWorld, tanh, texture, texture3D, texture3DLevel, texture3DLoad, textureBarrier, textureBicubic, textureBicubicLevel, textureLevel, textureLoad, textureMatrix, textureSize, textureStore, thickness, time, toneMapping, toneMappingExposure, toonOutlinePass, transformDirection, transformNormal, transformNormalByInverseViewMatrix, transformNormalByViewMatrix, transformNormalToView, transmission, transpose, triNoise3D, triplanarTexture, triplanarTextures, trunc, uint, uintBitsToFloat, uniform, uniformArray, uniformCubeTexture, uniformFlow, uniformGroup, uniformTexture, unpack4xI8, unpack4xU8, unpackHalf2x16, unpackNormal, unpackOctahedralToNormal, unpackRGBToNormal, unpackSnorm2x16, unpackSnorm4x8, unpackUnorm2x16, unpackUnorm4x8, unpremultiplyAlpha, updatePipelineState, userData, uv$1 as uv, uvec2, uvec3, uvec4, varying, varyingProperty, vec2, vec3, vec4, vectorComponents, velocity, velocityViewZ, vertexColor, vertexIndex, vertexStage, vibrance, viewDepth, viewZToLogarithmicDepth, viewZToOrthographicDepth, viewZToPerspectiveDepth, viewZToReversedOrthographicDepth, viewZToReversedPerspectiveDepth, viewport, viewportCoordinate, viewportDepthTexture, viewportLinearDepth, viewportMipTexture, viewportOpaqueMipTexture, viewportSafeUV, viewportSharedTexture, viewportSize, viewportTexture, viewportUV, vogelDiskSample, wgsl, wgslFn, workgroupArray, workgroupBarrier, workgroupId, workingLuminanceCoefficients, workingToColorSpace, xor };
+export { AONode, AnalyticLightNode, ArrayElementNode, ArrayNode, AssignNode, AtomicFunctionNode, AttributeNode, BRDF_EON, BRDF_GGX, BRDF_Lambert, BRDF_Sheen, BarrierNode, BasicPointShadowFilter, BasicShadowFilter, BitcastNode, BitcountNode, BlendMode, Break, BufferAttributeNode, BufferNode, BuiltinNode, BumpMapNode, BypassNode, ChainMap, ClippingNode, CodeNode, Color4, ColorSpaceNode, ComputeBuiltinNode, ComputeNode, ConditionalNode, Const, ConstNode, ContextNode, Continue, ConvertNode, CubeTextureNode, DFGLUT, D_GGX, D_GGX_Anisotropic, DebugNode, DeferredNode, Discard, EON_DirectionalAlbedo, EPSILON, EnvironmentBRDF, EnvironmentBRDF_MultiScattering, EventNode, ExpressionNode, F_Schlick, FlipNode, Fn, FrontFacingNode, FunctionCallNode, FunctionNode, FunctionOverloadingNode, HALF_PI, INFINITY, If, IndexNode, InputNode, InspectorBase, InspectorNode, IrradianceNode, IsolateNode, JoinNode, LTC_Evaluate, LTC_Evaluate_Volume, LTC_Uv, LightingContextNode, LightingNode, LightsNode, Loop, LoopNode, MATRICES_PER_LINE, MRTNode, MaterialNode, MaterialReferenceNode, MathNode, MaxMipLevelNode, MemberNode, ModelNode, MotionTableNode, Node, NodeAccess, NodeError, NodeMaterial, NodeMaterialObserver, NodeShaderStage, NodeType, NodeUpdateType, NodeUtils, NormalMapNode, OBJECTS_PER_LINE, Object3DNode, ObjectTableNode, OnAfterObjectUpdate, OnAfterRenderPipeline, OnBeforeFrameUpdate, OnBeforeMaterialUpdate, OnBeforeObjectUpdate, OnBeforeRenderPipeline, OnFrameUpdate, OnMaterialUpdate, OnObjectUpdate, OperatorNode, OutputStructNode, OverrideContextNode, PCFShadowFilter, PI, PI2, PMREMNode, PackFloatNode, Packed4x8IntegerNode, ParameterNode, PassNode, PointLightNode, PointShadowFilter, PointShadowNode, PointUVNode, PropertyNode, QuadMesh, RTTNode, RangeNode, ReferenceAttributeNode, ReferenceBaseNode, ReferenceNode, ReflectorNode, RenderOutputNode, RendererReferenceNode, RendererUtils, Return, RotateNode, SampleNode, Schlick_to_F0, SetNode, ShaderNode, ShadowBaseNode, ShadowNode, SplitNode, Stack, StackNode, StackTrace, StorageBufferAttribute, StorageBufferNode, StorageInstancedBufferAttribute, StorageStructNode, StorageTexture3DNode, StorageTextureNode, StructNode, StructTypeNode, SubBuildNode, SubgroupFunctionNode, Switch, TBNViewMatrix, TEXELS_PER_OBJECT, TWO_PI, Texture3DNode, TextureNode, TextureSizeNode, Three_Nodes, ToneMappingNode, ToonOutlinePassNode, UniformArrayNode, UniformGroupNode, UniformNode, UnpackFloatNode, UserDataNode, VSMShadowFilter, V_GGX_SmithCorrelated, V_GGX_SmithCorrelated_Anisotropic, Var, VarNode, VaryingNode, VelocityNode, VertexColorNode, ViewportDepthNode, ViewportDepthTextureNode, ViewportSharedTextureNode, ViewportTextureNode, WorkgroupInfoNode, abs, acesFilmicToneMapping, acos, acosh, add, addMethodChaining, addNodeElement, agxToneMapping, all, alphaT, ambientOcclusion, and, anisotropy, anisotropyB, anisotropyT, any, array, asin, asinh, assign, atan, atanh, atomicAdd, atomicAnd, atomicCompareExchangeWeak, atomicExchange, atomicFunc, atomicLoad, atomicMax, atomicMin, atomicOr, atomicStore, atomicSub, atomicXor, attenuationColor, attenuationDistance, attribute, attributeArray, backgroundBlurriness, backgroundIntensity, backgroundRotation, batch, batchColor, batchIndirectIndex, bentNormalView, billboarding, bitAnd, bitNot, bitOr, bitXor, bitangentGeometry, bitangentLocal, bitangentView, bitangentViewFrame, bitangentWorld, bitcast, blendBurn, blendColor, blendDodge, blendOverlay, blendScreen, bool, buffer, bufferAttribute, builtin, builtinAOContext, builtinIndirectDiffuseContext, builtinIndirectSpecularContext, builtinShadowContext, bumpMap, bvec2, bvec3, bvec4, bypass, cache, call, cameraFar, cameraIndex, cameraNear, cameraNormalMatrix, cameraPosition, cameraProjectionMatrix, cameraProjectionMatrixInverse, cameraViewMatrix, cameraViewport, cameraWorldMatrix, cbrt, cdl, ceil, checker, cineonToneMapping, clamp, clearcoat, clearcoatNormalView, clearcoatRoughness, clipSpace, clipping, clippingAlpha, code, color, colorSpaceToWorking, colorToDirection, compute, computeKernel, computeSkinning, context, convert, convertColorSpace, convertToTexture, cos, cosh, countLeadingZeros, countOneBits, countTrailingZeros, cross, cubeTexture, cubeTextureBase, dFdx, dFdy, dashSize, debug, decrement, decrementBefore, defaultBuildStages, defaultShaderStages, defined, degrees, deltaTime, densityFogFactor, depth, depthPass, depthToViewZ, determinant, difference, diffuseColor, diffuseContribution, diffuseRoughness, directPointLight, directionToColor, directionToFaceDirection, dispersion, distance, dither, div, dot, dot4I8Packed, dot4U8Packed, drawIndex, dynamicBufferAttribute, element, emissive, equal, equirectDirection, equirectUV, exp, exp2, exponentialHeightFogFactor, expression, faceDirection, faceForward, faceforward, float, floatBitsToInt, floatBitsToUint, floor, fog, fract, frameGroup, frameId, frontFacing, fwidth, gain, gapSize, getConstNodeType, getCurrentStack, getDistanceAttenuation, getGeometryRoughness, getMotionMatrix, getNormalFromDepth, getParallaxCorrectNormal, getRoughness, getScreenPosition, getScreenPositionAndDepth, getScreenPositionFromClip, getShIrradianceAt, getShadowMotionVersion, getTextureType, getTypeFromLength, getViewPosition, getZLayerShift, ggxConvolution, ggxIntegration, globalId, glsl, glslFn, grayscale, greaterThan, greaterThanEqual, hardwareClipping, hasNodeProperty, hasZLayerShift, hash, hashArray, hashString, highpModelNormalViewMatrix, highpModelViewMatrix, hue, increment, incrementBefore, inspect, instance, instanceColor, instanceIndex, instancedArray, instancedBufferAttribute, instancedDynamicBufferAttribute, instancedMesh, int, intBitsToFloat, interleavedGradientNoise, inverse, inverseSqrt, inversesqrt, invocationLocalIndex, invocationSubgroupIndex, ior, iridescence, iridescenceIOR, iridescenceThickness, isArrayAsParameter, isBackgroundDepth, isDepthInFront, isolate, ivec2, ivec3, ivec4, js, length, lengthSq, lessThan, lessThanEqual, lightPosition, lightProjectionUV, lightShadowMatrix, lightTargetDirection, lightTargetPosition, lightViewPosition, lightingContext, lights, linearDepth, linearToneMapping, localId, lodDither, lodTransition, lodTransitionState, log, log2, logarithmicDepthToViewZ, luminance, mat2, mat3, mat4, matcapUV, materialAO, materialAlphaTest, materialAnisotropy, materialAnisotropyVector, materialAttenuationColor, materialAttenuationDistance, materialClearcoat, materialClearcoatNormal, materialClearcoatRoughness, materialColor, materialDiffuseRoughness, materialDispersion, materialEmissive, materialEnvIntensity, materialEnvRotation, materialIOR, materialIridescence, materialIridescenceIOR, materialIridescenceThickness, materialLightMap, materialLineDashOffset, materialLineDashSize, materialLineGapSize, materialLineScale, materialLineWidth, materialMetalness, materialNormal, materialOpacity, materialPointSize, materialReference, materialReflectivity, materialRefractionRatio, materialRetroreflectivity, materialRotation, materialRoughness, materialSheen, materialSheenRoughness, materialShininess, materialSpecular, materialSpecularColor, materialSpecularIntensity, materialSpecularStrength, materialThickness, materialTransmission, max, maxMipLevel, mediumpModelViewMatrix, mergeContext, metalness, min, mix, mixElement, mod, modelDirection, modelNormalMatrix, modelPosition, modelRadius, modelScale, modelViewMatrix, modelViewPosition, modelViewProjection, modelWorldMatrix, modelWorldMatrixInverse, morphColor, morphReference, mrt, mul, mx_aastep, mx_add, mx_atan2, mx_cell_noise_float, mx_cell_noise_vec3, mx_contrast, mx_divide, mx_fractal_noise_float, mx_fractal_noise_float_2d, mx_fractal_noise_vec2, mx_fractal_noise_vec3, mx_fractal_noise_vec4, mx_frame, mx_heighttonormal, mx_hsvtorgb, mx_ifequal, mx_ifgreater, mx_ifgreatereq, mx_invert, mx_modulo, mx_multiply, mx_noise_float, mx_noise_vec3, mx_noise_vec4, mx_place2d, mx_power, mx_ramp4, mx_ramplr, mx_ramptb, mx_rgbtohsv, mx_rotate2d, mx_rotate3d, mx_safepower, mx_separate, mx_smoothstep, mx_splitlr, mx_splittb, mx_srgb_texture_to_lin_rec709, mx_subtract, mx_timer, mx_transform_uv, mx_unifiednoise2d, mx_unifiednoise3d, mx_worley_noise_float, mx_worley_noise_float_2d, mx_worley_noise_float_3d, mx_worley_noise_vec2, mx_worley_noise_vec3, mx_worley_noise_vec3_style, negate, negateOnBackSide, neutralToneMapping, nodeArray, nodeImmutable, nodeObject, nodeObjectAssignable, nodeObjects, nodeProxy, nodeProxyAssignable, nodeProxyConstructor, normalFlat, normalGeometry, normalLocal, normalMap, normalView, normalViewGeometry, normalWorld, normalWorldGeometry, normalize, not, notEqual, numWorkgroups, objectDirection, objectGroup, objectIndex, objectPosition, objectRadius, objectScale, objectViewPosition, objectWorldMatrix, oneMinus, or, orthographicDepthToViewZ, orthonormalBasis, oscSawtooth, oscSine, oscSquare, oscTriangle, output, outputStruct, overloadingFn, overrideNode, overrideNodes, pack4xI8, pack4xI8Clamp, pack4xU8, pack4xU8Clamp, packHalf2x16, packNormalToOctahedral, packNormalToRGB, packSnorm2x16, packSnorm4x8, packUnorm2x16, packUnorm4x8, parabola, parallaxDirection, parallaxUV, parameter, pass, passTexture, pcurve, perspectiveDepthToViewZ, pmremTexture, pointShadow, pointUV, pointWidth, positionGeometry, positionLocal, positionPrevious, positionView, positionViewDirection, positionWorld, positionWorldDirection, posterize, pow, pow2, pow3, pow4, premultiplyAlpha, projectionDepth, property, quadBroadcast, quadSwapDiagonal, quadSwapX, quadSwapY, radians, rand, range, rangeFogFactor, reciprocal, reference, reference$1, referenceAttribute, referenceBuffer, reflect, reflectVector, reflectView, reflector, refract, refractVector, refractView, reinhardToneMapping, remap, remapClamp, renderGroup, renderOutput, rendererReference, replaceDefaultUV, retroreflectivity, rotate, rotateUV, roughness, round, rtt, sRGBTransferEOTF, sRGBTransferOETF, safeHalfFloat, sample, sampler, samplerComparison, saturate, saturation, screenCoordinate, screenDPR, screenSize, screenUV, select, setCurrentStack, setName, shaderStages, shadow, shadowPositionWorld, shapeCircle, sharedUniformGroup, sheen, sheenRoughness, shiftLeft, shiftRight, shininess, sign, sin, sinc, sinh, skinning, smoothstep, smoothstepElement, specularColor, specularColorBlended, specularF90, sphericalGaussianBlur, spherizeUV, split, spritesheetUV, sqrt, stack, step, stepElement, storage, storageBarrier, storageStruct, storageTexture, storageTexture3D, struct, sub, subBuild, subgroupAdd, subgroupAll, subgroupAnd, subgroupAny, subgroupBallot, subgroupBroadcast, subgroupBroadcastFirst, subgroupElect, subgroupExclusiveAdd, subgroupExclusiveMul, subgroupInclusiveAdd, subgroupInclusiveMul, subgroupIndex, subgroupMax, subgroupMin, subgroupMul, subgroupOr, subgroupShuffle, subgroupShuffleDown, subgroupShuffleUp, subgroupShuffleXor, subgroupSize, subgroupXor, tan, tangentGeometry, tangentLocal, tangentView, tangentViewFrame, tangentWorld, tanh, texture, texture3D, texture3DLevel, texture3DLoad, textureBarrier, textureBicubic, textureBicubicLevel, textureLevel, textureLoad, textureMatrix, textureSize, textureStore, thickness, time, toneMapping, toneMappingExposure, toonOutlinePass, transformDirection, transformNormal, transformNormalByInverseViewMatrix, transformNormalByViewMatrix, transformNormalToView, transmission, transpose, triNoise3D, triplanarTexture, triplanarTextures, trunc, uint, uintBitsToFloat, uniform, uniformArray, uniformCubeTexture, uniformFlow, uniformGroup, uniformTexture, unpack4xI8, unpack4xU8, unpackHalf2x16, unpackNormal, unpackOctahedralToNormal, unpackRGBToNormal, unpackSnorm2x16, unpackSnorm4x8, unpackUnorm2x16, unpackUnorm4x8, unpremultiplyAlpha, updatePipelineState, userData, uv$1 as uv, uvec2, uvec3, uvec4, varying, varyingProperty, vec2, vec3, vec4, vectorComponents, velocity, velocityViewZ, vertexColor, vertexIndex, vertexStage, vibrance, viewDepth, viewZToLogarithmicDepth, viewZToOrthographicDepth, viewZToPerspectiveDepth, viewZToReversedOrthographicDepth, viewZToReversedPerspectiveDepth, viewport, viewportCoordinate, viewportDepthTexture, viewportLinearDepth, viewportMipTexture, viewportOpaqueMipTexture, viewportSafeUV, viewportSharedTexture, viewportSize, viewportTexture, viewportUV, vogelDiskSample, wgsl, wgslFn, workgroupArray, workgroupBarrier, workgroupId, workingLuminanceCoefficients, workingToColorSpace, xor };
