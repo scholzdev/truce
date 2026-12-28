@@ -175,7 +175,7 @@ class Bindings extends DataMap {
 
 			} else {
 
-				cacheKeyString += binding.nodeUniform.id + ',';
+				cacheKeyString += binding.isSampler === true ? `${ binding.textureNode.getBase().id }-${ binding.name }-${ binding.visibility },` : binding.nodeUniform.id + ',';
 
 			}
 
@@ -240,7 +240,7 @@ class Bindings extends DataMap {
 	}
 
 	/**
-	 * Updates only the shared uniform and storage buffers of the given render object.
+	 * Updates only the shared bindings of the given render object.
 	 *
 	 * @param {RenderObject} renderObject - The render object.
 	 */
@@ -250,29 +250,7 @@ class Bindings extends DataMap {
 
 		for ( const bindGroup of bindings ) {
 
-			for ( const binding of bindGroup.bindings ) {
-
-				const isSharedBinding = ( binding.isNodeUniformsGroup === true || binding.isNodeUniformBuffer === true || binding.isNodeStorageBuffer === true ) && binding.groupNode.shared === true;
-
-				if ( isSharedBinding ) {
-
-					if ( binding.isNodeStorageBuffer === true ) {
-
-						this._updateStorageBuffer( binding );
-
-					} else {
-
-						if ( this.nodes.updateGroup( binding ) === true ) {
-
-							this._updateUniformBuffer( binding );
-
-						}
-
-					}
-
-				}
-
-			}
+			if ( bindGroup.bindings[ 0 ].groupNode.shared === true ) this._update( bindGroup, bindings );
 
 		}
 
@@ -300,6 +278,9 @@ class Bindings extends DataMap {
 	 * @param {RenderObject} renderObject - The renderObject.
 	 */
 	deleteForRender( renderObject ) {
+
+		// a render object that was never drawn doesn't use its bindings
+		if ( this.has( renderObject ) === false ) return;
 
 		const bindings = renderObject.getBindings();
 
