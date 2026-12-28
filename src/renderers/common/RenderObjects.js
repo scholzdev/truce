@@ -1,8 +1,11 @@
 import ChainMap from './ChainMap.js';
+import { CAST_SHADOW } from './ObjectTable.js';
 import RenderObject from './RenderObject.js';
 
 const _chainKeys = [ null, null, null, null ];
 const _overrideChainKeys = [ null, null, null, null, null ];
+
+const isInstanced = ( buffer ) => buffer.isInstancedBufferAttribute === true || buffer.isInstancedInterleavedBuffer === true;
 
 /**
  * This module manages the render objects of the renderer.
@@ -95,9 +98,10 @@ class RenderObjects {
 	 * @param {RenderContext} renderContext - The render context.
 	 * @param {ClippingContext} clippingContext - The clipping context.
 	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {?number} [kind=null] - The kind of the object if the render object is shared with the object table.
 	 * @return {RenderObject} The render object.
 	 */
-	get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) {
+	get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind = null ) {
 
 		const chainMap = this.getChainMap( passId );
 
@@ -108,7 +112,7 @@ class RenderObjects {
 
 		const chainKeys = sourceMaterial !== null ? _overrideChainKeys : _chainKeys;
 
-		chainKeys[ 0 ] = object;
+		chainKeys[ 0 ] = kind !== null ? object.geometry : object;
 		chainKeys[ 1 ] = material;
 		chainKeys[ 2 ] = renderContext;
 		chainKeys[ 3 ] = lightsNode;
@@ -121,7 +125,7 @@ class RenderObjects {
 
 		if ( renderObject === undefined ) {
 
-			renderObject = this.createRenderObject( this.nodes, this.geometries, this.renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
+			renderObject = this.createRenderObject( this.nodes, this.geometries, this.renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
 
 			chainMap.set( chainKeys, renderObject );
 
@@ -131,6 +135,7 @@ class RenderObjects {
 
 			// update references
 
+			renderObject.object = object;
 			renderObject.camera = camera;
 
 			// clipping and geometry updates
@@ -159,7 +164,7 @@ class RenderObjects {
 
 					renderObject.dispose();
 
-					renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId );
+					renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind );
 
 				} else {
 
@@ -184,6 +189,52 @@ class RenderObjects {
 		//
 
 		return renderObject;
+
+	}
+
+	/**
+	 * Returns the render object that draws the current run of the object table. It is shared by all objects
+	 * of the same kind with the same geometry and material.
+	 *
+	 * @param {ObjectTable} objectTable - The object table.
+	 * @param {number} renderId - The ID of the render call.
+	 * @param {Object3D} object - The first 3D object of the run.
+	 * @param {Material} material - The 3D object's material.
+	 * @param {Scene} scene - The scene the 3D object belongs to.
+	 * @param {Camera} camera - The camera the 3D object should be rendered with.
+	 * @param {LightsNode} lightsNode - The lights node.
+	 * @param {RenderContext} renderContext - The render context.
+	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {string} [passId='default'] - An optional ID for identifying the pass.
+	 * @return {?RenderObject} The render object. `null` if the objects have to be drawn one by one.
+	 */
+	getShared( objectTable, renderId, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId = 'default' ) {
+
+		const { run, epoch } = objectTable;
+		const kind = run.kind & ~ CAST_SHADOW;
+		const sharedId = `${ passId }-${ kind }`;
+
+		const renderObject = this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, sharedId, kind );
+
+		if ( renderObject.getNodeBuilderState().readsObject === true || renderObject.getVertexBuffers().some( isInstanced ) ) return null;
+
+		if ( renderObject.renderId !== renderId ) {
+
+			renderObject.epoch = epoch;
+			renderObject.copy = 0;
+
+		} else if ( renderObject.epoch !== epoch ) {
+
+			renderObject.epoch = epoch;
+			renderObject.copy ++;
+
+		}
+
+		if ( renderObject.copy === 0 ) return renderObject;
+
+		// the bindings of the first render object are already used by a draw call, so they can't be updated anymore
+
+		return this.get( object, material, scene, camera, lightsNode, renderContext, clippingContext, `${ sharedId }-${ renderObject.copy }`, kind );
 
 	}
 
@@ -230,13 +281,14 @@ class RenderObjects {
 	 * @param {RenderContext} renderContext - The render context.
 	 * @param {ClippingContext} clippingContext - The clipping context.
 	 * @param {string} [passId] - An optional ID for identifying the pass.
+	 * @param {?number} [kind=null] - The kind of the object if the render object is shared with the object table.
 	 * @return {RenderObject} The render object.
 	 */
-	createRenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId ) {
+	createRenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, passId, kind = null ) {
 
 		const chainMap = this.getChainMap( passId );
 
-		const renderObject = new RenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext );
+		const renderObject = new RenderObject( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, kind );
 
 		renderObject.onDispose = () => {
 

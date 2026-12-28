@@ -5,6 +5,7 @@ import { uniform } from '../core/UniformNode.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { builtin } from './BuiltinNode.js';
 import { cameraIndex, cameraViewMatrix } from './Camera.js';
+import { objectTableNormalMatrix, objectTableWorldMatrix } from './ObjectTable.js';
 import { uniformArray } from './UniformArrayNode.js';
 import { Matrix3 } from '../../math/Matrix3.js';
 
@@ -63,13 +64,19 @@ export default ModelNode;
  */
 export const modelDirection = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.DIRECTION );
 
+const uniformWorldMatrix = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.WORLD_MATRIX );
+
 /**
  * TSL object that represents the object's world matrix.
  *
  * @tsl
- * @type {ModelNode<mat4>}
+ * @type {Node<mat4>}
  */
-export const modelWorldMatrix = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.WORLD_MATRIX );
+export const modelWorldMatrix = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	return builder.useObjectTable === true ? objectTableWorldMatrix : uniformWorldMatrix;
+
+} ).once() )();
 
 /**
  * TSL object that represents the object's position in world space.
@@ -103,15 +110,21 @@ export const modelViewPosition = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNo
  */
 export const modelRadius = /*@__PURE__*/ nodeImmutable( ModelNode, ModelNode.RADIUS );
 
+const uniformNormalMatrix = /*@__PURE__*/ uniform( new Matrix3() ).onObjectUpdate( ( { object }, self ) => self.value.getNormalMatrix( object.matrixWorld ) );
+
 /**
  * TSL object that represents the normal matrix of the object's world matrix. It transforms
  * normals from local to world space. Unlike {@link Object3D#normalMatrix}, it does not
  * include the camera's view matrix.
  *
  * @tsl
- * @type {UniformNode<mat3>}
+ * @type {Node<mat3>}
  */
-export const modelNormalMatrix = /*@__PURE__*/ uniform( new Matrix3() ).onObjectUpdate( ( { object }, self ) => self.value.getNormalMatrix( object.matrixWorld ) );
+export const modelNormalMatrix = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	return builder.useObjectTable === true ? objectTableNormalMatrix : uniformNormalMatrix;
+
+} ).once() )();
 
 /**
  * TSL object that represents the object's inverse world matrix.

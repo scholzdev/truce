@@ -1,5 +1,6 @@
 import DataMap from '../DataMap.js';
 import ChainMap from '../ChainMap.js';
+import { analyzeObjectAccess } from '../ObjectTable.js';
 import NodeBuilderState from './NodeBuilderState.js';
 import NodeMaterial from '../../../materials/nodes/NodeMaterial.js';
 import { cubeMapNode } from '../../../nodes/utils/CubeMapNode.js';
@@ -162,6 +163,7 @@ class NodeManager extends DataMap {
 		nodeBuilder.environmentNode = this.getEnvironmentNode( renderObject.scene );
 		nodeBuilder.fogNode = this.getFogNode( renderObject.scene );
 		nodeBuilder.clippingContext = renderObject.clippingContext;
+		nodeBuilder.useObjectTable = renderObject.kind !== null;
 
 		if ( this.renderer.getOutputRenderTarget() ? this.renderer.getOutputRenderTarget().multiview : false ) {
 
@@ -221,6 +223,8 @@ class NodeManager extends DataMap {
 				}
 
 				nodeBuilderState = this._createNodeBuilderState( nodeBuilder );
+
+				if ( nodeBuilder.useObjectTable === true ) analyzeObjectAccess( nodeBuilder, nodeBuilderState, this.getNodeFrameForRender( renderObject ) );
 
 				if ( nodeBuilder.objectSpecific === false ) nodeBuilderCache.set( cacheKey, nodeBuilderState );
 
@@ -404,6 +408,33 @@ class NodeManager extends DataMap {
 		this.updateFog( scene );
 
 		return scene.fogNode || this.get( scene ).fogNode || null;
+
+	}
+
+	/**
+	 * Whether a property of the given material is a node. The result is cached per material version.
+	 *
+	 * @param {Material} material - The material.
+	 * @return {boolean} Whether the material has nodes or not.
+	 */
+	hasNodes( material ) {
+
+		const materialData = this.get( material );
+
+		if ( materialData.nodesVersion !== material.version ) {
+
+			materialData.nodesVersion = material.version;
+			materialData.hasNodes = false;
+
+			for ( const property in material ) {
+
+				if ( material[ property ] && material[ property ].isNode === true ) materialData.hasNodes = true;
+
+			}
+
+		}
+
+		return materialData.hasNodes;
 
 	}
 

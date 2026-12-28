@@ -1685,6 +1685,16 @@ ${ flowData.code }
 
 	}
 
+	/**
+	 * Returns the index of the drawn object in the object table. The first instance of a draw is its first object.
+	 *
+	 * @return {string} The object index.
+	 */
+	getObjectIndex() {
+
+		return this.getInstanceIndex();
+
+	}
 
 	/**
 	 * Returns a builtin representing the index of a compute invocation within the scope of a workgroup load.

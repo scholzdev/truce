@@ -1,8 +1,9 @@
 import { WebGLCoordinateSystem } from '../../constants.js';
 import { getZLayer } from '../../core/Object3D.js';
 import { uniform } from '../core/UniformNode.js';
-import { vec4 } from '../tsl/TSLBase.js';
+import { Fn, vec4 } from '../tsl/TSLBase.js';
 import { cameraProjectionMatrix } from './Camera.js';
+import { objectTableShift } from './ObjectTable.js';
 
 // The part of the distance between two layers. Half of it is the smallest value without a wrong pixel
 // at 512 pixels, a field of view of 50 degrees and up to 85 degrees off the normal, see test/truce/measure.js.
@@ -13,13 +14,28 @@ const STEP = 0.00028;
 const MIN_ORTHOGRAPHIC_STEP = 2 ** - 21;
 
 /**
- * The part of its distance by which the rendered object is moved towards the camera. It walks to the
+ * Returns the part of its distance by which an object is moved towards the camera. It walks to the
  * ancestors, because the objects of a recorded render bundle are not projected again.
  *
  * @private
- * @type {UniformNode<float>}
+ * @param {Object3D} object - The 3D object.
+ * @return {number} The shift.
  */
-const zLayerShift = /*@__PURE__*/ uniform( 0 ).onObjectUpdate( ( { object } ) => getZLayer( object ) * STEP );
+export const getZLayerShift = ( object ) => getZLayer( object ) * STEP;
+
+const uniformShift = /*@__PURE__*/ uniform( 0 ).onObjectUpdate( ( { object } ) => getZLayerShift( object ) );
+
+/**
+ * The shift of the rendered object.
+ *
+ * @private
+ * @type {Node<float>}
+ */
+const zLayerShift = /*@__PURE__*/ ( Fn( ( builder ) => {
+
+	return builder.useObjectTable === true ? objectTableShift : uniformShift;
+
+} ).once() )();
 
 /**
  * Whether the shader of an object has to shift the depth. `WebGLRenderer` ignores layers.

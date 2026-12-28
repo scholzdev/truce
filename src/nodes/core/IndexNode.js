@@ -69,7 +69,12 @@ class IndexNode extends Node {
 
 		} else if ( scope === IndexNode.INSTANCE ) {
 
-			propertyName = builder.getInstanceIndex();
+			// the instances of a draw with the object table are different objects
+			propertyName = builder.useObjectTable === true ? '0u' : builder.getInstanceIndex();
+
+		} else if ( scope === IndexNode.OBJECT ) {
+
+			propertyName = builder.getObjectIndex();
 
 		} else if ( scope === IndexNode.DRAW ) {
 
@@ -119,6 +124,7 @@ IndexNode.SUBGROUP = 'subgroup';
 IndexNode.INVOCATION_LOCAL = 'invocationLocal';
 IndexNode.INVOCATION_SUBGROUP = 'invocationSubgroup';
 IndexNode.DRAW = 'draw';
+IndexNode.OBJECT = 'object';
 
 export default IndexNode;
 
@@ -234,3 +240,11 @@ export const invocationLocalIndex = /*@__PURE__*/ nodeImmutable( IndexNode, Inde
  * @type {IndexNode}
  */
 export const drawIndex = /*@__PURE__*/ nodeImmutable( IndexNode, IndexNode.DRAW );
+
+/**
+ * The index of the drawn object in the object table.
+ *
+ * @private
+ * @type {IndexNode}
+ */
+export const objectIndex = /*@__PURE__*/ nodeImmutable( IndexNode, IndexNode.OBJECT );

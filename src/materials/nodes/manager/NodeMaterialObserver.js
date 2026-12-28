@@ -248,8 +248,9 @@ class NodeMaterialObserver {
 				geometryVersion: this.getGeometryData( geometry )._version,
 				materialVersion: this.getMaterialData( renderObject.material )._version,
 				attributesDisposeVersion: renderObject._geometries.attributes.disposeVersion,
-				worldMatrix: object.matrixWorld.clone(),
-				zLayer: hasZLayerShift( renderObject ) ? object._effectiveZLayer : null
+				// the object table of a shared render object holds the values of its objects
+				worldMatrix: renderObject.kind === null ? object.matrixWorld.clone() : null,
+				zLayer: renderObject.kind === null && hasZLayerShift( renderObject ) ? object._effectiveZLayer : null
 			};
 
 			if ( object.center ) {
@@ -693,7 +694,7 @@ class NodeMaterialObserver {
 
 		// world matrix
 
-		if ( renderObjectData.worldMatrix.equals( object.matrixWorld ) !== true ) {
+		if ( renderObjectData.worldMatrix !== null && renderObjectData.worldMatrix.equals( object.matrixWorld ) !== true ) {
 
 			renderObjectData.worldMatrix.copy( object.matrixWorld );
 

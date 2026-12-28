@@ -96,8 +96,9 @@ class RenderObject {
 	 * @param {LightsNode} lightsNode - The lights node.
 	 * @param {RenderContext} renderContext - The render context.
 	 * @param {ClippingContext} clippingContext - The clipping context.
+	 * @param {?number} [kind=null] - The kind of the objects if several objects share the render object with the object table.
 	 */
-	constructor( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext ) {
+	constructor( nodes, geometries, renderer, object, material, scene, camera, lightsNode, renderContext, clippingContext, kind = null ) {
 
 		this.id = _id ++;
 
@@ -276,6 +277,15 @@ class RenderObject {
 		this.clippingContextCacheKey = clippingContext !== null ? clippingContext.cacheKey : '';
 
 		/**
+		 * The kind of the objects that share this render object with the object table, `null` if it belongs
+		 * to a single object. `object` is one of the objects then.
+		 *
+		 * @type {?number}
+		 * @default null
+		 */
+		this.kind = kind;
+
+		/**
 		 * The initial node cache key.
 		 *
 		 * @type {number}
@@ -341,6 +351,46 @@ class RenderObject {
 		this.sourceMaterialVersion = this._sourceMaterial !== null ? this._sourceMaterial.version : 0;
 
 		/**
+		 * The rows of the object table that are drawn. Only relevant if the render object is shared.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.firstInstance = 0;
+
+		/**
+		 * The number of objects that are drawn. Only relevant if the render object is shared.
+		 *
+		 * @type {number}
+		 * @default 1
+		 */
+		this.instanceCount = 1;
+
+		/**
+		 * The render call in which the shared render object was updated.
+		 *
+		 * @type {number}
+		 * @default -1
+		 */
+		this.renderId = - 1;
+
+		/**
+		 * The epoch of the object table in which the shared render object was used, see {@link ObjectTable#epoch}.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.epoch = 0;
+
+		/**
+		 * The index of the copy that is used in the epoch.
+		 *
+		 * @type {number}
+		 * @default 0
+		 */
+		this.copy = 0;
+
+		/**
 		 * An event listener which is defined by `RenderObjects`. It performs
 		 * clean up tasks when `dispose()` on this render object.
 		 *
@@ -377,6 +427,13 @@ class RenderObject {
 		 */
 		this.onGeometryDispose = () => {
 
+			if ( this.kind !== null ) {
+
+				this.dispose();
+				return;
+
+			}
+
 			this._geometries.deleteNodeAttributes( this );
 			this._geometries.deleteVertexState( this );
 
@@ -412,7 +469,7 @@ class RenderObject {
 
 		};
 
-		this.object.addEventListener( 'dispose', this.onObjectDispose );
+		if ( this.kind === null ) this.object.addEventListener( 'dispose', this.onObjectDispose );
 		this.material.addEventListener( 'dispose', this.onMaterialDispose );
 		this.geometry.addEventListener( 'dispose', this.onGeometryDispose );
 
@@ -558,13 +615,15 @@ class RenderObject {
 	 */
 	getChainArray() {
 
+		const key = this.kind !== null ? this.geometry : this.object;
+
 		if ( this._sourceMaterial !== null ) {
 
-			return [ this.object, this.material, this.context, this.lightsNode, this._sourceMaterial ];
+			return [ key, this.material, this.context, this.lightsNode, this._sourceMaterial ];
 
 		}
 
-		return [ this.object, this.material, this.context, this.lightsNode ];
+		return [ key, this.material, this.context, this.lightsNode ];
 
 	}
 
@@ -701,6 +760,13 @@ class RenderObject {
 		}
 
 		if ( instanceCount === 0 ) return null;
+
+		if ( this.kind !== null ) {
+
+			instanceCount = this.instanceCount;
+			drawParams.firstInstance = this.firstInstance;
+
+		}
 
 		drawParams.instanceCount = instanceCount;
 
@@ -936,6 +1002,8 @@ class RenderObject {
 		cacheKey += ( material.alphaToCoverage === true && renderer.currentSamples > 0 ) ? '1,' : '0,';
 
 		cacheKey += object.receiveShadow + ',';
+
+		if ( this.kind !== null ) cacheKey += 'table,';
 
 		return hashString( cacheKey );
 
