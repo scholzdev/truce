@@ -10,6 +10,10 @@ const _rejectedKeys = [ null, null, null, null ];
 // more than the passes of a material need
 const MAX_KEPT_OBJECTS = 16;
 
+// when to look for geometries that are not used anymore, see `_checkGeometries()`
+const NEW_OBJECTS_PER_CHECK = 32;
+const RENDER_CALLS_PER_CHECK = 60;
+
 /**
  * Whether objects with the given attribute need their own render objects. An instanced attribute would be read with
  * the row of the object table, and a dynamic one is uploaded whenever an object changes, see `Attributes.update()`.
@@ -123,6 +127,41 @@ class RenderObjects {
 		this._keptObjects = new WeakMap();
 
 		/**
+		 * The number of shared render objects that were created since the last check of the geometries.
+		 *
+		 * @private
+		 * @type {number}
+		 * @default 0
+		 */
+		this._newObjects = 0;
+
+		/**
+		 * The number of render calls since the last check of the geometries.
+		 *
+		 * @private
+		 * @type {number}
+		 * @default 0
+		 */
+		this._renderCalls = 0;
+
+		/**
+		 * Whether there were new shared render objects before the last check of the geometries.
+		 *
+		 * @private
+		 * @type {boolean}
+		 * @default false
+		 */
+		this._needsAnotherCheck = false;
+
+		/**
+		 * Frees the shared render objects that are not used at the moment when the browser has collected their geometry.
+		 *
+		 * @private
+		 * @type {FinalizationRegistry}
+		 */
+		this._registry = new FinalizationRegistry( ( renderObject ) => renderObject.onGeometryDispose() );
+
+		/**
 		 * The materials whose objects are drawn one by one, because their shader reads more of an object than the object
 		 * table holds. There is a chain map for each kind of objects. Its keys (the render context, the lights node, the
 		 * material of the pass and the one of the object) and its values (the state of the lights, the environment, the
@@ -141,11 +180,57 @@ class RenderObjects {
 	 */
 	finishRender() {
 
-		if ( this._unfinishedObjects.size === 0 ) return;
+		if ( this._unfinishedObjects.size > 0 ) {
 
-		for ( const renderObject of this._unfinishedObjects ) this._free( renderObject );
+			for ( const renderObject of this._unfinishedObjects ) this._free( renderObject );
 
-		this._unfinishedObjects.clear();
+			this._unfinishedObjects.clear();
+
+		}
+
+		this._renderCalls ++;
+
+		if ( this._newObjects >= NEW_OBJECTS_PER_CHECK || ( this._renderCalls >= RENDER_CALLS_PER_CHECK && ( this._newObjects > 0 || this._needsAnotherCheck === true ) ) ) {
+
+			this._checkGeometries();
+
+		}
+
+	}
+
+	/**
+	 * A shared render object belongs to a geometry, so an object that gets one new geometry after the other leaves many of
+	 * them behind. If the app forgets the geometries without a `dispose()`, they must not stay in memory. That's why the
+	 * render objects that were not used since the last check let go of their geometry. If it is used again, only a few
+	 * references have to be restored.
+	 *
+	 * Without new render objects, there is nothing that could pile up, so there are no checks either.
+	 *
+	 * @private
+	 */
+	_checkGeometries() {
+
+		this._needsAnotherCheck = this._newObjects > 0;
+		this._newObjects = 0;
+		this._renderCalls = 0;
+
+		for ( const renderObject of this._renderObjects ) {
+
+			const { kind, geometry, renderId } = renderObject;
+
+			if ( kind === null || geometry === null ) continue;
+
+			if ( renderObject.checkedRenderId === renderId ) {
+
+				this.geometries.deleteVertexState( renderObject );
+				renderObject.forgetGeometry();
+				this._registry.register( geometry, renderObject, renderObject );
+
+			}
+
+			renderObject.checkedRenderId = renderId;
+
+		}
 
 	}
 
@@ -237,6 +322,7 @@ class RenderObjects {
 		// update references
 
 		renderObject.object = object;
+		renderObject.scene = scene;
 		renderObject.camera = camera;
 
 		// clipping and geometry updates
@@ -244,6 +330,8 @@ class RenderObjects {
 		renderObject.updateClipping( clippingContext );
 
 		if ( renderObject.needsGeometryUpdate ) {
+
+			if ( renderObject.geometry === null ) this._registry.unregister( renderObject );
 
 			renderObject.setGeometry( object.geometry );
 
@@ -574,6 +662,8 @@ class RenderObjects {
 
 			chainMap.delete( renderObject.getChainArray() );
 
+			this._registry.unregister( renderObject );
+
 			if ( kind !== null && this.renderer._openRenderCalls > 0 ) this._unfinishedObjects.add( renderObject );
 			else this._free( renderObject );
 
@@ -588,6 +678,8 @@ class RenderObjects {
 		};
 
 		this._renderObjects.add( renderObject );
+
+		if ( kind !== null ) this._newObjects ++;
 
 		return renderObject;
 

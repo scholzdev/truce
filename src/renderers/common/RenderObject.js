@@ -168,11 +168,20 @@ class RenderObject {
 		this.context = renderContext;
 
 		/**
-		 * The 3D object's geometry.
+		 * The 3D object's geometry. `null` if the render object is not used at the moment, see {@link RenderObject#forgetGeometry}.
 		 *
-		 * @type {BufferGeometry}
+		 * @type {?BufferGeometry}
 		 */
 		this.geometry = object.geometry;
+
+		/**
+		 * The geometry of a shared render object that is not used at the moment.
+		 *
+		 * @private
+		 * @type {?WeakRef<BufferGeometry>}
+		 * @default null
+		 */
+		this._geometryReference = null;
 
 		/**
 		 * The geometry's version. Incremented whenever the geometry is updated.
@@ -405,6 +414,14 @@ class RenderObject {
 		 * @default -1
 		 */
 		this.epoch = - 1;
+
+		/**
+		 * The value of `renderId` when `RenderObjects` checked the last time whether it is still used.
+		 *
+		 * @type {?number}
+		 * @default null
+		 */
+		this.checkedRenderId = null;
 
 		/**
 		 * The index of the copy that is used in the epoch.
@@ -656,7 +673,7 @@ class RenderObject {
 	 */
 	getChainArray() {
 
-		const key = this.kind !== null ? this.geometry : this.object;
+		const key = this.kind !== null ? this._getGeometry() : this.object;
 
 		if ( this._sourceMaterial !== null ) {
 
@@ -678,9 +695,10 @@ class RenderObject {
 
 		// exchanging the geometry means we must move the dipose handler to the new geometry
 
-		this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+		if ( this.geometry !== null ) this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
 
 		this.geometry = geometry;
+		this._geometryReference = null;
 
 		this.geometry.addEventListener( 'dispose', this.onGeometryDispose );
 
@@ -1056,7 +1074,7 @@ class RenderObject {
 	 */
 	get needsGeometryUpdate() {
 
-		if ( this.geometry.id !== this.object.geometry.id ) return true;
+		if ( this.geometry === null || this.geometry.id !== this.object.geometry.id ) return true;
 
 		if ( this.attributes !== null ) {
 
@@ -1178,12 +1196,26 @@ class RenderObject {
 	}
 
 	/**
-	 * Drops everything that only a draw call needs, so that a removed model does not stay in memory. What is
-	 * left are the shader and the pipeline, see `RenderObjects`.
+	 * Returns the geometry, also if the render object is not used at the moment.
+	 *
+	 * @private
+	 * @return {BufferGeometry|undefined} The geometry. `undefined` if it does not exist anymore.
 	 */
-	release() {
+	_getGeometry() {
 
-		this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+		if ( this.geometry !== null ) return this.geometry;
+
+		return this._geometryReference !== null ? this._geometryReference.deref() : undefined;
+
+	}
+
+	/**
+	 * Drops the references to the geometry and to everything else that leads to a model, so that it does not stay in memory
+	 * if an app forgets it without a `dispose()`. `setGeometry()` has to be called before the render object is used again.
+	 */
+	forgetGeometry() {
+
+		this._geometryReference = new WeakRef( this.geometry );
 
 		this.object = null;
 		this.geometry = null;
@@ -1193,6 +1225,22 @@ class RenderObject {
 		this.group = null;
 		this.attributes = null;
 		this.vertexBuffers = null;
+
+	}
+
+	/**
+	 * Drops everything that only a draw call needs, after the geometry was disposed. What is left are the shader and
+	 * the pipeline, see `RenderObjects`.
+	 */
+	release() {
+
+		if ( this.geometry !== null ) this.forgetGeometry();
+
+		const geometry = this._getGeometry();
+
+		if ( geometry !== undefined ) geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+
+		this._geometryReference = null;
 		this.monitorData = null;
 
 	}
@@ -1202,12 +1250,10 @@ class RenderObject {
 	 */
 	dispose() {
 
-		if ( this.geometry !== null ) {
+		const geometry = this._getGeometry();
 
-			this.object.removeEventListener( 'dispose', this.onObjectDispose );
-			this.geometry.removeEventListener( 'dispose', this.onGeometryDispose );
-
-		}
+		if ( geometry !== undefined ) geometry.removeEventListener( 'dispose', this.onGeometryDispose );
+		if ( this.object !== null ) this.object.removeEventListener( 'dispose', this.onObjectDispose );
 
 		this.material.removeEventListener( 'dispose', this.onMaterialDispose );
 

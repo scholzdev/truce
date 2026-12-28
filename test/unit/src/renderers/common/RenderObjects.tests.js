@@ -211,6 +211,66 @@ export default QUnit.module( 'Renderers', () => {
 
 		} );
 
+		QUnit.test( 'shared render objects that are not used anymore', ( assert ) => {
+
+			const { renderObjects, freedBindings, get, isUsed } = createRenderObjects();
+			const material = new MeshBasicMaterial();
+			const meshes = Array.from( { length: 40 }, () => new Mesh( new BoxGeometry(), material ) );
+			const used = get( meshes[ 0 ], 0 );
+			const unused = meshes.slice( 1 ).map( ( mesh ) => get( mesh, 0 ) );
+			let renderId = 0;
+
+			const render = ( count ) => {
+
+				for ( let i = 0; i < count; i ++ ) {
+
+					used.renderId = ++ renderId;
+					renderObjects.finishRender();
+
+				}
+
+			};
+
+			unused.forEach( ( renderObject ) => renderObject.renderId = 1 );
+			render( 60 );
+			assert.true( unused.every( ( { geometry } ) => geometry !== null ), 'they were used before the first check' );
+
+			render( 1 );
+			assert.true( unused.every( ( { geometry, object, scene } ) => geometry === null && object === null && scene === null ), 'they let go of their geometry' );
+			assert.strictEqual( used.geometry, meshes[ 0 ].geometry, 'the one that is still used does not' );
+			assert.strictEqual( freedBindings.size, 0, 'the bindings stay' );
+
+			// one is used again
+
+			assert.strictEqual( get( meshes[ 1 ], 0 ), unused[ 0 ], 'it is found again' );
+			assert.deepEqual( [ unused[ 0 ].geometry, unused[ 0 ].object, unused[ 0 ].scene ], [ meshes[ 1 ].geometry, meshes[ 1 ], scene ], 'and complete' );
+
+			// a geometry with other attributes needs another render object
+
+			meshes[ 2 ].geometry.deleteAttribute( 'uv' );
+			material.version ++;
+			const replaced = get( meshes[ 2 ], 0 );
+			assert.true( replaced !== unused[ 1 ] && freedBindings.has( unused[ 1 ] ), 'changed attributes are noticed' );
+			assert.strictEqual( get( meshes[ 2 ], 0 ), replaced, 'and the new one stays' );
+
+			// a geometry is disposed
+
+			meshes[ 3 ].geometry.dispose();
+			assert.true( freedBindings.has( unused[ 2 ] ), 'freed with the geometry' );
+			assert.notStrictEqual( get( meshes[ 3 ], 0 ), unused[ 2 ], 'a disposed geometry is used again' );
+
+			// the browser has collected a geometry
+
+			unused[ 3 ]._geometryReference = { deref: () => undefined };
+			unused[ 3 ].onGeometryDispose();
+			assert.true( freedBindings.has( unused[ 3 ] ), 'freed without a dispose()' );
+
+			material.dispose();
+			assert.false( isUsed( material ), 'the shader is freed with the material' );
+			assert.strictEqual( renderObjects._renderObjects.size, 0, 'nothing is left' );
+
+		} );
+
 		QUnit.test( 'dispose of the render object of a single object', ( assert ) => {
 
 			const { freedBindings, get, isUsed } = createRenderObjects();
@@ -558,6 +618,44 @@ export default QUnit.module( 'Renderers', () => {
 					assert.deepEqual( await draw(), [ narrow, narrow, narrow, narrow ].flat(), 'all objects' );
 
 				}
+
+			} );
+
+			pixelTest( 'objects that leave the picture and come back', async ( assert, scene, draw, renderer ) => {
+
+				const material = new MeshLambertMaterial( { emissive: 0xffffff } );
+
+				const meshes = Array.from( { length: 40 }, ( _, i ) => {
+
+					const mesh = new Mesh( new PlaneGeometry( 0.5, 2 ), material );
+					mesh.position.x = ( i % 4 - 1.5 ) / 2;
+					mesh.zLayer = 0;
+					scene.add( mesh );
+					return mesh;
+
+				} );
+
+				const white = new Array( 16 ).fill( 255 );
+				assert.deepEqual( await draw(), white, 'before' );
+
+				const setVisible = ( isVisible ) => meshes.forEach( ( mesh, i ) => mesh.visible = isVisible || i === 0 );
+
+				setVisible( false );
+
+				for ( let i = 0; i < 130; i ++ ) draw();
+
+				assert.deepEqual( await draw(), white.map( ( value, i ) => i < 4 ? value : 0 ), 'without them' );
+
+				const unused = Array.from( renderer._objects._renderObjects ).filter( ( { kind, geometry } ) => kind !== null && geometry === null );
+				assert.ok( unused.length >= 39, `${ unused.length } render objects let go of their geometry` );
+
+				setVisible( true );
+				let picture;
+				const built = await countBuiltPrograms( renderer, async () => picture = await draw() );
+				assert.deepEqual( picture, white, 'after' );
+				assert.strictEqual( built, 0, 'no new shaders' );
+
+				meshes.forEach( ( { geometry } ) => geometry.dispose() );
 
 			} );
 

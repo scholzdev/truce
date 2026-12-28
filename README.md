@@ -144,7 +144,6 @@ declare module 'three/src/nodes/display/ViewportDepthNode.js' {
   ```js
   const water = viewDepth( viewportDepthTexture() ).sub( viewDepth() ); // metres between the surface and the ground
   ```
-- A geometry that is not used anymore stays in memory until its `dispose()` is called.
 - Decals are lost in `toJSON()`.
 - WebXR was only tested with a simulated headset.
 
