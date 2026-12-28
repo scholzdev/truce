@@ -1,4 +1,4 @@
-import { AdditiveBlending, BoxGeometry, Mesh, MeshBasicMaterial, Scene } from '../../../../../src/Three.Core.js';
+import { AdditiveBlending, BoxGeometry, GreaterDepth, Mesh, MeshBasicMaterial, Scene } from '../../../../../src/Three.Core.js';
 import RenderList from '../../../../../src/renderers/common/RenderList.js';
 
 const geometries = [ new BoxGeometry(), new BoxGeometry() ];
@@ -88,7 +88,7 @@ export default QUnit.module( 'Renderers', () => {
 
 		QUnit.test( 'objects whose order is visible are sorted by depth', ( assert ) => {
 
-			for ( const properties of [ { depthTest: false }, { depthWrite: false }, { stencilWrite: true }, { blending: AdditiveBlending } ] ) {
+			for ( const properties of [ { depthTest: false }, { depthWrite: false }, { colorWrite: false }, { stencilWrite: true }, { blending: AdditiveBlending }, { depthFunc: GreaterDepth } ] ) {
 
 				const [ first, second ] = materials.map( () => new MeshBasicMaterial( properties ) );
 				const [ d, e, f ] = [ createMesh( 'd', 0, second ), createMesh( 'e', 1, first ), createMesh( 'f', 0, second ) ];
@@ -96,9 +96,16 @@ export default QUnit.module( 'Renderers', () => {
 				assert.strictEqual( sort( [
 					[ f, 3 ], [ e, 3 ], [ createMesh( 'c', 0, first ), 2 ], [ createMesh( 'b', 0, second ), 1 ], [ createMesh( 'a', 0, first ), 0 ], [ d, 3 ],
 					[ createMesh( 'far' ), 4 ], [ createMesh( 'near' ), 1.5 ]
-				] ), 'a b near far c d e f', Object.keys( properties )[ 0 ] );
+				] ), 'a b near c d e f far', Object.keys( properties )[ 0 ] );
 
 			}
+
+			// layers and other objects in front do not change the order around them
+
+			const glow = createMesh( 'glow', 0, new MeshBasicMaterial( { blending: AdditiveBlending } ), { _effectiveZLayer: 1 } );
+			const [ first, behind, behind2, front ] = [ 'first', 'behind', 'behind2', 'front' ].map( ( name ) => createMesh( name ) );
+			assert.strictEqual( sort( [[ glow, 2 ], [ behind, 3 ], [ behind2, 4 ]] ), 'glow behind behind2', 'nothing in front' );
+			assert.strictEqual( sort( [[ glow, 2 ], [ behind, 3 ], [ behind2, 4 ], [ front, 1 ], [ first, 0 ]] ), 'first front glow behind behind2', 'objects of the same draw call in front' );
 
 			// all groups of an object have the same depth and id
 

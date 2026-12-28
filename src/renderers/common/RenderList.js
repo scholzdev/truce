@@ -1,4 +1,4 @@
-import { DoubleSide, NormalBlending } from '../../constants.js';
+import { DoubleSide, LessDepth, LessEqualDepth, NormalBlending } from '../../constants.js';
 
 const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
 
@@ -23,6 +23,10 @@ function batchSortStable( a, b ) {
 		} else if ( a.renderOrder !== b.renderOrder ) {
 
 			return a.renderOrder - b.renderOrder;
+
+		} else if ( a.section !== b.section ) {
+
+			return a.section - b.section;
 
 		} else if ( a.zLayer !== b.zLayer ) {
 
@@ -64,6 +68,10 @@ function nearestSortStable( { nearest: a, start: startA }, { nearest: b, start: 
 
 		return a.renderOrder - b.renderOrder;
 
+	} else if ( a.section !== b.section ) {
+
+		return a.section - b.section;
+
 	} else if ( a.zLayer !== b.zLayer ) {
 
 		return a.zLayer - b.zLayer;
@@ -81,8 +89,8 @@ function nearestSortStable( { nearest: a, start: startA }, { nearest: b, start: 
 }
 
 /**
- * Default sorting function for opaque render items if there are occlusion queries. Their results depend on
- * the objects in front being drawn first.
+ * Default sorting function for opaque render items if the order of all of them is visible, and if there are
+ * occlusion queries. Their results depend on the objects in front being drawn first.
  *
  * @private
  * @function
@@ -160,7 +168,8 @@ function needsDoublePass( material ) {
 }
 
 /**
- * Returns `true` if the picture depends on the order in which objects with the given opaque material are drawn.
+ * Returns `true` if the picture depends on the order in which objects with the given opaque material and
+ * the objects around them are drawn.
  *
  * @private
  * @function
@@ -169,7 +178,8 @@ function needsDoublePass( material ) {
  */
 function isOrderVisible( material ) {
 
-	return material.depthTest === false || material.depthWrite === false || material.stencilWrite === true || material.blending > NormalBlending;
+	return material.depthTest === false || material.depthWrite === false || material.colorWrite === false || material.stencilWrite === true ||
+		material.blending > NormalBlending || ( material.depthFunc !== LessEqualDepth && material.depthFunc !== LessDepth );
 
 }
 
@@ -203,8 +213,8 @@ function getVariant( object, geometry, group ) {
  */
 function isSameBatch( a, b ) {
 
-	return a.batch === b.batch || ( a.materialId === b.materialId && a.variant === b.variant && a.zLayer === b.zLayer &&
-		a.renderOrder === b.renderOrder && a.groupOrder === b.groupOrder );
+	return a.section === b.section && ( a.batch === b.batch || ( a.materialId === b.materialId && a.variant === b.variant && a.zLayer === b.zLayer &&
+		a.renderOrder === b.renderOrder && a.groupOrder === b.groupOrder ) );
 
 }
 
@@ -372,6 +382,14 @@ class RenderList {
 		 */
 		this._sortedBatches = [];
 
+		/**
+		 * The opaque items with a visible order. The array is reused.
+		 *
+		 * @private
+		 * @type {Array<Object>}
+		 */
+		this._orderedItems = [];
+
 	}
 
 	/**
@@ -418,7 +436,7 @@ class RenderList {
 
 		const zLayer = object._effectiveZLayer || 0; // the meshes of a drawing pipeline can have none
 
-		// items with a visible order are sorted by depth only, across all materials
+		// items with a visible order are sorted by depth only, and no batch crosses them, see `_setSections()`
 
 		const hasVisibleOrder = isOrderVisible( material );
 		const materialId = hasVisibleOrder ? Infinity : material.id;
@@ -440,6 +458,7 @@ class RenderList {
 				zLayer: zLayer,
 				materialId: materialId,
 				variant: variant,
+				section: 0,
 				batch: this.renderItemsIndex,
 				group: group,
 				clippingContext: clippingContext,
@@ -460,6 +479,7 @@ class RenderList {
 			renderItem.zLayer = zLayer;
 			renderItem.materialId = materialId;
 			renderItem.variant = variant;
+			renderItem.section = 0;
 			renderItem.batch = this.renderItemsIndex;
 			renderItem.group = group;
 			renderItem.clippingContext = clippingContext;
@@ -584,18 +604,68 @@ class RenderList {
 	 *
 	 * @param {?function(any, any): number} customOpaqueSort - A custom sort function for opaque objects.
 	 * @param {?function(any, any): number} customTransparentSort -  A custom sort function for transparent objects.
+	 * @param {boolean} [hasDepthBuffer=true] - Whether the objects are drawn with a depth buffer or not. Without one, the order of all opaque objects is visible.
 	 */
-	sort( customOpaqueSort, customTransparentSort ) {
+	sort( customOpaqueSort, customTransparentSort, hasDepthBuffer = true ) {
 
 		if ( this.opaque.length > 1 ) {
 
-			if ( customOpaqueSort || this.occlusionQueryCount > 0 ) this.opaque.sort( customOpaqueSort || painterSortStable );
+			const { overrideMaterial } = this.scene;
+			const isOrdered = this.occlusionQueryCount > 0 || hasDepthBuffer === false || ( overrideMaterial && isOrderVisible( overrideMaterial ) );
+
+			if ( customOpaqueSort || isOrdered ) this.opaque.sort( customOpaqueSort || painterSortStable );
 			else this._sortBatches();
 
 		}
 
 		if ( this.transparentDoublePass.length > 1 ) this.transparentDoublePass.sort( customTransparentSort || reversePainterSortStable );
 		if ( this.transparent.length > 1 ) this.transparent.sort( customTransparentSort || reversePainterSortStable );
+
+	}
+
+	/**
+	 * Items with a visible order divide the list by depth. They are drawn after the items in front of them and
+	 * before the ones behind them, so a batch only joins the items of one section.
+	 *
+	 * @private
+	 */
+	_setSections() {
+
+		const { opaque, _orderedItems: ordered } = this;
+
+		ordered.length = 0;
+
+		for ( let i = 0, l = opaque.length; i < l; i ++ ) if ( opaque[ i ].materialId === Infinity ) ordered.push( opaque[ i ] );
+
+		if ( ordered.length === 0 ) return;
+
+		ordered.sort( painterSortStable );
+
+		for ( let i = 0, l = ordered.length; i < l; i ++ ) ordered[ i ].section = i + 0.5;
+
+		for ( let i = 0, l = opaque.length; i < l; i ++ ) {
+
+			const item = opaque[ i ];
+
+			if ( item.materialId === Infinity ) continue;
+
+			let start = 0;
+			let end = ordered.length;
+
+			while ( start < end ) {
+
+				const middle = ( start + end ) >> 1;
+
+				if ( ( painterSortStable( ordered[ middle ], item ) || ordered[ middle ].index - item.index ) < 0 ) start = middle + 1;
+				else end = middle;
+
+			}
+
+			item.section = start;
+
+		}
+
+		ordered.length = 0;
 
 	}
 
@@ -608,6 +678,8 @@ class RenderList {
 	_sortBatches() {
 
 		const { opaque, _pushedItems: pushed, _batches: batches } = this;
+
+		this._setSections();
 
 		if ( opaque.length !== pushed.length || opaque.some( ( item, i ) => item !== pushed[ i ] ) ) {
 
@@ -716,6 +788,7 @@ function resetRenderItem( renderItem ) {
 	renderItem.zLayer = null;
 	renderItem.materialId = null;
 	renderItem.variant = null;
+	renderItem.section = null;
 	renderItem.batch = null;
 	renderItem.group = null;
 	renderItem.clippingContext = null;
