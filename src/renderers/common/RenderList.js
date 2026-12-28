@@ -40,7 +40,7 @@ function batchSortStable( a, b ) {
 
 	}
 
-	return a.z !== b.z ? a.z - b.z : a.id - b.id;
+	return a.z !== b.z ? a.z - b.z : a.id - b.id || a.index - b.index;
 
 }
 
@@ -341,12 +341,36 @@ class RenderList {
 		this._lastOcclusionObject = null;
 
 		/**
+		 * The opaque items of the last frame in the order in which they were pushed.
+		 *
+		 * @private
+		 * @type {Array<Object>}
+		 */
+		this._pushedItems = [];
+
+		/**
+		 * The opaque items of the last frame, sorted into batches.
+		 *
+		 * @private
+		 * @type {Array<Object>}
+		 */
+		this._sortedItems = [];
+
+		/**
 		 * The parts of the sorted opaque items that can be drawn with one draw call. They are reused.
 		 *
 		 * @private
 		 * @type {Array<{nearest: Object, start: number, end: number}>}
 		 */
 		this._batches = [];
+
+		/**
+		 * The batches of the last frame, sorted front to back.
+		 *
+		 * @private
+		 * @type {Array<{nearest: Object, start: number, end: number}>}
+		 */
+		this._sortedBatches = [];
 
 	}
 
@@ -405,6 +429,7 @@ class RenderList {
 		if ( renderItem === undefined ) {
 
 			renderItem = {
+				index: this.renderItemsIndex,
 				id: object.id,
 				object: object,
 				geometry: geometry,
@@ -575,14 +600,23 @@ class RenderList {
 	}
 
 	/**
-	 * Sorts the opaque render items into batches and the batches front to back.
+	 * Sorts the opaque render items into batches and the batches front to back. Both sorts start with the order
+	 * of the last frame if it holds the same entries, because an almost sorted array sorts in linear time.
 	 *
 	 * @private
 	 */
 	_sortBatches() {
 
-		const { opaque, _batches: batches } = this;
-		const items = opaque.slice().sort( batchSortStable );
+		const { opaque, _pushedItems: pushed, _batches: batches } = this;
+
+		if ( opaque.length !== pushed.length || opaque.some( ( item, i ) => item !== pushed[ i ] ) ) {
+
+			this._pushedItems = opaque.slice();
+			this._sortedItems = opaque.slice();
+
+		}
+
+		const items = this._sortedItems.sort( batchSortStable );
 
 		let batch = null;
 		let count = 0;
@@ -605,9 +639,11 @@ class RenderList {
 
 		}
 
+		if ( this._sortedBatches.length !== count ) this._sortedBatches = batches.slice( 0, count );
+
 		let index = 0;
 
-		for ( const { start, end } of batches.slice( 0, count ).sort( nearestSortStable ) ) {
+		for ( const { start, end } of this._sortedBatches.sort( nearestSortStable ) ) {
 
 			for ( let i = start; i < end; i ++ ) opaque[ index ++ ] = items[ i ];
 

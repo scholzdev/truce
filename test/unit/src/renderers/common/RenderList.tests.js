@@ -10,18 +10,30 @@ function createMesh( name, geometry = 0, material = materials[ 0 ], properties =
 
 }
 
-// Each entry holds a mesh, its depth and its group order. Returns the names in the order of the draw calls.
-function sort( entries, list = 'opaque' ) {
+function createList() {
 
-	const renderList = new RenderList( { getNode: () => null }, new Scene(), {} );
+	return new RenderList( { getNode: () => ( { setLights() {} } ) }, new Scene(), {} );
+
+}
+
+// Each entry holds a mesh, its depth and its group order. Returns the names in the order of the draw calls.
+function sort( entries, list = 'opaque', renderList = createList(), customSort = null ) {
 
 	renderList.begin();
 
-	for ( const [ mesh, z, groupOrder = 0 ] of entries ) renderList.push( mesh, mesh.geometry, mesh.material, groupOrder, z, null, null );
+	for ( const [ mesh, z, groupOrder = 0 ] of entries ) {
 
-	renderList.sort( null, null );
+		const { geometry, material } = mesh;
 
-	return renderList[ list ].map( ( { object } ) => object.name ).join( ' ' );
+		if ( Array.isArray( material ) ) material.forEach( ( part, i ) => renderList.push( mesh, geometry, part, groupOrder, z, geometry.groups[ i ], null ) );
+		else renderList.push( mesh, geometry, material, groupOrder, z, null, null );
+
+	}
+
+	renderList.finish();
+	renderList.sort( customSort, null );
+
+	return renderList[ list ].map( ( { object, group } ) => object.name + ( group ? group.materialIndex : '' ) ).join( ' ' );
 
 }
 
@@ -90,15 +102,65 @@ export default QUnit.module( 'Renderers', () => {
 
 			// all groups of an object have the same depth and id
 
-			const groups = createMesh( 'groups', 0, [ 0, 1, 2 ].map( () => new MeshBasicMaterial( { depthTest: false } ) ).reverse() );
-			const renderList = new RenderList( { getNode: () => null }, new Scene(), {} );
-			renderList.begin();
-			groups.geometry.groups.slice( 0, 3 ).forEach( ( group ) => renderList.push( groups, groups.geometry, groups.material[ group.materialIndex ], 0, 0, group, null ) );
-			renderList.sort( null, null );
-			assert.deepEqual( renderList.opaque.map( ( { group } ) => group.materialIndex ), [ 0, 1, 2 ], 'groups' );
+			const groups = createMesh( 'groups', 0, materials.map( () => new MeshBasicMaterial( { depthTest: false } ) ).reverse() );
+			assert.strictEqual( sort( [[ groups, 1 ]] ), 'groups0 groups1', 'groups' );
 
 			const transparent = materials.map( () => new MeshBasicMaterial( { transparent: true } ) );
 			assert.strictEqual( sort( [[ createMesh( 'c', 0, transparent[ 0 ] ), 1 ], [ createMesh( 'b', 0, transparent[ 1 ] ), 2 ], [ createMesh( 'a', 0, transparent[ 0 ] ), 3 ]], 'transparent' ), 'a b c', 'transparent' );
+
+		} );
+
+		QUnit.test( 'the last frame does not change the order', ( assert ) => {
+
+			const [ first, second ] = materials;
+			const a = createMesh( 'a', 0, first );
+			const b = createMesh( 'b', 0, second );
+			const c = createMesh( 'c', 0, first );
+			const d = createMesh( 'd', 1, second );
+			const e = createMesh( 'e', 0, new MeshBasicMaterial( { depthTest: false } ) );
+			const glass = createMesh( 'glass', 0, new MeshBasicMaterial( { transparent: true } ) );
+			const tested = createMesh( 'tested', 0, first, { occlusionTest: true } );
+
+			const descending = ( x, y ) => y.object.name.localeCompare( x.object.name );
+			const keep = () => 0;
+
+			const frames = [
+				[ 'first', [[ a, 1 ], [ b, 2 ], [ c, 3 ], [ d, 4 ], [ e, 5 ]], 'a c b d e' ],
+				[ 'move', [[ a, 9 ], [ b, 6 ], [ c, 3 ], [ d, 1 ], [ e, 2 ]], 'd e c a b' ],
+				[ 'same depth', [[ a, 1 ], [ b, 1 ], [ c, 1 ], [ d, 1 ], [ e, 1 ]], 'a c b d e' ],
+				[ 'enter', [[ glass, 0 ], [ a, 9 ], [ b, 6 ], [ c, 3 ], [ d, 1 ], [ e, 2 ]], 'd e c a b' ],
+				[ 'another place is transparent', [[ a, 9 ], [ glass, 0 ], [ b, 6 ], [ c, 3 ], [ d, 1 ], [ e, 2 ]], 'd e c a b' ],
+				[ 'leave', [[ a, 9 ], [ c, 3 ], [ e, 2 ]], 'e c a' ],
+				[ 'one', [[ b, 1 ]], 'b' ],
+				[ 'others', [[ d, 5 ], [ b, 1 ], [ e, 0 ]], 'e b d' ],
+				[ 'custom sort', [[ d, 5 ], [ b, 1 ], [ e, 0 ]], 'e d b', descending ],
+				[ 'custom sort gets the order of the scene', [[ d, 5 ], [ b, 1 ], [ e, 0 ]], 'd b e', keep ],
+				[ 'custom sort removed', [[ d, 0 ], [ b, 1 ], [ e, 2 ]], 'd b e' ],
+				[ 'occlusion query', [[ a, 0 ], [ tested, 2 ], [ d, 1 ]], 'a d tested' ],
+				[ 'occlusion query removed', [[ a, 0 ], [ c, 2 ], [ d, 1 ]], 'a c d' ]
+			];
+
+			const renderList = createList();
+			const otherList = createList();
+
+			for ( const [ name, entries, expected, customSort ] of frames ) {
+
+				assert.strictEqual( sort( entries, 'opaque', renderList, customSort ), expected, name );
+
+				const others = entries.slice( 1 ).reverse();
+				assert.strictEqual( sort( others, 'opaque', otherList, customSort ), sort( others, 'opaque', createList(), customSort ), name + ', another list' );
+
+			}
+
+			// groups with one material only differ in their place in the scene
+
+			const groups = createMesh( 'groups', 0, [ first, first ] );
+			groups.geometry = new BoxGeometry();
+			groups.geometry.groups[ 1 ].materialIndex = 0;
+
+			sort( [[ a, 2 ], [ c, 1 ]], 'opaque', renderList );
+			sort( [[ groups, 1 ]], 'opaque', renderList );
+			assert.deepEqual( renderList.opaque.map( ( { group } ) => groups.geometry.groups.indexOf( group ) ), [ 0, 1 ], 'groups' );
 
 		} );
 
@@ -106,7 +168,7 @@ export default QUnit.module( 'Renderers', () => {
 
 			const [ first, second ] = materials;
 			const tested = createMesh( 'tested', 0, first, { occlusionTest: true } );
-			assert.strictEqual( sort( [[ tested, 2 ], [ createMesh( 'front', 0, second ), 1 ]] ), 'front tested' );
+			assert.strictEqual( sort( [[ tested, 2 ], [ createMesh( 'front', 0, second ), 1 ], [ createMesh( 'nearest', 0, first ), 0 ]] ), 'nearest front tested' );
 
 		} );
 
