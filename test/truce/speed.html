@@ -17,12 +17,13 @@ const scenes = {
 	'3,000 all different, moving': { count: 3000, geometries: 3000, materials: 3000, moving: true },
 	'10,000 of 100 kinds, still, camera moves': { count: 10000, geometries: 100, materials: 20 },
 	'3,000 equal, moving, shadows': { count: 3000, geometries: 1, materials: 1, moving: true, shadows: true },
-	'200 with 50,000 vertices each, moving': { count: 200, geometries: 20, materials: 20, moving: true, dense: true } // 44 MB of buffers, change the count if the old renderer needs less than 5 or more than 15 ms per frame
+	'200 with 50,000 vertices each, moving': { count: 200, geometries: 20, materials: 20, moving: true, dense: true }, // 44 MB of buffers
+	'400 walls behind each other, camera moves': { count: 400, geometries: 1, materials: 400, walls: true }
 };
 
 window.measure = async ( name, warmup, frames ) => {
 
-	const { count, geometries, materials, moving = false, shadows = false, dense = false } = scenes[ name ];
+	const { count, geometries, materials, moving = false, shadows = false, dense = false, walls = false } = scenes[ name ];
 	const THREE = await import( api === 'old' ? 'three' : 'three/webgpu' );
 	const renderer = api === 'old' ? new THREE.WebGLRenderer() : new THREE.WebGPURenderer( { forceWebGL: api === 'webgl2' } );
 	renderer.setSize( 1280, 720 );
@@ -48,6 +49,7 @@ window.measure = async ( name, warmup, frames ) => {
 		const mesh = new THREE.Mesh( geometry[ i % geometries ], material[ Math.floor( i / 7 ) % materials ] );
 		mesh.position.set( ( i % side / side - 0.5 ) * 150, ( Math.floor( i / side ) / side - 0.5 ) * 85, random() * 10 );
 		mesh.rotation.set( random() * 6, random() * 6, 0 );
+		if ( walls ) mesh.position.set( 0, 0, - random() * 100 ), mesh.rotation.set( 0, 0, 0 ), mesh.scale.set( 1000, 1000, 0.1 );
 		mesh.castShadow = mesh.receiveShadow = shadows;
 		mesh.zLayer = 0;
 		scene.add( mesh );
@@ -56,19 +58,27 @@ window.measure = async ( name, warmup, frames ) => {
 	} );
 
 	const cpu = [], interval = [];
-	let last;
+	let last, frame = 0;
 
-	for ( let frame = 0; frame < warmup + frames; frame ++ ) {
+	const draw = () => {
+
+		if ( moving ) for ( const mesh of meshes ) mesh.rotation.x += 0.01;
+		camera.position.set( Math.sin( frame ++ * 0.01 ), 0, 105 );
+		renderer.render( scene, camera );
+
+	};
+
+	for ( let i = 0; i < warmup + frames; i ++ ) {
 
 		await nextFrame();
 		if ( moving ) for ( const mesh of meshes ) mesh.rotation.x += 0.01;
-		camera.position.set( Math.sin( frame * 0.01 ), 0, 105 );
+		camera.position.set( Math.sin( frame ++ * 0.01 ), 0, 105 );
 
 		const start = performance.now();
 		renderer.render( scene, camera );
 		const end = performance.now();
 
-		if ( frame >= warmup ) {
+		if ( i >= warmup ) {
 
 			cpu.push( end - start );
 			if ( last !== undefined ) interval.push( start - last );
@@ -77,6 +87,33 @@ window.measure = async ( name, warmup, frames ) => {
 		}
 
 	}
+
+	// the time until the GPU is done, once with a full queue in front of it to wake it up
+
+	const gl = renderer.backend?.gl ?? renderer.getContext();
+	const finish = async () => {
+
+		if ( api === 'webgpu' ) return renderer.backend.device.queue.onSubmittedWorkDone();
+		const sync = gl.fenceSync( gl.SYNC_GPU_COMMANDS_COMPLETE, 0 );
+		gl.flush();
+		const channel = new MessageChannel();
+		while ( gl.getSyncParameter( sync, gl.SYNC_STATUS ) !== gl.SIGNALED ) await new Promise( ( done ) => ( channel.port1.onmessage = done, channel.port2.postMessage( 0 ) ) );
+
+	};
+
+	let done;
+
+	for ( let round = 0; round < 2; round ++ ) {
+
+		const start = performance.now();
+		for ( let i = 0; i < 30; i ++ ) draw();
+		await finish();
+		done = ( performance.now() - start ) / 30;
+
+	}
+
+	await nextFrame();
+	draw();
 
 	// what was really drawn, so that a fast wrong picture does not count
 	const copy = new OffscreenCanvas( 1280, 720 ).getContext( '2d' );
@@ -87,7 +124,7 @@ window.measure = async ( name, warmup, frames ) => {
 
 	const median = ( list ) => list.sort( ( a, b ) => a - b )[ list.length >> 1 ];
 	const { render } = renderer.info;
-	return { cpu: median( cpu ), interval: median( interval ), covered: covered / 921600, brightness: light255 / covered / 3, triangles: render.triangles, draws: render.drawCalls ?? render.calls };
+	return { cpu: median( cpu ), done, interval: median( interval ), covered: covered / 921600, brightness: light255 / covered / 3, triangles: render.triangles, draws: render.drawCalls ?? render.calls };
 
 };
 
