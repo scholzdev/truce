@@ -79,7 +79,7 @@ import * as THREE from 'truce/webgpu';
 import { OrbitControls } from 'truce/addons/controls/OrbitControls.js';
 ```
 
-**Convert existing code.** First, change the name in the imports. Search your source files for the regular expression `(['"])three(['"/])` and replace it with `$1truce$2`. Then give every object that is added to a scene a `zLayer`. `test/truce/add-z-layers.mjs` did this for the examples in this repository.
+**Convert existing code.** [MIGRATION.md](MIGRATION.md) describes every step, with commands and checks. You can also tell a coding agent to read it and to migrate your project. In short: First, change the name in the imports. Search your source files for the regular expression `(['"])three(['"/])` and replace it with `$1truce$2`. Then give every object that is added to a scene a `zLayer`. `test/truce/add-z-layers.mjs` did this for the examples in this repository.
 
 **Libraries that import `three`,** like react-three-fiber, drei or three-mesh-bvh, need the same folder under that name too:
 

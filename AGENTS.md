@@ -1,5 +1,7 @@
 # AGENTS.md
 
+**Do you want to use Truce in another project, or migrate a project from three.js?** Then read [MIGRATION.md](MIGRATION.md) instead. This file is about changes to Truce itself.
+
 Guidelines for AI coding agents working in the three.js repository. Also read [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md), especially the [AI Policy](.github/CONTRIBUTING.md#ai-policy).
 
 ## Scope and Expectations
