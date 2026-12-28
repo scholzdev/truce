@@ -1,3 +1,4 @@
+import { hasRenderErrors } from '../../../../../src/nodes/core/NodeUtils.js';
 import {
 	AddOperation, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, Color, CubeTexture, CustomBlending, DataTexture, DirectionalLight, DoubleSide, Fog, Light, LightProbe, LineBasicMaterial, LineLoop, LinearSRGBColorSpace,
 	Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, MultiplyBlending, NoToneMapping, Object3D, OrthographicCamera, PlaneGeometry, PointLight, RenderTarget, Scene, ShaderMaterial, SubtractiveBlending, Texture, Vector3
@@ -250,6 +251,13 @@ const sceneMistakes = {
 export default QUnit.module( 'Renderers', () => {
 
 	QUnit.module( 'Errors', () => {
+
+		QUnit.test( 'WebGLRenderer can use the nodes, but knows no interrupted render calls', ( assert ) => {
+
+			assert.strictEqual( hasRenderErrors( {} ), false );
+			assert.strictEqual( hasRenderErrors( { _hasErrors: () => true } ), true );
+
+		} );
 
 		for ( const backend of [ 'webgpu', 'webgl' ] ) {
 

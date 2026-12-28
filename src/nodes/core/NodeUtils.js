@@ -579,6 +579,20 @@ export function updateSkeleton( skeleton, frameId ) {
 
 }
 
+/**
+ * Returns `true` if the current render call or one nested in it was interrupted by an error. What it has drawn can be
+ * incomplete then, so it has to be drawn again. `WebGLRenderer`, which can use nodes too, does not know that.
+ *
+ * @private
+ * @param {Renderer|WebGLRenderer} renderer - The renderer.
+ * @return {boolean} Whether there was an error or not.
+ */
+export function hasRenderErrors( renderer ) {
+
+	return renderer._hasErrors !== undefined && renderer._hasErrors();
+
+}
+
 export function isArrayAsParameter( params ) {
 
 	return ( params[ 0 ] !== undefined && params[ 0 ] !== null ) && ( params[ 0 ].isNode || Object.getPrototypeOf( params[ 0 ] ) !== Object.prototype );

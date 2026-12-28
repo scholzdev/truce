@@ -1,3 +1,4 @@
+import { hasRenderErrors } from '../core/NodeUtils.js';
 import Node from '../core/Node.js';
 import { cubeTexture } from '../accessors/CubeTextureNode.js';
 import { roughnessToMip } from './PMREMUtils.js';
@@ -58,7 +59,7 @@ function _getPMREMFromTexture( texture, renderer ) {
 
 		}
 
-		renderTarget.texture.pmremVersion = renderer._hasErrors() === false ? texture.pmremVersion : - 1;
+		renderTarget.texture.pmremVersion = hasRenderErrors( renderer ) === false ? texture.pmremVersion : - 1;
 
 		// add dispose event listener for new PMREMs
 

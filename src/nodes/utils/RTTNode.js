@@ -1,3 +1,4 @@
+import { hasRenderErrors } from '../core/NodeUtils.js';
 import { nodeObject } from '../tsl/TSLCore.js';
 import TextureNode from '../accessors/TextureNode.js';
 import { NodeUpdateType } from '../core/constants.js';
@@ -313,7 +314,7 @@ class RTTNode extends TextureNode {
 
 		restoreRendererState( renderer, this._rendererState );
 
-		if ( renderer._hasErrors() === true ) this.textureNeedsUpdate = true;
+		if ( hasRenderErrors( renderer ) === true ) this.textureNeedsUpdate = true;
 
 	}
 

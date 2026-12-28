@@ -1,3 +1,4 @@
+import { hasRenderErrors } from '../core/NodeUtils.js';
 import Node from '../core/Node.js';
 import { cubeTexture } from '../accessors/CubeTextureNode.js';
 import { cubeTextureBicubic } from './CubeTextureBicubic.js';
@@ -92,7 +93,7 @@ class BackgroundBlurNode extends Node {
 
 			}
 
-			this._version = renderer._hasErrors() === false ? texture.pmremVersion : - 1;
+			this._version = hasRenderErrors( renderer ) === false ? texture.pmremVersion : - 1;
 			this._blurriness = blurriness;
 
 			this._cubeTextureNode.value = this._renderTarget.texture;

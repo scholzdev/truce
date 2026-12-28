@@ -1,3 +1,4 @@
+import { hasRenderErrors } from '../core/NodeUtils.js';
 import Node from '../core/Node.js';
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
 import ChainMap from '../../renderers/common/ChainMap.js';
@@ -392,7 +393,7 @@ class ShadowBaseNode extends Node {
 
 			this.updateShadow( frame );
 
-			if ( frame.renderer._hasErrors() === false ) shadow.needsUpdate = false;
+			if ( hasRenderErrors( frame.renderer ) === false ) shadow.needsUpdate = false;
 
 		}
 

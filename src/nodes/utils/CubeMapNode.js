@@ -1,3 +1,4 @@
+import { hasRenderErrors } from '../core/NodeUtils.js';
 import Node from '../core/Node.js';
 import { NodeUpdateType } from '../core/constants.js';
 import { nodeProxy } from '../tsl/TSLBase.js';
@@ -120,7 +121,7 @@ class CubeMapNode extends Node {
 							mapTextureMapping( renderTarget.texture, texture.mapping );
 							this._cubeTexture = renderTarget.texture;
 
-							if ( renderer._hasErrors() === false ) cache.set( texture, renderTarget );
+							if ( hasRenderErrors( renderer ) === false ) cache.set( texture, renderTarget );
 
 							const onDispose = () => {
 

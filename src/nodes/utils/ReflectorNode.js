@@ -1,3 +1,4 @@
+import { hasRenderErrors } from '../core/NodeUtils.js';
 import Node from '../core/Node.js';
 import TextureNode from '../accessors/TextureNode.js';
 import { NodeUpdateType } from '../core/constants.js';
@@ -632,7 +633,7 @@ class ReflectorBaseNode extends Node {
 
 		_inReflector = false;
 
-		if ( renderer._hasErrors() === false ) this.forceUpdate = false;
+		if ( hasRenderErrors( renderer ) === false ) this.forceUpdate = false;
 
 	}
 
