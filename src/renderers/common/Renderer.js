@@ -325,8 +325,8 @@ class Renderer {
 		 * Whether the renderer should look for meshes of the same layer that are on the same plane. They would
 		 * flicker, so `render()` throws an error that names them, and draws nothing until one of them has a
 		 * higher {@link Object3D#zLayer} or another place. It only writes the error to the console if meshes get there
-		 * by moving, because an app must not stop when two crates bump into each other, and if a mesh flickers with
-		 * itself, because no layer can fix that.
+		 * by moving, because an app must not stop when two crates bump into each other, and a warning if a mesh
+		 * flickers with itself, because no layer can fix that.
 		 *
 		 * The search runs on the CPU, for new meshes and for moved ones when they are at rest. It is spread over
 		 * the frames, about 1 ms each, so the error can come later in a large scene. Turn it off in the published

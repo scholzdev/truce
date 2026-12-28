@@ -160,10 +160,10 @@ TRUCE.WebGPURenderer: 1 pair of meshes flickers, because both are on the same pl
 
 For each pair, give the one that should be visible a higher `zLayer`. If two different meshes really should not be at the same place, that is a mistake in the scene, so remove or move one.
 
-In two cases, the renderer only writes the error to the console and goes on:
+In two cases, the renderer only writes to the console and goes on:
 
-- Objects get there by moving, because a game must not stop when two crates bump into each other. If that can happen often, give one kind of object a higher layer.
-- A mesh flickers with itself, or two instances of it. Many models from the internet do that, and no layer can fix it. Remove the double surface in the model, or make it a mesh of its own with a higher layer. If you can not change the model, tell the user.
+- An error, if objects get there by moving, because a game must not stop when two crates bump into each other. If that can happen often, give one kind of object a higher layer.
+- A warning, if a mesh flickers with itself, or two instances of it. Many models from the internet do that, and no layer can fix it. Remove the double surface in the model, or make it a mesh of its own with a higher layer. If you can not change the model, tell the user.
 
 **In a published game, turn the search off.** It takes about 1 ms per frame while there is something new to check, and players can not fix what it finds. With Vite:
 

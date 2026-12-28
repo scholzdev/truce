@@ -1,7 +1,7 @@
 import { getZLayer } from '../../core/Object3D.js';
 import { Vector3 } from '../../math/Vector3.js';
 import { FightEntry, FightFinder, describeFight, isPlainMaterial } from '../../extras/FightFinder.js';
-import { error } from '../../utils.js';
+import { error, warn } from '../../utils.js';
 import { describeObject } from './RenderError.js';
 
 // Milliseconds per frame. A scene that is drawn for the first time compiles its shaders in that frame anyway,
@@ -238,9 +238,9 @@ class FightGuard {
 	}
 
 	/**
-	 * Throws an error if one of the fights still exists and if the camera can see it. It only writes to the console if
-	 * meshes have moved there, because an app must not stop when two crates bump into each other, and if a mesh fights
-	 * with itself, because many models from the internet do that and no layer can fix it.
+	 * Throws an error if one of the fights still exists and if the camera can see it. It only writes an error to the
+	 * console if meshes have moved there, because an app must not stop when two crates bump into each other, and a
+	 * warning if a mesh fights with itself, because many models from the internet do that and no layer can fix it.
 	 *
 	 * @private
 	 * @param {SceneState} state - The state of the scene.
@@ -310,7 +310,7 @@ class FightGuard {
 
 		if ( inside.length > 0 ) {
 
-			error( `WebGPURenderer: ${ count( inside, 'mesh flickers', 'meshes flicker' ) }, because two of its own surfaces are on the same plane:\n${ list( inside ) }\nA zLayer belongs to a whole mesh, so it can not fix this. Remove one of the surfaces, move it along the listed normal, or make it a mesh of its own with a higher zLayer. If you can not change the model, material.polygonOffset = true turns the check off for its material.` );
+			warn( `WebGPURenderer: ${ count( inside, 'mesh flickers', 'meshes flicker' ) }, because two of its own surfaces are on the same plane:\n${ list( inside ) }\nA zLayer belongs to a whole mesh, so it can not fix this. Remove one of the surfaces, move it along the listed normal, or make it a mesh of its own with a higher zLayer. If you can not change the model, material.polygonOffset = true turns the check off for its material.` );
 
 		}
 
